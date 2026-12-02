@@ -97,12 +97,13 @@ function resolveStop(pathname: string): { stop: Stop; mode: Mode } | null {
    the client: ~2,500 box-shadows would add ~100KB to every page's HTML. */
 type StarLayer = "dust" | "field" | "bright" | "twinkle";
 
-function buildSky(radius: number, depth: number) {
+function buildSky(radius: number, depth: number, density = 1) {
   let seed = 7;
   const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const layer = (count: number, alpha: [number, number], spread: number, glow = false) => {
     const out: string[] = [];
-    for (let i = 0; i < count; i++) {
+    const n = Math.round(count * density);
+    for (let i = 0; i < n; i++) {
       const theta = (rand() - 0.5) * (Math.PI * 0.85); // ±76° either side of top
       // sqrt keeps density even across the band rather than piling at the limb.
       const r = Math.sqrt(radius * radius + rand() * ((radius + depth) ** 2 - radius * radius));
@@ -145,7 +146,13 @@ export function OrbitBackdrop() {
 
   useEffect(() => {
     const radius = planetRadius();
-    setSky(buildSky(radius * 0.97, Math.max(window.innerHeight * 1.5, 1300)));
+    /* Phones get under half the stars. Each layer is a single huge box
+       that turns on every route change, and as it turns, new tiles of it
+       have to be rasterised — with ~2,500 shadows at 3x pixel density that
+       is what made the planet stutter on a phone. A 400px-wide window onto
+       the sky shows a small slice of it, so the thinning doesn't read. */
+    const density = window.matchMedia("(pointer: coarse)").matches ? 0.4 : 1;
+    setSky(buildSky(radius * 0.97, Math.max(window.innerHeight * 1.5, 1300), density));
   }, []);
 
   // Scroll follow. The target is scroll progress; the drawn value chases it

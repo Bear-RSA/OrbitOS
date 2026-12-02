@@ -485,7 +485,27 @@
      tailwind.config.ts. `from` is omitted on exit and `to` on enter, so the
      resting state is whatever the element's own transform is — a centred
      dialog keeps its -50% offset and animates the rest. */
+  /* No `filter` in the plain pair: even blur(0) makes every animating
+     element a filtered surface for the whole animation, which on a phone
+     is a full extra pass per frame for a full-screen loader or sheet.
+     `blur-in-*` / `blur-out-*` switch to the `-blur` pair below. */
   @keyframes enter {
+    from {
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1);
+    }
+  }
+
+  @keyframes exit {
+    to {
+      opacity: var(--tw-exit-opacity, 1);
+      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+        scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), 1);
+    }
+  }
+
+  @keyframes enter-blur {
     from {
       opacity: var(--tw-enter-opacity, 1);
       transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
@@ -494,7 +514,7 @@
     }
   }
 
-  @keyframes exit {
+  @keyframes exit-blur {
     to {
       opacity: var(--tw-exit-opacity, 1);
       transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
@@ -841,6 +861,76 @@
 }
 
 
+/* ── Orbit loader flight ─────────────────────────────────────────────────
+   See components/brand/orbit-loader.tsx. x = rx·cos(θ), y = ry·sin(θ):
+   two half-lap sweeps on a sine ease, alternating, the y one a quarter lap
+   ahead. Depth is y, so the bead's size and brightness ride the y sweep.
+   Only transform and opacity animate, so it all runs on the compositor. */
+.orbit-loader-flight,
+.orbit-loader-lane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbit-loader-band {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(-41deg);
+}
+.orbit-loader-x {
+  animation: orbit-loader-x calc(var(--ol-lap) / 2) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+}
+.orbit-loader-y {
+  animation: orbit-loader-y calc(var(--ol-lap) / 2) cubic-bezier(0.37, 0, 0.63, 1) calc(var(--ol-lap) / -4) infinite alternate;
+}
+.orbit-loader-bead {
+  position: absolute;
+  width: var(--ol-bead);
+  height: var(--ol-bead);
+  left: calc(var(--ol-bead) / -2);
+  top: calc(var(--ol-bead) / -2);
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.35) 17%, transparent 38%),
+    radial-gradient(circle at 40% 38%, rgb(var(--orbit-amber) / 0.55), rgb(var(--orbit-amber) / 0.9) 70%, rgb(var(--orbit-amber)));
+  box-shadow:
+    inset 0 0 0 var(--ol-rim) rgb(255 255 255 / 0.55),
+    0 0 var(--ol-glow) rgb(var(--orbit-amber) / 0.55);
+}
+/* Near half first (the band's lower edge), then the far half behind. */
+.orbit-loader-lane[data-half="front"] { animation: orbit-loader-front var(--ol-lap) step-end infinite; }
+.orbit-loader-lane[data-half="back"] { opacity: 0; animation: orbit-loader-back var(--ol-lap) step-end infinite; }
+
+@keyframes orbit-loader-x {
+  from { transform: translate3d(var(--ol-rx), 0, 0); }
+  to { transform: translate3d(calc(var(--ol-rx) * -1), 0, 0); }
+}
+@keyframes orbit-loader-y {
+  from { transform: translate3d(0, calc(var(--ol-ry) * -1), 0) scale(0.68); opacity: 0.68; }
+  to { transform: translate3d(0, var(--ol-ry), 0) scale(1.04); opacity: 1; }
+}
+@keyframes orbit-loader-front {
+  0% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes orbit-loader-breathe {
+  50% { opacity: 0.5; }
+}
+@keyframes orbit-loader-back {
+  0% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+/* Reduced motion, either trigger: park the bead where the logo keeps it. */
+.orbit-loader-parked { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-flight { display: none; }
+  .orbit-loader-parked { display: block; animation: orbit-loader-breathe 2s ease-in-out infinite; }
+}
+html[data-reduced-motion="true"] .orbit-loader-flight { display: none; }
+html[data-reduced-motion="true"] .orbit-loader-parked { display: block; }
+
 /* ── Orbit backdrop ─────────────────────────────────────────────────────
    See components/marketing/orbit-backdrop.tsx. Every moving part is its own
    compositor layer and moves by transform only, set on that element: route
@@ -874,8 +964,17 @@
   --o-stars-filter: none;
   --o-sat: 245 166 35;
   --o-grain-a: 0.035;
+  /* Sized to the large viewport, not `inset: 0`. On a phone the visible
+     height changes as the URL bar slides away, and an inset-pinned box
+     resized with it mid-scroll — re-rasterising the full-screen grain
+     each time, which hitched the scroll. `lvh` is the height with the bar
+     hidden and never changes; the extra strip under the bar is unseen. */
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
