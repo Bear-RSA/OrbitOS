@@ -133,6 +133,18 @@ export const sendImageMessageSchema = z.object({
   mentions: z.array(z.string().min(1).max(128)).max(20).optional().default([]),
 });
 
+/** What the browser reports back after uploading a document. Shape only. */
+export const sendFileMessageSchema = z.object({
+  conversationId: conversationIdSchema,
+  publicId: z.string().trim().min(1).max(300),
+  name: z.string().trim().min(1).max(300),
+  bytes: z.number().int().min(1),
+  text: z.string().trim().max(MAX_MESSAGE_LENGTH, "That message is too long.").optional().default(""),
+  asCompany: z.boolean().optional().default(false),
+  replyToId: messageIdSchema.nullable().optional().default(null),
+  mentions: z.array(z.string().min(1).max(128)).max(20).optional().default([]),
+});
+
 export type OpenDmInput = z.infer<typeof openDmSchema>;
 export type CreateGroupInput = z.infer<typeof createGroupSchema>;
 export type SendMessageInput = z.infer<typeof sendMessageSchema>;

@@ -5,7 +5,7 @@ import type { MessageAttachment, MessageTaskRef } from "@/types/message";
 
 interface PreviewSource {
   text?: string | null;
-  attachment?: Pick<MessageAttachment, "kind"> | null;
+  attachment?: (Pick<MessageAttachment, "kind"> & { name?: string }) | null;
   taskRef?: Pick<MessageTaskRef, "title"> | null;
 }
 
@@ -18,5 +18,5 @@ export function railPreview(message: PreviewSource): string {
   const text = typeof message.text === "string" ? message.text.trim() : "";
   if (message.taskRef?.title) return taskForwardPreview(message.taskRef.title, text);
   if (text) return messagePreview(text);
-  return attachmentPreview(message.attachment?.kind ?? "gif");
+  return attachmentPreview(message.attachment?.kind ?? "gif", message.attachment?.name);
 }

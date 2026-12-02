@@ -10,7 +10,13 @@ import {
   ClipboardList,
   Hash,
   History,
-  ImagePlus,
+  Download,
+  File as FileIcon,
+  FileArchive,
+  FileSpreadsheet,
+  FileText,
+  Paperclip,
+  Presentation,
   Lock,
   Megaphone,
   MessagesSquare,
@@ -40,6 +46,13 @@ import {
 } from "@/lib/messages/image-upload";
 import { CHAT_IMAGE_TYPES } from "@/lib/messages/image-ceiling";
 import {
+  CHAT_FILE_ACCEPT,
+  CHAT_FILE_TYPES,
+  fileExtension,
+  formatBytes,
+} from "@/lib/messages/chat-files";
+import { fileRefusal, sendFileMessage } from "@/lib/messages/file-upload";
+import {
   MESSAGE_PAGE_SIZE,
   loadOlderMessages,
   markConversationRead,
@@ -64,7 +77,7 @@ import {
   tallyReactions,
   type Reaction,
 } from "@/lib/messages/reactions";
-import { notifyMessageAction } from "@/app/actions/messages";
+import { getChatFileUrlAction, notifyMessageAction } from "@/app/actions/messages";
 import {
   canViewMessageHistoryAction,
   deleteMessageAction,
@@ -106,6 +119,7 @@ import {
   TOWN_HALL_NAME,
   type Conversation,
   type Message,
+  type FileAttachment,
   type MessageAttachment,
   type MessageHistoryEntry,
   type MessageTaskRef,
@@ -191,6 +205,8 @@ function quoteSnippet(message: Message): string {
   switch (message.attachment?.kind) {
     case "image":
       return "Picture";
+    case "file":
+      return message.attachment.name;
     case "sticker":
       return "Sticker";
     default:
@@ -284,6 +300,12 @@ export function MessageThread({
      chance to notice they grabbed the wrong window. */
   const [pendingImage, setPendingImage] = useState<File | null>(null);
   const [pendingPreview, setPendingPreview] = useState<string | null>(null);
+  /* A document waiting in the composer. One staged upload at a time —
+     staging a document drops a staged picture and the other way round. */
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  /* The document being opened, so its card can say so while the link
+     is minted. */
+  const [openingFile, setOpeningFile] = useState<string | null>(null);
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
@@ -407,6 +429,7 @@ export function MessageThread({
   useEffect(() => {
     setPendingImage(null);
     setPendingPreview(null);
+    setPendingFile(null);
   }, [conversationId]);
 
   /* Object URLs are held by the document until released; a session of
@@ -667,6 +690,7 @@ export function MessageThread({
       return;
     }
     setError(null);
+    setPendingFile(null);
     setPendingImage(file);
     setPendingPreview(URL.createObjectURL(file));
     composerRef.current?.focus();
@@ -677,6 +701,53 @@ export function MessageThread({
     setPendingPreview(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
   }, []);
+
+  /* Puts a document in the composer. Same early refusal as a picture. */
+  const stageFile = useCallback(
+    (file: File) => {
+      const refusal = fileRefusal(file);
+      if (refusal) {
+        setError(refusal);
+        return;
+      }
+      setError(null);
+      clearImage();
+      setPendingFile(file);
+      composerRef.current?.focus();
+    },
+    [clearImage]
+  );
+
+  /* The paperclip and a drop both take either kind: a picture goes the
+     picture's way, anything else is a document. */
+  const stageUpload = useCallback(
+    (file: File) => {
+      if (CHAT_IMAGE_TYPES.has(file.type)) stageImage(file);
+      else stageFile(file);
+    },
+    [stageImage, stageFile]
+  );
+
+  const clearFile = useCallback(() => {
+    setPendingFile(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }, []);
+
+  /* Minted per click — see `getChatFileUrlAction` for why it is never kept. */
+  const openFile = useCallback(
+    async (messageId: string) => {
+      if (!conversationId || openingFile) return;
+      setOpeningFile(messageId);
+      try {
+        const result = await getChatFileUrlAction({ conversationId, messageId });
+        if (result.success) window.open(result.url, "_blank", "noopener,noreferrer");
+        else setError(result.error);
+      } finally {
+        setOpeningFile(null);
+      }
+    },
+    [conversationId, openingFile]
+  );
 
   const startEdit = useCallback((message: Message) => {
     setEditingId(message.id);
@@ -752,7 +823,8 @@ export function MessageThread({
       const text = draft.trim();
       if (!conversationId || sending || !mayPost) return;
       const image = attachment ? null : pendingImage;
-      if (!text && !attachment && !image) return;
+      const stagedFile = attachment ? null : pendingFile;
+      if (!text && !attachment && !image && !stagedFile) return;
 
       const replyTo = replyingTo;
       const pickedNow = picked;
@@ -764,7 +836,7 @@ export function MessageThread({
          lets it — waiting on the server's acknowledgement here is what
          used to leave a greyed-out box that never cleared. Only a
          refusal brings the words back. */
-      if (!image) {
+      if (!image && !stagedFile) {
         try {
           const { messageId, committed } = queueMessage(
             conversationId,
@@ -799,15 +871,28 @@ export function MessageThread({
 
       setSending(true);
       try {
-        await sendImageMessage(
-          conversationId,
-          image,
-          text,
-          postAsCompany,
-          replyTo?.id ?? null,
-          mentions
-        );
-        clearImage();
+        if (stagedFile) {
+          await sendFileMessage(
+            conversationId,
+            stagedFile,
+            text,
+            postAsCompany,
+            replyTo?.id ?? null,
+            mentions
+          );
+          clearFile();
+        } else if (image) {
+          await sendImageMessage(
+            conversationId,
+            image,
+            text,
+            postAsCompany,
+            replyTo?.id ?? null,
+            mentions
+          );
+          clearImage();
+        }
+        typing.stop();
         setDraft("");
         setReplyingTo(null);
         setPicked([]);
@@ -829,6 +914,8 @@ export function MessageThread({
       viewer.id,
       pendingImage,
       clearImage,
+      pendingFile,
+      clearFile,
       postAsCompany,
       replyingTo,
       picked,
@@ -1224,7 +1311,11 @@ export function MessageThread({
                 : "";
             const body = notice
               ? notice.text.trim() ||
-                (isValidTaskRef(notice.taskRef) ? notice.taskRef.title : "Picture")
+                (isValidTaskRef(notice.taskRef)
+                  ? notice.taskRef.title
+                  : notice.attachment?.kind === "file"
+                    ? notice.attachment.name
+                    : "Picture")
               : "Loading…";
             return (
               <li key={id} className="flex min-w-0 items-center gap-2.5">
@@ -1476,6 +1567,18 @@ export function MessageThread({
                                 note={message.text}
                                 mine={mine}
                               />
+                            ) : message.attachment?.kind === "file" ? (
+                              <FileCard
+                                file={message.attachment}
+                                caption={message.text}
+                                mine={mine}
+                                mentioned={mentioned}
+                                viewerId={viewer.id}
+                                opening={openingFile === message.id}
+                                onOpen={
+                                  message.pending ? undefined : () => void openFile(message.id)
+                                }
+                              />
                             ) : message.attachment ? (
                               <MessageMedia
                                 attachment={message.attachment}
@@ -1723,6 +1826,17 @@ export function MessageThread({
               e.preventDefault();
               void send();
             }}
+            /* A file dragged from the desktop lands in the composer the
+               way a paste does — staged, not sent. */
+            onDragOver={(e) => {
+              if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+            }}
+            onDrop={(e) => {
+              const file = e.dataTransfer.files?.[0];
+              if (!file) return;
+              e.preventDefault();
+              stageUpload(file);
+            }}
             className="relative flex flex-col rounded-xl border border-line/[0.06] bg-surface-control p-1.5 shadow-card transition-colors focus-within:border-line/[0.12]"
           >
             {emojiOpen && (
@@ -1805,6 +1919,30 @@ export function MessageThread({
               </div>
             )}
 
+            {pendingFile && (
+              <div className="mb-1.5 flex items-center gap-3 rounded-lg bg-surface-card/70 p-1.5 pr-2 ring-1 ring-line/[0.06]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-surface-control ring-1 ring-line/[0.06]">
+                  <FileGlyph name={pendingFile.name} className="h-5 w-5 text-ink-muted" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12px] font-medium text-ink">{pendingFile.name}</p>
+                  <p className="mt-0.5 text-[12px] text-ink-dim">
+                    {sending ? "Uploading…" : `${formatBytes(pendingFile.size)} · sends with your message`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearFile}
+                  disabled={sending}
+                  aria-label="Remove file"
+                  title="Remove file"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink disabled:opacity-40"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              </div>
+            )}
+
             {replyingTo && (
               <div className="mb-1.5 flex items-center gap-2.5 rounded-lg bg-surface-card/70 py-1.5 pl-3 pr-1.5 ring-1 ring-line/[0.06]">
                 <Reply className="h-3.5 w-3.5 shrink-0 text-orbit-blue" aria-hidden />
@@ -1852,19 +1990,19 @@ export function MessageThread({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={sending}
-                aria-label="Attach a picture"
-                title="Attach a picture — or paste one"
+                aria-label="Attach a picture or a file"
+                title="Attach a picture or a file — or paste or drop one"
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-40"
               >
-                <ImagePlus className="h-4 w-4" aria-hidden />
+                <Paperclip className="h-4 w-4" aria-hidden />
               </button>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept={Array.from(CHAT_IMAGE_TYPES).join(",")}
+                accept={`${Array.from(CHAT_IMAGE_TYPES).join(",")},${CHAT_FILE_ACCEPT}`}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  if (file) stageImage(file);
+                  if (file) stageUpload(file);
                 }}
                 className="hidden"
               />
@@ -1924,10 +2062,9 @@ export function MessageThread({
                 }}
                 rows={1}
                 maxLength={MAX_MESSAGE_LENGTH}
-                placeholder={pendingImage ? "Add a caption…" : placeholder}
+                placeholder={pendingImage || pendingFile ? "Add a caption…" : placeholder}
                 aria-label="Message"
                 aria-autocomplete="list"
-                aria-expanded={mentionMenu.length > 0}
                 aria-controls={mentionMenu.length > 0 ? "mention-menu" : undefined}
                 aria-activedescendant={
                   mentionMenu.length > 0
@@ -1939,12 +2076,14 @@ export function MessageThread({
               />
               <button
                 type="submit"
-                disabled={sending || (!draft.trim() && !pendingImage) || !conversation}
+                disabled={
+                  sending || (!draft.trim() && !pendingImage && !pendingFile) || !conversation
+                }
                 aria-label="Send message"
                 className={cn(
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all duration-300",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
-                  (draft.trim() || pendingImage) && !sending
+                  (draft.trim() || pendingImage || pendingFile) && !sending
                     ? "bg-ink text-on-ink hover:-translate-y-px"
                     : "bg-surface-raised text-ink-faint",
                   "disabled:cursor-not-allowed"
@@ -2317,7 +2456,7 @@ function MessageMedia({
   mentioned = [],
   viewerId,
 }: {
-  attachment: MessageAttachment;
+  attachment: Exclude<MessageAttachment, FileAttachment>;
   caption: string;
   mine: boolean;
   mentioned?: Mentionable[];
@@ -2487,6 +2626,92 @@ function ForwardedTask({
           )}
         >
           {note}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The document's kind, drawn as an icon. */
+function FileGlyph({ name, className }: { name: string; className?: string }) {
+  const family = CHAT_FILE_TYPES[fileExtension(name)]?.family;
+  const Icon =
+    family === "sheet"
+      ? FileSpreadsheet
+      : family === "slides"
+        ? Presentation
+        : family === "archive"
+          ? FileArchive
+          : family === "pdf" || family === "doc" || family === "text"
+            ? FileText
+            : FileIcon;
+  return <Icon className={className} aria-hidden />;
+}
+
+/**
+ * A document in the transcript: what it is, how big, and a way to get
+ * it. The link is minted when it is clicked, never before — see
+ * `getChatFileUrlAction`.
+ */
+function FileCard({
+  file,
+  caption,
+  mine,
+  mentioned,
+  viewerId,
+  opening,
+  onOpen,
+}: {
+  file: FileAttachment;
+  caption: string;
+  mine: boolean;
+  mentioned: Mentionable[];
+  viewerId: string;
+  opening: boolean;
+  /** Absent while the message is still on its way. */
+  onOpen?: () => void;
+}) {
+  const kind = CHAT_FILE_TYPES[fileExtension(file.name)]?.label ?? "File";
+  return (
+    <div className={cn("flex flex-col gap-1.5", mine ? "items-end" : "items-start")}>
+      <button
+        type="button"
+        onClick={onOpen}
+        disabled={!onOpen || opening}
+        title={`Download ${file.name}`}
+        className={cn(
+          "group/file flex w-[min(20rem,70vw)] items-center gap-3 rounded-2xl px-3 py-2.5 text-left shadow-card ring-1 transition-colors",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default",
+          mine
+            ? "bg-surface-active ring-line/[0.08] enabled:hover:bg-surface-raised"
+            : "bg-surface-control ring-line/[0.06] enabled:hover:bg-surface-raised"
+        )}
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-card ring-1 ring-line/[0.06]">
+          <FileGlyph name={file.name} className="h-5 w-5 text-ink-muted" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-medium tracking-tight text-ink">
+            {file.name}
+          </span>
+          <span className="mt-0.5 block text-[12px] text-ink-dim">
+            {opening ? "Opening…" : `${kind} · ${formatBytes(file.size)}`}
+          </span>
+        </span>
+        <Download
+          className="h-4 w-4 shrink-0 text-ink-faint transition-colors group-enabled/file:group-hover/file:text-ink"
+          aria-hidden
+        />
+      </button>
+
+      {caption && (
+        <p
+          className={cn(
+            "max-w-full whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed text-ink shadow-card ring-1",
+            mine ? "bg-surface-active ring-line/[0.08]" : "bg-surface-control ring-line/[0.06]"
+          )}
+        >
+          <MessageText text={caption} mentioned={mentioned} viewerId={viewerId} />
         </p>
       )}
     </div>

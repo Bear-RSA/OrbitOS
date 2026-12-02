@@ -35,10 +35,19 @@ import {
   messagePreview,
   notifyMessageSchema,
   openDmSchema,
+  messageRefSchema,
+  sendFileMessageSchema,
   sendImageMessageSchema,
 } from "@/lib/validations/messages";
 import { sendMessagePush } from "@/lib/notifications/push-sender";
-import { TOWN_HALL_NAME, type ImageAttachment } from "@/types/message";
+import { TOWN_HALL_NAME, type FileAttachment, type ImageAttachment } from "@/types/message";
+import {
+  CHAT_FILE_LINK_SECONDS,
+  HARD_MAX_FILE_BYTES,
+  admitChatFile,
+  cleanFileName,
+  isChatFilePublicId,
+} from "@/lib/messages/chat-files";
 
 /* ------------------------------------------------------------------ */
 /*  Message Server Actions                                             */
@@ -648,6 +657,185 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
 }
 
 /* ------------------------------------------------------------------ */
+/*  Sending a document                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Records a document the browser has already uploaded as a message.
+ *
+ * The same shape as `sendImageMessageAction`, for the same reasons —
+ * the server builds the attachment from a `public_id` it signed, and
+ * admission runs in the transaction that records the message. Two
+ * differences: there is no url to build (see `FileAttachment`), and the
+ * size is read back from Cloudinary rather than taken from the client,
+ * because a raw upload cannot be capped at signing the way a picture's
+ * edge can, and a size the sender made up would slip past the byte
+ * ceiling.
+ */
+export async function sendFileMessageAction(input: unknown): Promise<ConversationResult> {
+  try {
+    const parsed = sendFileMessageSchema.safeParse(input);
+    if (!parsed.success) {
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid file." };
+    }
+    const { conversationId, publicId, bytes, text, asCompany, replyToId, mentions } = parsed.data;
+    const name = cleanFileName(parsed.data.name);
+
+    const caller = await requireCaller();
+    if (!caller.ok) return { success: false, error: caller.error };
+
+    if (!isChatFilePublicId(publicId, caller.orgId, conversationId, name)) {
+      return { success: false, error: "That file was not uploaded for this conversation." };
+    }
+
+    const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
+    const conversationSnap = await conversationRef.get();
+    if (!conversationSnap.exists) {
+      return { success: false, error: "That conversation no longer exists." };
+    }
+    const conversation = conversationSnap.data()!;
+
+    const facts = conversationFacts(conversation as ConversationDocFacts, caller);
+    const decision = canPostToConversation(facts);
+    if (!decision.allowed) return { success: false, error: decision.message };
+    if (asCompany) {
+      const speaking = canManageTownHall(facts);
+      if (!speaking.allowed) return { success: false, error: speaking.message };
+    }
+
+    /* The stored size, from the provider. If the lookup itself fails the
+       client's figure stands in — refusing every document while the
+       Admin API is busy would be worse than counting one on trust. */
+    let size = bytes;
+    try {
+      const stored = await cloudinary.api.resource(publicId, {
+        resource_type: "raw",
+        type: "authenticated",
+      });
+      if (typeof stored?.bytes === "number") size = stored.bytes;
+    } catch (err: unknown) {
+      const status = (err as { error?: { http_code?: number } })?.error?.http_code;
+      if (status === 404) return { success: false, error: "That file did not finish uploading." };
+      console.warn("[MessageAction] Could not read back an upload's size:", err);
+    }
+    if (size > HARD_MAX_FILE_BYTES) {
+      void cloudinary.uploader
+        .destroy(publicId, { resource_type: "raw", type: "authenticated" })
+        .catch(() => undefined);
+    }
+
+    const attachment: FileAttachment = {
+      kind: "file",
+      name,
+      size,
+      provider: "cloudinary",
+      providerId: publicId,
+    };
+
+    const maxUploads = chatImageAllowance(await resolveChatImageLimit(caller.orgId));
+    const orgRef = adminDb.collection("organizations").doc(caller.orgId);
+    const messageRef = conversationRef.collection(MESSAGES).doc();
+    const preview = text ? messagePreview(text) : attachmentPreview("file", name);
+
+    const refused = await adminDb.runTransaction(async (tx) => {
+      const orgSnap = await tx.get(orgRef);
+      const usage = readChatImageUsage(orgSnap.data());
+
+      const admission = admitChatFile({
+        name,
+        size,
+        usedUploads: usage.images,
+        maxUploads,
+        usedBytes: usage.bytes,
+      });
+      if (!admission.allowed) return admission.error ?? "That file cannot be sent.";
+
+      tx.set(messageRef, {
+        senderId: caller.uid,
+        text,
+        attachment,
+        createdAt: AdminTimestamp.now(),
+        asCompany,
+        replyToId,
+        ...(mentions.length ? { mentions } : {}),
+        editedAt: null,
+        deletedAt: null,
+      });
+      tx.update(conversationRef, {
+        lastMessageAt: AdminTimestamp.now(),
+        lastMessagePreview: preview,
+        lastMessageBy: caller.uid,
+        lastMessageAsCompany: asCompany,
+      });
+      tx.set(orgRef, { chatImageUsage: applyChatImageDelta(usage, size) }, { merge: true });
+      return null;
+    });
+
+    if (refused) return { success: false, error: refused };
+    after(async () => {
+      const named = await deliverMentions(conversationRef, conversation, caller, mentions, preview);
+      await pushNewMessage(conversationId, conversation, caller, preview, named);
+    });
+
+    return { success: true, conversationId };
+  } catch (err) {
+    console.error("[MessageAction] Failed to send file:", err);
+    return { success: false, error: "Could not send that file." };
+  }
+}
+
+/**
+ * A short-lived download link for a document in a thread.
+ *
+ * The read check is the whole access control on the file: the asset is
+ * `authenticated`, so without this signature Cloudinary serves nothing.
+ * Asked per click and never cached, so somebody moved out of a team
+ * cannot keep opening the channel's documents from an old tab.
+ */
+export async function getChatFileUrlAction(
+  input: unknown
+): Promise<{ success: true; url: string } | { success: false; error: string }> {
+  try {
+    const parsed = messageRefSchema.safeParse(input);
+    if (!parsed.success) return { success: false, error: "Invalid file." };
+    const { conversationId, messageId } = parsed.data;
+
+    const caller = await requireCaller();
+    if (!caller.ok) return { success: false, error: caller.error };
+
+    const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
+    const [conversationSnap, messageSnap] = await Promise.all([
+      conversationRef.get(),
+      conversationRef.collection(MESSAGES).doc(messageId).get(),
+    ]);
+    /* One answer for "no such file" and "not yours to open", so the
+       action cannot be used to learn which threads hold documents. */
+    const notFound = { success: false as const, error: "That file is not available." };
+    if (!conversationSnap.exists || !messageSnap.exists) return notFound;
+
+    const decision = canReadConversation(
+      conversationFacts(conversationSnap.data() as ConversationDocFacts, caller)
+    );
+    if (!decision.allowed) return notFound;
+
+    const attachment = messageSnap.data()?.attachment;
+    if (attachment?.kind !== "file" || typeof attachment.providerId !== "string") return notFound;
+    if (messageSnap.data()?.deletedAt) return notFound;
+
+    const url = cloudinary.utils.private_download_url(attachment.providerId, "", {
+      resource_type: "raw",
+      type: "authenticated",
+      attachment: true,
+      expires_at: Math.round(Date.now() / 1000) + CHAT_FILE_LINK_SECONDS,
+    });
+    return { success: true, url };
+  } catch (err) {
+    console.error("[MessageAction] Failed to mint file link:", err);
+    return { success: false, error: "Could not open that file." };
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Telling the others                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -809,7 +997,7 @@ export async function notifyMessageAction(input: unknown): Promise<void> {
     const text = typeof message.text === "string" ? message.text : "";
     const preview = text
       ? messagePreview(text)
-      : attachmentPreview(message.attachment?.kind ?? "gif");
+      : attachmentPreview(message.attachment?.kind ?? "gif", message.attachment?.name);
 
     const named = await deliverMentions(
       conversationRef,

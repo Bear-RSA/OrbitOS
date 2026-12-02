@@ -272,7 +272,7 @@ export interface Conversation {
  * means one `hasOnly` in the rules and one structural check in
  * `lib/messages/attachment`.
  */
-export type MessageAttachment = GiphyAttachment | ImageAttachment;
+export type MessageAttachment = GiphyAttachment | ImageAttachment | FileAttachment;
 
 /** A GIF or sticker picked from the catalogue. Written by the client. */
 export interface GiphyAttachment {
@@ -315,6 +315,30 @@ export interface ImageAttachment {
   alt: string;
   provider: "cloudinary";
   /** Cloudinary's `public_id`, under `chat/{orgId}/{conversationId}/`. */
+  providerId: string;
+}
+
+/**
+ * A document — a PDF, a spreadsheet, a deck — sent into a thread.
+ *
+ * Unlike a picture it carries NO url. It is stored on Cloudinary as
+ * `authenticated`, which refuses any request this server did not sign,
+ * and each download is minted by `getChatFileUrlAction` after checking
+ * the person may read the thread. A url stored here would be a key to
+ * the document that outlived anyone's access to the conversation.
+ *
+ * Written ONLY by `sendFileMessageAction`, for the reason an
+ * `ImageAttachment` is: the rules refuse every client-written kind but
+ * a GIF or a sticker.
+ */
+export interface FileAttachment {
+  kind: "file";
+  /** As the sender's computer named it, cleaned — see `cleanFileName`. */
+  name: string;
+  /** Bytes, as Cloudinary reported them. */
+  size: number;
+  provider: "cloudinary";
+  /** Cloudinary's `public_id`, under `chatfiles/{orgId}/{conversationId}/`. */
   providerId: string;
 }
 
