@@ -701,8 +701,40 @@ service cloud.firestore {
           'lastActivity',
           'operationalStatus',
           'manualOverride',
-          'preferences'
+          'preferences',
+          'inCallAt',
+          'statusMessage'
         ]);
+      }
+
+      /* The statuses a person may pick — mirrored by `ChosenStatus` in
+         `lib/members/presence`. Anything else would draw as "available"
+         everywhere and mean nothing. */
+      function statusIsSound() {
+        return !editedKeys().hasAny(['operationalStatus']) ||
+          request.resource.data.operationalStatus in
+            ['available', 'focused', 'busy', 'dnd', 'away', 'offline'];
+      }
+
+      /* "In a call" is stamped with the server's clock or cleared — a
+         client clock could put somebody in a call for a week. */
+      function inCallIsSound() {
+        return !editedKeys().hasAny(['inCallAt']) ||
+          request.resource.data.inCallAt == null ||
+          request.resource.data.inCallAt == request.time;
+      }
+
+      /* A short line, an expiry or none, and an out-of-office flag. */
+      function statusMessageIsSound() {
+        return !editedKeys().hasAny(['statusMessage']) ||
+          request.resource.data.statusMessage == null ||
+          (request.resource.data.statusMessage is map &&
+           request.resource.data.statusMessage.keys().hasOnly(['text', 'expiresAt', 'outOfOffice']) &&
+           request.resource.data.statusMessage.text is string &&
+           request.resource.data.statusMessage.text.size() <= 140 &&
+           (request.resource.data.statusMessage.get('expiresAt', null) == null ||
+            request.resource.data.statusMessage.expiresAt is timestamp) &&
+           request.resource.data.statusMessage.get('outOfOffice', false) is bool);
       }
 
       /* Workspace genesis — the one legitimate client-side org binding.
@@ -732,7 +764,10 @@ service cloud.firestore {
 
       allow update: if isSignedIn()
         && request.auth.uid == userId
-        && (isProfileEdit() || isWorkspaceGenesis());
+        && (isProfileEdit() || isWorkspaceGenesis())
+        && statusIsSound()
+        && inCallIsSound()
+        && statusMessageIsSound();
     }
 
     match /organizations/{orgId} {

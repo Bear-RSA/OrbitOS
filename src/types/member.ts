@@ -10,10 +10,18 @@ export interface Member {
   roleDescriptor?: string;
   /** See `types/department`. Absent or null means unassigned. */
   departmentId?: string | null;
-  operationalStatus?: "available" | "focused" | "offline";
+  operationalStatus?: "available" | "focused" | "busy" | "dnd" | "away" | "offline";
   /** Set when the person chose their status in Settings rather than "auto". */
   manualOverride?: boolean;
   lastActivity?: Timestamp;
+  /** When they joined the call they are in now, or null. See `lib/members/presence`. */
+  inCallAt?: Timestamp | null;
+  /** A line about where they are, with an optional expiry. See `statusMessageOf`. */
+  statusMessage?: {
+    text: string;
+    expiresAt: Timestamp | null;
+    outOfOffice?: boolean;
+  } | null;
   photoURL?: string | null;
   photoPublicId?: string | null;
   /** The wide image across the top of their profile card. None shows their department's colour. */

@@ -102,7 +102,12 @@ import {
 import { groupCallLive } from "@/lib/calls/access";
 import { TASK_STATUS_LABEL, isValidTaskRef } from "@/lib/messages/task-ref";
 import { clearedBeforeMs, conversationTitle } from "@/lib/messages/summary";
-import { presenceLine, presenceOfMember, presenceTone } from "@/lib/members/presence";
+import {
+  presenceLine,
+  presenceOfMember,
+  presenceTone,
+  statusMessageOf,
+} from "@/lib/members/presence";
 import { useNow } from "@/hooks/use-now";
 import { useTyping } from "@/hooks/use-typing";
 import { typingLine } from "@/lib/messages/typing";
@@ -966,8 +971,16 @@ export function MessageThread({
   const partnerLine = partner ? presenceLine(partner, now) : null;
   const headerBanner = conversation?.type === "dm" ? (partner?.bannerURL ?? null) : null;
   const headerShade = conversation?.type === "dm" && partnerUid ? (shades?.get(partnerUid) ?? null) : null;
+  /* Their status message leads when they have left one — "Out of office
+     until Monday" is the line that changes what you write next. */
+  const partnerNote = partner ? statusMessageOf(partner, now) : null;
+  const partnerNoteLine = partnerNote
+    ? [partnerNote.outOfOffice ? "Out of office" : null, partnerNote.text || null]
+        .filter(Boolean)
+        .join(" · ")
+    : null;
   const headerSubtitle = partnerLine
-    ? [partnerLine, subtitle].filter(Boolean).join(" · ")
+    ? [partnerLine, partnerNoteLine ?? subtitle].filter(Boolean).join(" · ")
     : subtitle;
 
   /* The dot informs; it does not decide. Presence here is a heartbeat

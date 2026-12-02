@@ -8,6 +8,7 @@ import { usePreferences } from "@/hooks/use-preferences";
 import { preloadCallClient } from "@/lib/calls/preload";
 import { installAudioPrimer } from "@/lib/audio/context";
 import { startIncomingRing } from "@/lib/calls/ringtone";
+import { wantsQuiet } from "@/lib/members/presence";
 import {
   notificationAccess,
   shouldNotify,
@@ -127,10 +128,14 @@ export function IncomingCall() {
   /* Ring. Keyed on the id rather than the document, because a snapshot
      that changes nothing we care about would otherwise restart the
      ringtone from the top on every write. */
+  /* Do not disturb rings silently: the card still appears, because a
+     call nobody sees is a call that never happened, but it makes no
+     sound. */
+  const quiet = user ? wantsQuiet(user) : false;
   useEffect(() => {
-    if (!ringingId || inRoom || !preferences.callSounds) return;
+    if (!ringingId || inRoom || !preferences.callSounds || quiet) return;
     return startIncomingRing();
-  }, [ringingId, inRoom, preferences.callSounds]);
+  }, [ringingId, inRoom, preferences.callSounds, quiet]);
 
   /* The same shape as the ringtone above, deliberately, and owned by an
      effect for the identical reason: answering, declining, the ring

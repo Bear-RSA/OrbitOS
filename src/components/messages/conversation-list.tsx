@@ -9,7 +9,12 @@ import {
   conversationTitle,
   conversationUnread,
 } from "@/lib/messages/summary";
-import { presenceLine, presenceOfMember, presenceTone } from "@/lib/members/presence";
+import {
+  presenceLine,
+  presenceOfMember,
+  presenceTone,
+  statusMessageOf,
+} from "@/lib/members/presence";
 import { groupCallLive } from "@/lib/calls/access";
 import { useNow } from "@/hooks/use-now";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -460,10 +465,10 @@ export function ConversationList({
                 <ConversationRow
                   key={member.id}
                   title={member.name}
-                  preview={
-                    member.roleDescriptor ||
-                    RANK_LABEL[rankOf(member)]
-                  }
+                  /* What they said about where they are beats their
+                     job title — it is the thing that changes whether
+                     you message them now. */
+                  preview={statusPreview(member, now) ?? (member.roleDescriptor || RANK_LABEL[rankOf(member)])}
                   selected={false}
                   unread={false}
                   busy={opening === member.id}
@@ -512,6 +517,14 @@ export function ConversationList({
       )}
     </GlassSurface>
   );
+}
+
+/** A person's status message for a one-line preview, or null. */
+function statusPreview(member: Member, now: number): string | null {
+  const note = statusMessageOf(member, now);
+  if (!note) return null;
+  if (note.outOfOffice) return note.text ? `Out of office · ${note.text}` : "Out of office";
+  return note.text;
 }
 
 const SEARCH_LABEL: Record<ConversationTab, string> = {

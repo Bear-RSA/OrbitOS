@@ -1,6 +1,7 @@
 import { Timestamp } from "firebase/firestore";
 import { UserPreferences } from "./preferences";
 import type { StoredRole } from "@/lib/members/rank";
+import type { Member } from "./member";
 
 export interface User {
   id: string;
@@ -10,6 +11,12 @@ export interface User {
   role: StoredRole;
   /** See `Member.departmentId`. Absent or null means unassigned. */
   departmentId?: string | null;
+  /* Presence, as `Member` carries it — see `lib/members/presence`. */
+  operationalStatus?: Member["operationalStatus"];
+  manualOverride?: boolean;
+  lastActivity?: Timestamp;
+  inCallAt?: Timestamp | null;
+  statusMessage?: Member["statusMessage"];
   photoURL?: string | null;
   photoPublicId?: string | null;
   /** See `Member.bannerURL`. */
