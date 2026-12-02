@@ -7,7 +7,7 @@ import { InteractiveCard } from "@/components/ui/interactive-card";
 import { DepartmentGlass, DepartmentIcon, departmentShade } from "@/components/ui/department-glass";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { tintOf, type DepartmentTint } from "@/lib/members/department-tint";
-import { cardWires, layOutChart, type LaidOutCard } from "@/lib/members/chart-layout";
+import { cardWires, layOutChart, treePositions, type LaidOutCard } from "@/lib/members/chart-layout";
 import { descendantsOf } from "@/lib/members/org-chart";
 import { memberDisplayName } from "@/lib/members/profile";
 import { RANK_LABEL, rankOf, type Rank } from "@/lib/members/rank";
@@ -63,14 +63,6 @@ export function OrgChartMirror({
   const cards = useMemo(() => layOutChart(chart), [chart]);
   const wires = useMemo(() => cardWires(chart.parents, new Set(cards.map((c) => c.id))), [chart.parents, cards]);
 
-  // Shift everything so the top-left card sits at the padding.
-  const minX = Math.min(0, ...cards.map((c) => c.position.x));
-  const minY = Math.min(0, ...cards.map((c) => c.position.y));
-  const at = (card: LaidOutCard<unknown, unknown>) => ({
-    x: card.position.x - minX + PAD,
-    y: card.position.y - minY + PAD,
-  });
-
   /* ---- Measuring ---- */
   const [heights, setHeights] = useState<Record<string, number>>({});
   const nodes = useRef(new Map<string, HTMLDivElement>());
@@ -95,6 +87,37 @@ export function OrgChartMirror({
   }, [cards]);
 
   const heightOf = (id: string) => heights[id] ?? GUESS_HEIGHT;
+
+  /* A chart nobody has arranged yet is drawn as a tidy tree rather than
+     in the canvas's row-by-rank starting places — see `treePositions`.
+     Once Internal Management has placed any card, their arrangement is
+     the chart, exactly as before. */
+  const arranged = Object.keys(chart.positions).length > 0;
+  const tree = useMemo(
+    () =>
+      arranged
+        ? null
+        : treePositions(
+            cards.map((c) => ({
+              id: c.id,
+              width: c.width,
+              kind: c.kind,
+              name: c.kind === "DEPARTMENT" ? c.department.name : c.person.name,
+            })),
+            chart.parents,
+            (id) => heights[id] ?? GUESS_HEIGHT
+          ),
+    [arranged, cards, chart.parents, heights]
+  );
+  const positionOf = (card: LaidOutCard<unknown, unknown>) => tree?.[card.id] ?? card.position;
+
+  // Shift everything so the top-left card sits at the padding.
+  const minX = Math.min(0, ...cards.map((c) => positionOf(c).x));
+  const minY = Math.min(0, ...cards.map((c) => positionOf(c).y));
+  const at = (card: LaidOutCard<unknown, unknown>) => ({
+    x: positionOf(card).x - minX + PAD,
+    y: positionOf(card).y - minY + PAD,
+  });
   const byId = new Map(cards.map((c) => [c.id, c]));
   const contentWidth = Math.max(0, ...cards.map((c) => at(c).x + c.width)) + PAD;
   const contentHeight = Math.max(0, ...cards.map((c) => at(c).y + heightOf(c.id))) + PAD;
