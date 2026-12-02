@@ -64,6 +64,8 @@ export interface ChartDepartment {
   description: string | null;
   /** A Lucide icon name, or null for the default mark. */
   icon: string | null;
+  /** The member who leads it, or null. */
+  leadId: string | null;
 }
 
 export interface OrgChart {
@@ -106,6 +108,7 @@ async function loadChart(orgId: string): Promise<Loaded> {
         tint: tintOf({ id: doc.id, tint: data.tint }),
         description: normaliseDepartmentDescription(data.description),
         icon: isIconName(data.icon) ? data.icon : null,
+        leadId: typeof data.leadId === "string" ? data.leadId : null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));

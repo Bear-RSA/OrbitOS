@@ -12,6 +12,8 @@ import {
   canManageTownHall,
   canOpenDm,
   canPostToConversation,
+  conversationFacts,
+  type ConversationDocFacts,
 } from "@/lib/messages/access";
 import { attachmentPreview } from "@/lib/messages/attachment";
 import {
@@ -69,7 +71,14 @@ export type ConversationResult =
 
 /** Same shape as the guard in `actions/calls`, with an explicit discriminant. */
 type Caller =
-  | { ok: true; uid: string; orgId: string; name: string; role: string }
+  | {
+      ok: true;
+      uid: string;
+      orgId: string;
+      name: string;
+      role: string;
+      departmentId: string | null;
+    }
   | { ok: false; error: string };
 
 async function requireCaller(): Promise<Caller> {
@@ -92,6 +101,7 @@ async function requireCaller(): Promise<Caller> {
     orgId: data.orgId as string,
     name: (data.name as string) || "Operative",
     role: (data.role as string) || "MEMBER",
+    departmentId: typeof data.departmentId === "string" ? data.departmentId : null,
   };
 }
 
@@ -401,14 +411,9 @@ export async function forwardTaskAction(input: unknown): Promise<ConversationRes
 
     /* The same decision the composer's disabled state asks, so a thread
        you cannot type in is not a thread you can forward into either. */
-    const decision = canPostToConversation({
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: caller.uid,
-      viewerOrgId: caller.orgId,
-      viewerRole: caller.role,
-    });
+    const decision = canPostToConversation(
+      conversationFacts(conversation as ConversationDocFacts, caller)
+    );
     if (!decision.allowed) return { success: false, error: decision.message };
 
     const assigneeUids = Array.isArray(task.assignedTo) ? (task.assignedTo as string[]) : [];
@@ -532,14 +537,7 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
     }
     const conversation = conversationSnap.data()!;
 
-    const facts = {
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: caller.uid,
-      viewerOrgId: caller.orgId,
-      viewerRole: caller.role,
-    };
+    const facts = conversationFacts(conversation as ConversationDocFacts, caller);
     const decision = canPostToConversation(facts);
     if (!decision.allowed) return { success: false, error: decision.message };
 

@@ -8,11 +8,16 @@ import { useCall } from "@/contexts/call-context";
 import { subscribeToMembersByOrg } from "@/lib/queries/members";
 import {
   clearConversation,
+  subscribeToChannels,
   subscribeToConversation,
   subscribeToConversations,
 } from "@/lib/queries/messages";
 import { townHallConversationId } from "@/lib/messages/conversation-id";
 import { getOrCreateDmAction, getOrCreateTownHallAction } from "@/app/actions/messages";
+import { ensureTeamChannelsAction } from "@/app/actions/channels";
+import { ChannelDialog, type ChannelTeam } from "@/components/messages/channel-dialog";
+import { groupChannelsByTeam } from "@/lib/messages/teams";
+import { canManageChannel, conversationFacts, isOverseerRole } from "@/lib/messages/access";
 import { MessageThread } from "@/components/messages/message-thread";
 import { CreateGroupDialog } from "@/components/messages/create-group-dialog";
 import { MemberProfile } from "@/components/members/member-profile";
@@ -101,6 +106,12 @@ function MessagesScreen() {
      at a time is enforced there too: see `contexts/call-context`. */
   const { callPerson, joinGroupCall } = useCall();
   const [error, setError] = useState<string | null>(null);
+  const [channels, setChannels] = useState<Conversation[]>([]);
+  const [channelDialog, setChannelDialog] = useState<
+    | { kind: "create"; teams: ChannelTeam[]; defaultTeamId: string | null }
+    | { kind: "edit"; channel: Conversation; teamName: string }
+    | null
+  >(null);
 
   useEffect(() => {
     if (authLoading) return;
@@ -170,6 +181,43 @@ function MessagesScreen() {
     if (!uid || !orgId) return;
     return subscribeToConversations(uid, orgId, setThreads);
   }, [uid, orgId]);
+
+  /* Team channels. Their own listener, because a channel carries no
+     participant list — the query names the team instead, in the shape
+     the read rule is proven against (see `subscribeToChannels`). */
+  const viewerRole = user?.role ?? null;
+  const viewerDepartmentId = user?.departmentId ?? null;
+  const overseer = isOverseerRole(viewerRole);
+
+  useEffect(() => {
+    if (!orgId) return;
+    if (overseer) return subscribeToChannels(orgId, { all: true }, setChannels);
+    if (viewerDepartmentId) {
+      return subscribeToChannels(orgId, { departmentId: viewerDepartmentId }, setChannels);
+    }
+    setChannels([]);
+  }, [orgId, overseer, viewerDepartmentId]);
+
+  /* Each team's General, materialized on first touch like Town Hall.
+     Re-run when the viewer moves team, since that is a new team to open. */
+  useEffect(() => {
+    if (!orgId || (!overseer && !viewerDepartmentId)) return;
+    void ensureTeamChannelsAction().then((result) => {
+      if (!result.success) console.error("[Messages] Team channels:", result.error);
+    });
+  }, [orgId, overseer, viewerDepartmentId]);
+
+  const teams = useMemo(
+    () =>
+      uid && chart
+        ? groupChannelsByTeam(channels, chart.departments, {
+            uid,
+            role: viewerRole,
+            departmentId: viewerDepartmentId,
+          })
+        : [],
+    [uid, chart, channels, viewerRole, viewerDepartmentId]
+  );
 
   /* `?c=` lets the notification panel hand you the thread it was telling
      you about, rather than dropping you at Town Hall to go find it. An
@@ -274,6 +322,15 @@ function MessagesScreen() {
   const subtitleFor = (conversation: Conversation | null): string | undefined => {
     if (!conversation) return undefined;
     if (conversation.type === "townhall") return "Announcements — owners post, everyone reads";
+    if (conversation.type === "channel") {
+      const team = chart?.departments.find((d) => d.id === conversation.departmentId);
+      return [
+        team?.name ?? "Team channel",
+        conversation.archivedAt ? "Archived" : conversation.description,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
     if (conversation.type === "group") return participantSummary(conversation);
 
     const partnerUid = conversation.participantIds?.find((id) => id !== user.id);
@@ -305,6 +362,15 @@ function MessagesScreen() {
           onOpenProfile={setProfileUid}
           onCreateGroup={() => setCreateGroupOpen(true)}
           onClearConversation={setClearingId}
+          teams={teams}
+          teamsReady={chart !== null}
+          onCreateChannel={(departmentId) =>
+            setChannelDialog({
+              kind: "create",
+              teams: teams.map((g) => ({ id: g.team.id, name: g.team.name })),
+              defaultTeamId: departmentId ?? teams[0]?.team.id ?? null,
+            })
+          }
         />
 
         <div
@@ -327,8 +393,33 @@ function MessagesScreen() {
                 name: user.name,
                 orgId: user.orgId,
                 role: user.role,
+                departmentId: user.departmentId ?? null,
                 photoURL: user.photoURL,
               }}
+              onEditChannel={
+                active?.type === "channel" &&
+                canManageChannel({
+                  ...conversationFacts(active, {
+                    uid: user.id,
+                    orgId: user.orgId,
+                    role: user.role,
+                    departmentId: user.departmentId ?? null,
+                  }),
+                  createdBy: active.createdBy,
+                  departmentLeadId:
+                    chart?.departments.find((d) => d.id === active.departmentId)?.leadId ?? null,
+                  isDefaultChannel: active.isDefaultChannel === true,
+                }).allowed
+                  ? () =>
+                      setChannelDialog({
+                        kind: "edit",
+                        channel: active,
+                        teamName:
+                          chart?.departments.find((d) => d.id === active.departmentId)?.name ??
+                          "this team",
+                      })
+                  : undefined
+              }
               members={members}
               shades={shades}
               /* Only for the beat before the document arrives. Naming
@@ -386,6 +477,15 @@ function MessagesScreen() {
         variant="destructive"
         loading={clearBusy}
         onConfirm={() => void confirmClear()}
+      />
+
+      <ChannelDialog
+        mode={channelDialog}
+        onClose={() => setChannelDialog(null)}
+        onCreated={(conversationId) => {
+          openConversation(conversationId);
+          setTab("teams");
+        }}
       />
 
       <CreateGroupDialog

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Eraser, Plus, Search, Users, X } from "lucide-react";
+import { ChevronRight, Eraser, Hash, Plus, Search, Users, X } from "lucide-react";
 import { TownHallAvatar } from "@/components/messages/town-hall-avatar";
 import {
   conversationCleared,
@@ -16,7 +16,8 @@ import { useMemberRank } from "@/hooks/use-member-rank";
 import { RANK_LABEL, type Rank } from "@/lib/members/rank";
 import { cn } from "@/lib/utils/classnames";
 import { GlassSurface } from "@/components/ui/glass-surface";
-import { departmentShade } from "@/components/ui/department-glass";
+import { DepartmentIcon, departmentShade, tintStyle } from "@/components/ui/department-glass";
+import type { TeamChannels } from "@/lib/messages/teams";
 import type { DepartmentTint } from "@/lib/members/department-tint";
 import { TOWN_HALL_NAME, type Conversation } from "@/types/message";
 import type { Member } from "@/types/member";
@@ -41,7 +42,15 @@ import type { Member } from "@/types/member";
 /*  search box is the one exception, and it is nobody else's business. */
 /* ------------------------------------------------------------------ */
 
-export type ConversationTab = "chats" | "people";
+export type ConversationTab = "chats" | "teams" | "people";
+
+/** A team as the Teams tab draws it: a department, with its colour and mark. */
+export interface RailTeam {
+  id: string;
+  name: string;
+  tint: DepartmentTint;
+  icon: string | null;
+}
 
 interface ConversationListProps {
   viewerUid: string;
@@ -68,6 +77,12 @@ interface ConversationListProps {
   onCreateGroup: () => void;
   /** Clears a thread from THIS person's rail. Never deletes anything. */
   onClearConversation: (conversationId: string) => void;
+  /** The teams this person can see, each with its channels. */
+  teams: TeamChannels<RailTeam>[];
+  /** Opens the new-channel dialog, aimed at one team or at the first. */
+  onCreateChannel: (departmentId: string | null) => void;
+  /** False until the teams are known, so nobody is told they have none. */
+  teamsReady: boolean;
   /** Visibility per breakpoint is the page's call — see `/messages`. */
   className?: string;
 }
@@ -89,9 +104,15 @@ export function ConversationList({
   onOpenProfile,
   onCreateGroup,
   onClearConversation,
+  teams,
+  onCreateChannel,
+  teamsReady,
   className,
 }: ConversationListProps) {
   const [search, setSearch] = useState("");
+  /* Which teams have their archived channels showing. Nobody else's
+     business, like the search box. */
+  const [showArchived, setShowArchived] = useState<ReadonlySet<string>>(new Set());
 
   /* Presence expires on its own, so it needs a clock rather than a
      re-render from somewhere else. */
@@ -144,10 +165,34 @@ export function ConversationList({
     ? people.filter((m) => m.name.toLowerCase().includes(needle))
     : people;
 
+  /* A team matches by its own name (all its channels show) or by the
+     names of the channels in it. */
+  const visibleTeams = needle
+    ? teams
+        .map((group) =>
+          group.team.name.toLowerCase().includes(needle)
+            ? group
+            : {
+                ...group,
+                channels: group.channels.filter((c) =>
+                  (c.name ?? "").toLowerCase().includes(needle)
+                ),
+                archived: group.archived.filter((c) =>
+                  (c.name ?? "").toLowerCase().includes(needle)
+                ),
+              }
+        )
+        .filter((group) => group.channels.length > 0 || group.archived.length > 0)
+    : teams;
+
+  const teamsUnread = teams.some((group) => group.unread);
+
   const nothingFound =
     tab === "chats"
       ? !townHallVisible && dms.length === 0 && groups.length === 0
-      : visiblePeople.length === 0;
+      : tab === "teams"
+        ? needle !== "" && visibleTeams.length === 0
+        : visiblePeople.length === 0;
 
   return (
     <GlassSurface
@@ -166,20 +211,29 @@ export function ConversationList({
         aria-label="Conversations and people"
         className="flex shrink-0 gap-1 p-2"
       >
-        {(["chats", "people"] as ConversationTab[]).map((name) => (
+        {(["chats", "teams", "people"] as ConversationTab[]).map((name) => (
           <button
             key={name}
             role="tab"
             aria-selected={tab === name}
             onClick={() => onTabChange(name)}
             className={cn(
-              "flex-1 rounded-lg py-2 text-[12px] transition-all duration-200",
+              "relative flex-1 rounded-lg py-2 text-[12px] transition-all duration-200",
               tab === name
                 ? "bg-surface-control text-ink shadow-card ring-1 ring-line/[0.06]"
                 : "text-ink-dim hover:bg-surface-card hover:text-ink-muted"
             )}
           >
             {name}
+            {/* Channels stay out of the header's message badge — a team's
+                chatter is not addressed to you — so this dot is how an
+                unread channel gets noticed from another tab. */}
+            {name === "teams" && teamsUnread && tab !== "teams" && (
+              <span
+                aria-label="Unread channels"
+                className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-orbit-red"
+              />
+            )}
           </button>
         ))}
       </div>
@@ -191,8 +245,8 @@ export function ConversationList({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={tab === "chats" ? "Search chats" : "Search people"}
-            aria-label={tab === "chats" ? "Search chats" : "Search people"}
+            placeholder={SEARCH_LABEL[tab]}
+            aria-label={SEARCH_LABEL[tab]}
             className="min-w-0 flex-1 bg-transparent text-[12px] text-ink placeholder:text-ink-dim focus-visible:outline-none"
           />
           {search && (
@@ -216,7 +270,104 @@ export function ConversationList({
           </p>
         )}
 
-        {tab === "chats" ? (
+        {tab === "teams" ? (
+          !teamsReady ? (
+            <p className="px-2.5 py-10 text-center text-[12px] text-ink-dim">Loading teams…</p>
+          ) : teams.length === 0 ? (
+            <p className="px-2.5 py-10 text-center text-[12px] leading-relaxed text-ink-dim">
+              You&apos;re not in a team yet. Teams are the workspace&apos;s departments —
+              once you&apos;re filed in one, its channels show up here.
+            </p>
+          ) : (
+            visibleTeams.map((group) => {
+              const archivedOpen = showArchived.has(group.team.id) || needle !== "";
+              return (
+                <section
+                  key={group.team.id}
+                  style={tintStyle(group.team.tint)}
+                  className="mb-2 mt-2 first:mt-0"
+                >
+                  <div className="flex items-center gap-2.5 px-2.5 pb-1.5 pt-1">
+                    <DepartmentIcon icon={group.team.icon} className="h-6 w-6 rounded-[8px]" />
+                    <h3 className="min-w-0 flex-1 truncate text-[12px] font-medium text-ink-muted">
+                      {group.team.name}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => onCreateChannel(group.team.id)}
+                      title={`New channel in ${group.team.name}`}
+                      aria-label={`New channel in ${group.team.name}`}
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                    >
+                      <Plus className="h-3 w-3" aria-hidden />
+                    </button>
+                  </div>
+
+                  <ul className="flex flex-col gap-0.5">
+                    {group.channels.length === 0 && (
+                      <li className="px-2.5 py-1.5 text-[12px] text-ink-dim">No channels yet</li>
+                    )}
+                    {group.channels.map((channel) => (
+                      <ConversationRow
+                        key={channel.id}
+                        title={channel.name ?? "Channel"}
+                        preview={
+                          channel.lastMessagePreview ??
+                          channel.description ??
+                          "No messages yet"
+                        }
+                        previewStyle={channel.lastMessagePreview ? "text" : "label"}
+                        selected={selectedId === channel.id}
+                        unread={conversationUnread(channel, viewerUid)}
+                        onClick={() => onSelect(channel.id)}
+                        icon={<Hash className="h-3.5 w-3.5 text-[rgb(var(--tint))]" aria-hidden />}
+                      />
+                    ))}
+                  </ul>
+
+                  {group.archived.length > 0 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowArchived((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(group.team.id)) next.delete(group.team.id);
+                            else next.add(group.team.id);
+                            return next;
+                          })
+                        }
+                        aria-expanded={archivedOpen}
+                        className="mt-1 flex items-center gap-1 px-2.5 py-1 text-[11px] text-ink-dim transition-colors hover:text-ink-muted"
+                      >
+                        <ChevronRight
+                          className={cn("h-3 w-3 transition-transform", archivedOpen && "rotate-90")}
+                          aria-hidden
+                        />
+                        {group.archived.length} archived
+                      </button>
+                      {archivedOpen && (
+                        <ul className="flex flex-col gap-0.5 opacity-70">
+                          {group.archived.map((channel) => (
+                            <ConversationRow
+                              key={channel.id}
+                              title={channel.name ?? "Channel"}
+                              preview="Archived"
+                              selected={selectedId === channel.id}
+                              unread={false}
+                              onClick={() => onSelect(channel.id)}
+                              icon={<Hash className="h-3.5 w-3.5 text-ink-faint" aria-hidden />}
+                            />
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  )}
+                </section>
+              );
+            })
+          )
+        ) : tab === "chats" ? (
           <>
             {townHallVisible && townHall !== undefined && (
               <Section label="Pinned">
@@ -323,6 +474,22 @@ export function ConversationList({
         )}
       </div>
 
+      {/* ── New channel ────────────────────────────────────────── */}
+      {tab === "teams" && teams.length > 0 && (
+        <div className="shrink-0 border-t border-line/[0.05] p-2">
+          {/* Anyone in a team may open a channel in it — see
+              `canCreateChannel`. */}
+          <button
+            type="button"
+            onClick={() => onCreateChannel(null)}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-surface-control py-2.5 text-[12px] text-ink-muted ring-1 ring-inset ring-line/[0.06] transition-colors hover:bg-surface-hover hover:text-ink"
+          >
+            <Plus className="h-3 w-3" aria-hidden />
+            New channel
+          </button>
+        </div>
+      )}
+
       {/* ── New group ──────────────────────────────────────────── */}
       {tab === "chats" && (
         <div className="shrink-0 border-t border-line/[0.05] p-2">
@@ -341,6 +508,12 @@ export function ConversationList({
     </GlassSurface>
   );
 }
+
+const SEARCH_LABEL: Record<ConversationTab, string> = {
+  chats: "Search chats",
+  teams: "Search channels",
+  people: "Search people",
+};
 
 /* ------------------------------------------------------------------ */
 

@@ -16,10 +16,23 @@ import type { TaskStatus } from "@/types/task";
 /* ------------------------------------------------------------------ */
 
 /**
- * `dm` and `group` carry a participant list. `townhall` deliberately
- * does not — see `participantIds` below.
+ * `dm` and `group` carry a participant list. `townhall` and `channel`
+ * deliberately do not — see `participantIds` below.
+ *
+ * A `channel` belongs to a team, and a team in OrbitOS is a department.
+ * Like Town Hall, its membership is derived rather than stored: whoever
+ * is filed in the department right now, plus the people who sit above
+ * every department (Owners and Executives). Moving someone between
+ * departments moves them between channels with no second write.
  */
-export type ConversationType = "dm" | "group" | "townhall";
+export type ConversationType = "dm" | "group" | "townhall" | "channel";
+
+/**
+ * The channel every team starts with. One per department, materialized
+ * the first time somebody in it opens Messages, and never archived or
+ * renamed — it is the team's front door.
+ */
+export const GENERAL_CHANNEL_NAME = "General";
 
 /**
  * What the announcements channel is called.
@@ -202,6 +215,26 @@ export interface Conversation {
   photoURL?: string | null;
   /** The Cloudinary asset behind `photoURL`, so a replaced logo can be removed. */
   photoPublicId?: string | null;
+
+  /**
+   * Channels only: the team (department) the channel belongs to. Who may
+   * read it is decided against this and the reader's live user doc —
+   * see `canReadConversation`. Absent on every other type.
+   */
+  departmentId?: string | null;
+
+  /** Channels only: one line on what the channel is for. */
+  description?: string | null;
+
+  /** Channels only: true for the team's General channel. */
+  isDefaultChannel?: boolean;
+
+  /**
+   * Channels only: when it was archived. An archived channel keeps its
+   * history and can still be read, but nobody posts in it and it leaves
+   * the team's list. Absent or null reads as live.
+   */
+  archivedAt?: Timestamp | null;
 
   /** Town Hall only: notices owners have pinned, newest pin first. */
   pinnedMessageIds?: string[];

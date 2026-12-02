@@ -8,6 +8,8 @@ export interface User {
   name: string;
   orgId: string;
   role: StoredRole;
+  /** See `Member.departmentId`. Absent or null means unassigned. */
+  departmentId?: string | null;
   photoURL?: string | null;
   photoPublicId?: string | null;
   /** See `Member.bannerURL`. */

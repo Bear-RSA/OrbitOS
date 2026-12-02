@@ -126,6 +126,52 @@ export function subscribeToConversations(
 }
 
 /**
+ * How many channels the Teams tab holds open. A team holds at most
+ * `MAX_CHANNELS_PER_TEAM` live ones; this bounds an Owner watching every
+ * team at once, archived channels included.
+ */
+export const CHANNEL_PAGE_SIZE = 300;
+
+/**
+ * The team channels this person can see, live.
+ *
+ * A separate query from the rail's, because a channel has no
+ * `participantIds` to match on — its membership is the department. The
+ * shape of the query is what the read rule is proven against, so it
+ * has to say what the rule says:
+ *
+ * - Someone filed in a team asks for `departmentId == theirs`, which is
+ *   the operand `inChannelTeam` checks.
+ * - An Owner or Executive asks for every channel in the org, which
+ *   `isOverseer` proves without looking at the department at all.
+ *
+ * Equality filters only, and the order is decided on the client, so no
+ * composite index is needed.
+ */
+export function subscribeToChannels(
+  orgId: string,
+  scope: { all: true } | { departmentId: string },
+  callback: (channels: Conversation[]) => void
+) {
+  const filters = [
+    where("orgId", "==", orgId),
+    where("type", "==", "channel"),
+    ...("departmentId" in scope ? [where("departmentId", "==", scope.departmentId)] : []),
+  ];
+  const q = query(collection(db, CONVERSATIONS_COLLECTION), ...filters, limitTo(CHANNEL_PAGE_SIZE));
+
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      callback(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }) as Conversation)),
+    (err) => {
+      console.error("[Channels Subscription Error]:", err);
+      callback([]);
+    }
+  );
+}
+
+/**
  * The direct thread between the viewer and one other person, if there
  * is one.
  *

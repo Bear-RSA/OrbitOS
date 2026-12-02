@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   CircleSlash,
   ClipboardList,
+  Hash,
   History,
   ImagePlus,
   Lock,
@@ -17,6 +18,7 @@ import {
   Phone,
   Pin,
   PinOff,
+  Settings2,
   Reply,
   SendHorizonal,
   Smile,
@@ -62,6 +64,7 @@ import {
   canEditMessage,
   canManageTownHall,
   canPostToConversation,
+  conversationFacts,
 } from "@/lib/messages/access";
 import { groupCallLive } from "@/lib/calls/access";
 import { TASK_STATUS_LABEL, isValidTaskRef } from "@/lib/messages/task-ref";
@@ -121,6 +124,8 @@ interface Viewer {
   name: string;
   orgId: string;
   role: string;
+  /** The team they are filed in, which decides the channels they may read. */
+  departmentId?: string | null;
   photoURL?: string | null;
 }
 
@@ -151,6 +156,8 @@ interface MessageThreadProps {
    * the button is hidden.
    */
   onBack?: () => void;
+  /** Channels only, and only for whoever may change this one. */
+  onEditChannel?: () => void;
 }
 
 /** What a quoted message said, flattened to one line. */
@@ -187,6 +194,7 @@ export function MessageThread({
   onCall,
   onGroupCall,
   onBack,
+  onEditChannel,
 }: MessageThreadProps) {
   const [live, setLive] = useState<Message[]>([]);
   const [older, setOlder] = useState<Message[]>([]);
@@ -452,29 +460,22 @@ export function MessageThread({
     );
   }, [conversation, viewer.id]);
 
-  const decision = conversation
-    ? canPostToConversation({
-        type: conversation.type,
-        conversationOrgId: conversation.orgId,
-        participantIds: conversation.participantIds ?? [],
-        viewerUid: viewer.id,
-        viewerOrgId: viewer.orgId,
-        viewerRole: viewer.role,
+  /* One set of facts for every decision in this pane, gathered the way
+     the server gathers them — see `conversationFacts`. */
+  const baseFacts = conversation
+    ? conversationFacts(conversation, {
+        uid: viewer.id,
+        orgId: viewer.orgId,
+        role: viewer.role,
+        departmentId: viewer.departmentId ?? null,
       })
     : null;
 
+  const decision = baseFacts ? canPostToConversation(baseFacts) : null;
+
   const mayPost = decision?.allowed === true;
 
-  const manageTownHall = conversation
-    ? canManageTownHall({
-        type: conversation.type,
-        conversationOrgId: conversation.orgId,
-        participantIds: conversation.participantIds ?? [],
-        viewerUid: viewer.id,
-        viewerOrgId: viewer.orgId,
-        viewerRole: viewer.role,
-      }).allowed
-    : false;
+  const manageTownHall = baseFacts ? canManageTownHall(baseFacts).allowed : false;
   const postAsCompany = manageTownHall && asCompany;
   const companyName = conversation?.name || TOWN_HALL_NAME;
   const companyPhoto = conversation?.photoURL ?? null;
@@ -719,7 +720,11 @@ export function MessageThread({
   const partner = partnerUid ? directory.get(partnerUid) : undefined;
 
   const placeholder =
-    conversation?.type === "townhall" ? "Post a notice…" : `Message ${title}…`;
+    conversation?.type === "townhall"
+      ? "Post a notice…"
+      : conversation?.type === "channel"
+        ? `Post in ${title}…`
+        : `Message ${title}…`;
 
   /* Derived from the heartbeat, not from the stored status — see
      `lib/members/presence`. The same call every other surface makes, so
@@ -886,6 +891,10 @@ export function MessageThread({
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-control shadow-card ring-1 ring-line/[0.06]">
             <Users className="h-4 w-4 text-ink-muted" aria-hidden />
           </span>
+        ) : conversation?.type === "channel" ? (
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface-control shadow-card ring-1 ring-line/[0.06]">
+            <Hash className="h-4 w-4 text-ink-muted" aria-hidden />
+          </span>
         ) : (
           <TownHallAvatar size="lg" photoURL={companyPhoto} name={companyName} className="shadow-card" />
         )}
@@ -975,6 +984,18 @@ export function MessageThread({
               </span>
             )}
           </div>
+        )}
+
+        {onEditChannel && conversation?.type === "channel" && (
+          <button
+            type="button"
+            onClick={onEditChannel}
+            title="Channel settings"
+            aria-label="Channel settings"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-control text-ink-muted ring-1 ring-inset ring-line/[0.06] transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            <Settings2 className="h-3.5 w-3.5" aria-hidden />
+          </button>
         )}
 
         {manageTownHall && conversation && (
@@ -1134,14 +1155,9 @@ export function MessageThread({
                 const trail = folded?.edits.get(message.id);
                 const editing = editingId === message.id;
                 const facts =
-                  conversation && !removed
+                  baseFacts && !removed
                     ? {
-                        type: conversation.type,
-                        conversationOrgId: conversation.orgId,
-                        participantIds: conversation.participantIds ?? [],
-                        viewerUid: viewer.id,
-                        viewerOrgId: viewer.orgId,
-                        viewerRole: viewer.role,
+                        ...baseFacts,
                         senderId: message.senderId,
                         hasTaskRef: isValidTaskRef(message.taskRef),
                         hasText: message.text.trim().length > 0,
@@ -2095,6 +2111,7 @@ function EmptyThread({
   mayPost: boolean;
 }) {
   const isTownHall = type === "townhall";
+  const isChannel = type === "channel";
 
   return (
     <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
@@ -2114,7 +2131,9 @@ function EmptyThread({
             ? mayPost
               ? "Anything posted here reaches everyone in the workspace."
               : "Notices from owners will appear here."
-            : "Say something to get this started."}
+            : isChannel
+              ? "Everyone in the team can read this channel. Say something to get it started."
+              : "Say something to get this started."}
         </p>
       </div>
     </div>

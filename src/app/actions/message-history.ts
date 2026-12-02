@@ -3,7 +3,13 @@
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { requireCaller, type Caller } from "@/lib/auth/caller";
-import { canDeleteMessage, canEditMessage, canReadConversation } from "@/lib/messages/access";
+import {
+  canDeleteMessage,
+  canEditMessage,
+  canReadConversation,
+  conversationFacts,
+  type ConversationDocFacts,
+} from "@/lib/messages/access";
 import { railPreview } from "@/lib/messages/rail-preview";
 import { isInternalManagement } from "@/lib/internal-management/store";
 import {
@@ -45,12 +51,7 @@ function factsFor(
   message: FirebaseFirestore.DocumentData
 ) {
   return {
-    type: conversation.type,
-    conversationOrgId: (conversation.orgId as string) ?? "",
-    participantIds: (conversation.participantIds as string[]) ?? [],
-    viewerUid: caller.uid,
-    viewerOrgId: caller.orgId,
-    viewerRole: caller.role,
+    ...conversationFacts(conversation as ConversationDocFacts, caller),
     senderId: (message.senderId as string) ?? "",
     hasTaskRef: Boolean(message.taskRef),
     hasText: typeof message.text === "string" && message.text.trim().length > 0,
@@ -253,14 +254,9 @@ export async function getMessageHistoryAction(
     if (!conversationSnap.exists) return { success: false, error: "That conversation no longer exists." };
 
     const conversation = conversationSnap.data()!;
-    const decision = canReadConversation({
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: caller.uid,
-      viewerOrgId: caller.orgId,
-      viewerRole: caller.role,
-    });
+    const decision = canReadConversation(
+      conversationFacts(conversation as ConversationDocFacts, caller)
+    );
     if (!decision.allowed) return { success: false, error: decision.message };
 
     const snap = await conversationRef

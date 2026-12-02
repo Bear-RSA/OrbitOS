@@ -4,7 +4,11 @@ import { cloudinary } from "@/lib/cloudinary";
 import { adminDb } from "@/lib/firebase/admin";
 import { getServerSession } from "@/lib/auth/session";
 import { resolveChatImageLimit } from "@/lib/auth/permissions";
-import { canPostToConversation } from "@/lib/messages/access";
+import {
+  canPostToConversation,
+  conversationFacts,
+  type ConversationDocFacts,
+} from "@/lib/messages/access";
 import {
   HARD_MAX_EDGE_PX,
   admitChatImage,
@@ -73,14 +77,14 @@ export async function POST(req: NextRequest) {
     }
     const conversation = conversationSnap.data()!;
 
-    const decision = canPostToConversation({
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: session.uid,
-      viewerOrgId: orgId,
-      viewerRole: (user.role as string) || "MEMBER",
-    });
+    const decision = canPostToConversation(
+      conversationFacts(conversation as ConversationDocFacts, {
+        uid: session.uid,
+        orgId,
+        role: (user.role as string) || "MEMBER",
+        departmentId: typeof user.departmentId === "string" ? user.departmentId : null,
+      })
+    );
     if (!decision.allowed) {
       return NextResponse.json({ error: decision.message }, { status: 403 });
     }

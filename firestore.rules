@@ -53,6 +53,31 @@ service cloud.firestore {
         );
     }
 
+    /* The people above every department: Owners, and Executives, who
+       carry Owner powers. They see every team's channels. Mirrors
+       `isOverseerRole` in `lib/messages/access`. */
+    function isOverseer(orgId) {
+      return isInOrg(orgId) &&
+        (userRole() == 'OWNER' || userRole() == 'owner' || userRole() == 'EXECUTIVE');
+    }
+
+    /* Whether the caller belongs in a team channel: filed in its
+       department on their live user doc, or above every department.
+       Derived, never stored — see `ConversationType` in `types/message`.
+       `get` with a default because a person in no department has no
+       such field, and reading a missing field is an error, not null. */
+    function inChannelTeam(channel) {
+      return isInOrg(channel.orgId) &&
+        (isOverseer(channel.orgId) ||
+         (channel.departmentId is string &&
+          userData().get('departmentId', null) == channel.departmentId));
+    }
+
+    /* A channel stays readable once archived; it is closed to posts. */
+    function channelOpen(channel) {
+      return channel.get('archivedAt', null) == null;
+    }
+
     /* Fields whose values differ between the incoming write and the
        stored document. Unchanged fields are not reported, so a write
        that re-sends an identical value is always permitted. */
@@ -259,10 +284,15 @@ service cloud.firestore {
 
          The permission granted is unchanged: townhall => any member of
          the org; anything else => a participant, in the org. */
+      /* A channel adds a third operand in the same form. The channel
+         rail's query pins `type` and `departmentId` by equality, which is
+         what proves it — and for the dm/group query above, which pins
+         neither, the participant operand still proves the OR alone. */
       function mayRead() {
         return isInOrg(resource.data.orgId)
           && (resource.data.type == 'townhall' ||
-              request.auth.uid in resource.data.participantIds);
+              request.auth.uid in resource.data.participantIds ||
+              (resource.data.type == 'channel' && inChannelTeam(resource.data)));
       }
 
       /* The same split `lib/messages/access` makes: in Town Hall,
@@ -271,8 +301,10 @@ service cloud.firestore {
       function mayPost() {
         return resource.data.type == 'townhall'
           ? isOwner(resource.data.orgId)
-          : (isInOrg(resource.data.orgId) &&
-             request.auth.uid in resource.data.participantIds);
+          : resource.data.type == 'channel'
+            ? (inChannelTeam(resource.data) && channelOpen(resource.data))
+            : (isInOrg(resource.data.orgId) &&
+               request.auth.uid in resource.data.participantIds);
       }
 
       /* `lastReadAt` is one map shared by everyone in the thread, so
@@ -387,12 +419,16 @@ service cloud.firestore {
           return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
         }
 
-        allow read: if isSignedIn() && (
-          conversation().type == 'townhall'
+        function mayReadThread() {
+          return conversation().type == 'townhall'
             ? isInOrg(conversation().orgId)
-            : (isInOrg(conversation().orgId) &&
-               request.auth.uid in conversation().participantIds)
-        );
+            : conversation().type == 'channel'
+              ? inChannelTeam(conversation())
+              : (isInOrg(conversation().orgId) &&
+                 request.auth.uid in conversation().participantIds);
+        }
+
+        allow read: if isSignedIn() && mayReadThread();
 
         /* The client writes this one directly, so this rule is the only
            thing standing between a text field and the collection: it
@@ -508,8 +544,10 @@ service cloud.firestore {
           && (
             conversation().type == 'townhall'
               ? isOwner(conversation().orgId)
-              : (isInOrg(conversation().orgId) &&
-                 request.auth.uid in conversation().participantIds)
+              : conversation().type == 'channel'
+                ? (inChannelTeam(conversation()) && channelOpen(conversation()))
+                : (isInOrg(conversation().orgId) &&
+                   request.auth.uid in conversation().participantIds)
           );
 
         /* No client edits or deletes. Both go through
