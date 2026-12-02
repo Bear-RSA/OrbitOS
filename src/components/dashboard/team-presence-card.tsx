@@ -38,14 +38,22 @@ interface TeamPresenceCardProps {
 const PRESENCE_LABEL: Record<Presence, string> = {
   available: "Available",
   focused: "Heads down",
+  busy: "Busy",
+  dnd: "Do not disturb",
+  away: "Away",
+  "in-call": "In a call",
   offline: "Offline",
 };
 
-/** Present first, then heads-down, then offline; alphabetical within each. */
+/** Reachable first, then busy in some way, then away, then offline; alphabetical within each. */
 const PRESENCE_RANK: Record<Presence, number> = {
   available: 0,
   focused: 1,
-  offline: 2,
+  "in-call": 2,
+  busy: 3,
+  dnd: 4,
+  away: 5,
+  offline: 6,
 };
 
 export function TeamPresenceCard({ members, events, viewerId, clock24h }: TeamPresenceCardProps) {
@@ -63,6 +71,7 @@ export function TeamPresenceCard({ members, events, viewerId, clock24h }: TeamPr
           operationalStatus: member.operationalStatus,
           manualOverride: member.manualOverride,
           lastActivityMs: member.lastActivity?.toMillis() ?? null,
+          inCallMs: member.inCallAt?.toMillis?.() ?? null,
         }),
         meeting: inMeeting[member.id],
       }))

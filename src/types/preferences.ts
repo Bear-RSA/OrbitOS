@@ -11,7 +11,14 @@
  * `syncOperationalStatusAction`, which derives it from workload and
  * heartbeat. Anything else is a manual override the engine leaves alone.
  */
-export type PresenceMode = "auto" | "available" | "focused" | "offline";
+export type PresenceMode =
+  | "auto"
+  | "available"
+  | "focused"
+  | "busy"
+  | "dnd"
+  | "away"
+  | "offline";
 
 /** `system` follows the OS via `prefers-color-scheme`. */
 export type ThemeMode = "system" | "light" | "dark";

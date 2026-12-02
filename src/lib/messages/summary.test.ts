@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  conversationMentionsYou,
   conversationTitle,
   isCleared,
   isUnread,
@@ -115,5 +116,27 @@ describe("unread", () => {
 
   it("is quiet on an empty thread", () => {
     expect(isUnread({ ...facts, lastMessageAtMs: null, lastReadAtMs: null })).toBe(false);
+  });
+});
+
+describe("mentioned since last read", () => {
+  const at = (ms: number) => ({ toMillis: () => ms }) as never;
+
+  it("is true when the mention is newer than the read mark", () => {
+    expect(
+      conversationMentionsYou({ mentionedAt: { me: at(10) }, lastReadAt: { me: at(5) } }, "me")
+    ).toBe(true);
+  });
+
+  it("clears once the reader has read past it", () => {
+    expect(
+      conversationMentionsYou({ mentionedAt: { me: at(10) }, lastReadAt: { me: at(10) } }, "me")
+    ).toBe(false);
+  });
+
+  it("is false for somebody who was never named", () => {
+    expect(conversationMentionsYou({ mentionedAt: { other: at(10) }, lastReadAt: {} }, "me")).toBe(
+      false
+    );
   });
 });

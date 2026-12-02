@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:rules": "npm --prefix tests/firestore-rules install --no-audit --no-fund && npm --prefix tests/firestore-rules test"
   },
   "dependencies": {
     "@daily-co/daily-js": "^0.92.2",

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { EmojiGrid } from "@/components/messages/emoji-picker";
 import { cn } from "@/lib/utils/classnames";
-import type { MessageAttachment } from "@/types/message";
+import type { GiphyAttachment } from "@/types/message";
 
 /* ------------------------------------------------------------------ */
 /*  Media picker                                                       */
@@ -34,7 +34,7 @@ const SEARCH_DEBOUNCE_MS = 350;
 
 interface MediaPickerProps {
   onInsertEmoji: (emoji: string) => void;
-  onSendAttachment: (attachment: MessageAttachment) => void;
+  onSendAttachment: (attachment: GiphyAttachment) => void;
   onClose: () => void;
 }
 
@@ -106,10 +106,10 @@ function MediaGrid({
   onPick,
 }: {
   kind: "gif" | "sticker";
-  onPick: (attachment: MessageAttachment) => void;
+  onPick: (attachment: GiphyAttachment) => void;
 }) {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<MessageAttachment[]>([]);
+  const [results, setResults] = useState<GiphyAttachment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

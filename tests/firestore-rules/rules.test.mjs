@@ -1,0 +1,141 @@
+/* Firestore rules, exercised against the local emulator.
+ *
+ * Run from the repo root with `npm run test:rules` (needs Java). Each
+ * check names who is acting and whether the rules should let them —
+ * the refusals are the point, so a PERMISSION_DENIED in the log is
+ * expected; only the "FAIL:" lines and the final count matter. */
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
+import {
+  doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, orderBy, limit,
+  serverTimestamp, arrayUnion, Timestamp, deleteDoc,
+} from "firebase/firestore";
+
+const RULES = fileURLToPath(new URL("../../firestore.rules", import.meta.url));
+const env = await initializeTestEnvironment({
+  projectId: "demo-orbit",
+  firestore: { rules: readFileSync(RULES, "utf8"), host: "127.0.0.1", port: 8080 },
+});
+
+const ORG = "org1";
+const CH = "chan_design";
+const ARCH = "chan_archived";
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  const u = (id, role, dept) => setDoc(doc(db, "users", id), { orgId: ORG, role, name: id, ...(dept ? { departmentId: dept } : {}) });
+  await u("owner", "OWNER"); await u("exec", "EXECUTIVE"); await u("sarah", "MEMBER", "design");
+  await u("marcus", "MEMBER", "sales"); await u("nodept", "MEMBER"); await u("lead", "TEAM_LEAD", "design");
+  await setDoc(doc(db, "users", "outsider"), { orgId: "org2", role: "OWNER", name: "o" });
+  const base = { orgId: ORG, participantIds: [], participantNames: {}, createdBy: "sarah", lastMessageAt: null, lastMessagePreview: null, lastMessageBy: null, lastReadAt: {} };
+  await setDoc(doc(db, "conversations", CH), { ...base, type: "channel", name: "General", departmentId: "design", isDefaultChannel: true, archivedAt: null });
+  await setDoc(doc(db, "conversations", ARCH), { ...base, type: "channel", name: "Old", departmentId: "design", archivedAt: Timestamp.now() });
+  await setDoc(doc(db, "conversations", "th"), { ...base, type: "townhall", name: "Town Hall" });
+  await setDoc(doc(db, "conversations", "dm1"), { ...base, type: "dm", participantIds: ["marcus", "sarah"] });
+  for (const c of [CH, ARCH, "th", "dm1"]) {
+    await setDoc(doc(db, "conversations", c, "messages", "m1"), { senderId: "sarah", text: "hi", createdAt: Timestamp.now(), attachment: null, editedAt: null, deletedAt: null });
+  }
+});
+
+const as = (uid) => env.authenticatedContext(uid).firestore();
+let pass = 0, fail = 0;
+async function t(name, p, ok) {
+  try { await (ok ? assertSucceeds(p) : assertFails(p)); pass++; }
+  catch (e) { fail++; console.log("FAIL:", name, e.message?.slice(0, 200)); }
+}
+const chQ = (db, dept) => query(collection(db, "conversations"), where("orgId", "==", ORG), where("type", "==", "channel"), ...(dept ? [where("departmentId", "==", dept)] : []), limit(300));
+const msg = (uid, extra = {}) => ({ senderId: uid, text: "hello", createdAt: serverTimestamp(), attachment: null, editedAt: null, deletedAt: null, ...extra });
+const newMsg = (db, c) => doc(collection(db, "conversations", c, "messages"));
+
+// reading channels
+await t("team member reads channel", getDoc(doc(as("sarah"), "conversations", CH)), true);
+await t("other team cannot", getDoc(doc(as("marcus"), "conversations", CH)), false);
+await t("no-dept cannot", getDoc(doc(as("nodept"), "conversations", CH)), false);
+await t("owner reads", getDoc(doc(as("owner"), "conversations", CH)), true);
+await t("exec reads", getDoc(doc(as("exec"), "conversations", CH)), true);
+await t("outsider owner cannot", getDoc(doc(as("outsider"), "conversations", CH)), false);
+await t("member lists own team", getDocs(chQ(as("sarah"), "design")), true);
+await t("member cannot list other team", getDocs(chQ(as("sarah"), "sales")), false);
+await t("member cannot list all", getDocs(chQ(as("sarah"))), false);
+await t("owner lists all", getDocs(chQ(as("owner"))), true);
+await t("exec lists all", getDocs(chQ(as("exec"))), true);
+await t("rail query still works", getDocs(query(collection(as("sarah"), "conversations"), where("orgId", "==", ORG), where("participantIds", "array-contains", "sarah"), orderBy("lastMessageAt", "desc"), limit(50))), true);
+await t("dm still private", getDoc(doc(as("owner"), "conversations", "dm1")), false);
+await t("townhall still readable", getDoc(doc(as("nodept"), "conversations", "th")), true);
+await t("channel messages readable by team", getDocs(collection(as("sarah"), "conversations", CH, "messages")), true);
+await t("channel messages hidden from others", getDocs(collection(as("marcus"), "conversations", CH, "messages")), false);
+await t("client cannot create channel", setDoc(doc(as("owner"), "conversations", "x"), { orgId: ORG, type: "channel", departmentId: "design" }), false);
+
+// posting
+await t("team member posts", setDoc(newMsg(as("sarah"), CH), msg("sarah")), true);
+await t("lead posts", setDoc(newMsg(as("lead"), CH), msg("lead")), true);
+await t("other team cannot post", setDoc(newMsg(as("marcus"), CH), msg("marcus")), false);
+await t("nobody posts in archived", setDoc(newMsg(as("sarah"), ARCH), msg("sarah")), false);
+await t("owner cannot post in archived", setDoc(newMsg(as("owner"), ARCH), msg("owner")), false);
+await t("archived still readable", getDocs(collection(as("sarah"), "conversations", ARCH, "messages")), true);
+await t("rail trio update in channel", updateDoc(doc(as("sarah"), "conversations", CH), { lastMessageAt: serverTimestamp(), lastMessagePreview: "x", lastMessageBy: "sarah" }), true);
+await t("rail trio refused in archived", updateDoc(doc(as("sarah"), "conversations", ARCH), { lastMessageAt: serverTimestamp(), lastMessagePreview: "x", lastMessageBy: "sarah" }), false);
+await t("read receipt in archived ok", updateDoc(doc(as("sarah"), "conversations", ARCH), { "lastReadAt.sarah": serverTimestamp() }), true);
+await t("other team cannot mark read", updateDoc(doc(as("marcus"), "conversations", CH), { "lastReadAt.marcus": serverTimestamp() }), false);
+await t("cannot archive from client", updateDoc(doc(as("owner"), "conversations", CH), { archivedAt: serverTimestamp() }), false);
+
+// mentions
+await t("post with mentions", setDoc(newMsg(as("sarah"), CH), msg("sarah", { mentions: ["lead"] })), true);
+await t("too many mentions", setDoc(newMsg(as("sarah"), CH), msg("sarah", { mentions: Array.from({ length: 21 }, (_, i) => "u" + i) })), false);
+await t("mentions not a list", setDoc(newMsg(as("sarah"), CH), msg("sarah", { mentions: "lead" })), false);
+
+// reactions
+const m1 = (db, c) => doc(db, "conversations", c, "messages", "m1");
+await t("react own key", updateDoc(m1(as("sarah"), CH), { "reactions.sarah": arrayUnion("👍") }), true);
+await t("second reaction", updateDoc(m1(as("lead"), CH), { "reactions.lead": arrayUnion("❤️") }), true);
+await t("cannot react for someone else", updateDoc(m1(as("sarah"), CH), { "reactions.lead": ["👍"] }), false);
+await t("off-palette refused", updateDoc(m1(as("sarah"), CH), { "reactions.sarah": arrayUnion("🍕") }), false);
+await t("other team cannot react", updateDoc(m1(as("marcus"), CH), { "reactions.marcus": ["👍"] }), false);
+await t("member reacts to town hall", updateDoc(m1(as("nodept"), "th"), { "reactions.nodept": ["🎉"] }), true);
+await t("member still cannot post town hall", setDoc(newMsg(as("nodept"), "th"), msg("nodept")), false);
+await t("no reacting in archived", updateDoc(m1(as("sarah"), ARCH), { "reactions.sarah": ["👍"] }), false);
+await t("reaction + text edit refused", updateDoc(m1(as("sarah"), CH), { "reactions.sarah": ["👍"], text: "changed" }), false);
+await t("dm reaction by participant", updateDoc(m1(as("marcus"), "dm1"), { "reactions.marcus": ["😂"] }), true);
+await t("dm reaction by outsider", updateDoc(m1(as("owner"), "dm1"), { "reactions.owner": ["😂"] }), false);
+await t("clear own reactions", updateDoc(m1(as("sarah"), CH), { "reactions.sarah": [] }), true);
+
+await t("client cannot stamp mentionedAt", updateDoc(doc(as("sarah"), "conversations", CH), { "mentionedAt.lead": serverTimestamp() }), false);
+await t("dm send with mentions batch", setDoc(newMsg(as("sarah"), "dm1"), msg("sarah", { mentions: ["marcus"] })), true);
+
+// typing
+const ty = (db, c, uid) => doc(db, "conversations", c, "typing", uid);
+await t("type in own channel", setDoc(ty(as("sarah"), CH, "sarah"), { at: serverTimestamp() }), true);
+await t("cannot type as someone else", setDoc(ty(as("sarah"), CH, "lead"), { at: serverTimestamp() }), false);
+await t("other team cannot type", setDoc(ty(as("marcus"), CH, "marcus"), { at: serverTimestamp() }), false);
+await t("client clock refused", setDoc(ty(as("sarah"), CH, "sarah"), { at: Timestamp.fromMillis(0) }), false);
+await t("extra fields refused", setDoc(ty(as("sarah"), CH, "sarah"), { at: serverTimestamp(), text: "spy" }), false);
+await t("member cannot type in town hall", setDoc(ty(as("nodept"), "th", "nodept"), { at: serverTimestamp() }), false);
+await t("owner types in town hall", setDoc(ty(as("owner"), "th", "owner"), { at: serverTimestamp() }), true);
+await t("no typing in archived", setDoc(ty(as("sarah"), ARCH, "sarah"), { at: serverTimestamp() }), false);
+await t("team reads typing", getDocs(query(collection(as("lead"), "conversations", CH, "typing"), where("at", ">", Timestamp.fromMillis(0)))), true);
+await t("other team cannot read typing", getDocs(query(collection(as("marcus"), "conversations", CH, "typing"), where("at", ">", Timestamp.fromMillis(0)))), false);
+await t("dm outsider cannot read typing", getDocs(collection(as("owner"), "conversations", "dm1", "typing")), false);
+await t("stop own typing", deleteDoc(ty(as("sarah"), CH, "sarah")), true);
+await t("cannot stop someone else's", deleteDoc(ty(as("sarah"), "th", "owner")), false);
+
+// statuses
+const me = (uid) => doc(as(uid), "users", uid);
+await t("pick dnd", updateDoc(me("sarah"), { operationalStatus: "dnd", manualOverride: true }), true);
+await t("pick busy/away", updateDoc(me("sarah"), { operationalStatus: "away" }), true);
+await t("unknown status refused", updateDoc(me("sarah"), { operationalStatus: "vacationing" }), false);
+await t("stamp in call", updateDoc(me("sarah"), { inCallAt: serverTimestamp() }), true);
+await t("clear in call", updateDoc(me("sarah"), { inCallAt: null }), true);
+await t("client-clock in call refused", updateDoc(me("sarah"), { inCallAt: Timestamp.fromMillis(Date.now() + 1e9) }), false);
+await t("status message", updateDoc(me("sarah"), { statusMessage: { text: "On site", expiresAt: Timestamp.fromMillis(Date.now() + 3600e3), outOfOffice: false } }), true);
+await t("status message no expiry, ooo", updateDoc(me("sarah"), { statusMessage: { text: "", expiresAt: null, outOfOffice: true } }), true);
+await t("clear status message", updateDoc(me("sarah"), { statusMessage: null }), true);
+await t("too long message", updateDoc(me("sarah"), { statusMessage: { text: "x".repeat(141), expiresAt: null, outOfOffice: false } }), false);
+await t("extra key in message", updateDoc(me("sarah"), { statusMessage: { text: "a", expiresAt: null, outOfOffice: false, html: "<b>" } }), false);
+await t("cannot set someone else's status", updateDoc(doc(as("sarah"), "users", "lead"), { operationalStatus: "dnd" }), false);
+await t("still cannot change own role", updateDoc(me("sarah"), { role: "OWNER" }), false);
+await t("still cannot change own department", updateDoc(me("sarah"), { departmentId: "sales" }), false);
+await t("heartbeat still works", updateDoc(me("sarah"), { lastActivity: serverTimestamp() }), true);
+
+console.log(`pass ${pass} fail ${fail}`);
+await env.cleanup();
+process.exit(fail ? 1 : 0);

@@ -108,12 +108,14 @@ export function hasContent(text: string, attachment: unknown): boolean {
  * client send and the server image action so the two never disagree
  * about what a sticker is called.
  */
-export function attachmentPreview(kind: MessageAttachment["kind"]): string {
+export function attachmentPreview(kind: MessageAttachment["kind"], name?: string): string {
   switch (kind) {
     case "sticker":
       return "Sent a sticker";
     case "image":
       return "Sent a picture";
+    case "file":
+      return name ? `Sent ${name}` : "Sent a file";
     default:
       return "Sent a GIF";
   }

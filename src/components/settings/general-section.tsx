@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { doc, updateDoc } from "firebase/firestore";
 import {
   ArrowUpRight,
   Circle,
+  CircleDot,
+  CircleMinus,
+  Clock,
   Crown,
   Gauge,
   Mail,
@@ -19,7 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 
-import { db } from "@/lib/firebase/client";
+import { setPresenceMode } from "@/lib/queries/status";
 import { User } from "@/types/auth";
 import { PresenceMode, ThemeMode } from "@/types/preferences";
 import { usePreferences } from "@/hooks/use-preferences";
@@ -51,6 +53,9 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 const PRESENCE_OPTIONS: { value: PresenceMode; label: string; icon: typeof Zap }[] = [
   { value: "auto", label: "Auto", icon: Gauge },
   { value: "available", label: "Available", icon: Circle },
+  { value: "busy", label: "Busy", icon: CircleDot },
+  { value: "dnd", label: "Do not disturb", icon: CircleMinus },
+  { value: "away", label: "Away", icon: Clock },
   { value: "focused", label: "Focused", icon: Zap },
   { value: "offline", label: "Offline", icon: Moon },
 ];
@@ -79,13 +84,7 @@ export function GeneralSection({ user }: { user: User }) {
     setPresenceSaving(true);
     setPresenceError(null);
     try {
-      await updateDoc(doc(db, "users", user.id), {
-        preferences: { ...preferences, presence: next },
-        manualOverride: next !== "auto",
-        // Back to auto clears a hand-picked "focused"; the status engine
-        // sets it again from workload if it applies.
-        operationalStatus: next === "auto" ? "available" : next,
-      });
+      await setPresenceMode(user.id, preferences, next);
     } catch (err) {
       console.error("[Settings] Presence update failed", err);
       setPresenceError("Could not update your presence. Try again.");
@@ -164,8 +163,10 @@ export function GeneralSection({ user }: { user: User }) {
             title="How teammates see you"
             description={
               preferences.presence === "auto"
-                ? "OrbitOS derives your status from active workload and recent activity."
-                : "Your status is pinned to this value until you switch back to Auto."
+                ? "OrbitOS derives your status from active workload, recent activity and calls."
+                : preferences.presence === "dnd"
+                  ? "No pushes, chimes or ringing until you pick something else. Calls still show, silently."
+                  : "Your status is pinned to this value until you switch back to Auto. Being in a call still shows."
             }
             value={preferences.presence}
             options={PRESENCE_OPTIONS}

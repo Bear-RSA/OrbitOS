@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ReactNode, useRef } from "react";
 import { OrbitMark } from "@/components/brand/orbit-mark";
 import { AppNav } from "@/components/nav/app-nav";
-import { ProfileLink } from "@/components/nav/profile-link";
+import { StatusMenu } from "@/components/nav/status-menu";
 import { SettingsLink } from "@/components/nav/settings-link";
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -129,7 +129,8 @@ export function AppHeader({ user, hide = DEFAULT_HIDE, actions, variant = "shell
         <div data-chrome-part="side" className="flex shrink-0 items-center justify-end gap-2">
           {actions}
           <SettingsLink />
-          <ProfileLink photoURL={user.photoURL} name={user.name} className="ml-1" />
+          {/* Your avatar, wearing your presence; opens your status and profile. */}
+          <StatusMenu className="ml-1" />
         </div>
       </div>
     </GlassSurface>

@@ -23,7 +23,15 @@ import { requireServerUid } from "./session";
 /* ------------------------------------------------------------------ */
 
 export type Caller =
-  | { ok: true; uid: string; orgId: string; name: string; role: string }
+  | {
+      ok: true;
+      uid: string;
+      orgId: string;
+      name: string;
+      role: string;
+      /** The department (team) they are filed in, or null. */
+      departmentId: string | null;
+    }
   | { ok: false; error: string };
 
 /**
@@ -51,6 +59,7 @@ export async function requireCaller(): Promise<Caller> {
     orgId: data.orgId as string,
     name: (data.name as string) || "Operative",
     role: (data.role as string) || "MEMBER",
+    departmentId: typeof data.departmentId === "string" ? data.departmentId : null,
   };
 }
 

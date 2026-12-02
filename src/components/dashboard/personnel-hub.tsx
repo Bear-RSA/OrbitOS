@@ -84,6 +84,7 @@ export function PersonnelHub({ projectId, orgId, members, tasks, events = [], se
         operationalStatus: member.operationalStatus,
         manualOverride: member.manualOverride,
         lastActivityMs: member.lastActivity?.toMillis?.() ?? null,
+        inCallMs: member.inCallAt?.toMillis?.() ?? null,
       },
       now
     );
@@ -132,7 +133,13 @@ export function PersonnelHub({ projectId, orgId, members, tasks, events = [], se
            // Same colours as every other presence dot; a meeting reads as busy.
            const statusColor = t.presence ? "bg-orbit-amber" : presenceTone(t.operationalStatus);
 
-           const statusWord = t.presence ? "in meeting" : t.operationalStatus;
+           const statusWord = t.presence
+             ? "in meeting"
+             : t.operationalStatus === "dnd"
+               ? "do not disturb"
+               : t.operationalStatus === "in-call"
+                 ? "in a call"
+                 : t.operationalStatus;
 
            // Role formatting
            const displayDescriptor = t.roleDescriptor || `[${normaliseRole(t.role)}]`;

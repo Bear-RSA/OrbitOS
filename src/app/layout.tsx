@@ -115,14 +115,16 @@ export default function RootLayout({
               {children}
               <SiteCredit />
               <CallHost />
+              {/* Renders nothing; tells teammates you are here, and when
+                  you are in a call — which is why it sits inside the
+                  call provider. */}
+              <PresenceHeartbeat />
             </CallProvider>
             {/* Renders nothing; chimes when a colleague writes to you.
                 Mounted here for the same reason the phone is — a
                 notification that only reaches the page you are already
                 looking at has not notified anyone. */}
             <MessageNotifier />
-            {/* Renders nothing; tells teammates you are here, on every page. */}
-            <PresenceHeartbeat />
           </AuthProvider>
         </InteractionProvider>
       </body>

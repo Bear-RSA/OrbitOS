@@ -74,3 +74,14 @@ export function isTownHallConversationId(value: unknown, orgId: string): boolean
     return false;
   }
 }
+
+/**
+ * A team's General channel. One per department, derived so that two
+ * people opening Messages at the same moment write the same document
+ * rather than giving the team two front doors. Every other channel has
+ * a random id: two channels called "design-review" in one team are a
+ * naming problem, not the same room.
+ */
+export function generalChannelId(orgId: string, departmentId: string): string {
+  return `channel_${segment("orgId", orgId)}_${segment("departmentId", departmentId)}_general`;
+}
