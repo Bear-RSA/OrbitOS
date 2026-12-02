@@ -607,6 +607,46 @@ service cloud.firestore {
         allow delete: if false;
       }
 
+      /* "Sarah is typing…" — one document per typist, written at most
+         every few seconds while they type. See `lib/messages/typing` for
+         why it is a subcollection and not a map on the conversation.
+
+         Your own document only, stamped with the server's clock, and
+         only where you could post the message you are typing — so
+         nobody can make a colleague appear to be typing, or type into
+         Town Hall without the right to post there. */
+      match /typing/{typistId} {
+        function typingIn() {
+          return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+        }
+
+        allow read: if isSignedIn() && (
+          typingIn().type == 'townhall'
+            ? isInOrg(typingIn().orgId)
+            : typingIn().type == 'channel'
+              ? inChannelTeam(typingIn())
+              : (isInOrg(typingIn().orgId) &&
+                 request.auth.uid in typingIn().participantIds)
+        );
+
+        allow create, update: if isSignedIn()
+          && typistId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && (
+            typingIn().type == 'townhall'
+              ? isOwner(typingIn().orgId)
+              : typingIn().type == 'channel'
+                ? (inChannelTeam(typingIn()) && channelOpen(typingIn()))
+                : (isInOrg(typingIn().orgId) &&
+                   request.auth.uid in typingIn().participantIds)
+          );
+
+        /* Stopping is always allowed for your own: a typist who has just
+           lost access must still be able to stop showing as typing. */
+        allow delete: if isSignedIn() && typistId == request.auth.uid;
+      }
+
       /* Every edit and delete, with the words as they stood. Closed in
          both directions: it holds exactly what the people in the thread
          were told is gone, so it is read by the account holder through

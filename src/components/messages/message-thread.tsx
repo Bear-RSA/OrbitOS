@@ -91,6 +91,8 @@ import { TASK_STATUS_LABEL, isValidTaskRef } from "@/lib/messages/task-ref";
 import { clearedBeforeMs, conversationTitle } from "@/lib/messages/summary";
 import { presenceLine, presenceOfMember, presenceTone } from "@/lib/members/presence";
 import { useNow } from "@/hooks/use-now";
+import { useTyping } from "@/hooks/use-typing";
+import { typingLine } from "@/lib/messages/typing";
 import { parseDateKey } from "@/lib/utils/dates";
 import { MAX_MESSAGE_LENGTH, MAX_PINNED_NOTICES } from "@/lib/validations/messages";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -595,6 +597,14 @@ export function MessageThread({
   const companyName = conversation?.name || TOWN_HALL_NAME;
   const companyPhoto = conversation?.photoURL ?? null;
 
+  const typing = useTyping(conversationId, viewer.id, mayPost);
+  /* Somebody posting as the company types as the company — who is behind
+     a Town Hall notice is not the room's to know before it lands. */
+  const typingNames = typing.typists.map((uid) =>
+    conversation?.type === "townhall" ? companyName : liveNames[uid] || "Someone"
+  );
+  const typingText = typingLine(Array.from(new Set(typingNames)));
+
   const loadEarlier = useCallback(async () => {
     const oldest = messages[0];
     if (!conversationId || !oldest?.createdAt || loadingOlder) return;
@@ -769,6 +779,7 @@ export function MessageThread({
           setReplyingTo(null);
           setPicked([]);
           setMentionQuery(null);
+          typing.stop();
           committed.then(
             /* A push to everybody else's phone, once the line is real. */
             () => void notifyMessageAction({ conversationId, messageId }),
@@ -821,6 +832,7 @@ export function MessageThread({
       postAsCompany,
       replyingTo,
       picked,
+      typing,
     ]
   );
 
@@ -1638,7 +1650,32 @@ export function MessageThread({
       </div>
 
       {/* ── Composer ───────────────────────────────────────────── */}
-      <div className="shrink-0 border-t border-line/[0.05] px-4 py-3">
+      <div className="relative shrink-0 border-t border-line/[0.05] px-4 py-3">
+        {/* Hung just above the composer's edge rather than in the flow,
+            so the transcript does not jump every time somebody starts or
+            stops typing. */}
+        <p
+          aria-live="polite"
+          className={cn(
+            "pointer-events-none absolute -top-7 left-5 flex items-center gap-2 rounded-full bg-surface-control/90 px-2.5 py-1 text-[11px] text-ink-muted shadow-card ring-1 ring-line/[0.06] backdrop-blur transition-opacity duration-200",
+            typingText ? "opacity-100" : "opacity-0"
+          )}
+        >
+          {typingText && (
+            <>
+              <span className="flex items-center gap-0.5" aria-hidden>
+                {[0, 150, 300].map((delay) => (
+                  <span
+                    key={delay}
+                    className="h-1 w-1 animate-bounce rounded-full bg-ink-dim motion-reduce:animate-none"
+                    style={{ animationDelay: `${delay}ms` }}
+                  />
+                ))}
+              </span>
+              {typingText}
+            </>
+          )}
+        </p>
         {error && (
           <p className="mb-2.5 rounded-lg bg-orbit-red/10 px-3 py-2 font-mono text-[11px] text-orbit-red ring-1 ring-orbit-red/20">
             {error}
@@ -1838,6 +1875,8 @@ export function MessageThread({
                 onChange={(e) => {
                   setDraft(e.target.value);
                   trackMention(e.target);
+                  if (e.target.value.trim()) typing.pulse();
+                  else typing.stop();
                 }}
                 /* Caret moves without typing — a click, an arrow — open or
                    close the menu too. */

@@ -1,7 +1,9 @@
 import {
+  Timestamp as FirestoreTimestamp,
   arrayRemove,
   arrayUnion,
   collection,
+  deleteDoc,
   doc,
   getDocs,
   limit as limitTo,
@@ -9,6 +11,7 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   startAfter,
   updateDoc,
   where,
@@ -456,4 +459,60 @@ export async function setReaction(
   await updateDoc(doc(messagesRef(conversationId), messageId), {
     [`reactions.${uid}`]: on ? arrayUnion(emoji) : arrayRemove(emoji),
   });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typing                                                             */
+/* ------------------------------------------------------------------ */
+
+const TYPING_SUBCOLLECTION = "typing";
+
+/** Says "I am typing here" — one write, throttled by the caller. */
+export async function announceTyping(conversationId: string, uid: string): Promise<void> {
+  await setDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION, uid), {
+    at: serverTimestamp(),
+  });
+}
+
+/** Stops showing as typing: on send, on an emptied box, on leaving. */
+export async function stopTyping(conversationId: string, uid: string): Promise<void> {
+  await deleteDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION, uid));
+}
+
+/**
+ * Who has pulsed in this thread since a moment before it opened, live,
+ * as uid → the pulse's server millis.
+ *
+ * Bounded by time rather than by count: everyone who typed here last
+ * month has a document, and none of them is news. Anyone who pulses
+ * after `since` is in the results from then on, which is exactly who
+ * the thread needs to hear about.
+ */
+export function subscribeToTyping(
+  conversationId: string,
+  since: Date,
+  callback: (pulses: Record<string, number>) => void
+) {
+  const q = query(
+    collection(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION),
+    where("at", ">", FirestoreTimestamp.fromDate(since))
+  );
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      callback(
+        Object.fromEntries(
+          snapshot.docs
+            .filter((d) => !d.metadata.hasPendingWrites)
+            .map((d) => [
+              d.id,
+              (d.data({ serverTimestamps: "estimate" }).at as FirestoreTimestamp | null)?.toMillis?.() ?? 0,
+            ])
+        )
+      ),
+    (err) => {
+      console.error("[Typing Subscription Error]:", err);
+      callback({});
+    }
+  );
 }
