@@ -129,6 +129,8 @@ export const sendImageMessageSchema = z.object({
   asCompany: z.boolean().optional().default(false),
   /** The message this picture answers, if any. */
   replyToId: messageIdSchema.nullable().optional().default(null),
+  /** Who the caption names. Checked against the thread before any push. */
+  mentions: z.array(z.string().min(1).max(128)).max(20).optional().default([]),
 });
 
 export type OpenDmInput = z.infer<typeof openDmSchema>;

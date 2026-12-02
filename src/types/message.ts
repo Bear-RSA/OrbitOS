@@ -236,6 +236,13 @@ export interface Conversation {
    */
   archivedAt?: Timestamp | null;
 
+  /**
+   * When each person was last @mentioned here, keyed by uid. Written
+   * only by the server after it checks the person may read the thread,
+   * so the rail can show an @ until they have read past it.
+   */
+  mentionedAt?: Record<string, Timestamp>;
+
   /** Town Hall only: notices owners have pinned, newest pin first. */
   pinnedMessageIds?: string[];
 
@@ -408,6 +415,20 @@ export interface Message {
    * edit or a withdrawal shows in every reply to it.
    */
   replyToId?: string | null;
+
+  /**
+   * Who this message names with an @mention, by uid. Pushed to, and
+   * highlighted in the text. Absent on messages that name nobody.
+   * See `lib/messages/mentions`.
+   */
+  mentions?: string[];
+
+  /**
+   * Reactions, keyed by the person who left them. Each person may
+   * change their own key and nobody else's — see `lib/messages/reactions`.
+   * Absent on a message nobody has reacted to.
+   */
+  reactions?: Record<string, string[]>;
 
   /**
    * Client-side only, never stored: written on this device and not yet

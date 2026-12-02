@@ -1,4 +1,6 @@
 import {
+  arrayRemove,
+  arrayUnion,
   collection,
   doc,
   getDocs,
@@ -18,6 +20,8 @@ import { db } from "@/lib/firebase/client";
 import type { Conversation, Message, MessageAttachment } from "@/types/message";
 import { messagePreview, messageTextSchema } from "@/lib/validations/messages";
 import { attachmentPreview, hasContent, isValidAttachment } from "@/lib/messages/attachment";
+import { MAX_MENTIONS } from "@/lib/messages/mentions";
+import type { Reaction } from "@/lib/messages/reactions";
 
 /* ------------------------------------------------------------------ */
 /*  Message subscriptions and writes                                   */
@@ -327,7 +331,9 @@ export function queueMessage(
   /** Town Hall only: post under the company's name. The rules hold it there. */
   asCompany = false,
   /** The message in this thread being answered, if any. */
-  replyToId: string | null = null
+  replyToId: string | null = null,
+  /** Who the text names with an @mention, already checked against it. */
+  mentions: string[] = []
 ): { messageId: string; committed: Promise<void> } {
   const text = rawText.trim();
 
@@ -358,6 +364,8 @@ export function queueMessage(
     /* Only on a reply. An ordinary line carries no such key, so it still
        passes a ruleset deployed before replies existed. */
     ...(replyToId ? { replyToId } : {}),
+    /* Same reasoning: only when somebody is named. */
+    ...(mentions.length ? { mentions: mentions.slice(0, MAX_MENTIONS) } : {}),
     editedAt: null,
     deletedAt: null,
   });
@@ -427,5 +435,25 @@ export async function markConversationRead(
 ): Promise<void> {
   await updateDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId), {
     [`lastReadAt.${uid}`]: serverTimestamp(),
+  });
+}
+
+/**
+ * Adds or takes back one of this person's reactions.
+ *
+ * A dotted path into `reactions`, so it touches this person's key and
+ * nobody else's — exactly what the rule allows. `arrayUnion` and
+ * `arrayRemove` rather than writing the list back, so two quick taps on
+ * different emoji from two tabs cannot overwrite each other.
+ */
+export async function setReaction(
+  conversationId: string,
+  messageId: string,
+  uid: string,
+  emoji: Reaction,
+  on: boolean
+): Promise<void> {
+  await updateDoc(doc(messagesRef(conversationId), messageId), {
+    [`reactions.${uid}`]: on ? arrayUnion(emoji) : arrayRemove(emoji),
   });
 }

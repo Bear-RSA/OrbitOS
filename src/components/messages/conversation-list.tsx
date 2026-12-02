@@ -5,6 +5,7 @@ import { ChevronRight, Eraser, Hash, Plus, Search, Users, X } from "lucide-react
 import { TownHallAvatar } from "@/components/messages/town-hall-avatar";
 import {
   conversationCleared,
+  conversationMentionsYou,
   conversationTitle,
   conversationUnread,
 } from "@/lib/messages/summary";
@@ -319,6 +320,7 @@ export function ConversationList({
                         previewStyle={channel.lastMessagePreview ? "text" : "label"}
                         selected={selectedId === channel.id}
                         unread={conversationUnread(channel, viewerUid)}
+                        mentioned={conversationMentionsYou(channel, viewerUid)}
                         onClick={() => onSelect(channel.id)}
                         icon={<Hash className="h-3.5 w-3.5 text-[rgb(var(--tint))]" aria-hidden />}
                       />
@@ -381,6 +383,7 @@ export function ConversationList({
                   previewStyle={townHall?.lastMessagePreview ? "text" : "label"}
                   selected={selectedId === townHallId}
                   unread={townHall ? conversationUnread(townHall, viewerUid) : false}
+                  mentioned={townHall ? conversationMentionsYou(townHall, viewerUid) : false}
                   onClick={() => townHallId && onSelect(townHallId)}
                   picture={
                     <TownHallAvatar
@@ -410,6 +413,7 @@ export function ConversationList({
                       }
                       selected={selectedId === conversation.id}
                       unread={conversationUnread(conversation, viewerUid)}
+                      mentioned={conversationMentionsYou(conversation, viewerUid)}
                       onClick={() => onSelect(conversation.id)}
                       avatar={{ name: title, photoURL: partner?.photoURL, rank: rankOf(partner) }}
                       presence={presenceFor(partner)}
@@ -434,6 +438,7 @@ export function ConversationList({
                     previewStyle={conversation.lastMessagePreview ? "text" : "label"}
                     selected={selectedId === conversation.id}
                     unread={conversationUnread(conversation, viewerUid)}
+                    mentioned={conversationMentionsYou(conversation, viewerUid)}
                     onClick={() => onSelect(conversation.id)}
                     onClear={() => onClearConversation(conversation.id)}
                     icon={<Users className="h-3.5 w-3.5 text-ink-muted" aria-hidden />}
@@ -539,6 +544,8 @@ interface ConversationRowProps {
   preview: string;
   selected: boolean;
   unread: boolean;
+  /** Somebody named the viewer here since they last read it. */
+  mentioned?: boolean;
   busy?: boolean;
   onClick: () => void;
   icon?: React.ReactNode;
@@ -578,6 +585,7 @@ function ConversationRow({
   preview,
   selected,
   unread,
+  mentioned = false,
   busy = false,
   onClick,
   icon,
@@ -694,8 +702,18 @@ function ConversationRow({
       {/* One dot, no count. A number here would need a per-thread read of
           the messages nobody has opened, which is the read the
           denormalized trio exists to avoid. */}
-      {unread && (
-        <span aria-label="Unread" className="h-2 w-2 shrink-0 rounded-full bg-orbit-red" />
+      {mentioned ? (
+        <span
+          aria-label="You were mentioned"
+          title="You were mentioned"
+          className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-orbit-red px-1 text-[10px] font-semibold leading-none text-white"
+        >
+          @
+        </span>
+      ) : (
+        unread && (
+          <span aria-label="Unread" className="h-2 w-2 shrink-0 rounded-full bg-orbit-red" />
+        )
       )}
 
       {/* Quiet until the row is under the cursor or the keyboard, so a

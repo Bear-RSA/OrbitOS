@@ -22,6 +22,7 @@ import {
   Reply,
   SendHorizonal,
   Smile,
+  SmilePlus,
   Trash2,
   Users,
   Video,
@@ -43,9 +44,26 @@ import {
   loadOlderMessages,
   markConversationRead,
   queueMessage,
+  setReaction,
   subscribeToMessage,
   subscribeToMessages,
 } from "@/lib/queries/messages";
+import {
+  insertMention,
+  mentionCandidates,
+  mentionQueryAt,
+  readMentions,
+  resolveMentions,
+  splitMentions,
+  type Mentionable,
+} from "@/lib/messages/mentions";
+import {
+  REACTION_PALETTE,
+  hasReacted,
+  reactorsLabel,
+  tallyReactions,
+  type Reaction,
+} from "@/lib/messages/reactions";
 import { notifyMessageAction } from "@/app/actions/messages";
 import {
   canViewMessageHistoryAction,
@@ -64,7 +82,9 @@ import {
   canEditMessage,
   canManageTownHall,
   canPostToConversation,
+  canReadConversation,
   conversationFacts,
+  isOverseerRole,
 } from "@/lib/messages/access";
 import { groupCallLive } from "@/lib/calls/access";
 import { TASK_STATUS_LABEL, isValidTaskRef } from "@/lib/messages/task-ref";
@@ -217,6 +237,13 @@ export function MessageThread({
      composer can quote it; only its id is written. */
   const [replyingTo, setReplyingTo] = useState<Message | null>(null);
 
+  /* @mentions in the composer: the `@query` under the caret, which row
+     of the menu is highlighted, and who has been picked so far. Picks
+     are checked against the text at send — see `resolveMentions`. */
+  const [mentionQuery, setMentionQuery] = useState<{ start: number; query: string } | null>(null);
+  const [mentionIndex, setMentionIndex] = useState(0);
+  const [picked, setPicked] = useState<Mentionable[]>([]);
+
   /* Internal Management's view of edits and deletes. Asked of the server
      once, because who holds the account is not something the client is
      ever told about anybody else. */
@@ -315,6 +342,8 @@ export function MessageThread({
     setEditingId(null);
     setOpenTrail(null);
     setReplyingTo(null);
+    setMentionQuery(null);
+    setPicked([]);
   }, [conversationId]);
 
   /* Re-read whenever the transcript changes, since an edit or a delete
@@ -448,7 +477,14 @@ export function MessageThread({
   useEffect(() => {
     if (!conversation) return;
 
-    const lastMessage = conversation.lastMessageAt?.toMillis?.() ?? 0;
+    /* A mention is stamped by the server a beat after the message lands,
+       so somebody already looking at the thread can read the message
+       before the stamp exists. Counting it here keeps the @ from sticking
+       in their rail for a line they have plainly seen. */
+    const lastMessage = Math.max(
+      conversation.lastMessageAt?.toMillis?.() ?? 0,
+      conversation.mentionedAt?.[viewer.id]?.toMillis?.() ?? 0
+    );
     const lastRead = conversation.lastReadAt?.[viewer.id]?.toMillis?.() ?? 0;
     if (lastMessage === 0 || lastRead >= lastMessage) return;
 
@@ -477,6 +513,85 @@ export function MessageThread({
 
   const manageTownHall = baseFacts ? canManageTownHall(baseFacts).allowed : false;
   const postAsCompany = manageTownHall && asCompany;
+
+  /* Reacting needs read rights, not post rights — a Member may answer a
+     Town Hall notice with a 👍 — except in an archived channel, which is
+     read-only all the way down. Mirrors the message update rule. */
+  const mayReact =
+    Boolean(baseFacts && canReadConversation(baseFacts).allowed) &&
+    !(conversation?.type === "channel" && conversation.archivedAt);
+
+  /* Who can be named here: the people who can read it, since a mention
+     of anyone else would reach nobody. The server checks again. */
+  const mentionable = useMemo<(Mentionable & { photoURL?: string | null })[]>(() => {
+    if (!conversation) return [];
+    const others = members.filter((m) => m.id !== viewer.id);
+    const pool =
+      conversation.type === "townhall"
+        ? others
+        : conversation.type === "channel"
+          ? others.filter(
+              (m) => isOverseerRole(m.role) || m.departmentId === conversation.departmentId
+            )
+          : others.filter((m) => (conversation.participantIds ?? []).includes(m.id));
+    return pool
+      .map((m) => ({ uid: m.id, name: m.name, photoURL: m.photoURL }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [conversation, members, viewer.id]);
+
+  const mentionMenu = mentionQuery ? mentionCandidates(mentionable, mentionQuery.query) : [];
+
+  /* Reads the caret after every change to the box, so the menu follows
+     what is being typed and closes once the caret leaves the `@word`. */
+  const trackMention = useCallback((el: HTMLTextAreaElement) => {
+    const next = mentionQueryAt(el.value, el.selectionStart ?? el.value.length);
+    setMentionQuery((prev) => {
+      if (!next) return null;
+      if (!prev || prev.start !== next.start) setMentionIndex(0);
+      return next;
+    });
+  }, []);
+
+  const pickMention = useCallback(
+    (person: Mentionable) => {
+      const el = composerRef.current;
+      if (!mentionQuery) return;
+      const caret = el?.selectionStart ?? draft.length;
+      const next = insertMention(draft, mentionQuery.start, caret, person.name);
+      setDraft(next.text);
+      setPicked((prev) => [...prev, { uid: person.uid, name: person.name }]);
+      setMentionQuery(null);
+      queueMicrotask(() => {
+        if (!el) return;
+        el.focus();
+        el.setSelectionRange(next.caret, next.caret);
+      });
+    },
+    [draft, mentionQuery]
+  );
+
+  const toggleReaction = useCallback(
+    (message: Message, emoji: Reaction) => {
+      if (!conversationId) return;
+      const on = !hasReacted(message.reactions, viewer.id, emoji);
+      /* The live page follows the write on its own; an older page was a
+         one-shot read and is told here. */
+      setOlder((prev) =>
+        prev.map((m) => {
+          if (m.id !== message.id) return m;
+          const mine = new Set(m.reactions?.[viewer.id] ?? []);
+          if (on) mine.add(emoji);
+          else mine.delete(emoji);
+          return { ...m, reactions: { ...(m.reactions ?? {}), [viewer.id]: Array.from(mine) } };
+        })
+      );
+      setReaction(conversationId, message.id, viewer.id, emoji, on).catch((err) => {
+        console.error("[MessageThread] Reaction refused:", err);
+        setError("That reaction did not save. Try again.");
+      });
+    },
+    [conversationId, viewer.id]
+  );
   const companyName = conversation?.name || TOWN_HALL_NAME;
   const companyPhoto = conversation?.photoURL ?? null;
 
@@ -630,6 +745,8 @@ export function MessageThread({
       if (!text && !attachment && !image) return;
 
       const replyTo = replyingTo;
+      const pickedNow = picked;
+      const mentions = resolveMentions(text, pickedNow);
       setError(null);
 
       /* Words and GIFs never hold the composer. The line lands in the
@@ -645,10 +762,13 @@ export function MessageThread({
             text,
             attachment,
             postAsCompany,
-            replyTo?.id ?? null
+            replyTo?.id ?? null,
+            mentions
           );
           setDraft("");
           setReplyingTo(null);
+          setPicked([]);
+          setMentionQuery(null);
           committed.then(
             /* A push to everybody else's phone, once the line is real. */
             () => void notifyMessageAction({ conversationId, messageId }),
@@ -657,6 +777,7 @@ export function MessageThread({
               setError("That message did not send. Try again.");
               setDraft((current) => current || text);
               setReplyingTo((current) => current ?? replyTo);
+              setPicked((current) => (current.length ? current : pickedNow));
             }
           );
         } catch (err) {
@@ -667,10 +788,19 @@ export function MessageThread({
 
       setSending(true);
       try {
-        await sendImageMessage(conversationId, image, text, postAsCompany, replyTo?.id ?? null);
+        await sendImageMessage(
+          conversationId,
+          image,
+          text,
+          postAsCompany,
+          replyTo?.id ?? null,
+          mentions
+        );
         clearImage();
         setDraft("");
         setReplyingTo(null);
+        setPicked([]);
+        setMentionQuery(null);
       } catch (err) {
         console.error("[MessageThread] Send failed:", err);
         setError(
@@ -690,6 +820,7 @@ export function MessageThread({
       clearImage,
       postAsCompany,
       replyingTo,
+      picked,
     ]
   );
 
@@ -1167,6 +1298,15 @@ export function MessageThread({
                 const mayDelete = facts ? canDeleteMessage(facts).allowed : false;
                 const mayReply = mayPost && !removed && !message.deletedAt;
                 const quoteId = message.deletedAt ? null : (message.replyToId ?? null);
+                const mentionedUids = readMentions(message.mentions);
+                const mentioned = mentionedUids.map((uid) => ({
+                  uid,
+                  name: uid === viewer.id ? viewer.name : (liveNames[uid] ?? ""),
+                }));
+                const mentionsMe = !mine && mentionedUids.includes(viewer.id);
+                const reactions =
+                  removed || message.deletedAt ? [] : tallyReactions(message.reactions);
+                const canReactHere = mayReact && !removed && !message.deletedAt && !message.pending;
                 const quoted = quoteId
                   ? (loadedById.get(quoteId) ?? farQuotes[quoteId])
                   : undefined;
@@ -1329,6 +1469,8 @@ export function MessageThread({
                                 attachment={message.attachment}
                                 caption={message.text}
                                 mine={mine}
+                                mentioned={mentioned}
+                                viewerId={viewer.id}
                               />
                             ) : emojiOnlyCount(message.text) > 0 ? (
                               /* A lone 👍 is a gesture, not a sentence. At
@@ -1359,11 +1501,18 @@ export function MessageThread({
                                   /* A squared corner on the side the block
                                      comes from — the bubble points at its
                                      author. */
-                                  newSpeaker && (mine ? "rounded-tr-md" : "rounded-tl-md")
+                                  newSpeaker && (mine ? "rounded-tr-md" : "rounded-tl-md"),
+                                  /* A line that names you is the one in a
+                                     busy channel you must not scroll past. */
+                                  mentionsMe && "bg-orbit-amber/[0.08] ring-orbit-amber/30"
                                 )}
                               >
                                 <p className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-ink">
-                                  {message.text}
+                                  <MessageText
+                                    text={message.text}
+                                    mentioned={mentioned}
+                                    viewerId={viewer.id}
+                                  />
                                 </p>
                               </div>
                             )}
@@ -1371,9 +1520,20 @@ export function MessageThread({
                             )}
                           </div>
 
-                          {(mayReply || mayEdit || mayDelete || (manageTownHall && !removed)) &&
+                          {(mayReply ||
+                            mayEdit ||
+                            mayDelete ||
+                            canReactHere ||
+                            (manageTownHall && !removed)) &&
                             !editing && (
                             <MessageActions
+                              onReact={
+                                canReactHere
+                                  ? (emoji) => toggleReaction(message, emoji)
+                                  : undefined
+                              }
+                              reacted={(emoji) => hasReacted(message.reactions, viewer.id, emoji)}
+                              align={mine ? "end" : "start"}
                               onReply={mayReply ? () => startReply(message) : undefined}
                               onEdit={mayEdit ? () => startEdit(message) : undefined}
                               onDelete={mayDelete ? () => setPendingDelete(message) : undefined}
@@ -1386,6 +1546,48 @@ export function MessageThread({
                             />
                           )}
                         </div>
+
+                        {reactions.length > 0 && (
+                          <ul
+                            aria-label="Reactions"
+                            className={cn(
+                              "mt-1 flex flex-wrap gap-1 px-0.5",
+                              mine ? "justify-end" : "justify-start"
+                            )}
+                          >
+                            {reactions.map(({ emoji, uids }) => {
+                              const minePick = uids.includes(viewer.id);
+                              const names = uids.map((id) =>
+                                id === viewer.id ? "You" : liveNames[id] || "Someone"
+                              );
+                              const label = `${reactorsLabel(names)} reacted ${emoji}`;
+                              return (
+                                <li key={emoji}>
+                                  <button
+                                    type="button"
+                                    disabled={!canReactHere}
+                                    onClick={() => toggleReaction(message, emoji)}
+                                    title={label}
+                                    aria-label={label}
+                                    aria-pressed={minePick}
+                                    className={cn(
+                                      "flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] ring-1 ring-inset transition-colors",
+                                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default",
+                                      minePick
+                                        ? "bg-orbit-blue/15 text-ink ring-orbit-blue/30"
+                                        : "bg-surface-control text-ink-muted ring-line/[0.08] enabled:hover:bg-surface-hover"
+                                    )}
+                                  >
+                                    <span aria-hidden>{emoji}</span>
+                                    <span className="font-mono text-[11px] tabular-nums">
+                                      {uids.length}
+                                    </span>
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
 
                         {removed && (
                           <p className="mt-1.5 px-1 text-[11px] text-orbit-red/80">
@@ -1497,6 +1699,41 @@ export function MessageThread({
               />
             )}
 
+            {mentionMenu.length > 0 && (
+              <ul
+                id="mention-menu"
+                role="listbox"
+                aria-label="People to mention"
+                className="absolute bottom-full left-0 z-20 mb-2 w-72 max-w-full overflow-hidden rounded-xl bg-surface-raised p-1 shadow-raised ring-1 ring-line/[0.1]"
+              >
+                {mentionMenu.map((person, index) => {
+                  const active = index === Math.min(mentionIndex, mentionMenu.length - 1);
+                  return (
+                    <li
+                      key={person.uid}
+                      id={`mention-${person.uid}`}
+                      role="option"
+                      aria-selected={active}
+                      /* mousedown, not click: a click would blur the box
+                         first and lose the caret the pick lands at. */
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        pickMention(person);
+                      }}
+                      onMouseEnter={() => setMentionIndex(index)}
+                      className={cn(
+                        "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13px]",
+                        active ? "bg-surface-hover text-ink" : "text-ink-muted"
+                      )}
+                    >
+                      <UserAvatar size="sm" name={person.name} photoURL={person.photoURL} />
+                      <span className="truncate">{person.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
             {/* The staged picture, above the words it will travel with.
                 A thumbnail rather than the full image: what needs
                 confirming is which screenshot, not what is in it. */}
@@ -1598,8 +1835,36 @@ export function MessageThread({
               <textarea
                 ref={composerRef}
                 value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  trackMention(e.target);
+                }}
+                /* Caret moves without typing — a click, an arrow — open or
+                   close the menu too. */
+                onSelect={(e) => trackMention(e.currentTarget)}
                 onKeyDown={(e) => {
+                  /* While the menu is open it has the keyboard: arrows
+                     move through it, Enter or Tab picks, Escape closes. */
+                  if (mentionMenu.length > 0) {
+                    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                      e.preventDefault();
+                      const step = e.key === "ArrowDown" ? 1 : -1;
+                      setMentionIndex(
+                        (i) => (i + step + mentionMenu.length) % mentionMenu.length
+                      );
+                      return;
+                    }
+                    if (e.key === "Enter" || e.key === "Tab") {
+                      e.preventDefault();
+                      pickMention(mentionMenu[Math.min(mentionIndex, mentionMenu.length - 1)]);
+                      return;
+                    }
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      setMentionQuery(null);
+                      return;
+                    }
+                  }
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
                     void send();
@@ -1622,6 +1887,14 @@ export function MessageThread({
                 maxLength={MAX_MESSAGE_LENGTH}
                 placeholder={pendingImage ? "Add a caption…" : placeholder}
                 aria-label="Message"
+                aria-autocomplete="list"
+                aria-expanded={mentionMenu.length > 0}
+                aria-controls={mentionMenu.length > 0 ? "mention-menu" : undefined}
+                aria-activedescendant={
+                  mentionMenu.length > 0
+                    ? `mention-${mentionMenu[Math.min(mentionIndex, mentionMenu.length - 1)].uid}`
+                    : undefined
+                }
                 disabled={sending || !conversation}
                 className="custom-scrollbar max-h-40 flex-1 resize-none bg-transparent px-2.5 py-1.5 text-[13px] leading-relaxed text-ink placeholder:text-ink-dim focus-visible:outline-none disabled:opacity-50"
               />
@@ -1693,12 +1966,21 @@ export function MessageThread({
 /* Shown on hover where there is a pointer, and always — quietly — on a
    touch screen, which has no hover to reveal it with. */
 function MessageActions({
+  onReact,
+  reacted,
+  align = "start",
   onReply,
   onEdit,
   onDelete,
   onPin,
   pinned = false,
 }: {
+  /** Leaves or takes back a reaction. Absent where reacting is closed. */
+  onReact?: (emoji: Reaction) => void;
+  /** Whether the viewer has already left this one, to mark it in the palette. */
+  reacted?: (emoji: Reaction) => boolean;
+  /** Which edge the palette opens from — the message's own side. */
+  align?: "start" | "end";
   onReply?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
@@ -1708,9 +1990,85 @@ function MessageActions({
 }) {
   const button =
     "flex h-7 w-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus";
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const paletteRef = useRef<HTMLDivElement | null>(null);
+
+  /* Closes on a click anywhere else, or Escape — a palette left hanging
+     over the transcript would cover the next message. */
+  useEffect(() => {
+    if (!paletteOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!paletteRef.current?.contains(e.target as Node)) setPaletteOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPaletteOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [paletteOpen]);
 
   return (
-    <div className="flex shrink-0 items-center opacity-70 transition-opacity focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/msg:opacity-100">
+    <div
+      className={cn(
+        "flex shrink-0 items-center transition-opacity focus-within:opacity-100",
+        /* Held open while the palette is, or it would vanish the moment
+           the pointer moved onto it. */
+        paletteOpen
+          ? "opacity-100"
+          : "opacity-70 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/msg:opacity-100"
+      )}
+    >
+      {onReact && (
+        <div ref={paletteRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen((open) => !open)}
+            aria-label="React to message"
+            aria-expanded={paletteOpen}
+            title="React"
+            className={cn(button, "hover:text-ink", paletteOpen && "bg-surface-hover text-ink")}
+          >
+            <SmilePlus className="h-3.5 w-3.5" aria-hidden />
+          </button>
+          {paletteOpen && (
+            <div
+              role="menu"
+              aria-label="Reactions"
+              className={cn(
+                "absolute bottom-full z-20 mb-1.5 grid w-max grid-cols-6 gap-0.5 rounded-xl bg-surface-raised p-1.5 shadow-raised ring-1 ring-line/[0.1]",
+                align === "end" ? "right-0" : "left-0"
+              )}
+            >
+              {REACTION_PALETTE.map((emoji) => {
+                const on = reacted?.(emoji) ?? false;
+                return (
+                  <button
+                    key={emoji}
+                    type="button"
+                    role="menuitemcheckbox"
+                    aria-checked={on}
+                    aria-label={`React ${emoji}`}
+                    onClick={() => {
+                      onReact(emoji);
+                      setPaletteOpen(false);
+                    }}
+                    className={cn(
+                      "flex h-8 w-8 items-center justify-center rounded-lg text-[17px] transition-transform hover:scale-110 hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                      on && "bg-orbit-blue/15 ring-1 ring-inset ring-orbit-blue/30"
+                    )}
+                  >
+                    {emoji}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
       {onReply && (
         <button
           type="button"
@@ -1917,10 +2275,14 @@ function MessageMedia({
   attachment,
   caption,
   mine,
+  mentioned = [],
+  viewerId,
 }: {
   attachment: MessageAttachment;
   caption: string;
   mine: boolean;
+  mentioned?: Mentionable[];
+  viewerId?: string;
 }) {
   const isSticker = attachment.kind === "sticker";
   const isImage = attachment.kind === "image";
@@ -1975,7 +2337,7 @@ function MessageMedia({
               : "bg-surface-control text-ink ring-line/[0.06]"
           )}
         >
-          {caption}
+          <MessageText text={caption} mentioned={mentioned} viewerId={viewerId} />
         </figcaption>
       )}
     </figure>
@@ -2089,6 +2451,44 @@ function ForwardedTask({
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * A message's words, with the people it named drawn as names rather
+ * than as text. Only the mentions stored on the message are drawn — see
+ * `splitMentions` — and your own name stands out from everyone else's.
+ */
+function MessageText({
+  text,
+  mentioned,
+  viewerId,
+}: {
+  text: string;
+  mentioned: Mentionable[];
+  viewerId?: string;
+}) {
+  const segments = splitMentions(text, mentioned);
+  return (
+    <>
+      {segments.map((segment, i) =>
+        segment.kind === "text" ? (
+          <span key={i}>{segment.text}</span>
+        ) : (
+          <span
+            key={i}
+            className={cn(
+              "rounded px-0.5 font-medium",
+              segment.uid === viewerId
+                ? "bg-orbit-amber/20 text-ink-strong"
+                : "text-orbit-blue"
+            )}
+          >
+            {segment.text}
+          </span>
+        )
+      )}
+    </>
   );
 }
 

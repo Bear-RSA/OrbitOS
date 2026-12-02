@@ -430,6 +430,34 @@ service cloud.firestore {
 
         allow read: if isSignedIn() && mayReadThread();
 
+        /* The reactions anyone may leave. Mirrored, in this order, in
+           `REACTION_PALETTE` in `lib/messages/reactions` — a test there
+           reads this list and fails if the two drift. */
+        function reactionPalette() {
+          return ['👍', '❤️', '😂', '😮', '😢', '🎉', '🙏', '👀', '✅', '🔥', '💯', '👏'];
+        }
+
+        /* `reactions` is keyed by person, so "only your own key" is the
+           same one-line rule `lastReadAt` uses. The map is absent on a
+           message nobody has reacted to, and `diff` cannot read a field
+           that is not there — so a first reaction is checked on the
+           incoming map, which a dotted write leaves holding one key. */
+        function touchesOnlyOwnReaction() {
+          return 'reactions' in resource.data
+            ? request.resource.data.reactions
+                .diff(resource.data.reactions)
+                .affectedKeys()
+                .hasOnly([request.auth.uid])
+            : request.resource.data.reactions.keys().hasOnly([request.auth.uid]);
+        }
+
+        function ownReactionIsSound() {
+          return !(request.auth.uid in request.resource.data.reactions) ||
+            (request.resource.data.reactions[request.auth.uid] is list &&
+             request.resource.data.reactions[request.auth.uid].size() <= 12 &&
+             request.resource.data.reactions[request.auth.uid].hasOnly(reactionPalette()));
+        }
+
         /* The client writes this one directly, so this rule is the only
            thing standing between a text field and the collection: it
            pins the author to the session, the timestamp to the server,
@@ -517,8 +545,14 @@ service cloud.firestore {
         allow create: if isSignedIn()
           && request.resource.data.keys().hasOnly([
                'senderId', 'createdAt', 'text', 'editedAt', 'deletedAt', 'attachment',
-               'asCompany', 'replyToId'
+               'asCompany', 'replyToId', 'mentions'
              ])
+          /* Who the message names, by uid. Bounded so one line cannot
+             fan a push out to the whole workspace; whether each uid may
+             read the thread is checked by the server before it pushes. */
+          && (!('mentions' in request.resource.data) ||
+              (request.resource.data.mentions is list &&
+               request.resource.data.mentions.size() <= 20))
           /* A reply names the message it answers by id and nothing more.
              The path keeps it inside this thread, and the quote is drawn
              from that message, so there is no text here to forge. Not
@@ -556,7 +590,20 @@ service cloud.firestore {
            a browser able to change a message directly could change it
            without the record, and the account holder's view of what was
            said would quietly stop being true. */
-        allow update: if false;
+        /* The one client update: your own reactions, and nothing else.
+           It is not an edit — it changes nothing anybody said — so it
+           does not need the history record that keeps edits on the
+           Admin SDK. Anyone who can read the thread may react, which is
+           what lets a Member answer a Town Hall notice with a 👍 without
+           being able to post in it. An archived channel is read-only all
+           the way down. */
+        allow update: if isSignedIn()
+          && editedKeys().hasOnly(['reactions'])
+          && mayReadThread()
+          && (conversation().type != 'channel' || channelOpen(conversation()))
+          && resource.data.get('deletedAt', null) == null
+          && touchesOnlyOwnReaction()
+          && ownReactionIsSound();
         allow delete: if false;
       }
 

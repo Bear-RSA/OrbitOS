@@ -12,10 +12,12 @@ import {
   canManageTownHall,
   canOpenDm,
   canPostToConversation,
+  canReadConversation,
   conversationFacts,
   type ConversationDocFacts,
 } from "@/lib/messages/access";
 import { attachmentPreview } from "@/lib/messages/attachment";
+import { readMentions } from "@/lib/messages/mentions";
 import {
   PREVIEW_WIDTH_PX,
   admitChatImage,
@@ -520,8 +522,17 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
         error: parsed.error.issues[0]?.message ?? "Invalid picture.",
       };
     }
-    const { conversationId, publicId, width, height, bytes, text, asCompany, replyToId } =
-      parsed.data;
+    const {
+      conversationId,
+      publicId,
+      width,
+      height,
+      bytes,
+      text,
+      asCompany,
+      replyToId,
+      mentions,
+    } = parsed.data;
 
     const caller = await requireCaller();
     if (!caller.ok) return { success: false, error: caller.error };
@@ -604,6 +615,7 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
         createdAt: AdminTimestamp.now(),
         asCompany,
         replyToId,
+        ...(mentions.length ? { mentions } : {}),
         editedAt: null,
         deletedAt: null,
       });
@@ -622,14 +634,11 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
     if (refused) return { success: false, error: refused };
     /* After the response, so the sender is not held up — and not a bare
        un-awaited promise, which Vercel freezes along with the function. */
-    after(() =>
-      pushNewMessage(
-        conversationId,
-        conversation,
-        caller,
-        text ? messagePreview(text) : attachmentPreview("image")
-      )
-    );
+    const preview = text ? messagePreview(text) : attachmentPreview("image");
+    after(async () => {
+      const named = await deliverMentions(conversationRef, conversation, caller, mentions, preview);
+      await pushNewMessage(conversationId, conversation, caller, preview, named);
+    });
 
     return { success: true, conversationId };
   } catch (err: any) {
@@ -654,12 +663,19 @@ function pushNewMessage(
   conversationId: string,
   conversation: FirebaseFirestore.DocumentData,
   caller: { uid: string; name: string },
-  preview: string
+  preview: string,
+  /** People already told by a mention push, so nobody's phone buzzes twice. */
+  alreadyTold: readonly string[] = []
 ): Promise<void> {
-  if (conversation.type === "townhall") return Promise.resolve();
+  /* A channel has no participant list either, and it is left out for the
+     same reason: a team's chatter is not addressed to anyone. Naming
+     somebody is how a channel reaches a phone — see `deliverMentions`. */
+  if (conversation.type === "townhall" || conversation.type === "channel") {
+    return Promise.resolve();
+  }
 
   const toUids = ((conversation.participantIds as string[]) ?? []).filter(
-    (uid) => uid !== caller.uid
+    (uid) => uid !== caller.uid && !alreadyTold.includes(uid)
   );
   const title =
     conversation.type === "group" && conversation.name
@@ -667,6 +683,72 @@ function pushNewMessage(
       : caller.name;
 
   return sendMessagePush({ toUids, title, body: preview, conversationId });
+}
+
+/**
+ * Tells the people a message names.
+ *
+ * The list came from the sender's browser, so every uid is checked: it
+ * must be somebody else, in the workspace, and able to read this
+ * thread — a mention cannot be used to push a channel's words to a
+ * phone outside the team, or Town Hall's to another workspace. Those
+ * who pass get `mentionedAt` stamped, so their rail shows an @ until
+ * they read past it, and a push saying who named them and where.
+ *
+ * Returns who was told, so the ordinary push can leave them out.
+ */
+async function deliverMentions(
+  conversationRef: FirebaseFirestore.DocumentReference,
+  conversation: FirebaseFirestore.DocumentData,
+  caller: { uid: string; name: string },
+  rawMentions: unknown,
+  preview: string
+): Promise<string[]> {
+  try {
+    const uids = Array.from(new Set(readMentions(rawMentions))).filter((id) => id !== caller.uid);
+    if (uids.length === 0) return [];
+
+    const snaps = await adminDb.getAll(
+      ...uids.map((id) => adminDb.collection("users").doc(id))
+    );
+    const allowed = snaps
+      .filter((snap) => snap.exists)
+      .filter((snap) => {
+        const user = snap.data()!;
+        return canReadConversation(
+          conversationFacts(conversation as ConversationDocFacts, {
+            uid: snap.id,
+            orgId: (user.orgId as string) ?? "",
+            role: (user.role as string) ?? null,
+            departmentId: typeof user.departmentId === "string" ? user.departmentId : null,
+          })
+        ).allowed;
+      })
+      .map((snap) => snap.id);
+    if (allowed.length === 0) return [];
+
+    const now = AdminTimestamp.now();
+    await conversationRef.update(
+      Object.fromEntries(allowed.map((uid) => [`mentionedAt.${uid}`, now]))
+    );
+
+    const where =
+      conversation.type === "dm"
+        ? ""
+        : conversation.type === "channel"
+          ? ` in #${(conversation.name as string) || "channel"}`
+          : ` in ${(conversation.name as string) || "a group"}`;
+    await sendMessagePush({
+      toUids: allowed,
+      title: `${caller.name} mentioned you${where}`,
+      body: preview,
+      conversationId: conversationRef.id,
+    });
+    return allowed;
+  } catch (err) {
+    console.error("[MessageAction] Failed to deliver mentions:", err);
+    return [];
+  }
 }
 
 /** A message older than this is history, not news, and is never pushed. */
@@ -729,7 +811,14 @@ export async function notifyMessageAction(input: unknown): Promise<void> {
       ? messagePreview(text)
       : attachmentPreview(message.attachment?.kind ?? "gif");
 
-    await pushNewMessage(conversationId, conversation, caller, preview);
+    const named = await deliverMentions(
+      conversationRef,
+      conversation,
+      caller,
+      message.mentions,
+      preview
+    );
+    await pushNewMessage(conversationId, conversation, caller, preview, named);
   } catch (err) {
     console.error("[MessageAction] Failed to push message:", err);
   }
