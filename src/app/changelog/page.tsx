@@ -20,6 +20,36 @@ export default function ChangelogPage() {
     entries: { title: string; desc: string }[];
   }[] = [
     {
+      month: "December 2026",
+      version: "v6.0",
+      entries: [
+        {
+          title: "Team Channels",
+          desc: "Every department now has its own channels in a new Teams tab in Messages. Each team starts with General, and anyone in the team can open a channel for a topic. You see your own team's channels; owners and executives see every team's. Channels can be renamed, described and archived, and archived ones stay readable."
+        },
+        {
+          title: "Reactions",
+          desc: "React to any message you can read with one of twelve emoji. Tap a reaction to add yours or take it back, and hover to see who reacted. Members can react to Town Hall notices too."
+        },
+        {
+          title: "@Mentions",
+          desc: "Type @ to name someone in a message. They get a notification, their name stands out in the message, and the chat shows an @ until they have read it. Mentions are how a channel or Town Hall post reaches someone's phone."
+        },
+        {
+          title: "Typing Indicator",
+          desc: "See when someone is writing a reply, just above the message box."
+        },
+        {
+          title: "Documents in Chat",
+          desc: "Send PDFs, Word, Excel, PowerPoint, text and ZIP files up to 25 MB with the paperclip, or drop them on the message box. Files are stored privately: each download is checked against who can read the chat, and the link expires after ten minutes."
+        },
+        {
+          title: "Statuses",
+          desc: "Click your picture in the header to set yourself as Available, Busy, Do not disturb, Away or Offline, and leave a status message that clears itself, with an out-of-office option. You show as In a call automatically during calls. Do not disturb stops notifications and makes incoming calls silent."
+        }
+      ]
+    },
+    {
       month: "October 2026",
       version: "v5.9",
       entries: [
