@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { getDashboardData } from "@/lib/services/dashboard-service";
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
+import { StuckLoaderEscape } from "@/components/brand/stuck-loader-escape";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { MailHealthBanner } from "@/components/dashboard/mail-health-banner";
 import { DashboardView } from "@/components/dashboard/dashboard-view";
@@ -110,6 +111,7 @@ export default function DashboardPage() {
           </span>
           <div className="h-px w-24 bg-gradient-to-r from-transparent via-line/15 to-transparent"></div>
         </div>
+        <StuckLoaderEscape />
       </div>
     );
   }
