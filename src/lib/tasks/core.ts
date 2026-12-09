@@ -1,9 +1,21 @@
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 
 import { adminDb } from "@/lib/firebase/admin";
-import { coerceDateKey, dateKeyToInstant } from "@/lib/utils/dates";
+import { coerceDateKey, dateKeyToInstant, toDateKeyInZone } from "@/lib/utils/dates";
+import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 import { logActivity } from "@/lib/telemetry";
-import type { TaskStatus } from "@/types/task";
+import { nextDueKey, normalizeRepeat } from "@/lib/tasks/repeat";
+import {
+  MAX_SUBTASKS,
+  cleanSubtaskTitle,
+  mentionsIn,
+  newSubtaskId,
+} from "@/lib/tasks/checklist";
+import { sendTaskCommentPush } from "@/lib/notifications/push-sender";
+import type { Subtask as ClientSubtask, TaskRepeat, TaskStatus } from "@/types/task";
+
+/** A subtask as the Admin SDK stores it; the client type uses the web Timestamp. */
+type Subtask = Omit<ClientSubtask, "doneAt"> & { doneAt?: AdminTimestamp | null };
 
 /* ------------------------------------------------------------------ */
 /*  Task core                                                          */
@@ -120,6 +132,23 @@ export interface CreateTaskFields {
   assignedTo?: string[];
   milestone?: string;
   dueDate?: string | null;
+  /** "daily" | "weekdays" | "weekly" | "monthly", or null / "none". */
+  repeat?: unknown;
+  /** Checklist lines to start with. */
+  subtasks?: string[];
+}
+
+/** Checklist lines from a form, cleaned, or the reason they cannot be stored. */
+function initialSubtasks(titles: string[] | undefined): { subtasks: Subtask[] } | { error: string } {
+  const subtasks: Subtask[] = [];
+  for (const raw of titles ?? []) {
+    if (typeof raw === "string" && !raw.trim()) continue;
+    const cleaned = cleanSubtaskTitle(raw);
+    if ("error" in cleaned) return cleaned;
+    subtasks.push({ id: newSubtaskId(), title: cleaned.title, done: false, doneBy: null, doneAt: null });
+  }
+  if (subtasks.length > MAX_SUBTASKS) return { error: `A task can have at most ${MAX_SUBTASKS} subtasks.` };
+  return { subtasks };
 }
 
 export async function createTask(
@@ -130,6 +159,11 @@ export async function createTask(
 
   if (!title || !title.trim()) return { success: false, error: "Title is required." };
   if (!projectId) return { success: false, error: "Project is required." };
+
+  const repeat = fields.repeat === undefined ? null : normalizeRepeat(fields.repeat, coerceDateKey(dueDate));
+  if (repeat === undefined) return { success: false, error: "Repeat must be daily, weekdays, weekly or monthly." };
+  const checklist = initialSubtasks(fields.subtasks);
+  if ("error" in checklist) return { success: false, error: checklist.error };
 
   const projectSnap = await adminDb.collection("projects").doc(projectId).get();
   if (!projectSnap.exists || projectSnap.data()?.orgId !== actor.orgId) {
@@ -156,6 +190,9 @@ export async function createTask(
     status: "todo",
     isBlocked: false,
     taskNotes: [],
+    subtasks: checklist.subtasks,
+    repeat,
+    nextOccurrenceId: null,
     createdAt: now,
     updatedAt: now,
     lastUpdatedAt: now,
@@ -196,6 +233,8 @@ export interface UpdateTaskFields {
   assignedTo?: string[];
   milestone?: string;
   dueDate?: string | null;
+  /** "daily" | "weekdays" | "weekly" | "monthly", or null / "none" to stop. */
+  repeat?: unknown;
 }
 
 export async function updateTask(
@@ -232,6 +271,17 @@ export async function updateTask(
     firestoreUpdates.dueDate = key
       ? AdminTimestamp.fromDate(dateKeyToInstant(key))
       : null;
+  }
+  if (updates.repeat !== undefined) {
+    const dueKey =
+      firestoreUpdates.dueDateKey !== undefined
+        ? (firestoreUpdates.dueDateKey as string | null)
+        : (loaded.snap.data()!.dueDateKey ?? null);
+    const repeat = normalizeRepeat(updates.repeat, dueKey);
+    if (repeat === undefined) {
+      return { success: false, error: "Repeat must be daily, weekdays, weekly or monthly." };
+    }
+    firestoreUpdates.repeat = repeat;
   }
 
   await adminDb.collection("tasks").doc(taskId).update(firestoreUpdates);
@@ -315,8 +365,23 @@ export async function setTaskStatus(
     updates.completedAt = null;
   }
 
-  await adminDb.collection("tasks").doc(taskId).update(updates);
+  let nextTask: { id: string; dueDateKey: string } | null = null;
+  if (status === "done" && previousStatus !== "done" && task.repeat && !task.nextOccurrenceId) {
+    nextTask = await completeRepeating(taskId, updates);
+  } else {
+    await adminDb.collection("tasks").doc(taskId).update(updates);
+  }
   console.log(`[TaskAction] Status updated for ${taskId}: ${previousStatus} → ${status}`);
+
+  if (nextTask) {
+    await logActivity({
+      eventType: "DIRECTIVE_CREATED",
+      orgId: task.orgId,
+      projectId: task.projectId ?? null,
+      actor: { uid: actor.uid, name: actor.name },
+      metadata: { taskId: nextTask.id, taskTitle: task.title, dueDateKey: nextTask.dueDateKey, repeatOf: taskId },
+    });
+  }
 
   /* Completion is a transition to "done" rather than an event of its own,
      which is how the in-app feed has always recorded it. The debrief
@@ -337,6 +402,150 @@ export async function setTaskStatus(
   });
 
   return { success: true };
+}
+
+/**
+ * Marks a repeating task done and creates its next copy, in one
+ * transaction. `nextOccurrenceId` is the latch: done, reopened and done
+ * again still makes one copy, and two people ticking it at once make one.
+ *
+ * The copy keeps the title, description, people, milestone, repeat rule
+ * and checklist (unticked). Comments stay with the finished one.
+ */
+async function completeRepeating(
+  taskId: string,
+  updates: Record<string, any>
+): Promise<{ id: string; dueDateKey: string } | null> {
+  const ref = adminDb.collection("tasks").doc(taskId);
+  return adminDb.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const data = snap.data();
+    if (!snap.exists || !data) return null;
+    const repeat = data.repeat as TaskRepeat | null | undefined;
+    if (!repeat || data.nextOccurrenceId) {
+      tx.update(ref, updates);
+      return null;
+    }
+
+    const todayKey = toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
+    const dueDateKey = nextDueKey(data.dueDateKey ?? null, repeat, todayKey);
+    const nextRef = adminDb.collection("tasks").doc();
+    const now = AdminTimestamp.now();
+    const subtasks: Subtask[] = (Array.isArray(data.subtasks) ? data.subtasks : []).map((s: Subtask) => ({
+      id: newSubtaskId(),
+      title: s.title,
+      done: false,
+      doneBy: null,
+      doneAt: null,
+    }));
+
+    tx.set(nextRef, {
+      title: data.title,
+      description: data.description ?? "",
+      projectId: data.projectId,
+      orgId: data.orgId,
+      assignedTo: Array.isArray(data.assignedTo) ? data.assignedTo : [],
+      milestone: data.milestone ?? "Unassigned",
+      createdBy: data.createdBy,
+      dueDateKey,
+      dueDate: AdminTimestamp.fromDate(dateKeyToInstant(dueDateKey)),
+      status: "todo",
+      isBlocked: false,
+      taskNotes: [],
+      subtasks,
+      repeat,
+      nextOccurrenceId: null,
+      repeatOf: taskId,
+      createdAt: now,
+      updatedAt: now,
+      lastUpdatedAt: now,
+      completedAt: null,
+    });
+    tx.update(ref, { ...updates, nextOccurrenceId: nextRef.id });
+    return { id: nextRef.id, dueDateKey };
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Subtasks                                                           */
+/*                                                                     */
+/*  Stored as an array on the task, so the list, the dialog and the    */
+/*  API read them with the task and no extra query. Firestore cannot   */
+/*  change one element of an array of objects, so every write reads,   */
+/*  changes and writes the array in a transaction.                     */
+/* ------------------------------------------------------------------ */
+
+async function changeSubtasks(
+  actor: TaskActor,
+  taskId: string,
+  change: (subtasks: Subtask[]) => Subtask[] | { error: string }
+): Promise<CoreResult> {
+  const loaded = await loadOwnTask(actor, taskId);
+  if ("error" in loaded) return { success: false, error: loaded.error! };
+
+  const ref = adminDb.collection("tasks").doc(taskId);
+  const error = await adminDb.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const current: Subtask[] = Array.isArray(snap.data()?.subtasks) ? snap.data()!.subtasks : [];
+    const next = change(current);
+    if (!Array.isArray(next)) return next.error;
+    const now = AdminTimestamp.now();
+    tx.update(ref, { subtasks: next, updatedAt: now, lastUpdatedAt: now });
+    return null;
+  });
+  return error ? { success: false, error } : { success: true };
+}
+
+export async function addSubtask(
+  actor: TaskActor,
+  taskId: string,
+  title: unknown
+): Promise<CoreResult> {
+  const cleaned = cleanSubtaskTitle(title);
+  if ("error" in cleaned) return { success: false, error: cleaned.error };
+  return changeSubtasks(actor, taskId, (subtasks) =>
+    subtasks.length >= MAX_SUBTASKS
+      ? { error: `A task can have at most ${MAX_SUBTASKS} subtasks.` }
+      : [...subtasks, { id: newSubtaskId(), title: cleaned.title, done: false, doneBy: null, doneAt: null }]
+  );
+}
+
+export async function setSubtaskDone(
+  actor: TaskActor,
+  taskId: string,
+  subtaskId: string,
+  done: boolean
+): Promise<CoreResult> {
+  return changeSubtasks(actor, taskId, (subtasks) => {
+    if (!subtasks.some((s) => s.id === subtaskId)) return { error: "That subtask was removed." };
+    return subtasks.map((s) =>
+      s.id === subtaskId
+        ? { ...s, done, doneBy: done ? actor.uid : null, doneAt: done ? AdminTimestamp.now() : null }
+        : s
+    );
+  });
+}
+
+export async function renameSubtask(
+  actor: TaskActor,
+  taskId: string,
+  subtaskId: string,
+  title: unknown
+): Promise<CoreResult> {
+  const cleaned = cleanSubtaskTitle(title);
+  if ("error" in cleaned) return { success: false, error: cleaned.error };
+  return changeSubtasks(actor, taskId, (subtasks) => {
+    if (!subtasks.some((s) => s.id === subtaskId)) return { error: "That subtask was removed." };
+    return subtasks.map((s) => (s.id === subtaskId ? { ...s, title: cleaned.title } : s));
+  });
+}
+
+export async function removeSubtask(
+  actor: TaskActor,
+  taskId: string,
+  subtaskId: string
+): Promise<CoreResult> {
+  return changeSubtasks(actor, taskId, (subtasks) => subtasks.filter((s) => s.id !== subtaskId));
 }
 
 export async function setTaskBlocked(
@@ -379,20 +588,130 @@ export async function addTaskNote(
   if ("error" in loaded) return { success: false, error: loaded.error! };
 
   const noteId = `note_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const text = content.trim();
+  const mentions = await mentionedMembers(actor, text);
 
   await adminDb.collection("tasks").doc(taskId).update({
     taskNotes: FieldValue.arrayUnion({
       id: noteId,
-      content: content.trim(),
+      content: text,
       createdAt: AdminTimestamp.now(),
       createdBy: actor.uid,
+      mentions,
     }),
     updatedAt: AdminTimestamp.now(),
     lastUpdatedAt: AdminTimestamp.now(),
   });
 
   console.log(`[TaskAction] Note added to task ${taskId} by ${actor.uid}`);
+
+  const task = loaded.snap.data()!;
+  await notifyComment(actor, taskId, task, text, mentions);
   return { success: true, noteId };
+}
+
+/** Workspace members a comment names with "@Full Name". */
+async function mentionedMembers(actor: TaskActor, text: string): Promise<string[]> {
+  if (!text.includes("@")) return [];
+  const snap = await adminDb.collection("users").where("orgId", "==", actor.orgId).select("name").get();
+  const people = snap.docs.map((doc) => ({ id: doc.id, name: String(doc.data().name ?? "") }));
+  return mentionsIn(text, people).filter((uid) => uid !== actor.uid);
+}
+
+/** Push to the people mentioned, and to the assignees. Never to the author. */
+async function notifyComment(
+  actor: TaskActor,
+  taskId: string,
+  task: FirebaseFirestore.DocumentData,
+  text: string,
+  mentions: string[]
+): Promise<void> {
+  const preview = text.length > 140 ? `${text.slice(0, 139)}…` : text;
+  const projectId = String(task.projectId ?? "");
+  const title = String(task.title ?? "a task");
+  const assignees: string[] = Array.isArray(task.assignedTo) ? task.assignedTo : [];
+  const others = assignees.filter((uid) => uid !== actor.uid && !mentions.includes(uid));
+
+  await Promise.all([
+    mentions.length > 0 &&
+      sendTaskCommentPush({
+        toUids: mentions,
+        title: `${actor.name} mentioned you on “${title}”`,
+        body: preview,
+        taskId,
+        projectId,
+      }),
+    others.length > 0 &&
+      sendTaskCommentPush({
+        toUids: others,
+        title: `${actor.name} commented on “${title}”`,
+        body: preview,
+        taskId,
+        projectId,
+      }),
+  ]);
+}
+
+/**
+ * Changes or removes a comment. Only its author may edit it; the author
+ * or the workspace owner may delete it. Read and written in a
+ * transaction, since one comment cannot be changed inside the array.
+ */
+async function changeNote(
+  actor: TaskActor,
+  taskId: string,
+  noteId: string,
+  change: { content: string } | { remove: true },
+  isOwner: boolean
+): Promise<CoreResult> {
+  const loaded = await loadOwnTask(actor, taskId);
+  if ("error" in loaded) return { success: false, error: loaded.error! };
+
+  const ref = adminDb.collection("tasks").doc(taskId);
+  const mentions = "content" in change ? await mentionedMembers(actor, change.content) : [];
+
+  const error = await adminDb.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const notes: any[] = Array.isArray(snap.data()?.taskNotes) ? snap.data()!.taskNotes : [];
+    const note = notes.find((n) => n?.id === noteId);
+    if (!note) return "That comment was already deleted.";
+
+    const mine = note.createdBy === actor.uid;
+    if ("content" in change && !mine) return "Only the person who wrote a comment can edit it.";
+    if ("remove" in change && !mine && !isOwner) return "Only the author or the workspace owner can delete a comment.";
+
+    const next =
+      "remove" in change
+        ? notes.filter((n) => n?.id !== noteId)
+        : notes.map((n) =>
+            n?.id === noteId ? { ...n, content: change.content, editedAt: AdminTimestamp.now(), mentions } : n
+          );
+    tx.update(ref, { taskNotes: next, updatedAt: AdminTimestamp.now() });
+    return null;
+  });
+  return error ? { success: false, error } : { success: true };
+}
+
+export async function editTaskNote(
+  actor: TaskActor,
+  taskId: string,
+  noteId: string,
+  content: unknown
+): Promise<CoreResult> {
+  if (typeof content !== "string" || !content.trim()) return { success: false, error: "Comments cannot be empty." };
+  if (content.length > MAX_NOTE_LENGTH) {
+    return { success: false, error: `Comments are limited to ${MAX_NOTE_LENGTH} characters.` };
+  }
+  return changeNote(actor, taskId, noteId, { content: content.trim() }, false);
+}
+
+export async function deleteTaskNote(
+  actor: TaskActor,
+  taskId: string,
+  noteId: string,
+  isOwner: boolean
+): Promise<CoreResult> {
+  return changeNote(actor, taskId, noteId, { remove: true }, isOwner);
 }
 
 /* ------------------------------------------------------------------ */
@@ -424,6 +743,10 @@ export interface TaskView {
   createdAt: string | null;
   updatedAt: string | null;
   completedAt: string | null;
+  /** The checklist, in order. */
+  subtasks: { id: string; title: string; done: boolean }[];
+  /** "daily" | "weekdays" | "weekly" | "monthly", or null. */
+  repeat: string | null;
   notes?: { id: string; content: string; createdAt: string | null; author: { id: string; name: string } }[];
 }
 
@@ -472,6 +795,12 @@ async function toViews(
       createdAt: iso(data.createdAt),
       updatedAt: iso(data.updatedAt),
       completedAt: iso(data.completedAt),
+      subtasks: (Array.isArray(data.subtasks) ? data.subtasks : []).map((sub: any) => ({
+        id: String(sub?.id ?? ""),
+        title: String(sub?.title ?? ""),
+        done: Boolean(sub?.done),
+      })),
+      repeat: typeof data.repeat?.every === "string" ? data.repeat.every : null,
     };
     if (withNotes) {
       view.notes = (Array.isArray(data.taskNotes) ? data.taskNotes : []).map((note: any) => ({

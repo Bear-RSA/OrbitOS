@@ -2,11 +2,37 @@ import { Timestamp } from "firebase/firestore";
 
 export type TaskStatus = "todo" | "doing" | "done";
 
+/** A comment on a task. Stored as `taskNotes` for older documents' sake. */
 export interface TaskNote {
   id: string;
   content: string;
   createdAt: Timestamp;
   createdBy: string;
+  /** Set when the author changed the text after posting. */
+  editedAt?: Timestamp | null;
+  /** Members named with @ in the text, who were notified. */
+  mentions?: string[];
+}
+
+/** One line of a task's checklist. */
+export interface Subtask {
+  id: string;
+  title: string;
+  done: boolean;
+  doneBy?: string | null;
+  doneAt?: Timestamp | null;
+}
+
+export type RepeatEvery = "daily" | "weekdays" | "weekly" | "monthly";
+
+/** How a task comes back once it is done. */
+export interface TaskRepeat {
+  every: RepeatEvery;
+  /**
+   * Monthly only: the day of the month it is due. Kept so a task due on
+   * the 31st comes back on the 31st after a short month, not the 28th.
+   */
+  monthDay?: number | null;
 }
 
 export interface Task {
@@ -39,6 +65,11 @@ export interface Task {
   isBlocked: boolean;
   blockedReason?: string;
   taskNotes?: TaskNote[];
+  subtasks?: Subtask[];
+  /** Null or missing: the task does not repeat. */
+  repeat?: TaskRepeat | null;
+  /** The next copy of a repeating task, once this one was marked done. */
+  nextOccurrenceId?: string | null;
 }
 
 export interface CreateTaskInput {

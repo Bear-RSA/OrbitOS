@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { Label } from "@/components/ui/label";
+import { RepeatField } from "@/components/tasks/repeat-field";
 import { X, ChevronDown } from "lucide-react";
 
 interface CreateTaskDialogProps {
@@ -132,6 +133,7 @@ export function CreateTaskDialog({
         milestone: data.milestone || "Unassigned",
         createdBy: currentUserId,
         dueDate: data.dueDate || null,
+        repeat: data.repeat ?? "none",
       });
       if (!result.success) throw new Error(result.error);
 
@@ -308,6 +310,8 @@ export function CreateTaskDialog({
               />
             </div>
           </div>
+
+          <RepeatField id="task-repeat" registration={register("repeat")} />
 
 
           {error && <p role="alert" className="text-[12px] text-orbit-red">{error}</p>}

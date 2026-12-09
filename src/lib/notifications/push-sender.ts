@@ -240,3 +240,30 @@ export async function sendMessagePush(push: MessagePush): Promise<void> {
     { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
   );
 }
+
+export interface TaskCommentPush {
+  toUids: string[];
+  title: string;
+  body: string;
+  taskId: string;
+  projectId: string;
+}
+
+/**
+ * Tells people about a comment on a task: the ones it @mentions, and the
+ * people the task is assigned to. One card per task, replaced by the
+ * next comment, like a chat thread. Do not disturb is respected.
+ */
+export async function sendTaskCommentPush(push: TaskCommentPush): Promise<void> {
+  const toUids = await withoutQuiet(push.toUids);
+  return sendPush(
+    toUids,
+    {
+      title: push.title,
+      body: push.body,
+      tag: `orbit-task-${push.taskId}`,
+      url: `/projects/${encodeURIComponent(push.projectId)}#task-${encodeURIComponent(push.taskId)}`,
+    },
+    { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
+  );
+}

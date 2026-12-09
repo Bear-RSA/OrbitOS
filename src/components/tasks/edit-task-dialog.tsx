@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { RepeatField } from "@/components/tasks/repeat-field";
 import { X, ChevronDown } from "lucide-react";
 
 import { recordTelemetryAction } from "@/app/actions/telemetry";
@@ -79,6 +80,7 @@ export function EditTaskDialog({
          milestone: task.milestone || null,
          // The date input speaks the same "YYYY-MM-DD" the key stores.
          dueDate: dueDateKeyOf(task),
+         repeat: task.repeat?.every ?? "none",
       });
     }
   }, [task, open, reset]);
@@ -120,6 +122,7 @@ export function EditTaskDialog({
           assignedTo: data.assignedTo,
           milestone: data.milestone || "Unassigned",
           dueDate: data.dueDate || null,
+          repeat: data.repeat ?? "none",
         },
       });
       if (!result.success) throw new Error(result.error);
@@ -281,6 +284,8 @@ export function EditTaskDialog({
               />
             </div>
           </div>
+
+          <RepeatField id="edit-task-repeat" registration={register("repeat")} />
 
 
           <DialogFooter className="flex-row justify-start sm:justify-start gap-4 mt-10">
