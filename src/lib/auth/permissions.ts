@@ -292,6 +292,21 @@ export async function resolveTranscriptLimit(orgId: string): Promise<number> {
 }
 
 /**
+ * AI meeting recaps this organization's plan may generate in a month.
+ *
+ * Same contract as `resolveTranscriptLimit`: -1 means "the tier does not
+ * narrow it", and the ceiling in `lib/transcripts/recap-ceiling` governs
+ * regardless of the guardrails flag.
+ */
+export async function resolveRecapLimit(orgId: string): Promise<number> {
+  if (!GUARDRAILS_ENABLED) return -1;
+  if (!orgId) return -1;
+
+  const tier = await resolveOrgTier(orgId);
+  return TIER_DEFINITIONS[tier].limits.maxRecapsPerMonth;
+}
+
+/**
  * Pictures this organization's plan may paste or attach into chat in a
  * month.
  *

@@ -22,6 +22,24 @@ export interface CreateRoomOptions {
   /** The room stops working here. Already clamped by `ceiling.ts`. */
   expiresAt: Date;
   maxParticipants: number;
+  /**
+   * Whether the provider's own in-room chat is on. Off for rooms only
+   * members can enter (direct and group calls): their chat is drawn by
+   * OrbitOS and saved to Messages, so it outlives the call. On for
+   * scheduled rooms, where guests and walk-ins have no OrbitOS account
+   * and the provider's chat is the only one they can use.
+   *
+   * Defaults to on. Reconciled on every get-or-create, so a room made
+   * before this existed is switched over the next time someone joins.
+   */
+  providerChat?: boolean;
+  /**
+   * Whether the room has a lobby. On for scheduled rooms, which anyone
+   * holding the link can reach; a pass with `mustKnock` then waits there
+   * until somebody in the room admits it. Members and invited guests are
+   * never asked to knock.
+   */
+  lobby?: boolean;
 }
 
 export interface CreatedRoom {
@@ -66,6 +84,8 @@ export interface MintTokenOptions {
   isOwner?: boolean;
   /** Go straight into the room, past the provider's camera-check screen. */
   skipPrejoin?: boolean;
+  /** Wait in the room's lobby to be admitted. See `CreateRoomOptions.lobby`. */
+  mustKnock?: boolean;
 }
 
 export interface CallProvider {

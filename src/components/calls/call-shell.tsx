@@ -3,11 +3,15 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Maximize2,
+  MessageSquare,
   Mic,
   MicOff,
   Minimize2,
   PhoneOff,
 } from "lucide-react";
+import { CallChatPanel, useCallChat, type CallChatSpec } from "@/components/calls/call-chat-panel";
+import { useRoomParticipants } from "@/hooks/use-room-participants";
+
 import { useCall } from "@/contexts/call-context";
 import { useCallContinuity } from "@/hooks/use-call-continuity";
 import { useRoomNotices } from "@/hooks/use-room-notices";
@@ -106,6 +110,22 @@ export function CallShell({
      every surface wraps itself in this shell. */
   const notices = useRoomNotices({ frame, roomId, title });
 
+  /* Everyone in the room, once, for the controls below that need it. */
+  const participants = useRoomParticipants(frame);
+
+  /* The call's chat, saved to Messages. Direct and group calls only —
+     a scheduled room may hold guests with no OrbitOS account, so it
+     keeps the provider's own chat. See `actions/call-chat`. */
+  const [chatOpen, setChatOpen] = useState(false);
+  const chatCallId = call?.callKind === "direct" ? call.callId ?? null : null;
+  const chatConversationId = call?.callKind === "group" ? call.conversationId ?? null : null;
+  const chatSpec: CallChatSpec | null = chatCallId
+    ? { kind: "direct", callId: chatCallId }
+    : chatConversationId
+      ? { kind: "group", conversationId: chatConversationId }
+      : null;
+  const chat = useCallChat(chatSpec, participants.length, chatOpen && !minimized);
+
   useEffect(() => {
     if (transcription.status !== "recording" || !roomId) return;
     producedRef.current = { roomId, title: callTitle };
@@ -177,6 +197,27 @@ export function CallShell({
         <div className="flex shrink-0 items-center gap-1.5">
           {!minimized && actions}
 
+          {!minimized && chatSpec && (
+            <button
+              type="button"
+              onClick={() => setChatOpen((v) => !v)}
+              aria-label={chatOpen ? "Close chat" : chat.unread ? `Chat, ${chat.unread} new` : "Chat"}
+              aria-pressed={chatOpen}
+              title="Chat"
+              className={cn(
+                "relative flex h-7 w-7 items-center justify-center rounded-lg border border-line/[0.06] text-ink transition-colors",
+                chatOpen ? "bg-surface-raised" : "bg-surface-control hover:bg-surface-raised"
+              )}
+            >
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden />
+              {!chatOpen && chat.unread > 0 && (
+                <span className="absolute -right-1 -top-1 min-w-[16px] rounded-full bg-orbit-amber px-1 text-center text-[9px] font-semibold leading-4 text-black">
+                  {chat.unread > 9 ? "9+" : chat.unread}
+                </span>
+              )}
+            </button>
+          )}
+
           {/* Asking for a transcript, and the sign that one is being
               taken — visible to everyone in the room, including whoever
               declined. See `transcript-control`. Only once there is a
@@ -245,13 +286,17 @@ export function CallShell({
 
       {/* The slot the room lives in for the whole call. Its position in
           this tree never changes — see the note at the top. */}
-      <div className={cn("min-h-0 flex-1", minimized && "px-2 pb-2")}>
+      <div className={cn("min-h-0 flex-1", minimized && "px-2 pb-2", !minimized && chatOpen && "md:pr-[336px]")}>
         {children}
       </div>
 
       {/* After the slot, and absolutely positioned — a sibling that came
           and went above it would move the room. See `room-notices`. */}
       <RoomNotices notices={notices} minimized={minimized} />
+
+      {/* After the slot, absolutely positioned, for the reason the
+          notices are: a sibling above the room would move it. */}
+      {!minimized && chatOpen && chatSpec && <CallChatPanel state={chat} onClose={() => setChatOpen(false)} />}
 
       <TranscriptConsentDialog state={transcription} />
     </div>

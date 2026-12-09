@@ -37,6 +37,8 @@ interface CreateTaskDialogProps {
   members: Member[];
   currentUserId: string;
   onCreated: () => void;
+  /** Fields to start from, applied each time the dialog opens — a recap's action item, say. */
+  initial?: { title?: string; description?: string; assignedTo?: string[] };
 }
 
 export function CreateTaskDialog({
@@ -48,6 +50,7 @@ export function CreateTaskDialog({
   members,
   currentUserId,
   onCreated,
+  initial,
 }: CreateTaskDialogProps) {
   const [loading, setLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -76,11 +79,16 @@ export function CreateTaskDialog({
   useEffect(() => {
     if (open) {
       setValue("milestone", null);
+      if (initial) {
+        setValue("title", (initial.title ?? "").slice(0, 100));
+        setValue("description", (initial.description ?? "").slice(0, 500));
+        setValue("assignedTo", initial.assignedTo ?? []);
+      }
       setError(null);
       // Default to the first project so the common case is one click.
       setChosenProjectId(projectId ?? projects?.[0]?.id ?? "");
     }
-  }, [open, setValue, projectId, projects]);
+  }, [open, setValue, projectId, projects, initial]);
 
   // Close dropdown when clicking outside
   useEffect(() => {

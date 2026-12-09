@@ -41,7 +41,47 @@ interface DailyRoom {
   name: string;
   url: string;
   /** Unix seconds. Absent on a room created without an expiry. */
-  config?: { exp?: number };
+  config?: { exp?: number } & Partial<Record<keyof RoomFeatures, boolean>>;
+}
+
+/**
+ * The switches on Daily's built-in call screen that OrbitOS turns on.
+ *
+ * Daily ships these, tested, for free: a raised hand shows on the
+ * person's own tile, reactions float over the call, the People panel
+ * carries the organizer's mute and remove controls, and knocking is a
+ * lobby with Admit and Deny. Building them ourselves meant maintaining
+ * a copy of each that could never sit inside Daily's own tiles.
+ */
+interface RoomFeatures {
+  enable_chat: boolean;
+  enable_hand_raising: boolean;
+  enable_emoji_reactions: boolean;
+  enable_people_ui: boolean;
+  enable_knocking: boolean;
+}
+
+function roomFeatures(options: CreateRoomOptions): RoomFeatures {
+  return {
+    /* See `CreateRoomOptions.providerChat`. */
+    enable_chat: options.providerChat !== false,
+    enable_hand_raising: true,
+    enable_emoji_reactions: true,
+    enable_people_ui: true,
+    /* See `CreateRoomOptions.lobby`. */
+    enable_knocking: options.lobby === true,
+  };
+}
+
+/** The switches a room holds that differ from what this join wants. */
+function featureDrift(room: DailyRoom, wanted: RoomFeatures): Partial<RoomFeatures> | null {
+  const drift: Partial<RoomFeatures> = {};
+  for (const key of Object.keys(wanted) as (keyof RoomFeatures)[]) {
+    /* An absent key is treated as different: Daily only reports what
+       was set, and one update makes every key explicit from then on. */
+    if (room.config?.[key] !== wanted[key]) drift[key] = wanted[key];
+  }
+  return Object.keys(drift).length ? drift : null;
 }
 
 function createdRoom(room: DailyRoom): CreatedRoom {
@@ -131,8 +171,23 @@ export const dailyProvider: CallProvider = {
     /* Read before write. Every joiner after the first finds the room
        already there, and asking costs one GET against a create that
        would fail anyway. */
+    const features = roomFeatures(options);
+
     const existing = await request<DailyRoom>(`/rooms/${options.name}`, { method: "GET" });
     if (existing.ok) {
+      /* A room made before a switch existed is brought up to date here,
+         once, by whoever joins next. Best effort: a room with an old
+         setting still works, it just lacks the newer control. */
+      const drift = featureDrift(existing.data, features);
+      if (drift) {
+        const updated = await request<DailyRoom>(`/rooms/${options.name}`, {
+          method: "POST",
+          body: { properties: drift },
+        });
+        if (!updated.ok) {
+          console.warn(`[DailyProvider] Room switch update failed (${updated.status}): ${updated.detail}`);
+        }
+      }
       return createdRoom(existing.data);
     }
     if (existing.status !== 404) {
@@ -162,7 +217,9 @@ export const dailyProvider: CallProvider = {
              before it lands on other people's screens. */
           enable_prejoin_ui: true,
           enable_screenshare: true,
-          enable_chat: true,
+          /* Chat, hand raising, reactions, the People panel and knocking —
+             see `roomFeatures`. */
+          ...features,
           /* Prebuilt's picture-in-picture button: the call keeps floating
              over other apps when someone leaves the tab. A toggle in the
              room's own controls, so it is never forced on anyone. Not a
@@ -216,6 +273,10 @@ export const dailyProvider: CallProvider = {
           start_audio_off: false,
           /* Overrides the room's `enable_prejoin_ui` for this pass only. */
           ...(options.skipPrejoin ? { enable_prejoin_ui: false } : {}),
+          /* Waits at the door until somebody in the room admits them.
+             Needs the room's `enable_knocking`, and the prejoin screen,
+             which is where Daily shows the wait. */
+          ...(options.mustKnock ? { knocking: true } : {}),
           exp: unix(new Date(Date.now() + options.ttlSeconds * 1000)),
           ...(options.canPublish ? {} : { permissions: { canSend: [] } }),
         },

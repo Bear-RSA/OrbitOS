@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Download, FileText, Vault, X } from "lucide-react";
+import { Download, FileText, ListChecks, Vault, X } from "lucide-react";
+import { RecapDialog } from "@/components/calls/recap-dialog";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { VaultDocumentDialog } from "@/components/vault/vault-document-dialog";
 import { useTranscript } from "@/hooks/use-transcript";
@@ -34,6 +35,7 @@ interface TranscriptOutcomeProps {
 export function TranscriptOutcome({ roomId, title, onClose }: TranscriptOutcomeProps) {
   const { transcript, error, filed, download, file, presetFile } = useTranscript(roomId);
   const [filing, setFiling] = useState(false);
+  const [recapOpen, setRecapOpen] = useState(false);
 
   return (
     <>
@@ -104,9 +106,22 @@ export function TranscriptOutcome({ roomId, title, onClose }: TranscriptOutcomeP
                 {filed ? "In the Vault" : "File it"}
               </button>
             </div>
+
+            {transcript.lineCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setRecapOpen(true)}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-[12px] font-medium tracking-wide text-on-ink transition-colors hover:bg-ink-strong"
+              >
+                <ListChecks className="h-3.5 w-3.5" aria-hidden />
+                Recap and action items
+              </button>
+            )}
           </>
         )}
       </GlassSurface>
+
+      <RecapDialog roomId={roomId} title={transcript?.title || title} open={recapOpen} onOpenChange={setRecapOpen} />
 
       {presetFile && (
         <VaultDocumentDialog

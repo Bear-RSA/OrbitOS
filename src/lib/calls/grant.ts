@@ -36,6 +36,12 @@ export interface GrantRequest {
    * would turn the third person away from a call they belong in.
    */
   maxParticipants?: number;
+  /** See `CreateRoomOptions.providerChat`. */
+  providerChat?: boolean;
+  /** See `CreateRoomOptions.lobby`. */
+  lobby?: boolean;
+  /** See `MintTokenOptions.mustKnock`. Never for a member. */
+  mustKnock?: boolean;
 }
 
 /**
@@ -61,6 +67,8 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
       name: request.roomId,
       expiresAt: capRoomExpiry(new Date(Date.now() + request.minutes * 60_000)),
       maxParticipants: capParticipants(request.maxParticipants ?? 2),
+      providerChat: request.providerChat,
+      lobby: request.lobby,
     }),
     provider.mintAccessToken({
       room: request.roomId,
@@ -73,6 +81,7 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
          check and a second Join button is only delay. A guest keeps it —
          it is where they see the name they typed before others do. */
       skipPrejoin: request.isMember,
+      mustKnock: request.mustKnock === true && !request.isMember,
     }),
   ]);
 

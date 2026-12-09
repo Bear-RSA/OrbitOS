@@ -365,6 +365,9 @@ export async function joinScheduledCallAsGuestAction(
       identity: subject.id,
       displayName: name || subject.name,
       isMember: false,
+      /* Same room as everyone else's, so the same lobby setting. An
+         invited guest is on the list and does not knock. */
+      lobby: true,
       minutes: scheduledCallMinutes(
         (event.endAt as FirebaseFirestore.Timestamp).toMillis(),
         now

@@ -47,6 +47,7 @@ export type ActivityEventType =
      Only the making — not who read it afterwards, and never the text,
      which would put the meeting in a second place with weaker rules. */
   | "MEETING_TRANSCRIBED"
+  | "MEETING_RECAPPED"
   /* The Vault holds company records rather than project work, so its
      events carry no projectId and are org-wide. Only filing, purging
      and clearance changes are logged — not reads. A log of who opened
