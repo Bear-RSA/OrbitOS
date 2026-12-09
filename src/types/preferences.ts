@@ -81,6 +81,14 @@ export interface UserPreferences {
    * from a real click. See `lib/notifications/desktop`.
    */
   desktopNotifications: boolean;
+  /**
+   * Page tours this person has finished or skipped, by tour id. A tour
+   * starts by itself only on a page whose id is missing here; the help
+   * button in the header replays it at any time.
+   */
+  toursSeen: string[];
+  /** Guides on the Learn page this person has marked as read, by slug. */
+  guidesRead: string[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -109,6 +117,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   messageSounds: true,
   callSounds: true,
   desktopNotifications: true,
+  toursSeen: [],
+  guidesRead: [],
 };
 
 /** Fills in every missing key so callers never branch on `undefined`. */

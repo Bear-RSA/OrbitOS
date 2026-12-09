@@ -6,6 +6,7 @@ import { OrbitMark } from "@/components/brand/orbit-mark";
 import { AppNav } from "@/components/nav/app-nav";
 import { StatusMenu } from "@/components/nav/status-menu";
 import { SettingsLink } from "@/components/nav/settings-link";
+import { TourButton } from "@/components/tours/tour-button";
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useScrolledPast } from "@/hooks/use-scrolled-past";
@@ -128,6 +129,7 @@ export function AppHeader({ user, hide = DEFAULT_HIDE, actions, variant = "shell
 
         <div data-chrome-part="side" className="flex shrink-0 items-center justify-end gap-2">
           {actions}
+          <TourButton />
           <SettingsLink />
           {/* Your avatar, wearing your presence; opens your status and profile. */}
           <StatusMenu className="ml-1" />

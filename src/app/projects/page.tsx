@@ -67,7 +67,7 @@ export default function ProjectsPage() {
     <DashboardShell className="bg-ground text-ink min-h-screen selection:bg-surface-hover selection:text-ink-strong">
       <AppHeader user={user ?? {}} />
 
-      <div className="mb-20">
+      <div data-tour="projects-header" className="mb-20">
         <p className="text-sm text-ink-dim">Workspace</p>
         <h1 className="text-xl font-medium tracking-tight mt-1">Projects</h1>
       </div>

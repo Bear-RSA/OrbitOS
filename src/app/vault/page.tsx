@@ -78,7 +78,7 @@ export default function VaultPage() {
       <AppHeader user={user} />
 
       <ScrollReveal>
-        <div className="mb-16">
+        <div data-tour="vault-header" className="mb-16">
           <h1 className="mb-6 text-5xl font-light tracking-tighter text-ink">
             The Vault
           </h1>
@@ -99,6 +99,7 @@ export default function VaultPage() {
       </ScrollReveal>
 
       <ScrollReveal>
+        <div data-tour="vault-body">
         {unlocked ? (
           <VaultExplorer
             orgId={user.orgId}
@@ -109,6 +110,7 @@ export default function VaultPage() {
         ) : (
           <VaultPasscodeGate isOwner={isOwner} onUnlocked={handleUnlocked} />
         )}
+        </div>
       </ScrollReveal>
     </DashboardShell>
   );

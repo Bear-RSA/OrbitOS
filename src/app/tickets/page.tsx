@@ -102,7 +102,7 @@ export default function TicketsPage() {
 
       <ScrollReveal>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <div>
+          <div data-tour="tickets-header">
             <h1 className="mb-4 text-5xl font-light tracking-tighter text-ink">Tickets</h1>
             <p className="max-w-xl text-[13px] leading-relaxed text-ink-dim">
               Raise an issue and it starts with your Team Lead, who can take it up the ranks. Onboarding, moves, offboarding and
@@ -110,7 +110,7 @@ export default function TicketsPage() {
             </p>
           </div>
           {form && (
-            <Button onClick={() => setRaising(true)}>
+            <Button data-tour="ticket-new" onClick={() => setRaising(true)}>
               <Plus className="h-3.5 w-3.5" aria-hidden />
               New ticket
             </Button>
@@ -120,7 +120,7 @@ export default function TicketsPage() {
 
       {error && <DialogNotice tone="red" className="mb-6 max-w-xl">{error}</DialogNotice>}
 
-      <div className="flex flex-col gap-6 pb-24">
+      <div data-tour="ticket-groups" className="flex flex-col gap-6 pb-24">
         {groups.map((group) =>
           group.items.length === 0 && !group.empty ? null : (
             <section key={group.key} className="rounded-[28px] bg-surface-raised/40 p-5 ring-1 ring-inset ring-line/[0.05] sm:p-7">

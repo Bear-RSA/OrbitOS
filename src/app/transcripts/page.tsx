@@ -231,7 +231,7 @@ export default function TranscriptsPage() {
       <AppHeader user={user} />
 
       <ScrollReveal>
-        <div className="mb-10">
+        <div data-tour="transcripts-header" className="mb-10">
           <h1 className="mb-4 text-5xl font-light tracking-tighter text-ink">Transcripts</h1>
           <p className="max-w-xl text-[13px] leading-relaxed text-ink-dim">
             Every transcribed call you were in. Only the people who were asked to agree can see a transcript.
@@ -287,7 +287,7 @@ export default function TranscriptsPage() {
         {openId && <Reader key={openId} roomId={openId} onClose={() => setOpenId(null)} />}
       </div>
 
-      <div className="flex flex-col gap-6 pb-24">
+      <div data-tour="transcripts-list" className="flex flex-col gap-6 pb-24">
         {results ? (
           <section className={SECTION}>
             <h2 className="mb-3 text-[15px] font-light tracking-tight text-ink">

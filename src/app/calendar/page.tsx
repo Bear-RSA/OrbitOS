@@ -80,7 +80,7 @@ export default function CalendarPage() {
       <AppHeader user={user} />
 
       <ScrollReveal>
-        <div className="mb-12">
+        <div data-tour="calendar-header" className="mb-12">
           <h1 className="mb-6 text-5xl font-light tracking-tighter text-ink">
             My calendar
           </h1>
@@ -99,6 +99,7 @@ export default function CalendarPage() {
       </ScrollReveal>
 
       <ScrollReveal>
+        <div data-tour="calendar-grid">
         <ProjectCalendar
           tasks={tasks}
           events={events}
@@ -106,6 +107,7 @@ export default function CalendarPage() {
           uid={user.id}
           projectId={null}
         />
+        </div>
       </ScrollReveal>
     </DashboardShell>
   );

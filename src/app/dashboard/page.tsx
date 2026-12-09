@@ -133,7 +133,7 @@ export default function DashboardPage() {
       />
 
       {/* Narrative Header Layer */}
-      <div className="mb-12 sm:mb-16">
+      <div data-tour="dashboard-header" className="mb-12 sm:mb-16">
         <DashboardHeader currentUser={{ ...user, id: user.id } as Member} />
       </div>
 
@@ -162,11 +162,13 @@ export default function DashboardPage() {
           /* Empty now means the workspace has no projects, for everyone —
              it is no longer possible for one seat to see an empty
              dashboard while another sees a full one. */
-          <EmptyDashboardState
-            type="no_projects"
-            isOwner={isOwner}
-            onCreateProject={() => setCreateProjectOpen(true)}
-          />
+          <div data-tour="dashboard-empty">
+            <EmptyDashboardState
+              type="no_projects"
+              isOwner={isOwner}
+              onCreateProject={() => setCreateProjectOpen(true)}
+            />
+          </div>
         ) : (
           <DashboardView
             data={data}

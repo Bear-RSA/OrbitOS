@@ -225,7 +225,7 @@ function SettingsView() {
         </nav>
 
         {/* ── Panel ────────────────────────────────────────────────── */}
-        <div className="min-w-0 flex-1 pb-24">
+        <div data-tour="settings-panel" className="min-w-0 flex-1 pb-24">
           <ScrollReveal key={activeTab} yOffset={16} duration={450}>
             {activeTab === "general" && <GeneralSection user={user} />}
             {activeTab === "notifications" && <NotificationsSection user={user} />}

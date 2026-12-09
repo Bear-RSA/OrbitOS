@@ -145,7 +145,10 @@ export function TeamsView(props: TeamsViewProps) {
     <>
       {/* ── Header ──────────────────────────────────────────────── */}
       <ScrollReveal>
-        <header className="mb-8 flex flex-col gap-6 pt-2 sm:flex-row sm:items-end sm:justify-between">
+        <header
+          data-tour="team-header"
+          className="mb-8 flex flex-col gap-6 pt-2 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div className="min-w-0">
             <h1 className="text-5xl font-light tracking-tighter text-ink">Team</h1>
             <p className="mt-3 text-[14px] font-light text-ink-muted">
@@ -168,6 +171,7 @@ export function TeamsView(props: TeamsViewProps) {
             {isOwner && removableCount > 0 && view === "roster" && (
               <button
                 type="button"
+                data-tour="team-remove"
                 onClick={() => setRevokeMode(!revokeMode)}
                 className={cn(
                   "flex h-9 items-center gap-2 rounded-lg px-3.5 text-[12px] transition-colors",
@@ -308,7 +312,9 @@ export function TeamsView(props: TeamsViewProps) {
             <EmptyTeam isInternalManagement={isInternalManagement} className="mb-10" />
           )}
 
-          {view === "tree" ? <OrgChartSection {...props} /> : <RosterSection {...props} />}
+          <div data-tour="team-body">
+            {view === "tree" ? <OrgChartSection {...props} /> : <RosterSection {...props} />}
+          </div>
         </>
       )}
     </>

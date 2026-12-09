@@ -147,6 +147,7 @@ export function StatusMenu({ className }: { className?: string }) {
     <div ref={containerRef} className={cn("relative", className)}>
       <button
         type="button"
+        data-tour="profile"
         onClick={() => setOpen((was) => !was)}
         aria-haspopup="dialog"
         aria-expanded={open}

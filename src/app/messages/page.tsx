@@ -343,7 +343,7 @@ function MessagesScreen() {
     <div className="flex h-[calc(100dvh-2.5rem-env(safe-area-inset-bottom,0px))] flex-col bg-ground text-ink">
       <AppHeader user={user} variant="flush" />
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 gap-4 overflow-hidden px-5 py-5 sm:px-8 lg:px-10">
+      <main data-tour="messages" className="mx-auto flex w-full max-w-6xl flex-1 gap-4 overflow-hidden px-5 py-5 sm:px-8 lg:px-10">
         <ConversationList
           viewerUid={user.id}
           members={members}
@@ -385,7 +385,7 @@ function MessagesScreen() {
             </p>
           )}
 
-          <div className="min-h-0 flex-1">
+          <div data-tour="message-thread" className="min-h-0 flex-1">
             <MessageThread
               conversation={active}
               viewer={{
