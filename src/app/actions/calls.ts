@@ -262,6 +262,9 @@ export async function joinScheduledCallAction(input: unknown): Promise<Scheduled
       displayName: caller.name,
       isMember: true,
       lobby: true,
+      /* Chat is OrbitOS's, saved to the meeting's thread in Messages;
+         guests reach it with a ticket. See `actions/call-chat`. */
+      providerChat: false,
       minutes: scheduledCallMinutes(
         (found.data.endAt as FirebaseFirestore.Timestamp).toMillis(),
         now
@@ -328,6 +331,8 @@ export async function walkInToScheduledCallAction(
          it, from Daily's own lobby — see `CreateRoomOptions.lobby`. */
       lobby: true,
       mustKnock: true,
+      providerChat: false,
+      guestChat: true,
       minutes: scheduledCallMinutes(
         (found.data.endAt as FirebaseFirestore.Timestamp).toMillis(),
         now

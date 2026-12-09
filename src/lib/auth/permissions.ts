@@ -307,6 +307,19 @@ export async function resolveRecapLimit(orgId: string): Promise<number> {
 }
 
 /**
+ * Cloud recording minutes this organization's plan allows in a month.
+ * Same contract as `resolveRecapLimit`; the ceiling in
+ * `lib/calls/recording-ceiling` governs regardless of the flag.
+ */
+export async function resolveRecordingLimit(orgId: string): Promise<number> {
+  if (!GUARDRAILS_ENABLED) return -1;
+  if (!orgId) return -1;
+
+  const tier = await resolveOrgTier(orgId);
+  return TIER_DEFINITIONS[tier].limits.maxRecordingMinutesPerMonth;
+}
+
+/**
  * Pictures this organization's plan may paste or attach into chat in a
  * month.
  *

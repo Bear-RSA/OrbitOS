@@ -103,6 +103,27 @@ export interface CallProvider {
   createRoom(options: CreateRoomOptions): Promise<CreatedRoom>;
 
   mintAccessToken(options: MintTokenOptions): Promise<string>;
+
+  /**
+   * Cloud recording, started and stopped from the server so the minutes
+   * can be counted against the plan — see `actions/recordings`. The
+   * provider stops by itself at `maxSeconds` whatever happens to us.
+   */
+  startRecording(room: string, options: { maxSeconds: number }): Promise<void>;
+  stopRecording(room: string): Promise<void>;
+  /** Recordings the provider holds for a room, newest first. */
+  listRecordings(room: string): Promise<ProviderRecording[]>;
+  /** A short-lived download address for one recording. */
+  recordingLink(recordingId: string): Promise<{ url: string; expiresAt: number }>;
+}
+
+export interface ProviderRecording {
+  id: string;
+  /** Unix millis. */
+  startedAt: number;
+  /** Seconds, once finished; null while it is still running. */
+  durationSeconds: number | null;
+  finished: boolean;
 }
 
 /**

@@ -1,6 +1,7 @@
 import { participantName } from "./display-name";
 import { getCallProvider, assertServerOnly } from "./provider";
 import { capParticipants, capRoomExpiry, capTokenSeconds } from "./ceiling";
+import { signChatTicket } from "./chat-ticket";
 import type { CallGrant } from "@/types/call";
 
 /* ------------------------------------------------------------------ */
@@ -42,6 +43,8 @@ export interface GrantRequest {
   lobby?: boolean;
   /** See `MintTokenOptions.mustKnock`. Never for a member. */
   mustKnock?: boolean;
+  /** Issue a guest a pass to the meeting's saved chat — see `chat-ticket`. */
+  guestChat?: boolean;
 }
 
 /**
@@ -85,13 +88,18 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
     }),
   ]);
 
+  const expiresAt = Date.now() + ttlSeconds * 1000;
+
   return {
+    ...(request.guestChat && !request.isMember
+      ? { chatTicket: signChatTicket({ roomId: request.roomId, identity: request.identity, name: displayName, exp: expiresAt }) }
+      : {}),
     provider: provider.id,
     roomId: request.roomId,
     roomUrl: room.roomUrl,
     token,
     displayName,
-    expiresAt: Date.now() + ttlSeconds * 1000,
+    expiresAt,
     roomClosesAt: room.expiresAt?.getTime() ?? null,
   };
 }

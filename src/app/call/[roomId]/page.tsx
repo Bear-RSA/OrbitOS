@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { CallLobbyNotice, useLobbyRetry } from "@/components/calls/call-lobby";
 import { CallRoom } from "@/components/calls/call-room";
+import { GuestCallChat } from "@/components/calls/call-chat-panel";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { useAuth } from "@/contexts/auth-context";
 import { useCall } from "@/contexts/call-context";
@@ -159,7 +160,10 @@ export default function ScheduledCallPage() {
             Leave
           </button>
         </div>
-        <CallRoom grant={grant} onLeave={() => setGrant(null)} className="min-h-0 flex-1" />
+        <div className="relative min-h-0 flex-1">
+          <CallRoom grant={grant} onLeave={() => setGrant(null)} className="h-full w-full" />
+          {grant.chatTicket && <GuestCallChat ticket={grant.chatTicket} />}
+        </div>
       </div>
     );
   }

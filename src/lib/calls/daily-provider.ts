@@ -4,6 +4,7 @@ import {
   type CreatedRoom,
   type CreateRoomOptions,
   type MintTokenOptions,
+  type ProviderRecording,
 } from "./provider";
 
 /* ------------------------------------------------------------------ */
@@ -41,7 +42,7 @@ interface DailyRoom {
   name: string;
   url: string;
   /** Unix seconds. Absent on a room created without an expiry. */
-  config?: { exp?: number } & Partial<Record<keyof RoomFeatures, boolean>>;
+  config?: { exp?: number } & Partial<RoomFeatures>;
 }
 
 /**
@@ -50,7 +51,7 @@ interface DailyRoom {
  * Daily ships these, tested, for free: a raised hand shows on the
  * person's own tile, reactions float over the call, the People panel
  * carries the organizer's mute and remove controls, and knocking is a
- * lobby with Admit and Deny. Building them ourselves meant maintaining
+ * lobby with Admit and Deny, and breakout rooms. Building them ourselves meant maintaining
  * a copy of each that could never sit inside Daily's own tiles.
  */
 interface RoomFeatures {
@@ -59,6 +60,8 @@ interface RoomFeatures {
   enable_emoji_reactions: boolean;
   enable_people_ui: boolean;
   enable_knocking: boolean;
+  enable_breakout_rooms: boolean;
+  enable_recording: "cloud";
 }
 
 function roomFeatures(options: CreateRoomOptions): RoomFeatures {
@@ -70,18 +73,26 @@ function roomFeatures(options: CreateRoomOptions): RoomFeatures {
     enable_people_ui: true,
     /* See `CreateRoomOptions.lobby`. */
     enable_knocking: options.lobby === true,
+    /* Owners (members) split the room into smaller ones and pull everyone
+       back. Daily marks it beta. Free: it is the same room's minutes. */
+    enable_breakout_rooms: true,
+    /* Lets the server start a cloud recording. Nobody gets Daily's own
+       Record button (`enable_recording_ui: false` on every pass): a
+       recording is started through `actions/recordings`, which counts
+       the minutes against the plan. */
+    enable_recording: "cloud",
   };
 }
 
 /** The switches a room holds that differ from what this join wants. */
 function featureDrift(room: DailyRoom, wanted: RoomFeatures): Partial<RoomFeatures> | null {
-  const drift: Partial<RoomFeatures> = {};
+  const drift: Record<string, unknown> = {};
   for (const key of Object.keys(wanted) as (keyof RoomFeatures)[]) {
     /* An absent key is treated as different: Daily only reports what
        was set, and one update makes every key explicit from then on. */
     if (room.config?.[key] !== wanted[key]) drift[key] = wanted[key];
   }
-  return Object.keys(drift).length ? drift : null;
+  return Object.keys(drift).length ? (drift as Partial<RoomFeatures>) : null;
 }
 
 function createdRoom(room: DailyRoom): CreatedRoom {
@@ -249,6 +260,57 @@ export const dailyProvider: CallProvider = {
     throw providerFailure(created.status, "room create");
   },
 
+  async startRecording(room: string, options: { maxSeconds: number }): Promise<void> {
+    const result = await request<unknown>(`/rooms/${encodeURIComponent(room)}/recordings/start`, {
+      method: "POST",
+      body: { type: "cloud", maxDuration: Math.max(60, Math.floor(options.maxSeconds)) },
+    });
+    if (!result.ok) {
+      console.error(`[DailyProvider] Recording start failed (${result.status}): ${result.detail}`);
+      throw new Error("The recording did not start. Try again in a moment.");
+    }
+  },
+
+  async stopRecording(room: string): Promise<void> {
+    const result = await request<unknown>(`/rooms/${encodeURIComponent(room)}/recordings/stop`, {
+      method: "POST",
+    });
+    if (!result.ok) {
+      console.error(`[DailyProvider] Recording stop failed (${result.status}): ${result.detail}`);
+      throw new Error("The recording did not stop. It will stop by itself at its time limit.");
+    }
+  },
+
+  async listRecordings(room: string): Promise<ProviderRecording[]> {
+    const result = await request<{
+      data?: { id: string; start_ts: number; duration?: number; status?: string }[];
+    }>(`/recordings?room_name=${encodeURIComponent(room)}&limit=50`, { method: "GET" });
+    if (!result.ok) {
+      console.error(`[DailyProvider] Recording list failed (${result.status}): ${result.detail}`);
+      throw new Error("Could not reach the recordings.");
+    }
+    return (result.data.data ?? [])
+      .map((r) => ({
+        id: r.id,
+        startedAt: r.start_ts * 1000,
+        durationSeconds: typeof r.duration === "number" ? r.duration : null,
+        finished: r.status === "finished",
+      }))
+      .sort((a, b) => b.startedAt - a.startedAt);
+  },
+
+  async recordingLink(recordingId: string): Promise<{ url: string; expiresAt: number }> {
+    const result = await request<{ download_link: string; expires: number }>(
+      `/recordings/${encodeURIComponent(recordingId)}/access-link?valid_for_secs=3600`,
+      { method: "GET" }
+    );
+    if (!result.ok) {
+      console.error(`[DailyProvider] Recording link failed (${result.status}): ${result.detail}`);
+      throw new Error("Could not get a download link.");
+    }
+    return { url: result.data.download_link, expiresAt: result.data.expires * 1000 };
+  },
+
   async mintAccessToken(options: MintTokenOptions): Promise<string> {
     assertServerOnly("daily-provider.mintAccessToken");
 
@@ -271,6 +333,7 @@ export const dailyProvider: CallProvider = {
              on every path into a room, prejoin screen or not. */
           start_video_off: true,
           start_audio_off: false,
+          enable_recording_ui: false,
           /* Overrides the room's `enable_prejoin_ui` for this pass only. */
           ...(options.skipPrejoin ? { enable_prejoin_ui: false } : {}),
           /* Waits at the door until somebody in the room admits them.

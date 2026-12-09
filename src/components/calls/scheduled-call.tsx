@@ -78,6 +78,7 @@ export function ScheduledCall({ roomId, title: initialTitle, onClose }: Schedule
       headline={error ? "Call unavailable" : lobby ? "Waiting to start" : undefined}
       hangUpLabel={error ? "Close" : "Hang up"}
       actions={grant && eventId ? <AddToCall target={{ eventId }} /> : null}
+      chat={grant ? { kind: "scheduled", roomId } : null}
       onHangUp={onClose}
     >
       {grant ? (

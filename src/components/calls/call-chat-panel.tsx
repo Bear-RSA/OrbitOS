@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Send, X } from "lucide-react";
+import { ExternalLink, MessageSquare, Send, X } from "lucide-react";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { useAuth } from "@/contexts/auth-context";
 import { usePreferences } from "@/hooks/use-preferences";
-import { getCallChatAction } from "@/app/actions/call-chat";
+import { getCallChatAction, readGuestCallChatAction, sendGuestCallChatAction } from "@/app/actions/call-chat";
 import { queueMessage, subscribeToConversation, subscribeToMessages } from "@/lib/queries/messages";
 import { playMessageChime } from "@/lib/messages/chime";
 import { cn } from "@/lib/utils/classnames";
@@ -24,16 +24,71 @@ import type { Conversation, Message } from "@/types/message";
 /*  show an unread count on its button. The panel is only drawn open.  */
 /* ------------------------------------------------------------------ */
 
-export type CallChatSpec = { kind: "direct"; callId: string } | { kind: "group"; conversationId: string };
+export type CallChatSpec =
+  | { kind: "direct"; callId: string }
+  | { kind: "group"; conversationId: string }
+  | { kind: "scheduled"; roomId: string };
+
+/** One line as the panel draws it, whoever fetched it. */
+export interface ChatLine {
+  id: string;
+  senderId: string;
+  text: string;
+  /** Unix millis; null until the server has stamped it. */
+  at: number | null;
+  pending?: boolean;
+}
 
 export interface CallChatState {
-  conversationId: string | null;
-  conversation: Conversation | null;
-  messages: Message[];
+  /** The thread is known and lines can be sent. */
+  ready: boolean;
+  /** Where the thread lives in Messages; null for a guest, who has no Messages. */
+  link: string | null;
+  selfId: string | null;
+  nameOf: (senderId: string) => string;
+  lines: ChatLine[];
   unread: number;
   error: string | null;
   send: (text: string) => Promise<void>;
-  markSeen: () => void;
+}
+
+function toLine(message: Message): ChatLine {
+  return {
+    id: message.id,
+    senderId: message.senderId,
+    text: message.deletedAt ? "Message withdrawn" : message.text || (message.attachment ? "Sent a picture" : ""),
+    at: message.createdAt?.toMillis?.() ?? null,
+    pending: message.pending,
+  };
+}
+
+/** Unread count and the chime, shared by both hooks below. */
+function useArrivals(lines: ChatLine[], loaded: boolean, open: boolean, selfId: string | null) {
+  const { preferences } = usePreferences();
+  const [seenCount, setSeenCount] = useState<number | null>(null);
+
+  /* Whatever was in the thread when the call opened it is not news. */
+  useEffect(() => {
+    if (loaded && seenCount === null) setSeenCount(lines.length);
+  }, [loaded, seenCount, lines.length]);
+
+  useEffect(() => {
+    if (open) setSeenCount(lines.length);
+  }, [open, lines.length]);
+
+  /* Chime for a line from somebody else while the panel is closed — the
+     same sound a message anywhere else in the app makes. */
+  const lastChimed = useRef<string | null>(null);
+  useEffect(() => {
+    const last = lines[lines.length - 1];
+    if (!last || last.id === lastChimed.current) return;
+    const first = lastChimed.current === null;
+    lastChimed.current = last.id;
+    if (first || open || last.senderId === selfId || last.pending) return;
+    if (preferences.messageSounds) playMessageChime();
+  }, [lines, open, selfId, preferences.messageSounds]);
+
+  return Math.max(0, lines.length - (seenCount ?? lines.length));
 }
 
 /**
@@ -44,14 +99,18 @@ export interface CallChatState {
  */
 export function useCallChat(spec: CallChatSpec | null, partyKey: number, open: boolean): CallChatState {
   const { user } = useAuth();
-  const { preferences } = usePreferences();
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Message[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [seenCount, setSeenCount] = useState(0);
 
-  const specKey = spec ? (spec.kind === "direct" ? `d:${spec.callId}` : `g:${spec.conversationId}`) : null;
+  const specKey = spec
+    ? spec.kind === "direct"
+      ? `d:${spec.callId}`
+      : spec.kind === "group"
+        ? `g:${spec.conversationId}`
+        : `s:${spec.roomId}`
+    : null;
 
   useEffect(() => {
     if (!spec) return;
@@ -71,41 +130,20 @@ export function useCallChat(spec: CallChatSpec | null, partyKey: number, open: b
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `spec` is rebuilt every render; its key is what matters.
   }, [specKey, partyKey]);
 
-  /* A move to a different thread starts the count again. */
-  const firstLoad = useRef(true);
   useEffect(() => {
     if (!conversationId) return;
-    firstLoad.current = true;
+    setMessages(null);
     const stopConversation = subscribeToConversation(conversationId, setConversation);
-    const stopMessages = subscribeToMessages(conversationId, (next) => {
-      setMessages(next);
-      /* Whatever was already in the thread when the call opened it has
-         been seen, or belongs to before the call: not news. */
-      if (firstLoad.current) {
-        firstLoad.current = false;
-        setSeenCount(next.length);
-      }
-    });
+    const stopMessages = subscribeToMessages(conversationId, setMessages);
     return () => {
       stopConversation();
       stopMessages();
     };
   }, [conversationId]);
 
-  /* Chime for a line from somebody else while the panel is closed — the
-     same sound a message anywhere else in the app makes. */
-  const lastChimed = useRef<string | null>(null);
-  useEffect(() => {
-    const last = messages[messages.length - 1];
-    if (!last || last.id === lastChimed.current) return;
-    lastChimed.current = last.id;
-    if (open || firstLoad.current || last.senderId === user?.id || last.pending) return;
-    if (preferences.messageSounds) playMessageChime();
-  }, [messages, open, user?.id, preferences.messageSounds]);
-
-  useEffect(() => {
-    if (open) setSeenCount(messages.length);
-  }, [open, messages.length]);
+  const lines = useMemo(() => (messages ?? []).map(toLine), [messages]);
+  const selfId = user?.id ?? null;
+  const unread = useArrivals(lines, messages !== null, open, selfId);
 
   const send = useCallback(
     async (text: string) => {
@@ -116,38 +154,99 @@ export function useCallChat(spec: CallChatSpec | null, partyKey: number, open: b
     [conversationId, user]
   );
 
-  const markSeen = useCallback(() => setSeenCount(messages.length), [messages.length]);
+  const nameOf = useCallback(
+    (id: string) => conversation?.participantNames?.[id] ?? "Someone",
+    [conversation]
+  );
 
   return {
-    conversationId,
-    conversation,
-    messages,
-    unread: Math.max(0, messages.length - seenCount),
+    ready: conversationId !== null,
+    link: conversationId ? `/messages?c=${encodeURIComponent(conversationId)}` : null,
+    selfId,
+    nameOf,
+    lines,
+    unread,
     error,
     send,
-    markSeen,
   };
 }
 
-function timeLabel(message: Message): string {
-  const ms = message.createdAt?.toMillis?.();
-  if (!ms) return "";
-  return new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+/* A guest cannot subscribe to Firestore, so the meeting's chat is
+   fetched on a timer through a ticket — see `actions/call-chat`. Quick
+   enough for a chat beside a call; slower while the panel is shut. */
+const GUEST_POLL_OPEN_MS = 2_500;
+const GUEST_POLL_SHUT_MS = 8_000;
+
+export function useGuestCallChat(ticket: string | null, open: boolean): CallChatState {
+  const [lines, setLines] = useState<ChatLine[] | null>(null);
+  const [selfId, setSelfId] = useState<string | null>(null);
+  const [names, setNames] = useState<Record<string, string>>({});
+  const [error, setError] = useState<string | null>(null);
+
+  /* The newest line held, so each poll asks only for what came after. */
+  const newest = useRef<number | null>(null);
+
+  const refresh = useCallback(async () => {
+    if (!ticket) return;
+    const result = await readGuestCallChatAction({ ticket, since: newest.current });
+    if (result.success) {
+      const last = result.lines[result.lines.length - 1];
+      if (last?.at) newest.current = last.at;
+      setLines((held) => {
+        if (!held) return result.lines;
+        const ids = new Set(held.map((l) => l.id));
+        const fresh = result.lines.filter((l) => !ids.has(l.id));
+        return fresh.length ? [...held, ...fresh] : held;
+      });
+      setNames(result.names);
+      setSelfId(result.selfId);
+      setError(null);
+    } else {
+      setError(result.error);
+    }
+  }, [ticket]);
+
+  useEffect(() => {
+    if (!ticket) return;
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), open ? GUEST_POLL_OPEN_MS : GUEST_POLL_SHUT_MS);
+    return () => window.clearInterval(timer);
+  }, [ticket, open, refresh]);
+
+  const send = useCallback(
+    async (text: string) => {
+      if (!ticket) return;
+      const result = await sendGuestCallChatAction({ ticket, text });
+      if (!result.success) throw new Error(result.error);
+      await refresh();
+    },
+    [ticket, refresh]
+  );
+
+  const all = lines ?? [];
+  const unread = useArrivals(all, lines !== null, open, selfId);
+  const nameOf = useCallback((id: string) => names[id] ?? "Someone", [names]);
+
+  return { ready: Boolean(ticket) && lines !== null, link: null, selfId, nameOf, lines: all, unread, error, send };
+}
+
+function timeLabel(line: ChatLine): string {
+  if (!line.at) return "";
+  return new Date(line.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
 export function CallChatPanel({ state, onClose }: { state: CallChatState; onClose: () => void }) {
-  const { user } = useAuth();
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
-  const { messages, conversation, conversationId, error } = state;
+  const { lines, ready, link, error } = state;
 
   useEffect(() => {
     const list = listRef.current;
     if (list) list.scrollTop = list.scrollHeight;
-  }, [messages.length]);
+  }, [lines.length]);
 
   const submit = async () => {
     const text = draft.trim();
@@ -171,11 +270,11 @@ export function CallChatPanel({ state, onClose }: { state: CallChatState; onClos
       className="absolute inset-x-4 bottom-4 top-[52px] z-10 flex flex-col overflow-hidden rounded-2xl border border-line/[0.08] bg-surface-container/95 shadow-overlay backdrop-blur-2xl md:left-auto md:w-[320px]"
     >
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line/[0.06] px-4 py-3">
-        <p className="text-[12px] text-ink-dim">Chat · saved to Messages</p>
+        <p className="text-[12px] text-ink-dim">{link ? "Chat · saved to Messages" : "Meeting chat"}</p>
         <div className="flex items-center gap-1">
-          {conversationId && (
+          {link && (
             <Link
-              href={`/messages?c=${encodeURIComponent(conversationId)}`}
+              href={link}
               aria-label="Open in Messages"
               title="Open in Messages"
               className="rounded-lg p-1.5 text-ink-dim transition-colors hover:bg-surface-control hover:text-ink"
@@ -197,22 +296,24 @@ export function CallChatPanel({ state, onClose }: { state: CallChatState; onClos
       <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-3">
         {error ? (
           <p className="text-[12px] font-light text-orbit-red">{error}</p>
-        ) : !conversationId ? (
+        ) : !ready ? (
           <div className="flex justify-center py-8">
             <OrbitLoader size={40} />
           </div>
-        ) : messages.length === 0 ? (
+        ) : lines.length === 0 ? (
           <p className="text-[12px] font-light leading-relaxed text-ink-dim">
-            Nothing said yet. What you write here stays in Messages after the call.
+            {link
+              ? "Nothing said yet. What you write here stays in Messages after the call."
+              : "Nothing said yet. Everyone in the meeting sees what you write here."}
           </p>
         ) : (
-          messages.map((message) => {
-            const mine = message.senderId === user?.id;
-            const name = mine ? "You" : conversation?.participantNames?.[message.senderId] ?? "Someone";
+          lines.map((line) => {
+            const mine = line.senderId === state.selfId;
+            const name = mine ? "You" : state.nameOf(line.senderId);
             return (
-              <div key={message.id} className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
+              <div key={line.id} className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
                 <p className="mb-0.5 text-[10px] text-ink-faint">
-                  {name} · {message.pending ? "Sending…" : timeLabel(message)}
+                  {name} · {line.pending ? "Sending…" : timeLabel(line)}
                 </p>
                 <p
                   className={cn(
@@ -220,7 +321,7 @@ export function CallChatPanel({ state, onClose }: { state: CallChatState; onClos
                     mine ? "bg-ink text-on-ink" : "bg-surface-control text-ink"
                   )}
                 >
-                  {message.deletedAt ? "Message withdrawn" : message.text || (message.attachment ? "Sent a picture" : "")}
+                  {line.text}
                 </p>
               </div>
             );
@@ -249,12 +350,12 @@ export function CallChatPanel({ state, onClose }: { state: CallChatState; onClos
             rows={1}
             maxLength={4000}
             placeholder="Message the call"
-            disabled={!conversationId}
+            disabled={!ready}
             className="max-h-28 min-h-[36px] flex-1 resize-none rounded-xl border border-line/[0.08] bg-surface-sunken px-3 py-2 text-[13px] text-ink placeholder:text-ink-faint focus:border-line/[0.2] focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
-            disabled={!draft.trim() || !conversationId || sending}
+            disabled={!draft.trim() || !ready || sending}
             aria-label="Send"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink text-on-ink transition-colors hover:bg-ink-strong disabled:opacity-40"
           >
@@ -263,5 +364,36 @@ export function CallChatPanel({ state, onClose }: { state: CallChatState; onClos
         </div>
       </form>
     </aside>
+  );
+}
+
+/**
+ * The chat for a guest's own call page, which has no `CallShell`: a
+ * button over the room's corner and the same panel. Place it inside a
+ * `relative` box that holds the room.
+ */
+export function GuestCallChat({ ticket }: { ticket: string }) {
+  const [open, setOpen] = useState(false);
+  const state = useGuestCallChat(ticket, open);
+  return (
+    <>
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={state.unread ? `Chat, ${state.unread} unread` : "Chat"}
+          title="Chat"
+          className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-line/[0.08] bg-surface-container/90 text-ink backdrop-blur-xl transition-colors hover:bg-surface-raised"
+        >
+          <MessageSquare className="h-4 w-4" aria-hidden />
+          {state.unread > 0 && (
+            <span className="absolute -right-1 -top-1 min-w-[16px] rounded-full bg-orbit-amber px-1 text-center text-[9px] font-semibold leading-4 text-black">
+              {state.unread > 9 ? "9+" : state.unread}
+            </span>
+          )}
+        </button>
+      )}
+      {open && <CallChatPanel state={state} onClose={() => setOpen(false)} />}
+    </>
   );
 }

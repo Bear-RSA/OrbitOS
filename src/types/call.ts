@@ -143,6 +143,12 @@ export interface CallGrant {
    * provider did not say, in which case no warning is shown.
    */
   roomClosesAt: number | null;
+  /**
+   * A guest's pass to the meeting's saved chat — see
+   * `lib/calls/chat-ticket`. Only on a guest's grant for a scheduled
+   * room; members read the chat as themselves.
+   */
+  chatTicket?: string;
 }
 
 /**

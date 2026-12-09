@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { Download, ListChecks, Search, Vault, X } from "lucide-react";
 import { RecapDialog } from "@/components/calls/recap-dialog";
+import { RecordingsSection } from "@/components/calls/recordings-section";
 
 import {
   listTranscriptsAction,
@@ -348,6 +349,8 @@ export default function TranscriptsPage() {
             )}
           </section>
         )}
+
+        <RecordingsSection className={SECTION} />
       </div>
     </DashboardShell>
   );

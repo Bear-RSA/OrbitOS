@@ -7,6 +7,7 @@ import { Logo } from "@/components/brand/logo";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { CallLobbyNotice, useLobbyRetry } from "@/components/calls/call-lobby";
 import { CallRoom } from "@/components/calls/call-room";
+import { GuestCallChat } from "@/components/calls/call-chat-panel";
 import { AlertCircle, Calendar, Check, Clock, Link2, MapPin, Video, X } from "lucide-react";
 import {
   getRsvpContextAction,
@@ -228,7 +229,10 @@ export default function RsvpPage({ params }: { params: Promise<{ token: string }
             Leave
           </button>
         </div>
-        <CallRoom grant={grant} onLeave={() => setGrant(null)} className="min-h-0 flex-1" />
+        <div className="relative min-h-0 flex-1">
+          <CallRoom grant={grant} onLeave={() => setGrant(null)} className="h-full w-full" />
+          {grant.chatTicket && <GuestCallChat ticket={grant.chatTicket} />}
+        </div>
       </div>
     );
   }

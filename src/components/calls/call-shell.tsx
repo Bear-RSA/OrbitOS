@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { CallChatPanel, useCallChat, type CallChatSpec } from "@/components/calls/call-chat-panel";
 import { useRoomParticipants } from "@/hooks/use-room-participants";
+import { RecordButton } from "@/components/calls/record-button";
 
 import { useCall } from "@/contexts/call-context";
 import { useCallContinuity } from "@/hooks/use-call-continuity";
@@ -68,6 +69,12 @@ interface CallShellProps {
    * while parked, where only the microphone and the way out fit.
    */
   actions?: React.ReactNode;
+  /**
+   * The chat, for a surface whose call the transcript prop does not
+   * describe — a scheduled meeting. Direct and group calls are worked
+   * out from `call`.
+   */
+  chat?: CallChatSpec | null;
   onHangUp: () => void;
   /** The room, or whatever stands in for it while it opens. */
   children: React.ReactNode;
@@ -79,6 +86,7 @@ export function CallShell({
   hangUpLabel = "Hang up",
   call = null,
   actions = null,
+  chat: chatOverride = null,
   onHangUp,
   children,
 }: CallShellProps) {
@@ -113,18 +121,23 @@ export function CallShell({
   /* Everyone in the room, once, for the controls below that need it. */
   const participants = useRoomParticipants(frame);
 
-  /* The call's chat, saved to Messages. Direct and group calls only —
-     a scheduled room may hold guests with no OrbitOS account, so it
-     keeps the provider's own chat. See `actions/call-chat`. */
+  /* The call's chat, saved to Messages. See `actions/call-chat`. */
   const [chatOpen, setChatOpen] = useState(false);
   const chatCallId = call?.callKind === "direct" ? call.callId ?? null : null;
   const chatConversationId = call?.callKind === "group" ? call.conversationId ?? null : null;
-  const chatSpec: CallChatSpec | null = chatCallId
+  const chatSpec: CallChatSpec | null = chatOverride
+    ? chatOverride
+    : chatCallId
     ? { kind: "direct", callId: chatCallId }
     : chatConversationId
       ? { kind: "group", conversationId: chatConversationId }
       : null;
   const chat = useCallChat(chatSpec, participants.length, chatOpen && !minimized);
+
+  /* Recording: members only (room owners), and only once we know which
+     room — a scheduled meeting names it through its chat. */
+  const recordRoomId = roomId ?? (chatOverride?.kind === "scheduled" ? chatOverride.roomId : null);
+  const canRecord = Boolean(frame && recordRoomId) && participants.some((p) => p.local && p.owner);
 
   useEffect(() => {
     if (transcription.status !== "recording" || !roomId) return;
@@ -196,6 +209,8 @@ export function CallShell({
 
         <div className="flex shrink-0 items-center gap-1.5">
           {!minimized && actions}
+
+          {!minimized && canRecord && frame && recordRoomId && <RecordButton frame={frame} roomId={recordRoomId} />}
 
           {!minimized && chatSpec && (
             <button
