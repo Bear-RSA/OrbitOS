@@ -319,7 +319,7 @@ export async function sendEngagementInvite(params: SendInviteParams): Promise<Se
       from: FROM,
       to: [recipient.email],
       // Replies should reach a person, not a no-reply void.
-      reply_to: organizer.email,
+      replyTo: organizer.email,
       subject: `${SUBJECT_PREFIX[kind]}: ${engagement.title} — ${dayLabel}`,
       html: buildHtml(params),
       text: buildText(params),

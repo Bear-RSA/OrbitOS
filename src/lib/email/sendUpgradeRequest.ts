@@ -82,7 +82,7 @@ export async function sendUpgradeRequest(params: UpgradeRequestParams): Promise<
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: params.to,
-      ...(params.owner.email && { reply_to: params.owner.email }),
+      ...(params.owner.email && { replyTo: params.owner.email }),
       subject,
       text,
       html,
