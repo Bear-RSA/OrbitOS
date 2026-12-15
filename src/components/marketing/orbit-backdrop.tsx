@@ -77,10 +77,32 @@ const APP_STOPS: [prefix: string, stop: Stop][] = [
   ["/settings", { lon: 524, sun: 4, sat: 28, horizon: "84vh", roll: 0 }],
   // Admin Tools, past Settings: the same quiet planet, its own patch of it.
   ["/admin", { lon: 548, sun: -10, sat: -26, horizon: "84vh", roll: -0.5 }],
+  // The sales desk turns further per section; see ORBIT_TRAVEL below.
+  ["/desk", { lon: 596, sun: 14, sat: 28, horizon: "84vh", roll: 0 }],
   ["/learn", { lon: 572, sun: 6, sat: 28, horizon: "84vh", roll: 0 }],
 ];
 
 type Mode = "marketing" | "app";
+
+/**
+ * A page whose content lives in a frame (the sales desk) scrolls and changes
+ * section without this window knowing. It reports both here, so the planet
+ * moves for it as it does for every other page.
+ */
+export const ORBIT_TRAVEL = "orbit:travel";
+export interface OrbitTravel {
+  /** Scroll progress through the framed page, 0–1. */
+  progress?: number;
+  /** Which section is open, counted from 0. */
+  section?: number;
+}
+
+/** A stop moved on by `n` sections: terrain turns, light and satellite swap sides. */
+function travel(stop: Stop, n: number): Stop {
+  if (!n) return stop;
+  const side = n % 2 ? -1 : 1;
+  return { ...stop, lon: stop.lon + n * 12, sun: stop.sun * side, sat: stop.sat * side };
+}
 
 function resolveStop(pathname: string): { stop: Stop; mode: Mode } | null {
   if (STOPS[pathname]) return { stop: STOPS[pathname], mode: "marketing" };
@@ -139,7 +161,9 @@ const planetRadius = () => Math.max(window.innerWidth * 0.75, 750);
 export function OrbitBackdrop() {
   const pathname = usePathname();
   const resolved = resolveStop(pathname ?? "");
-  const stop = resolved?.stop;
+  // Kept with its page, so leaving the page drops the offset with it.
+  const [section, setSection] = useState({ pathname: "", n: 0 });
+  const stop = resolved && travel(resolved.stop, section.pathname === pathname ? section.n : 0);
   const mode = resolved?.mode;
   const liftRef = useRef<HTMLDivElement>(null);
   const skyRef = useRef<HTMLDivElement>(null);
@@ -156,6 +180,15 @@ export function OrbitBackdrop() {
     const density = window.matchMedia("(pointer: coarse)").matches ? 0.4 : 1;
     setSky(buildSky(radius * 0.97, Math.max(window.innerHeight * 1.5, 1300), density));
   }, []);
+
+  useEffect(() => {
+    const onTravel = (e: Event) => {
+      const n = (e as CustomEvent<OrbitTravel>).detail.section;
+      if (n !== undefined) setSection({ pathname: pathname ?? "", n });
+    };
+    window.addEventListener(ORBIT_TRAVEL, onTravel);
+    return () => window.removeEventListener(ORBIT_TRAVEL, onTravel);
+  }, [pathname]);
 
   // Scroll follow. The target is scroll progress; the drawn value chases it
   // with a time constant, so it glides back when navigation resets scroll
@@ -206,12 +239,21 @@ export function OrbitBackdrop() {
         frame = requestAnimationFrame(tick);
       }
     };
+    // Set once a framed page reports its scroll; it then speaks for the page.
+    let framed: number | null = null;
     const read = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const own = max > 0 ? window.scrollY / max : 0;
+      target = Math.min(1, Math.max(0, framed ?? own));
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
+    const onTravel = (e: Event) => {
+      const { progress } = (e as CustomEvent<OrbitTravel>).detail;
+      if (progress === undefined) return;
+      framed = progress;
+      read();
+    };
     const onResize = () => {
       if (!coarse || window.innerWidth !== viewportW) {
         viewportH = window.innerHeight;
@@ -223,9 +265,11 @@ export function OrbitBackdrop() {
     read();
     window.addEventListener("scroll", read, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener(ORBIT_TRAVEL, onTravel);
     return () => {
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener(ORBIT_TRAVEL, onTravel);
       cancelAnimationFrame(frame);
     };
   }, [active, mode, pathname]);

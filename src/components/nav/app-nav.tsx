@@ -34,6 +34,8 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
+  /* MiraiStack's own sales desk; no other workspace sees it. */
+  { href: "/desk", label: "Sales desk", icon: Briefcase, deskOnly: true },
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/teams", label: "Teams", icon: Users },
@@ -42,8 +44,6 @@ const ITEMS: NavItem[] = [
   /* Past calls, read back and searched. Beside the Vault because both
      are records you look something up in. */
   { href: "/transcripts", label: "Transcripts", icon: ScrollText },
-  /* MiraiStack's own sales desk; no other workspace sees it. */
-  { href: "/desk", label: "Sales desk", icon: Briefcase, deskOnly: true },
   /* Sits after the day-to-day destinations and before Settings: the
      Vault is something you go to on purpose, not somewhere you live. */
   { href: "/vault", label: "Vault", icon: Lock },

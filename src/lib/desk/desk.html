@@ -352,7 +352,7 @@ button.link,.item button.link{color:rgb(var(--o-ink));font-weight:500}
 button.link:hover,.item button.link:hover,.hrow .link:hover{color:rgb(var(--o-ink-strong));text-decoration:underline;text-underline-offset:3px}
 td button.link,#xList button.link{color:rgb(var(--o-ink));text-decoration-color:rgb(var(--o-line)/.3)}
 
-/* ── Surfaces: solid cards on the ground, hairline edge, soft depth ── */
+/* ── Surfaces: hairline edge, soft depth; the glass is at the end of this sheet ── */
 .card,.site,.figs,.msg,.waiting .item,.gset,.svpick,.adds,.bkrlist,.cal{background:rgb(var(--o-card));border:1px solid var(--line);box-shadow:var(--o-shadow-card)}
 .card,.site,.figs,.cal{border-radius:20px}
 .card{padding:22px}
@@ -456,11 +456,68 @@ dialog[open]{animation:o-sheet 420ms var(--ease)}
 
 @media(max-width:760px){nav.side{border-right:0;border-bottom:1px solid var(--line)}nav.side .brand{display:none}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+
+/* ══ Glass over the orbit ═════════════════════════════════════════════
+   Framed by OrbitOS, the desk has no ground of its own: the page around
+   it draws the planet, and these panels are the app's fog material
+   (`.material-fog` in globals.css) laid over it. Opened on its own there
+   is no planet, so it keeps the solid ground.
+
+   Only outermost panels blur. Rows, cells and cards inside one are a
+   wash, because each blur is redrawn whenever the planet moves. */
+html.framed,html.framed body{background:transparent}
+:root{--fog:rgb(var(--o-card)/.4);--fog-hi:rgb(var(--o-card)/.55);--well:rgb(var(--o-sunken)/.5);--blur:blur(4px);
+ --edge:0 0 0 1px rgb(var(--o-line)/.05)}
+.card,.site,.figs,.cal,.waiting .item,.empty,.drop,.pcol,#pform,.view .scroll:not(.card *,.bkrlist){
+ background:var(--fog);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+ border:1px solid rgb(var(--o-line)/.06);box-shadow:var(--edge),var(--o-shadow-raised)}
+.card,.site,.figs,.cal,.empty,.drop,.view .scroll:not(.card *,.bkrlist){border-radius:24px}
+.card,.site,.waiting .item{transition:background-color 420ms var(--ease),box-shadow 420ms var(--ease)}
+@media(hover:hover){.card:hover,.site:hover,.waiting .item:hover{background:var(--fog-hi);box-shadow:0 0 0 1px rgb(var(--o-line)/.09),var(--o-shadow-raised)}}
+.view .scroll:not(.card *,.bkrlist){padding:8px 16px}
+.view .scroll:empty{display:none}
+#pform{border-radius:24px;padding:22px}
+@media(min-width:1400px){.pb{grid-template-columns:minmax(380px,1fr) minmax(0,880px)}}
+.scroll tbody tr:last-child td{border-bottom:0}
+.empty,.drop{border-style:dashed;border-color:rgb(var(--o-line)/.14)}
+.card .card,dialog .card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--well)}
+
+/* Washes inside a panel */
+.site .face,.gen,.fubar,.att,.msg,.gset,.svpick,.adds,.bkrlist,.segs{background:var(--well)}
+.pcard{background:rgb(var(--o-raised)/.6)}
+.cal .hd,.cal .d.other{background:var(--well)}
+.cal .d{background:transparent;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.cal .d:hover,tbody tr:hover td{background:rgb(var(--o-control)/.6)}
+.cal{gap:1px}
+.filters input,.filters select,.f input,.f select,.f textarea,.stin,.mrow input,.mrow select,.bal input:not([type=checkbox]),.gadd input,.bpr>input,.adds input[type=number],.bkrlist select,#bkBody select,#pipeBody select,#pipeBody input[type=date]{background-color:rgb(var(--o-sunken)/.55)}
+option,optgroup{background:rgb(var(--o-raised));color:rgb(var(--o-ink))}
+
+/* The rail floats like the header capsule rather than walling off a side */
+nav.side{background:rgb(var(--o-base)/.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+ border:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgb(var(--o-line)/.08);top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px}
+nav.side a.on{background:rgb(var(--o-control)/.8);box-shadow:inset 0 0 0 1px rgb(var(--o-line)/.08),var(--o-shadow-card)}
+nav.side a:hover:not(.on){background:rgb(var(--o-control)/.6)}
+.app{grid-template-columns:244px minmax(0,1fr)}
+
+/* Sheets float over the page's own text, so they take the heavier fog */
+dialog{background:rgb(var(--o-raised)/.72);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
+.dh{background:rgb(var(--o-raised)/.8)}
+
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);align-content:start}
+ nav.side{height:auto;top:8px;margin:8px 12px 0;border:0;border-radius:24px;padding:6px 8px}
+ nav.side a{border-radius:18px}}
+/* As in the app: phones trade the blur for a thicker wash, and anyone who
+   asks for less transparency or more contrast gets solid panels. */
+@media(pointer:coarse){:root{--fog:rgb(var(--o-card)/.72);--fog-hi:var(--fog);--blur:none}
+ nav.side{background:rgb(var(--o-base)/.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+ dialog{background:rgb(var(--o-raised)/.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--fog:rgb(var(--o-card));--fog-hi:var(--fog);--well:rgb(var(--o-sunken));--blur:none}
+ nav.side{background:rgb(var(--o-base))}dialog,.dh{background:rgb(var(--o-raised))}}
 </style>
 <script>
 /* Follow the OrbitOS theme of the page this frame sits in, and keep
    following it if the member switches theme while the desk is open. */
-(()=>{const root=document.documentElement;
+(()=>{const root=document.documentElement;if(window.parent!==window)root.classList.add('framed');
  const sync=()=>{try{const t=window.parent!==window&&window.parent.document.documentElement.getAttribute('data-theme');root.setAttribute('data-theme',t||'dark')}catch{root.setAttribute('data-theme','dark')}};
  sync();try{if(window.parent!==window)new MutationObserver(sync).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch{}})();
 </script>
