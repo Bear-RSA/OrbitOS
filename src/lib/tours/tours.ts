@@ -246,12 +246,12 @@ export const TOURS: Tour[] = [
       {
         target: '[data-tour="tickets-header"]',
         title: "Tickets",
-        body: "Raise a problem or a request here. It goes to your Team Lead first, who can pass it up the ranks. Onboarding, moves, offboarding and access requests go straight to Internal Management.",
+        body: "Raise a problem or a request here. The subject you pick sends it to Finance, Research & Innovation or Engineering. Onboarding, moves, offboarding and access requests go straight to Internal Management.",
       },
       {
         target: '[data-tour="ticket-new"]',
         title: "Raise a ticket",
-        body: "Click New ticket, choose what it's about and describe it. You'll see every update on it here.",
+        body: "Click New ticket, choose a subject and explain it in the details. You'll see every update on it here.",
       },
       {
         target: '[data-tour="ticket-groups"]',

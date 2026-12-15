@@ -19,8 +19,8 @@ import { cn } from "@/lib/utils/classnames";
 /*  Tickets, in Admin Tools                                            */
 /*                                                                     */
 /*  Every ticket in the workspace, wherever it sits. Ones on           */
-/*  Internal Management's own desk come first; issues still climbing   */
-/*  the ranks can be stepped in on. Onboarding, moves and offboarding  */
+/*  Internal Management's own desk come first; requests still with a   */
+/*  department can be stepped in on. Onboarding, moves and offboarding  */
 /*  have a one-click Apply that does the work and closes the ticket.   */
 /* ------------------------------------------------------------------ */
 
@@ -28,7 +28,7 @@ type Filter = "desk" | "climbing" | "closed";
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "desk", label: "On your desk" },
-  { key: "climbing", label: "With the ranks" },
+  { key: "climbing", label: "With departments" },
   { key: "closed", label: "Closed" },
 ];
 
@@ -111,8 +111,8 @@ export function TicketsSection({
     <section className={cn(className, "flex flex-col gap-4")}>
       {heading}
       <p className="max-w-2xl text-[13px] leading-relaxed text-ink-dim">
-        Every ticket in the workspace. Issues climb from Team Lead to Owner before they reach you, and you can step in on any
-        of them. Onboarding, moves and offboarding come straight here.
+        Every ticket in the workspace. Department requests start with that department&apos;s lead and climb its ranks before they
+        reach you, and you can step in on any of them. Onboarding, moves and offboarding come straight here.
       </p>
 
       <div role="tablist" aria-label="Which tickets" className="flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ export function TicketsSection({
         <p className="py-3 text-[12px] text-ink-dim">Loading tickets…</p>
       ) : shown.length === 0 ? (
         <p className="py-3 text-[12px] text-ink-dim">
-          {filter === "desk" ? "Nothing on your desk." : filter === "climbing" ? "No issues are with the ranks right now." : "No closed tickets yet."}
+          {filter === "desk" ? "Nothing on your desk." : filter === "climbing" ? "No requests are with the departments right now." : "No closed tickets yet."}
         </p>
       ) : (
         <ul className="-mx-3 flex flex-col">

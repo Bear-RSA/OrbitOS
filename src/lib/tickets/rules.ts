@@ -1,15 +1,19 @@
 import { normaliseRole, rankLevel, type StoredRole } from "@/lib/members/rank";
-import { peopleAbove, personNodeId } from "@/lib/members/org-chart";
+import { departmentNodeId, peopleAbove, personNodeId } from "@/lib/members/org-chart";
+
+import { topicById } from "./topics";
 
 /* ------------------------------------------------------------------ */
 /*  Tickets                                                            */
 /*                                                                     */
 /*  Two kinds of request, one queue:                                   */
 /*                                                                     */
-/*    ISSUE        anyone. Climbs their department's slots one at a    */
-/*                 time when escalated: Team Lead, Manager, Executive, */
-/*                 the department's Owner, then Internal Management,   */
-/*                 the last desk.                                      */
+/*    ISSUE        anyone. A department request: the topic picks       */
+/*                 Finance, Research & Innovation or Engineering (see  */
+/*                 `topics`). Starts with that department's lead and   */
+/*                 climbs its ranks when escalated, with Internal      */
+/*                 Management as the last desk. Issues from before     */
+/*                 topics climb the raiser's own ranks instead.        */
 /*    ACCESS       anyone. A rank, the Vault, a tool. Straight to      */
 /*                 Internal Management.                                */
 /*    ONBOARDING   Owners and Executives. A new hire's particulars,    */
@@ -30,7 +34,7 @@ export type TicketStatus = "OPEN" | "RESOLVED" | "DECLINED" | "WITHDRAWN";
 export const TICKET_TYPES: readonly TicketType[] = ["ISSUE", "ACCESS", "ONBOARDING", "INTERNAL_MOVE", "OFFBOARDING"];
 
 export const TICKET_TYPE_LABEL: Record<TicketType, string> = {
-  ISSUE: "Issue",
+  ISSUE: "Department request",
   ACCESS: "Access request",
   ONBOARDING: "Onboarding",
   INTERNAL_MOVE: "Internal move",
@@ -60,7 +64,8 @@ export const TICKET_RANKS: readonly TicketRank[] = ["EXECUTIVE", "MANAGER", "TEA
 
 /** The particulars each type carries, as saved. */
 export type TicketFields =
-  | { type: "ISSUE"; subject: string }
+  /** `subject` is the topic's label as it read then. Older issues have their own words and no topic. */
+  | { type: "ISSUE"; subject: string; topic?: string }
   | { type: "ACCESS"; access: AccessKind }
   | {
       type: "ONBOARDING";
@@ -91,16 +96,10 @@ export function typesRaisableBy(role: unknown): TicketType[] {
   return r === "OWNER" || r === "EXECUTIVE" ? [...TICKET_TYPES] : TICKET_TYPES.filter((t) => !PEOPLE_TYPES.includes(t));
 }
 
-/** Only issues climb the ranks. Everything else lands with Internal Management. */
-export function startsWithInternalManagement(type: TicketType): boolean {
-  return type !== "ISSUE";
-}
-
 /* ------------------------------------------------------------------ */
 /*  Field checks                                                       */
 /* ------------------------------------------------------------------ */
 
-export const MAX_SUBJECT = 120;
 export const MAX_TEXT = 4000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -131,10 +130,10 @@ export function parseTicketInput(raw: unknown): Parsed {
 
   switch (input.type) {
     case "ISSUE": {
-      const subject = text(input.subject, MAX_SUBJECT);
-      if (!subject) return { ok: false, error: "Give the issue a short subject." };
-      if (!details) return { ok: false, error: "Say what's wrong, so whoever picks it up can help." };
-      return { ok: true, fields: { type: "ISSUE", subject }, details };
+      const topic = topicById(input.topic);
+      if (!topic) return { ok: false, error: "Choose a subject, so it goes to the right department." };
+      if (!details) return { ok: false, error: "Explain what you need in the details, so whoever picks it up can help." };
+      return { ok: true, fields: { type: "ISSUE", subject: topic.label, topic: topic.id }, details };
     }
     case "ACCESS": {
       const access = input.access as AccessKind;
@@ -196,6 +195,8 @@ export interface TicketStructure {
   people: ReadonlyMap<string, { role: StoredRole; departmentId: string | null }>;
   /** Org chart child → boss, Members included, already cleared of dead wires. */
   parents: Readonly<Record<string, string>>;
+  /** Department → the person it names as its lead, where it names one. */
+  departmentLeads?: ReadonlyMap<string, string>;
 }
 
 function levelOf(uid: string, s: TicketStructure): number {
@@ -232,19 +233,45 @@ export function escalationChain(raiserUid: string, s: TicketStructure): string[]
 }
 
 /**
+ * Who a request to a department climbs through, bottom up: its named lead,
+ * the Team Leads and up filed in it, then whoever heads it on the org
+ * chart and the people above them. The raiser is never on it, so nobody
+ * is handed their own ticket. Closes with the first Owner, like
+ * `escalationChain`.
+ */
+export function departmentChain(departmentId: string, raiserUid: string, s: TicketStructure): string[] {
+  const lead = s.departmentLeads?.get(departmentId) ?? null;
+  const inside = [...s.people.entries()]
+    .filter(([uid, p]) => p.departmentId === departmentId && uid !== lead && levelOf(uid, s) > 0)
+    .map(([uid]) => uid)
+    .sort((a, b) => levelOf(a, s) - levelOf(b, s) || (a < b ? -1 : 1));
+  const all = [...(lead ? [lead] : []), ...inside, ...peopleAbove(departmentNodeId(departmentId), s.parents)];
+
+  const chain = [...new Set(all)].filter((uid) => uid !== raiserUid && s.people.has(uid));
+  if (!chain.some((uid) => s.people.get(uid)?.role === "OWNER")) {
+    const owner = fallbackOwner(s);
+    if (owner && owner !== raiserUid) chain.push(owner);
+  }
+  return chain;
+}
+
+/**
  * Where an escalation goes from the person holding it: the next one up the
  * chain who outranks them and hasn't held it yet, or null for Internal
- * Management.
+ * Management. The chain is the department's when the ticket went to one,
+ * and the raiser's own otherwise.
  */
 export function escalationTarget(params: {
   raiserUid: string;
   holderUid: string;
   heldBy: readonly string[];
+  toDepartmentId?: string | null;
   s: TicketStructure;
 }): string | null {
-  const { raiserUid, holderUid, heldBy, s } = params;
+  const { raiserUid, holderUid, heldBy, toDepartmentId, s } = params;
   const above = levelOf(holderUid, s);
-  return escalationChain(raiserUid, s).find((uid) => !heldBy.includes(uid) && levelOf(uid, s) > above) ?? null;
+  const chain = toDepartmentId ? departmentChain(toDepartmentId, raiserUid, s) : escalationChain(raiserUid, s);
+  return chain.find((uid) => !heldBy.includes(uid) && levelOf(uid, s) > above) ?? null;
 }
 
 /* ------------------------------------------------------------------ */

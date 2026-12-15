@@ -83,7 +83,7 @@ export function TicketRow({ ticket, onOpen, showRaiser = true }: { ticket: Ticke
             {ticket.title}
           </span>
           <span className="block truncate text-[12px] text-ink-dim">
-            {TICKET_TYPE_LABEL[ticket.type]}
+            {ticket.department ?? TICKET_TYPE_LABEL[ticket.type]}
             {showRaiser && ` · from ${ticket.raisedBy.name}`} · {timeAgo(ticket.updatedAt)}
           </span>
         </span>

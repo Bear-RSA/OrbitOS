@@ -499,15 +499,15 @@ export const GUIDES: Guide[] = [
         title: "Raise a ticket",
         steps: [
           "Open Tickets and click New ticket.",
-          "Choose what it's about.",
-          "Describe what happened or what you need.",
+          "Choose a subject. The department is picked for you.",
+          "Explain what happened or what you need in the details.",
           "Follow its progress under Raised by you.",
         ],
       },
       {
         title: "Which type to choose",
         points: [
-          { label: "Issue", body: "Anyone can raise one. It starts with your Team Lead and can climb the ranks one step at a time." },
+          { label: "Department request", body: "Anyone can raise one. The subject sends it to Finance, Research & Innovation or Engineering, starting with that department's lead." },
           { label: "Access request", body: "Anyone can ask for a rank, the Vault or a tool. It goes straight to Internal Management." },
           { label: "Onboarding", body: "Owners and Executives, for a new hire. Goes straight to Internal Management." },
           { label: "Internal move", body: "Owners and Executives, for a promotion or transfer. Goes straight to Internal Management." },
@@ -746,12 +746,12 @@ export const GUIDES: Guide[] = [
       },
       {
         title: "Work the ticket queue",
-        intro: "Internal Management sees every ticket at every step and can step in on any of them. Access, onboarding, moves and offboarding land here directly, and issues arrive here last.",
+        intro: "Internal Management sees every ticket at every step and can step in on any of them. Access, onboarding, moves and offboarding land here directly, and department requests arrive here last, or first if that department isn't set up.",
       },
     ],
     habits: [
       "Keep Internal Management small. Fewer people with this access means fewer accidents.",
-      "Wire the org chart before you need it. Ticket escalation follows it, so a gap sends issues to the wrong place.",
+      "Wire the org chart before you need it. Ticket escalation follows it, so a gap sends requests to the wrong place.",
       "Change the passcode whenever someone leaves Internal Management.",
       "Clear onboarding and access tickets first, because someone is usually waiting on them to start work.",
     ],

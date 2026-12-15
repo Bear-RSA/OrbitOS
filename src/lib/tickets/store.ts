@@ -16,6 +16,7 @@ import {
   type TicketStructure,
   type TicketType,
 } from "./rules";
+import { deskLabel, topicById } from "./topics";
 
 /* ------------------------------------------------------------------ */
 /*  Tickets, read on the server                                        */
@@ -57,6 +58,8 @@ export interface StoredTicket {
   viewers: string[];
   /** The raiser's department when they raised it. Kept for the record; issues climb the wires. */
   departmentId: string | null;
+  /** The department a request went to. null when the workspace has none by that name; absent on older tickets. */
+  toDepartmentId?: string | null;
   /** The person a move or offboarding is about, kept by name once they've left. */
   subjectName: string | null;
   trail: TrailEntry[];
@@ -106,12 +109,19 @@ export async function loadTicketStructure(orgId: string): Promise<LoadedStructur
 
   const departmentNames = new Map(departmentsSnap.docs.map((doc) => [doc.id, (doc.data().name as string) || "Untitled"]));
 
+  const departmentLeads = new Map(
+    departmentsSnap.docs.flatMap((doc) => {
+      const lead = doc.data().leadId;
+      return typeof lead === "string" && lead ? [[doc.id, lead] as const] : [];
+    })
+  );
+
   const kinds = new Map<string, ChartNodeKind>();
   for (const [id, person] of people) kinds.set(personNodeId(id), kindOfRole(person.role));
   for (const id of departmentNames.keys()) kinds.set(departmentNodeId(id), "DEPARTMENT");
 
   const parents = liveParents(((chartSnap.data() ?? {}).parents ?? {}) as Record<string, unknown>, kinds);
-  return { people, parents, names, emails, departmentNames };
+  return { people, parents, departmentLeads, names, emails, departmentNames };
 }
 
 /* ------------------------------------------------------------------ */
@@ -125,14 +135,23 @@ export function formatTicketDate(ymd: string): string {
   return Number.isNaN(date.getTime()) ? ymd : DATE_FORMAT.format(date);
 }
 
+/** The department a request was sent to, by its current name. null for every other ticket. */
+export function ticketDepartment(ticket: StoredTicket, departmentNames: ReadonlyMap<string, string>): string | null {
+  const topic = ticket.fields.type === "ISSUE" ? topicById(ticket.fields.topic) : null;
+  const name = ticket.toDepartmentId ? departmentNames.get(ticket.toDepartmentId) : undefined;
+  return name ?? (topic ? deskLabel(topic.desk) : null);
+}
+
 /** The particulars as label and value, ready to list. */
 export function ticketFacts(ticket: StoredTicket, departmentNames: ReadonlyMap<string, string>): { label: string; value: string }[] {
   const f = ticket.fields;
   const department = (id: string | null) => (id ? departmentNames.get(id) ?? "A deleted department" : "No department");
 
   switch (f.type) {
-    case "ISSUE":
-      return [];
+    case "ISSUE": {
+      const to = ticketDepartment(ticket, departmentNames);
+      return to ? [{ label: "Department", value: to }] : [];
+    }
     case "ACCESS":
       return [{ label: "Needs", value: ACCESS_KIND_LABEL[f.access] }];
     case "ONBOARDING":

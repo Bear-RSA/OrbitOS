@@ -105,8 +105,8 @@ export default function TicketsPage() {
           <div data-tour="tickets-header">
             <h1 className="mb-4 text-5xl font-light tracking-tighter text-ink">Tickets</h1>
             <p className="max-w-xl text-[13px] leading-relaxed text-ink-dim">
-              Raise an issue and it starts with your Team Lead, who can take it up the ranks. Onboarding, moves, offboarding and
-              access go straight to Internal Management.
+              Pick a subject and your ticket goes to Finance, Research &amp; Innovation or Engineering. Onboarding, moves,
+              offboarding and access go straight to Internal Management.
             </p>
           </div>
           {form && (

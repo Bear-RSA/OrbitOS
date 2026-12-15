@@ -9,22 +9,24 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { DialogHeading, DialogNotice, DIALOG_FOOTER_CLASS } from "@/components/ui/dialog-parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { RANK_LABEL } from "@/lib/members/rank";
 import { ACCESS_KIND_LABEL, TICKET_TYPE_LABEL, type AccessKind, type TicketType } from "@/lib/tickets/rules";
+import { TICKET_TOPICS, topicById } from "@/lib/tickets/topics";
 import { cn } from "@/lib/utils/classnames";
 
 /* ------------------------------------------------------------------ */
 /*  New ticket                                                         */
 /*                                                                     */
-/*  One form, its fields following the type. Issues say where they    */
-/*  go first (your Team Lead); everything else says Internal           */
-/*  Management. The server checks every field again.                   */
+/*  One form, its fields following the type. A department request      */
+/*  picks its subject from a list, and the subject picks the           */
+/*  department; everything else goes to Internal Management. The       */
+/*  server works out the department and checks every field again.      */
 /* ------------------------------------------------------------------ */
 
 const TYPE_HINT: Record<TicketType, string> = {
-  ISSUE: "Goes to your Team Lead first. They can escalate it up the ranks.",
+  ISSUE: "Pick a subject and it goes to the right department.",
   ACCESS: "A rank, the Vault, a tool. Goes straight to Internal Management.",
   ONBOARDING: "A new hire's particulars. Internal Management sends the invite and places them.",
   INTERNAL_MOVE: "A promotion or transfer. Internal Management applies it.",
@@ -71,7 +73,7 @@ export function NewTicketDialog({
       return value === NONE ? null : value;
     };
     const payload: Record<string, unknown> = { type, details: v.details };
-    if (type === "ISSUE") payload.subject = v.subject;
+    if (type === "ISSUE") payload.topic = v.topic;
     if (type === "ACCESS") payload.access = v.access;
     if (type === "ONBOARDING") {
       Object.assign(payload, {
@@ -103,6 +105,9 @@ export function NewTicketDialog({
     onOpenChange(false);
     onRaised();
   };
+
+  const topic = topicById(values.topic);
+  const desk = topic ? form.desks.find((d) => d.id === topic.desk) : undefined;
 
   const personSelect = (label: string) => (
     <Row label={label} id="ticket-subject">
@@ -196,8 +201,38 @@ export function NewTicketDialog({
           )}
 
           {type === "ISSUE" && (
-            <Row label="Subject" id="ticket-subject-line">
-              <Input id="ticket-subject-line" maxLength={120} value={field("subject")} onChange={(e) => set("subject")(e.target.value)} />
+            <Row label="Subject" id="ticket-topic">
+              <Select value={field("topic")} onValueChange={set("topic")}>
+                <SelectTrigger id="ticket-topic" aria-describedby="ticket-topic-route">
+                  <SelectValue placeholder="Choose a subject" />
+                </SelectTrigger>
+                <SelectContent>
+                  {form.desks.map((d) => (
+                    <SelectGroup key={d.id}>
+                      <SelectLabel>{d.name}</SelectLabel>
+                      {TICKET_TOPICS.filter((t) => t.desk === d.id).map((t) => (
+                        <SelectItem key={t.id} value={t.id}>
+                          {t.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p id="ticket-topic-route" aria-live="polite" className="text-[12px] leading-relaxed text-ink-dim">
+                {!desk ? (
+                  "The department is chosen for you."
+                ) : (
+                  <>
+                    Goes to <span className="text-ink">{desk.name}</span>
+                    {desk.holder
+                      ? `, starting with ${desk.holder}.`
+                      : desk.exists
+                        ? ". Internal Management will pick it up."
+                        : ". That department isn't set up yet, so Internal Management will pick it up."}
+                  </>
+                )}
+              </p>
             </Row>
           )}
 
@@ -265,6 +300,7 @@ export function NewTicketDialog({
               maxLength={4000}
               value={field("details")}
               onChange={(e) => set("details")(e.target.value)}
+              placeholder={type === "ISSUE" ? "Explain what happened or what you need" : undefined}
               className="min-h-[110px] px-4 py-3"
             />
           </Row>

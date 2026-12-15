@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { StoredRole } from "@/lib/members/rank";
 
 import {
+  departmentChain,
   escalationChain,
   escalationTarget,
   parseTicketInput,
@@ -78,6 +79,32 @@ describe("escalationTarget", () => {
     expect(escalationTarget({ ...base, holderUid: "lena", heldBy: ["manager", "exec", "owner", "lena"] })).toBeNull();
   });
 });
+
+describe("departmentChain", () => {
+  const s = structure();
+
+  it("starts with the department's Team Lead and climbs to its Owner, whoever raised it", () => {
+    expect(departmentChain("design", "olu", s)).toEqual(["lena", "manager", "exec", "owner"]);
+    expect(departmentChain("ops", "mo", s)).toEqual(["mgr2", "owner2"]);
+  });
+
+  it("puts the lead the department names first", () => {
+    expect(departmentChain("ops", "mo", { ...s, departmentLeads: new Map([["ops", "olu"]]) })).toEqual(["olu", "mgr2", "owner2"]);
+  });
+
+  it("never hands someone their own ticket", () => {
+    expect(departmentChain("design", "lena", s)).toEqual(["manager", "exec", "owner"]);
+  });
+
+  it("falls back to the first Owner for a department nobody leads", () => {
+    expect(departmentChain("empty", "mo", s)).toEqual(["owner"]);
+  });
+
+  it("is the chain an escalation follows once a ticket went to a department", () => {
+    expect(escalationTarget({ raiserUid: "olu", holderUid: "lena", heldBy: ["lena"], toDepartmentId: "design", s })).toBe("manager");
+  });
+});
+
 describe("typesRaisableBy", () => {
   it("keeps people changes to Owners and Executives", () => {
     expect(typesRaisableBy("MEMBER")).toEqual(["ISSUE", "ACCESS"]);
@@ -88,11 +115,13 @@ describe("typesRaisableBy", () => {
 });
 
 describe("parseTicketInput", () => {
-  it("needs a subject and details on an issue", () => {
-    expect(parseTicketInput({ type: "ISSUE", subject: "  ", details: "x" }).ok).toBe(false);
-    expect(parseTicketInput({ type: "ISSUE", subject: "Laptop", details: "Won't boot" })).toEqual({
+  it("needs a known topic and details on a department request", () => {
+    expect(parseTicketInput({ type: "ISSUE", subject: "Laptop", details: "x" }).ok).toBe(false);
+    expect(parseTicketInput({ type: "ISSUE", topic: "nope", details: "x" }).ok).toBe(false);
+    expect(parseTicketInput({ type: "ISSUE", topic: "equipment", details: " " }).ok).toBe(false);
+    expect(parseTicketInput({ type: "ISSUE", topic: "equipment", details: "Won't boot" })).toEqual({
       ok: true,
-      fields: { type: "ISSUE", subject: "Laptop" },
+      fields: { type: "ISSUE", subject: "Laptop, equipment or software", topic: "equipment" },
       details: "Won't boot",
     });
   });

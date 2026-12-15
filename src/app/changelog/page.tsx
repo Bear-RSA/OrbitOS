@@ -24,6 +24,10 @@ export default function ChangelogPage() {
       version: "v6.0",
       entries: [
         {
+          title: "Ticket Subjects",
+          desc: "Pick a subject from a list and your ticket goes to the right department by itself: Finance, Research & Innovation or Engineering. It starts with that department's lead, and the details box is yours to explain the rest."
+        },
+        {
           title: "Team Channels",
           desc: "Every department now has its own channels in a new Teams tab in Messages. Each team starts with General, and anyone in the team can open a channel for a topic. You see your own team's channels; owners and executives see every team's. Channels can be renamed, described and archived, and archived ones stay readable."
         },

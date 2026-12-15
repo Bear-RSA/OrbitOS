@@ -9,11 +9,10 @@ import { removeFromWorkspace } from "@/lib/members/remove";
 import { sendPush } from "@/lib/notifications/push-sender";
 import {
   ACCESS_KIND_LABEL,
-  escalationChain,
+  departmentChain,
   escalationTarget,
   parseTicketInput,
   permissionsFor,
-  startsWithInternalManagement,
   TICKET_RANKS,
   typesRaisableBy,
   type TicketPermissions,
@@ -24,6 +23,7 @@ import {
 import {
   loadTicketStructure,
   memberWithEmail,
+  ticketDepartment,
   ticketDoc,
   ticketFacts,
   TICKETS,
@@ -32,6 +32,7 @@ import {
   type TrailEntry,
   type TrailKind,
 } from "@/lib/tickets/store";
+import { departmentForDesk, DESKS, topicById, type DeskId } from "@/lib/tickets/topics";
 
 import { adminSetRankAction } from "./admin-tools";
 import { createInviteAction } from "./invites";
@@ -40,10 +41,11 @@ import { assignDepartmentAction } from "./team-structure";
 /* ------------------------------------------------------------------ */
 /*  Tickets                                                            */
 /*                                                                     */
-/*  Everyone raises and follows tickets from /tickets. Issues climb    */
-/*  the org chart one boss at a time; everything else goes straight    */
-/*  to Internal Management, who work the whole queue from Admin Tools  */
-/*  and can step in on any ticket, wherever it sits.                   */
+/*  Everyone raises and follows tickets from /tickets. A department    */
+/*  request goes to the department its topic belongs to and climbs     */
+/*  that department's ranks; everything else goes straight to Internal */
+/*  Management, who work the whole queue from Admin Tools and can step */
+/*  in on any ticket, wherever it sits.                                */
 /*                                                                     */
 /*  The routing and who-may-do-what rules are in `lib/tickets/rules`.  */
 /*  Nothing here goes to the workspace activity feed: a ticket is      */
@@ -62,6 +64,8 @@ export interface TicketView {
   status: TicketStatus;
   title: string;
   details: string;
+  /** The department a request went to; null for every other ticket. */
+  department: string | null;
   facts: { label: string; value: string }[];
   raisedBy: { id: string; name: string };
   /** null while Internal Management has it. */
@@ -128,7 +132,7 @@ function toView(
   const can = permissionsFor({ viewerId, status: ticket.status, raisedBy: ticket.raisedBy, holderId: ticket.holderId });
   const target =
     can.escalate && ticket.holderId
-      ? escalationTarget({ raiserUid: ticket.raisedBy, holderUid: ticket.holderId, heldBy: ticket.heldBy, s })
+      ? escalationTarget({ raiserUid: ticket.raisedBy, holderUid: ticket.holderId, heldBy: ticket.heldBy, toDepartmentId: ticket.toDepartmentId, s })
       : null;
 
   return {
@@ -137,6 +141,7 @@ function toView(
     status: ticket.status,
     title: ticket.title,
     details: ticket.details,
+    department: ticketDepartment(ticket, s.departmentNames),
     facts: ticketFacts(ticket, s.departmentNames),
     raisedBy: { id: ticket.raisedBy, name: s.names.get(ticket.raisedBy) ?? ticket.raisedByName },
     holder: ticket.holderId ? { id: ticket.holderId, name: s.names.get(ticket.holderId) ?? ticket.holderName ?? "" } : null,
@@ -175,13 +180,30 @@ async function ringRaiser(ticket: StoredTicket, id: string, except: string, titl
 /*  The Tickets page                                                   */
 /* ------------------------------------------------------------------ */
 
+/** Where a department's requests go when this viewer raises one. */
+export interface TicketDesk {
+  id: DeskId;
+  /** The department's own name, or the desk's when the workspace has no such department. */
+  name: string;
+  exists: boolean;
+  /** Who gets it first; null for Internal Management. */
+  holder: string | null;
+}
+
 export interface TicketForm {
   types: TicketType[];
+  desks: TicketDesk[];
   /** For moves and offboarding. Empty unless the viewer may raise those. */
   people: { id: string; name: string }[];
   departments: { id: string; name: string }[];
   /** Ranks a new hire or a move may ask for on this plan. */
   ranks: TicketRank[];
+}
+
+/** The department a desk's requests go to, and who in it gets them first. */
+function routeToDesk(desk: DeskId, raiserUid: string, s: LoadedStructure) {
+  const departmentId = departmentForDesk(desk, s.departmentNames);
+  return { departmentId, holderId: departmentId ? departmentChain(departmentId, raiserUid, s)[0] ?? null : null };
 }
 
 export async function getTicketsAction(): Promise<Result<{ tickets: TicketView[]; form: TicketForm }>> {
@@ -208,6 +230,15 @@ export async function getTicketsAction(): Promise<Result<{ tickets: TicketView[]
       tickets,
       form: {
         types,
+        desks: DESKS.map((desk) => {
+          const { departmentId, holderId } = routeToDesk(desk.id, caller.uid, s);
+          return {
+            id: desk.id,
+            name: (departmentId && s.departmentNames.get(departmentId)) || desk.label,
+            exists: departmentId !== null,
+            holder: holderId ? s.names.get(holderId) ?? null : null,
+          };
+        }),
         people: peopleTypes
           ? [...s.names.entries()].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name))
           : [],
@@ -270,7 +301,10 @@ export async function raiseTicketAction(input: unknown): Promise<Result<{ id: st
     }
 
     const departmentOfRaiser = s.people.get(caller.uid)?.departmentId ?? null;
-    const holderId = startsWithInternalManagement(fields.type) ? null : escalationChain(caller.uid, s)[0] ?? null;
+    /* The topic decides the department here, whatever the browser showed. */
+    const topic = fields.type === "ISSUE" ? topicById(fields.topic) : null;
+    const route = topic ? routeToDesk(topic.desk, caller.uid, s) : null;
+    const holderId = route?.holderId ?? null;
     const holderName = holderId ? s.names.get(holderId) ?? null : null;
     const at = now();
     const ticket: StoredTicket = {
@@ -287,6 +321,7 @@ export async function raiseTicketAction(input: unknown): Promise<Result<{ id: st
       heldBy: holderId ? [holderId] : [],
       viewers: holderId ? [caller.uid, holderId] : [caller.uid],
       departmentId: departmentOfRaiser,
+      toDepartmentId: route?.departmentId ?? null,
       subjectName,
       trail: [entry(caller, "RAISED", holderId ? `Sent to ${holderName}` : `Sent to ${INTERNAL_MANAGEMENT}`)],
       createdAt: at,
@@ -351,6 +386,7 @@ export async function ticketStepAction(input: { ticketId: string; step: TicketSt
             raiserUid: ticket.raisedBy,
             holderUid: ticket.holderId,
             heldBy: ticket.heldBy,
+            toDepartmentId: ticket.toDepartmentId,
             s: s!,
           });
           const nextName = next ? s!.names.get(next) ?? "" : INTERNAL_MANAGEMENT;
