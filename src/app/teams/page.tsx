@@ -155,8 +155,9 @@ export default function TeamsPage() {
       setTasks(orgTasks);
       setProjects(orgProjects);
       setWorkloads(members.map((m) => calculateMemberWorkload(m, orgTasks)));
-      setStructure(structureResult.success ? structureResult.structure : null);
-      setChart(chartResult.success ? chartResult.chart : null);
+      // Keep what is already drawn when only a re-read failed.
+      if (structureResult.success) setStructure(structureResult.structure);
+      if (chartResult.success) setChart(chartResult.chart);
       setLoadError(false);
     } catch (err) {
       console.error("[Teams] Failed to resolve the roster:", err);
@@ -173,16 +174,26 @@ export default function TeamsPage() {
       router.push("/login");
       return;
     }
+    // No workspace, so no roster to wait for. The pause, as on the
+    // dashboard, is for an invite that was only just accepted.
+    if (!user.orgId) {
+      const timer = setTimeout(() => router.push("/onboarding"), 1500);
+      return () => clearTimeout(timer);
+    }
     load();
   }, [authLoading, user, router, load]);
 
   /* The structure is changed in Admin Tools, usually in another tab.
      Coming back to this one picks up whatever Internal Management did
-     there, rather than showing the tree as it was when Teams first opened. */
+     there, rather than showing the tree as it was when Teams first opened.
+     Switching tabs fires both events, so the second one is ignored. */
   useEffect(() => {
     if (!user?.orgId) return;
+    let lastLoad = 0;
     const onVisible = () => {
-      if (document.visibilityState === "visible") void load();
+      if (document.visibilityState !== "visible" || Date.now() - lastLoad < 1000) return;
+      lastLoad = Date.now();
+      void load();
     };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", onVisible);
@@ -218,13 +229,29 @@ export default function TeamsPage() {
     [chart]
   );
 
+  /* Presence is live: the roster is read once, so its copy of
+     `lastActivity` and status message would freeze at page load. This
+     listener follows the heartbeat as it lands, and the clock lets a
+     pulse go stale on its own when someone closes the laptop. */
+  const [liveMembers, setLiveMembers] = useState<Member[] | null>(null);
+  useEffect(() => {
+    if (!user?.orgId) return;
+    return subscribeToMembersByOrg(user.orgId, setLiveMembers);
+  }, [user?.orgId]);
+  const liveById = useMemo(() => new Map(liveMembers?.map((m) => [m.id, m]) ?? []), [liveMembers]);
+
   const roster = useMemo(
     () =>
       workloads
-        .map((workload) => ({
-          workload,
-          focus: focusFor(workload.member.id, tasks, projectNames),
-        }))
+        .map((workload) => {
+          const live = liveById.get(workload.member.id);
+          return {
+            workload: live
+              ? { ...workload, member: { ...workload.member, statusMessage: live.statusMessage } }
+              : workload,
+            focus: focusFor(workload.member.id, tasks, projectNames),
+          };
+        })
         .sort((a, b) => {
           // Internal Management first, for those allowed to know who that is.
           const aIm = internalManagementIds.has(a.workload.member.id);
@@ -242,7 +269,7 @@ export default function TeamsPage() {
 
           return (a.workload.member.name || "").localeCompare(b.workload.member.name || "");
         }),
-    [workloads, tasks, projectNames, rankOfMember, internalManagementIds]
+    [workloads, liveById, tasks, projectNames, rankOfMember, internalManagementIds]
   );
 
   const totals = useMemo(() => {
@@ -262,15 +289,6 @@ export default function TeamsPage() {
     };
   }, [workloads, tasks]);
 
-  /* Presence is live: the roster above is read once, so its copy of
-     `lastActivity` would freeze at page load. This listener follows the
-     heartbeat as it lands, and the clock lets a pulse go stale on its
-     own when someone closes the laptop. */
-  const [liveMembers, setLiveMembers] = useState<Member[] | null>(null);
-  useEffect(() => {
-    if (!user?.orgId) return;
-    return subscribeToMembersByOrg(user.orgId, setLiveMembers);
-  }, [user?.orgId]);
   const now = useNow();
 
   const presenceByUid = useMemo(() => {
@@ -367,7 +385,11 @@ export default function TeamsPage() {
       <TeamsView
         user={user}
         view={view}
-        setView={setView}
+        setView={(next) => {
+          setView(next);
+          // The button that ends remove mode only shows on People.
+          setRevokeMode(false);
+        }}
         roster={roster}
         totals={totals}
         isOwner={isOwner}
@@ -378,7 +400,8 @@ export default function TeamsPage() {
         setRevokeMode={setRevokeMode}
         messageError={messageError}
         setMessageError={setMessageError}
-        loadError={loadError}
+        // A failed re-read leaves the roster already on screen in place.
+        loadError={loadError && workloads.length === 0}
         refresh={refresh}
         refreshing={refreshing}
         onlyViewer={onlyViewer}
