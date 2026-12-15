@@ -1,0 +1,39 @@
+{
+  "_comment": "Steak & Ale. Design brief from Sept 2026 sector research. Their own site describes warm, earthy, wood-grain branding — the extracted green #76ae26 is their button colour, not necessarily their brand. A supplied logo should decide this.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Steak & Ale",
+    "location": "Umhlanga Rocks",
+    "sector": "Restaurant — steakhouse & pub",
+    "contactRoute": "No owner named publicly — info@steakandale.co.za / 031 561 7234. Phone first and ask who handles the website."
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Fraunces',Georgia,'Times New Roman',serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "-.012em",
+    "radius": "3px"
+  },
+  "headline": "Steakhouse and pub on Chartwell Drive.",
+  "subhead": "Grills, a proper bar and a rustic room in Umhlanga Rocks. See the menu, check the hours and book a table.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "Steaks & grills"
+    },
+    {
+      "name": "Pub menu"
+    },
+    {
+      "name": "Bar & taps"
+    },
+    {
+      "name": "Lunch service"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

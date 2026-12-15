@@ -1,0 +1,746 @@
+﻿name,kind,sector,site,dm,phone,email,wa,address,score,pains,services,pkg,price,next,research
+"Sanchia Luxury Guesthouse","revamp","Guest house (5-star graded), Durban North","sanchia.co.za","","+27 31 572 5742 / +27 82 337 2680","info@sanchia.co.za","","24 Savell Avenue, Glenashley, Durban North, 4051","12","Whole site is a fixed 1024px table built from sliced images (Photoshop ImageReady export); no mobile viewport, so it does not adapt to phones
+Navigation is an image map, so menu links have no readable text for search engines or screen readers
+No HTTPS: https://sanchia.co.za does not connect at all
+Page title is just ""Welcome"" and the contact page still lists a fax number
+Enquiries go through a basic form page; no online booking or WhatsApp link","Business website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Named on SA-Venues Glenashley listings (https://www.sa-venues.com/kwazulunatal/guesthouses/glenashley.php, https://sa-venues.com/visit/sanchiaguesthouse). Site loaded at http://sanchia.co.za; contact details from http://sanchia.co.za/contact.html. Score from MiraiStack audit tool."
+"Fiddler's Rest Bed and Breakfast","revamp","B&B, Morningside Durban","fiddlersrest.co.za","Lilian and Tony Fisher (hosts, named on contact page)","031 209 8928 / 082 486 7542","enq@fiddlersrest.co.za","","11 Havelock Crescent, Morningside, Durban, 4001","31","Old table-based layout (13 tables on the homepage) with no mobile viewport tag
+Booking enquiry form only offers arrival years 2019, 2020 and 2021
+Homepage still refers to ""Durban International Airport (20 mins)""
+No analytics, no clickable phone or email on the homepage, HTTP is not redirected to HTTPS (audit tool)
+No online availability or booking; enquiry by form or phone only","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/morningside.php. Site http://fiddlersrest.co.za; contacts from http://fiddlersrest.co.za/contact.htm. Score from MiraiStack audit tool."
+"Amazing Sea Views Bed & Breakfast","revamp","B&B and small conference venue, Amanzimtoti (Athlone Park)","amazingseaviews.com","Gugu Valerie Mthembu (owner/host; site also lists morgan@amazingseaviews.com)","+27 72 834 0777","val@amazingseaviews.com","","Athlone Park, Amanzimtoti (street address not published on homepage)","50","Footer copyright is 2017 and the newest guest review shown is dated December 2017
+""Book Now"" buttons do not lead to any booking engine; enquiries are by email or phone
+Site loads over plain HTTP without redirecting to the secure version
+Rates are shown ex VAT with no availability calendar, so every booking is a manual email exchange","Business website; Form Integration; WhatsApp integration; Content writing; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/amanzimtoti.php. Site http://amazingseaviews.com (contact block at the bottom of the homepage). Score from MiraiStack audit tool.
+Caveat: Street address not confirmed from the site."
+"Nkosazana Guest House","revamp","Guest house (8 rooms), Glenmore Durban","nkosazanaguesthouse.co.za","","","","","53 Kinmont Crescent, Glenmore, Durban, 4001 (from listings; the site itself gives no street address)","46","Enquiry form shows a developer note: ""This enquiry form is a front-end layout and must be connected to a confirmed business email or booking service before it can receive messages"" - so website enquiries go nowhere
+No phone number, email address or WhatsApp anywhere on the site
+No street address (""Contact us for the full address and directions""), no rates and no availability
+HTTP is not redirected to HTTPS","Starter website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/glenwood.php and https://sa-venues.com/visit/nkosazanaguesthouse. Site http://nkosazanaguesthouse.co.za. Address from search snippets of SA-Venues/LekkeSlaap listings. Score from MiraiStack audit tool.
+Caveat: No direct contact details are published anywhere I could find; first contact would have to go via a listing platform or a visit."
+"Zimbali View Eco Guesthouse","revamp","Guest house, Ballito","zimbaliview.co.za","","+27 32 586 0303 / +27 83 725 4789","stay@zimbaliview.co.za","","47 David Place, Ballito, Dolphin Coast, 4439","41","The secure address redirects back to plain HTTP, so the site only runs insecure
+Design dates from 2012 (footer ""2012 - 2026"")
+Email and phone numbers are plain text, not tap-to-call or tap-to-email links
+Homepage has very little descriptive text; a bare ""Write to us"" form and an external Nightsbridge link do the work","Business website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/ballito.php. Site http://zimbaliview.co.za and /contact-us. Score from MiraiStack audit tool."
+"Le Bezz Guesthouse","revamp","Guest house (12 rooms), Ballito","lebezz.co.za","","+27 83 303 5969","stay@lebezz.co.za","","Ballito, Dolphin Coast (street address not shown on homepage)","32","Unfilled template placeholder shown to visitors: ""{ESTABLISHMENT} is an Afristay Best Value establishment""
+Welcome paragraph is duplicated on the homepage
+Runs WordPress 5.7 (2021 branch) with a footer dated 2021
+HTTP is not redirected to HTTPS
+Contact form needs JavaScript and there is no WhatsApp link","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/ballito.php. Site http://lebezz.co.za (contact line in footer). Score from MiraiStack audit tool."
+"Deep Blue Guest House","revamp","Beachfront guest house / B&B, Warner Beach (Amanzimtoti)","deepblueguesthouse.co.za","","+27 84 729 2581","deepbluebandb@live.com","","11 Ellcock Road, Warner Beach, 4126","56","Browser tab title reads ""deepblueguesthouse.co.za - New York"" (template text never changed)
+A leftover template email link (hotel-royal@sitejet.io) is still in the contact block
+The header call button is an empty tel: link with no number
+Uses a live.com address alongside info@deepblueguesthouse.co.za; site is served over plain HTTP
+No booking or availability link; enquiries by phone or email only","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/visit/deepblueguesthouse/. Site http://deepblueguesthouse.co.za. Score from MiraiStack audit tool."
+"The Whale's Tale Bed & Breakfast","revamp","B&B, Bluff Durban","whalestale.co.za","","+27 31 466 3590 / +27 66 426 4898","book@bookahouse.co.za","","21 Herbert Andrews Road, Bluff, Durban, 4052","46","Site title still carries the default tagline ""Just another WordPress site""
+News section has a single post from December 2015 by ""admin"" in ""Uncategorized""
+Published booking email belongs to a third party (book@bookahouse.co.za), not the B&B's own domain
+An unused shop cart page (/cart/) is linked in the site code
+Footer dated 2022; no WhatsApp link","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/visit/whalestaleoceanview/. Site https://www.whalestale.co.za and /contact-us/. Score from MiraiStack audit tool.
+Caveat: Bookings may be handled by an agent (Book a House); the owner may not be the one answering that email."
+"Tesorino Bed & Breakfast","revamp","B&B, Umhlanga Rocks","tesorino.co.za","","+27 31 561 2719 / +27 84 582 4952","info@tesorino.co.za","","34 Stanley Grace Crescent, Umhlanga Rocks, 4320","45","The ""BOOK ONLINE"" button is only a mailto link - there is no online booking
+Copy is dated: lists a fax number, in-room DVD players and ""15 minutes from Durban International Airport""
+HTTP is not redirected to HTTPS
+No WhatsApp link and no live availability","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/umhlanga.php. Site http://tesorino.co.za (contact block in footer). Score from MiraiStack audit tool."
+"Umbrella Tree House B&B","revamp","B&B, Umhlanga Rocks","umbrellatreehouse.co.za","","+27 84 561 5456 / +27 67 365 8328","info@umbrellatreehouse.co.za","","37 Hilken Drive, Umhlanga Rocks","44","Homepage title is just ""Welcome"" - no business name or location for search results
+Built on an old template site-builder (.asp pages such as /Pages/Contact-Us.asp)
+Homepage is a plain bullet list of features with no rates, reviews or strong call to action
+No WhatsApp link; enquiries go through a generic comments form","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/umhlanga.php. Site https://umbrellatreehouse.co.za and /Pages/Contact-Us.asp. Score from MiraiStack audit tool."
+"Beach Retreat Guesthouse","revamp","Guest house, Amanzimtoti (Athlone Park)","beachretreat.co.za","","073 136 3391 / 083 764 4759","bhmaprop@gmail.com","","281 Ipahla Road, Athlone Park, Amanzimtoti","51","No HTTPS at all: https://beachretreat.co.za does not connect
+Homepage title is just ""Welcome""
+Homepage description is copied from an online travel agent listing (""Couples particularly like the location - they rated it 8.8 for a two-person trip"")
+Uses a Gmail address and a basic enquiry form; no online booking or WhatsApp link
+Built on an old template site-builder (.asp pages)","Business website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/amanzimtoti.php. Site http://beachretreat.co.za and /Pages/Contact-Us.asp. Score from MiraiStack audit tool."
+"Tuksumduin Guest House","revamp","Guest house, Ballito","tuksumduin.co.za","Patrick (contact named in site footer)","+27 83 629 8489","info@tuksumduin.co.za","","59 Zen Drive, Ballito, 4399","53","Homepage review widget displays ""999 out of 10 Rating"" - a broken placeholder shown to every visitor
+Footer copyright is 2020 and the site runs WordPress 6.6 (2024 branch)
+No WhatsApp link even though the only phone number is a mobile
+Homepage intro is a list of distances rather than a reason to book","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/ballito.php. Site https://tuksumduin.co.za (footer contact block). Score from MiraiStack audit tool."
+"Terebinte Bed & Breakfast","revamp","B&B / self-catering suites, Glenwood Durban","terebinte.co.za","Gerhard and Yuri Duraan (proprietors, named on homepage)","+27 82 850 0139","bookings@terebinte.co.za","","62 JB Marks Road, Glenwood, Durban, 4001","38","HTTP is not redirected to HTTPS
+Footer link is misspelt ""Terms & c0nditions""
+Built with a desktop site-builder (WebAcappella) rather than a maintainable CMS
+No WhatsApp link although the only number is a mobile","Business website; Form Integration; WhatsApp integration","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/glenwood.php. Site http://terebinte.co.za. Score from MiraiStack audit tool.
+Caveat: Site footer says 2026, so it is maintained; this is a lighter-touch prospect."
+"Mackaya Bella Guest House","revamp","Guest house (4-star), Glenwood Durban","mackayabella.co.za","","+27 31 205 8790 / +27 82 297 3518","stay@mackayabella.co.za","","137 Penzance Road, Glenwood, Durban, 4001","66","Homepage headline still reads ""4 star graded, environmentally friendly and Covid-19 safe""
+Footer copyright is 2021
+Contact form needs JavaScript; no WhatsApp link
+Heavy homepage (about 335 KB of HTML before images)","Business website; Content writing; WhatsApp integration; Form Integration","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/glenwood.php. Site https://mackayabella.co.za. Score from MiraiStack audit tool."
+"Stroke-One-Inn","revamp","B&B on Umkomaas Golf Course, South Coast","stroke-one-inn.com","","+27 72 221 9699","info@stroke-one-inn.com","","89 Harvey Street, Umkomaas, 4170","45","Footer copyright reads 2017-2022
+Contact form shows ""This contact form is deactivated because you refused to accept Google reCaptcha"" unless the visitor accepts a cookie prompt first
+Booking is a manual form (dates, guests, room) rather than live availability
+No WhatsApp link although the only number is a mobile","Business website; Form Integration; WhatsApp integration","Business + Form Integration","2149","2027-01-13","Found via the SA-Venues area listing pages (sa-venues.com/kwazulunatal/guesthouses/...), then loaded the business's own site directly. Listing: https://www.sa-venues.com/kwazulunatal/guesthouses/amanzimtoti.php (Umkomaas entry). Site https://stroke-one-inn.com and /contact/. Score from MiraiStack audit tool."
+"Street Scene Tours","revamp","Tour and events operator, Durban (Berea)","streetscene.co.za","","","info@streetscene.co.za","","Berea, Durban","28","Page title has been hijacked: ""Street Scene - Recommended by Kierrätysvapaat Ilmaiskierrokset"" (Finnish casino spam)
+Spam links to a casino site and unrelated foreign sites are injected into the homepage, plus ""LEVIS4D"" gambling text in the footer - the site looks compromised
+Icon and image paths in the page code are broken
+Contact page offers only an email address: no phone, WhatsApp, form or booking
+No tour prices or dates; visitors are sent to TripAdvisor instead","Business website; Hosting; Form Integration; WhatsApp integration; E-commerce Setup","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban tour operators (Bookmundi listing https://www.bookmundi.com/companies/street-scene-tours/c950). Site https://streetscene.co.za and /contact-us/. Score from MiraiStack audit tool.
+Caveat: Could not confirm the business is still actively trading; no phone number published. Founders named on Bookmundi (Sthembiso Mbonambi, Jonas Barausse, Richard Powell) not verified as current."
+"King Shaka Airport Shuttle","revamp","Airport shuttle and taxi service, Ballito","kingshakaairportshuttle.co.za","Leon Naidoo (founder, named on site)","+27 74 790 7505 / +27 76 779 6505","kingtaxi@ymail.com","+27 74 790 7505","Ballito, KwaZulu-Natal","63","No prices on the site by policy (""we do not quote set rates on our website""), so every enquiry needs a manual quote
+Booking is a plain contact form; no instant quote or online booking
+Uses a free ymail.com address rather than the business domain
+Footer dated 2024 and the site runs WordPress 6.6","Business website; Form Integration; AI service desk; Workflow automation; WhatsApp integration","Business + Form Integration","2149","2027-01-13","Found by loading https://www.kingshakaairportshuttle.co.za while checking Durban/Ballito shuttle operators; contacts from /booking-contact/ and the WhatsApp link on the homepage. Score from MiraiStack audit tool."
+"Seabelle Restaurant","revamp","Seafood and curry restaurant, Tongaat Beach (North Coast)","seabellerestaurant.co.za","","032 941 5551 / 083 765 8296","","","62 South Beach Road, Desainagar, Tongaat, 4400","35","Footer reads ""©Seabellerestautant.co.za 2021/22"" - misspelt and dated
+Mobile number is typed with a letter O (""O83 765 8296"") and is not a tap-to-call link
+No email address or reservation form on the homepage; bookings are by phone
+Menu is typed into the homepage with prices that must be edited by hand; no online ordering for its takeaway offer","Business website; Form Integration; WhatsApp integration; E-commerce Setup","Business + E-commerce Setup","2598","2027-01-13","Found by loading https://seabellerestaurant.co.za while checking North Coast restaurants; contact details from the homepage footer. Score from MiraiStack audit tool."
+"Agulhas House and Diving","revamp","Dive charter and lodge, Umkomaas (Aliwal Shoal)","agulhashouse.com","","+27 39 973 1640 / +27 84 653 1972","info@agulhashouse.com","","30 Barrow Street, Umkomaas","63","HTTP is not redirected to HTTPS
+Default theme with a ""Proudly powered by WordPress"" footer; runs WordPress 6.4
+No prices: ""Please contact for details on diving and accommodation pricing""
+Asks customers to send an SMS; no WhatsApp link or online booking
+Indemnity form is a separate manual step","Business website; Form Integration; WhatsApp integration; Document automation; E-commerce Setup","Business + E-commerce Setup","2598","2027-01-13","Found by loading http://agulhashouse.com while checking Umkomaas dive and charter operators; contacts from /contact-us/. Score from MiraiStack audit tool."
+"Aliwal Dive Centre & Lodge","revamp","Dive centre and lodge, Umkomaas","aliwalshoal.co.za","","+27 39 973 2233","dive@aliwalshoal.co.za","","Umkomaas, KZN South Coast","50","Runs WordPress 5.7 (2021 branch), which no longer gets feature updates
+Phone number in the header is plain text, not tap-to-call
+No WhatsApp link on the homepage
+Dives, courses and lodge stays are enquiry-based rather than bookable online","Business website; E-commerce Setup; WhatsApp integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found by loading https://aliwalshoal.co.za (aliwaldivecentre.co.za redirects there) while checking Umkomaas operators; contacts from the homepage header. Score from MiraiStack audit tool.
+Caveat: Site is otherwise fairly complete; lighter-touch prospect."
+"Margate Mini Coach","revamp","Scheduled coach and airport shuttle, Margate to Durban/King Shaka","margatecoach.co.za","","+27 39 312 1406","enquiriesr@margatecoach.co.za","+27 68 145 8371","5 Jenkins Street, Margate","70","Published email link reads ""enquiriesr@margatecoach.co.za"", which looks mistyped
+Footer copyright is 2022
+Phone and WhatsApp bookings are only staffed Mon-Fri 08:30-15:45 and closed weekends and public holidays
+Many pick-up points and a long warning banner make the booking form heavy on mobile","AI service desk; Workflow automation; WhatsApp integration; Business website","Business + Form Integration","2149","2027-01-13","Found by loading https://margatecoach.co.za (margateminicoach.co.za redirects there); contacts from the header and footer. Score from MiraiStack audit tool.
+Caveat: Email is recorded exactly as published; the correct address may be enquiries@margatecoach.co.za. They already have online booking, so the pitch is automation and after-hours answering."
+"Port Shepstone Country Club","revamp","Country club with functions, conferencing and catering venue, Port Shepstone (South Coast)","pscc.co.za","","+27 39 695 0140","reception@pscc.co.za","+27 71 593 2570","R102 (Old Coast Road), Port Shepstone, 4240","","Footer copyright is 2019
+Site is served over plain HTTP with no redirect to the secure version
+Navigation carries more than 30 menu links, with functions and conferencing buried among golf and sports pages
+Functions, group bookings and membership are all handled by email or phone enquiry","Business website; Form Integration; Workflow automation; WhatsApp integration","Business + Form Integration","2149","2027-01-13","Found by loading http://pscc.co.za while checking South Coast function venues; contacts from the homepage footer (marketing contact: marketing@pscc.co.za; WhatsApp link labelled Sheppie Sports Desk).
+Caveat: Member club rather than an owner-run business; decisions may go through a committee or the marketing office."
+"Albion Manor","down","Guest house (21 rooms), Morningside Durban","albionmanor.co.za","","031 313 9700","info@albionmanor.co.za","","33 Nimmo Road, Morningside, Durban, 4001","","albionmanor.co.za now shows the hosting company's default page: ""there is no Web site at this address""
+The full site that was live in 2022 (rooms, gallery, booking) is gone
+Still listed and taking bookings on SA-Venues, LekkeSlaap and Expedia, so direct bookings are being lost to commission platforms","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Listed on https://www.sa-venues.com/visit/albionmanor/. Loaded http://albionmanor.co.za (Plesk default page). Phone, email and address from the archived copy of their own site: http://web.archive.org/web/20220127133317/https://www.albionmanor.co.za/.
+Caveat: Contact details are from a 2022 archive; the email may bounce if mail was hosted with the site."
+"McAllisters on 8th","down","Guest house and spa, Morningside Durban","mcallisterson8th.co.za","","","","","11 8th Avenue, Morningside, Durban, 4001","","mcallisterson8th.co.za shows only the registrar's ""coming soon"" placeholder
+No website of their own to take direct bookings; they rely on SA-Venues, LekkeSlaap and Hotels.com listings
+No phone or email discoverable outside the booking platforms","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Listed on https://www.sa-venues.com/visit/mcallisterson8th. Loaded http://mcallisterson8th.co.za (Afrihost placeholder). Address from search snippets of LekkeSlaap/Hotels.com listings.
+Caveat: No direct contact details found. A separate business, McAllisters Catering (mcallisters.co.za), has a live site and may be related - worth asking there."
+"Palki Indian Restaurant","down","Indian restaurant, Durban (Musgrave / Morningside)","palki.co.za","","031 201 0019","reservations@palki.co.za","","225 Musgrave Road, Berea (per archived site); a 2019 IOL review gives 56 Lilian Ngoyi Road, Windermere","","palki.co.za now serves an Arabic-language page advertising mining crushers - the domain or hosting has been taken over
+Anyone searching for the menu or a booking lands on that page
+No working online menu or reservation route under the restaurant's own name","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Loaded https://www.palki.co.za (spam content). Contacts from the archived copy of their own site: http://web.archive.org/web/20210724083231/https://palki.co.za/. Listings: https://eatout.co.za/venue/palki-indian-restaurant/, https://www.dining-out.co.za/md/Palki-Indian-Restaurant/4491.
+Caveat: Could not confirm current trading status or which address is current (IOL also lists 031 329 1026). Phone first."
+"Havana Grill","down","Grill room restaurant, Suncoast, Durban beachfront","havanagrill.co.za","","+27 64 757 1141","events@havanagrill.co.za","","Suncoast Casino, Battery Beach Road, North Beach, Durban","","havanagrill.co.za now redirects to overseas gambling sites
+Guides and listings still point diners to that address
+Menu, wine list and function enquiry pages that existed in 2022 are no longer reachable","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Loaded http://havanagrill.co.za and http://www.havanagrill.co.za (both 301 to gambling domains). Contacts from the archived copy of their own site: http://web.archive.org/web/20220115085503/http://www.havanagrill.co.za/. Listings found via web search (Fodor's, Eat Out, ECR).
+Caveat: Contact details date from 2022; the email will not work if the domain has lapsed. Confirm by phone that it is still trading."
+"Mundo Vida","down","Seafood restaurant, Umdloti","mundovida.co.za","","031 568 2286 / 082 822 4389","info@mundovida.co.za","","Shop 8, Umdloti Beach Centre, 1 South Beach Road, Umdloti","","mundovida.co.za returns a Squarespace ""Domain Not Claimed"" error page
+The site that carried menus, wine list, functions and gift cards in 2022 is gone
+Listings say booking is essential, but there is no working online route to book","Business website; Hosting; Form Integration; WhatsApp integration; E-commerce Setup","","","2027-01-12","Loaded http://mundovida.co.za (Squarespace 404). Contacts from the archived copy of their own site: http://web.archive.org/web/20220120013514/https://www.mundovida.co.za/. Still reviewed by IOL in 2025: https://iol.co.za/ios/world/2025-02-28-sun-seafood-and-sundays/.
+Caveat: Email is on the broken domain and may not deliver; use the phone."
+"Airport Bus Transport (Coastal Motor Transport)","down","King Shaka airport shuttle bus, Durban","airportbustransport.co.za","","031 465 1660 / 031 465 5573","airportbus@mweb.co.za","","Durban (shuttle departs from King Shaka International Airport)","","airportbustransport.co.za now redirects to an MP3 download site
+Travel guides still send passengers to that address for timetables and bookings
+No working online timetable, fares or booking","Business website; Hosting; Form Integration; WhatsApp integration; AI service desk","","","2027-01-12","Named in travel guides found by web search (https://worldtravelguide.net/?p=1562). Loaded http://airportbustransport.co.za (301 to mp3juice). Contacts from the archived copy of their own site: http://web.archive.org/web/20220121011428/https://airportbustransport.co.za/; 031 465 5573 from guide listings.
+Caveat: Could not confirm the service is still operating; contact details date from 2022."
+"African Dive Adventures","down","Dive charter (Protea Banks), Shelly Beach, South Coast","afridive.com","Roland Mauz (owner, with Beulah Mauz)","+27 82 881 8624 / 039 317 1483","roland@afridive.com","","Shop 1 Cloverbay, Marine Drive, Shelly Beach, 4265","","afridive.com returns a WordPress ""There has been a critical error on this website"" page (HTTP 500)
+All dive information, rates and booking details are unreachable
+Directory listings still link to the broken site","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Loaded http://afridive.com and https://www.afridive.com (HTTP 500). Business identified from the archived site http://web.archive.org/web/20230104230939/https://www.afridive.com/. Contacts from search snippets of https://dive.site/explore/dive-centers/african-dive-adventures-oYPA and https://southcoastdirectory.co.za/home/entertainment/adventure/african-dive-adventures.
+Caveat: The error may be temporary; re-check before outreach. Phone numbers come from directory snippets, not a page I loaded."
+"The Litchi Orchard","down","Farm market and event venue, Salt Rock","litchiorchard.co.za","","032 525 5118","","","Seaforth Avenue, Salt Rock, KZN","","litchiorchard.co.za now redirects to an online betting site
+Tourism listings still point visitors there for market dates and venue hire
+No working source for market dates or venue enquiries under their own name","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Loaded http://litchiorchard.co.za (301 to a betting domain). Business identified from the archived site http://web.archive.org/web/20230214141152/https://www.litchiorchard.co.za/. Phone from the SA-Venues listing snippet: https://sa-venues.com/things-to-do/kwazulunatal/the-litchi-orchard-market.
+Caveat: Could not confirm the market and venue are still operating; phone number is from a listing snippet."
+"Manors Veterinary Clinic","down","Veterinary clinic","manorsvet.co.za","","031 701 0839","","","41 Glenugie Road, Manors, Pinetown","","manorsvet.co.za no longer shows the clinic at all: it now serves an online casino affiliate page titled 'Best Online Casino South Africa 2026'
+Anyone searching for the clinic's site lands on gambling content under the clinic's own domain name
+The 2019 version of the site had clinic hours, staff and an e-petstore link, all of which are gone
+No working site means no way to request an appointment or find hours online","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Found by testing the domain manorsvet.co.za. Checked by loading the site directly on 2026-12-14. Earlier clinic site confirmed via Internet Archive copy: http://web.archive.org/web/20190217014916/http://www.manorsvet.co.za:80/ (also lists 084 607 1561). Address and phone from https://topvet.net/practices/south-africa/kwazulu-natal/pinetown/manors-veterinary-clinic-26427 and Cylex https://www.cylex.net.za/pinetown/veterinarians/?dst=manors
+Caveat: The domain may have lapsed and been re-registered by a third party, so recovery may need a new domain. TopVet gives the suburb as New Germany 3600, Cylex as Pinetown 3610."
+"Amanzimtoti Veterinary Clinic (Totivet)","down","Veterinary clinic","totivet.co.za","","031 903 4635","","","Amanzimtoti","","totivet.co.za now serves Indonesian-language gambling spam (page title 'POKA888') instead of the clinic's site
+The clinic's previous site (2021) explained its appointment system and consulting hours; none of that is reachable now
+Clients are told to phone to book; there is no online booking or enquiry route
+The clinic's name is attached to spam content in search results for its own domain","Business website; Hosting; Form Integration; AI service desk","","","2027-01-12","Found by testing the domain totivet.co.za. Checked by loading the site directly on 2026-12-14. Clinic identity and phone from Internet Archive copy: http://web.archive.org/web/20211228034639/http://totivet.co.za/
+Caveat: Street address not captured from the archived home page. Domain may have lapsed and been re-registered; phone is from the 2021 copy and should be confirmed."
+"Doonside Veterinary Hospital","down","Veterinary hospital","doonsidevet.co.za","","031 903 2427","dvhreception123@gmail.com","","1 Leslie Way, Doonside, Kingsburgh 4126","","doonsidevet.co.za now shows only a hosting placeholder reading 'Reserved for'
+The site does not load over https at all, only plain http
+The full site that existed in 2021 (services, about, contact) has disappeared
+Reception used a free Gmail address rather than a practice domain mailbox","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Found by testing the domain doonsidevet.co.za. Checked by loading the site directly on 2026-12-14. Previous site, phone and email from Internet Archive copy: http://web.archive.org/web/20210723161603/http://www.doonsidevet.co.za/ (also lists 083 299 2427). Address and phone also on the SAVA directory https://www.sava.co.za/faq/doonside-veterinary-hospital-sa/
+Caveat: Email is from the 2021 archived site and may have changed."
+"Dr Bruce Grant, Chiropractor","down","Chiropractor","drbrucegrant.co.za","Dr Bruce Grant (chiropractor, practice owner)","031 563 1314","info@dr-brucegrant.com","","Compass Health Centre, 75 Adelaide Tambo Drive, Durban North 4051","","The whole site is a single 'Coming Soon. A new look is coming soon.' page
+No phone number, address, booking link or email anywhere on the live page
+The previous site (still live in Aug 2024) had services, new patient information, FAQs and contact pages; all removed
+Booking is by phone only according to his directory listing","Business website; Form Integration; WhatsApp integration; Workflow automation","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Previous site and contact details from Internet Archive copy: http://web.archive.org/web/20240811071022/https://www.drbrucegrant.co.za/ (also lists 071 621 1924). Address and landline also on Fresha https://www.fresha.com/lvp/dr-bruce-grant-adelaide-tambo-drive-durban-north-RvWoBY and https://www.sayellow.com/view/south-africa/dr-bruce-grant-in-durban-north
+Caveat: 'Coming soon' suggests someone may already be rebuilding the site. 031 563 1314 is the shared Compass Health Centre line."
+"Jermyn Chiropractic (Dr Gareth Jermyn)","down","Chiropractor","hillcrestchiro.co.za","Dr Gareth Jermyn (chiropractor, practice owner)","031 765 1530","","","Unit 4, The Yard, 71 Old Main Road, Hillcrest","","hillcrestchiro.co.za now shows only a hosting placeholder reading 'Reserved for hillcrestchiro.co.za'
+The second domain jermynchiropractic.co.za shows the same 'Reserved for' placeholder
+The 2021 site had condition pages, treatments, a patient consent form and 'Make an Appointment'; all gone
+No contact details on either live domain","Business website; Hosting; Form Integration; Document automation","","","2027-01-12","Found by testing both domains. Checked by loading the site directly on 2026-12-14. Previous site and phone numbers from Internet Archive copy: http://web.archive.org/web/20210219134514/https://www.hillcrestchiro.co.za/ (also lists 084 567 6310). Current address from Fresha https://www.fresha.com/lvp/jermyn-chiropractic-old-main-road-durban-QvRBY3
+Caveat: Phone numbers are from the 2021 archived site; confirm before calling."
+"Durban North Pharmacy","down","Independent pharmacy","durbannorthpharmacy.co.za","","031 563 7577","","","Docnor Medical Centre, 35 Umhlanga Rocks Drive, Durban North 4051","","Site returns an HTTP 503 error with the message 'Website is temporarily unavailable'
+The last working version (late 2021) was built around COVID vaccine registration, so the content was already out of date
+Earlier site had services, a diabetic club, promotions and events pages that are no longer reachable
+No online script, refill or delivery request route","Business website; Hosting; Form Integration; WhatsApp integration; Workflow automation","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Previous site: Internet Archive copy: http://web.archive.org/web/20211201144234/http://durbannorthpharmacy.co.za/. Address and phone from the archived contact page http://web.archive.org/web/20180905160409/http://durbannorthpharmacy.co.za/contact-us/ . Still listed on RecoMed https://vhc.recomed.co.za/flu-vaccine/avoca-hills
+Caveat: Address and phone are from a 2018 archived page; confirm they are current."
+"Cafe Barber","down","Barbershop","cafebarber.co.za","","082 957 3744","lindamanson@me.com","","Swapo Road, Durban North","","The home page shows a raw server file listing ('Index of /') instead of a website
+The /about and /contact pages now carry injected Indonesian gambling spam ('BANDOTSLOT'), so the site has been compromised
+The spam files are dated November 2026, so the problem is recent and ongoing
+The original barbershop site with branch addresses and hours is gone","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Original site, phone, email and address from Internet Archive copy: http://web.archive.org/web/20201130231423/https://www.cafebarber.co.za/ (it also listed a Ballito branch at The Quarter, Stewart Drive)
+Caveat: Contact details are from the 2020 archived site. The email name suggests a Linda Manson but her role is not stated. A Fresha listing places a 'Cafe Barber' at Westville Junction; not confirmed as the same business."
+"Westville Eyecare Optometrists","down","Optometrist","westvilleeyecare.co.za","","031 266 7552","info@westvilleeyecare.co.za","","29 Wandsbeck Road, Westville, Durban","","The site answers with a completely blank page (zero bytes of content)
+The 2022 site with services, a 'Book now' page, blog and contact details has disappeared
+No way to book an eye test or find the practice's details from its own domain","Business website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Previous site and contact details from Internet Archive copy: http://web.archive.org/web/20220817200904/https://westvilleeyecare.co.za/ (also lists 082 705 5798). Practice also listed at https://yellowpages.net.za/places/optometrist/Westville-Durban
+Caveat: Contact details are from the 2022 archived site. A Yellow Pages listing names the optometrist as Farzana Assamo and gives a different address (cnr Jan Hofmeyr and Salisbury Avenue); confirm which is current."
+"Karen Le Roux Physiotherapy","down","Physiotherapist","karenlerouxphysiotherapy.co.za","Karen le Roux (physiotherapist, practice owner)","083 234 5951","","","10 Athol Paton Drive, Amanzimtoti 4126","","Site shows only 'Karen Le Roux Physiotherapy is under construction'
+It has shown the same under-construction notice since at least February 2023
+The site does not load over https, only plain http
+No services, contact details or booking route online","Starter website; Hosting; Form Integration; WhatsApp integration","","","2027-01-12","Found via amanzimtotiphysio.co.za, which redirects to karenlerouxphysiotherapy.co.za. Checked by loading the site directly on 2026-12-14. Earlier copy: Internet Archive copy: http://web.archive.org/web/20230213211655/http://www.karenlerouxphysiotherapy.co.za/. Address and phone from a Fresha directory listing surfaced in web search (https://www.fresha.com/lp/en/bt/therapy-centers/in/za-durban)
+Caveat: Address and phone come from a directory search snippet, not her own site; confirm before use."
+"Grays Inn Vet Clinic","down","Veterinary clinic","graysinnvet.co.za","","","","","368 Tara Road, Bluff, Durban 4052","","Every address on graysinnvet.co.za returns '404 Not Found', including the home page
+The domain is still hosted, so the site content has been lost or removed rather than the domain expiring
+No hours, services or contact details are available from the clinic's own domain","Starter website; Hosting; Form Integration","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Clinic details from https://topvet.net/practices/south-africa/kwazulu-natal/bluff/grays-inn-vet-clinic-26445
+Caveat: No phone number could be confirmed from a public page. Could not confirm from an archive copy that this domain belonged to the clinic, though the name matches exactly."
+"Westville CrossFit","down","Gym / CrossFit box","westvillecrossfit.co.za","","071 133 5317","hello@westvillecrossfit.co.za","","38 Jan Hofmeyr Road, Westville 3629","","The site's SSL certificate has expired, so browsers block the page with a security warning
+The www address does not resolve at all
+The last working copy (2022) was a Wix site with a 2020 copyright date
+Class times and fees are unreachable for anyone trying to join","Business website; Hosting; Form Integration; Workflow automation","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Previous site and contact details from Internet Archive copy: http://web.archive.org/web/20220310004917/https://www.westvillecrossfit.co.za/ (also lists 072 719 6542)
+Caveat: Could not confirm the gym is still trading; contact details are from the 2022 archived site."
+"Dr Woveshen Maistry, Dentist","down","Dentist","drmaistry.co.za","Dr Woveshen Maistry (dentist, practice owner)","","","","North Coast Medical and Dental Centre, 1st floor, 27 Ireland Street, Verulam 4340","","The whole site is a GoDaddy website-builder placeholder reading 'Launching Soon'
+The page title and heading are just the domain name 'drmaistry.co.za'
+No phone number, address, services or booking details on the page
+Patients can only find him through third-party directories","Starter website; Form Integration; WhatsApp integration","","","2027-01-12","Found by testing the domain. Checked by loading the site directly on 2026-12-14. Practice address from WhatClinic https://www.whatclinic.com/dentists/south-africa/durban/dr-woveshen-maistry ; also listed on RecoMed https://www.recomed.co.za/dentist/verulam/w-maistry/
+Caveat: No phone number is shown publicly on the directory pages. The link between this domain and the Verulam dentist is by name match only."
+"Umhlanga Dental (Dr David Sykes)","revamp","Dentist","umhlangadental.co.za","Dr David Sykes (dentist, practice owner)","031 561 5520","reception@umhlangadental.co.za","084 651 3580","Umhlanga","78","More than ten menu items are labelled 'Coming Soon' (Tooth Whitening, Root canal, X-Rays, Gum Disease, Teeth Grinding and others)
+Practice name is misspelt as 'Umhanga Dental' in the body copy
+No H1 heading, a 32-character meta description and no social preview tags
+Home page weighs about 4.5 MB, more than half of it JavaScript
+Appointments are by phone or WhatsApp only; new patient registration is a separate form page","Business website; Content writing; Form Integration; Document automation; AI service desk","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://umhlangadental.co.za/
+Caveat: Street address not captured from the home page."
+"Debra Ludgater Physiotherapy","revamp","Physiotherapist","debraludgaterphysio.co.za","Debra Ludgater (physiotherapist, practice owner)","082 820 3223","debra@debraludgaterphysio.co.za","","29 Windsor Drive, Durban North 4051","49","The whole site is a single page with no service or condition pages
+No enquiry form, no booking button and no WhatsApp link
+No analytics or conversion tracking installed
+No testimonials or reviews
+No meta description or social preview tags","Starter website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://www.debraludgaterphysio.co.za/"
+"Malvern Dental (Dr Pooven Govender)","revamp","Dentist","malverndental.co.za","Dr Pooven Govender (dentist, founder)","031 464 8510","info@malverndental.co.za","","254 Main Road, Malvern, Queensburgh 4093","50","The home page has no page title at all, so it shows as a bare URL in search results and browser tabs
+No H1 heading, no meta description, no social preview tags
+Phone number and email are plain text, not tappable on a phone
+A personal tiscali.co.za email address is exposed in the page alongside the practice address
+Slow first response (about 2 seconds) and no WhatsApp option","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://malverndental.co.za/ (fax 031 464 8587)"
+"Pe'teeth Dental Studio (Dr Saadia Desai)","revamp","Paediatric dentist","peteeth.co.za","Dr Saadia Desai (principal dentist)","031 202 2811","info@peteeth.co.za","","Suite G02, Musgrave Park, 18 Musgrave Road, Durban","47","The appointment form has no action or submit handler detected, so requests may not be delivered
+Runs WordPress 6.1, a 2022 release, with a 2023 copyright date
+Template placeholder email 'your.address@email.com' is still in the page code
+No analytics, no tappable phone or email links, no WhatsApp option
+Pinch-zoom is disabled on mobile and there is no meta description","Business website; Form Integration; WhatsApp integration; Hosting; Ongoing support","Business + Form Integration","2149","2027-01-13","Found via durbandentist.co.za, which redirects to peteeth.co.za. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://www.peteeth.co.za/contact-us/
+Caveat: The form finding is from an automated check of the page code; test a real submission before quoting it."
+"Bella Day Spa","revamp","Day spa","belladayspa.co.za","","031 765 3385","info@belladayspa.co.za","","2 Lucas Drive (off Old Main Road), Hillcrest","61","Footer still reads '(c) 2018 Bella Day Spa'
+No enquiry or booking form anywhere on the home page; bookings rely on phone calls
+Bank account details for voucher payments are printed in the site footer, meaning vouchers are paid by manual EFT
+No WhatsApp link, no testimonials and no meta description
+Home page is about 4 MB, over half of it JavaScript; pinch-zoom disabled on mobile","Business website; E-commerce Setup; Form Integration; WhatsApp integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found by web search for Hillcrest day spas (https://healthspas.co.za/find-a-spa/list/south-africa/kwa-zulu-natal/durban/hillcrest/535). Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://www.belladayspa.co.za/contact-us/ (cell 082 920 7379)"
+"Garach Dental","revamp","Dentist","garachdental.co.za","","072 783 5250","info@garachdental.co.za","","42 Lilian Ngoyi Road (Windermere Road), Windermere, Durban","64","The site name and page title are the raw domain 'garachdental.co.za' rather than the practice name
+The contact form has no action or submit handler detected, so enquiries may not be delivered
+No meta description or social preview tags
+No WhatsApp link even though the main number is a cellphone
+Home page is about 3.9 MB with a slow first response (about 1.8 seconds)","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found by web search (WhatClinic listing https://www.whatclinic.com/dentists/south-africa/durban/garach-dental). Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://garachdental.co.za/
+Caveat: The form finding is from an automated check of the page code; test a real submission before quoting it."
+"Bodylicious Pilates, Bounce & Barre Studio","revamp","Pilates / fitness studio","body-licious.co.za","","083 229 5872","bodyliciousinfo@gmail.com","083 229 5872","Granada Square, 16 Chartwell Drive, Umhlanga","65","Footer copyright reads 2013-2021
+Business email is a free Gmail address rather than the studio's own domain
+No H1 heading and no meta description
+Class and service copy is hidden inside 13 click-to-open panels
+No testimonials on the site and the phone number is not a tappable link","Business website; Form Integration; Workflow automation; Content writing","Business + Form Integration","2149","2027-01-13","Found by web search for Durban pilates studios. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://body-licious.co.za/
+Caveat: The site advertises a franchise opportunity, so it may grow beyond one studio. A directory listing (https://a-better-place.com/SA/bodylicious-pilates-barre-studio-i382165/) gives an older La Lucia address."
+"Chatsworth Animal Clinic","revamp","Veterinary clinic","chatsworthanimalclinic.co.za","","082 606 4817","","082 606 4817","222 Arena Park Drive (Arena Park Circle), Arena Park, Chatsworth","47","Built on a basic hosting-panel site builder (SitePad) with no analytics installed
+No enquiry form on the home page; contact is by WhatsApp or phone only
+Phone numbers are not tappable links and there is no meta description
+No testimonials and no robots.txt
+Clinic uses a Gmail address rather than a domain mailbox","Business website; Form Integration; AI service desk; Workflow automation","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://chatsworthanimalclinic.co.za/contact-us/ (also 064 758 5596 and 066 201 8904)
+Caveat: The Gmail address was only partly visible on the contact page, so email is left blank."
+"ULAS - Umhlanga Laser and Aesthetic Spa","revamp","Aesthetic spa / laser clinic","umhlangalaser.co.za","","071 340 3413","","","Shop 203b, Oceans Mall, Umhlanga","36","Home page carries a notice that 'our phone lines are currently down', directing clients to a cellphone
+No enquiry form, no online booking and no WhatsApp link
+Footer copyright still reads 2021
+No call to action in the first screen and no analytics installed
+No H1 heading, meta description or testimonials","Business website; Form Integration; WhatsApp integration; AI service desk; Workflow automation","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://www.umhlangalaser.co.za/
+Caveat: Email address not published on the home page."
+"Hasmita Gokal Physiotherapy","revamp","Physiotherapist","durbanphysiotherapy.co.za","Hasmita Gokal (physiotherapist, practice owner)","031 309 1247","info@durbanphysiotherapy.co.za","","42 Lilian Ngoyi Road (Windermere Road), Morningside, Durban 4001","76","Site header shows the raw domain 'durbanphysiotherapy.co.za' as the site name
+The contact form has no action or submit handler detected, so enquiries may not be delivered
+Headline is only 'Welcome to Hasmita Gokal Physiotherapy Durban' and does not say what she treats
+Service copy is buried in 49 click-to-open panels
+Slow first response (about 2 seconds)","Form Integration; Content writing; Business website","Business + Form Integration","2149","2027-01-13","Found by testing the domain. Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://durbanphysiotherapy.co.za/ (cell 073 360 7745)
+Caveat: Weaker prospect: the site scored 76, so this is a tidy-up rather than a rebuild. Same address and site template as Garach Dental, so one conversation may cover both."
+"ZA Khan Optometrists","revamp","Optometrist (local multi-branch)","zakhanoptometrists.co.za","","031 566 2250","admin@zakhanoptometrists.co.za","","Gateway, Umhlanga (head line); branches at Pavilion, Chatsworth Centre, Overport, Bluff Towers, Durban North, Amanzimtoti","63","No enquiry or eye-test booking form on the home page across seven branches
+Phone number and email are not tappable links and there is no WhatsApp option
+Slow first response (about 2.8 seconds) and a home page of about 4.3 MB
+12 of 22 images have missing or generic alt text
+Footer copyright reads 2023","Business website; Form Integration; WhatsApp integration; AI service desk; Workflow automation","Business + Form Integration","2149","2027-01-13","Found by web search for independent Durban optometrists (https://yellowpages.net.za/places/optometrist/Durban). Site loaded and audited with the MiraiStack audit tool on 2026-12-14. Contact details from https://zakhanoptometrists.co.za/
+Caveat: Seven branches around Durban: a local independent group, not a national chain or franchise, but larger than a single practice."
+"Dr Fatima Hansa, Homeopath (Homeopath Durban)","revamp","Homeopath","homeopathdurban.co.za","Dr Fatima Hansa (homeopath, practice owner)","031 220 2033","info@homeopathdurban.co.za","","Suite 109, Musgrave Park, 18 Musgrave Road, Durban","","Footer copyright still reads 2020
+No enquiry or booking form on the home page
+No WhatsApp link
+Booking depends on phoning or emailing the rooms","Business website; Form Integration; WhatsApp integration","Business + Form Integration","2149","2027-01-13","Found via durbanhomeopath.co.za, which redirects to homeopathdurban.co.za. Checked by loading the site directly on 2026-12-14. Contact details from https://homeopathdurban.co.za/
+Caveat: Not audited with the scoring tool. Homeopathy sits at the edge of the health brief. Not the same person as Dr A I Hansa already on the list."
+"Ultra Panelbeaters & Spraypainters","down","Automotive - panel beating","ultrapinetown.co.za","","031 709 0384","","","8 Stanley Rd, Pinetown","","Their domain ultrapinetown.co.za shows only a hosting company ""Coming Soon"" placeholder page, with no business content at all
+The Wayback Machine copy from March 2025 shows the same placeholder, so the site has been empty for well over a year
+No phone number, address, services or quote route on their own domain; customers only find them through third-party directories and review sites
+A Hellopeter profile exists for the business but is marked unclaimed","Business website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Pinetown panel beaters. Address, phone and the website address come from the directory listing https://za.africabz.com/kwazulu-natal/ultra-panelbeaters-spraypainters-277366 . Loaded https://ultrapinetown.co.za/ myself (Stratahost ""Coming Soon""); archive copy http://web.archive.org/web/20250322121736/http://ultrapinetown.co.za/ ; Hellopeter profile https://www.hellopeter.com/ultra-panelbeaters
+Caveat: Phone and address are from a directory listing, not from the business itself; confirm before calling. No email found."
+"KDM Electrical","down","Trades - electrical contractor","kdmelectric.co.za","","033 345 7958","","","8 Drummond Street, Pietermaritzburg, 3201","","Site returns HTTP 500 with ""There has been a critical error on this website"" (a crashed WordPress install)
+The Wayback Machine captured the same error in March 2024, so the site appears to have been broken for more than two years
+A search engine still lists the domain for Pietermaritzburg electrical and inverter work, so those clicks land on an error page
+The last working version (2022 archive) was a four-page site with a captcha form and no email address or WhatsApp link","Business website; Form Integration; WhatsApp integration; Hosting; Ongoing support","","","2027-01-12","Found via web search for Pietermaritzburg electrical contractors (result https://kdmelectric.co.za/ ). Loaded the live site myself (HTTP 500). Address, landline and cell come from the archived contact page http://web.archive.org/web/2022/http://kdmelectric.co.za/contact-us/ ; broken state in 2024 seen at http://web.archive.org/web/20240322055515/http://kdmelectric.co.za/
+Caveat: Contact details are from a 2022 archive copy and may be out of date. Cell on the archived page: 082 808 5527. May also trade as KDM Electrical & Lighting / K.D.M. Electrical & Solar (names seen in directories, not confirmed as the same business)."
+"WeCare Auto Repairs","down","Automotive - mechanical workshop","wecarerepairs.com","","031 700 1129","","","Unit 6, 36 Circuit Road, Westmead, Pinetown, 3610","","The domain wecarerepairs.com no longer resolves at all (DNS reports a non-existent domain), so the website is gone
+A directory listing still points customers to the dead web address
+The last archived version (July 2024) was a small Wix site whose footer read ""(c) 2035 by WeCare"", with no email address shown
+RMI approval and services such as differential repairs and 120-point checks are now only visible in an archive copy and on third-party listings","Business website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Westmead/Pinetown workshops (listing https://www.findglocal.com/ZA/Pinetown/771413199630018/We-Care-Auto-Repairs ). I tested the domain myself (does not resolve). Address, phone and opening hours come from the archived site http://web.archive.org/web/20240721113226/https://www.wecarerepairs.com/
+Caveat: Could not confirm the workshop is still trading; details are from a 2024 archive copy and a directory. They may have moved to another domain I did not find."
+"JJ's Towing & Recovery","down","Automotive - towing","jjstowing.co.za","","074 423 6522","isiphotrans@jjstowing.co.za","","Verulam, Durban","","jjstowing.co.za does not load: the domain resolves but the server never answers (timed out on repeated attempts over https and http)
+This is a 24-hour emergency towing business, so an unreachable site loses the caller at the moment they search
+The archived site (March 2025) listed a Gmail address alongside the domain email
+The company profile was only offered as a download rather than shown on the page","Business website; WhatsApp integration; Form Integration; Hosting; AI service desk","","","2027-01-12","Found via web search for Durban towing (result https://www.jjstowing.co.za/ ). I tried loading the site several times (connection timeout). Phone and emails come from the archived copy http://web.archive.org/web/20250315034144/http://jjstowing.co.za/ , which also says the business is a division of Isipho Trans.
+Caveat: The outage could be temporary; re-test before pitching. Second email on the archived site: isiphotransjjs@gmail.com. No street address published. Verulam is north of Durban inside eThekwini."
+"Titan Pest Control","down","Home services - pest control","titanpestcontrol.co.za","Grant Ferns (Owner)","072 213 6855","info@titanpestcontrol.co.za","","Empangeni (services Richards Bay and Zululand)","","The domain returns HTTP 400 with the bare text ""Project not configured"" instead of a website
+The Wayback Machine shows the same error in March 2025, so it has been down for a long time
+A search engine still sends Empangeni and Richards Bay pest enquiries to the broken address
+The earlier working site (2023 archive) was a simple three-page site: Home, Services, Contact","Business website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Richards Bay / Empangeni pest control (result https://www.titanpestcontrol.co.za/ ). Loaded the live site myself (HTTP 400). Owner name, phone and emails come from the 2023 archive copy http://web.archive.org/web/2023/https://www.titanpestcontrol.co.za/ ; broken state http://web.archive.org/web/20250315224515/https://www.titanpestcontrol.co.za/
+Caveat: Based in Empangeni, not Richards Bay itself, but services Richards Bay. Contact details are from an archive copy; second email on that page: titanpest@telkomsa.net. The domain email may not work while the site is down."
+"JC Auto","down","Automotive - light vehicle and truck repairs","jcautocc.co.za","","","","","10 Portland Road, Mkondeni, Pietermaritzburg","","jcautocc.co.za does not resolve: DNS lookups for the domain return a server failure on two resolvers, so the site cannot be reached
+A search engine still lists their ""Our Workshop"" page, which now leads nowhere
+They are described as offering a 24-hour breakdown service, which is hard to use when the website is offline","Business website; Hosting; WhatsApp integration; Form Integration","","","2027-01-12","Found via web search for Pietermaritzburg workshops (result https://www.jcautocc.co.za/our-workshop/ ; the search summary gave the address and described light vehicle, heavy truck, air brake and 24-hour breakdown work). I tested the domain myself (DNS server failure). The Wayback Machine has a capture dated March 2026 but it only shows a bot-check page.
+Caveat: I could not read the site content myself, so the address and services come from the search engine summary only. No phone or email verified. Not the same business as JCA Automotive Solutions (also in Mkondeni)."
+"Aqualink Plumbing & Construction Services","down","Trades - plumbing","aqualink.co.za","","072 538 1597","","","Upper Highway area (Hillcrest, Gillitts, Kloof, Waterfall)","","The domain shows a hosting company ""Website coming soon / This domain has been successfully registered"" placeholder
+The https address hung without returning a page in my test; only the plain http placeholder loaded
+The previous site (archived April 2023) is gone, including its quote form and rainwater harvesting page
+The old site listed only a cell number, with no email address","Starter website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Upper Highway plumbers (result https://www.aqualink.co.za/ ). Loaded http://aqualink.co.za/ myself (HostAfrica placeholder). Cell number and description (owner-operated, established 2002) come from the archive copy http://web.archive.org/web/20230406042540/https://www.aqualink.co.za/
+Caveat: Could not confirm the business is still trading; the cell number is from a 2023 archive copy. Owner name not published. A placeholder page can also mean the domain was re-registered by someone else."
+"Tagz Electrical","revamp","Trades - electrical contractor","tagzelectrical.co.za","","081 434 2856","info@tagzelectrical.co.za","","101 Greyling St, Pietermaritzburg","59","Header still carries theme leftovers: ""We service the Emalahleni (Witbank) area"", ""Carrer Location"" and ""Purchase Now"" on a Pietermaritzburg electrician site
+Two different emergency numbers are shown (071 816 2856 in the header, 081 434 2856 on the contact page)
+Runs WordPress 4.7 with a footer dated 2018; the menu is only a home page and a contact page
+No WhatsApp link for a business that advertises 24/7 emergency call-outs
+Services (COCs, solar and inverters, generators, boreholes) are a single bullet list with no pages, prices or photos","Business website; WhatsApp integration; Form Integration; Content writing; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg electrical contractors. Loaded https://tagzelectrical.co.za/ and https://tagzelectrical.co.za/contact-us/ ; address, phones and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Unclear which of the two cell numbers is current. No decision maker named."
+"Cannon Cool","revamp","Automotive - car air-conditioning","cannoncool.co.za","Roy Cannon (Founder)","031 701 5639","cannoncool@mweb.co.za","","No. 2 Shepstone Road (Qashana Khuzwayo Rd), Pinetown (entrance in Cherry Rd)","44","Old table-based layout with no mobile viewport, so it does not adapt to phones
+Four short pages only; no enquiry or booking form and no WhatsApp link
+Uses an mweb.co.za email address and still lists a fax number
+No reviews or examples of work, and no meta description for Google (audit findings)
+A team of 14 technicians and RMI membership are mentioned in one paragraph with nothing on the site to show them","Business website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Pinetown air-conditioning. Loaded https://cannoncool.co.za/ and https://cannoncool.co.za/contact.html ; all contact details and the founder name are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14."
+"East Coast Roadside Emergency Services cc (OnCall24 / Durban Towing)","revamp","Automotive - towing and roadside assistance","oncall24.co.za","","0861 31 31 41","","","200 Higginson Highway, Mobeni Heights, Durban, 4092","39","Main site oncall24.co.za has no mobile viewport and is built with old font tags and tables; phone users are sent to a separate stripped-down ""mobile site""
+Footer is dated 2018
+The business runs several separate sites (oncall24.co.za, durbantowing.co.za on WordPress 4.9, breakdownservicesdurban.co.za, pinetowntowing.co.za) that show different phone numbers (0861 31 31 41 and 084 313 1414)
+No email address or WhatsApp link on the home page, only an ""e-mail us here / request a tow or quote"" link
+Two different addresses appear in the same footer (63 Harden Ave, Seaview and 200 Higginson Highway, Mobeni)","Professional website; WhatsApp integration; Form Integration; AI service desk; Workflow automation; Integrations","Business + Form Integration","2149","2027-01-13","Found via web search for Durban towing. Loaded https://oncall24.co.za/ , https://oncall24.co.za/mobile/ , https://durbantowing.co.za/ , https://breakdownservicesdurban.co.za/ and https://www.pinetowntowing.co.za/ ; phone numbers and addresses are from those pages.co.za). Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No named contact or email published. The site says they are an AA tow-in contractor, so they may already use AA dispatch systems."
+"The Pool Shop (Kloof)","revamp","Home services - pool shop and maintenance","thepoolshop.co.za","","031 065 0300","thepoolshop@webstorm.co.za","","Shop 235, Kloof Village Mall, Kloof (upstairs above Wimpy)","36","Browser title of the home page is just ""Home"" and the footer is dated 2016
+Email address is on a webstorm.co.za domain rather than their own
+No enquiry or booking form and no WhatsApp link, even for the weekly pool maintenance service
+Menu contains a typo (""Computerised Water Anyalysis"") and the site loads jQuery 1.7.2, a 2012 library
+Sells BioGuard chemicals and pool equipment in store but has no product list or prices online","Business website; E-commerce Setup; Form Integration; WhatsApp integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Hillcrest/Kloof pool companies. Loaded https://thepoolshop.co.za/ and https://thepoolshop.co.za/contact.html ; address, landline, cell and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Kloof is next to Hillcrest rather than in it. Cell on site: 072 532 8896. No decision maker named."
+"Highway Pools","revamp","Home services - pool installation, maintenance and repairs","highwaypools.co.za","","084 825 1470","","","Thrush Rd, Padfield Park, Pinetown","43","Built on a free Weebly template that still shows the ""Create your own unique website with customizable templates"" advert in the footer
+No mobile viewport, so the layout does not adapt to phones
+Four short pages, no enquiry form, no WhatsApp link
+Says 25 years in the trade but the home page has no reviews and no prices for weekly maintenance","Business website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Hillcrest/Kloof pool companies. Loaded https://www.highwaypools.co.za/ ; address and phone are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: The email address on the page is hidden behind script protection, so I could not read it. No owner name published."
+"Maritzburg Central Panelbeaters","revamp","Automotive - panel beating","mcpanelbeaters.co.za","Afzal Mahomed (Director); Louis Maharaj (Director, estimating)","033 394 3882","info@mcpanelbeaters.com","","331 Pietermaritz Street, CBD, Pietermaritzburg, 3201","52","Raw system text sits at the bottom of the home page source and text (""EOS 3.13.1 ... Django Version: 1.6.5 ... Holiday Letting Add-on: Yes""), showing the site runs on an old property-listing platform
+A long run of unrendered ""&nbsp"" characters appears in the page text
+Footer is dated 2019
+Email is on a .com domain while the website is .co.za, and there is no WhatsApp link
+The accident report is a form in the Documents menu rather than a phone-friendly photo upload","Business website; Form Integration; WhatsApp integration; Document automation; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg panel beaters. Loaded https://mcpanelbeaters.co.za/ and https://mcpanelbeaters.co.za/contact/index.html ; address, phones, email and director names are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Cell on site: 082 630 7628. The system text and ""&nbsp"" run were seen in the fetched page text; some of it may be hidden in a normal browser."
+"General Panelbeaters & Spraypainters","revamp","Automotive - panel beating","generalpanelbeaterspmb.co.za","","033 342 5559","generalpanelbeaters@sai.co.za","27614749621","405 Hoosen Haffejee Street, Pietermaritzburg","55","Runs WordPress 5.3 with a 2019-era slider plugin; footer and newest images are from 2019
+Email is on an internet provider address (sai.co.za) and a fax number is still listed
+Equipment section has copy errors (""ndustrial Battery Charger"", with the line repeated)
+The ""Free Digital Assessment"" is a basic form; nothing shows the customer what happens next or lets them follow the repair","Business website; WhatsApp integration; Form Integration; Workflow automation; Document automation","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg panel beaters. Loaded https://www.generalpanelbeaterspmb.co.za/ ; address, phones, WhatsApp number and email are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Cell on site: 083 301 4184. No decision maker named on the site."
+"Bruce's Panel Shop","revamp","Automotive - panel beating","brucespanelshop.co.za","","033 342 5980","customercare@brucespanelshop.co.za","","391 Boom St, Pietermaritzburg, 3201","44","Business name is misspelt in the home page slider (""BRUCES PANNEL SHOP"") and repeated on five slides
+Runs WordPress 5.1 with an old slider plugin (version 5.2); footer dated 2018
+Copy errors in the main text (""checked by he Forman"", ""Our workshop if fitted"")
+No WhatsApp link, so no quick way to send accident photos from a phone
+Offers courtesy cars, collection and drive-out quotes but none of it can be booked online","Business website; WhatsApp integration; Form Integration; Content writing; Workflow automation","Business + Form Integration","2149","2027-01-13","Found through a web search for Pietermaritzburg panel beaters (named in a directory result), then loaded https://www.brucespanelshop.co.za/ ; address, phone and email are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker named on the site."
+"Doug's CV Joint Services","revamp","Automotive - mechanic / CV joints","dougscvjointservices.co.za","Doug (Owner)","076 045 1496","","","338 Greyling Street, Pietermaritzburg (inside Power Flow, opposite Goldwagen)","47","Template leftovers are still live: a ""premium bootstrap themes"" caption and a service called ""Oil Change & Smog Test""
+Two different addresses on the same page (338 Greyling Street and 7 May Street)
+No email address, no enquiry form and no WhatsApp link behind the ""Book a service"" buttons
+Single page only, with footer links labelled Facebook, X and RSS","Starter website; WhatsApp integration; Form Integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg workshops. Loaded https://dougscvjointservices.co.za/ ; addresses and phone are from the page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Owner surname not published. Unclear which of the two addresses is current."
+"JCA Automotive Solutions","revamp","Automotive - Mercedes-Benz specialist workshop","jcaauto.co.za","","064 519 6110","jca2689@gmail.com","","58 Gladys Manzi Road, Mkondeni, Pietermaritzburg","36","Footer is dated 2018 and the business uses a Gmail address
+No enquiry or booking form and no WhatsApp link on the home page
+Slider captions show as stray text (""1 JCA Automotive Solutions 4 JCA Automotive Solutions 7 ..."") in the page text
+Pre-owned Mercedes sales are described but the home page shows no stock","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg workshops. Loaded https://www.jcaauto.co.za/ ; address, phones, email and hours are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Landline on site: 033 346 1142. Owner not named (described as a small owner-run business operating since 2012)."
+"Swift Tree Felling","revamp","Home services - tree felling and garden clean-ups","swifttreefelling.co.za","","082 414 0296","swifttreefellingdbn@gmail.com","","2 Zinnia Road, Pinetown","56","Footer is dated 2017 and the menu is only a home page and a contact page
+Page title says ""Durban North"" while the listed address is in Pinetown
+Uses a Gmail address and has no WhatsApp link
+Estimate form asks for name, email, subject and message only, with no way to attach photos of the tree
+No prices or guide rates","Business website; WhatsApp integration; Form Integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Westville/Kloof/Hillcrest tree felling. Loaded https://swifttreefelling.co.za/ and https://swifttreefelling.co.za/contact-us/ ; address, cell and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker named."
+"ADF Roofing (ADF Industrial Building Services cc)","revamp","Trades - roofing and waterproofing","adfroofing.co.za","","031 492 3971","","","Pinetown","68","Home page shows the Drupal system message ""No front page content has been created yet.""
+Built on Drupal 7, which is no longer supported, with a footer dated 2016
+No email address published; the only routes are one office number and a captcha form
+No WhatsApp link
+Says it services from Richards Bay to Kokstad but has no area or project pages in the menu","Professional website; Form Integration; WhatsApp integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Durban/Pinetown roofing contractors. Loaded https://www.adfroofing.co.za/ and https://www.adfroofing.co.za/contact-us ; phone is from the contact page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No street address, email or decision maker published. Highest audit score in this batch, so the weakness is age and content rather than the basics."
+"Cool Power","revamp","Automotive - car air-conditioning","coolpowerpmb.co.za","","033 394 5137","info@coolpowerpmb.co.za","","178 Boom Street, Pietermaritzburg","53","No mobile viewport, so the site does not adapt to phones
+Old WordPress theme with images uploaded in 2012, and a ""We have moved to our New Premises"" notice as the main message
+No WhatsApp link; the contact page still lists a fax number
+Fleet and dealer clients are named in a paragraph but there is no fleet booking or account enquiry route","Business website; Form Integration; WhatsApp integration; Hosting; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg air-conditioning. Loaded https://www.coolpowerpmb.co.za/ and https://www.coolpowerpmb.co.za/contact-us/ ; address, phone and email are from the contact page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker named."
+"Corporate Air","revamp","Trades - air-conditioning","corporateair.co.za","","083 370 3363","info@corporateair.co.za","","Pietermaritzburg, KwaZulu-Natal","51","Footer is dated 2015 and the site has two menu pages (Home, Get in touch)
+No street address or service area, only ""KwaZulu-Natal, South Africa""
+No enquiry form on the home page and no WhatsApp link, despite ""Request a quote"" and ""Book a service"" buttons
+No brands, prices or reviews
+The company tax reference number is printed in the footer","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg air-conditioning. Loaded https://corporateair.co.za/ ; phone and email are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker or physical address published; Pietermaritzburg comes from the page title."
+"GL Airconditioning Filtration and Refrigeration","revamp","Trades - air-conditioning and refrigeration","glair.co.za","","082 377 1181","","","Richards Bay, 3900","35","One-page template site with three bullet points of text and little else
+No email address, no enquiry form, no WhatsApp link and no street address
+No client names, brands or service list
+Lowest conversion score in this batch","Business website; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Richards Bay air-conditioning. Loaded https://glair.co.za/ ; phone is from the page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker, email or street address published."
+"Gearbox Centre Durban","revamp","Automotive - gearbox and differential repairs","gearboxcentre.net","","031 579 1440","info@gearboxcentre.net","","15 Teakfield Road, Springfield Park, Durban, 4091","38","Pages still carry ""Content on this page requires a newer version of Adobe Flash Player"" (Flash is no longer supported by browsers)
+Footer is dated 2012; table layout with no mobile viewport
+No WhatsApp link; branch details still list fax numbers and telkomsa.net / iafrica.com email addresses
+Imports and sells gearboxes, engines and spares but the menu has no stock list or parts search","Professional website; E-commerce Setup; Form Integration; WhatsApp integration; Integrations","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban gearbox workshops. Loaded https://gearboxcentre.net/ , https://gearboxcentre.net/contact.html and https://gearboxcentre.net/branches.html ; address, phone and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Has a second branch in Port Shepstone and related import businesses; a local group, not a national chain. No decision maker named."
+"Promec Auto","revamp","Automotive - commercial vehicle repairs and towing","promecauto.co.za","Kevin Sathoo (CEO)","072 490 5290","kevin@promecauto.co.za","","144 Peters Road, Unit 1, Sea Cow Lake, Durban, 4051","41","Page title is just ""PROMEC AUTO"" and the first sentence of the company history is printed twice
+The Transport page carries text about a differently named business (""George Morgan's Transport"")
+Language switcher offers French, Spanish and Arabic on a Durban workshop site
+No WhatsApp link for a 24-hour towing and roadside service
+Contact page gives Sea Cow Lake while the towing page says Springfield Park","Business website; WhatsApp integration; Form Integration; Content writing; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Durban towing. Loaded https://promecauto.co.za/ , the towing page https://promecauto.co.za/?page_id=1149 , transport page https://promecauto.co.za/?page_id=1177 and contact page https://promecauto.co.za/?page_id=139 ; address, phones, email and CEO name are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Other numbers on site: 032 541 6295, 082 614 4624. Focus is trucks and commercial vehicles."
+"Derick & Sons Air Conditioning","revamp","Trades - air-conditioning","derickandsons.co.za","Derick (Owner)","082 374 7930","derickandsons7@gmail.com","","Richards Bay","53","Footer carries a ""Made With Brizy"" page-builder badge
+Uses a Gmail address and gives ""Richards Bay"" as the only address
+No WhatsApp link, although three cell numbers are listed
+The service price (R285) is buried in a paragraph; there is no booking or reminder for the 6-monthly services they recommend","Business website; WhatsApp integration; Form Integration; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Richards Bay air-conditioning. Loaded https://www.derickandsons.co.za/ and https://www.derickandsons.co.za/contact ; phones and email are from the contact page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Surname not published. Other numbers on site: Caleb 082 374 7923, Joey 082 374 7932."
+"Plumbing Excellence","revamp","Trades - plumbing and drain laying","plumbingexcellence.co.za","","031 837 2513","info@plumbingexcellence.co.za","","36 Battersea Avenue, Reservoir Hills, Durban, 4091","61","Runs WordPress 5.8 with an online-shop plugin (WooCommerce 5.7) on a site with no shop in the menu; footer dated 2021
+Page title is just ""Plumbing Excellence"", with nothing about Durban or plumbing services
+Service tiles are duplicated (""Building of new septic tanks and soak pits"" and ""Flood Extraction"" each appear twice)
+Every service tile shows only a phone number; the menu has no individual service pages or prices
+IOPSA and PIRB accreditation and Level 1 BEE status are stated in text only","Business website; Form Integration; WhatsApp integration; Content writing; Hosting","Business + Form Integration","2149","2027-01-13","Found via web search for Durban plumbers. Loaded https://plumbingexcellence.co.za/ and https://plumbingexcellence.co.za/contact/ ; address, landline, cell and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Cell on site: 072 997 3666. No decision maker named."
+"Brake & Clutch Specialists","revamp","Automotive - brake and clutch workshop and parts","brakeandclutchspecialists.co.za","Neil Naidoo (contact person)","031 705 7120","admin@brakeandclutchspecialists.co.za","","Unit 5, Pineside Park, 6 Shepstone (Qashana Khuzwayo) Road, New Germany, Pinetown, 3610","58","Built on an old template site builder (Kwikwap) with no mobile viewport and table-based layout
+The welcome block is repeated twice on the home page and the page title is a string of keywords
+The site builder consultant's own name, email and cell number appear on the contact page, plus a ""Hits to date"" counter
+Second email is a telkomsa.net address and a fax number is still listed
+Stocks and rebuilds clutch and brake parts but the menu has no parts list","Business website; E-commerce Setup; Form Integration; WhatsApp integration; Hosting","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Pinetown/New Germany workshops. Loaded https://brakeandclutchspecialists.co.za/ and https://brakeandclutchspecialists.co.za/contact ; address, phones, emails and contact name are from the contact page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Family business established 1984. Neil Naidoo is listed as the contact; his role is not stated. Mobiles on site: 079 218 2591 / 082 561 1875 (the contact page has a ""WhatsApp us now"" link; I did not capture its number)."
+"Hi-Tec Plumbing","revamp","Trades - plumbing","hitecplumbing.co.za","","031 763 2427","admin@hitecplumbing.co.za","","Cluster Box 5034, Augusta Country Estate, Gillitts, 3626 (Upper Highway / Hillcrest)","49","Footer is dated 2018 and the images were uploaded in 2016 and 2018
+No WhatsApp link; the contact form uses a type-the-code captcha and a fax number is still listed
+Long menu of services (solar, greywater, rainwater harvesting, drain cameras) with no prices on the home page
+A newsletter sign-up is offered but there is no quote request form on the home page","Business website; WhatsApp integration; Form Integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Hillcrest/Kloof/Gillitts trades. Loaded https://hitecplumbing.co.za/ and https://hitecplumbing.co.za/contact-us/ ; address, phones and email are from those pages. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Family business since 2001; no decision maker named. Cell on site: 083 580 9091."
+"Auxilliary Plumbers","revamp","Trades - plumbing","auxilliaryplumbers.co.za","","072 542 5577","auxilliaryplumbers786@gmail.com","","Durban (lists Glenwood, Berea, Westville, Pinetown, Hillcrest among service areas)","61","Three-page site (Home, Gallery, Contact Us)
+Uses a Gmail address and publishes no street address
+No enquiry form on the home page and no WhatsApp link, although they advertise 24/7 emergency plumbing
+No prices or call-out information for a business that describes itself as third-generation and family owned","Business website; WhatsApp integration; Form Integration; Content writing; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for Durban plumbers. Loaded https://www.auxilliaryplumbers.co.za/ ; phone and email are from the home page. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: No decision maker or street address published."
+"AK Garage Doors","revamp","Home services - garage doors, gates and automation","akgaragedoors.co.za","","072 216 1390","info@akgaragedoors.co.za","","2 Pitlochry Road, Westville","55","The https address fails with a certificate name mismatch, so secure visits get a browser security warning; the site only loads over plain http
+Browser title of the home page is just ""Welcome""
+No WhatsApp link, and a Gmail address is listed next to the domain email
+The About page is three sentences and the home page lists coverage from Pongola to Umtata with no area or product pages in the menu
+Manufactures doors, driveway gates and burglar guards but the menu (Home, About Us, Services, Gallery, Contact Us) has no prices or quote calculator","Business website; Hosting; Form Integration; WhatsApp integration; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for garage door and gate automation companies in KZN. Loaded http://akgaragedoors.co.za/ , http://akgaragedoors.co.za/Pages/About-Us.asp and http://akgaragedoors.co.za/Pages/Contact-Us.asp ; address, cell, emails and hours are from the contact page. https://akgaragedoors.co.za/ failed certificate validation in my test. Score is from the MiraiStack audit tool run on 2026-12-14.
+Caveat: Site does load over http, so I classed it as a revamp rather than down. Second email on site: akgaragedoors@gmail.com. No decision maker named. Established 2011; also works as a sub-contractor to other garage door companies."
+"Amachunu Driving Solutions","down","Driving school","amachunuds.co.za","","071 317 2196","","","Mobeni, Durban (listing also mentions KwaMashu and Pietermaritzburg)","","amachunuds.co.za returns '500 Internal Server Error' on both the www and non-www address (checked 2026-12-14)
+The site still appears in search results advertising Code 8, 10 and 14 packages, so people clicking through land on an error page
+The only working public profile is a third-party magicpin listing whose enquiry button goes to magicpin, not to the school
+No online booking or price list reachable while the site is down","Business website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Durban driving schools. Site checked directly: https://amachunuds.co.za and https://www.amachunuds.co.za both return HTTP 500. Phone from the magicpin listing https://magicpin.com/south-africa/Durban/Mobeni/Education/Amachunu-Driving-Solutions/store/236b6ac
+Caveat: Listing location is inconsistent (Mobeni, KwaMashu, Pietermaritzburg); confirm the base and the number by phone. Email is hidden on the listing."
+"Assured Bookkeeping (Pty) Ltd","down","Bookkeeping and accounting","assuredbookkeeping.co.za","","082 804 4432","","","Prince Alfred Street, Pietermaritzburg","","assuredbookkeeping.co.za has no working HTTPS and the plain http page shows '404 - The website you are looking for is no longer available'
+Directory listings (Bizcommunity, Procompare) still send people to the dead address
+No way to enquire online about bookkeeping, tax or payroll services","Starter website; Form Integration; Hosting; Document automation","","","2027-01-12","Found via web search for Pietermaritzburg bookkeepers. Site checked directly: http://assuredbookkeeping.co.za shows a hosting 'no longer available' 404 page; https fails. Phone and street from the Bizcommunity listing https://www.bizcommunity.com/Company/AssuredBookkeeping and Procompare https://www.procompare.co.za/providers/assured-bookkeeping-pty-ltd
+Caveat: Could not confirm the firm is still trading; phone comes from a directory listing only. Street number not published."
+"KGS Accounting","down","Accounting and tax","kgsaccounting.co.za","Khanyisani Sikhosana (accountant, SAIPA member)","065 811 9882","","","624 Kingsway Road, Amanzimtoti, 4126","","kgsaccounting.co.za returns HTTP 500 with the WordPress message 'The site is experiencing technical difficulties'
+The firm's Find an Accountant profile links to this broken site
+No working online enquiry route of their own; leads depend on a third-party directory form","Business website; Form Integration; Hosting; Document automation","","","2027-01-12","Found on the Find an Accountant Durban directory https://www.findanaccountant.co.za/accountant-durban ; profile with name, address and numbers at https://KSikhosana.findanaccountant.co.za (tel 065 811 9882, cell 073 074 4994). Site checked directly on 2026-12-14.
+Caveat: Email is not shown on the directory profile."
+"LAS Accountancy Services","down","Accounting and tax","lasaccountancy.co.za","Nokuthula Bohlela (accountant)","031 916 1363","","","4 Sutton Lane, Warner Beach, Amanzimtoti, 4126","","lasaccountancy.co.za shows 'There has been a critical error on this website' (WordPress crash, HTTP 500)
+No HTTPS at all: the secure address fails to connect
+Directory profile still points clients to the broken site","Business website; Form Integration; Hosting; Document automation","","","2027-01-12","Found on https://www.findanaccountant.co.za/accountant-durban ; profile at https://NBohlela.findanaccountant.co.za (tel 031 916 1363, cell 083 306 7382). Site checked directly on 2026-12-14.
+Caveat: Email is not shown on the directory profile."
+"SRN Projects Accounting Services","down","Accounting","srnprojects.com","Samkele Mayisa (accountant)","084 380 9306","","","Office 111, 1st Floor, Pioneer Place, 332 West Street, Durban, 4001","","srnprojects.com does not resolve at all (DNS lookup fails for both www and non-www), so the listed website is dead
+Directory profile still advertises the dead address
+No own online presence for a Durban CBD practice","Starter website; Form Integration; Hosting","","","2027-01-12","Found on https://www.findanaccountant.co.za/accountant-durban ; profile at https://SMayisa.findanaccountant.co.za . Domain checked directly on 2026-12-14 (no DNS record).
+Caveat: Domain may have lapsed; confirm the practice is still at Pioneer Place."
+"Legendary Driving Academy","down","Driving school","legendarydrivingacademy.com","","081 772 7642","legendarys2023@gmail.com","","Richards Bay, KwaZulu-Natal","","legendarydrivingacademy.com now redirects to a Sedo 'domain for sale' page, so the school's website is gone
+Search results still show the old site content (learner's classes, Code 8 and Code 10 lessons), so clicks land on a domain broker
+Uses a Gmail address, no branded email","Starter website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found via web search for Richards Bay driving schools; the search snippet for https://legendarydrivingacademy.com/ gave the phone and email. Loading the domain on 2026-12-14 redirects to sedo.com (domain parked for sale).
+Caveat: Contact details come from the search engine's copy of the old site, not a live page; could not confirm the school is still operating. No street address found."
+"GJ Vonkeman Attorneys","down","Attorneys","vonkeman.co.za","GJ Vonkeman (attorney)","034 980 7545","gjv@vonkeman.co.za","","Vryheid, KwaZulu-Natal (Docex 2 Vryheid)","","vonkeman.co.za shows a bare server file listing ('Index of /' with cgi-bin and php.ini) instead of a website
+The firm's attorneys.co.za profile links to this empty address
+No practice areas, team or contact page online; the php.ini file is publicly listed","Business website; Form Integration; Hosting","","","2027-01-12","Found on the attorneys.co.za Vryheid listing https://www.attorneys.co.za/CompanyHomePage.asp?CompanyID=392 (phone, email, website). Site checked directly on 2026-12-14.
+Caveat: Street address not published on the listing."
+"Hathrill Insurance Brokers CC","down","Short-term insurance brokers","hathrill.co.za","","031 564 2347","","","100 Kenneth Kaunda Road, Durban North, 4051","","hathrill.co.za only shows a 'Reserved for www.hathrill.co.za' placeholder page, no website
+No products, quote request or claims information online
+No online contact route; the only public details are on an underwriter's broker list","Business website; Form Integration; Hosting; Workflow automation","","","2027-01-12","Found on the Frontline Underwriting Managers KwaZulu-Natal broker list https://frontlineinsurance.co.za/kwazulu-natal/ (name, FSP 15264, address, phone 031 564 2347/60). hathrill.co.za loaded directly on 2026-12-14.
+Caveat: The domain was inferred from the firm's name; it carries only a placeholder, so I could not confirm it belongs to this brokerage. The Frontline list is not recent, so confirm address and number."
+"LBT Accounting & Tax Services","down","Accounting and tax","lbtaccounting.co.za","Lorraine Tomlinson (accountant, founder)","031 207 5452","info@lbtaccounting.co.za","","77 Meadow Road, Sydenham, Durban, 4091","","SSL certificate is invalid (issued for the host's server name, not the domain), so browsers show a security warning before the site
+Single page with 'Copyright 2010' in the footer
+No enquiry form; contact is phone or email only
+No clickable phone number and no WhatsApp link
+No analytics installed","Business website; Form Integration; Hosting; Document automation","","","2027-01-12","Found on https://www.findanaccountant.co.za/accountant-durban ; profile https://LTomlinson.findanaccountant.co.za (address). Phone, cell 084 811 7858 and email from the site itself (http://lbtaccounting.co.za). Audited with the MiraiStack audit tool.
+Caveat: Audit tool scored 0/100 because it treated the certificate failure as 'no website published'; the plain http version still serves the 2010 one-page site."
+"Easy Way Driving School","down","Driving school (multi-branch, northern KZN)","easywayonline.co.za","Thami Sibanda (director; also maintains the website)","035 787 1481","info@easywayonline.co.za","","12 Maxwell Street, Empangeni, 3880 (head office); branches incl. Richards Bay, Esikhawini, Mtubatuba","","Site is compromised: the home page footer carries about 90 hidden spam links to overseas 'NFL jersey' shops
+Built on old code (jQuery 1.7.2) with a 2023 copyright
+Home page has no enquiry form and no clickable phone or WhatsApp link
+Twelve branches are listed as plain text with different numbers, with no per-branch booking","Business website; Form Integration; WhatsApp integration; Hosting; AI service desk","","","2027-01-12","Found via web search for KZN driving schools (Code 14 pricing page). Home page and https://easywayonline.co.za/contact-us.php loaded directly on 2026-12-14; contact details and director names are from the contact page. Audited with the MiraiStack audit tool.
+Caveat: Kind set to 'down' because the site is hacked with injected spam links, although it still loads."
+"Tiny Champs Pre-Primary and Daycare","down","Creche and pre-primary","tinychamps.co.za","","031 271 3452","","","98 Cannon Ave, Overport, Durban, 4091","","tinychamps.co.za has been taken over: it now serves an Indonesian online-gambling page titled 'KPKTOTO', with no school content at all
+Parents following the website link from preschool directories land on the gambling page
+No enrolment, fees or contact information reachable online","Business website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found on the Find a Preschool Durban list https://findapreschool.co.za/preschools/kwazulu-natal/durban (name, address, phone, website link). Site loaded directly on 2026-12-14.
+Caveat: The domain may have lapsed and been re-registered by someone else, or the site may be hacked; either way the school has no working site. Details are from the directory, so confirm by phone."
+"Little Einsteins Umhlanga Rocks","down","Pre-primary school","littleeinsteinspreprimary.co.za","","074 135 9511","","","Cabana Beach Resort, Lagoon Drive, Umhlanga Rocks, 4320","","littleeinsteinspreprimary.co.za shows a hosting control-panel default page ('FASTPANEL - Why am I seeing this page?') instead of the school site
+The page itself says no site exists for the domain on the server
+Directory listings still send parents to this address","Business website; Form Integration; Hosting","","","2027-01-12","Found on https://findapreschool.co.za/preschools/kwazulu-natal/durban (name, address, phone, website link). Site loaded directly on 2026-12-14.
+Caveat: The same directory lists a separate Little Einsteins Umhlanga Ridge school with its own domain, which I did not review; confirm whether the two share an owner."
+"Growing Minds Play School","down","Play school / creche","gmplayschool.co.za","","062 501 5232","","","12 Highdale Rd, Glen Anil, Durban, 4051","","gmplayschool.co.za no longer resolves (no DNS record), so the listed website is dead
+Preschool directory still links to the dead address
+No own online presence for enrolment enquiries","Starter website; Form Integration; WhatsApp integration; Hosting","","","2027-01-12","Found on https://findapreschool.co.za/preschools/kwazulu-natal/durban (name, address, phone, website link). Domain checked directly on 2026-12-14.
+Caveat: Details are from the directory only; confirm the school is still operating."
+"Imvula Accountants Inc","revamp","Accounting and tax","imvulacc.weebly.com","","031 012 5062","admin@imvulacc.co.za","","Pinetown / Durban metro (no street address published)","51","Their own domain imvulacc.co.za just forwards to a free Weebly address (imvulacc.weebly.com)
+Footer carries Weebly's 'Create your own unique website' advert
+No street address anywhere on the site
+No clickable phone number or WhatsApp link; no main heading on the home page
+No analytics installed","Business website; Form Integration; Hosting; Document automation","Business + Form Integration","2149","2027-01-13","Found via web search for Pinetown/Westville accountants. Home and contact pages loaded directly (https://imvulacc.weebly.com/ and /contact.html); phone and email are from the site. Audited with the MiraiStack audit tool.
+Caveat: No named decision maker on the site."
+"Muthande Society for the Aged","revamp","NPO (care of the elderly)","muthande.org.za","","031 942 9715","info@muthande.org.za","","10 Langa Place, Lamontville, Durban, 4027","68","Footer still reads 2020 and the site runs on an old WordPress (6.0) with a 2021 shop plugin
+Donations are by bank details printed on the page only; no online giving
+No enquiry form on the home page
+No main heading on the home page","Business website; Form Integration; E-commerce Setup; Hosting","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban NPOs. https://www.muthande.org.za/ loaded directly; address, numbers (also 031 942 9127, cell 083 784 9225) and NPO number 002-424 are from the site footer. Audited with the MiraiStack audit tool.
+Caveat: Scored 68, so this is a refresh rather than a rebuild."
+"Groenewald Attorneys","revamp","Attorneys, notaries and conveyancers","groenewaldattorneys.com","","034 317 1400","admin@groenewaldattorneys.com","","41 Victoria Road, Newcastle, 2940","42","Not mobile-friendly: no mobile viewport setting and a table-based layout from an old site builder
+No enquiry form anywhere; contact page is plain text
+Phone and email are not clickable
+Home page is a single short paragraph with no practice-area detail
+No analytics installed","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found via web search for Newcastle attorneys. Home and https://groenewaldattorneys.com/Contact-Us/ loaded directly; contact details from the contact page. Audited with the MiraiStack audit tool."
+"Viola Ramsook Attorneys & Conveyancers","revamp","Attorneys and conveyancers","vrlaw.co.za","Viola Ramsook (attorney, principal)","039 976 0703","info@vrlaw.co.za","","26 Airth Street, Scottburgh, 4180","47","Footer still reads 2021
+Page title is a whole paragraph of keywords instead of the firm's name
+No enquiry form; contact is by phone or email only
+Phone numbers are plain text, not clickable, and there is no WhatsApp link
+No analytics installed","Business website; Form Integration; WhatsApp integration; Document automation","Business + Form Integration","2149","2027-01-13","Found via web search for Scottburgh/Port Shepstone attorneys. https://vrlaw.co.za/ and /contact-us.html loaded directly; address, phone (also cell 079 777 8059) and email are from the contact page. Audited with the MiraiStack audit tool.
+Caveat: Role of Viola Ramsook inferred from the firm name."
+"D.S Gumbi Attorneys","revamp","Attorneys","dsgumbi-attorneys.co.za","","034 312 3227","lit@gumbi-attorneys.co.za","","47 Voortrekker Street, Newcastle, 2940","52","The 'Call Us Now' button dials a different number (034 271 8724) from the one printed in the footer (034 312 3227)
+Home page has no enquiry form; 'Book consultation' only leads to a phone call
+Page title is just the firm name and there is no meta description for search
+Spelling slips in the main copy (for example 'unwarering', 'over-aching')
+No analytics installed","Business website; Form Integration; WhatsApp integration; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Newcastle attorneys. https://dsgumbi-attorneys.co.za/ and /home/contact loaded directly; address, phone and email are from the site footer. Audited with the MiraiStack audit tool.
+Caveat: Unclear which of the two phone numbers is current."
+"Westville Pre-Primary School","revamp","Pre-primary school (independent, ISASA member)","westvillepps.co.za","","031 266 4371","applications@westvillepps.co.za","","46 Ferndale Avenue, Westville, Durban, 3630","51","Enrolment is by downloading an application form and fee sheet; nothing can be completed online
+Footer shows three different copyright years (2016, 2019 and 2024) across pages
+Home page has no enquiry form and the phone number is not clickable
+No meta description or main heading for search
+No analytics installed","Business website; Form Integration; Document automation; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for Westville pre-primary schools. Home, /enrolments/ and /contact-us/ loaded directly; contact details are from the contact page. Audited with the MiraiStack audit tool."
+"RedCat Recruitment","revamp","Recruitment agency","redcatrecruitment.co.za","","033 345 7511","","065 605 7583","Hilton Avenue, Hilton, 3245 (Pietermaritzburg area)","55","Footer still reads 2020 and credits a free law-firm theme ('Eightlaw Lite')
+No email address published anywhere on the home or contact page
+Phone and WhatsApp numbers are plain text, not clickable
+Menu lists CV registration, vacancy submission and criminal checks as separate pages, so candidate and client intake looks manual
+No analytics installed","Business website; Form Integration; WhatsApp integration; Workflow automation; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for KZN recruitment agencies. https://www.redcatrecruitment.co.za/ and /contact-us/ loaded directly; contact details are from the site. Audited with the MiraiStack audit tool."
+"Keshrina Mahabeer Attorneys","revamp","Attorney, conveyancer and notary","mahabeerlaw.co.za","Keshrina Mahabeer (principal attorney)","033 342 0863","","","389 Jabu Ndlovu Street, Pietermaritzburg","60","Browser title still carries the default 'My WordPress Website' tagline
+No email address published; phone is plain text, not clickable
+Footer still shows a Google-plus social icon (a network that closed years ago)
+No meta description for search
+No analytics installed","Business website; Form Integration; WhatsApp integration; Document automation","Business + Form Integration","2149","2027-01-13","Found on the attorneys.co.za Pietermaritzburg listing https://www.attorneys.co.za/CompanyHomePage.asp?CompanyID=2319 . https://mahabeerlaw.co.za/ loaded directly; address and numbers from the site. Audited with the MiraiStack audit tool."
+"C.B Reece Incorporated (Reece Law)","revamp","Attorneys","reecelaw.co.za","Charles Reece (principal)","031 945 9505","info@reecelaw.co.za","","6 Tamaran Place, 43 Gus Brown Road, Warner Beach, Amanzimtoti","39","The whole website is one screen of plain text: a heading, a list of specialities and contact details
+Not mobile-friendly: no mobile viewport setting
+No enquiry form and no call-to-action button
+Property Law is listed twice in the short speciality list
+No analytics installed","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found on the attorneys.co.za Amanzimtoti listing https://www.attorneys.co.za/CompanyHomePage.asp?CompanyID=1747 . https://reecelaw.co.za/ loaded directly; contact details (also cell 073 621 0822) appear on both the site and the listing. Audited with the MiraiStack audit tool.
+Caveat: Decision maker inferred from the firm name and the site title 'Charles Reece Law'."
+"Association for the Physically Challenged (KZN)","revamp","NPO (disability services)","physicallychallenged.co.za","Brett Cubitt (Provincial Director)","031 207 3329","brettapc@mweb.co.za","","40 Harris Crescent, Sherwood, Durban","26","Not mobile-friendly: old table-based layout with no mobile viewport setting
+Home page has no enquiry form, no button and no clickable phone or email
+Staff use mweb and iafrica mailboxes rather than the organisation's own domain
+No main heading and no analytics installed","Business website; Form Integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found on the Pietermaritzburg & Midlands Chamber NGO Forum page https://pmcb.org.za/pmcb-ngo-forum/ . https://physicallychallenged.co.za/ loaded directly; head office details and names are from the home page (also Nomkhosi Mtshali, Provincial Administrator, 031 209 2103). Audited with the MiraiStack audit tool.
+Caveat: Did not test the Donate and Branches pages."
+"Pietermaritzburg & District Community Chest","revamp","NPO (community funding)","communitychest.org.za","","033 394 1031","chestpmb@communitychest.org.za","","12 Stranack Street, Pietermaritzburg, 3201","49","Footer still reads 'Copyright 2017' on an old Joomla template
+Browser title for the home page is just 'Home'
+No enquiry form on the home page
+Some footer links still carry template preview settings ('is_preview=on'), a sign the build was never finished
+No analytics installed","Business website; Form Integration; E-commerce Setup; Hosting","Business + E-commerce Setup","2598","2027-01-13","Found on https://pmcb.org.za/pmcb-ngo-forum/ . https://communitychest.org.za/ loaded directly; contact details are from the site (also info@communitychest.org.za). Audited with the MiraiStack audit tool.
+Caveat: Did not test the Donate Now page."
+"The Child & Family Welfare Society of Pietermaritzburg","revamp","NPO (child and family welfare)","pmbchildwelfare.co.za","","033 342 8971","admindata@pmbchildwelfare.co.za","","224 Hoosen Haffejee Street, Pietermaritzburg, 3201","45","Home page has no enquiry form and the phone and email are plain text, not clickable
+Footer still shows the template builder's credit line ('WordPress Theme created with Themler')
+Heading typo on the home page ('FAMILY REUNIFICTION SERVICES')
+No meta description for search and no analytics installed","Business website; Form Integration; E-commerce Setup; Content writing","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Pietermaritzburg NPOs and on https://pmcb.org.za/pmcb-ngo-forum/ . https://www.pmbchildwelfare.co.za/ loaded directly; contact details from the site footer. Audited with the MiraiStack audit tool.
+Caveat: Did not test the Donate and Get Involved pages."
+"RhedOliv Insurance Brokers","revamp","Short-term insurance brokers","rhedoliv.co.za","","082 990 8149","portfoliomanager@rhedoliv.co.za","","59 Evans Street, Glenwood, Durban, 4001","52","The whole site is a single screen: name, FSP number, one email, one phone and two social links
+No list of products, no quote request and no claims information
+No enquiry form
+No meta description or main heading for search
+No analytics installed","Business website; Form Integration; WhatsApp integration; Workflow automation","Business + Form Integration","2149","2027-01-13","Found on the Frontline Underwriting Managers KZN broker list https://frontlineinsurance.co.za/kwazulu-natal/ (address, FSP 10608, landline 031 206 0407). https://rhedoliv.co.za/ loaded directly; mobile number and email are from the site. Audited with the MiraiStack audit tool.
+Caveat: Address is from the Frontline list, which is not recent; the site itself shows no address."
+"Durban North Methodist Church","revamp","Church","durbannorthmethodistchurch.wordpress.com","Rev. Brenda Timmer (Minister)","031 563 5868","dbnmeth@gmail.com","","3 Swapo Road, Durban North","47","Runs on a free WordPress.com address with WordPress.com's own 'Create your own website' promotion and comment box at the bottom
+No domain of its own and a Gmail address for the office
+Everything is on one long page; phone and email are plain text, not clickable
+Services are streamed through Facebook only, with no events calendar or giving option on the site
+No analytics installed","Starter website; Form Integration; Hosting; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Durban churches. https://durbannorthmethodistchurch.wordpress.com/ loaded directly; minister, office number, email and address are from the page. Audited with the MiraiStack audit tool."
+"Merryland Creche, Preschool & Aftercare","revamp","Creche and preschool","merrylandcreche.co.za","","031 701 8782","merrylandcreche@gmail.com","","35 Heaton Nicholls Drive, Farningham Ridge, Pinetown, 3610","44","No HTTPS: the secure address fails to connect, so browsers mark the site 'Not secure'
+Browser title for the home page is just 'Welcome'
+Home page has no enquiry form, phone number or email; contact details only appear on the contact page
+Uses a Gmail address rather than a school mailbox
+No analytics installed","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found on https://findapreschool.co.za/preschools/kwazulu-natal/durban . http://merrylandcreche.co.za/ and /Pages/Contact-Us.asp loaded directly; contact details (also cell 073 142 8174) from the contact page. Audited with the MiraiStack audit tool."
+"Umdoni Pre-Primary School","revamp","Pre-primary school","umdoniprep.co.za","Alet Schutte (Principal)","031 903 6761","reception@umdoniprep.co.za","","145 Lewis Drive, Amanzimtoti, 4126","42","Built on a free Weebly template and still shows Weebly's 'Create your own unique website' advert in the footer
+Spelling slips in the main copy ('leaners', 'Nuturing', 'Commited', 'With are experienced staff')
+Home page has no enquiry form, phone number or email; they sit only on the contact page
+No main heading on the home page","Business website; Form Integration; Content writing; Hosting","Business + Form Integration","2149","2027-01-13","Found on https://findapreschool.co.za/preschools/kwazulu-natal/durban . https://www.umdoniprep.co.za/ and /contact-us.html loaded directly; principal, phone, email and address from the contact page (school secretary: Venessa Fryer). Audited with the MiraiStack audit tool."
+"Oxford Pre-School","revamp","Pre-school","oxfordpre-school.co.za","","031 303 7829","info@oxfordpre-school.co.za","","15 Oxford Road, Windermere, Durban, 4001","48","Footer still reads 2017
+The 'Request a call back' form asks parents for a 'Company Name' and the audit could not find where it submits to
+Phone number in the header is not clickable and there is no WhatsApp link
+No meta description or main heading for search
+No analytics installed","Business website; Form Integration; WhatsApp integration; Hosting","Business + Form Integration","2149","2027-01-13","Found on https://findapreschool.co.za/preschools/kwazulu-natal/durban (address). https://oxfordpre-school.co.za/ loaded directly; phone and email from the site header. Audited with the MiraiStack audit tool.
+Caveat: The call-back form may still work through a script the audit could not see; test before quoting it as broken."
+"Airwaves (Pty) Ltd","down","Clearing and forwarding","airwaves.co.za","","+27 87 820 7171","info@airwaves.co.za","","AirWaves House, 84 Armstrong Ave, La Lucia Ridge, Durban, 4051","","Homepage has been hacked: dozens of casino and gambling links are injected into the header menu, the About Us text and the footer (energy-casinos, big bass splash, rivocasino and others, some in Russian, German and Italian)
+Footer lists two of their own addresses with a typo domain (info@airwaves.ca.za, matt@airwaves.ca.za), so mail sent to them will not arrive
+Export and import shipping instructions are PDF downloads that clients must fill in and email back
+Footer copyright still says 2020 and there is no shipment tracking, chat or WhatsApp","Business website; Hosting; Document automation; Workflow automation; AI service desk","","","2027-01-12","Found via web search for Durban family-owned clearing agents; loaded https://airwaves.co.za/ and https://airwaves.co.za/contact/ on 2026-12-14. Contact details from their contact page. Site says the business has been owned by the de Matos family since 1988.
+Caveat: Classed as down because the live site is compromised with spam injection, although it still loads. Head office Durban, with Johannesburg and Cape Town offices. No named decision maker published (staff mailboxes red@, jodi@, matt@ are listed)."
+"Afrimed Shipping","revamp","Clearing and forwarding","afrimedshipping.com","","031 825 2878 / 031 822 0997","ops1@afrimedshipping.com","","156 Gray Park Road, Bluff, Durban","44","Runs an outdated WordPress core (generator tag shows 6.2.16)
+Promises ""timely tracking and reporting"" but has no shipment tracking or client login
+Quote request is a generic contact form with no fields for cargo, origin or documents
+No WhatsApp link and no meta description; the audit measured about 2.3 MB page weight","Business website; Form Integration; WhatsApp Integration; Workflow automation; Document automation","Business + Form Integration","2149","2027-01-13","Found via web search for Bluff clearing agents (a Bizcommunity listing surfaced the name and domain); loaded https://www.afrimedshipping.com/ and /contact/. Contact details from their contact page. Score from node src/cli.js audit."
+"East Coast Catering Equipment","revamp","Catering equipment supplier","ecce.co.za","","031 301 2700 / 072 528 9995","sales@ecce.co.za","","Unit 3.2 Canberra Park, 20 Canberra Road, Congella, Durban","36","Secure version fails: https://ecce.co.za gives a certificate name mismatch, so the site only loads on plain http
+Full catalogue with prices on product pages (a dough mixer is listed at R88,000) but no cart, no checkout and no enquiry button
+No form anywhere: buyers must phone or email sales@
+No WhatsApp link or chat
+Spare parts and repairs are offered with no way to log a request online","E-commerce Setup; Hosting; Form Integration; WhatsApp Integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban catering equipment (Gumtree and ProCompare listings named the business and domain); loaded http://ecce.co.za/ and http://ecce.co.za/dough-mixer. Contact details from the site footer.
+Caveat: Sells catering equipment (they do not appear to hire). A graham@ecce.co.za mailbox is also listed but no role is given."
+"Calthol Clearing and Forwarding Agency","revamp","Clearing and forwarding","caltholclearing.co.za","","+27 31 368 2173","","","Unit 9, 1 Devon Place, Palm River Industrial Park, Pinetown, Durban, 3610","53","Footer copyright is 2018 on the homepage and 2017 on inner pages; the blog ""latest posts"" are old Nigerian customs news
+I could not find a phone number or email address in the text of the homepage or the Get in Touch page
+Clearing instructions are PDF downloads to complete by hand (Air Import Clearing Instruction, Road Delivery Instruction, Airfreight Export Instruction, P.1.160)
+No shipment tracking, chat or WhatsApp","Business website; Document automation; Workflow automation; AI service desk; WhatsApp Integration","Business + Form Integration","2149","2027-01-13","Found via web search for clearing and forwarding agents Durban; loaded https://www.caltholclearing.co.za/ plus the Downloads and Get in Touch pages. Address and phone are NOT from their site: they come from the Bizcommunity listing https://www.bizcommunity.com/Company/CaltholClearingandForwardingAgency as returned in search.
+Caveat: Durban address and phone are from a third-party directory (contact name given there only as Eddie); another directory shows a Springfield / Kempton Park address. Firm also claims Johannesburg and Cape Town offices."
+"Delta Logistics","revamp","Clearing and forwarding","deltalogistics.co.za","","031 701 2486","hello@deltalogistics.co.za","","15 Trotter Rd, New Germany, Pinetown","67","Runs an outdated WordPress core (generator tag shows 5.7.12)
+Quote form only captures parcel dimensions and weight, with no way to attach commercial invoices or packing lists
+No shipment tracking or client portal
+No WhatsApp link or chat; one phone line and one mailbox","Business website; Form Integration; Document automation; Workflow automation; WhatsApp Integration","Business + Form Integration","2149","2027-01-13","Found via web search for clearing and forwarding agents Durban; loaded https://deltalogistics.co.za/ and /contact/. Contact details from their contact page.
+Caveat: Site is tidy; the pitch here is mainly automation rather than a redesign."
+"Dedicated Freight","revamp","Clearing and forwarding","dedicatedfreight.co.za","Ravi Govindasami (named on the site as leading logistics and trading operations)","+27 31 312 9097","info@dedicatedfreight.co.za","","306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban, 4001","75","Homepage answers with an HTTP 500 server error code (seen on two separate requests) even though the page content is sent
+Several service menu items point at raw ?page_id= links instead of proper page addresses
+The only form on the homepage is a newsletter sign-up: there is no quote request that captures cargo details or documents
+No WhatsApp link or shipment tracking on the homepage","Business website; Hosting; Document automation; Workflow automation; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for clearing and forwarding agents Durban; loaded https://www.dedicatedfreight.co.za/ (HTTP 500) and /contact-us/ (HTTP 200). Contact details from the site footer.
+Caveat: The 500 status may only affect automated clients; worth checking in a browser before pitching."
+"Green Jacket Freight","revamp","Road freight and logistics","greenjacketfreight.co.za","","031 492 3818 / 072 517 8693","info@greenjacketfreight.co.za","","56 Peter Road, Springfield, Durban, 4051","66","Browser title still reads ""Green Jacket Freight - Just another WordPress site""
+Contact and quote forms are switched off until the visitor accepts Google reCAPTCHA (""This contact form is deactivated because you refused to accept Google reCaptcha"")
+An email link on the site points to another company domain (sadick@msalogistics.co.za)
+Advertises 24/7 driver, cargo and route tracking but gives clients no tracking page or login
+No WhatsApp link","Business website; Form Integration; WhatsApp Integration; Workflow automation; Analytics","Business + Form Integration","2149","2027-01-13","Found via web search for Durban road freight companies; loaded https://greenjacketfreight.co.za/ and /request-a-quote/. Contact details from the site footer. Site says 30 staff."
+"Dontrans","revamp","Container transport and bonded carrier","dontrans.co.za","","031 459 0849","info@dontrans.co.za","","88 Archary Road, Clairwood, Durban","58","Template-builder site (Incomedia WebSite X5) with a spelling error in the main menu: ""SAFTEY & INSURANCE""
+Only a four-field message form: no quote or booking form for container moves
+Says it tracks and monitors equipment in real time but offers clients no tracking page
+Five thin pages with no rates, case studies or client proof","Business website; Form Integration; Workflow automation; Integrations; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Durban container transport; loaded https://dontrans.co.za/ and /contact.html. Contact details from the site header. Site says founded 1991, accredited bonded carrier."
+"Pooran's Hiring","revamp","Marquee, catering equipment and trailer hire","pooranshiring.co.za","","031 565 1615 / 083 991 4168","info@pooranshiring.co.za","","68 Campile Crescent, Avoca Hills, Durban, 4051","34","Footer copyright is 2019
+No enquiry or booking form anywhere on the site
+Crockery, cutlery, tents and trailers are listed as plain text with no prices or availability
+No WhatsApp link; hire is arranged by phone or email only
+A second business (H&S Rentals trailer and truck hire) shares the same page with a separate number and mailbox","Business website; Form Integration; WhatsApp Integration; Workflow automation; E-commerce Setup","Business + E-commerce Setup","2598","2027-01-13","Found via web search for party hire Durban; loaded http://www.pooranshiring.co.za/. Contact details from the site. Site says established 1993."
+"ABC Event Furniture Hire","revamp","Event furniture hire","eventfurniturehire.co.za","","031 502 4041","info@eventfurniturehire.co.za","072 405 5612","Unit 34, 14 Belladonna Road, Cornubia, Durban, 4301","69","Price list is a PDF catalogue to download (Abc-Hire-Cataloque-Durban-2026v3.pdf) rather than live prices
+Rates and availability are by enquiry form only: no online availability check or booking
+Dated default WordPress blog theme with a block of keyword stuffing in the footer
+Dozens of product pages but no cart or quote basket","Business website; E-commerce Setup; Workflow automation; Document automation; AI service desk","Business + E-commerce Setup","2598","2027-01-13","Found via web search for party hire Durban; loaded https://www.eventfurniturehire.co.za/ and /about/contact-us/. Contact details from their contact page."
+"Limelight Event Hire","revamp","Event equipment hire","limelighteventhire.co.za","","","","","","41","No phone number, email address or contact form on the Home or Gallery pages
+No pricing, package list or quote request for dance floors, staging, lighting or bars
+No WhatsApp link
+Photobooth menu item sends visitors off to a different website (photoboothlab.co.za)","Business website; Form Integration; WhatsApp Integration; Workflow automation","Business + Form Integration","2149","2027-01-13","Name surfaced in a ProCompare listing during a Durban party hire search (https://www.procompare.co.za/providers/limelight-event-hire-2); loaded https://www.limelighteventhire.co.za/ and /gallery/.
+Caveat: No contact details are published on the site, so none are given here. The site links a Facebook page (Limelighteventhire) which I did not open. Durban-based per the site."
+"Alvon Funerals","revamp","Funeral services","alvonfunerals.co.za","Alf Henery (site says the team is led by him)","+27 71 447 7796 / +27 83 979 1555","alvonmanager@outlook.com","","90 Problem Mkhize Road (Old Cowey Rd), Essenwood, Durban; also Ridge Office Park, 45 Ridge Road, Hillcrest","47","Uses free Outlook.com mailboxes (alvonmanager@outlook.com, alvonhillcrest@outlook.com) instead of addresses on its own domain
+Only cell numbers are published for a 24/7 service across two branches
+No prices or packages are shown: families must phone
+No way to start arrangements, pre-planning or paperwork online","Business website; Form Integration; AI service desk; Workflow automation; Document automation","Business + Form Integration","2149","2027-01-13","Name surfaced in ProCompare listings during a Durban funeral services search; loaded https://alvonfunerals.co.za/ and /contact-us/. Contact details from their contact page.
+Caveat: Site footer is dated 2025 so the build is fairly new; the gaps are in process and contact handling."
+"Flam Funerals","revamp","Funeral services and funeral plans","flamfunerals.co.za","","087 153 1688 / 039 322 0995","info@flamfunerals.co.za","","Lot 346 Old Main Road, Park Rynie, 4182","36","Runs an outdated WordPress core (generator tag shows 6.1.17)
+Funeral plans from R50, R90 and R130 a month are listed but there is no online application: only a general enquiry form
+Says it has 11 branches from Port Shepstone to Durban, yet the homepage lists them in one sentence (Umzinto appears twice) with no addresses or branch numbers
+No WhatsApp link or chat for a call-centre business","Business website; Form Integration; AI service desk; Workflow automation; WhatsApp Integration","Business + Form Integration","2149","2027-01-13","Found via web search for Durban funeral homes; loaded https://www.flamfunerals.co.za/, /packages-services/ and /contact-us/. Contact details from their contact page.
+Caveat: Regional KZN group (South Coast and Durban), not a national chain."
+"KZN Funeral Services","revamp","Funeral services and funeral policies","kznfuneralservices.co.za","","032 533 6311","info@kznfuneralservices.co.za","","31-33 Wick Street, Verulam","51","No enquiry or contact form on the site at all
+Sells funeral policies and has a pricing section, but there is no way to apply or get a quote online
+Loads on plain http with no redirect to the secure version
+No WhatsApp link
+Testimonials still refer to Covid-19","Business website; Form Integration; WhatsApp Integration; Workflow automation; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for funeral services Verulam / Tongaat; loaded http://kznfuneralservices.co.za/. Contact details from the site."
+"Mthunzi Funeral Services","revamp","Funeral services","mthunzifuneralservices.co.za","","032 533 8497","help@mthunzifuneralservices.co.za","","Shop 8B, ABC Centre, 91 George Sewpersadh St, Verulam, 4339","50","Static template site: page titles read ""MFS: HOME"" and the hero slider repeats the same ""Planning Ahead"" text three times
+Six staff are all captioned just ""Team Member""
+Pre-planning is promoted but the only route is a basic message form
+No WhatsApp link, prices or package details on the homepage","Business website; Form Integration; WhatsApp Integration; Content writing; Workflow automation","Business + Form Integration","2149","2027-01-13","Found via web search for funeral services Verulam; loaded http://mthunzifuneralservices.co.za/ and /contact-us.html. Contact details from their contact page."
+"Baker & Baker Funeral Directors","revamp","Funeral services","bakerandbaker.co.za","Melissa Baker and Glenda Baker (named on the site)","033 342 8764 / 083 443 3346 / 083 407 6255","","","Pietermaritzburg","32","No mobile viewport tag, so the site is not set up for phones
+Contact page gives phone numbers only: no email address and no form
+Tiny static site, mostly one long block of text
+No WhatsApp link, prices or online arrangements","Business website; Form Integration; WhatsApp Integration; AI service desk","Business + Form Integration","2149","2027-01-13","Found via web search for funeral services Pietermaritzburg; loaded http://bakerandbaker.co.za/ and /contact.php. Phone numbers from their contact page.
+Caveat: Street address not captured from the site; Pietermaritzburg per the search listing."
+"Atlas Printers","revamp","Commercial printing and packaging","atlasprinters.co.za","","+27 31 570 8600","info@atlasprinters.co.za","","71 Marseilles Crescent, Briardene, Durban","42","A 70-year-old printer with 70+ staff on a basic template site that carries the ""This site was created with Nicepage"" credit
+No quote or contact form anywhere: enquiries go to one info@ mailbox or the switchboard
+""Catalogue"" page is only three picture groups (Packaging, Point-of-sale, Print) with no specs or quote request
+Loads on plain http with no redirect to the secure version
+No WhatsApp or chat","Professional website; Form Integration; Workflow automation; Document automation; AI service desk","Business + Form Integration","2149","2027-01-13","Tested the domain directly after a Durban printers search (Bizcommunity lists Atlas Printers); loaded http://atlasprinters.co.za/, /Contact.html and /Catalogue.html. Contact details from the site.
+Caveat: Established mid-size manufacturer (ISO 9001 and ISO 22000 per the site), so expect a longer sales cycle."
+"Taurus Printing","revamp","Printing and signage","taurusprinting.co.za","","031 100 8067 / 074 218 4920","info@taurusprinting.co.za","","MRM Office Park, 10 Village Road, Kloof, 3610","46","Built on the old Mobirise v4 builder and still carries builder text (""web templates free download"", ""free site builder"") in the page
+Footer copyright is 2021 and the homepage title is just ""Home""
+Quote is a generic form: no artwork upload and no instant pricing for standard items like flyers and business cards
+No WhatsApp link","Business website; Form Integration; E-commerce Setup; WhatsApp Integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found via web search for printing and signage Durban / Kloof; loaded https://taurusprinting.co.za/ and /Contact_us.html. Contact details from the site. Footer says a division of Durban Flava Pty Ltd."
+"Chronical Signz & Graphicz","revamp","Signage and vehicle branding","chronicalgraphicz.co.za","Jake Naidoo (founder)","078 140 1903","chronicalgraphicz@gmail.com","","585 Brickfield Road (Felix Dlamini), Overport, Durban","47","Secure version fails: https://chronicalgraphicz.co.za gives a certificate name mismatch, so the site only loads on plain http
+Uses a Gmail address rather than a domain mailbox
+Homepage statistics block shows labels with no numbers (""% Positive Reviews"", ""+ support issues solved"")
+Runs an outdated WordPress core (6.1.17) and has no WhatsApp link","Business website; Hosting; Form Integration; WhatsApp Integration","Business + Form Integration","2149","2027-01-13","Found via web search for signage company Durban; loaded http://chronicalgraphicz.co.za/ and /contact-2/. Contact details from their contact page."
+"Ganos Prints","revamp","Printing","ganosprints.co.za","","031 301 2426 / 073 966 1313","print@ganosprints.co.za","","","61","Contact page still shows the theme demo content: ""Kwoon, Inc., Moon Street Light Avenue, Jupiter"", ""first.last@email.com"" and lorem ipsum text, with no real address
+Runs a very old WordPress core (generator tag shows 5.2.20)
+Menu has a Shopping Cart link but the homepage shows no products or prices to order
+Loads on plain http with no redirect; no WhatsApp link","Business website; E-commerce Setup; Form Integration; WhatsApp Integration; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found via web search for printers Durban; loaded http://ganosprints.co.za/ and /contact/. Phone and email from the site header.
+Caveat: Street address is not published correctly on the site (placeholder text), so it is left blank. Menu lists Durban and Johannesburg."
+"Double D Signs","revamp","Signage, labels and vehicle branding","doubledsigns.co.za","","084 627 9409","info@doubled.za.net","","New Germany, Durban (postal PO Box 1207, Kloof, 3640)","74","Site states ""Quotes are not automated - please allow us a minimum of 24 hours to respond to your quote request""
+Quote form shows a setup error to visitors: ""To use reCAPTCHA you must enter the API keys on the Quform settings page""
+Email runs on a different domain (doubled.za.net) from the website
+Long quote form with no pricing guide for standard stickers and labels","Workflow automation; AI service desk; Form Integration; E-commerce Setup; Business website","Business + E-commerce Setup","2598","2027-01-13","Found via web search for signage company Durban; loaded https://doubledsigns.co.za/ and /contact-us/. Contact details from the site (drew@ and mix@ mailboxes are also listed).
+Caveat: Site has a WhatsApp button already. Street address not captured."
+"Seldenrod","revamp","Print and signage media distributor","seldenrod.co.za","","+27 31 539 7663","kznorders@seldenrod.co.za","","Unit 6 & 9, 3 Hillhead Road, Mount Edgecombe, Durban","61","Homepage prints a raw shortcode ""[rev_slider 1]"" where the banner slider should be
+Orders are taken through regional email inboxes (kznorders@, jhborders@, cptorders@)
+""Order Online"" menu item links off-site to a claude.ai artifact page rather than a shop on their own domain
+Large product range (vinyls, labels, foils, fabrics) with no prices, stock or cart on the homepage
+No enquiry form on the contact page and no WhatsApp","E-commerce Setup; Workflow automation; Integrations; Business website; AI service desk","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban / Pinetown printers (a directory mention led to the domain); loaded https://seldenrod.co.za/ and /contact-us/. KZN contact details from their contact page.
+Caveat: Three branches (Cape Town, Johannesburg, KZN); Cape Town is listed first and may be head office, so the buyer may not sit in Durban. I did not open the Order Online target page. Site says supplying since 1996."
+"Lithomaster Printers","down","Printing","lithomaster.co.za","Ashley Sewpersadh (owner, per a 2019 ITWeb article)","031 579 4306","ashleyss@iafrica.com","","Briardene, Durban","","lithomaster.co.za returns HTTP 403 with the message ""This domain is temporarily unavailable"" (with and without www)
+No working website for a litho, digital and label printer
+Published contact email is an iafrica.com address, not a domain mailbox","Business website; Hosting; Form Integration; WhatsApp Integration","","","2027-01-12","Name surfaced in a Durban printers search; loaded http://lithomaster.co.za/ and https://www.lithomaster.co.za/ (both 403). Domain, owner, phone and email come from https://www.itweb.co.za/article/lithomaster-boosts-revenue-with-new-xerox-printers/o1Jr5MxExDxqKdWL (March 2019).
+Caveat: Contact details are from a 2019 press article and may be stale; confirm the business is still trading before outreach."
+"Chemlog","revamp","Cleaning chemicals supplier","chemlog.co.za","","031 579 4090 / 067 325 7567","info@chemlog.co.za","","5 Cypress Drive, Glen Anil, Durban","55","Product category page shows ranges with no prices, order buttons or quote request that I could find, although WooCommerce is installed
+Still lists a fax number (031 579 4091) as a contact route
+Footer copyright is 2022
+No WhatsApp link or chat; ordering is by phone or email","E-commerce Setup; Workflow automation; WhatsApp Integration; AI service desk; Integrations","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban cleaning chemical wholesalers (a Kompass listing surfaced the name); loaded https://www.chemlog.co.za/, /kitchen-solutions/ and /contact-us/. Contact details from their contact page."
+"Homeset Durban","revamp","Furniture maker and retailer","homesetdurban.co.za","Donna Muldery (business owner)","082 335 2270 / 066 450 3136","","082 335 2270","Shop D6 Ashley Centre, 84 Mariannhill Road, Pinetown","43","Free Weebly site with the ""Create your own unique website"" builder banner still showing
+About 20 couch ranges in the menu but no cart, checkout or order form
+No enquiry form and no email address published: sales run through two staff cell / WhatsApp numbers
+Loads on plain http","E-commerce Setup; Business website; WhatsApp Integration; AI service desk; Workflow automation","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Durban furniture retailers; loaded http://www.homesetdurban.co.za/ and /contact.html. Contact details and owner name from their contact page (the site says the two numbers are cell or WhatsApp lines).
+Caveat: I did not open the individual range pages, so whether prices are shown there is unchecked."
+"Team Group Real Estate","revamp","Body corporate and property management","teamgroupre.co.za","","031 208 8478","pariksha@teamgroupre.co.za","","2 Nerina Road, Asherville, Durban, 4091","62","Still lists a fax number (031 209 6145)
+Downloads page is a list of static PDFs (Acts, rules, company profile, information guide) with no owner forms that can be completed online
+All enquiries go to three named staff mailboxes rather than a tracked help desk
+Owner and trustee services sit on a separate third-party portal (WeConnectU) that the site only links out to","AI service desk; Document automation; Workflow automation; Analytics","Business + Form Integration","2149","2027-01-13","Found via web search for sectional title managing agents Durban; loaded https://teamgroupre.co.za/, /downloads-certifications/ and /contact/. Contact details from their contact page. Site says trading since 2011 and on the CSOS executive managing agent panel.
+Caveat: Website itself is reasonably current; this is an Automations prospect rather than a redesign. Testimonials name a staff member, Bianca, but no principal is identified."
+"Compeg Services","revamp","Sectional title and property management","compeg.com","","011 481 3400","info@compeg.com","","3rd Floor, 132 Jan Smuts Avenue, Parkwood, Johannesburg, 2193","53","Email link is malformed (the mailto has a leading space, ""%20info@compeg.com"")
+Owner and trustee information is published as PDF downloads
+New managing agent requests go through a basic web form with no scheme details captured
+No chat or WhatsApp for owner and levy queries","AI service desk; Document automation; Workflow automation; Business website","Business + Form Integration","2149","2027-01-13","Found via web search for Johannesburg body corporate managing agents; loaded https://compeg.com/ and /contact/. Contact details from their contact page.
+Caveat: Gauteng. Has a ""Compeg Online"" client portal link already, so the angle is the public enquiry side."
+"Eagle Blue Management Agents","revamp","Sectional title and property management","eagleblue.co.za","","0861 324 532","info@eagleblue.co.za","","12 Terrace Road, Eastleigh, Edenvale, 1609","50","Contact form on the homepage is still labelled ""Contact Form Demo""
+Runs an older WordPress core (6.7.12); footer copyright 2024
+All owner queries go to two mailboxes (info@ and accounts@) and one 0861 number
+No chat or WhatsApp for levy, clearance or maintenance queries","AI service desk; Workflow automation; Form Integration; Business website","Business + Form Integration","2149","2027-01-13","Found via web search for Johannesburg body corporate managing agents; loaded https://eagleblue.co.za/. Contact details from the homepage. Site says operating since 1999.
+Caveat: Gauteng. Site links a resident portal on a separate domain."
+"M&A Distributors","revamp","Fastener wholesaler","madistributors.co.za","","+27 11 334 0035","moaaz@madistributors.co.za","","Unit 2B, Nine @S&J Industrial Park, Amalthea Road (South), Gosforth Park, Germiston, 1401","59","Price list is not online: visitors fill in a long form and wait to be emailed it
+Stock catalogue has no cart or online ordering
+Runs an outdated WordPress core (generator tag shows 6.2.16)
+Only one named mailbox for all enquiries; no WhatsApp link","E-commerce Setup; Document automation; Workflow automation; WhatsApp Integration; Business website","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Gauteng wholesalers with price lists; loaded https://madistributors.co.za/ and /pricelist/. Contact details from the site footer.
+Caveat: Gauteng. The published mailbox is moaaz@, role not stated."
+"NSJ Wholesale","revamp","Hardware and general wholesaler","nsjwholesale.co.za","","011 838 5364","orders@nsjwholesale.co.za","061 679 4371","49 Gwigwi Mrwebi Street, Newtown, Johannesburg","74","Orders are taken by email (orders@) or phone: no cart or trade ordering portal
+Catalogue and pricing are only released after filling in a request form
+Homepage lists product categories only, with no items, prices or stock
+Built on Zoho Sites with no trade login","E-commerce Setup; Workflow automation; Document automation; Integrations; AI service desk","Business + E-commerce Setup","2598","2027-01-13","Found via web search for Gauteng wholesalers taking email orders; loaded https://www.nsjwholesale.co.za/ and /contact. Contact details from the site.
+Caveat: Gauteng. Site looks recently built (footer 2025); the gap is ordering, not design."
+"Design Ahead Interior Design & Decorating","revamp","Interior designer","designahead.co.za","","031 564 3477 / 082 923 4114","info@designahead.co.za","","","52","No enquiry form anywhere on the site, only a mailto link, and the phone numbers are not clickable
+Newest dated content is a 2014 school-award post; blog/news posts carry no dates
+Typos in headings and body copy (e.g. 'recetion', 'contempory', 'prestigeous', 'Design Shool')
+No street address, no WhatsApp, no testimonials and no analytics installed
+Keyword-stuffed page title and old .html page structure with duplicated nav links","Business website; Form Integration; WhatsApp integration; Content writing; Analytics","Business + Form Integration","2149","2027-01-13","Found via stoneandgray.co.za interior-designer directory (https://stoneandgray.co.za/blogs/news/interior-designers-durban) listing Design Ahead on Ridge Road, Umhlanga. Contact details and observations from https://designahead.co.za/. Score from node src/cli.js audit (Conversion 52/100).
+Caveat: Directory says Ridge Road, Umhlanga but the site itself publishes no street address."
+"ICA Architects and Urban Designers","revamp","Architects","ica.co.za","Haroon Cassimjee / Ismail Cassimjee (co-founders)","033 394 5347","","","410 Jabu Ndlovu Street, Pietermaritzburg 3201","","Homepage is a near-empty splash page: a logo and a single unlabeled link ('L') with no services, projects or contact info
+Contact page lists phone and fax but no email address and no enquiry form
+Still loads an old Universal Analytics tag (UA-122681710-1), which Google stopped processing in 2023, so traffic is not being measured
+Practice page duplicates the awards list and bibliography, with conflicting award years and a garbled bibliography
+Menu item 'Archeology' links to an unrelated SAIA-KZN breakfast article","Business website; Form Integration; Analytics; Content writing","Business + Form Integration","2149","2027-01-13","Found via web search for Pietermaritzburg architects (procompare/cylex/yellosa listings for ICA Architects). Founders, contact details and observations from https://ica.co.za/, https://ica.co.za/practice/ and https://ica.co.za/contact/.
+Caveat: Established practice (since 1984) with offices listed in several cities; decision maker named from the practice page, roles not confirmed as current."
+"Simply Fabulous Events","revamp","Event planner / coordinator","simplyfabulous.co.za","Candice","062 420 8065","candice@simplyfabulous.co.za","","North Coast, KZN (Ballito)","","No enquiry form; the main 'We would love to hear from you' link goes to a children's parties page
+About Us, Our Services and Packages menu links just go back to the homepage
+Duplicated headings and paragraphs plus empty headings make the page look unfinished
+Packages show no prices or starting rates, and only one testimonial is visible (linked from an old wixsite subdomain)
+No street address, no WhatsApp link and no copyright/date anywhere","Business website; Form Integration; WhatsApp integration; Content writing; AI service desk","Business + Form Integration","2149","2027-01-13","Found via Get It Magazine Ballito wedding feature (https://getitmagazine.co.za/ballito-umhlanga/blog/2022/02/26/time-to-celebrate/) naming Simply Fabulous as resident coordinators at The Manor House, Sheffield Beach. Contact details and observations from https://www.simplyfabulous.co.za/.
+Caveat: Only a first name (Candice, from the email address) is published; surname and role not confirmed."
+"Pamper Rooms","revamp","Beauty salon / nail bar","pamperrooms.co.za","Angie (bookings contact named on site)","031 266 2805","info@pamperrooms.co.za","082 876 0383","Westville central, Durban","","No online booking; the contact page says hours are 'flexible - please WhatsApp Angie' but there is no click-to-WhatsApp link
+Homepage shows no address, phone or email; the 'WhatsApp us' heading has no number under it
+Broken 'Stockists of:' section shows a raw [gs_logo] shortcode, and some image links go to '#'
+All service links point to the same price-list page; footer copyright is stale and there are no news or specials
+No team or owner information despite trading since 2003","Business website; Online booking; WhatsApp integration; AI service desk; Form Integration","Business + Form Integration","2149","2027-01-13","Found in the KZN North Happenings beauty directory (https://kznnorthhappenings.co.za/health_beauty.htm), which lists Pamper Rooms, Westville, 031 266 2805, info@pamperrooms.co.za. Phone and WhatsApp from https://www.pamperrooms.co.za/contact/; observations from https://www.pamperrooms.co.za/.
+Caveat: Email comes from the directory listing, not the site itself. Copyright year read as 2015 in raw HTML and 2020 in rendered text."
+"Superbodies Health and Fitness Centre","revamp","Gym","superbodies.co.za","Jared Read (Manager / Partner)","039 317 2949","info@superbodies.co.za","","Cnr Windsor Ave & Wartski Dr, Ramsgate, Margate 4285","","No membership prices on the homepage and no online joining or class booking
+No class timetable even though group classes are promoted
+Newest dated content is a '2021 Kickstart Challenge' post; posts carry no dates
+Stats counters ('Calories Burnt', 'Happy clients', 'Goals Smached') show no numbers, plus typos
+No WhatsApp link and no address or map on the homepage","Business website; Online booking; Form Integration; WhatsApp integration; Workflow automation","Business + Form Integration","2149","2027-01-13","Found in the KZN North Happenings directory (https://kznnorthhappenings.co.za/health_beauty.htm), which lists Superbodies branches in Port Shepstone and Margate with a telkomsa.net email. Contact person, address, phone and email from https://superbodies.co.za/contact/; observations from https://superbodies.co.za/.
+Caveat: The directory lists a Port Shepstone branch too, but the site only mentions Margate/Ramsgate; that branch may have closed."

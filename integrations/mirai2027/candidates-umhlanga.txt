@@ -1,0 +1,15 @@
+# Umhlanga restaurants - stage 1 candidate pool (independents / local operators)
+# Big hotel groups (Oyster Box, Southern Sun, Protea/Marriott) deliberately excluded:
+# corporate web teams, no decision-maker locally.
+Signature Umhlanga,signatureumhlanga.co.za
+The Village Table,villagetable.co.za
+The Chefs' Table,thechefstable.co.za
+Lord Prawn Umhlanga,lordprawnumhlanga.co.za
+Marco's Italian Umhlanga,marcositalian.co.za
+Steak & Ale,steakandale.co.za
+Crane & Feathers,craneandfeathers.co.za
+Swaadisht Foods Royale,swaadishtfoods.co.za
+Grimaldi's Umhlanga,grimaldis.co.za
+Mundo Vida,mundovida.co.za
+Olive & Oil,oliveandoil.co.za
+The Baron,thebaron.co.za

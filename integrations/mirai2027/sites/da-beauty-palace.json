@@ -1,0 +1,184 @@
+{
+  "slug": "da-beauty-palace",
+  "name": "Da Beauty Palace",
+  "domain": "dabeautypalace.co.za",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "BeautySalon",
+  "brand": {
+    "primary": "#ed1c24",
+    "logo": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/DBP-Logo-3.png"
+  },
+  "seo": {
+    "title": "Da Beauty Palace | Hair, beauty, nails and spa in Durban",
+    "description": "Permanent make-up, tattoos and removal, piercing, hair, nails, facials and massages at The Workshop, Durban. Established in 1997. Call 031 306 5059."
+  },
+  "nav": [
+    ["#services", "Treatments"],
+    ["#more", "The salon"],
+    ["#enquire", "Book"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Hair, beauty, nails and spa at The Workshop, Durban",
+    "lede": "Since 1997 Da Beauty Palace has grown from one therapist to a team of 11 therapists, technicians and stylists. Permanent make-up, tattoos and tattoo removal, piercing, facials, nails, lashes and hair, all at one venue.",
+    "image": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24-3.jpeg",
+    "imageAlt": "The Da Beauty Palace team outside the new salon at The Workshop, with red, black and white balloons",
+    "focus": "50% 55%",
+    "facts": [
+      { "icon": "pin", "text": "Shop 64, Upper Level, The Workshop, 99 Samora Machel Street" },
+      { "icon": "clock", "text": "Mon to Sat 9:00 to 17:00, Sun 10:00 to 16:00" },
+      { "icon": "phone", "text": "031 306 5059" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 306 5059",
+    "formTitle": "Request an appointment",
+    "formLead": "Choose your treatment and a day that suits you. The salon will come back to you to confirm the time.",
+    "formNote": "The salon confirms by phone or WhatsApp.",
+    "submit": "Request my appointment",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "treatment", "label": "Treatment", "type": "select", "options": ["Permanent make-up", "Tattoo or tattoo removal", "Scar removal", "Body piercing", "Hair", "Facial or massage", "Nails, manicure or pedicure", "Lashes, waxing, threading or tinting", "Slimming", "Something else"] },
+      { "name": "date", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "Our treatments",
+    "navLabel": "Treatments",
+    "intro": "Beauty, hair, nails and spa treatments at one venue. Gift vouchers are available too.",
+    "items": [
+      { "name": "Permanent make-up", "line": "One of our most popular treatments." },
+      { "name": "Tattoos and tattoo removal", "line": "Permanent tattoos, and removal of the ones you no longer want." },
+      { "name": "Scar removal" },
+      { "name": "Body piercing" },
+      { "name": "Hair salon", "line": "Ethnic and Caucasian hair, gents and kids: cuts, colour, weaves, braids, wigs and treatments." },
+      { "name": "Facials and massages", "line": "Specialised facials, massages and exfoliation." },
+      { "name": "Nails", "line": "Gel and acrylic nails, nail accessories, manicures and pedicures." },
+      { "name": "Lashes and brows", "line": "Lash extensions, waxing, threading and tinting." },
+      { "name": "Slimming" }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos salon",
+    "heading": "Inside our new salon",
+    "intro": "Our new store on the upper level of The Workshop unfolds over 200 square metres, with private rooms for tattoos and treatments, a nail bar and a retail counter.",
+    "items": [
+      { "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23-1.jpeg", "alt": "Treatment chairs and mirrors in the salon" },
+      { "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23-2.jpeg", "alt": "A tattoo artist at work in the tattoo room" },
+      { "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24.jpeg", "alt": "A nail station with a red chair" }
+    ]
+  },
+  "about": {
+    "heading": "Serving Durban since 1997",
+    "paras": [
+      "Da Beauty Palace was established in 1997 and was one of the very first beauty salons to open in a prominent shopping centre.",
+      "It has grown from a single-therapist salon, run by owner Michelle, to a team of 11 therapists, technicians and stylists. Because clients asked for it, the salon now offers beauty, hair, nails and spa treatments at one venue.",
+      "We are proud stockists of brands including Wella Professionals, Dark and Lovely, Brasil Cacau and Dermaroller."
+    ],
+    "people": [
+      { "name": "Michelle", "role": "Owner" }
+    ]
+  },
+  "contact": {
+    "phone": "031 306 5059",
+    "whatsapp": "071 846 2527",
+    "email": "michelle@dabeautypalace.co.za",
+    "address": "Shop 64, Upper Level, The Workshop Shopping Centre, 99 Samora Machel Street, Durban 4001",
+    "mapQuery": "Da Beauty Palace, The Workshop Shopping Centre, 99 Samora Machel Street, Durban",
+    "hours": [
+      ["Mon to Sat", "09:00 to 17:00"],
+      ["Sunday", "10:00 to 16:00"],
+      ["Public holidays", "10:00 to 16:00"]
+    ]
+  },
+  "visit": {
+    "heading": "Find us at The Workshop",
+    "intro": "We are in Shop 64 on the upper level of The Workshop Shopping Centre, open seven days a week."
+  },
+  "closing": {
+    "heading": "Looking for a gift?",
+    "text": "Da Beauty Palace gift vouchers are available. Call or WhatsApp us and we will set one up."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "client looking to book a treatment",
+    "scoreBefore": 48,
+    "issues": [
+      {
+        "title": "'Book your next appointment today', but there is no way to book",
+        "pain": "A client who has decided on a treatment wants to book there and then. Sending them to an About page instead loses the booking.",
+        "now": "Every page ends with the heading 'BOOK YOUR NEXT APPOINTMENT TODAY', but the only button under it is 'LEARN MORE ABOUT US', which opens the About page. There is no booking form; the Contact page form is 'for information about our specials'.",
+        "evidence": "BOOK YOUR NEXT APPOINTMENT TODAY ... <a href=\"/about-us\">LEARN MORE ABOUT US",
+        "fix": "'Request an appointment' in the first screen opens a four-field form: name, number, treatment and preferred date. On phones a Book button stays at the bottom of the screen.",
+        "target": "booking"
+      },
+      {
+        "title": "Calls and WhatsApp can't be tapped",
+        "pain": "Most salon clients book from their phone. If they can't tap the number, many won't bother copying it.",
+        "now": "'Calls: 031 306 5059' and 'Whatsapp: 071 846 2527' are plain text in the footer. There is no tel: or WhatsApp link anywhere on the homepage.",
+        "evidence": "Calls: 031 306 5059 / Whatsapp: 071 846 2527  (tel: links: 0, wa.me links: 0)",
+        "fix": "A WhatsApp button in the first screen, tap-to-call in the header, and Call and WhatsApp buttons in a bar fixed to the bottom of every phone screen.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "The link to your most popular treatment is broken",
+        "pain": "A client tapping 'Permanent Makeup' to find out more hits an error page and may assume the salon no longer offers it.",
+        "now": "In the Popular Treatments list in the footer of every page, 'Permanent Makeup' links to http://our-services/permanent-makeup, an address with no website in it, so it cannot open.",
+        "evidence": "<a href=\"http://our-services/permanent-makeup\">Permanent Makeup</a>",
+        "fix": "Every treatment is listed on the homepage with what it includes, next to a booking form, so there is nothing to click through to.",
+        "target": "services"
+      },
+      {
+        "title": "A 2017 date and typos undersell a modern salon",
+        "pain": "Clients judge a beauty salon on polish. An old date and spelling mistakes suggest the business isn't looked after, even though the new store is.",
+        "now": "The footer on every page reads '© Copyright 2017'. The welcome text says 'at the fore front of the Beauty industry' and 'a staff compliment of 11', and the Contact page lists 'Public Hoildays'.",
+        "evidence": "© Copyright 2017 - Da Beauty Palace  |  fore front  |  staff compliment  |  Public Hoildays",
+        "fix": "Proofread copy, the story of the salon since 1997, and photos of the new store on the upper level of The Workshop.",
+        "target": "about"
+      },
+      {
+        "title": "The first screen doesn't say what you do",
+        "pain": "A visitor who lands on the homepage sees a slogan, not 'hair, beauty, nails and spa in Durban'. Google gets no clear heading either.",
+        "now": "The first screen is a slider reading 'Indulge in a New Experience!'. The page has no H1 heading and no meta description.",
+        "evidence": "Indulge in a New Experience!  (no <h1>, no <meta name=\"description\">)",
+        "fix": "The first screen says hair, beauty, nails and spa at The Workshop, with your hours, phone number and a booking button. The page has a clear title and description for Google.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Shop 64, Upper Level, The Workshop Shopping Centre, 99 Samora Machel Street, Durban 4001",
+    "contact": { "name": "Michelle", "role": "Owner", "salutation": "Dear Michelle" },
+    "contactRoute": "The About page names 'Michelle – owner' (https://www.dabeautypalace.co.za/about-us/) and the Contact page lists michelle@dabeautypalace.co.za (https://www.dabeautypalace.co.za/contact/). Surname not published. Also 031 306 5059 or WhatsApp 071 846 2527.",
+    "headline": "More booked treatments straight from your website",
+    "subhead": "Da Beauty Palace has 29 years of history, a team of 11 and a new store at The Workshop. But the site says 'Book your next appointment today' with no way to book, and the numbers can't be tapped.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at dabeautypalace.co.za as a client looking to book a treatment would, on a phone.",
+      "Here is what got between them and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photos of the new store and the team at the opening are genuine and warm. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says hair, beauty, nails and spa at The Workshop, with your team photo, hours and a booking button.",
+      "An appointment request form (name, number, treatment, date) that lands in your inbox.",
+      "WhatsApp and tap-to-call on every phone screen, plus a map and your seven-day hours.",
+      "All your treatments on one page, with no broken links.",
+      "Proofread copy and your new-store photos instead of the 2017 footer."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests arrive with the client's number, treatment and date, so you can confirm the booking in one message." }
+    ]
+  }
+}

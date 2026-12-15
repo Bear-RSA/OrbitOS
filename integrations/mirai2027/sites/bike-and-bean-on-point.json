@@ -1,0 +1,176 @@
+{
+  "slug": "bike-and-bean-on-point",
+  "name": "Bike & Bean On Point Waterfront",
+  "domain": "bikebeandurban.com",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "CafeOrCoffeeShop",
+  "brand": {
+    "primary": "#4a773c",
+    "logo": "https://bikebeandurban.com/wp-content/uploads/2022/09/BB.png"
+  },
+  "seo": {
+    "title": "Bike & Bean On Point | Coffee at Durban harbour from 05:30",
+    "description": "Coffee, waffles, milkshakes and fresh bakes at On Point Waterfront, 1 Mahatma Gandhi Road, Durban. Watch the ships enter the harbour. Open from 05:30."
+  },
+  "nav": [
+    ["#services", "Menu"],
+    ["#about", "About us"],
+    ["#enquire", "Pop-up catering"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Coffee with a harbour view at On Point, Durban",
+    "lede": "Bike & Bean at On Point Waterfront serves perfectly brewed coffee, fresh baked goods and simple, delicious meals. We open at 05:30, so you can have your coffee while the sun rises over the harbour.",
+    "image": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_OnPoint2.jpg",
+    "imageAlt": "Red umbrellas and tables at On Point Waterfront, looking over Durban harbour",
+    "focus": "50% 60%",
+    "facts": [
+      { "icon": "pin", "text": "On Point Waterfront, 1 Mahatma Gandhi Road, Durban" },
+      { "icon": "clock", "text": "Open from 05:30 every day" },
+      { "icon": "phone", "text": "082 065 7096" }
+    ]
+  },
+  "cta": {
+    "primary": "Ask about pop-up catering",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 065 7096",
+    "formTitle": "Ask about pop-up catering",
+    "formLead": "Bike & Bean brings coffee, meals and refreshments to corporate gatherings, weddings and community events. Tell us the date and the kind of event.",
+    "formNote": "Four quick fields. We get back to you to talk through the details.",
+    "submit": "Send my catering request",
+    "dock": "Catering",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "date", "label": "Event date", "type": "date" },
+      { "name": "event", "label": "Type of event", "type": "select", "options": ["Corporate gathering", "Wedding", "Community event", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "What's on the menu at On Point",
+    "intro": "Coffee is at the centre of what we do, made with Grade 1 coffee beans.",
+    "navLabel": "Menu",
+    "items": [
+      { "name": "Coffee", "line": "Cappuccino, Americano, flat white, cortado, double macchiato and mocha, in 250 ml or 350 ml, with an almond milk option." },
+      { "name": "Red cappuccino and chai latte", "line": "For when you want something other than coffee." },
+      { "name": "Hot chocolate and tea", "line": "Hot chocolate, Five Roses and rooibos, plus 100% pure Ceylon single-origin tea." },
+      { "name": "Waffles", "line": "Golden, crisp and fluffy warm waffles served with creamy ice cream." },
+      { "name": "Crush", "line": "Icy and slushy, in berry, mango or lemonade." },
+      { "name": "Milkshakes", "line": "Custard, custard and coffee, berry, mango and lemonade, or the classics: chocolate, lime, strawberry, banana and bubblegum." },
+      { "name": "Cakes, bakes and pastries", "line": "Baked fresh every day." },
+      { "name": "Simple, delicious meals", "line": "A snack or a meal to go with your coffee." }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos view gallery",
+    "heading": "The best seats on the harbour",
+    "intro": "On Point looks out over the entrance to Durban harbour, the largest natural harbour entrance in the Southern Hemisphere.",
+    "items": [
+      { "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_OnPoint1.jpg", "alt": "A ship passing On Point Waterfront at the Durban harbour entrance" },
+      { "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_On_Point1.jpg", "alt": "The Bike & Bean counter at On Point Waterfront" },
+      { "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_On_Point8.jpg", "alt": "Two coffees and a croissant at Bike & Bean On Point" }
+    ]
+  },
+  "about": {
+    "heading": "A Durban coffee shop with the community at its heart",
+    "paras": [
+      "Bike & Bean is named for the bike hire it offered before Covid. Today it is all about coffee: a vibrant place for Durban residents and visitors to meet over a perfectly brewed cup, fresh baked goods or a simple meal.",
+      "Viki Ferreira, Durban's 'Coffee Queen', is the hands-on owner and runs the business day to day with her team. Bike & Bean also runs Forest Café on the Umhlanga boardwalk, and has catered for MSC Cruises passengers, the Logos Hope and Mercy Ships volunteers in Durban."
+    ],
+    "people": [{ "name": "Viki Ferreira", "role": "Owner" }]
+  },
+  "contact": {
+    "phone": "082 065 7096",
+    "email": "viki@bikebeandurban.com",
+    "address": "On Point Waterfront, 1 Mahatma Gandhi Road, Durban, 4025",
+    "mapQuery": "Bike and Bean, On Point Waterfront, 1 Mahatma Gandhi Road, Durban",
+    "hours": [
+      ["Mon to Fri", "05:30 to 17:00"],
+      ["Saturday", "05:30 to 19:00"],
+      ["Sunday", "05:30 to 17:00"],
+      ["Public holidays", "05:30 to 19:00"]
+    ]
+  },
+  "visit": {
+    "heading": "Find us on the Point",
+    "intro": "At On Point Waterfront, 1 Mahatma Gandhi Road, overlooking the harbour entrance. Keep an eye on On Point Waterfront's socials for entertainment and events."
+  },
+  "closing": {
+    "heading": "Planning an event?",
+    "text": "From a corporate gathering to a wedding, Bike & Bean brings the coffee, meals and refreshments to you."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "visitor looking for coffee with a view at the Point",
+    "scoreBefore": 48,
+    "issues": [
+      {
+        "title": "Tapping the phone number does nothing",
+        "pain": "Someone organising a function, or checking whether you're open, taps the number and nothing happens. Most won't retype it.",
+        "now": "The number 082 065 7096 is shown in the footer of every page, but the link around it goes to '#'. There is no tap-to-call link anywhere on the homepage.",
+        "evidence": "<a href=\"#\">…<span>082 065 7096<small>Viki Ferreira",
+        "fix": "082 065 7096 is a call button in the header, in the first screen and in the bar at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen doesn't say where or when",
+        "pain": "Visitors deciding where to have coffee want three things: where it is, whether it's open, and what the view is like. The homepage answers none of them up front.",
+        "now": "The first screen reads 'Durban's coffee culture has been taken to another level'. It doesn't mention On Point, the harbour view or the 05:30 opening. The page title is 'Home - Bike and Bean', and there is no main heading and no meta description.",
+        "evidence": "<title>Home - Bike and Bean</title>; no <h1>; no <meta name=\"description\">",
+        "fix": "The headline names On Point and the harbour view, the first screen shows the address and 'Open from 05:30 every day', and the page title tells Google the same.",
+        "target": "headline"
+      },
+      {
+        "title": "The menu is a picture on an inner page",
+        "pain": "People choose a coffee stop by what's on offer. A menu that is only a picture is hard to read on a phone, and Google can't read it at all.",
+        "now": "The On Point menu is one image (B-B-On-Point-Menu-FOR-WEB.png) on the On Point page. The homepage lists general features such as 'Modern Coffee Makers' and 'Coffee on the go' instead.",
+        "evidence": "<img … src=\"…/2025/04/B-B-On-Point-Menu-FOR-WEB-826x1024.png\"> (On Point page only)",
+        "fix": "The menu is real text on the homepage: coffees, waffles, crush, milkshakes and fresh bakes.",
+        "target": "services"
+      },
+      {
+        "title": "Pop-up catering is hidden in a blog post",
+        "pain": "Catering a wedding or a corporate event is worth far more than a cup of coffee, but people only ask if they know you do it.",
+        "now": "Bike & Bean's outside catering for corporate gatherings, weddings and community events is only described in a blog post from 22 April 2025. The homepage form asks for a name, email and message only.",
+        "evidence": "bikebeandurban.com/2025/04/22/pop-ups/; homepage form fields: your-name, your-email, your-message",
+        "fix": "A catering request on the homepage that asks for name, phone, event date and type of event, plus a closing section that invites event bookings.",
+        "target": "form"
+      },
+      {
+        "title": "Old posts and a typo in the menu",
+        "pain": "Out-of-date details make visitors wonder whether the rest of the site, such as the opening hours, is still right.",
+        "now": "The main menu reads 'Enviromental Impact'. The homepage links to blog posts dated 10 June 2017. The text says 'each of the four shops' but the site only lists two, and it explains the name with a bike hire that stopped before Covid.",
+        "evidence": "Enviromental Impact; /2017/06/10/environmental-impact/; 'Each of the four shops offers…'",
+        "fix": "A short About section that explains the name in one line and says exactly what Bike & Bean offers today, with nothing out of date.",
+        "target": "about"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "On Point Waterfront, 1 Mahatma Gandhi Road, Durban, 4025",
+    "contact": { "name": "Viki Ferreira", "role": "Owner", "salutation": "Dear Ms Ferreira" },
+    "contactRoute": "Viki Ferreira is named as the 'hands-on owner' on https://bikebeandurban.com/about/. Email viki@bikebeandurban.com or call 082 065 7096 (site footer).",
+    "headline": "More regulars and more catering bookings from your website",
+    "subhead": "Bike & Bean has one of the best coffee views in Durban and a strong catering story. Today the site hides both: the number can't be tapped, the menu is a picture and the catering is in a blog post.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at bikebeandurban.com as a visitor looking for coffee with a view at the Point would, on a phone.",
+      "The photos are lovely and the hours are clear, but a few things are getting in the way. Here is what we found."
+    ],
+    "keep": ["Your own photos of On Point and the harbour, the opening hours, and the story of Durban's 'Coffee Queen' are worth keeping."],
+    "plan": [
+      "A headline that names On Point, the harbour view and the 05:30 opening, with a search title to match.",
+      "082 065 7096 as a call button in the header and at the bottom of every phone screen.",
+      "The On Point menu as real text on the homepage.",
+      "A pop-up catering request: name, phone, event date and type of event.",
+      "A short, current About section, with nothing from 2017 and no typos."
+    ],
+    "addOns": [{ "name": "Form Integration", "why": "Catering requests arrive with the event date and type, so you can quote quickly." }]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "slug": "dr-nn-buthelezi",
+  "name": "Dr NN Buthelezi",
+  "domain": "drnnbuthelezi.co.za",
+  "date": "10 December 2026",
+  "family": "health",
+  "schemaType": "Physician",
+  "brand": {
+    "primary": "#11a26a",
+    "logo": "https://drnnbuthelezi.co.za/wp-content/uploads/2022/01/cropped-Dr-B-White-Background-e1641360789398.jpg"
+  },
+  "seo": {
+    "title": "Dr NN Buthelezi | Gastroenterologist in Durban",
+    "description": "Specialist physician and gastroenterologist at Durban Medical Centre: consultations, gastroscopy, colonoscopy, ERCP and capsule endoscopy. 031 309 4385."
+  },
+  "nav": [
+    [
+      "#services",
+      "Procedures"
+    ],
+    [
+      "#more",
+      "Conditions"
+    ],
+    [
+      "#about",
+      "About"
+    ],
+    [
+      "#enquire",
+      "Appointments"
+    ]
+  ],
+  "hero": {
+    "headline": "Specialist care for stomach, bowel and liver conditions in Durban",
+    "lede": "Dr Nkululeko Buthelezi is a specialist physician and gastroenterologist. He offers consultations, gastroscopy, colonoscopy and capsule endoscopy at Durban Medical Centre in the city centre.",
+    "image": "https://drnnbuthelezi.co.za/wp-content/uploads/2022/03/photo_2022-03-08_21-59-05.jpg",
+    "crop": {
+      "bottom": 0.12
+    },
+    "imageAlt": "Reviewing endoscopy images at the practice",
+    "focus": "50% 35%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Room 402, 4th Floor, Durban Medical Centre, 94 Charlotte Maxeke Street"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Fri, 08:30 to 17:00"
+      },
+      {
+        "icon": "phone",
+        "text": "031 309 4385"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 309 4385",
+    "formTitle": "Request an appointment",
+    "formLead": "Choose a date and one of the doctor's consulting times. The practice will confirm your appointment.",
+    "formNote": "The preferred date may vary with the doctor's availability.",
+    "submit": "Request my appointment",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Patient's full name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "date",
+        "label": "Preferred date",
+        "type": "date"
+      },
+      {
+        "name": "time",
+        "label": "Preferred time",
+        "type": "select",
+        "options": [
+          "Monday 2pm to 5pm",
+          "Tuesday 11am to 1pm",
+          "Wednesday 2pm to 5pm",
+          "Thursday 2pm to 5pm",
+          "Friday 10am to 1pm"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Consultations and procedures",
+    "navLabel": "Procedures",
+    "intro": "Comprehensive medical and endoscopic management of conditions affecting the gastrointestinal tract and liver.",
+    "items": [
+      {
+        "name": "Specialist consultation"
+      },
+      {
+        "name": "Gastroscopy",
+        "line": "Examines the food pipe, stomach and upper small bowel. Most useful for finding and treating ulcers and upper GI cancers."
+      },
+      {
+        "name": "Colonoscopy",
+        "line": "A view of the entire large intestine, and the most accurate test for colon and rectal cancer."
+      },
+      {
+        "name": "ERCP",
+        "line": "Relieves bile obstruction in patients with jaundice from gallstones and bile duct cancers, including biliary stent placement."
+      },
+      {
+        "name": "Small bowel capsule endoscopy"
+      },
+      {
+        "name": "Endoscopic ultrasound"
+      },
+      {
+        "name": "Abdominal ultrasound"
+      },
+      {
+        "name": "Haemorrhoid banding"
+      },
+      {
+        "name": "Manometry and pH studies"
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "conditions",
+    "heading": "Conditions we manage",
+    "intro": "Including, but not limited to:",
+    "items": [
+      "Peptic ulcer disease",
+      "Gastro-oesophageal reflux disease",
+      "Irritable bowel syndrome",
+      "Acute and chronic diarrhoea",
+      "Ulcerative colitis and Crohn's disease",
+      "Coeliac disease",
+      "Gallstones",
+      "Pancreatitis",
+      "Liver disease and jaundice",
+      "Hepatitis",
+      "Iron deficiency anaemia",
+      "Gastrointestinal cancer screening",
+      "Haemorrhoids"
+    ]
+  },
+  "about": {
+    "heading": "Dr Nkululeko Buthelezi",
+    "paras": [
+      "Dr Buthelezi grew up on the KwaZulu-Natal North Coast and graduated as a medical doctor from the University of Cape Town in 2004. He qualified as a specialist physician and gastroenterologist at the Nelson Mandela medical school at UKZN, and went into private practice in 2016.",
+      "His subspecialty interests include inflammatory bowel disease, clinical nutrition, irritable bowel syndrome and endoscopic procedures. Each patient gets his undivided attention, from the first consultation to follow-up."
+    ],
+    "people": [
+      {
+        "name": "Dr Nkululeko Buthelezi",
+        "role": "Specialist physician and gastroenterologist"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 309 4385",
+    "whatsapp": "065 875 4798",
+    "email": "receptionist@drnnbuthelezi.co.za",
+    "address": "Room 402, 4th Floor, Durban Medical Centre, 94 Charlotte Maxeke Street, Durban",
+    "mapQuery": "Durban Medical Centre, 94 Charlotte Maxeke Street, Durban",
+    "hours": [
+      [
+        "Mon to Fri",
+        "08:30 to 17:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find the practice",
+    "intro": "Room 402 on the 4th floor of Durban Medical Centre, Charlotte Maxeke Street, in the city centre."
+  },
+  "closing": {
+    "heading": "Worried about a stomach or bowel problem?",
+    "text": "A consultation with a specialist is the first step towards diagnosing and treating a digestive disorder."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "patient referred to a gastroenterologist",
+    "scoreBefore": 57,
+    "issues": [
+      {
+        "title": "On a phone, the first screen has no way to book or call",
+        "pain": "Patients who are unwell or worried want to book quickly. If the first screen only shows a photo and a long paragraph, some leave before they reach the button.",
+        "now": "Your booking form works well. But on a phone the first screen shows a stock photo of a stethoscope, the heading and a long paragraph; the 'BOOK APPOINTMENT' button only appears further down, after the intro text and a photo.",
+        "evidence": "First phone screen: logo, menu, stock photo, heading, paragraph. BOOK APPOINTMENT comes after the intro and a photo.",
+        "fix": "'Request an appointment' and a WhatsApp button are in the first screen, with the address, hours and phone number. Call and Book stay at the bottom of every phone screen.",
+        "target": "booking"
+      },
+      {
+        "title": "The homepage has no phone number, email or address",
+        "pain": "A patient checking where to go, or wanting to call reception, has to find the Contact Us page first. On a phone, even there the number can't be tapped.",
+        "now": "The homepage never shows the practice's phone number, WhatsApp number, email or address. They are only on the Contact Us page, where 'TEL: 0313094385' is plain text with no tap-to-call link.",
+        "evidence": "TEL: 0313094385 / WhatsApp: 065 8754798 (Contact Us only; tel: links: 0, wa.me links: 0)",
+        "fix": "The phone number is a tap-to-call button in the header, the first screen and the bottom bar. WhatsApp, email, address, hours and a map are on the homepage.",
+        "target": "call"
+      },
+      {
+        "title": "The copy undersells a specialist",
+        "pain": "Patients are trusting a doctor with an invasive procedure. Grammar slips and copy that doesn't match the practice make it feel less professional than it is.",
+        "now": "The homepage says 'Our expert gastroenterologists specialise...' although the practice has one doctor, and 'Our medical practice situated in the heart of Durban at Durban Medical Center.' The Services page lists 'flactulence'.",
+        "evidence": "Our expert gastroenterologists specialise  |  Our medical practice situated in the heart of Durban  |  flactulence",
+        "fix": "Plain, proofread copy that names Dr Buthelezi, his training at UCT and UKZN, and his subspecialty interests.",
+        "target": "about"
+      },
+      {
+        "title": "Google can't tell where you are",
+        "pain": "Most patients search for 'gastroenterologist Durban'. A title and description that never say Durban make the practice easier to miss.",
+        "now": "The page title and meta description say 'Specialist Physician & Gastroenterologist' but never mention Durban or the procedures. The practice photo's description is its camera file name.",
+        "evidence": "<meta name=\"description\" content=\"Specialist Physician &amp; Gastroenterologist\" />  |  alt=\"photo_2022-03-08_17-34-28\"",
+        "fix": "A title and description naming Durban, gastroscopy and colonoscopy, details Google can read directly about the physician and his practice, and a written description for the photo.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Room 402, 4th Floor, Durban Medical Centre, 94 Charlotte Maxeke Street, Durban",
+    "contact": {
+      "name": "Dr Nkululeko Buthelezi",
+      "role": "Specialist physician and gastroenterologist (practice owner)",
+      "salutation": "Dear Dr Buthelezi"
+    },
+    "contactRoute": "Named on the About page as Dr Nkululeko Buthelezi, in private practice since 2016 (https://drnnbuthelezi.co.za/about-us/). Reach him through receptionist@drnnbuthelezi.co.za, 031 309 4385 or WhatsApp 065 875 4798 (https://drnnbuthelezi.co.za/contact-us/).",
+    "headline": "More patients booking straight from their phones",
+    "subhead": "Your practice already has a working booking form and clear procedure pages. But on a phone there is no number, address or booking button in the first screen, so patients have to dig for them.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at drnnbuthelezi.co.za as a patient referred to a gastroenterologist would, on a phone.",
+      "Your booking form works, so this is about getting patients to it faster."
+    ],
+    "keep": [
+      "Your procedure explanations are clear and patient-friendly, and your booking form with the doctor's consulting times is genuinely useful. We keep both."
+    ],
+    "plan": [
+      "A first screen that says what you treat and where, with 'Request an appointment', WhatsApp and your hours.",
+      "The appointment form brought forward, with your consulting times as choices.",
+      "Tap-to-call, email, address and a map on the homepage and on every phone screen.",
+      "Procedures and conditions listed clearly, with proofread copy about Dr Buthelezi.",
+      "A title, description and doctor details that help Google show you for 'gastroenterologist Durban'."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Your booking form moves across intact, with the patient's preferred date and consulting time going straight to reception."
+      }
+    ]
+  }
+}

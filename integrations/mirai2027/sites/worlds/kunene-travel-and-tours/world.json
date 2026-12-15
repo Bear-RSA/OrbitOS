@@ -1,0 +1,119 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.97,
+    "contrast": 1.02
+  },
+  "images": [
+    {
+      "name": "kwamuhle",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/tours-banner-image-6-scaled.jpeg",
+      "max": 1440,
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The KwaMuhle Museum building in central Durban, with a palm tree beside its entrance",
+      "source": "client site, Inanda tour page"
+    },
+    {
+      "name": "goldenmile",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/tours-banner-image-8.jpg",
+      "sizes": "100vw",
+      "alt": "Durban's beachfront early in the morning, with the city's hotels along the shore and a pier reaching into the sea",
+      "source": "client site, City and Valley of 1000 Hills tour page"
+    },
+    {
+      "name": "dancers",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/09/heaton-cottage.jpg",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "Zulu dancers performing on a hilltop beside a thatched hut, with drummers behind them and hills in the distance",
+      "source": "client site, South Africa package page"
+    },
+    {
+      "name": "gandhi",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/09/Mahatma-Gandhi.jpeg",
+      "sizes": "160px",
+      "alt": "A bronze bust of Mahatma Gandhi under a thatched roof",
+      "source": "client site"
+    },
+    {
+      "name": "stadium",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/09/SouthAfrica-gallery-4.jpg",
+      "sizes": "160px",
+      "alt": "Moses Mabhida Stadium and its white arch in Durban",
+      "source": "client site"
+    },
+    {
+      "name": "berg",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/tours-banner-image-4.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "alt": "Green hills around a dam under a wide evening sky",
+      "source": "client site, Drakensberg tour page"
+    },
+    {
+      "name": "festive",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/Durban-img-2.jpg",
+      "sizes": "(min-width: 960px) 42vw, 100vw",
+      "alt": "Curved lamp posts along a Durban pier under a red sunrise",
+      "source": "client site"
+    },
+    {
+      "name": "capetown",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/09/tours-banner-image-2.jpg",
+      "sizes": "(min-width: 960px) 42vw, 100vw",
+      "alt": "Lion's Head above Cape Town's Atlantic beaches, seen from the air",
+      "source": "client site, Cape Town tour page"
+    },
+    {
+      "name": "table",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/09/tours-banner-image-3.jpg",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "alt": "The view from the top of Table Mountain over Cape Town and Lion's Head",
+      "source": "client site"
+    },
+    {
+      "name": "apostles",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/tours-banner-image-1.jpg",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "alt": "Mountains above a rocky stretch of the Cape Town coast in late afternoon light",
+      "source": "client site, South Africa package page"
+    },
+    {
+      "name": "drakensberg",
+      "src": "https://www.kunenetravelandtours.co.za/wp-content/uploads/2026/10/Drakensberg-1.jpg",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "Farmland and green hills below the Drakensberg escarpment",
+      "source": "client site, Drakensberg tour page"
+    }
+  ],
+  "videos": [
+    {
+      "name": "dawn",
+      "src": "https://cdn.pixabay.com/video/2017/06/13/9890-221477097_large.mp4",
+      "start": 20,
+      "duration": 10,
+      "fade": 1.2,
+      "width": 1600,
+      "fps": 25,
+      "crf": 30,
+      "crfM": 31,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.5,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "The sun rising over the sea, with small waves running onto a dark beach",
+      "credit": {
+        "what": "Sunrise over the sea (video)",
+        "by": "scym",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-9890/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

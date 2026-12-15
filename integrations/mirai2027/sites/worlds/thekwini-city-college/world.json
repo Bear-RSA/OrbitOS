@@ -1,0 +1,127 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "dawn",
+      "src": "sites/assets/stock/thekwini-city-college-dawn.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "The skyline of central Durban in silhouette at dawn, with the City Hall dome among the towers, reflected in still harbour water",
+      "credit": {
+        "what": "Durban Rising",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Rising_(3740464392).jpg",
+        "via": "Wikimedia Commons"
+      },
+      "focus": "62% 45%"
+    },
+    {
+      "name": "drawing",
+      "src": "sites/assets/stock/thekwini-city-college-drawing.jpg",
+      "crop": {
+        "left": 0.48,
+        "top": 0.04,
+        "bottom": 0.04
+      },
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "mood": true,
+      "alt": "Compasses, dividers and ruling pens laid in the fitted tray of a precision drawing set",
+      "credit": {
+        "what": "Precision drawing set RZ 22",
+        "by": "Martin Thurnherr",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Pr%C3%A4zisionsrei%C3%9Fzeug_RZ_22_Wild_Heerbrugg_02.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "calc",
+      "src": "sites/assets/stock/thekwini-city-college-calc.jpg",
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "mood": true,
+      "alt": "The keypad of a desk calculator, with blue memory keys above grey number keys",
+      "credit": {
+        "what": "Aurora electronic calculator DT210",
+        "by": "Coyau",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Aurora_electronic_calculator_DT210_05.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "port",
+      "src": "sites/assets/stock/thekwini-city-college-port.jpg",
+      "sizes": "(min-width: 1440px) 1360px, 92vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "alt": "Durban's container port from the air, with ships under the cranes and rows of stacked containers",
+      "credit": {
+        "what": "Durban container port",
+        "by": "Media Club",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_container_port_(24747434937).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "city",
+      "src": "sites/assets/stock/thekwini-city-college-city.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "50% 55%",
+      "mood": true,
+      "alt": "Central Durban's towers under a grey sky, seen across the rooftops",
+      "credit": {
+        "what": "Durban from the Balcony",
+        "by": "Dennis Sylvester Hurd",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_from_the_Balcony_(Dennis_Sylvester_Hurd)_1.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "sunrise",
+      "src": "https://cdn.pixabay.com/video/2021/12/10/100256-658478492_large.mp4",
+      "start": 14,
+      "duration": 9,
+      "fade": 1.2,
+      "width": 1600,
+      "fps": 25,
+      "crf": 30,
+      "crfM": 30,
+      "flip": true,
+      "focus": "50% 62%",
+      "mobile": {
+        "aspect": "3:4",
+        "width": 600,
+        "x": 0.2,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Time-lapse of the sun rising over a low coastline under drifting cloud",
+      "credit": {
+        "what": "Sunrise over the sea (time-lapse video)",
+        "by": "adege",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-100256/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

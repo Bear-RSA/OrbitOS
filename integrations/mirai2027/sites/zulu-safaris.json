@@ -1,0 +1,272 @@
+{
+  "slug": "zulu-safaris",
+  "name": "Zulu Safaris",
+  "domain": "zulusafaris.com",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "TravelAgency",
+  "brand": {
+    "primary": "#a60000",
+    "logo": "https://zulusafaris.com/wp-content/uploads/2026/03/zulu_safaris-logo-flag-web.svg"
+  },
+  "seo": {
+    "title": "Zulu Safaris | Safaris and day tours from Durban since 1988",
+    "description": "Half-day safaris, Zulu cultural villages, Durban city tours, the Drakensberg, St Lucia and Sani Pass. Book at uShaka Marine Village or call 082 776 6771."
+  },
+  "nav": [
+    [
+      "#services",
+      "Durban tours"
+    ],
+    [
+      "#more",
+      "Further afield"
+    ],
+    [
+      "#about",
+      "About us"
+    ],
+    [
+      "#enquire",
+      "Book a tour"
+    ]
+  ],
+  "hero": {
+    "headline": "Safaris and day tours from Durban, with Zulu Safaris",
+    "lede": "Half-day safaris, Zulu cultural villages and Durban city tours, plus trips to the Drakensberg, St Lucia and Sani Pass in Lesotho. In the tour business since 1988, with tours from Durban, Richards Bay, Pietermaritzburg and Cape Town.",
+    "image": "https://zulusafaris.com/wp-content/uploads/2025/07/Rhino.webp",
+    "imageAlt": "A white rhino grazing on a Zulu Safaris game drive",
+    "focus": "50% 45%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Bookings: Shop G01, uShaka Marine Village Walk"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Sun, 08:00 to 18:00"
+      },
+      {
+        "icon": "phone",
+        "text": "082 776 6771"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Book a tour",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 776 6771",
+    "formTitle": "Book a tour",
+    "formLead": "Choose a tour and a date. We confirm availability and the pick-up details with you.",
+    "formNote": "Four quick fields. We'll be in touch shortly.",
+    "submit": "Request my booking",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "tour",
+        "label": "Which tour?",
+        "type": "select",
+        "options": [
+          "Half Day Safari from Durban",
+          "Safari & PheZulu Cultural Village Day Tour",
+          "PheZulu Cultural Village & Reptile Park",
+          "Authentic Zulu Cultural Experience Day Tour",
+          "Durban City Sightseeing and Walking Tour",
+          "Top 10 Things to do in Durban",
+          "Durban City & Helicopter Sightseeing Tour",
+          "Shakaland & Dlinza Forest Day Tour",
+          "A multi-day or custom tour"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Tour date",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Day tours from Durban",
+    "intro": "Whether you're in Durban for one day or a few, there's a tour to fit your timetable.",
+    "navLabel": "Durban tours",
+    "items": [
+      {
+        "name": "Half Day Safari from Durban",
+        "line": "Half day."
+      },
+      {
+        "name": "Safari & PheZulu Cultural Village",
+        "line": "Day tour."
+      },
+      {
+        "name": "PheZulu Cultural Village & Reptile Park"
+      },
+      {
+        "name": "Authentic Zulu Cultural Experience",
+        "line": "Day tour."
+      },
+      {
+        "name": "Durban City Sightseeing and Walking Tour",
+        "line": "Half day."
+      },
+      {
+        "name": "Durban City and PheZulu Cultural Village",
+        "line": "Day tour."
+      },
+      {
+        "name": "Top 10 Things to do in Durban",
+        "line": "Full day."
+      },
+      {
+        "name": "Durban City & Helicopter Sightseeing"
+      },
+      {
+        "name": "Shakaland Cultural Zulu Village & Dlinza Forest",
+        "line": "Day tour."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "chips regions tours",
+    "heading": "Tours from Richards Bay, Pietermaritzburg and Cape Town",
+    "intro": "We also run multi-day and custom tours, birdwatching trips and transfers.",
+    "items": [
+      "St Lucia iSimangaliso boat safari",
+      "Hluhluwe-iMfolozi Game Reserve",
+      "DumaZulu Cultural Village",
+      "Emdoneni wildcat project",
+      "Dlinza Forest birdwatching",
+      "Drakensberg: Giants Castle",
+      "Drakensberg: Kamberg",
+      "Mandela Capture Site",
+      "Sani Pass 4x4, Lesotho",
+      "Cape Point and the Peninsula",
+      "Cape wine tasting",
+      "Safari from Cape Town",
+      "Transfers"
+    ]
+  },
+  "about": {
+    "heading": "In the tour business since 1988",
+    "paras": [
+      "Zulu Safaris is a professional tour operator based in Durban. We take pride in teaching local and international visitors about South Africa's rich culture and heritage.",
+      "We have been awarded a TripAdvisor certificate of excellence every year since 2013 and have over 700 reviews. Our team includes professionally trained guides who share the history, culture and hidden gems of every destination."
+    ],
+    "people": [
+      {
+        "name": "Sotiri Spetsiotis",
+        "role": "Director"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "082 776 6771",
+    "email": "bookings@zulusafaris.com",
+    "address": "Shop G01, uShaka Marine Village Walk, Durban",
+    "mapQuery": "uShaka Marine Village, 1 King Shaka Avenue, Durban",
+    "hours": [
+      [
+        "Mon to Sun",
+        "08:00 to 18:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Book in person at uShaka",
+    "intro": "Our booking shop is Shop G01 on the uShaka Marine Village Walk. Tours meet at the Tropicana Hotel in Durban. You can also call 072 144 9184 or 031 563 4790."
+  },
+  "closing": {
+    "heading": "Want a tour built around you?",
+    "text": "Tell us where you'd like to go, when and for how long, and who is travelling, and we'll put together a multi-day or custom tour."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "tourist or cruise passenger booking a safari from Durban",
+    "scoreBefore": 72,
+    "issues": [
+      {
+        "title": "The call buttons leave out the '+'",
+        "pain": "Cruise passengers and tourists book in a hurry, often on a foreign SIM. If the number doesn't connect at the first tap, they book with the next operator.",
+        "now": "All three phone links on the homepage dial '27…' without the '+', so a phone treats them as local numbers that don't exist. The numbers are shown correctly, but the links behind them are wrong.",
+        "evidence": "<a href=\"tel:27827766771\">; <a href=\"tel:27721449184\">; href=\"tel:27315634790\"",
+        "fix": "082 776 6771 is a call button in the header and in the bar at the bottom of every phone screen, linked in full international format (+27).",
+        "target": "call"
+      },
+      {
+        "title": "The booking form asks for twelve things",
+        "pain": "Every extra field loses bookings, especially on a phone. Someone who only wants to check whether a tour runs tomorrow gives up halfway.",
+        "now": "The 'Book Your Tour' form has 12 fields, 8 of them required, including nationality and pick-up location. Its heading reads 'CONTACT INIFORMATION'. In the code, the phone box is the 'email' field and the email box is the 'message' field.",
+        "evidence": "<strong>CONTACT INIFORMATION</strong>; type=\"tel\" name=\"form_fields[email]\" placeholder=\"phone*\"; type=\"email\" name=\"form_fields[message]\" placeholder=\"email*\"",
+        "fix": "A four-field booking request: name, phone, which tour and date. Pick-up and party size can be sorted out when Zulu Safaris replies.",
+        "target": "booking"
+      },
+      {
+        "title": "Two addresses and two booking emails",
+        "pain": "Visitors don't know where to go or which address to write to, and a booking sent to the wrong inbox can be missed.",
+        "now": "The homepage says to book in store at uShaka Marine Village, Shop G01, while the Contact page gives 2 Maryland Avenue, Durban North. The header shows bookings@zulusafaris.com and the footer email icon links to bookings@safarisdurban.co.za. Hours read '24/7 08H00 - 18H00 MON-SUN'.",
+        "evidence": "mailto:bookings@zulusafaris.com; mailto:bookings@safarisdurban.co.za; '2 Maryland Avenue Virginia Durban North 4051'",
+        "fix": "One booking shop (uShaka, Shop G01), the tour meeting point, one booking email and plain opening hours, all in one place.",
+        "target": "contact"
+      },
+      {
+        "title": "Google sees a vague title and four main headings",
+        "pain": "People search for 'Durban safari' or 'half day safari Durban'. A title that only says 'Home' and a page with four competing headings rank below operators that are clearer.",
+        "now": "The page title is 'Home - Zulu Safaris' and the homepage has four separate H1 headings.",
+        "evidence": "<title>Home - Zulu Safaris</title> (19 characters); 4 <h1> tags",
+        "fix": "A title that names safaris and day tours from Durban, one main heading, and tour-operator details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Shop G01, uShaka Marine Village, 1 King Shaka Avenue, Point, Durban, 4001",
+    "contact": {
+      "name": "Sotiri Spetsiotis",
+      "role": "Director",
+      "salutation": "Dear Mr Spetsiotis"
+    },
+    "contactRoute": "Sotiri Spetsiotis introduces himself as director on the homepage (https://zulusafaris.com/), and the Contact page lists '+27 82 776 6771 (Sotiri)' (https://zulusafaris.com/contact-us/). Email bookings@zulusafaris.com or info@zulusafaris.com.",
+    "headline": "More safaris booked from the first tap",
+    "subhead": "Zulu Safaris has decades of experience, a TripAdvisor record since 2013 and strong photos. Today the call links don't dial, and the booking form is long and mislabelled, which costs bookings from tourists in a hurry.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at zulusafaris.com as a tourist or cruise passenger booking a safari from Durban would, on a phone.",
+      "Your site is in better shape than most we review, but a few problems sit right where people book. Here is what we found."
+    ],
+    "keep": [
+      "Your own wildlife and cultural photos, your tour range and your track record since 1988 are worth keeping."
+    ],
+    "plan": [
+      "Call buttons that dial correctly, in the header and at the bottom of every phone screen.",
+      "A four-field booking request: name, phone, tour and date.",
+      "One booking shop, the meeting point, one booking email and plain hours in one place.",
+      "Durban day tours up front, with the Richards Bay, Pietermaritzburg and Cape Town tours below.",
+      "A search title that names safaris and day tours from Durban, with one clear main heading."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Booking requests arrive with the tour and date in clearly labelled fields, in one inbox."
+      }
+    ]
+  }
+}

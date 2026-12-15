@@ -1,0 +1,269 @@
+{
+  "slug": "refugee-social-services",
+  "name": "Refugee Social Services",
+  "domain": "refugeesocialservices.co.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "NGO",
+  "brand": {
+    "primary": "#e57a01",
+    "logo": "https://refugeesocialservices.co.za/wp-content/uploads/2017/06/Transparent-01.png"
+  },
+  "seo": {
+    "title": "Refugee Social Services | Support for refugees in KZN",
+    "description": "Orientation, counselling, referrals, language classes and child protection for refugees and asylum seekers in Durban and Pietermaritzburg. Registered NPO."
+  },
+  "nav": [
+    [
+      "#services",
+      "How we help"
+    ],
+    [
+      "#about",
+      "About us"
+    ],
+    [
+      "#enquire",
+      "Get in touch"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Social services for refugees and asylum seekers in KwaZulu-Natal",
+    "lede": "We help refugees and asylum seekers in Durban and Pietermaritzburg find safety, integration and independence: orientation on rights, counselling, referrals, language classes and child protection.",
+    "image": "https://refugeesocialservices.co.za/wp-content/uploads/2019/04/Banner-Staff02.jpg",
+    "imageAlt": "The Refugee Social Services team waving, in their red and brown waistcoats",
+    "facts": [
+      {
+        "icon": "clock",
+        "text": "Orientation sessions: Mondays at 08:30, Durban office"
+      },
+      {
+        "icon": "pin",
+        "text": "N242 Diakonia Centre, 20 Diakonia Avenue, Durban"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Call 031 001 7293",
+    "secondary": "Send a message",
+    "formTitle": "Send us a message",
+    "formLead": "Tell us who you are and how we can help. Our office reads every message.",
+    "formNote": "Your message goes to our Durban office. We reply by phone or email.",
+    "submit": "Send my message",
+    "dock": "Message",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "who",
+        "label": "I am writing because",
+        "type": "select",
+        "options": [
+          "I am a refugee or asylum seeker and need help",
+          "I want to volunteer",
+          "I want to donate or partner with RSS",
+          "Something else"
+        ]
+      },
+      {
+        "name": "message",
+        "label": "Your message",
+        "type": "textarea"
+      }
+    ]
+  },
+  "services": {
+    "heading": "How we help",
+    "intro": "Our services are for asylum seekers and refugees, with a focus on the most vulnerable: children, youth, older people, people with disabilities or chronic illness, single parents and newcomers.",
+    "navLabel": "How we help",
+    "items": [
+      {
+        "name": "Orientation and information",
+        "line": "For new and returning refugees and asylum seekers. Mondays at 08:30 at our Durban office, and Wednesdays at 10:00 at the MCC Office, Project Gateway, 4 Burger Street, Pietermaritzburg."
+      },
+      {
+        "name": "Counselling and support",
+        "line": "For people who have lived through grief and trauma, family crisis, or any form of violence."
+      },
+      {
+        "name": "Intake and screening",
+        "line": "A full assessment, so we can plan the right services for you."
+      },
+      {
+        "name": "Referrals",
+        "line": "To hospitals, schools, legal service providers, government departments and other NGOs."
+      },
+      {
+        "name": "Language classes",
+        "line": "English for adults and for children out of school. French for secondary school learners."
+      },
+      {
+        "name": "Skills training",
+        "line": "Vocational courses such as cosmetology, hospitality and care-giving, plus craft development."
+      },
+      {
+        "name": "School and health access",
+        "line": "Help getting children into primary and secondary school, and getting health care."
+      },
+      {
+        "name": "Child protection",
+        "line": "Services for orphans and for unaccompanied and separated children, including help with documents."
+      },
+      {
+        "name": "Life skills for young people",
+        "line": "For youth at risk and for newly arrived asylum seekers and refugees."
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos projects",
+    "heading": "Learning, training and community",
+    "intro": "English classes, skills courses and support groups run from our office at the Diakonia Centre.",
+    "items": [
+      {
+        "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/03/english-class-lesson01.jpg",
+        "alt": "Adults in an English class at Refugee Social Services"
+      },
+      {
+        "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/03/Join-Us-1.jpg",
+        "alt": "Women holding their course certificates"
+      },
+      {
+        "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/04/RSS-opening01.jpg",
+        "alt": "Staff and guests celebrating together outdoors, with balloons"
+      }
+    ]
+  },
+  "about": {
+    "heading": "A registered non-profit since 2008",
+    "paras": [
+      "Refugee Social Services began as a project of the Mennonite Central Committee, known as the MCC: Refugee Project, before registering as an independent non-profit organisation in July 2008.",
+      "We work mainly in Durban and Pietermaritzburg, where most refugee communities in KwaZulu-Natal live. We also work with partners to raise awareness of the challenges refugees face, and to advocate for refugee rights."
+    ],
+    "people": [
+      {
+        "name": "Yasmin Rajah",
+        "role": "Director"
+      },
+      {
+        "name": "Evashnee Naidu",
+        "role": "Chairperson, Board of Management"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 001 7293",
+    "email": "admin@refugeesocialservices.co.za",
+    "address": "N242 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "mapQuery": "Diakonia Centre, 20 Diakonia Avenue, Durban"
+  },
+  "visit": {
+    "heading": "Find us at the Diakonia Centre",
+    "intro": "Our Durban office is room N242 in the Diakonia Centre. Orientation sessions start there on Mondays at 08:30."
+  },
+  "closing": {
+    "heading": "Want to help?",
+    "text": "RSS welcomes volunteers, donors and partners. Call us or send a message to find out how you can help."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "npo": true
+  },
+  "review": {
+    "visitor": "refugee looking for help, or a volunteer or donor",
+    "scoreBefore": 49,
+    "issues": [
+      {
+        "title": "The phone number cannot be dialled",
+        "pain": "For someone in crisis, a phone call is often the first step. Tapping the number does not connect, and they may not try again.",
+        "now": "The phone link in the footer puts a + in front of the local number with brackets, so a phone dials an invalid international number.",
+        "evidence": "<a href=\"tel:+(031)0017293\">(031) 001 7293</a>",
+        "fix": "031 001 7293 is a working tap-to-call link in the header, the first screen, the contact section and the bar at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The first phone screen does not say how to get help",
+        "pain": "A refugee or a new volunteer arriving on a phone sees a photo and 'Our story', but no service, no number and no next step.",
+        "now": "On a phone the first screen is the logo, a large staff photo and the heading 'OUR STORY'. The page has no H1 heading. The phone number and email sit in a top bar that does not show on phones.",
+        "evidence": "No <h1> in page source; mobile first screen: logo, photo, 'OUR STORY'",
+        "fix": "The first screen says who RSS helps and where, with a call button, a message button and the Monday orientation time.",
+        "target": "headline"
+      },
+      {
+        "title": "Template text and a 2020 feed are still live",
+        "pain": "Placeholder text makes a serious organisation look unfinished, and old posts make visitors and funders wonder whether RSS is still open.",
+        "now": "The home page 'Our Projects' card reads 'The more nonprofits focus on their mission, the more public confidence they will have.' The contact page says 'Lorem ipsum dolor sit amet...'. The newest Instagram posts on the home page are from June 2020, one with the caption 'Our office will be closed until 14 April 2010'.",
+        "evidence": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ; Instagram feed data-date from 2020-03-13 to 2020-06-19",
+        "fix": "Every line on the page is RSS's own: the services, who you help and your story, in plain words. No dated feed on the home page.",
+        "target": "services"
+      },
+      {
+        "title": "The home page is heavy on mobile data",
+        "pain": "Many of the people RSS serves use prepaid data. A page that eats data loads slowly and costs them money before they find the help they need.",
+        "now": "The home page loads full-size photos and graphics: Page-Header-02.png alone is 1.6 MB, and five photos weigh between 0.8 and 0.95 MB each.",
+        "evidence": "Page-Header-02.png 2700x398, 1,625 KB; Banner02.jpg 890 KB; english-class-lesson01.jpg 930 KB",
+        "fix": "Your own photos, resized and compressed. The new home page loads in a fraction of the data, and works well on a phone.",
+        "target": "mobile"
+      },
+      {
+        "title": "Google sees only the name",
+        "pain": "People searching for refugee help in Durban will not see what RSS offers in the search result.",
+        "now": "The page title is 'Refugee Social Services – RSS' and there is no meta description or social preview.",
+        "evidence": "<title>Refugee Social Services &#8211; RSS</title>; <meta name=\"description\"> missing",
+        "fix": "A clear title and description naming your services, Durban and Pietermaritzburg, plus organisation details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "N242 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "contact": {
+      "name": "Yasmin Rajah",
+      "role": "Director",
+      "salutation": "Dear Ms Rajah"
+    },
+    "contactRoute": "Listed as Director on https://refugeesocialservices.co.za/our-team/. Reach her via admin@refugeesocialservices.co.za or 031 001 7293 (from the site's contact page).",
+    "headline": "Help that is easy to find on a phone",
+    "subhead": "RSS offers a full set of services to refugees and asylum seekers, and has done so as an independent NPO since 2008. On a phone, the website hides the number, the phone link does not dial, and template text and a 2020 feed make it look out of date.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at refugeesocialservices.co.za as a refugee looking for help, or a volunteer or donor, would, on a phone.",
+      "We found five things that make RSS harder to reach, and we have built a working concept site that fixes each one."
+    ],
+    "keep": [
+      "Your list of services, the orientation times, your team photos and your story are clear and worth keeping. The new site leads with them."
+    ],
+    "plan": [
+      "A first screen that says who RSS helps, with a working call button and the Monday orientation time",
+      "All your services on one page, in plain words",
+      "A short message form for people seeking help, volunteers and donors",
+      "Light, compressed pages that cost less mobile data",
+      "A proper Google title and description"
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "The message form sorts people seeking help from volunteers and donors before it reaches admin@refugeesocialservices.co.za."
+      }
+    ]
+  }
+}

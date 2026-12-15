@@ -1,0 +1,158 @@
+{
+  "slug": "saito-sewing-machines",
+  "name": "Saito Sewing Machines",
+  "domain": "saito.co.za",
+  "date": "10 December 2026",
+  "family": "trade",
+  "schemaType": "Store",
+  "brand": {
+    "primary": "#ee1c25",
+    "logo": "https://saito.co.za/images/thumbs/0000237_Saito%20Logo.png"
+  },
+  "seo": {
+    "title": "Saito Sewing Machines | Machines, parts and repairs, Durban",
+    "description": "Domestic and industrial sewing machines, embroidery machines, over 10,000 spare parts, and service and repairs from Saito's head office in Durban."
+  },
+  "nav": [
+    ["#services", "Machines and parts"],
+    ["#about", "About Saito"],
+    ["#enquire", "Send an enquiry"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Sewing, overlocking and embroidery machines, spare parts and repairs, from Durban",
+    "lede": "Saito sells, services and repairs domestic and industrial sewing machines. We stock over 10,000 spare parts for all sewing machines and supply a network of more than 700 dealers across Southern Africa.",
+    "image": "https://saito.co.za/videos/banner.png",
+    "imageAlt": "A Saito technician at an embroidery machine in a showroom of industrial sewing machines",
+    "focus": "60% 50%",
+    "facts": [
+      { "icon": "pin", "text": "31 Florence Nzama (Prince Alfred) Street, Durban" },
+      { "icon": "phone", "text": "0861 746 437" }
+    ]
+  },
+  "cta": {
+    "primary": "Send an enquiry",
+    "primaryHref": "#enquire",
+    "secondary": "Call 0861 746 437",
+    "formTitle": "Ask about a machine or a part",
+    "formLead": "Tell us the machine or part you need, with the make and model if you have it, and we will get back to you.",
+    "formNote": "We reply by phone or email.",
+    "submit": "Send my enquiry",
+    "dock": "Enquire",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "topic", "label": "I'm asking about", "type": "select", "options": ["A domestic sewing machine", "An industrial sewing machine", "An embroidery machine", "A spare part", "A service or repair", "Something else"] },
+      { "name": "need", "label": "Machine make and model, or what you need", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Machines, parts and service",
+    "intro": "Everything for home sewers, small manufacturers and factories, from one Durban head office.",
+    "navLabel": "Machines and parts",
+    "items": [
+      { "name": "Domestic sewing machines", "line": "Eight Saito machines, from manual home-use models to overlockers and multi-function machines. One-year warranty." },
+      { "name": "Industrial sewing machines", "line": "From the straight stitch machine to advanced industrial models. Six-month warranty." },
+      { "name": "Embroidery machines", "line": "Industrial embroidery for caps, towels, bedspreads and curtains, from a US partner whose range we distribute exclusively in Southern Africa." },
+      { "name": "Spare parts", "line": "Over 10,000 parts for all sewing machines: motors, needle plates, feed dogs, presser feet, bobbins, belts and more." },
+      { "name": "Needles, threads and oil", "line": "AMF industrial needles, Schmetz domestic needles, threads, and our own brand of household oil." },
+      { "name": "Haberdashery", "line": "Dress forms, ironing, sewing kits, bobbins and bobbin cases." },
+      { "name": "Service and repairs", "line": "Sales, service, repairs and maintenance. Our head technician trained on the embroidery machines in the USA." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "dealers",
+    "heading": "From Durban to seven countries",
+    "intro": "Our products go from our Durban offices to more than 700 dealers in South Africa and across the region.",
+    "items": ["South Africa", "Lesotho", "Eswatini", "Namibia", "Zimbabwe", "Botswana", "Zambia"]
+  },
+  "about": {
+    "heading": "Getting South Africa sewing",
+    "paras": [
+      "Saito Sewing Machines has built its name on quality products and excellent after-sales service. Much of its growth has come from word-of-mouth referrals. Close attention to quality is a priority: our Parts and Technical Director regularly visits the manufacturing facility to check that every product leaving the factory meets our standards.",
+      "Saito is part of the Ramsi Group. Our clients include provincial government departments, local municipalities and corporates, as well as national clients such as the Department of Trade and Industry, SEFA and SEDA. We work with corporate and government organisations to supply sewing machines for rural community development, so people can learn a skill and earn a living."
+    ]
+  },
+  "contact": {
+    "phone": "0861 746 437",
+    "email": "orders@saito.co.za",
+    "address": "Saito Head Office, 31 Florence Nzama (Prince Alfred) Street, Durban, 4001",
+    "mapQuery": "31 Florence Nzama Street, Durban 4001"
+  },
+  "visit": {
+    "heading": "Find us",
+    "intro": "Our head office is in central Durban. We deliver to any residential or business address in South Africa."
+  },
+  "closing": {
+    "heading": "Need a part for an older machine?",
+    "text": "We stock over 10,000 spare parts for all sewing machines. Call us with the make and model."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["E-commerce Setup", "Form Integration"]
+  },
+  "review": {
+    "visitor": "dressmaker looking for a machine or a spare part",
+    "scoreBefore": 56,
+    "issues": [
+      {
+        "title": "The phone number can't be tapped",
+        "pain": "Sewing machine buyers want to ask before they spend R3,000 or more. On a phone they have to copy the number by hand, so questions go unasked, or get left where nobody answers them.",
+        "now": "The header shows 0861 746 437 as plain text, and there is no tap-to-call link on the homepage or the Contact page. Instead, visitors post questions under blog posts: 'Are you opening tomorrow?' (28/03/2024) and 'Looking for an elna pro dc5 motor' (03/11/2025).",
+        "evidence": "<li class=\"phone\"><span>0861 746 437</span></li>; 0 tel: links",
+        "fix": "The number is a tap-to-call button in the header, on the first screen and in a bar that stays at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The Contact page has no phone number or email",
+        "pain": "Dealers and buyers who go to 'Contact us' expect a number and an email. They find only an address and a form, with no idea when they will hear back.",
+        "now": "The Contact page lists the head office address and a three-field form. The only email address on the site, orders@saito.co.za, is buried in the Shipping & returns policy.",
+        "evidence": "/contactus: 0 tel: links, 0 mailto: links; 'orders@saito.co.za' appears only on /shipping-returns",
+        "fix": "One Find us section with the phone number, email, address and directions, plus an enquiry form that asks for the machine or part.",
+        "target": "contact"
+      },
+      {
+        "title": "Placeholder text and typos in the menu and footer",
+        "pain": "A buyer comparing suppliers notices the small things. Leftover test text makes a 44-year-old business look unfinished.",
+        "now": "Under the footer address sits the leftover text 'JHGGS'. The parts menu lists 'PRESSER FOOTS'. The footer reads 'Copyright © 2026 Ramsi', and the logo's alt text is 'Ramsi', so the Saito name is missing where Google looks.",
+        "evidence": "<span class=\"description\">JHGGS</span>; PRESSER FOOTS; <img alt=\"Ramsi\" src=\".../0000237_Saito Logo.png\" />",
+        "fix": "Clean copy, with ranges named in plain sentence case and the Saito name and logo used consistently.",
+        "target": "services"
+      },
+      {
+        "title": "Google sees the name twice and nothing else",
+        "pain": "Searches for sewing machine repairs, spare parts or embroidery machines in Durban have nothing to match on the homepage.",
+        "now": "The title repeats the name, the meta description is just the name again, and the homepage has no main heading (<h1>).",
+        "evidence": "<title>Saito Sewing Machines | Saito Sewing Machines</title>; <meta name=\"description\" content=\"Saito Sewing Machines\" />; no <h1>",
+        "fix": "A title, description and main heading that name machines, spare parts and repairs in Durban, plus business details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Saito Head Office, 31 Florence Nzama (Prince Alfred) Street, Durban, 4001",
+    "contact": { "name": "", "role": "Owner / director", "salutation": "Dear Saito team" },
+    "contactRoute": "orders@saito.co.za (from https://www.saito.co.za/shipping-returns) or 0861 746 437. The site is run by Ramsi CC / the Ramsi Group (footer copyright, logo alt text, and the shipping and warranty terms), but no person is named. Web search was unavailable this round, so LinkedIn and CIPC checks for Ramsi CC's directors are still to do.",
+    "headline": "More calls and enquiries from buyers who already want a Saito",
+    "subhead": "Saito has a strong story: its own machine range, over 10,000 spare parts and more than 700 dealers. But on a phone, the website makes it hard to call, and its Contact page has no number or email.",
+    "opening": [
+      "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at saito.co.za as a dressmaker looking for a machine or a spare part would, on a phone.",
+      "We found four things that stop a ready buyer from getting in touch, and we have fixed each one in a concept you can click through."
+    ],
+    "keep": ["Your logo and red, the showroom photo, the online shop with prices including VAT, and the detailed warranty terms are worth keeping."],
+    "plan": [
+      "A first screen that says what Saito sells and repairs, with a tap-to-call number and the head office address.",
+      "Machines, parts and service set out clearly, with warranty periods stated.",
+      "An enquiry form that asks for the machine or part, so your team can answer in one reply.",
+      "Your dealer reach and the countries you supply, shown on the homepage.",
+      "A proper title, description and business details for Google, with the leftover test text removed."
+    ],
+    "addOns": [
+      { "name": "E-commerce Setup", "why": "Your online shop, product range and checkout need to move across intact." },
+      { "name": "Form Integration", "why": "Machine and spare-part enquiries arrive with the make, model and a phone number." }
+    ]
+  }
+}

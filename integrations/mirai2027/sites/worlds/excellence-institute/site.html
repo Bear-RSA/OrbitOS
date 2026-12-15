@@ -1,0 +1,166 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#services">Courses</a><a href="#more">Ways to study</a><a href="#about">About</a><a href="#visit">Find us</a>
+    </nav>
+    <a class="top-call k-press" href="{{tel}}" data-fix="call phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{phone}}</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster" data-scrim="left" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-settle">{{video:gears}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 data-enter style="--d:0">Engineering, cosmetology and technology training in Durban</h1>
+    <p class="hero-fact" data-enter style="--d:90">On the 6th and 7th floors of the Zumaysha Building, 21 Joe Slovo Street. Study in a classroom, online or by distance learning.</p>
+    <div class="acts" data-enter style="--d:160">
+      <a class="b b-light k-press" href="#enquire">Ask about a course</a>
+      <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="ask" aria-label="Course enquiry">
+  <div class="k-wrap">
+    <form class="enq" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <div class="enq-head">
+        <h2 id="enq-h">Ask about a course</h2>
+        <p>Tell us what you would like to study and how, and the college will call you back.</p>
+      </div>
+      <div class="enq-fields">
+        <label>What would you like to study?
+          <select name="field" required>
+            <option value="" disabled selected>Choose a field</option>
+            <option>Engineering</option>
+            <option>Cosmetology</option>
+            <option>Technology</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>How would you like to study?
+          <select name="mode" required>
+            <option value="" disabled selected>Choose a way</option>
+            <option>In a classroom</option>
+            <option>Online</option>
+            <option>Distance learning</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        <button class="b b-light k-press send" type="submit">Send my enquiry</button>
+      </div>
+      <p class="enq-note">Four quick fields. The college calls you back about your course.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="fields" id="services" data-fix="services pages seo">
+  <div class="k-wrap">
+    <div class="sec-head">
+      <h2>What you can study</h2>
+      <p>The college trains in three fields, and you choose how you learn: in a classroom, online or by distance learning.</p>
+    </div>
+    <div class="study">
+      <div class="stage" aria-hidden="true">
+        <figure class="slide is-on" data-f="0">{{pic:brass}}</figure>
+        <figure class="slide" data-f="1">{{pic:shears}}</figure>
+        <figure class="slide" data-f="2">{{pic:board}}</figure>
+      </div>
+      <ul class="rows">
+        <li class="is-on" data-f="0">
+          <h3 class="word">Engineering</h3>
+          <button type="button" class="pick k-press" data-set="field" data-value="Engineering">Ask about engineering</button>
+        </li>
+        <li data-f="1">
+          <h3 class="word">Cosmetology</h3>
+          <button type="button" class="pick k-press" data-set="field" data-value="Cosmetology">Ask about cosmetology</button>
+        </li>
+        <li data-f="2">
+          <h3 class="word">Technology</h3>
+          <button type="button" class="pick k-press" data-set="field" data-value="Technology">Ask about technology</button>
+        </li>
+      </ul>
+    </div>
+    <p class="rows-note">Not sure which field suits you? Call <a href="{{tel}}">{{phone}}</a> and talk it through with the college.</p>
+  </div>
+</section>
+
+<section class="ways k-poster" id="more" data-scrim="left" data-fix="study modes">
+  <div class="k-bg"><div class="k-drift">{{pic:spiral}}</div></div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap ways-in">
+    <h2>Three ways to study</h2>
+    <p class="ways-lead">Learning is built around you, so you can pick the way that suits your work and family.</p>
+    <ul class="modes">
+      <li><h3>In-classroom classes</h3><button type="button" class="pick k-press" data-set="mode" data-value="In a classroom">Study in a classroom</button></li>
+      <li><h3>Online learning</h3><button type="button" class="pick k-press" data-set="mode" data-value="Online">Study online</button></li>
+      <li><h3>Distance learning</h3><button type="button" class="pick k-press" data-set="mode" data-value="Distance learning">Study by distance learning</button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about" data-fix="about team trust">
+  <div class="k-wrap about-in">
+    <div class="about-copy">
+      <h2>Your future is our heartbeat</h2>
+      <div class="about-text">
+        <p>The Excellence College of Engineering, Cosmetology &amp; Technology prides itself on excellence and aims to be the college of choice in Durban.</p>
+        <p>It has produced thousands of graduates who are making strides in leading organisations in South Africa and beyond.</p>
+      </div>
+    </div>
+    <figure class="about-pic k-curtain">{{pic:steel}}</figure>
+  </div>
+</section>
+
+<section class="close" data-fix="cta closing">
+  <div class="k-wrap close-in">
+    <h2>Not sure which course is right for you?</h2>
+    <div class="close-side">
+      <p>Call or email the college and ask about engineering, cosmetology and technology training.</p>
+      <div class="acts">
+        <a class="b b-ink k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-line k-press" href="mailto:{{email}}">Email the college</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours">
+  <div class="k-wrap visit-in">
+    <div class="visit-copy">
+      <h2>Find the college</h2>
+      <p class="visit-lead">The college is on the 6th and 7th floors of the Zumaysha Building on Joe Slovo Street, in the Durban city centre.</p>
+      <dl class="facts">
+        <dt>Address</dt><dd>{{address}}</dd>
+        <dt>Phone</dt><dd><a href="{{tel}}">{{phone}}</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+      </dl>
+      <div class="acts map">
+        <a class="b b-ink k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zumaysha%20Building%2C%2021%20Joe%20Slovo%20Street%2C%20Durban" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="Zumaysha Building, 21 Joe Slovo Street, Durban">Show the map</button>
+      </div>
+    </div>
+    <figure class="visit-pic k-curtain">{{pic:cbd}}</figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="k-wrap foot-in">
+    <p class="foot-name">The Excellence College of Engineering, Cosmetology &amp; Technology</p>
+    <p>{{address}}<br><a href="{{tel}}">{{phone}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+  </div>
+  <div class="k-wrap foot-base">
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="mailto:{{email}}">Email</a>
+  <a href="#enquire" class="dock-main">Enquire</a>
+</nav>

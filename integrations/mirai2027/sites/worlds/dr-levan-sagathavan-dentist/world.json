@@ -1,0 +1,92 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04,
+    "hue": 4
+  },
+  "images": [
+    {
+      "name": "tray",
+      "src": "sites/assets/stock/dr-levan-sagathavan-dentist-instruments.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 900px) 36vw, 100vw",
+      "focus": "62% 60%",
+      "mood": true,
+      "alt": "Polished dental instruments with knurled steel handles laid out on a blue cloth, softly out of focus",
+      "credit": {
+        "what": "Dental instruments on a tray",
+        "by": "Navy Medicine (US Navy)",
+        "licence": "Public domain",
+        "licenceUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Navy",
+        "page": "https://commons.wikimedia.org/wiki/File:200501-N-LW757-4054_(49891138472).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "mirror",
+      "src": "sites/assets/stock/dr-levan-sagathavan-dentist-mirror.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "focus": "30% 62%",
+      "mood": true,
+      "alt": "A steel mouth mirror with a knurled handle lying on a white surface",
+      "credit": {
+        "what": "Mouth mirror",
+        "by": "Missouri Historical Society",
+        "licence": "Public domain",
+        "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Mouth_Mirror_Used_by_Ivan_C._James,_Sr._-_DPLA_-_3de77bf75eddd9603e97a8926241ca92_(page_1).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "durban",
+      "src": "sites/assets/stock/dr-levan-sagathavan-dentist-durban.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "50% 70%",
+      "mood": true,
+      "alt": "Durban's city centre and its tower blocks under a grey sky, seen from a balcony",
+      "credit": {
+        "what": "Durban from the Balcony",
+        "by": "Dennis Sylvester Hurd",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_from_the_Balcony_(Dennis_Sylvester_Hurd)_1.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "shade",
+      "src": "https://cdn.pixabay.com/video/2025/10/05/308137_large.mp4",
+      "start": 0.3,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "flip": true,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "3:4",
+        "width": 640,
+        "x": 0.8,
+        "focus": "50% 40%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "The soft shadow of a palm frond moving in a breeze across a pale wall",
+      "credit": {
+        "what": "Palm frond shadow on a wall (video)",
+        "by": "flutie8211",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-308137/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

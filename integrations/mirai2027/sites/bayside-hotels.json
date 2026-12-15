@@ -1,0 +1,287 @@
+{
+  "slug": "bayside-hotels",
+  "name": "Bayside Hotel Group",
+  "domain": "baysidegroup.co.za",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "Hotel",
+  "brand": {
+    "primary": "#15355e",
+    "logo": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/Bayside-Lodge-Affordable-Hotels-Pinetown-KZN-Logo.png.webp"
+  },
+  "seo": {
+    "title": "Bayside Hotels | Affordable hotels in Durban's CBD",
+    "description": "Seven Bayside hotels and self-catering stays on West, Pine and Russell Streets in Durban's CBD. Double, triple and family rooms. Best Room. Best Rate."
+  },
+  "nav": [
+    [
+      "#services",
+      "Rooms"
+    ],
+    [
+      "#more",
+      "Our city hotels"
+    ],
+    [
+      "#enquire",
+      "Request a room"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Affordable hotel rooms in the heart of Durban",
+    "lede": "Seven Bayside hotels on West, Pine and Russell Streets in the city centre, with double, triple and family rooms, self-catering options and a Wimpy in-house. Best Room. Best Rate.",
+    "image": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/116-booking-01-copy-min-scaled.jpg",
+    "imageAlt": "A double room at Bayside Hotel 116 West Street, Durban",
+    "focus": "50% 55%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "West Street, Pine Street and Russell Street, Durban CBD"
+      },
+      {
+        "icon": "phone",
+        "text": "116 West Street: 031 332 0460"
+      },
+      {
+        "icon": "clock",
+        "text": "Wimpy Bayside open 24 hours"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call 116 West Street",
+    "formTitle": "Request a room",
+    "formLead": "Choose the Bayside hotel you want and your check-in date. The hotel replies with availability and the rate.",
+    "formNote": "Four quick fields. The hotel you choose replies to confirm.",
+    "submit": "Send my room request",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Mobile number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "hotel",
+        "label": "Which hotel?",
+        "type": "select",
+        "options": [
+          "Bayside Hotel 116 West Street",
+          "Bayside Self-Catering 110 West Street",
+          "Bayside Hotel 100/108 West Street (Wimpy)",
+          "Bayside Suites 121 West Street",
+          "Bayside Self-Catering Apartments 127 West Street",
+          "Bayside Hotel 14 Pine Street",
+          "Bayside Lodge 97 Russell Street"
+        ]
+      },
+      {
+        "name": "checkin",
+        "label": "Check-in date",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Rooms for one night or a longer stay",
+    "intro": "Every city Bayside offers standard rooms, and several add self-catering rooms with a kitchenette.",
+    "navLabel": "Rooms",
+    "items": [
+      {
+        "name": "Standard double room",
+        "line": "A 2-sleeper for couples or solo travellers."
+      },
+      {
+        "name": "Standard triple room",
+        "line": "Sleeps three. Ideal for small families or groups."
+      },
+      {
+        "name": "Standard family room",
+        "line": "Space for families or groups of up to four."
+      },
+      {
+        "name": "Self-catering double room",
+        "line": "A 2-sleeper with a kitchenette, made for longer stays."
+      },
+      {
+        "name": "Self-catering triple room",
+        "line": "Sleeps three, with a kitchenette."
+      },
+      {
+        "name": "Self-catering family room",
+        "line": "Sleeps four, with a kitchenette."
+      },
+      {
+        "name": "Group bookings",
+        "line": "Corporate, school and university, sports, tour, religious, government and extended-stay groups."
+      },
+      {
+        "name": "Wimpy Bayside",
+        "line": "Breakfasts, burgers and Tiger Deals in-house on West Street, open 24 hours."
+      }
+    ]
+  },
+  "extra": {
+    "type": "branches",
+    "id": "more",
+    "fix": "branches hotels",
+    "heading": "Seven Bayside hotels in the city centre",
+    "intro": "Each hotel takes its own bookings. Tap a number to call the hotel you want.",
+    "items": [
+      {
+        "name": "Bayside Hotel 116 West Street",
+        "address": "116 Dr Pixley KaSeme (West) Street, Durban, 4001",
+        "phone": "031 332 0460"
+      },
+      {
+        "name": "Bayside Self-Catering 110 West Street",
+        "address": "110 Dr Pixley KaSeme (West) Street, Durban, 4001",
+        "phone": "031 332 0727"
+      },
+      {
+        "name": "Bayside Hotel 100/108 West Street (Wimpy)",
+        "address": "Dr Pixley KaSeme (West) Street, Durban, 4001",
+        "phone": "031 332 0531"
+      },
+      {
+        "name": "Bayside Suites 121 West Street",
+        "address": "121 Dr Pixley KaSeme (West) Street, Durban, 4001",
+        "phone": "031 521 0098"
+      },
+      {
+        "name": "Bayside Self-Catering Apartments 127",
+        "address": "127 Dr Pixley KaSeme (West) Street, Durban",
+        "phone": "031 826 8901"
+      },
+      {
+        "name": "Bayside Hotel 14 Pine Street",
+        "address": "14 Monty Naicker (Pine) Street, Durban, 4001",
+        "phone": "031 332 4715"
+      },
+      {
+        "name": "Bayside Lodge 97 Russell Street",
+        "address": "97 Joseph Nduli (Russell) Street, Durban, 4001",
+        "phone": "031 307 4651"
+      }
+    ]
+  },
+  "about": {
+    "heading": "A KwaZulu-Natal hotel group",
+    "paras": [
+      "Bayside has 10 branches across KZN, including Durban, Pinetown, Pietermaritzburg, Empangeni and Port Shepstone.",
+      "In Durban the hotels are close to the beachfront, the Golden Mile, the ICC, uShaka Marine World and Moses Mabhida Stadium. Every stay comes with the Bayside promise: Best Room, Best Rate."
+    ]
+  },
+  "contact": {
+    "phone": "031 332 0460",
+    "whatsapp": "071 298 1039",
+    "address": "116 Dr Pixley KaSeme (West) Street, Durban, 4001",
+    "mapQuery": "Bayside Hotel, 116 Dr Pixley KaSeme Street, Durban",
+    "email": "116weststreet@baysidehotels.co.za"
+  },
+  "visit": {
+    "heading": "Find us on West Street",
+    "intro": "Bayside Hotel 116 West Street is on Dr Pixley KaSeme Street in the city centre. The other city hotels are listed above with their own numbers."
+  },
+  "closing": {
+    "heading": "Bringing a group?",
+    "text": "Bayside takes group bookings for companies, schools and universities, sports teams, tours, churches and government, including extended stays."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "traveller looking for an affordable room in Durban's CBD",
+    "scoreBefore": 63,
+    "issues": [
+      {
+        "title": "There is no hotel number to tap on the homepage",
+        "pain": "Most budget-hotel bookings start with a quick call or WhatsApp from a phone. A guest who can't find a number on the first page books the next hotel on Google instead.",
+        "now": "The homepage has no tap-to-call, WhatsApp or email link. The only number on it is the Wimpy's, as plain text. The hotel numbers are only on the Contact page and on each hotel's own page.",
+        "evidence": "Homepage: 0 tel: links, 0 mailto: links; only number shown: 'Phone: 031 002 6048' (Wimpy)",
+        "fix": "116 West Street's number is a call button in the header and in the bar at the bottom of every phone screen, with WhatsApp beside it. Every city hotel also has its own call button.",
+        "target": "call"
+      },
+      {
+        "title": "The homepage form can't take a booking",
+        "pain": "A guest who wants a room on a set date has to fill in a form that doesn't ask for one, then wait to be asked. Some give up and book elsewhere.",
+        "now": "The 'Enquire Now' form asks for name, phone, email and a region. It has no date field and doesn't let the guest choose one of the seven Durban hotels. There is no online booking on the site.",
+        "evidence": "Please select a Hotel/Lodge (Required): Durban, Pinetown, Isipingo, PMB, Empangeni, Port Shepstone",
+        "fix": "A four-field room request on the homepage: name, mobile number, which city hotel, and check-in date.",
+        "target": "booking"
+      },
+      {
+        "title": "Hotel links and numbers lead to the wrong place",
+        "pain": "A guest who taps a hotel in the footer lands back on the homepage, and one hotel's listed number can't connect. Each dead end costs a booking.",
+        "now": "Four footer hotel links (14 Monty Naicker Street, 110 West Street Self-Catering, 100 West Street and Bayside Lodge Pinetown) redirect to the homepage. The Contact page gives 14 Pine Street's number as '+27 332 4715', with the 31 missing. One hotel is called '100 West Street', '108' and 'Bayside Hotel Wimpy' in different places.",
+        "evidence": "href=\"/14-monty-naicker-street/\" → 301 to the homepage; <a href=\"tel: +27 332 4715\">",
+        "fix": "One card for each city hotel, with one name, its street address and a tap-to-call number taken from that hotel's own page.",
+        "target": "branches"
+      },
+      {
+        "title": "Typos and leftover shop text",
+        "pain": "Small mistakes make guests wonder whether the rest of the information, such as addresses and rates, is correct.",
+        "now": "The homepage reads '97 Joesph Nduli Street' and '100 Dr.Pixely Kaseme Street'. The search box says 'Start typing to see products you are looking for.', left over from an online-shop template. The footer's 'Privacy Policy' points to '#' and 'Terms and Conditions' is not a link.",
+        "evidence": "<a href=\"#\">Privacy Policy</a> | <a style=\"color: #000000\">Terms and Conditions</a>",
+        "fix": "Hotel names and street names are spelt correctly and consistently, and there is no template text left on the page.",
+        "target": "branches"
+      },
+      {
+        "title": "Google can't tell what the homepage is about",
+        "pain": "People search for 'cheap hotel Durban CBD' or 'hotel West Street Durban'. A vague title and no description make it harder for Bayside to show up and get the click.",
+        "now": "The page title is 'Home | Bayside Hotels', there is no meta description and no main heading. Pinch-zoom is switched off on phones.",
+        "evidence": "<title>Home | Bayside Hotels</title>; no <meta name=\"description\">; no <h1>; user-scalable=no",
+        "fix": "A title and description that name affordable hotels in Durban's CBD, one clear main heading, hotel details Google can read directly, and zoom left on.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "116 Dr Pixley KaSeme (West) Street, Durban, 4001",
+    "contact": {
+      "name": "",
+      "role": "Group management",
+      "salutation": "Dear Bayside Hotels team"
+    },
+    "contactRoute": "No owner, director or manager is named on baysidegroup.co.za (homepage, contact, group bookings, hotel and privacy pages checked 10 Dec 2026). Send to 116weststreet@baysidehotels.co.za or call 031 332 0460 and ask for group management (https://www.baysidegroup.co.za/contact-us/). Web search for a named director was not available in this run, so check LinkedIn before sending.",
+    "headline": "More rooms booked straight from your website, at every city hotel",
+    "subhead": "Bayside has seven well-kept, affordable hotels within reach of Durban's beachfront. Today the homepage has no number to tap and a form that can't take a date, so phone visitors drift to the booking sites.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at baysidegroup.co.za as a traveller looking for an affordable room in the CBD would, on a phone.",
+      "The rooms look good and the prices are right, but the homepage makes it hard to book, and here is what we found."
+    ],
+    "keep": [
+      "Your own room photos, the Best Room, Best Rate promise and the per-hotel contact details on the Contact page are worth keeping."
+    ],
+    "plan": [
+      "A call button and WhatsApp in the header and at the bottom of every phone screen.",
+      "A four-field room request on the homepage: name, mobile, which city hotel and check-in date.",
+      "One card per city hotel, each with one name, its street address and its own tap-to-call number.",
+      "Correct spelling of every hotel and street name, and no template leftovers.",
+      "A search title and description that name affordable hotels in Durban's CBD, with hotel details Google can read."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Room requests go straight to the hotel the guest chose, with the date, instead of a general enquiry without one."
+      }
+    ]
+  }
+}

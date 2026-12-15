@@ -1,0 +1,181 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="board" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a><a href="#about">About us</a><a href="#team">Our team</a><a href="#visit">Contact</a>
+    </nav>
+    <a class="top-call k-press" href="{{tel}}" data-fix="call phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="vh">Call </span>{{phone}}</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster" data-scrim="top" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-settle">{{video:downpour}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 data-enter style="--d:0">Building repairs and maintenance in Durban</h1>
+    <p class="hero-fact" data-enter style="--d:90">A Level&nbsp;1 B&#8209;BBEE building contractor for homes, businesses and insurance claims.</p>
+    <div class="acts" data-enter style="--d:160">
+      <a class="b b-teal k-press" href="{{tel}}" data-fix="call phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call {{phone}}</a>
+      <a class="b b-white k-press" href="#enquire">Request a quote</a>
+    </div>
+    <p class="hero-hours" data-enter style="--d:230">Monday to Friday, 8am to 5pm. Office at 56 Bertha Mkhize Street.</p>
+  </div>
+</section>
+
+<section class="yard" aria-labelledby="yard-h" data-fix="photos">
+  <div class="k-wrap yard-in">
+    <div class="yard-copy">
+      <h2 id="yard-h">Homes, businesses and insurance claims</h2>
+      <p>Lamphivi Con works on domestic and commercial buildings. We combine construction skills with an inside understanding of insurance claims.</p>
+    </div>
+    <figure class="yard-pic" data-enter style="--d:300">
+      {{pic:crew}}
+      <figcaption>Our crew loading the company bakkie.</figcaption>
+    </figure>
+    <dl class="who">
+      <div><dt>Homeowners</dt><dd>Roofs, ceilings, plumbing, electrical work and the repairs a house needs.</dd></div>
+      <div><dt>Businesses</dt><dd>The same eight trades, on commercial buildings.</dd></div>
+      <div><dt>Insurers</dt><dd>Claims repairs, run by a director who handled insurers' accounts every day for five years.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="trades" id="services" data-fix="services pages seo">
+  <div class="k-wrap">
+    <div class="trades-head">
+      <h2>Our services</h2>
+      <p>For domestic and commercial buildings. Pick a trade and a short quote request opens with it filled in.</p>
+    </div>
+    <ul class="sign">
+      <li><button type="button" class="k-press" data-trade="Roofing"><span class="t-name">Roofing</span><span class="t-cue">Quote<span class="vh"> for roofing</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Ceiling and partitioning"><span class="t-name">Ceiling and partitioning</span><span class="t-cue">Quote<span class="vh"> for ceiling and partitioning</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Painting"><span class="t-name">Painting</span><span class="t-cue">Quote<span class="vh"> for painting</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Tiling"><span class="t-name">Tiling</span><span class="t-cue">Quote<span class="vh"> for tiling</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Electrical works"><span class="t-name">Electrical works</span><span class="t-cue">Quote<span class="vh"> for electrical works</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Plumbing"><span class="t-name">Plumbing</span><span class="t-cue">Quote<span class="vh"> for plumbing</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="Carpentry"><span class="t-name">Carpentry</span><span class="t-cue">Quote<span class="vh"> for carpentry</span></span></button></li>
+      <li><button type="button" class="k-press" data-trade="General repairs"><span class="t-name">General repairs</span><span class="t-cue">Quote<span class="vh"> for general repairs</span></span></button></li>
+    </ul>
+    <p class="trades-foot">Not sure which trade it is? <a href="{{tel}}" data-fix="call">Call {{phone}}</a> and describe the job.</p>
+  </div>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+    <div class="sheet-in">
+      <button type="button" class="sheet-x k-press" data-sheet-close><span class="vh">Close the quote request</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <form class="sheet-form" data-preview aria-labelledby="sheet-h">
+        <h3 id="sheet-h">Quote for <span data-sheet-trade>roofing</span></h3>
+        <p class="sheet-lead">Your name, a number to reach you, and the job and address. We reply as soon as we can.</p>
+        <input type="hidden" name="service" value="Roofing">
+        <div class="sheet-row">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        </div>
+        <label>Tell us about the job and the address<textarea name="job" rows="3"></textarea></label>
+        <button class="b b-teal k-press" type="submit">Request my quote</button>
+        <p class="sheet-call">Rather talk now? <a href="{{tel}}">Call {{phone}}</a></p>
+        {{formmsg}}
+      </form>
+    </div>
+  </dialog>
+</section>
+
+<section class="know" id="about" data-fix="about team trust">
+  <div class="k-wrap know-in">
+    <h2>Insurance and construction know&#8209;how under one roof</h2>
+    <div class="know-text">
+      <p>Lamphivi Con was established in 2018 and began operating in late 2019, after seeing a gap for women-led construction companies in the insurance-based industry. Today it is a complete construction services company and a Level&nbsp;1 B&#8209;BBEE contractor.</p>
+      <p>We pride ourselves on quality workmanship, and on our combination of insurance and construction expertise.</p>
+    </div>
+    <div class="director">
+      <figure class="dir-pic">{{pic:achina}}</figure>
+      <div class="dir-copy">
+        <p class="dir-name">Achina Busisiwe Vicente<span>Director</span></p>
+        <p>Achina spent five years as an Executive Director at JBC Roof Cover (Pty) Ltd, handling accounts from insurers such as Standard Bank, Absa, Nedbank and Old Mutual every day.</p>
+        <p>She also helped set up its Roofing Academy, which trains contractors to build and repair roofs to SANS building regulations.</p>
+      </div>
+    </div>
+    <p class="values"><span>Our values</span> Accountability, innovation, integrity, transparency and a customer focused approach.</p>
+  </div>
+</section>
+
+<section class="team" id="team" data-fix="photos gallery">
+  <div class="k-wrap team-in">
+    <div class="team-head">
+      <h2>Our team</h2>
+      <p>Our own people, in Lamphivi Con overalls, with the logo and our number on every back.</p>
+    </div>
+    <figure class="t-backs k-curtain">{{pic:backs}}</figure>
+    <figure class="t-brief k-curtain">{{pic:brief}}</figure>
+    <figure class="t-pair">{{pic:pair}}</figure>
+  </div>
+</section>
+
+<section class="quote k-poster" id="quote" data-scrim="left" aria-labelledby="quote-h" data-fix="cta closing">
+  <div class="k-bg">{{pic:storm}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap quote-in">
+    <div class="quote-copy">
+      <h2 id="quote-h">Insurance claim or building repair?</h2>
+      <p>Tell us what needs fixing. We work for homeowners, businesses and insurers.</p>
+      <p class="quote-call">Rather talk now? <a href="{{tel}}" data-fix="call phone">Call {{phone}}</a></p>
+    </div>
+    <form class="form" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="form-h">
+      <h3 id="form-h">Request a quote</h3>
+      <p class="form-lead">Tell us what needs doing and where. We reply as soon as we can.</p>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Type of work
+        <select name="service">
+          <option>Roofing</option>
+          <option>Ceiling and partitioning</option>
+          <option>Painting</option>
+          <option>Tiling</option>
+          <option>Electrical works</option>
+          <option>Plumbing</option>
+          <option>Carpentry</option>
+          <option>General repairs</option>
+        </select>
+      </label>
+      <label>Tell us about the job and the address<textarea name="job" rows="3"></textarea></label>
+      <button class="b b-teal k-press" type="submit">Request my quote</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours">
+  <div class="k-wrap visit-in">
+    <div class="visit-head">
+      <h2>Contact us</h2>
+      <p>Call, email or send a quote request. We work Monday to Friday, 8am to 5pm.</p>
+      <a class="big-tel" href="{{tel}}" data-fix="call phone"><span class="vh">Call </span>{{phone}}</a>
+    </div>
+    <div class="visit-facts">
+      <dl class="ledger">
+        <div><dt>Office</dt><dd>{{address}}</dd></div>
+        <div><dt>Phone</dt><dd><a href="{{tel}}">{{phone}}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+        <div><dt>Hours</dt><dd>Monday to Friday, 8am to 5pm</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="b b-ink k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=56%20Bertha%20Mkhize%20Street%2C%20Durban%204001" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="56 Bertha Mkhize Street, Durban 4001">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="k-wrap foot-in">
+    <p><strong>{{name}}</strong><br>Building contractors and maintenance services<br>{{address}}</p>
+    <p><a href="{{tel}}">{{phone}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+  </div>
+  <div class="k-wrap foot-credits">{{credits}}</div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="mailto:{{email}}">Email</a>
+  <a href="#enquire" class="dock-quote">Quote</a>
+</nav>

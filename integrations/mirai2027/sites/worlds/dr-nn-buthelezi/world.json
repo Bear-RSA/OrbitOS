@@ -1,0 +1,82 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 0.96,
+  "contrast": 1.03
+ },
+ "images": [
+  {
+   "name": "review",
+   "src": "https://drnnbuthelezi.co.za/wp-content/uploads/2022/03/photo_2022-03-08_21-59-05.jpg",
+   "crop": {
+    "bottom": 0.12
+   },
+   "sizes": "(min-width: 960px) 30vw, 100vw",
+   "alt": "A clinician at the practice reviewing endoscopy images on a laptop",
+   "source": "client site drnnbuthelezi.co.za"
+  },
+  {
+   "name": "tower",
+   "src": "https://drnnbuthelezi.co.za/wp-content/uploads/2022/03/photo_2022-03-08_17-34-28.jpg",
+   "sizes": "(min-width: 960px) 26vw, 100vw",
+   "alt": "A staff member in a gown and gloves at the endoscopy tower in the practice",
+   "source": "client site drnnbuthelezi.co.za"
+  },
+  {
+   "name": "reception",
+   "src": "https://drnnbuthelezi.co.za/wp-content/uploads/2022/02/photo_2022-02-20_20-33-06.jpg",
+   "sizes": "(min-width: 960px) 34vw, 100vw",
+   "alt": "Reception at the practice, filing patient folders",
+   "source": "client site drnnbuthelezi.co.za"
+  },
+  {
+   "name": "rising",
+   "src": "sites/assets/stock/dr-nn-buthelezi-rising.jpg",
+   "max": 2400,
+   "sizes": "100vw",
+   "mood": true,
+   "alt": "The towers of Durban's city centre against the sunrise, mirrored in the bay",
+   "credit": {
+    "what": "Durban Rising",
+    "by": "Chris Bloom",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Durban_Rising_(3740464392).jpg",
+    "via": "Wikimedia Commons"
+   }
+  }
+ ],
+ "videos": [
+  {
+   "name": "firstlight",
+   "src": "https://cdn.pixabay.com/video/2022/04/19/114447-701051190_large.mp4",
+   "start": 2,
+   "duration": 9,
+   "fade": 1,
+   "width": 1600,
+   "fps": 25,
+   "crf": 30,
+   "crfM": 30,
+   "flip": true,
+   "focus": "50% 40%",
+   "mobile": {
+    "aspect": "9:16",
+    "width": 640,
+    "x": 0.5,
+    "focus": "50% 40%"
+   },
+   "priority": true,
+   "sizes": "100vw",
+   "mood": true,
+   "alt": "A calm sea at first light under a pink and gold sky",
+   "credit": {
+    "what": "Sunrise over the sea (video)",
+    "by": "j7126",
+    "licence": "Pixabay Content License",
+    "licenceUrl": "https://pixabay.com/service/license-summary/",
+    "page": "https://pixabay.com/videos/id-114447/",
+    "via": "Pixabay"
+   }
+  }
+ ]
+}

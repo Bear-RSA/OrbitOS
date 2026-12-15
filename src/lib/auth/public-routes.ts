@@ -40,8 +40,12 @@ export const PUBLIC_ROUTES = new Set([
  * arriving at the same URL is recognised by their session on the page
  * and sent into the app. Only the room-id shape is public — `/call/proof`
  * and anything else under it still needs a session.
+ *
+ * `/s/<lead id>` is a concept website the MiraiStack sales desk made for a
+ * prospect, sent to them as a link. They have no account; the route serves
+ * only leads the desk generated a site for (`app/s/[id]/route`).
  */
-export const PUBLIC_PREFIXES = [/^\/rsvp\//, /^\/call\/r_[0-9a-f]{24}$/];
+export const PUBLIC_PREFIXES = [/^\/rsvp\//, /^\/call\/r_[0-9a-f]{24}$/, /^\/s\/[\w-]{1,80}$/];
 
 /** True for any path the route gate lets through without a session. */
 export function isPublicPath(pathname: string): boolean {

@@ -1,0 +1,42 @@
+{
+  "_comment": "Swaadisht Foods Royale. Design brief from Sept 2026 sector research. Swaadisht = \"delicious\" in Hindi. Group is Halaal except the Umhlanga Royale store, which is licensed — worth stating clearly on the site. Current page is 23.9 MB.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Swaadisht Foods Royale",
+    "location": "Umhlanga",
+    "sector": "Restaurant — Indian",
+    "contactRoute": "No owner named publicly — group has stores across KZN and Randburg. Ask for the Umhlanga Royale manager."
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Outfit',-apple-system,'Segoe UI',Roboto,sans-serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 700,
+    "headingTracking": "-.02em",
+    "radius": "16px"
+  },
+  "headline": "Durban Indian cooking in Umhlanga.",
+  "subhead": "Curries, biryani and tandoor from the Swaadisht kitchen. See the menu, order ahead or book a table.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "Curries"
+    },
+    {
+      "name": "Biryani"
+    },
+    {
+      "name": "Tandoor"
+    },
+    {
+      "name": "Chinese"
+    },
+    {
+      "name": "Takeaways"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

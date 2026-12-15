@@ -1,0 +1,170 @@
+{
+  "slug": "namisile-cleaning",
+  "name": "Namisile Cleaning and Truck Washing",
+  "domain": "namisilecleaning.co.za",
+  "date": "10 December 2026",
+  "family": "trade",
+  "schemaType": "LocalBusiness",
+  "brand": {
+    "primary": "#0f77ba",
+    "logo": "https://namisilecleaning.co.za/wp-content/uploads/2023/03/ezgif-3-09e03e65a0.webp"
+  },
+  "seo": {
+    "title": "Namisile Cleaning | Commercial cleaning and truck washing",
+    "description": "Commercial, health care and industrial cleaning, truck and bus fleet washing and waterless auto care across KwaZulu-Natal since 2006. Level 1 B-BBEE."
+  },
+  "nav": [
+    ["#services", "Services"],
+    ["#more", "Clients"],
+    ["#about", "About us"],
+    ["#enquire", "Request a quote"]
+  ],
+  "hero": {
+    "headline": "Commercial cleaning and truck fleet washing across KwaZulu-Natal, since 2006",
+    "lede": "Offices, hospitals, hospitality venues and industrial sites, cleaned by trained staff using SABS-approved equipment and chemicals. We also pressure-wash truck and bus fleets in your own yard, and offer waterless auto care.",
+    "image": "https://namisilecleaning.co.za/wp-content/uploads/2023/03/20180406_101516.jpg",
+    "imageAlt": "A Namisile cleaner washing the side of a truck trailer in a wash bay",
+    "focus": "45% 50%",
+    "facts": [
+      { "icon": "pin", "text": "Arnleigh Court, 186 Victoria Embankment, Durban" },
+      { "icon": "phone", "text": "076 127 9358" },
+      { "icon": "mail", "text": "info@namisilecleaning.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 076 127 9358",
+    "formTitle": "Request a quote",
+    "formLead": "Tell us what needs cleaning or washing, and where. We come back to you with a quote.",
+    "formNote": "We reply by phone or email.",
+    "submit": "Request my quote",
+    "dock": "Quote",
+    "fields": [
+      { "name": "name", "label": "Your name and company", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "What do you need?", "type": "select", "options": ["Office and commercial cleaning", "Health care cleaning", "Hospitality or industrial cleaning", "After-event clean-up", "Truck or bus fleet washing", "Waterless auto care"] },
+      { "name": "site", "label": "Tell us about the site or fleet", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "What we clean",
+    "intro": "Customised cleaning for companies, with a dedicated, hands-on project manager on every contract.",
+    "navLabel": "Services",
+    "items": [
+      { "name": "Offices and commercial buildings", "line": "Offices and bathrooms, floors, ceilings, carpets, parking areas and high-level cleaning." },
+      { "name": "Health care", "line": "Ward, deep and theatre cleaning, sterilisation, infection control and canteens." },
+      { "name": "Hospitality and industrial", "line": "General and industrial cleaning, mechanised and underground areas, change rooms, hostels, dining halls and kitchens." },
+      { "name": "After-event clean-ups", "line": "We clean the venue after your event and leave it in pristine condition." },
+      { "name": "Heavy vehicle fleet washing", "line": "Pressure washing for truck and bus fleets. No wash bay? We do the job in your yard." },
+      { "name": "Waterless auto care", "line": "Mobile wash units clean vehicles anywhere, even on a showroom floor, and cut water use by up to 70%." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "clients",
+    "heading": "Clients we have worked with",
+    "intro": "From national logistics companies to provincial and municipal government.",
+    "items": ["Transnet", "eThekwini Municipality", "KwaZulu-Natal Department of Health", "Bidvest Panalpina Logistics", "Bolloré Logistics", "Independent Development Trust"]
+  },
+  "about": {
+    "heading": "Founded by Namisile Gumede in 2006",
+    "paras": [
+      "In 2006 Namisile Gumede set out to make an impact in her home town: to give purpose to the people she employed, and quality service to the people who worked with her. Namisile Cleaning and Truck Washing was registered in January 2006.",
+      "Our headquarters are in KwaZulu-Natal and we work nationwide. We are a Level 1 B-BBEE contributor with 135% procurement recognition, and 100% black female-owned. We follow the Occupational Health and Safety Act 85 of 1993, and we offer a guarantee on all our services."
+    ],
+    "people": [
+      { "name": "Namisile Gumede", "role": "Founder. Public sector and health care" },
+      { "name": "Nosipho Gumede", "role": "Director. Commercial and industry" },
+      { "name": "Nkululeko Gumede", "role": "Director. Auto care" }
+    ]
+  },
+  "contact": {
+    "phone": "076 127 9358",
+    "email": "info@namisilecleaning.co.za",
+    "address": "1415 Arnleigh Court, 186 Victoria Embankment (Margaret Mncadi Avenue), Durban, 4001",
+    "mapQuery": "Arnleigh Court, 186 Margaret Mncadi Avenue, Durban"
+  },
+  "visit": {
+    "heading": "Find us",
+    "intro": "Our office is in Arnleigh Court, 186 Victoria Embankment, now called Margaret Mncadi Avenue."
+  },
+  "closing": {
+    "heading": "Need a cleaning contractor you can rely on?",
+    "text": "Tell us about your offices, wards, site or fleet, and we will put together a quote."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "facilities manager looking for a cleaning contractor",
+    "scoreBefore": 50,
+    "issues": [
+      {
+        "title": "The 'Ready to book' buttons don't do anything",
+        "pain": "The visitor who is ready to buy taps 'Request a quote' and nothing happens. Some will try the menu; many will simply go to the next contractor.",
+        "now": "Near the bottom of the homepage, 'Ready to book our service?' shows Call, Email and Request a quote, each with an icon. None of the three is a link.",
+        "evidence": "<p class=\"elementor-icon-box-description\"> Request a quote</p> (no <a> around Call, Email or Request a quote)",
+        "fix": "'Request a quote' opens a four-field quote form on the page. Call and Email are real buttons, and a call-and-quote bar stays on every phone screen.",
+        "target": "form"
+      },
+      {
+        "title": "A COVID-19 notice still leads the homepage",
+        "pain": "Procurement teams judge a contractor partly on how current it looks. A 2020 notice and a 2022 footer suggest a business that has gone quiet.",
+        "now": "The homepage carries a 'COVID-19 update' about PPE and daily temperature checks. The footer reads '© Copyright 2022', and the homepage still says 'over 17 years' experience' for a company founded in 2006.",
+        "evidence": "COVID-19 update ... Daily body temperature checks; © Copyright 2022 ; Namisile Cleaning",
+        "fix": "The homepage talks about what you do today: your services, your clients and the people behind the business.",
+        "target": "services"
+      },
+      {
+        "title": "The first screen doesn't say what you do",
+        "pain": "A visitor sees a stock photo of an empty office and 'Get Started'. Google gets no description and no main heading to work with.",
+        "now": "The first screen shows the company name over a stock office photo with a 'Get Started' button. The homepage has no main heading (<h1>) and no meta description.",
+        "evidence": "no <h1>; no <meta name=\"description\">; first screen: 'Namisile Cleaning and Truck Washing · Get Started'",
+        "fix": "A headline that names commercial cleaning and fleet washing in KwaZulu-Natal since 2006, beside your own photo of a truck being washed.",
+        "target": "headline"
+      },
+      {
+        "title": "Your client list is a picture Google can't read",
+        "pain": "Transnet and eThekwini Municipality are strong proof for a buyer, but they sit on a separate page as one image, so search engines and many visitors never see them.",
+        "now": "The Clients page shows 'who we are working with' and one image of six logos, with no text and an empty alt attribute.",
+        "evidence": "<img ... alt=\"\" data-src=\".../2023/03/Our_Client_logos.jpg\">",
+        "fix": "Your clients are listed as text on the homepage, right after your services.",
+        "target": "clients"
+      },
+      {
+        "title": "Typos and two different postal codes",
+        "pain": "Small slips in the copy and address undermine a company that sells attention to detail.",
+        "now": "'Professional servicesfrom a company', 'provided by the government.We are accepting', and a footer reading 'DurbanKZN | South Africa | 4000' while the address block says '4001'.",
+        "evidence": "servicesfrom; government.We; 186 Victoria Embankment | DurbanKZN | South Africa | 4000",
+        "fix": "Clean copy throughout, and the address written once, correctly, with directions.",
+        "target": "contact"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1415 Arnleigh Court, 186 Victoria Embankment (Margaret Mncadi Avenue), Durban, 4001",
+    "contact": { "name": "Namisile Gumede", "role": "Founder", "salutation": "Dear Ms Gumede" },
+    "contactRoute": "info@namisilecleaning.co.za or 076 127 9358. Namisile Gumede is named as Founder (with Nosipho and Nkululeko Gumede as Directors) on https://namisilecleaning.co.za/about/",
+    "headline": "More quote requests from facilities and fleet managers",
+    "subhead": "Namisile Cleaning has been trading since 2006 and has worked for clients such as Transnet and eThekwini Municipality. Its website still leads with a COVID-19 notice, and its 'Request a quote' button doesn't work.",
+    "opening": [
+      "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at namisilecleaning.co.za as a facilities manager looking for a cleaning contractor would, on a phone.",
+      "We found five things that stop a ready buyer from asking for a quote, and we have fixed each one in a concept you can click through."
+    ],
+    "keep": ["Your logo and blue, your service lists, your team photos and the Meet the Team section are worth keeping."],
+    "plan": [
+      "A first screen that says what you do, where and since when, beside your own truck-washing photo.",
+      "A working quote form, with the service chosen from a list, plus call and email buttons that really work.",
+      "Your six services written out clearly, with the COVID-era notice gone.",
+      "Your clients listed on the homepage as text that buyers and Google can read.",
+      "Your founder and directors named in an About section, and one correct address with directions."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Quote requests arrive with the service, the site details and a phone number, ready to price." }
+    ]
+  }
+}

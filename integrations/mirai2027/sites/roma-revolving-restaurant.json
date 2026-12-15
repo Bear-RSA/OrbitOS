@@ -1,0 +1,194 @@
+{
+  "slug": "roma-revolving-restaurant",
+  "name": "Roma Revolving Restaurant",
+  "domain": "roma.co.za",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "Restaurant",
+  "brand": {
+    "primary": "#f44336",
+    "logo": "https://www.roma.co.za/wp-content/uploads/2016/08/retina-ready-mobile-logo.png"
+  },
+  "seo": {
+    "title": "Roma Revolving Restaurant | Italian dining with 360° views of Durban",
+    "description": "Italian cuisine, great wine and 360° views from the 32nd level of John Ross House, Durban. The only revolving restaurant in the Southern Hemisphere, open since 1973."
+  },
+  "nav": [
+    [
+      "#about",
+      "Our story"
+    ],
+    [
+      "#more",
+      "The view"
+    ],
+    [
+      "#enquire",
+      "Book a table"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Dinner on the 32nd floor, with all of Durban turning past your table",
+    "lede": "Italian cuisine, great wine and a full 360° view of the city, the harbour and the sea. The only revolving restaurant in the Southern Hemisphere, serving Durban since February 1973.",
+    "image": "https://www.roma.co.za/wp-content/uploads/2016/07/skyscape3.jpg",
+    "crop": {
+      "top": 0.27
+    },
+    "imageAlt": "Durban city centre at dusk, seen from Roma on the 32nd level of John Ross House",
+    "focus": "60% 50%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "32nd level, John Ross House, Margaret Mncadi Avenue"
+      },
+      {
+        "icon": "phone",
+        "text": "Bookings: 031 337 6707"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Book a table",
+    "primaryHref": "#enquire",
+    "secondary": "Call to book",
+    "formTitle": "Book a table",
+    "formLead": "Choose a date and how many of you are coming. We confirm every booking by phone or email.",
+    "formNote": "We confirm by phone or email, usually the same day.",
+    "submit": "Request my booking",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "Number of guests",
+        "type": "select",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "More than 8"
+        ]
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos view",
+    "heading": "The view changes while you eat",
+    "intro": "The window and the floor turn together, so over one evening you see the harbour, the city and the sea from your own table.",
+    "items": [
+      {
+        "src": "https://www.roma.co.za/wp-content/uploads/2016/07/skyscape2.jpg",
+        "crop": {
+          "top": 0.27
+        },
+        "alt": "Durban city centre at sunset from the 32nd level"
+      },
+      {
+        "src": "https://www.roma.co.za/wp-content/uploads/2016/07/skyscape1.jpg",
+        "crop": {
+          "top": 0.27
+        },
+        "alt": "Durban skyline in the late afternoon"
+      },
+      {
+        "src": "https://www.roma.co.za/wp-content/uploads/2016/07/harbour.jpg",
+        "alt": "Durban harbour and the bay",
+        "crop": {
+          "top": 0.22
+        }
+      }
+    ]
+  },
+  "about": {
+    "heading": "Open since February 1973",
+    "paras": [
+      "Roma was born from a concept pioneered by Bartholomeo Ribero, Turi and Gino Leopardi, and officially opened in February 1973.",
+      "It is the only genuine revolving restaurant in the Southern Hemisphere and the third of its kind in the world: both the window and the floor area revolve. Today Roma is owned by the Reelin Group and managed by the Leopardi brothers."
+    ]
+  },
+  "contact": {
+    "phone": "031 337 6707",
+    "email": "info@roma.co.za",
+    "address": "32nd level, John Ross House, Margaret Mncadi Avenue, Durban",
+    "mapQuery": "Roma Revolving Restaurant, John Ross House, Durban"
+  },
+  "visit": {
+    "heading": "Find us",
+    "intro": "Take the lift in John Ross House to the 32nd level."
+  },
+  "closing": {
+    "heading": "Celebrating something?",
+    "text": "Birthdays, anniversaries and functions are what Roma does best. Call us and we will plan the evening with you."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "diner planning a special evening",
+    "scoreBefore": 47,
+    "issues": [
+      {
+        "title": "The booking number is part of a picture",
+        "pain": "Diners on a phone cannot tap to call. They have to remember or retype the number, and some will book somewhere easier instead.",
+        "now": "The header shows 'CALL 031 337 6707' as an image. There is no tap-to-call link anywhere in the page code.",
+        "evidence": "telLinks: 0; phone number rendered inside header image",
+        "fix": "The number is real text and a tap-to-call button in the header, in the first screen and in a bar that stays at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "There is no booking form",
+        "pain": "People planning an anniversary or a birthday want to pick a date and party size and know it went through. An open email is slower and less certain.",
+        "now": "'BOOKINGS ENQUIRY' opens an email to info@roma.co.za. There is no form on the page.",
+        "evidence": "<a href=\"mailto:info@roma.co.za\">BOOKINGS ENQUIRY</a>",
+        "fix": "A four-field booking request: name, phone, date and number of guests. It reaches Roma's inbox and the diner gets a confirmation.",
+        "target": "booking"
+      },
+      {
+        "title": "The homepage has no title",
+        "pain": "Google has to guess what to show in search results and the browser tab is blank, so searches for a special-occasion restaurant in Durban are easy to lose.",
+        "now": "The page has no <title> tag and no meta description.",
+        "evidence": "<title> missing; <meta name=\"description\"> missing",
+        "fix": "A clear title and description naming Italian dining, the 360° view and Durban, plus restaurant details Google can read directly.",
+        "target": "title"
+      },
+      {
+        "title": "The site looks like it is from 2016",
+        "pain": "Diners choose special-occasion restaurants on atmosphere. A dated, boxed-in layout undersells the view.",
+        "now": "The footer reads 'Copyright 2016'. The page sits in a narrow box on a wood-texture background, and the photos have text burned into them.",
+        "evidence": "Copyright 2016 Roma Revolving Restaurant",
+        "fix": "The view leads the page at full width, using Roma's own photos with the burned-in text cropped away, in Roma's own logo and red.",
+        "target": "photos"
+      }
+    ]
+  }
+}

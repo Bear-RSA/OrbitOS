@@ -1,0 +1,175 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "embroidery",
+      "src": "https://www.saito.co.za/images/thumbs/0154584_saito-single-head-15-needle-embroidery-machine.jpeg",
+      "max": 1440,
+      "crop": {
+        "left": 0.1,
+        "right": 0.1,
+        "top": 0.035,
+        "bottom": 0.055
+      },
+      "sizes": "(min-width: 960px) 34vw, 80vw",
+      "grade": false,
+      "alt": "The Saito single-head 15-needle embroidery machine on its stand, with a red cap in the hoop",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "domestic",
+      "src": "https://www.saito.co.za/images/thumbs/0004224_saito-32-pattern-machine-sa1832.jpeg",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02,
+        "top": 0.06,
+        "bottom": 0.14
+      },
+      "sizes": "(min-width: 960px) 300px, 70vw",
+      "grade": false,
+      "alt": "The white Saito SA1832 32-pattern domestic sewing machine",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "industrial",
+      "src": "https://www.saito.co.za/images/thumbs/0004242_saito-straight-stitch-550w-es.jpeg",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02,
+        "top": 0.1,
+        "bottom": 0.14
+      },
+      "sizes": "(min-width: 960px) 300px, 70vw",
+      "grade": false,
+      "alt": "A Saito straight stitch industrial sewing machine head",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "needles",
+      "src": "https://www.saito.co.za/images/thumbs/0004787_schmetz-domestic-needles.jpeg",
+      "crop": {
+        "left": 0.08,
+        "right": 0.08,
+        "top": 0.14,
+        "bottom": 0.14
+      },
+      "sizes": "(min-width: 960px) 180px, 40vw",
+      "grade": false,
+      "alt": "Packs of Schmetz domestic sewing machine needles",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "oil",
+      "src": "https://www.saito.co.za/images/thumbs/0004785_saito-oils.jpeg",
+      "crop": {
+        "left": 0.02,
+        "right": 0.5,
+        "top": 0.02,
+        "bottom": 0.08
+      },
+      "sizes": "(min-width: 960px) 120px, 30vw",
+      "grade": false,
+      "alt": "A bottle of Saito all purpose sewing machine oil",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "form",
+      "src": "https://www.saito.co.za/images/thumbs/0007323.jpeg",
+      "crop": {
+        "left": 0.24,
+        "right": 0.18,
+        "top": 0.02,
+        "bottom": 0
+      },
+      "sizes": "(min-width: 960px) 140px, 34vw",
+      "grade": false,
+      "alt": "A red adjustable dress form on a red stand",
+      "source": "client site saito.co.za"
+    },
+    {
+      "name": "bobbin",
+      "src": "sites/assets/stock/saito-sewing-machines-bobbin.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 1440px) 1360px, 100vw",
+      "focus": "50% 50%",
+      "mood": true,
+      "alt": "A worn bobbin case beside a metal bobbin wound with white thread, on a wooden bench",
+      "credit": {
+        "what": "Bobbin case and bobbin",
+        "by": "Anna Frodesiak",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Hua_Nan_sewing_machine_-_06.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "showroom",
+      "src": "https://saito.co.za/videos/banner.png",
+      "max": 1440,
+      "crop": {
+        "left": 0.04,
+        "right": 0,
+        "top": 0.06,
+        "bottom": 0
+      },
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "A Saito technician in a red shirt at an embroidery machine in the showroom, with industrial machines and Saito cartons behind him",
+      "source": "client site saito.co.za (video poster)"
+    },
+    {
+      "name": "spool",
+      "src": "sites/assets/stock/saito-sewing-machines-spool.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "22% 100%",
+      "mood": true,
+      "alt": "A spool of red thread on a pale surface, with a loose end of thread",
+      "credit": {
+        "what": "Spool of red thread",
+        "by": "photos-public-domain.com",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Spool_of_red_thread.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "stitch",
+      "src": "https://cdn.pixabay.com/video/2021/04/09/70508-535363042_large.mp4",
+      "start": 0.3,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "focus": "50% 30%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.5,
+        "focus": "50% 30%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Close-up of a sewing machine needle stitching through gold brocade beside the presser foot",
+      "credit": {
+        "what": "Sewing machine stitching (video)",
+        "by": "olenailinska",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-70508/",
+        "via": "Pixabay"
+      },
+      "fps": 25,
+      "crf": 32,
+      "crfM": 33,
+      "flip": true
+    }
+  ]
+}

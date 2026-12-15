@@ -1,0 +1,101 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "storm",
+      "src": "sites/assets/stock/lamphivi-con-durban-rain.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Rain clouds gathering over Durban's city centre, with rooftops in the foreground",
+      "credit": {
+        "what": "Durban from the balcony",
+        "by": "Dennis Sylvester Hurd",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_from_the_Balcony_(Dennis_Sylvester_Hurd)_1.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "crew",
+      "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884247-IMG_20210116_092744-web.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "crop": {
+        "top": 0.3,
+        "bottom": 0.06
+      },
+      "alt": "The Lamphivi Con team in branded overalls loading a ladder onto the company bakkie",
+      "source": "client site lamphivico.co.za"
+    },
+    {
+      "name": "backs",
+      "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884248-IMG_20210121_215556-web.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "crop": {
+        "top": 0.2
+      },
+      "alt": "Six Lamphivi Con workers seen from behind, the company logo and phone number printed on every overall",
+      "source": "client site lamphivico.co.za"
+    },
+    {
+      "name": "brief",
+      "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884249-IMG_20210121_215715-web.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "The Lamphivi Con team gathered round for a briefing",
+      "source": "client site lamphivico.co.za"
+    },
+    {
+      "name": "pair",
+      "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884246-IMG_20210116_092614-web.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "focus": "40% 80%",
+      "alt": "Two Lamphivi Con team members in white company shirts in front of the company bakkie",
+      "source": "client site lamphivico.co.za"
+    },
+    {
+      "name": "achina",
+      "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1610037112-achina.jpg",
+      "sizes": "240px",
+      "alt": "Achina Busisiwe Vicente, director of Lamphivi Con",
+      "source": "client site lamphivico.co.za"
+    }
+  ],
+  "videos": [
+    {
+      "name": "downpour",
+      "src": "https://cdn.pixabay.com/video/2023/02/24/152007-802067181_large.mp4",
+      "start": 1,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "flip": true,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.64,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "fps": 24,
+      "crf": 32,
+      "crfM": 33,
+      "alt": "Heavy rain pouring off the edge of a corrugated iron roof at dusk, the gutter overflowing",
+      "credit": {
+        "what": "Rain pouring off a corrugated roof (video)",
+        "by": "Sayakulov",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-152007/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

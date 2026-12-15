@@ -1,0 +1,41 @@
+{
+  "_comment": "Signature Umhlanga. Design brief from Sept 2026 sector research. Signature Restaurant Group, founded 2009 in Morningside, Sandton; Umhlanga opened 2023. Founders Desmond and Bilala Mabuza.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Signature Umhlanga",
+    "location": "Umhlanga",
+    "sector": "Restaurant — fine dining",
+    "contactName": "Desmond Mabuza",
+    "contactRole": "Founder & Proprietor, Signature Restaurant Group",
+    "contactRoute": "Group founder — verify the Umhlanga branch decision-maker before sending"
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Cormorant Garamond',Garamond,Georgia,serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "0em",
+    "radius": "0px"
+  },
+  "headline": "Fine dining at Oceans Mall, Umhlanga.",
+  "subhead": "The Signature Restaurant Group’s Umhlanga room. See the menu, check availability and reserve a table in under a minute.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "À la carte"
+    },
+    {
+      "name": "Private dining"
+    },
+    {
+      "name": "Wine list"
+    },
+    {
+      "name": "Lunch service"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

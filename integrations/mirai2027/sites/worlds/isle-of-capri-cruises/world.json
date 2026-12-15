@@ -1,0 +1,133 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "tail",
+      "src": "https://isleofcapri.co.za/assets/images/wdw-3872x2592.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A humpback whale's tail lifting out of the sea off Durban",
+      "source": "client site isleofcapri.co.za"
+    },
+    {
+      "name": "breach",
+      "src": "https://isleofcapri.co.za/assets/images/img-22541-2005x1325.jpeg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "alt": "A humpback whale breaching off Durban",
+      "source": "client site isleofcapri.co.za"
+    },
+    {
+      "name": "bafana",
+      "src": "https://isleofcapri.co.za/assets/images/bafana-web-2025-837x628.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "Bafana, an Isle of Capri boat with a yellow canopy, crossing Durban harbour with the city behind",
+      "source": "client site"
+    },
+    {
+      "name": "bafanasea",
+      "src": "https://isleofcapri.co.za/assets/images/bafana-web-20251-837x628.jpeg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "Bafana with a full load of passengers in life jackets, out at sea",
+      "source": "client site"
+    },
+    {
+      "name": "apbsea",
+      "src": "https://isleofcapri.co.za/assets/images/apb-7-837x1116.jpeg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "African Princess B under an orange canopy, out on the open sea",
+      "source": "client site"
+    },
+    {
+      "name": "apb",
+      "src": "https://isleofcapri.co.za/assets/images/apb-15-837x628.jpeg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "African Princess B in Durban harbour, with the port cranes behind",
+      "source": "client site"
+    },
+    {
+      "name": "daboss",
+      "src": "https://isleofcapri.co.za/assets/images/daboss-2-837x558.jpeg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "Da Boss, the Isle of Capri catamaran, with guests on both decks",
+      "source": "client site"
+    },
+    {
+      "name": "wharf",
+      "src": "https://isleofcapri.co.za/assets/images/aqb-3-696x1237.jpeg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "An Isle of Capri boat with passengers at the wharf, Durban's buildings behind",
+      "source": "client site"
+    },
+    {
+      "name": "beach",
+      "src": "sites/assets/stock/addington-beach.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "alt": "Durban's beachfront hotels seen from the sea, with waves in front",
+      "credit": {
+        "what": "Addington Beach, Durban",
+        "by": "South African Tourism",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Addington_Beach,_Durban,_KwaZulu-Natal,_South_Africa_(19892672743).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "harbour",
+      "src": "sites/assets/stock/durban-harbour-view.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "60% 50%",
+      "mood": true,
+      "alt": "Calm water in Durban harbour in the morning, with the city's buildings along the edge",
+      "credit": {
+        "what": "Durban harbour view",
+        "by": "RishHans",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Harbour_View.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "whales",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/fe/032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm",
+      "start": 1,
+      "duration": 8,
+      "fade": 1.2,
+      "width": 1280,
+      "fps": 25,
+      "crf": 37,
+      "crfM": 36,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 480,
+        "x": 0.45,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "A humpback whale lifting its tail out of a grey-green sea and slapping it down, in slow motion",
+      "credit": {
+        "what": "Humpback whale lobtailing in slow motion (video)",
+        "by": "Giles Laurent",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:032_Humpback_whale_lobtailing_in_slow_motion_Video_by_Giles_Laurent.webm",
+        "via": "Wikimedia Commons"
+      },
+      "flip": true
+    }
+  ]
+}

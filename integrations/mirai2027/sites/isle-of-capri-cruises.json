@@ -1,0 +1,271 @@
+{
+  "slug": "isle-of-capri-cruises",
+  "name": "Isle of Capri Cruises",
+  "domain": "isleofcapri.co.za",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "TouristAttraction",
+  "brand": {
+    "primary": "#2299f5",
+    "logo": "https://isleofcapri.co.za/assets/images/index-meta.jpg"
+  },
+  "seo": {
+    "title": "Isle of Capri Cruises | Boat and whale cruises, Durban",
+    "description": "Daily harbour and sea cruises from Wilson's Wharf, Durban, permit-holder whale watching from May to October, and private charters on Da Boss."
+  },
+  "nav": [
+    [
+      "#services",
+      "Cruises and prices"
+    ],
+    [
+      "#more",
+      "Photos"
+    ],
+    [
+      "#enquire",
+      "Book a cruise"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Harbour, sea and whale watching cruises in Durban",
+    "lede": "Harbour cruises run daily from 10 am to 4 pm, with sea cruises at 12:30 and 14:00. From May to October we take you out to see the humpback whales, as a whale and dolphin watching permit holder.",
+    "image": "https://isleofcapri.co.za/assets/images/bafana-web-2025-837x628.jpg",
+    "imageAlt": "An Isle of Capri cruise boat crossing Durban harbour with the city skyline behind it",
+    "layout": "split",
+    "focus": "50% 60%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Wilson's Wharf, 14 Boatman's Road, Durban"
+      },
+      {
+        "icon": "clock",
+        "text": "Cruises daily, 10 am to 4 pm"
+      },
+      {
+        "icon": "phone",
+        "text": "Bookings: 031 305 3099"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Book a cruise",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 305 3099",
+    "formTitle": "Book a cruise",
+    "formLead": "Choose the cruise and the day. We confirm the sailing time and the number of seats with you by phone or WhatsApp.",
+    "formNote": "We confirm every booking by phone or WhatsApp before you pay.",
+    "submit": "Request my booking",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "cruise",
+        "label": "Which cruise?",
+        "type": "select",
+        "options": [
+          "Harbour cruise",
+          "Sea cruise",
+          "Whale watching (May to October)",
+          "Sea safari (January to May)",
+          "Private charter on Da Boss",
+          "Private charter on a small boat",
+          "School booking"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Cruises and prices",
+    "intro": "Prices are per person unless stated. Call us for group bookings.",
+    "navLabel": "Cruises",
+    "items": [
+      {
+        "name": "Harbour cruise, R120",
+        "line": "A guided or music cruise around the port. Daily from 10 am to 4 pm, minimum 6 people."
+      },
+      {
+        "name": "Sea cruise, R200",
+        "line": "Durban's beachfront from the water, at 12:30 and 14:00. African Princess B on weekdays, Da Boss at weekends. Minimum 6 people."
+      },
+      {
+        "name": "Whale watching, R1650",
+        "line": "May to October, minimum 2 people. Trips only sail when waves are under 1.5 metres."
+      },
+      {
+        "name": "Sea safari, R550",
+        "line": "January to May only, on 12-seater boats. Minimum 4 people."
+      },
+      {
+        "name": "Da Boss private charter, from R7000",
+        "line": "Our catamaran for birthdays, weddings and functions, minimum 2 hours. Up to 47 guests, bring your own drinks with no corkage fee."
+      },
+      {
+        "name": "Small-boat charter, R2000 an hour",
+        "line": "A private trip on one of our small boats for up to 11 people."
+      },
+      {
+        "name": "School bookings, R60 a learner",
+        "line": "An outdoor lesson on how Durban's port works. Minimum 6 learners."
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos boats",
+    "heading": "What you see from the boat",
+    "intro": "Humpback whales pass Durban on their migration from Antarctica between May and November. Our whale watching boats are allowed closer because we hold a permit.",
+    "items": [
+      {
+        "src": "https://isleofcapri.co.za/assets/images/img-22541-2005x1325.jpeg",
+        "alt": "A humpback whale breaching off Durban"
+      },
+      {
+        "src": "https://isleofcapri.co.za/assets/images/wdw-3872x2592.jpg",
+        "alt": "A humpback whale's tail above the water"
+      },
+      {
+        "src": "https://isleofcapri.co.za/assets/images/daboss-2-837x558.jpeg",
+        "alt": "Da Boss, the Isle of Capri catamaran, with guests on deck"
+      }
+    ]
+  },
+  "about": {
+    "heading": "A whale and dolphin watching permit holder",
+    "paras": [
+      "By law, boats may not come within 300 m of a whale without a permit. Isle of Capri Cruises holds one, and runs boat-based whale watching in Durban under a strict code of conduct.",
+      "Every trip has a qualified crew, and the skipper decides how far beyond the harbour we go, for your safety and comfort. Our school cruises teach young and old how the port works and why it matters to South Africa."
+    ]
+  },
+  "contact": {
+    "phone": "031 305 3099",
+    "whatsapp": "061 435 8202",
+    "email": "info@isleofcapri.co.za",
+    "address": "Wilson's Wharf, 14 Boatman's Road, Durban 4000",
+    "mapQuery": "Isle of Capri Cruises, Wilson's Wharf, Durban",
+    "hours": [
+      [
+        "Cruises, daily",
+        "10:00 to 16:00"
+      ],
+      [
+        "Sea cruises",
+        "12:30 and 14:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find us at Wilson's Wharf",
+    "intro": "Please show your ticket 15 minutes before sailing time."
+  },
+  "closing": {
+    "heading": "Planning a party on the water?",
+    "text": "Da Boss takes up to 47 guests for birthdays, weddings and private functions. Call us and we will plan the trip with you."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "visitor planning a boat trip in Durban",
+    "scoreBefore": 64,
+    "issues": [
+      {
+        "title": "The office number dials the wrong phone",
+        "pain": "Someone who taps the office number expecting the booking line reaches a cellphone instead, or gives up. The WhatsApp link next to it is also broken.",
+        "now": "In the Contacts section, the link showing '+27 031 305 3099' actually dials the cellphone, and the cellphone's WhatsApp link has spaces and an extra 0 in it.",
+        "evidence": "<a href=\"tel:+27 061 435 8202\">+27 031 305 3099</a> ... <a href=\"https://wa.me/27 061 435 8202\">",
+        "fix": "Every number dials what it says: 031 305 3099 in the header, the first screen and the bar at the bottom of every phone screen, and WhatsApp opens a chat with 061 435 8202.",
+        "target": "call"
+      },
+      {
+        "title": "Two booking buttons open on February 2025",
+        "pain": "A visitor who taps 'Harbour cruises BOOK HERE' lands on a booking page set to a date that has passed, and has to work out how to change it.",
+        "now": "The Harbour cruises and Sea Cruises buttons near the top of the page link to the booking system with a fixed date in February 2025.",
+        "evidence": "activitar.com/services/2102?adults=1&children=0&date=2025-02-17 ; services/14556?...&date=2025-02-23",
+        "fix": "One booking form: name, phone, date and which cruise. The visitor picks any date, and you confirm the sailing time by phone or WhatsApp.",
+        "target": "booking"
+      },
+      {
+        "title": "The whale watching price says two things",
+        "pain": "Whale watching is the trip people plan ahead for. If the page shows a price and then says to call for rates, they are not sure what it costs and put off booking.",
+        "now": "The price table shows 'WHALE WATCHING R1650 per person', while a link higher up the same page reads 'CALL US FOR WHALE WATCHING RATES'.",
+        "evidence": "\"CALL US FOR WHALE WATCHING RATES \" ... WHALE WATCHING R1650 per person",
+        "fix": "Each cruise is listed once with its price, minimum group size and season. Before launch we confirm the whale watching rate with you, so it appears in one place only.",
+        "target": "services"
+      },
+      {
+        "title": "The first phone screen has no way to book",
+        "pain": "Most people find a boat trip on their phone. If the first screen has no button and no number, many scroll past or go back to the search results.",
+        "now": "On a phone the first screen is a photo collage and the line 'Your favorite boat. You haven't seen Durban until you've seen it from the sea!' There is no booking button or phone number until well down the page.",
+        "evidence": "Mobile first screen: logo, photo collage, slogan; no BOOK HERE button or number visible",
+        "fix": "The first screen says what you offer and where you sail from, with a 'Book a cruise' button, a WhatsApp button and the sailing times.",
+        "target": "headline"
+      },
+      {
+        "title": "Google sees 'Home' and a typo",
+        "pain": "The search result is the first thing a visitor sees. A shouting title and a misspelt description make the business look careless, and leave out the words people search for.",
+        "now": "The page title is 'ISLE OF CAPRI CRUISES Home' and the meta description is 'Boat cruises, Whale and Dolphin Watcing in Durban'. The page also has 'a oat cruise adventure' in the boat descriptions.",
+        "evidence": "<title>ISLE OF CAPRI CRUISES Home</title>; content=\"Boat cruises, Whale and Dolphin Watcing in Durban\"",
+        "fix": "A clear title and description naming harbour, sea and whale cruises in Durban, plus business details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Wilson's Wharf, 14 Boatman's Road, Durban 4000",
+    "contact": {
+      "name": "Amanda Janse van Rensburg",
+      "role": "Contact person in the company's PAIA manual",
+      "salutation": "Dear Ms Janse van Rensburg"
+    },
+    "contactRoute": "Named as the contact person in Isle of Capri Cruises' PAIA manual: https://www.isleofcapri.co.za/PAIA%20information.html. Reach her via info@isleofcapri.co.za or 031 305 3099. Her exact role (owner or manager) is not stated on the site.",
+    "headline": "More cruises booked straight from your website",
+    "subhead": "Isle of Capri has the boats, the whale watching permit and a clear price list. The website makes booking harder than it should be: the office number dials the wrong phone and two booking buttons open on February 2025.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at isleofcapri.co.za as a visitor planning a boat trip in Durban would, on a phone.",
+      "We found five things that cost you bookings, and we have built a working concept site that fixes each one."
+    ],
+    "keep": [
+      "Your price list, your own photos of the whales and the boats, and the whale watching permit are strong. The new site puts them front and centre."
+    ],
+    "plan": [
+      "One booking form with any date and a choice of cruise, confirmed by phone or WhatsApp",
+      "Tap-to-call 031 305 3099 and a working WhatsApp button on every screen",
+      "Every cruise listed once with price, minimum group size and season",
+      "Your own whale and boat photos, in your logo and blue",
+      "A proper Google title and description for Durban boat cruises and whale watching"
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "The booking form sends each request to info@isleofcapri.co.za with the date and cruise already filled in."
+      }
+    ]
+  }
+}

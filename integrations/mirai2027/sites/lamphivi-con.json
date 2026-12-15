@@ -1,0 +1,257 @@
+{
+  "slug": "lamphivi-con",
+  "name": "Lamphivi Con",
+  "domain": "lamphivico.co.za",
+  "date": "10 December 2026",
+  "family": "trade",
+  "schemaType": "GeneralContractor",
+  "brand": {
+    "primary": "#25c7ce",
+    "logo": "https://tello.co.za/lamphivi/1454/img/user_uploads/1610118141-logo-new.jpg"
+  },
+  "seo": {
+    "title": "Lamphivi Con | Building repairs and maintenance, Durban",
+    "description": "Level 1 B-BBEE building contractor in Durban: roofing, ceilings, painting, tiling, electrical, plumbing, carpentry and general repairs."
+  },
+  "nav": [
+    [
+      "#services",
+      "Services"
+    ],
+    [
+      "#more",
+      "Our team"
+    ],
+    [
+      "#about",
+      "About us"
+    ],
+    [
+      "#visit",
+      "Contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Building repairs and maintenance in Durban, for homes, businesses and insurance claims",
+    "lede": "Lamphivi Con is a Level 1 B-BBEE building contractor working on domestic and commercial buildings. We combine construction skills with an inside understanding of insurance claims.",
+    "image": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884247-IMG_20210116_092744-web.jpg",
+    "imageAlt": "The Lamphivi Con team in branded overalls loading a ladder onto the company bakkie",
+    "focus": "50% 60%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "56 Bertha Mkhize Street, Durban"
+      },
+      {
+        "icon": "phone",
+        "text": "066 357 9413"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request a quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 066 357 9413",
+    "formTitle": "Request a quote",
+    "formLead": "Let us help you with your building project. Tell us what needs doing and where.",
+    "formNote": "Three quick fields. We reply as soon as we can.",
+    "submit": "Request my quote",
+    "dock": "Quote",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "service",
+        "label": "Type of work",
+        "type": "select",
+        "options": [
+          "Roofing",
+          "Ceiling and partitioning",
+          "Painting",
+          "Tiling",
+          "Electrical works",
+          "Plumbing",
+          "Carpentry",
+          "General repairs"
+        ]
+      },
+      {
+        "name": "job",
+        "label": "Tell us about the job and the address",
+        "type": "textarea"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Our services",
+    "intro": "For domestic and commercial buildings. Choose a service in the quote form and tell us about the job.",
+    "items": [
+      {
+        "name": "Roofing"
+      },
+      {
+        "name": "Ceiling and partitioning"
+      },
+      {
+        "name": "Painting"
+      },
+      {
+        "name": "Tiling"
+      },
+      {
+        "name": "Electrical works"
+      },
+      {
+        "name": "Plumbing"
+      },
+      {
+        "name": "Carpentry"
+      },
+      {
+        "name": "General repairs"
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos gallery",
+    "heading": "Our team",
+    "intro": "Our own people, in Lamphivi Con overalls.",
+    "items": [
+      {
+        "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884246-IMG_20210116_092614-web.jpg",
+        "alt": "Two Lamphivi Con team members in front of the company bakkie"
+      },
+      {
+        "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884249-IMG_20210121_215715-web.jpg",
+        "alt": "The Lamphivi Con team gathered for a briefing"
+      },
+      {
+        "src": "https://tello.co.za/lamphivi/1454/img/user_uploads/1617884248-IMG_20210121_215556-web.jpg",
+        "alt": "Six Lamphivi Con workers seen from behind in branded overalls"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Insurance and construction know-how under one roof",
+    "paras": [
+      "Lamphivi Con was established in 2018 and began operating in late 2019, after seeing a gap for women-led construction companies in the insurance-based industry. Today it is a complete construction services company and a Level 1 B-BBEE contractor.",
+      "Our director, Achina Busisiwe Vicente, spent five years as an Executive Director at JBC Roof Cover (Pty) Ltd, handling accounts from insurers such as Standard Bank, Absa, Nedbank and Old Mutual every day. She also helped set up its Roofing Academy, which trains contractors to build and repair roofs to SANS building regulations."
+    ],
+    "people": [
+      {
+        "name": "Achina Busisiwe Vicente",
+        "role": "Director"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "066 357 9413",
+    "email": "info@lamphivico.co.za",
+    "address": "56 Bertha Mkhize Street, Durban, 4001",
+    "mapQuery": "56 Bertha Mkhize Street, Durban 4001"
+  },
+  "visit": {
+    "heading": "Contact us",
+    "intro": "Call, email or send a quote request. We work Monday to Friday, 8am to 5pm."
+  },
+  "closing": {
+    "heading": "Insurance claim or building repair?",
+    "text": "Tell us what needs fixing. We work for homeowners, businesses and insurers."
+  },
+  "offer": {
+    "package": "starter",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "homeowner or insurer looking for a building contractor",
+    "scoreBefore": 55,
+    "issues": [
+      {
+        "title": "The same welcome slide, four times, over stock photos",
+        "pain": "A visitor waiting for the slider to say something new learns nothing more about what you do. Stock kitchens also look like every other builder's site, while your real team is hidden.",
+        "now": "The slider repeats 'Welcome to Lamphivi Con / Building Contractors and Maintenance Services' four times, each over a stock interior photo (one file is called 'pexels-saviesa-home-2089698.jpg'). Your own team photos appear only in the gallery near the bottom of the page.",
+        "evidence": "4 × <h1>Welcome to Lamphivi Con</h1>; slide 2 background: 1610038232-pexels-saviesa-home-2089698.jpg",
+        "fix": "One clear headline that says what you do and for whom, beside a real photo of your team and bakkie, with more of your own team photos further down.",
+        "target": "photos"
+      },
+      {
+        "title": "Phone and email can't be tapped",
+        "pain": "Someone with a leaking roof wants to call now. On a phone they have to copy the number by hand, and some will call the next contractor instead.",
+        "now": "The contact section shows 'CALL 066 357 9413' and 'info@lamphivico.co.za' as plain text. There is no tap-to-call or email link anywhere on the page.",
+        "evidence": "0 tel: links, 0 mailto: links",
+        "fix": "A tap-to-call button in the header, on the first screen and in a bar on every phone screen, and an email link in the contact section.",
+        "target": "call"
+      },
+      {
+        "title": "Eight services with nothing underneath",
+        "pain": "A visitor who reads 'Roofing' or 'Plumbing' and sees a blank space below can't tell what you actually take on.",
+        "now": "Each service heading is followed by an empty paragraph left over from the template editor.",
+        "evidence": "<h3>Roofing</h3> <p class=\"color-primary\"><br data-mce-bogus=\"1\"></p>",
+        "fix": "The eight services sit together in one tidy list, linked to a quote form where the visitor picks the service. We write one line for each with you before launch, rather than invent one.",
+        "target": "services"
+      },
+      {
+        "title": "Typos in the director's profile, and a 2021 footer",
+        "pain": "The profile is your strongest selling point for insurers. Typos there, and a footer from 2021, make the business look less careful than it is.",
+        "now": "The profile reads 'For the past of 5 years', 'Her indepth understanding' and 'best service and insurance company'. The footer reads 'COPYRIGHT © 2021'.",
+        "evidence": "For the past of 5 years; indepth; COPYRIGHT &copy; 2021 Powered by TREND",
+        "fix": "A short, clean About section with the director's insurance and roofing experience, checked line by line.",
+        "target": "about"
+      },
+      {
+        "title": "Google sees only the company name",
+        "pain": "Searches for building repairs, roofing or insurance repairs in Durban have nothing to match.",
+        "now": "The page title is just 'Lamphivi Con', and the meta description is empty.",
+        "evidence": "<title>Lamphivi Con </title>; <meta name=\"description\" content=''>",
+        "fix": "A title and description that name building repairs and maintenance in Durban, plus business details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "56 Bertha Mkhize Street, Durban, 4001",
+    "contact": {
+      "name": "Achina Busisiwe Vicente",
+      "role": "Director",
+      "salutation": "Dear Ms Vicente"
+    },
+    "contactRoute": "info@lamphivico.co.za or 066 357 9413. Named as Director in the 'Our Director' section of https://lamphivico.co.za/",
+    "headline": "More quote requests from homeowners and insurers",
+    "subhead": "Lamphivi Con has a real edge: a director who knows insurance claims from the inside, and a uniformed team. The website hides both behind four copies of the same stock-photo slide.",
+    "opening": [
+      "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at lamphivico.co.za as a homeowner or insurer looking for a building contractor would, on a phone.",
+      "We found five things that stop a visitor from getting in touch, and we have fixed each one in a concept you can click through."
+    ],
+    "keep": [
+      "Your logo and teal, your team photos, the quote form are worth keeping."
+    ],
+    "plan": [
+      "A first screen that says what you do and for whom, beside a real photo of your team.",
+      "Tap-to-call and email buttons, and a call-and-quote bar on every phone screen.",
+      "Your eight services in one list, linked to a quote form where the visitor picks the service.",
+      "A clean About section with Achina's insurance and Roofing Academy experience.",
+      "A proper title and description for Google, and a map with directions to Bertha Mkhize Street."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Quote requests arrive with the type of work, the address and a phone number."
+      }
+    ]
+  }
+}

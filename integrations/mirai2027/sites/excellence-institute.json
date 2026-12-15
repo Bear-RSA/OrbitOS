@@ -1,0 +1,233 @@
+{
+  "slug": "excellence-institute",
+  "name": "The Excellence College",
+  "domain": "excellenceinstitute.co.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "CollegeOrUniversity",
+  "brand": {
+    "primary": "#227f4c",
+    "logo": "sites/assets/excellence-institute-logo.png",
+    "logoSource": "https://excellenceinstitute.co.za/wp-content/uploads/2025/05/Logo.jpg (bottom wordmark row cropped out; the full 213x231 file stacks an emblem over the wordmark and is illegible at header size)"
+  },
+  "seo": {
+    "title": "The Excellence College | Engineering and cosmetology, Durban",
+    "description": "Engineering, cosmetology and technology training in Durban CBD, in the classroom, online or by distance learning. Zumaysha Building, 21 Joe Slovo Street."
+  },
+  "nav": [
+    [
+      "#services",
+      "Courses"
+    ],
+    [
+      "#about",
+      "About"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Engineering, cosmetology and technology training in Durban",
+    "lede": "Study in a classroom, online or by distance learning at The Excellence College, on the 6th and 7th floors of the Zumaysha Building in the city centre.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "6th & 7th Floor, Zumaysha Building, 21 Joe Slovo Street"
+      },
+      {
+        "icon": "phone",
+        "text": "031 023 2903"
+      },
+      {
+        "icon": "mail",
+        "text": "info@excellenceinstitute.co.za"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Ask about a course",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 023 2903",
+    "formTitle": "Ask about a course",
+    "formLead": "Tell us what you would like to study and how, and the college will call you back.",
+    "formNote": "Four quick fields. The college calls you back about your course.",
+    "submit": "Send my enquiry",
+    "dock": "Enquire",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "field",
+        "label": "What would you like to study?",
+        "type": "select",
+        "options": [
+          "Engineering",
+          "Cosmetology",
+          "Technology",
+          "Not sure yet"
+        ]
+      },
+      {
+        "name": "mode",
+        "label": "How would you like to study?",
+        "type": "select",
+        "options": [
+          "In a classroom",
+          "Online",
+          "Distance learning",
+          "Not sure yet"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "What you can study",
+    "navLabel": "Courses",
+    "intro": "The college trains in three fields, and you choose how you learn: in a classroom, online or by distance learning.",
+    "items": [
+      {
+        "name": "Engineering"
+      },
+      {
+        "name": "Cosmetology"
+      },
+      {
+        "name": "Technology"
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "study modes",
+    "heading": "Three ways to study",
+    "intro": "Learning is built around you, so you can pick the way that suits your work and family.",
+    "items": [
+      "In-classroom classes",
+      "Online learning",
+      "Distance learning"
+    ]
+  },
+  "about": {
+    "heading": "Your future is our heartbeat",
+    "paras": [
+      "The Excellence College of Engineering, Cosmetology & Technology prides itself on excellence and aims to be the college of choice in Durban.",
+      "It has produced thousands of graduates who are making strides in leading organisations in South Africa and beyond."
+    ]
+  },
+  "contact": {
+    "phone": "031 023 2903",
+    "email": "info@excellenceinstitute.co.za",
+    "address": "6th & 7th Floor, Zumaysha Building, 21 Joe Slovo Street, Durban 4001",
+    "mapQuery": "Zumaysha Building, 21 Joe Slovo Street, Durban"
+  },
+  "visit": {
+    "heading": "Find the college",
+    "intro": "The college is on the 6th and 7th floors of the Zumaysha Building on Joe Slovo Street, in the Durban city centre."
+  },
+  "closing": {
+    "heading": "Not sure which course is right for you?",
+    "text": "Call or email the college and ask about engineering, cosmetology and technology training."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration",
+      "Content Writing"
+    ]
+  },
+  "review": {
+    "visitor": "school leaver looking for a college",
+    "scoreBefore": 56,
+    "issues": [
+      {
+        "title": "The template was never finished",
+        "pain": "A student choosing where to spend their fees needs to trust the college. Dummy text and made-up names tell them nobody is looking after the site.",
+        "now": "Teacher bios read 'Lorem ipsum dolor sit amet'. Two of three testimonials say 'To be updated', signed 'John Doe' and 'Peter Packer'. A stray 'ddd' sits under the homepage introduction, and the footer social icons link to facebook.com/sitepad, the website builder's page. The About, Services and Contact pages are mostly lorem ipsum.",
+        "evidence": "To be updated / John Doe  |  Lorem ipsum dolor sit amet  |  >ddd<  |  href=\"https://www.facebook.com/sitepad\"",
+        "fix": "Only real content. The new site says what your own site says about the college, and leaves out everything that was never filled in.",
+        "target": "about"
+      },
+      {
+        "title": "The 'popular courses' are not your courses",
+        "pain": "The first thing a student wants to know is what they can study. Demo courses about painting and photography make the college look like something it isn't.",
+        "now": "The homepage course list still shows the template's demo courses, such as 'Real things art painting by jason ni', 'your complete guide to photography' and 'basic time management course', under categories like 'Arts' and 'Software Development'.",
+        "evidence": "popular courses: Real things art painting by jason ni (Arts), your complete guide to photography (Online Education)",
+        "fix": "The courses section names the three fields in your college's name, engineering, cosmetology and technology, and the three ways to study.",
+        "target": "services"
+      },
+      {
+        "title": "Phone and email can't be tapped",
+        "pain": "On a phone, a number that can't be tapped is a number that doesn't get called. The student has to copy it by hand or give up.",
+        "now": "+27 31 023 2903 and info@excellenceinstitute.co.za appear only as plain text in the footer and on the Contact page. There is no tel: or mailto: link on the site.",
+        "evidence": "+27 31 023 2903 (tel: links: 0, mailto: links: 0)",
+        "fix": "The number is a tap-to-call button in the header, in the first screen and in a bar fixed to the bottom of every phone screen. The email address opens the student's mail app.",
+        "target": "call"
+      },
+      {
+        "title": "The contact form was never set up",
+        "pain": "If an enquiry arrives without the student's name or email, the college cannot answer it, and the student thinks they were ignored.",
+        "now": "On the Contact page, the name, email, subject and message boxes are all named 'Fieldname', the builder's default, and the text above the form is 'Lorem ipsum dolor sit amet'. From the code we cannot tell what reaches your inbox.",
+        "evidence": "<input type=\"text\" placeholder=\"name\" name=\"Fieldname\" /> ... placeholder=\"email\" name=\"Fieldname\"",
+        "fix": "A course enquiry form in the first screen with four labelled fields: name, phone, what to study and how to study.",
+        "target": "form"
+      },
+      {
+        "title": "Google sees a page called 'Home -'",
+        "pain": "Students searching for engineering or cosmetology training in Durban get no sign from the search result that this is a college.",
+        "now": "The page title is 'Home - ' with nothing after the dash, and the meta description and social preview description are empty.",
+        "evidence": "<title>Home - </title>  <meta name=\"description\" content=\"\">",
+        "fix": "A title and description naming the college, what it teaches and where it is, plus college details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "6th & 7th Floor, Zumaysha Building, 21 Joe Slovo Street, Durban 4001",
+    "contact": {
+      "name": "",
+      "role": "Principal / Director",
+      "salutation": "Dear Excellence College team"
+    },
+    "contactRoute": "No owner, director or principal is named on excellenceinstitute.co.za (home, about, services and contact pages checked 10 Dec 2026), and the web search for a name could not be completed this round. Send to info@excellenceinstitute.co.za or call 031 023 2903 and ask for the principal.",
+    "headline": "A website that tells students what you teach, and lets them ask",
+    "subhead": "The Excellence College has a clear name, a city-centre address and three ways to study. But the site is still full of the template's demo text, so students can't see what they would study or how to enquire.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at excellenceinstitute.co.za as a school leaver looking for a college would, on a phone.",
+      "Here is what a student sees today, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words about the college, 'Your future is our heartbeat', and the choice of classroom, online and distance learning are worth putting front and centre."
+    ],
+    "plan": [
+      "A first screen that says you teach engineering, cosmetology and technology in Durban, with a course enquiry form beside it.",
+      "Tap-to-call, tap-to-email and a map to the Zumaysha Building on every phone screen.",
+      "No lorem ipsum, demo courses or builder links: only what is true about the college.",
+      "A courses section and a 'ways to study' section, ready for your full course list.",
+      "A proper page title and description so the college shows up in local searches."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Course enquiries arrive with the student's name, number and course, instead of four fields all called 'Fieldname'."
+      },
+      {
+        "name": "Content Writing",
+        "why": "Most pages are still lorem ipsum. We write the about, course and contact copy with you so the site says something real."
+      }
+    ]
+  }
+}

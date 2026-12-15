@@ -1,0 +1,172 @@
+{
+  "slug": "thekwini-city-college",
+  "name": "Thekwini City College",
+  "domain": "thekwinicitycollege.co.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "CollegeOrUniversity",
+  "brand": {
+    "primary": "#2063bf",
+    "logo": "https://thekwinicitycollege.co.za/uploads/school_content/logo/front_logo-60d6feba4a56b3.62953405.jpg"
+  },
+  "seo": {
+    "title": "Thekwini City College | N1-N6 and QCTO courses in Durban",
+    "description": "Registered private FET college in Durban CBD since 2010: Engineering N1-N6, Business N4-N6 and QCTO occupational courses. 2027 applications are open."
+  },
+  "nav": [
+    ["#services", "Courses"],
+    ["#about", "About"],
+    ["#enquire", "Apply"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Engineering, business and QCTO courses in central Durban",
+    "lede": "Thekwini City (FET) College is a registered private college, established in 2010. Study Engineering N1 to N6, Business N4 to N6 or a QCTO occupational qualification. Applications for 2027 are open.",
+    "image": "https://thekwinicitycollege.co.za/uploads/gallery/media/thee1.jpg",
+    "crop": { "top": 0.08 },
+    "imageAlt": "A graduate in cap and gown holding her certificate",
+    "focus": "50% 30%",
+    "facts": [
+      { "icon": "pin", "text": "6th Floor, Commercial City Building, 40 Dr AB Xuma Street" },
+      { "icon": "phone", "text": "031 301 1731 or 031 301 3677" },
+      { "icon": "clock", "text": "Mon to Fri, 8am to 4pm" }
+    ]
+  },
+  "cta": {
+    "primary": "Enquire about a course",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 301 1731",
+    "formTitle": "Enquire about a course",
+    "formLead": "Tell us which course you are interested in and the admissions office will call you back with the requirements and how to apply.",
+    "formNote": "The admissions office works Monday to Friday, 8am to 4pm.",
+    "submit": "Send my enquiry",
+    "dock": "Apply",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "course", "label": "Course you are interested in", "type": "select", "options": ["Engineering Studies N1 to N6", "Business Studies N4 to N6", "QCTO occupational qualification", "Not sure yet"] }
+    ]
+  },
+  "services": {
+    "heading": "Courses at the Durban campus",
+    "navLabel": "Courses",
+    "intro": "National Certificates are issued by the Department of Higher Education and Training at each N level.",
+    "items": [
+      { "name": "Engineering Studies N1 to N6", "line": "Civil, Chemical, Electrical and Mechanical Engineering. N1 to N3 take three months per level." },
+      { "name": "Business Studies N4 to N6", "line": "Ten National N Diplomas, from Financial Management to Travel and Tourism: 18 months of theory, then 18 months of in-service training." },
+      { "name": "QCTO occupational qualifications", "line": "Eleven qualifications from NQF Level 2 to 5, among them Bookkeeper, Computer Technician and Supply Chain Practitioner." },
+      { "name": "Apply and study online", "line": "Apply online, track your application and use the e-learning student portal once you are enrolled." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "courses",
+    "heading": "Every course on offer in Durban",
+    "intro": "Business courses can be studied full-time, part-time or by correspondence. Occupational qualifications run full-time or part-time.",
+    "items": [
+      "Civil Engineering", "Chemical Engineering", "Electrical Engineering", "Mechanical Engineering",
+      "Business Management", "Educare", "Financial Management", "Hospitality and Catering", "Human Resources Management", "Management Assistant", "Marketing Management", "Public Management", "Public Relations", "Travel and Tourism",
+      "Procurement (Level 5)", "Computer Technician (Level 5)", "Health and Safety Practitioner (Level 5)", "Home Based Care Worker (Level 3)", "Sewing Machine Operator (Level 2)", "Bookkeeper (Level 5)", "Freight Handler (Level 3)", "Supply Chain Practitioner (Level 5)", "Clearing and Forwarding Agent (Level 5)", "Social Auxiliary Worker (Level 5)", "End User Computing (NQF Level 3)"
+    ]
+  },
+  "about": {
+    "heading": "A registered private college since 2010",
+    "paras": [
+      "Thekwini City (FET) College was established in 2010 as an empowerment institution, offering affordable and accessible business studies, engineering studies and occupational qualifications.",
+      "The college is accredited by Umalusi, the Quality Council for Trades and Occupations (QCTO) and the Department of Higher Education and Training (DHET). The Durban head office holds QCTO accreditation Nated/14/0085.",
+      "Durban is one of six campuses. The others are in Pietermaritzburg, Mthatha, Thohoyandou, Jozini and Mokopane."
+    ]
+  },
+  "contact": {
+    "phone": "031 301 1731",
+    "whatsapp": "078 028 0952",
+    "email": "info@thekwinicitycollege.co.za",
+    "address": "6th Floor, Commercial City Building, 40 Dr AB Xuma Street, Durban 4001",
+    "mapQuery": "Commercial City Building, 40 Dr AB Xuma Street, Durban",
+    "hours": [["Mon to Fri", "08:00 to 16:00"]]
+  },
+  "visit": {
+    "heading": "Visit the Durban campus",
+    "intro": "We are on the 6th floor of Commercial City Building on Dr AB Xuma (Commercial) Street. You can also call 031 301 3677."
+  },
+  "closing": {
+    "heading": "Applications for 2027 are open",
+    "text": "Apply now for any of our courses and pay the 2026 tuition fee."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "school leaver or parent comparing colleges",
+    "scoreBefore": 63,
+    "issues": [
+      {
+        "title": "The phone numbers can't be tapped",
+        "pain": "Most applicants look on a phone. If they can't tap to call, they have to copy the number by hand, and many will try the next college instead.",
+        "now": "The header and footer show the numbers as plain text. There is no tel: link anywhere on the homepage.",
+        "evidence": "Call Us (+ 27)31 301 1731 / (+27)31 301 3677  (tel: links on page: 0)",
+        "fix": "031 301 1731 is a tap-to-call button in the header, in the contact section and in a bar fixed to the bottom of every phone screen, next to a WhatsApp button for 078 028 0952.",
+        "target": "call"
+      },
+      {
+        "title": "The 'apply now' buttons go nowhere",
+        "pain": "A student who has picked a course and taps 'apply now' is ready to commit. When nothing happens, that application is lost.",
+        "now": "Each of the four course cards on the homepage ends in an 'apply now' button that links to '#', so tapping it does nothing. The Our Campuses, Our Courses, Online Application and E-Learning menu headings also link to '#'.",
+        "evidence": "<a class=\"btn-read\" href=\"#\">apply now",
+        "fix": "'Enquire about a course' opens a short form for name, phone number and the course you want. It goes straight to the admissions inbox.",
+        "target": "form"
+      },
+      {
+        "title": "Template leftovers make the college look unfinished",
+        "pain": "Parents are judging whether a private college is legitimate. Dead social links and files borrowed from a software demo make it look neglected.",
+        "now": "The LinkedIn, Instagram, Google+ and Pinterest icons link to placeholder addresses like linkedin.com/a. The homepage icons and achievement images load from demo.smart-school.in, the template maker's demo site.",
+        "evidence": "href=\"https://www.linkedin.com/a\"  |  src=\"https://demo.smart-school.in/uploads/gallery/media/cap.svg\"",
+        "fix": "No placeholder links or unlicensed files. Every button calls, opens WhatsApp, the enquiry form or the map, and every stock photo is credited and labelled as mood only, never passed off as the campus. We swap in your own campus photos at build.",
+        "target": "trust"
+      },
+      {
+        "title": "Spelling mistakes and a claim that doesn't add up",
+        "pain": "A college that teaches business communication loses credibility when its own homepage has typos, and an inflated number invites doubt about the rest.",
+        "now": "The homepage reads 'ACHEIVEMENTS', 'Trainingon' (three times), 'our leaners' and 'WHAT PEOPLE SAYS'. 'OUR VISION' appears twice, and a counter shows '100 Student Campuses' while the menu lists six campuses.",
+        "evidence": "<h3>100</h3> Student Campuses  |  ACHEIVEMENTS  |  Department of Higher Education & Trainingon",
+        "fix": "The copy has been proofread, and the about section names the six campuses listed in your menu.",
+        "target": "about"
+      },
+      {
+        "title": "Google sees a page called 'Home'",
+        "pain": "People searching for N4 to N6 or QCTO courses in Durban get no hint from the search result that this is a college, or where it is.",
+        "now": "The page title is just 'Home', the meta description is empty and there is no H1 heading on the page.",
+        "evidence": "<title>Home</title>  <meta name=\"description\" content=\"\">  (no <h1>)",
+        "fix": "A title and description that name the college, its N1 to N6 and QCTO courses and Durban, a clear main heading, and college details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "6th Floor, Commercial City Building, 40 Dr AB Xuma Street, Durban 4001",
+    "contact": { "name": "", "role": "Principal", "salutation": "Dear Thekwini City College team" },
+    "contactRoute": "No named principal or director found. The Durban campus page signs off 'Yours in Education, PRINCIPAL' with no name (https://thekwinicitycollege.co.za/page/durban-campus). Send to info@thekwinicitycollege.co.za (also admissions@thekwinicitycollege.co.za) and ask that it reach the principal; phone 031 301 1731.",
+    "headline": "More 2027 applications from students who find you on their phones",
+    "subhead": "Thekwini City College has a strong offer: N1 to N6 and QCTO courses, DHET, QCTO and Umalusi accreditation, and six campuses. But the apply buttons go nowhere and the numbers can't be tapped, so interested students drop off before they reach you.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at thekwinicitycollege.co.za as a school leaver or parent comparing colleges would, on a phone.",
+      "Here is what stopped them from applying, and how we would fix it."
+    ],
+    "keep": [
+      "Your course pages are thorough: modules, durations, admission requirements and career options for every qualification, which is exactly what applicants need to see."
+    ],
+    "plan": [
+      "A first screen that says what you teach, where you are and that 2027 applications are open, with one button to enquire.",
+      "A course enquiry form (name, phone, course) that lands in the admissions inbox, replacing the dead 'apply now' buttons.",
+      "Tap-to-call and WhatsApp on every phone screen, plus your hours and a map to Commercial City Building.",
+      "Every course listed on one page, with proofread copy and the six campuses named correctly.",
+      "A proper page title, description and college details for Google, with no template leftovers."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Course enquiries reach admissions with the student's name, number and course, so no one is lost to a button that does nothing." }
+    ]
+  }
+}

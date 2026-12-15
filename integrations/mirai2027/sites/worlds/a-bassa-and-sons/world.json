@@ -1,0 +1,121 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "thread",
+      "src": "sites/assets/stock/a-bassa-and-sons-thread.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Spools of grey, blue and green sewing thread with a threaded needle on a wooden table",
+      "credit": {
+        "what": "A needle with spools of thread",
+        "by": "Krigore",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:A_needle_with_spools_of_thread.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "screws",
+      "src": "sites/assets/stock/a-bassa-and-sons-screws.jpg",
+      "max": 2400,
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "mood": true,
+      "alt": "Bolts, nuts and washers stacked into towers on a black mirror, lit from behind",
+      "credit": {
+        "what": "Screws, nuts and washers",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Schrauben,_Muttern_und_Unterlegscheiben_--_2020_--_4150.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "cutter",
+      "src": "https://abassa.co.za/wp-content/uploads/2015/09/493-BOLT-CUTTER-900MM-DROP-FORGED.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "grade": false,
+      "alt": "A 900 mm drop-forged bolt cutter with green handles",
+      "source": "client site abassa.co.za"
+    },
+    {
+      "name": "scissors",
+      "src": "https://abassa.co.za/wp-content/uploads/2015/11/2217-SCISSORS-TAILOR-PAFF-TSS-12.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "grade": false,
+      "alt": "Paff 12 inch tailor scissors",
+      "source": "client site abassa.co.za"
+    },
+    {
+      "name": "tags",
+      "src": "https://abassa.co.za/wp-content/uploads/2026/12/6009521637416.jpg",
+      "sizes": "(min-width: 960px) 23vw, 50vw",
+      "grade": false,
+      "alt": "Yellow, green and orange animal ear tags with their studs",
+      "source": "client site abassa.co.za"
+    },
+    {
+      "name": "kit",
+      "src": "https://abassa.co.za/wp-content/uploads/2019/03/3282-SCHOOL-PROJECT-KIT-HYDROLIC-JAWS-OF-LIFE.jpg",
+      "sizes": "(min-width: 960px) 23vw, 50vw",
+      "grade": false,
+      "alt": "A wooden school project kit for hydraulic jaws of life, worked by syringes",
+      "source": "client site abassa.co.za"
+    },
+    {
+      "name": "hammer",
+      "src": "https://abassa.co.za/wp-content/uploads/2015/09/480-HAMMER-FIBREGLASS-HANDLE-16OZ.jpg",
+      "sizes": "(min-width: 960px) 23vw, 50vw",
+      "grade": false,
+      "alt": "A claw hammer with a red and black fibreglass handle",
+      "source": "client site abassa.co.za"
+    },
+    {
+      "name": "gloves",
+      "src": "https://abassa.co.za/wp-content/uploads/2015/09/550-GLOVES-LEATHER-YELLOW.jpg",
+      "sizes": "(min-width: 960px) 23vw, 50vw",
+      "grade": false,
+      "alt": "A yellow leather work glove",
+      "source": "client site abassa.co.za"
+    }
+  ],
+  "videos": [
+    {
+      "name": "aisle",
+      "src": "https://cdn.pixabay.com/video/2021/05/11/73875-549555798_large.mp4",
+      "start": 0.3,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.62,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "fps": 25,
+      "crf": 27,
+      "crfM": 29,
+      "alt": "Looking down into an open parts organiser: yellow bins of screws, bolts, wall plugs and steel corner brackets",
+      "credit": {
+        "what": "Screws and brackets in a parts organiser (video)",
+        "by": "Kmeel_com",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-73875/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

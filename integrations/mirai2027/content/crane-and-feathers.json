@@ -1,0 +1,107 @@
+{
+  "_comment": "Crane & Feathers, Oceans Mall Umhlanga. craneandfeathers.co.za serves an 'Account Suspended' page — the hosting account is off. SSL expired 2 Sep 2026, consistent with the account lapsing then. VERIFY trading status by phone before sending: a suspended host sometimes means the business has closed.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Crane & Feathers",
+    "location": "Umhlanga Rocks",
+    "sector": "Restaurant — contemporary fusion dining",
+    "contactRoute": "No owner named publicly. Oceans Mall — visit or phone the restaurant. URGENT: hosting suspended, so confirm they are still trading before sending anything."
+  },
+  "_brand_note": "Nothing to extract — the site is offline. Warm contemporary palette matching the concept imagery. Replace with real brand assets on approval.",
+  "brand": {
+    "colors": [
+      {
+        "hex": "#9a5b34",
+        "weight": 40
+      },
+      {
+        "hex": "#c79a6b",
+        "weight": 20
+      },
+      {
+        "hex": "#20201e",
+        "weight": 30
+      }
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "wordmark": "Crane & Feathers"
+  },
+  "headline": "Contemporary fusion dining at Oceans Mall, Umhlanga.",
+  "subhead": "Seasonal plates, seared line fish and a kitchen that changes with what the coast delivers.",
+  "cta": "Book a table",
+  "reassurance": "Walk-ins welcome — booking recommended for dinner",
+  "services": [
+    {
+      "name": "Fusion mains",
+      "desc": "Seared fish and seasonal plates with a light Asian hand.",
+      "link": "See the menu"
+    },
+    {
+      "name": "Small plates",
+      "desc": "Built for sharing, changing with the season.",
+      "link": "Today's plates"
+    },
+    {
+      "name": "Lunch",
+      "desc": "A shorter midday menu for Oceans Mall and the offices around it.",
+      "link": "Lunch menu"
+    },
+    {
+      "name": "Dinner",
+      "desc": "The full menu and the wine list.",
+      "link": "Dinner menu"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do you take bookings?",
+      "a": "Yes — booking is recommended for dinner and weekends."
+    },
+    {
+      "q": "Where are you?",
+      "a": "Oceans Mall, Lagoon Drive, Umhlanga Rocks."
+    },
+    {
+      "q": "Do you cater for dietary requirements?",
+      "a": "Yes — tell us when you book and the kitchen will accommodate you."
+    }
+  ],
+  "narrative": {
+    "coverHeadline": "Your website is switched off.",
+    "coverSub": "craneandfeathers.co.za currently shows every visitor an 'Account Suspended' page. This is what is happening, what it is costing, and what should be there instead.",
+    "summary": [
+      "craneandfeathers.co.za does not serve a website. It returns a hosting control-panel page reading 'This Account has been suspended. Contact your hosting provider for more information.'",
+      "The SSL certificate expired on 2 September 2026, which fits an account that lapsed around the same date. Browsers therefore show a full-screen security warning before the suspension page is even reached.",
+      "Anyone searching for Crane & Feathers, clicking a link, or typing the address is currently turned away twice over — once by the browser, once by the host."
+    ],
+    "criticalSummary": "The hosting account is suspended and the SSL certificate expired on 2 September 2026. The website has been unreachable to the public since then.",
+    "desktopFoldCaption": "This is what a customer sees: a hosting provider's suspension notice, not a restaurant.",
+    "mobileFoldCaption": "The same on a phone, where most restaurant searches happen.",
+    "visitorExperience": [
+      "The browser shows a security warning before the page loads, because the certificate expired on 2 September 2026.",
+      "Past that warning there is no website — only a hosting notice saying the account has been suspended.",
+      "There is no menu, no hours, no address and no way to book.",
+      "Every search for the restaurant now sends people to Tripadvisor, Dineplan or Facebook instead."
+    ],
+    "recommendations": [
+      "Restore or replace the hosting today so the domain resolves to a real website again.",
+      "Reissue the SSL certificate and set it to renew automatically so this cannot recur.",
+      "Rebuild the site with the menu as real text, online booking and a WhatsApp link.",
+      "Move to managed hosting with uptime monitoring, so an outage is noticed by us rather than by your customers."
+    ],
+    "mockIntro": "Because there is no live site to redesign, the mock-up below proposes what should replace it. It is real, responsive HTML you can open in a browser. The colours are a starting suggestion, not your brand.",
+    "proposalIntro": "The immediate priority is getting the domain serving a website again; the proposal below covers that and the rebuild."
+  },
+  "design": {
+    "fontHeading": "'Fraunces',Georgia,'Times New Roman',serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "-.012em",
+    "radius": "3px"
+  },
+  "_design_note": "Typography chosen for this restaurant tier from Sept 2026 sector research, not a shared template.",
+  "cta2": "See the menu"
+}

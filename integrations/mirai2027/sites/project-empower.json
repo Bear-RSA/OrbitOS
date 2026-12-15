@@ -1,0 +1,177 @@
+{
+  "slug": "project-empower",
+  "name": "Project Empower",
+  "domain": "projectempower.org.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "NGO",
+  "brand": {
+    "primary": "#8ca629",
+    "logo": "https://www.projectempower.org.za/images/logo-2.png"
+  },
+  "seo": {
+    "title": "Project Empower | Preventing HIV and violence against women",
+    "description": "Durban NPO working since 2002 with community groups in KZN, the Eastern Cape and Limpopo to prevent HIV and violence against women, using Stepping Stones."
+  },
+  "nav": [
+    ["#services", "Our work"],
+    ["#more", "Partners"],
+    ["#about", "About us"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Preventing HIV and violence against women, with communities in KwaZulu-Natal",
+    "lede": "Since 2002, Project Empower has worked with more than 100 community-based groups in KwaZulu-Natal, the Eastern Cape and Limpopo, running programmes such as Stepping Stones and Creating Futures with young women and men.",
+    "image": "https://www.projectempower.org.za/images/feature-2.jpg",
+    "imageAlt": "Young people sitting in a circle on the grass during a Project Empower group session",
+    "facts": [
+      { "icon": "pin", "text": "E310 Diakonia Centre, 20 Diakonia Avenue, Durban" },
+      { "icon": "phone", "text": "+27 31 301 3581" }
+    ]
+  },
+  "cta": {
+    "primary": "Send us a message",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 301 3581",
+    "formTitle": "Send us a message",
+    "formLead": "For partnerships, research, funding or questions about our programmes. Your message goes straight to our office.",
+    "formNote": "Your message goes to the Project Empower office. We reply by email.",
+    "submit": "Send my message",
+    "dock": "Message",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "org", "label": "Organisation (optional)", "type": "text", "auto": "organization" },
+      { "name": "message", "label": "How can we help?", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Our work",
+    "intro": "We develop and test ways to prevent violence and HIV, especially in the lives of young women and men in informal settlements and rural areas.",
+    "navLabel": "Our work",
+    "items": [
+      { "name": "Stepping Stones", "line": "A gender transformative curriculum we run with young people in communities." },
+      { "name": "Creating Futures", "line": "A livelihoods curriculum we developed with UKZN and the South African Medical Research Council between 2011 and 2013." },
+      { "name": "A tested approach", "line": "In a trial with 1 340 participants in 34 informal settlements in eThekwini, Stepping Stones Creating Futures strengthened livelihoods and reduced men's violence against women." },
+      { "name": "Community mobilisation", "line": "From 2017, as part of the DREAMS initiative with FHI360, we trained over 15 000 people across eThekwini in three years." },
+      { "name": "Women's groups", "line": "Activist women's groups in eThekwini informal settlements and in rural Ndumo, working on clinics, policing forums and ward committees." },
+      { "name": "Research with partners", "line": "Work with young women on preventing violence in their relationships, and a study of HIV risk in Jozini and eThekwini with SAMRC, UKZN and University College London." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "partners trust",
+    "heading": "Partners and funders we have worked with",
+    "intro": "Our work has been supported by, and carried out with, these organisations.",
+    "items": [
+      "Oxfam Australia",
+      "Oxfam in South Africa",
+      "NOVIB",
+      "Canadian International Development Fund",
+      "Joint Gender Fund",
+      "South African Medical Research Council",
+      "University of KwaZulu-Natal",
+      "University College London",
+      "Sexual Violence Research Initiative",
+      "FHI360"
+    ]
+  },
+  "about": {
+    "heading": "Working with women at community level",
+    "paras": [
+      "Project Empower raises awareness of how class, race and gender oppression shape women's lives. We develop leaders, find allies and work with women in their communities, so that girls, women and all people can live healthily, safely and in freedom.",
+      "We are a registered non-profit (NPO 021-763-NPO), governed by an Advisory Board that meets three times a year. Our core team is the Director, the Programmes Manager, community coordinators and finance and administrative staff."
+    ],
+    "people": [
+      { "name": "Laura Washington", "role": "Director" },
+      { "name": "Sivuyile Khaula", "role": "Programmes Manager" }
+    ]
+  },
+  "contact": {
+    "phone": "031 301 3581",
+    "email": "info@projectempower.org.za",
+    "address": "E310 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "mapQuery": "Diakonia Centre, 20 Diakonia Avenue, Durban"
+  },
+  "visit": {
+    "heading": "Find us at the Diakonia Centre",
+    "intro": "Our office is room E310 in the Diakonia Centre, central Durban."
+  },
+  "closing": {
+    "heading": "Work with us",
+    "text": "We work with funders, researchers and community structures. Call or email us to talk about a partnership."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "npo": true
+  },
+  "review": {
+    "visitor": "funder or research partner looking up Project Empower",
+    "scoreBefore": 19,
+    "issues": [
+      {
+        "title": "The home page is a 'Click here...' link, and tiny on a phone",
+        "pain": "The first thing a funder sees is a bare link, then a desktop page shrunk to unreadable text on a phone. Many will not pinch and zoom to find out more.",
+        "now": "projectempower.org.za is a one-line page that redirects to /web/index.html. That page has no mobile viewport tag, so phones show the full desktop layout at a fraction of its size.",
+        "evidence": "<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL=web/index.html\"> ... <A HREF=\"web/index.html\"><h3>Click here...</h3></A>; no <meta name=\"viewport\">",
+        "fix": "One home page at your own address that fits any phone, with large, readable text and buttons.",
+        "target": "mobile"
+      },
+      {
+        "title": "The phone number cannot be tapped",
+        "pain": "A partner on a phone has to copy the number by hand. Some will email instead, or not get in touch at all.",
+        "now": "The number appears as plain text in the footer and on the contact page. There is no tap-to-call link on any page we checked.",
+        "evidence": "Tel: +27 31 3013581 (plain text); 0 tel: links across 8 pages",
+        "fix": "031 301 3581 is a tap-to-call button in the header, the first screen and the bar at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "There is no way to send a message",
+        "pain": "Funders and researchers who want to start a conversation need a quick way in. Without a form, enquiries depend on someone opening their own email app.",
+        "now": "The Contact Us page lists the address, phone and email only. The only form on the site is a newsletter box that posts an email address to an .asp page over plain http.",
+        "evidence": "<form name=\"actionForm\" method=\"post\" action=\"http://www.projectempower.org.za/web/thanks-subscribe.asp\">",
+        "fix": "A short message form on the home page: name, email, organisation and message, sent straight to your office.",
+        "target": "form"
+      },
+      {
+        "title": "The site looks unfinished and dated",
+        "pain": "Funders check that an organisation is active and careful. A 2020 date, a broken link and a stock photo in the gallery suggest otherwise.",
+        "now": "The footer reads 'Copyright © Project Empower 2020'. The footer web address link is malformed. The Gallery page (gallerry.html) shows one stock photo of an art gallery and nothing else.",
+        "evidence": "<a href=\"http://>www.projectempower.org.za/\">; gallerry.html contains only images/gallery.jpg",
+        "fix": "Your own photos of the work, your programmes, partners and team on one current page, with every link working.",
+        "target": "partners"
+      },
+      {
+        "title": "Google and screen readers get very little",
+        "pain": "People searching for HIV or gender-based violence prevention in Durban will not find Project Empower, and screen-reader users hear no name for the logo.",
+        "now": "The page title is just 'Project Empower'. There is no meta description and no H1 heading, and the logo image has no alt text.",
+        "evidence": "<title>Project Empower</title>; <img src=\"../images/logo-2.png\" />",
+        "fix": "A clear title and description naming your work and Durban, a proper heading, and a labelled logo.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "E310 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "contact": { "name": "Laura Washington", "role": "Director", "salutation": "Dear Ms Washington" },
+    "contactRoute": "Named as Director on https://www.projectempower.org.za/web/team.html and as Projects Director on https://www.projectempower.org.za/web/contact-us.html, with laura@projectempower.org.za and +27 31 301 3581. The site footer is dated 2020, so confirm she is still in post.",
+    "headline": "A website that shows funders your work at a glance",
+    "subhead": "Project Empower has more than 20 years of tested work against HIV and violence against women, with strong research partners. The website hides it behind a 'Click here...' page, a layout that does not fit a phone, and no way to send a message.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at projectempower.org.za as a funder or research partner would, on a phone.",
+      "We found five problems that make Project Empower hard to read and hard to contact, and we have built a working concept site that fixes each one."
+    ],
+    "keep": ["Your history, programmes, partners and team biographies are detailed and credible. The new site leads with them."],
+    "plan": [
+      "One home page at your own address that fits any phone",
+      "Your programmes and results set out clearly for funders",
+      "Your partners and team, so visitors can see who stands behind the work",
+      "A message form and tap-to-call 031 301 3581 on every screen",
+      "A proper Google title and description"
+    ],
+    "addOns": [{ "name": "Form Integration", "why": "Partnership and funding enquiries arrive in your inbox with the sender's organisation already filled in." }]
+  }
+}

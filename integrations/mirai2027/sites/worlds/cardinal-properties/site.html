@@ -1,0 +1,263 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#more">Our buildings</a><a href="#services">What we do</a><a href="#about">About us</a><a href="#visit">Contact</a>
+    </nav>
+    <a class="top-call k-press" href="{{tel}}" data-fix="call phone"><span class="vh">Call </span>{{phone}}</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster" data-scrim="bottom" data-hero data-fix="headline value-prop title mobile" aria-labelledby="h1">
+  <div class="k-bg k-settle">{{video:city}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="hero-copy">
+      <h1 id="h1" data-enter style="--d:0">Office space to let in central Durban, <span class="h1-run">from 15&nbsp;m² to 3&nbsp;400&nbsp;m²</span></h1>
+      <p class="hero-fact" data-enter style="--d:90">Secure, air-conditioned offices with back-up water in Samora House, Corporate Place and Zumaysha House. Many have harbour views.</p>
+      <div class="acts" data-enter style="--d:160">
+        <a class="b b-blue k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-white k-press hero-ask" href="#enquire">Ask about space</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ask-sec" aria-labelledby="form-h">
+  <div class="k-wrap ask-grid">
+    <form class="ask" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="form-h">
+      <h2 id="form-h">Ask about office space</h2>
+      <p class="ask-note">We reply with the spaces available in the building you choose.</p>
+      <div class="fields">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Which building?
+          <select name="building">
+            <option>Not sure yet</option>
+            <option>Samora House, Durban</option>
+            <option>Corporate Place, Durban</option>
+            <option>Zumaysha House, Durban</option>
+            <option>Richmond Forum, Johannesburg</option>
+          </select>
+        </label>
+        <label>Space you need (m²)<input type="text" name="size" inputmode="numeric" autocomplete="off" placeholder="For example 120"></label>
+      </div>
+      <button class="b b-blue k-press" type="submit">Ask about space</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="bldgs" id="more" data-fix="buildings properties" aria-labelledby="more-h">
+  <div class="k-wrap">
+    <div class="more-head">
+      <h2 id="more-h">Our buildings</h2>
+      <p>Spaces of many sizes are available now. Call us to arrange a viewing.</p>
+    </div>
+
+    <figure class="scale" aria-labelledby="scale-cap">
+      <div class="scale-top">
+        <figcaption id="scale-cap">The office sizes in each building, on one scale. Type the space you need to see which buildings have it.</figcaption>
+        <label class="need" for="need">Space you need
+          <span class="need-in"><input id="need" type="text" inputmode="numeric" autocomplete="off" placeholder="120"><span aria-hidden="true">m²</span></span>
+        </label>
+      </div>
+      <div class="plot">
+        <div class="axis" aria-hidden="true"><span style="--p:0%">10&nbsp;m²</span><span style="--p:38.43%">100&nbsp;m²</span><span style="--p:76.86%">1&nbsp;000&nbsp;m²</span></div>
+        <ul class="runs">
+          <li data-from="160" data-to="3400" style="--a:46.28%;--b:97.29%"><a class="run-name" href="#samora-house">Samora House</a><span class="dim"><span><b>160 to 3&nbsp;400&nbsp;m²</b></span></span></li>
+          <li data-from="25" data-to="3100" style="--a:15.29%;--b:95.75%"><a class="run-name" href="#corporate-place">Corporate Place</a><span class="dim"><span><b>25 to 3&nbsp;100&nbsp;m²</b></span></span></li>
+          <li data-from="15" data-to="2800" style="--a:6.77%;--b:94.05%"><a class="run-name" href="#zumaysha-house">Zumaysha House</a><span class="dim"><span><b>15 to 2&nbsp;800&nbsp;m²</b></span></span></li>
+          <li class="narrow" data-from="200" data-to="1300" style="--a:50%;--b:81.24%"><a class="run-name" href="#richmond-forum">Richmond Forum <small>Johannesburg</small></a><span class="dim"><span><b>200 to 1&nbsp;300&nbsp;m²</b></span></span></li>
+        </ul>
+        <div class="marker" aria-hidden="true"><span></span></div>
+      </div>
+      <p class="fits" aria-live="polite"></p>
+    </figure>
+  </div>
+
+  <article class="bldg bldg-lead" id="samora-house" aria-labelledby="b-samora">
+    <div class="k-wrap">
+      <figure class="strip">{{pic:samora}}</figure>
+      <div class="bldg-body">
+        <div class="plate">
+          <h3 id="b-samora">Samora House</h3>
+          <p class="b-size">160 to 3&nbsp;400&nbsp;m²</p>
+        </div>
+        <div class="b-info">
+          <p class="b-addr">2 Samora Machel Street, Durban</p>
+          <p>City and harbour views, 24-hour security and secure covered parking. Our own office is in this building.</p>
+          <div class="acts">
+            <a class="b b-blue k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+            <button class="b b-line k-press" type="button" data-building="Samora House, Durban">Ask about Samora House</button>
+          </div>
+        </div>
+        <figure class="thumb k-curtain"><button type="button" class="thumb-open" data-view="Samora House, Durban"><span class="vh">See this photo of Samora House larger</span>{{pic:lounge}}</button></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="bldg" id="corporate-place" aria-labelledby="b-corporate">
+    <div class="k-wrap">
+      <figure class="strip">{{pic:corporate}}</figure>
+      <div class="bldg-body">
+        <div class="plate">
+          <h3 id="b-corporate">Corporate Place</h3>
+          <p class="b-size">25 to 3&nbsp;100&nbsp;m²</p>
+        </div>
+        <div class="b-info">
+          <p class="b-addr">9 Dorothy Nyembe (Gardiner) Street, Durban</p>
+          <p>Close to the High Court, with secure undercover parking.</p>
+          <div class="acts">
+            <a class="b b-blue k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+            <button class="b b-line k-press" type="button" data-building="Corporate Place, Durban">Ask about Corporate Place</button>
+          </div>
+        </div>
+        <figure class="thumb"><button type="button" class="thumb-open" data-view="Corporate Place, Durban"><span class="vh">See this photo of Corporate Place larger</span>{{pic:facade}}</button></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="bldg" id="zumaysha-house" aria-labelledby="b-zumaysha">
+    <div class="k-wrap">
+      <figure class="strip">{{pic:zumaysha}}</figure>
+      <div class="bldg-body">
+        <div class="plate">
+          <h3 id="b-zumaysha">Zumaysha House</h3>
+          <p class="b-size">15 to 2&nbsp;800&nbsp;m²</p>
+        </div>
+        <div class="b-info">
+          <p class="b-addr">21 Joe Slovo (Field) Street, Durban</p>
+          <p>Our smallest offices start at 15&nbsp;m², and select offices overlook the harbour.</p>
+          <div class="acts">
+            <a class="b b-blue k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+            <button class="b b-line k-press" type="button" data-building="Zumaysha House, Durban">Ask about Zumaysha House</button>
+          </div>
+        </div>
+        <figure class="thumb"><button type="button" class="thumb-open" data-view="Zumaysha House, Durban"><span class="vh">See this photo of Zumaysha House larger</span>{{pic:lifts}}</button></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="bldg bldg-jhb" id="richmond-forum" aria-labelledby="b-richmond">
+    <div class="k-wrap"><p class="jhb-line">Also in Johannesburg</p></div>
+    <div class="k-wrap">
+      <figure class="strip">{{pic:richmond}}</figure>
+      <div class="bldg-body">
+        <div class="plate">
+          <h3 id="b-richmond">Richmond Forum</h3>
+          <p class="b-size">200 to 1&nbsp;300&nbsp;m²</p>
+        </div>
+        <div class="b-info">
+          <p class="b-addr">18 Cedar Avenue, Auckland Park, Johannesburg</p>
+          <p>Ample parking and easy access to the M1.</p>
+          <div class="acts">
+            <a class="b b-blue k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+            <button class="b b-line k-press" type="button" data-building="Richmond Forum, Johannesburg">Ask about Richmond Forum</button>
+          </div>
+        </div>
+        <figure class="thumb k-curtain"><button type="button" class="thumb-open" data-view="Richmond Forum, Johannesburg"><span class="vh">See this photo of Richmond Forum larger</span>{{pic:openplan}}</button></figure>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="harbour k-poster" data-scrim="bottom" aria-labelledby="harbour-h">
+  <div class="k-bg">{{pic:skyline}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap harbour-in">
+    <h2 id="harbour-h">Work with the harbour in view</h2>
+    <div class="harbour-copy">
+      <p>Samora House has city and harbour views, and select offices in Zumaysha House overlook the harbour. Tell us you want a view and we will show you what is available.</p>
+      <button class="b b-white k-press" type="button" data-building="Samora House, Durban">Ask about an office with a view</button>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="services" data-fix="services pages seo" aria-labelledby="work-h">
+  <div class="k-wrap work-in">
+    <div class="work-head">
+      <h2 id="work-h">What we do</h2>
+      <p>Our focus is commercial and industrial property.</p>
+    </div>
+    <ul class="work-list">
+      <li><h3>Office leasing</h3><p>Offices to let in Durban and Johannesburg, from 15&nbsp;m² to 3&nbsp;400&nbsp;m².</p></li>
+      <li><h3>Property management</h3><p>We manage a portfolio of commercial and industrial buildings.</p></li>
+      <li><h3>Property investment</h3><p>We invest in high-growth areas across Southern Africa to grow our portfolio.</p></li>
+      <li><h3>Urban renewal</h3><p>We refurbish and repurpose buildings to suit future business needs.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about" data-fix="about team trust" aria-labelledby="about-h">
+  <div class="k-wrap about-in">
+    <figure class="about-pic k-curtain">{{pic:tower}}</figure>
+    <div class="about-copy">
+      <h2 id="about-h">Over a decade in property</h2>
+      <p>Cardinal Properties has more than ten years of experience in developing, managing and investing in property across Southern Africa. We invest in and lease high-quality properties in high-growth areas that improve our tenants' business.</p>
+      <p>Our office is in Samora House, a fully refurbished landmark in the city centre.</p>
+      <ul class="spec" aria-label="Samora House security and back-up">
+        <li>24-hour security</li><li>Access control</li><li>CCTV</li><li>Back-up generator</li><li>Water tanks</li>
+      </ul>
+      <p class="naming">Naming rights to Samora House are available. <a href="{{tel}}" data-fix="call phone">Call us to talk about them</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing" data-fix="cta closing" aria-labelledby="close-h">
+  <div class="k-wrap closing-in">
+    <h2 id="close-h">Looking for an office in town?</h2>
+    <div>
+      <p>Tell us the size you need and we will tell you what is available in our buildings.</p>
+      <div class="acts">
+        <button class="b b-white k-press" type="button" data-size-focus>Tell us the size</button>
+        <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-head">
+      <h2 id="visit-h">Visit us at Samora House</h2>
+      <p>Call ahead and we will show you the spaces that fit your business.</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>Address</dt><dd>Samora House, {{address}}</dd>
+        <dt>Phone</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+      </dl>
+      <div class="acts map">
+        <a class="b b-blue k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=Samora%20House%2C%202%20Samora%20Machel%20Street%2C%20Durban" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="Samora House, 2 Samora Machel Street, Durban">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-h">
+  <div class="viewer-in">
+    <div class="viewer-pic"></div>
+    <div class="viewer-bar">
+      <div><h2 id="viewer-h" class="viewer-h"></h2><p class="viewer-cap"></p></div>
+      <div class="acts"><button type="button" class="b b-blue k-press" data-viewer-ask>Ask about this building</button><button type="button" class="b b-line k-press" data-viewer-close>Close</button></div>
+    </div>
+  </div>
+</dialog>
+</main>
+
+<footer class="foot">
+  <div class="k-wrap foot-in">
+    <p><strong>Cardinal Properties</strong><br>Samora House, {{address}}</p>
+    <p><a href="{{tel}}">{{phone}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+  </div>
+  <div class="k-wrap">{{credits}}</div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="mailto:{{email}}">Email</a>
+  <a href="#enquire" class="dock-main">Enquire</a>
+</nav>

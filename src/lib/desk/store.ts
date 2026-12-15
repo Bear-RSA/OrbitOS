@@ -1,0 +1,200 @@
+import { adminDb } from "@/lib/firebase/admin";
+import { applyRules, applyTxnSet, cleanImport, cleanTxn, type BankBook, type BankChange, type BankImport, type BankTxn } from "./bank";
+import { applyOps, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
+
+/* ------------------------------------------------------------------ */
+/*  Sales desk storage                                                 */
+/*                                                                     */
+/*  organizations/{orgId}/                                             */
+/*    deskItems/{col:id}      one record: a lead, proposal, event...   */
+/*    deskHistory/{auto}      one line of "who changed what"           */
+/*    deskBankTxns/{txnId}    one imported bank transaction            */
+/*    deskBank/meta           learned category rules and imports       */
+/*                                                                     */
+/*  Each record's body is stored as JSON text, not as Firestore        */
+/*  fields: the desk keeps free-form shapes (lists inside lists, keys  */
+/*  with dots) that Firestore maps cannot hold, and it always reads a  */
+/*  record whole.                                                      */
+/*                                                                     */
+/*  None of these collections has a Firestore rule, so the catch-all   */
+/*  denies every browser read and write; only these server functions, */
+/*  on the Admin SDK, reach them.                                      */
+/* ------------------------------------------------------------------ */
+
+/** History lines the page is sent; older ones stay stored but unread. */
+const HISTORY_SHOWN = 1500;
+
+const org = (orgId: string) => adminDb.collection("organizations").doc(orgId);
+const items = (orgId: string) => org(orgId).collection("deskItems");
+const history = (orgId: string) => org(orgId).collection("deskHistory");
+const txns = (orgId: string) => org(orgId).collection("deskBankTxns");
+const bankMeta = (orgId: string) => org(orgId).collection("deskBank").doc("meta");
+
+const parse = <T>(text: unknown, fallback: T): T => {
+  if (typeof text !== "string") return fallback;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return fallback;
+  }
+};
+
+export type DeskState = Record<string, Record<string, DeskDoc>> & { history?: DeskHistoryEntry[] };
+
+/** Everything the desk page shows, in the shape the standalone desk's /api/state returned. */
+export async function readDeskState(orgId: string): Promise<DeskState> {
+  const [itemSnap, histSnap] = await Promise.all([
+    items(orgId).get(),
+    history(orgId).orderBy("t", "desc").limit(HISTORY_SHOWN).get(),
+  ]);
+
+  const state: DeskState = { leads: {}, proposals: {} };
+  for (const d of itemSnap.docs) {
+    const { col, id, json } = d.data();
+    if (typeof col !== "string" || typeof id !== "string") continue;
+    (state[col] ||= {})[id] = parse<DeskDoc>(json, {});
+  }
+  state.history = histSnap.docs.map((d) => parse<DeskHistoryEntry | null>(d.data().json, null)).filter(Boolean).reverse() as DeskHistoryEntry[];
+  return state;
+}
+
+/** One lead, for the public concept website. */
+export async function readDeskLead(orgId: string, id: string): Promise<DeskDoc | null> {
+  const snap = await items(orgId).doc(docKey("leads", id)).get();
+  return snap.exists ? parse<DeskDoc | null>(snap.data()?.json, null) : null;
+}
+
+/** Applies the page's operations in one transaction and records the history lines. */
+export async function mutateDesk(orgId: string, ops: DeskOp[], by: string): Promise<void> {
+  const keys = [...new Set(ops.map((op) => docKey(op.col, op.id)))];
+  const refs = keys.map((k) => items(orgId).doc(k));
+
+  await adminDb.runTransaction(async (tx) => {
+    const snaps = await tx.getAll(...refs);
+    const docs = new Map<string, DeskDoc | null>();
+    snaps.forEach((s, i) => docs.set(keys[i], s.exists ? parse<DeskDoc>(s.data()?.json, {}) : null));
+
+    const now = new Date().toISOString();
+    const lines = applyOps(docs, ops, by, now);
+
+    keys.forEach((k, i) => {
+      const doc = docs.get(k);
+      if (!doc) {
+        tx.delete(refs[i]);
+        return;
+      }
+      const sep = k.indexOf(":");
+      tx.set(refs[i], { col: k.slice(0, sep), id: k.slice(sep + 1), json: JSON.stringify(doc), updatedAt: now });
+    });
+    for (const line of lines) tx.set(history(orgId).doc(), { t: line.t, json: JSON.stringify(line) });
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Bank                                                               */
+/* ------------------------------------------------------------------ */
+
+export async function readBank(orgId: string): Promise<BankBook> {
+  const [txnSnap, meta] = await Promise.all([txns(orgId).get(), bankMeta(orgId).get()]);
+  const book: BankBook = {
+    txns: {},
+    rules: parse<Record<string, string>>(meta.data()?.rules, {}),
+    imports: parse<Record<string, BankImport>>(meta.data()?.imports, {}),
+  };
+  for (const d of txnSnap.docs) {
+    const t = parse<BankTxn | null>(d.data().json, null);
+    if (t) book.txns[d.id] = t;
+  }
+  return book;
+}
+
+/** Firestore takes at most 500 writes in a batch. */
+async function commitInChunks(writes: Array<(b: FirebaseFirestore.WriteBatch) => void>) {
+  for (let i = 0; i < writes.length; i += 450) {
+    const batch = adminDb.batch();
+    writes.slice(i, i + 450).forEach((w) => w(batch));
+    await batch.commit();
+  }
+}
+
+export async function changeBank(orgId: string, body: BankChange, by: string): Promise<BankBook> {
+  const now = new Date().toISOString();
+  const writes: Array<(b: FirebaseFirestore.WriteBatch) => void> = [];
+  const put = (t: BankTxn) => writes.push((b) => b.set(txns(orgId).doc(t.id), { imp: t.imp, json: JSON.stringify(t) }));
+
+  // New transactions: a repeat of one already imported is skipped, not overwritten.
+  const added = new Map<string, BankTxn>();
+  const adds = (Array.isArray(body.add) ? body.add : []).slice(0, 3000).map((t) => cleanTxn(t, by, now)).filter((t): t is BankTxn => !!t);
+  if (adds.length) {
+    const existing = new Set<string>();
+    for (let i = 0; i < adds.length; i += 300) {
+      const snaps = await adminDb.getAll(...adds.slice(i, i + 300).map((t) => txns(orgId).doc(t.id)));
+      snaps.forEach((s) => s.exists && existing.add(s.id));
+    }
+    for (const t of adds) {
+      if (existing.has(t.id) || added.has(t.id)) continue;
+      added.set(t.id, t);
+      put(t);
+    }
+  }
+
+  const all = (Array.isArray(body.set) ? body.set : [])
+    .slice(0, 3000)
+    .filter((s): s is Record<string, unknown> => !!s && typeof s === "object" && typeof (s as { id?: unknown }).id === "string");
+  // A change to a transaction added in this same request lands on the pending
+  // copy: `put` serialises at commit time, so the edit goes out with it.
+  for (const s of all) {
+    const pending = added.get(String(s.id));
+    if (pending) applyTxnSet(pending, s, by, now);
+  }
+  const sets = all.filter((s) => !added.has(String(s.id)));
+  for (let i = 0; i < sets.length; i += 300) {
+    const chunk = sets.slice(i, i + 300);
+    const snaps = await adminDb.getAll(...chunk.map((s) => txns(orgId).doc(String(s.id))));
+    snaps.forEach((snap, j) => {
+      const t = snap.exists ? parse<BankTxn | null>(snap.data()?.json, null) : null;
+      if (!t) return;
+      applyTxnSet(t, chunk[j], by, now);
+      put(t);
+    });
+  }
+
+  for (const id of (Array.isArray(body.del) ? body.del : []).slice(0, 5000)) {
+    if (typeof id === "string" && id && !id.includes("/")) writes.push((b) => b.delete(txns(orgId).doc(id)));
+  }
+
+  const touchesMeta = (body.rules && typeof body.rules === "object") || body.import || body.undoImport;
+  if (touchesMeta) {
+    const meta = await bankMeta(orgId).get();
+    const rules = parse<Record<string, string>>(meta.data()?.rules, {});
+    const imports = parse<Record<string, BankImport>>(meta.data()?.imports, {});
+
+    if (body.rules && typeof body.rules === "object") applyRules(rules, body.rules);
+    if (body.import && typeof body.import === "object") {
+      const imp = cleanImport(body.import, by, now);
+      if (imp) imports[imp.id] = imp;
+    }
+    if (typeof body.undoImport === "string" && imports[body.undoImport]) {
+      const undone = await txns(orgId).where("imp", "==", body.undoImport).get();
+      undone.docs.forEach((d) => writes.push((b) => b.delete(d.ref)));
+      delete imports[body.undoImport];
+    }
+    writes.push((b) => b.set(bankMeta(orgId), { rules: JSON.stringify(rules), imports: JSON.stringify(imports) }));
+  }
+
+  await commitInChunks(writes);
+  return readBank(orgId);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Team                                                               */
+/* ------------------------------------------------------------------ */
+
+/** Names of everyone in the workspace, for assigning leads and follow-ups. */
+export async function readTeamNames(orgId: string): Promise<string[]> {
+  const snap = await adminDb.collection("users").where("orgId", "==", orgId).get();
+  return snap.docs
+    .map((d) => String(d.data().name || "").trim())
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b));
+}

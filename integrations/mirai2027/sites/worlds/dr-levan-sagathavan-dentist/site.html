@@ -1,0 +1,221 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Dr Levan Sagathavan, Dentist: home">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#services">Treatments</a><a href="#more">Practices</a><a href="#about">About</a><a href="#enquire">Appointments</a>
+    </nav>
+    <a class="top-call k-press" href="{{tel}}" data-fix="call phone"><span class="top-call-l">Call </span>031 304 6688</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster" data-scrim="left" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-settle">{{video:shade}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 data-enter style="--d:0">Personal dental care in Durban</h1>
+    <p class="hero-sub" data-enter style="--d:90">From check-ups to implants. Dr Levan Sagathavan has over 15 years of experience in restorative and cosmetic dentistry.</p>
+    <div class="hero-acts" data-enter style="--d:160">
+      <a class="b b-blue k-press" href="#enquire" data-fix="booking">Request an appointment</a>
+    </div>
+  </div>
+  <div class="lines" data-enter style="--d:260">
+    <div class="k-wrap lines-in">
+      <p class="lines-h">Three practices, two numbers</p>
+      <a class="line k-press" href="tel:+27313046688" data-fix="call">
+        <span class="line-where"><b>Central Durban</b><span>Durdoc Medical Centre</span></span>
+        <span class="line-num">031 304 6688</span>
+      </a>
+      <a class="line k-press" href="tel:+27314654020">
+        <span class="line-where"><b>Durban South</b><span>Bellair and Hillary</span></span>
+        <span class="line-num">031 465 4020</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="book" aria-labelledby="book-h">
+  <div class="k-wrap book-in">
+    <div class="book-side k-poster" data-scrim="top">
+      <div class="k-bg">{{pic:mirror}}</div>
+      <div class="k-scrim"></div>
+      <div class="book-copy">
+        <h2 id="book-h">Request an appointment</h2>
+        <p class="book-lead">Choose the practice that suits you and a date. The practice will contact you to confirm a time.</p>
+      </div>
+    </div>
+    <form class="form" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="book-h">
+      <fieldset class="pick">
+        <legend>Practice</legend>
+        <label class="opt"><input type="radio" name="practice" value="Durdoc, Durban central" data-tel="+27313046688" data-num="031 304 6688" data-name="Durdoc" checked><span class="opt-in"><b>Durdoc</b><span class="opt-area">Durban central</span><span class="opt-num">031 304 6688</span></span></label>
+        <label class="opt"><input type="radio" name="practice" value="Wakesleigh, Bellair" data-tel="+27314654020" data-num="031 465 4020" data-name="Wakesleigh"><span class="opt-in"><b>Wakesleigh</b><span class="opt-area">Bellair</span><span class="opt-num">031 465 4020</span></span></label>
+        <label class="opt"><input type="radio" name="practice" value="Hillary Dental, Hillary" data-tel="+27314654020" data-num="031 465 4020" data-name="Hillary Dental"><span class="opt-in"><b>Hillary Dental</b><span class="opt-area">Hillary</span><span class="opt-num">031 465 4020</span></span></label>
+      </fieldset>
+      <div class="fields">
+        <label class="f-name">Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Preferred date<input type="date" name="date"></label>
+      </div>
+      <div class="form-acts">
+        <button class="b b-blue k-press" type="submit">Request my appointment</button>
+        <a class="b b-line k-press call-pick" href="{{tel}}" data-fix="call phone"><span>Or call <span class="call-name">Durdoc</span> on <span class="call-num">031 304 6688</span></span></a>
+      </div>
+      <p class="form-note">The practice contacts you to confirm the time.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="treat" id="services" data-fix="services pages seo">
+  <div class="k-wrap">
+    <div class="treat-head">
+      <h2>Treatments</h2>
+      <p>Comprehensive treatment planning, with restorative and cosmetic dentistry. The practice believes preventive care and education are key to dental health.</p>
+    </div>
+    <div class="treat-body">
+      <div class="treat-tabs" role="tablist" aria-label="Treatments, by what they do" hidden>
+        <button class="tab" type="button" role="tab" id="tab-restore" aria-controls="g-restore" aria-selected="true"><b>Restoring teeth</b><span>Implants, crowns and bridges, root canals, dentures</span></button>
+        <button class="tab" type="button" role="tab" id="tab-smile" aria-controls="g-smile" aria-selected="false" tabindex="-1"><b>Changing your smile</b><span>Veneers, whitening, orthodontics and clear aligners</span></button>
+        <button class="tab" type="button" role="tab" id="tab-keep" aria-controls="g-keep" aria-selected="false" tabindex="-1"><b>Keeping teeth healthy</b><span>Oral hygiene and mouth guards</span></button>
+      </div>
+      <figure class="treat-pic">{{pic:tray}}</figure>
+      <div class="treat-panels">
+      <div class="group g-restore" id="g-restore">
+        <h3>Restoring teeth</h3>
+        <ul>
+          <li class="feature"><b>Dental implants</b><span>Dr Sagathavan completed a post-graduate course in dental implantology at the University of Pretoria in 2013.</span></li>
+          <li><b>Crowns and bridges</b><span>Including same-day crowns.</span></li>
+          <li><b>Root canal treatment</b></li>
+          <li><b>Complete or partial dentures</b></li>
+        </ul>
+      </div>
+      <div class="group g-smile" id="g-smile">
+        <h3>Changing your smile</h3>
+        <ul>
+          <li><b>Veneers and smile design</b></li>
+          <li><b>Teeth whitening</b></li>
+          <li><b>Orthodontics and clear aligners</b></li>
+        </ul>
+      </div>
+      <div class="group g-keep" id="g-keep">
+        <h3>Keeping teeth healthy</h3>
+        <ul>
+          <li><b>Oral hygiene</b></li>
+          <li><b>Mouth guards</b></li>
+        </ul>
+      </div>
+      <p class="treat-ask">Not sure what you need? <a href="#enquire">Request a check-up</a> and start there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="where" id="more" data-fix="practices branches call">
+  <div class="city k-poster" data-scrim="top">
+    <div class="k-bg">{{pic:durban}}</div>
+    <div class="k-scrim"></div>
+    <div class="k-wrap city-in">
+      <h2>Three practices in Durban</h2>
+      <p>Dr Sagathavan sees patients in central Durban and in Durban South.</p>
+    </div>
+  </div>
+  <div class="k-wrap places">
+    <article class="place place-central">
+      <p class="place-area">Central Durban</p>
+      <h3>Durdoc Medical Centre</h3>
+      <p class="place-addr">1118 Durdoc Hospital, 460 Anton Lembede Street, Durban Central</p>
+      <a class="place-num" href="tel:+27313046688">031 304 6688</a>
+      <div class="place-acts">
+        <a class="b b-blue k-press" href="tel:+27313046688">Call Durdoc</a>
+        <button class="b b-line k-press" type="button" data-pick="Durdoc, Durban central">Book at Durdoc</button>
+      </div>
+    </article>
+    <div class="south">
+      <p class="place-area">Durban South</p>
+      <article class="place">
+        <h3>Wakesleigh Medical Centre</h3>
+        <p class="place-addr">251 Wakesleigh Road, Bellair, Durban South</p>
+        <div class="place-acts">
+          <a class="b b-blue k-press" href="tel:+27314654020">Call Bellair</a>
+          <button class="b b-line k-press" type="button" data-pick="Wakesleigh, Bellair">Book at Wakesleigh</button>
+        </div>
+      </article>
+      <article class="place">
+        <h3>Hillary Dental</h3>
+        <p class="place-addr">Hillary Shopping Centre, 120 Stella Road, Hillary, Durban South</p>
+        <div class="place-acts">
+          <a class="b b-blue k-press" href="tel:+27314654020">Call Hillary</a>
+          <button class="b b-line k-press" type="button" data-pick="Hillary Dental, Hillary">Book at Hillary</button>
+        </div>
+      </article>
+      <p class="south-num">Both answer on <a href="tel:+27314654020">031 465 4020</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" data-fix="about team trust">
+  <div class="k-wrap about-in">
+    <div class="about-lead">
+      <h2>Gentle, personal care since 2005</h2>
+      <p class="about-big">He gets to know each patient and works to put them at ease.</p>
+      <p>Dr Levan Sagathavan obtained his BChD degree from the University of the Western Cape in 2003. After community service in the Eastern Cape, he opened his first practice in 2005 and his practice at Durdoc in 2009.</p>
+      <p>Luxmi, his registered dental assistant, has worked with him since 2006, and Zinhle has run the front desk since 2013.</p>
+    </div>
+    <ol class="record" aria-label="Dr Sagathavan's practice, by year">
+      <li><time>2003</time><span>BChD degree, University of the Western Cape</span></li>
+      <li><time>2005</time><span>Opens his first practice, after community service in the Eastern Cape</span></li>
+      <li><time>2006</time><span>Luxmi, registered dental assistant, joins him</span></li>
+      <li><time>2009</time><span>Opens his practice at Durdoc</span></li>
+      <li><time>2013</time><span>Post-graduate course in dental implantology, University of Pretoria. Zinhle joins the front desk.</span></li>
+    </ol>
+    <ul class="team" aria-label="The team">
+      <li><b>Dr Levan Sagathavan</b><span>Dentist, BChD (UWC)</span></li>
+      <li><b>Luxmi</b><span>Registered dental assistant, with Dr Sagathavan since 2006</span></li>
+      <li><b>Zinhle</b><span>Practice receptionist, running the front desk since 2013</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours">
+  <div class="k-wrap visit-in">
+    <div>
+      <h2>Visit the Durdoc practice</h2>
+      <p class="visit-addr"><span>1118 Durdoc Medical Centre,</span> <span>460 Anton Lembede Street,</span> <span>central Durban</span></p>
+      <p class="visit-lead">For Bellair or Hillary, call <span class="nw">031 465 4020</span>.</p>
+      <div class="acts">
+        <a class="b b-blue k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=Durdoc%20Centre%2C%20460%20Anton%20Lembede%20Street%2C%20Durban" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="Durdoc Centre, 460 Anton Lembede Street, Durban">Show the map</button>
+      </div>
+    </div>
+    <dl class="facts">
+      <dt>Durdoc</dt><dd><a href="{{tel}}">{{phone}}</a></dd>
+      <dt>Bellair and Hillary</dt><dd><a href="tel:+27314654020">031 465 4020</a></dd>
+      <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Time for a <span class="nw">check-up?</span></p>
+      <p class="foot-lead">Call the practice nearest you or request an appointment online.</p>
+    </div>
+    <div class="foot-acts">
+      <a class="b b-white k-press" href="tel:+27313046688">Durdoc 031 304 6688</a>
+      <a class="b b-white k-press" href="tel:+27314654020">Bellair and Hillary 031 465 4020</a>
+      <a class="b b-ghost k-press" href="#enquire">Request an appointment</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p><strong>Dr Levan Sagathavan, Dentist</strong>. {{address}}. <a href="mailto:{{email}}">{{email}}</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call Durdoc</a>
+  <a href="tel:+27314654020">Call Bellair</a>
+  <a href="#enquire" class="dock-book">Book</a>
+</nav>

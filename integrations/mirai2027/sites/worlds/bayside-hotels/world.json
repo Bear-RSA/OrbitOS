@@ -1,0 +1,136 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "street",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/08/Bayside-West-min-copy.jpg",
+      "max": 1920,
+      "sizes": "100vw",
+      "alt": "A Bayside Hotel on the corner of West Street, Durban, seen from above, with the street running into the city",
+      "source": "client site, 100/108 West Street page"
+    },
+    {
+      "name": "h116",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/116-booking-01-copy-min-scaled.jpg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "A double room at Bayside Hotel 116 West Street with grey curtains and a tea tray",
+      "source": "client site, 116 West Street page"
+    },
+    {
+      "name": "h110",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/110-room-scaled.jpg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "Two double beds against a stone feature wall at Bayside Self-Catering 110 West Street",
+      "source": "client site, 110 West Street page"
+    },
+    {
+      "name": "h108",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/108-WEST-copy-scaled.jpg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "A double room with a pink cushion at Bayside Hotel 100/108 West Street",
+      "source": "client site, 100/108 West Street page"
+    },
+    {
+      "name": "h121",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/baysuite-scaled.jpg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "A room at Bayside Suites 121 West Street with a grey headboard and a wall-mounted TV",
+      "source": "client site, 121 West Street page"
+    },
+    {
+      "name": "h127",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/12/room-1.webp",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "A bedroom with a desk at Bayside Self-Catering Apartments 127 West Street",
+      "source": "client site, 127 West Street page"
+    },
+    {
+      "name": "h14",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/07/Pine-14-Monty-Naicker2.jpg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "A room at Bayside Hotel 14 Pine Street with teal cushions and a desk",
+      "source": "client site, 14 Pine Street page"
+    },
+    {
+      "name": "h97",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-12.45.03-PM-2.jpeg",
+      "sizes": "(min-width: 1100px) 60vw, 100vw",
+      "alt": "Two double beds with green cushions at Bayside Lodge 97 Russell Street",
+      "source": "client site, Russell Street page"
+    },
+    {
+      "name": "standard",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/10/100-west-copy-scaled-1.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "focus": "40% 60%",
+      "alt": "A made double bed with a folded towel and a sunset print on the wall, at Bayside Hotel 100/108 West Street",
+      "source": "client site, 100/108 West Street page"
+    },
+    {
+      "name": "kitchen",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/12/room-5a.webp",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The kitchenette in a self-catering room at 127 West Street: hob, sink, microwave, fridge and a small table",
+      "source": "client site, 127 West Street page"
+    },
+    {
+      "name": "wimpy",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2026/05/Untitled-design.png",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "The dining room of Wimpy Bayside on West Street, with red chairs and round hanging lamps",
+      "source": "client site, homepage"
+    },
+    {
+      "name": "desk",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/08/108-west_-copy.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "focus": "30% 50%",
+      "alt": "The reception desk at a Bayside hotel, with the Bayside sign on the door and a leather couch in the lobby",
+      "source": "client site, 100/108 West Street page"
+    },
+    {
+      "name": "f116",
+      "src": "https://www.baysidegroup.co.za/wp-content/uploads/2024/08/116-bay.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "The white and blue facade of Bayside Hotel 116 West Street, with balconies and palms",
+      "source": "client site, 116 West Street page"
+    }
+  ],
+  "videos": [
+    {
+      "name": "shore",
+      "src": "https://cdn.pixabay.com/video/2022/11/11/138588-770315514_large.mp4",
+      "start": 16.5,
+      "duration": 8,
+      "fade": 1.2,
+      "width": 1920,
+      "fps": 25,
+      "crf": 27,
+      "crfM": 29,
+      "flip": true,
+      "focus": "50% 40%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 640,
+        "x": 0.55,
+        "focus": "50% 40%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Out-of-focus waves rolling onto a beach under an orange sky at sunrise",
+      "credit": {
+        "what": "Waves at sunrise (video)",
+        "by": "Natures_Embrace",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-138588/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, ScrollText, Lock, Settings, LucideIcon } from "lucide-react";
+import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, ScrollText, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { cn } from "@/lib/utils/classnames";
 
 /* ------------------------------------------------------------------ */
@@ -27,6 +28,8 @@ interface NavItem {
   icon: LucideIcon;
   /** Owner-only destinations are filtered out for members. */
   ownerOnly?: boolean;
+  /** Shown only in the workspace that owns the sales desk. */
+  deskOnly?: boolean;
 }
 
 const ITEMS: NavItem[] = [
@@ -41,6 +44,8 @@ const ITEMS: NavItem[] = [
   { href: "/transcripts", label: "Transcripts", icon: ScrollText },
   /* Sits after the day-to-day destinations and before Settings: the
      Vault is something you go to on purpose, not somewhere you live. */
+  /* MiraiStack's own sales desk; no other workspace sees it. */
+  { href: "/desk", label: "Sales desk", icon: Briefcase, deskOnly: true },
   { href: "/vault", label: "Vault", icon: Lock },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
@@ -66,7 +71,9 @@ export function AppNav({ uid, orgId, className, hide }: AppNavProps) {
   const pathname = usePathname();
   const unread = useUnreadMessages(uid, orgId);
   const hasUnread = unread.length > 0;
-  const items = hide?.length ? ITEMS.filter((item) => !hide.includes(item.href)) : ITEMS;
+  const items = ITEMS.filter(
+    (item) => (!item.deskOnly || isDeskOrg(orgId)) && !(hide?.length && hide.includes(item.href))
+  );
 
   const listRef = useRef<HTMLUListElement>(null);
   // Which edges have destinations scrolled out of view, for the edge fades.

@@ -1,0 +1,41 @@
+{
+  "_comment": "Marco's Italian Umhlanga. Design brief from Sept 2026 sector research. Founded 1999 in Morningside by Marco and Mamma Luciana. Logo is a white wordmark — supply a colour version if one exists.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Marco's Italian Umhlanga",
+    "location": "Umhlanga",
+    "sector": "Restaurant — Italian & wood-fired pizza",
+    "contactName": "Marco",
+    "contactRole": "Owner",
+    "contactRoute": "031 561 1926 — family business; ask for Marco. Surname not published, confirm on the call."
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Outfit',-apple-system,'Segoe UI',Roboto,sans-serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 700,
+    "headingTracking": "-.02em",
+    "radius": "16px"
+  },
+  "headline": "Wood-fired pizza and Italian cooking since 1999.",
+  "subhead": "Started in Morningside by Marco and his mother, Luciana. Now in Umhlanga Village. See the menu and book a table.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "Wood-fired pizza"
+    },
+    {
+      "name": "Pasta"
+    },
+    {
+      "name": "Antipasti"
+    },
+    {
+      "name": "Family platters"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

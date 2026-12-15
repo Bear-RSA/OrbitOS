@@ -1,0 +1,190 @@
+{
+  "_comment": "Little Havana, Umhlanga. They own littlehavana.co.za but it serves an empty Apache directory listing (webroot last modified 2 Dec 2024). Facts below are from public directory listings and press - VERIFY THE AWARD AND HOURS WITH THE OWNER BEFORE SENDING.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Little Havana",
+    "location": "Umhlanga Rocks",
+    "sector": "Restaurant — steakhouse & seafood",
+    "phone": "081 393 8205",
+    "whatsapp": "27813938205",
+    "contactName": "Jose Goncalves",
+    "contactRole": "Owner-patron, Havana Grill group",
+    "contactRoute": "Little Havana launched March 2012 out of Havana Grill (Suncoast, 2003). 081 393 8205 — confirm he still owns Little Havana specifically."
+  },
+  "_brand_note": "No existing site to extract from. A warm, meat-forward palette appropriate to a dry-aging steakhouse, deliberately restrained. Replace with their real brand assets on approval.",
+  "brand": {
+    "colors": [
+      {
+        "hex": "#8c2f24",
+        "weight": 40
+      },
+      {
+        "hex": "#c8873f",
+        "weight": 22
+      },
+      {
+        "hex": "#1c1a18",
+        "weight": 30
+      }
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "logoUrl": "",
+    "wordmark": "Little Havana"
+  },
+  "headline": "Dry-aged steak from our own butchery, in the heart of Umhlanga Village.",
+  "subhead": "Free-range, hormone-free cuts aged in-house, plus the day's line fish. Granada Square, Chartwell Drive. Booking essential.",
+  "cta": "Book a table",
+  "reassurance": "Booking essential — please reserve at least 48 hours ahead for dinner and weekends",
+  "proofPoints": [
+    {
+      "n": "2015",
+      "l": "Voted Best Steakhouse in South Africa (Wolftrap)"
+    },
+    {
+      "n": "In-house",
+      "l": "Own butchery, dry-aged on site"
+    },
+    {
+      "n": "R220",
+      "l": "Average main course"
+    }
+  ],
+  "services": [
+    {
+      "name": "Dry-aged steak",
+      "desc": "Free-range, hormone-free cuts processed and aged in our own butchery.",
+      "link": "See the cuts"
+    },
+    {
+      "name": "Fresh line fish",
+      "desc": "Whatever came off the boat that morning, simply grilled.",
+      "link": "Today's catch"
+    },
+    {
+      "name": "Lunch, 12:00–15:00",
+      "desc": "A shorter midday menu for Umhlanga Village and the office crowd.",
+      "link": "Lunch menu"
+    },
+    {
+      "name": "Dinner, 17:00–21:00",
+      "desc": "The full menu and the wine list, seven days a week.",
+      "link": "Dinner menu"
+    },
+    {
+      "name": "Private dining",
+      "desc": "Granada Square room for celebrations and company dinners.",
+      "link": "Enquire"
+    },
+    {
+      "name": "Butchery counter",
+      "desc": "Take the same cuts home to cook yourself.",
+      "link": "What's available"
+    }
+  ],
+  "process": [
+    {
+      "t": "Book your table",
+      "d": "Online in thirty seconds, or WhatsApp us. 48 hours ahead for weekends."
+    },
+    {
+      "t": "We confirm",
+      "d": "A confirmation the same day, with directions and parking."
+    },
+    {
+      "t": "Choose your cut",
+      "d": "See the ageing room, pick your steak, tell us how you want it."
+    },
+    {
+      "t": "We look after you",
+      "d": "One kitchen, one butchery, no shortcuts."
+    }
+  ],
+  "award": {
+    "title": "Best Steakhouse in South Africa — Wolftrap, 2015",
+    "detail": "A national award that currently appears nowhere on a website you own."
+  },
+  "testimonial": {
+    "quote": "Replace with a real guest review — there are strong ones on Tripadvisor and EatOut that they can ask permission to quote.",
+    "author": "Guest name, Umhlanga"
+  },
+  "faqs": [
+    {
+      "q": "Do I need to book?",
+      "a": "Yes — booking is essential, especially for dinner and weekends. Please reserve at least 48 hours ahead."
+    },
+    {
+      "q": "Where exactly are you?",
+      "a": "18 Granada Square, 16 Chartwell Drive, Umhlanga Village — above Pintxada."
+    },
+    {
+      "q": "What does a main cost?",
+      "a": "Main courses average around R220."
+    },
+    {
+      "q": "What are your hours?",
+      "a": "Lunch 12:00–15:00 and dinner 17:00–21:00, seven days a week."
+    },
+    {
+      "q": "Can I buy the meat to take home?",
+      "a": "Yes — the same dry-aged, free-range cuts are available from our butchery counter."
+    }
+  ],
+  "narrative": {
+    "coverHeadline": "Little Havana has a domain, a server, and no website.",
+    "coverSub": "littlehavana.co.za resolves to an empty web server directory. This is what you are paying hosting for, what it is costing you, and what should be there instead.",
+    "summary": [
+      "littlehavana.co.za resolves, responds, and serves nothing. The webroot contains a single empty cgi-bin folder, last modified 2 December 2024. There is no home page, no menu, and no way to book.",
+      "The practical effect is that an award-winning steakhouse has handed its entire online presence to third parties. Every search for Little Havana lands on Tripadvisor, EatOut, Crave or Facebook — platforms that rank you against your competitors, sell advertising to them, and own the relationship with your guests.",
+      "Nothing here needs fixing. Something needs building."
+    ],
+    "criticalSummary": "The domain serves an Apache directory listing rather than a website. There is no page for Google to index, no menu for anyone to read, and no booking path of any kind.",
+    "desktopFoldCaption": "This is the whole website. An unstyled server directory listing — what a customer sees when they type your address.",
+    "mobileFoldCaption": "The same on a phone, where most restaurant searches happen.",
+    "visitorExperience": [
+      "Typing littlehavana.co.za gives a bare server file listing — not a page, not an error, just the inside of a web server.",
+      "There is no menu, so the dishes you are known for are invisible to every search.",
+      "There is no way to book, so every reservation still depends on someone answering the phone mid-service.",
+      "The 2015 Best Steakhouse award appears on none of it.",
+      "Anyone searching for you is delivered to Tripadvisor, EatOut or Facebook — each of which shows your competitors alongside you."
+    ],
+    "recommendations": [
+      "Build and publish an actual website on the domain you already own and already pay to host.",
+      "Put the menu online as real text, so every dish can rank for the searches people actually make.",
+      "Add online booking and a WhatsApp link, so reservations arrive outside service hours.",
+      "Claim the Google Business listing with hours, photographs and structured data.",
+      "Ongoing hosting and care so it stays fast, secure and current."
+    ],
+    "mockIntro": "Because there is no existing site to redesign, the mock-up below is a proposal for what should exist. It is real, responsive HTML you can open in a browser. The colours are a starting suggestion, not your brand — we would use your real logo and palette on approval.",
+    "principles": [
+      {
+        "t": "The menu is the website",
+        "d": "For a restaurant, menu text is the single biggest source of search traffic. It goes on the page as words, never as a PDF."
+      },
+      {
+        "t": "Booking in one tap",
+        "d": "Online booking plus WhatsApp, so a reservation never depends on catching the phone during service."
+      },
+      {
+        "t": "Show the butchery",
+        "d": "In-house dry-ageing is the thing competitors cannot copy. It leads."
+      },
+      {
+        "t": "Own your own search result",
+        "d": "Your site, your booking, your guest relationship — not a directory's."
+      }
+    ],
+    "proposalIntro": "There is no existing website to revamp, so this proposal covers building one from scratch on the domain you already own."
+  },
+  "design": {
+    "fontHeading": "'Fraunces',Georgia,'Times New Roman',serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "-.012em",
+    "radius": "3px"
+  },
+  "_design_note": "Typography chosen for this restaurant tier from Sept 2026 sector research, not a shared template.",
+  "cta2": "See the menu"
+}

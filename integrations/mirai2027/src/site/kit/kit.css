@@ -1,0 +1,112 @@
+/* MiraiStack premium kit (sites/PREMIUM-WORKFLOW.md). Loaded before world.css when world.json has "kit": true.
+   Everything here is opt-in by class or attribute, so a world keeps its own look.
+   Tokens a world may override: --ink (darkest brand ink), --scrim (0..1), --scrim-side (left|right|bottom|top). */
+
+:root {
+  /* motion (Emil Kowalski curves; never ease-in on UI) */
+  --k-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --k-inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --k-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --k-press: 160ms;
+  --k-ui: 220ms;
+  --k-reveal: 900ms;
+  --k-hero: 2200ms;
+  /* 4px spacing scale */
+  --k-1: 4px; --k-2: 8px; --k-3: 12px; --k-4: 16px; --k-5: 24px; --k-6: 32px;
+  --k-7: 48px; --k-8: 64px; --k-9: 96px; --k-10: 128px; --k-11: 176px;
+  --k-wrap: 1360px;
+  --k-gutter: clamp(20px, 4vw, 56px);
+}
+
+.k-pic { display: contents; }
+.k-pic > source { display: none; }
+.k-wrap { width: min(100% - 2 * var(--k-gutter), var(--k-wrap)); margin-inline: auto; }
+
+/* ---------- Poster hero: full-bleed photo, type on its calm side, one-sided scrim -------- */
+.k-poster { position: relative; isolation: isolate; min-height: var(--k-poster-h, 88svh); display: grid; overflow: clip; color: var(--k-poster-ink, #fff); }
+.k-poster > .k-bg { position: absolute; inset: 0; z-index: -2; }
+.k-poster > .k-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-poster > .k-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* brand ink, strongest at the text edge, gone by ~55% of the width. Never a uniform wash. */
+  background: linear-gradient(var(--k-scrim-dir, 90deg),
+    color-mix(in oklab, var(--ink, #111) calc(var(--scrim, .55) * 100%), transparent) 0%,
+    color-mix(in oklab, var(--ink, #111) calc(var(--scrim, .55) * 55%), transparent) 30%,
+    transparent var(--k-scrim-end, 56%)); }
+.k-poster[data-scrim="right"] { --k-scrim-dir: 270deg; }
+.k-poster[data-scrim="bottom"] { --k-scrim-dir: 0deg; }
+.k-poster[data-scrim="top"] { --k-scrim-dir: 180deg; }
+.k-poster[data-scrim="none"] > .k-scrim { display: none; }
+
+/* P1 Hero Settle: the photo eases from 1.06 to 1 once, over 2.2s */
+@keyframes k-settle { from { transform: scale(1.06); } to { transform: none; } }
+.k-settle img { animation: k-settle var(--k-hero) var(--k-out) both; transform-origin: var(--k-settle-origin, 60% 40%); }
+
+/* P2 Editorial Entrance: H1 leads, varied gaps; everything in by ~900ms */
+@keyframes k-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.js [data-enter] { animation: k-enter 700ms var(--k-out) both; animation-delay: calc(var(--d, 0) * 1ms + 120ms); }
+
+/* P3 Curtain Reveal: for 2-3 images only. Content is visible without JS and never re-hides. */
+/* the clip sits on the image, not the observed box, so IntersectionObserver still sees the figure */
+.k-curtain img { clip-path: inset(0 0 0 0); transition: clip-path 1100ms var(--k-inout), transform 1400ms var(--k-out); }
+.js .k-curtain:not(.is-in) img { clip-path: inset(0 0 100% 0); transform: scale(1.08); }
+
+/* P4 Window Expand: an inset rounded window that opens to full-bleed as it scrolls in (native timeline only) */
+@supports (animation-timeline: view()) {
+  @keyframes k-window { from { clip-path: inset(var(--k-win-y, 7%) var(--k-win-x, 14%) round 20px); } to { clip-path: inset(0 0 0 0 round 0); } }
+  .k-window { animation: k-window linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  /* P5 Depth Drift: one layer only */
+  @keyframes k-drift { from { transform: translateY(var(--k-drift, -6%)); } to { transform: translateY(calc(var(--k-drift, -6%) * -1)); } }
+  .k-drift { animation: k-drift linear both; animation-timeline: view(); }
+}
+
+/* P6 Before/After wipe */
+.k-wipe { position: relative; overflow: hidden; --pos: 50%; touch-action: pan-y; }
+.k-wipe > :is(img, picture img) { display: block; width: 100%; height: auto; }
+.k-wipe .k-after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.k-wipe .k-after img { width: 100%; height: 100%; object-fit: cover; }
+.k-wipe input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.k-wipe .k-bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-1px); pointer-events: none; }
+
+/* P7 Press and hover craft */
+.k-press { transition: transform var(--k-press) var(--k-out), background-color var(--k-ui) var(--k-out), color var(--k-ui) var(--k-out), border-color var(--k-ui) var(--k-out); }
+.k-press:active { transform: scale(0.97); }
+
+/* Real-review rail with a pause button (reviews must be real, dated, sourced) */
+.k-rail { display: flex; gap: var(--k-5); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.k-rail > * { scroll-snap-align: start; flex: 0 0 min(86vw, 440px); }
+
+/* P12b Background loop video: poster underneath, video fades in over it once playing */
+.k-video { position: relative; width: 100%; height: 100%; }
+.k-video :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-video video { opacity: 0; transition: opacity 900ms var(--k-out); }
+.k-video.is-playing video { opacity: 1; }
+.k-settle .k-video { animation: k-settle var(--k-hero) var(--k-out) both; transform-origin: var(--k-settle-origin, 60% 40%); }
+.k-settle .k-video img { animation: none; }
+.k-vtoggle { position: absolute; z-index: 5; top: var(--k-vt-top, 16px); right: var(--k-vt-right, 16px); bottom: var(--k-vt-bottom, auto); left: var(--k-vt-left, auto);
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--k-vt-ink, #fff); background: var(--k-vt-bg, color-mix(in oklab, var(--ink, #111) 55%, transparent)); border: 1px solid var(--k-vt-line, rgb(255 255 255 / .4));
+  transition: background-color var(--k-ui) var(--k-out), transform var(--k-press) var(--k-out); }
+.k-vtoggle[hidden] { display: none; }
+.k-vtoggle svg { width: 14px; height: 14px; fill: currentColor; }
+.k-vtoggle .k-play, .k-vtoggle[aria-pressed="true"] .k-pause { display: none; }
+.k-vtoggle[aria-pressed="true"] .k-play { display: inline; }
+.k-vtoggle:active { transform: scale(0.94); }
+@media (hover: hover) { .k-vtoggle:hover { background: color-mix(in oklab, var(--ink, #111) 80%, transparent); } }
+
+/* Credits line for mood stock */
+.k-credits { font-size: 13px; line-height: 1.5; opacity: .78; max-width: 90ch; }
+.k-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Focus: always visible, never removed */
+:where(#site) :focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+
+/* Reduced motion is gentler, not zero: keep short fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  .k-settle img, .k-settle .k-video { animation: none; }
+  .k-video video { display: none; }
+  .js [data-enter] { animation: k-fade 300ms linear both; animation-delay: 0ms; }
+  @keyframes k-fade { from { opacity: 0; } to { opacity: 1; } }
+  .js .k-curtain:not(.is-in) img { clip-path: none; transform: none; }
+  .k-window, .k-drift { animation: none !important; clip-path: none !important; transform: none !important; }
+  .k-press:active { transform: none; }
+}

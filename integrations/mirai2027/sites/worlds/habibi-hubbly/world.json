@@ -1,0 +1,32 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.04, "contrast": 1.04 },
+  "images": [
+    { "name": "smoke", "src": "https://www.habibihubbly.co.za/images/qpthwro.jpg", "max": 1600, "priority": true, "sizes": "100vw",
+      "alt": "Smoke drifting from a hubbly pipe against a black background", "source": "client site habibihubbly.co.za (homepage)" },
+    { "name": "tongs", "src": "https://www.habibihubbly.co.za/images/shisha-smoking.jpg", "sizes": "(max-width: 640px) 160vw, 125vw",
+      "alt": "Tongs placing a coal on a foil-covered bowl, in black and white", "source": "client site habibihubbly.co.za (homepage)" },
+    { "name": "coal", "src": "https://www.habibihubbly.co.za/images/coalimg.jpg", "crop": { "left": 0.12 }, "sizes": "(min-width: 960px) 900px, 100vw",
+      "alt": "A coal glowing orange on a hubbly bowl, throwing sparks", "source": "client site habibihubbly.co.za (charcoal page banner)" },
+    { "name": "leaves", "src": "sites/assets/stock/habibi-hubbly-leaves.jpg", "max": 2400, "sizes": "(max-width: 640px) 170vw, 100vw", "grade": { "brightness": 0.86 }, "mood": true,
+      "alt": "Tobacco leaves hanging to dry on a wooden pole",
+      "credit": { "what": "Tobacco leaves air curing, Cuba", "by": "Alexander Klink", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Tobacco_Air_Curing_Cuba1.jpg", "via": "Wikimedia Commons" } },
+
+    { "name": "p-tall", "src": "https://www.habibihubbly.co.za/images/l1.jpg", "grade": false, "sizes": "120px", "alt": "A tall hubbly pipe with a black hose", "source": "client site (Hubblys page)" },
+    { "name": "p-egypt", "src": "https://www.habibihubbly.co.za/images/e1.jpg", "grade": false, "sizes": "140px", "alt": "A small hubbly with a blue glass base and a blue hose", "source": "client site (Hubblys page)" },
+    { "name": "p-ball", "src": "https://www.habibihubbly.co.za/images/emaball.jpg", "grade": false, "sizes": "120px", "alt": "A hubbly with a round black and white base", "source": "client site (Hubblys page)" },
+    { "name": "p-held", "src": "https://www.habibihubbly.co.za/images/h_held.jpg", "grade": false, "sizes": "130px", "alt": "A mini hand-held hubbly with a pink base", "source": "client site (Hubblys page)" },
+    { "name": "p-rotator", "src": "https://www.habibihubbly.co.za/images/rotator-hookah-35.jpg", "grade": false, "sizes": "130px", "alt": "A rotating hubbly pipe", "source": "client site (Hubblys page)" },
+
+    { "name": "t-apple", "src": "https://www.habibihubbly.co.za/images/r2_50g_pack_two_apple_copy_1.png", "grade": false, "sizes": "140px", "alt": "A 50 g box of Al-Fakher two apple flavour tobacco", "source": "client site (Tobacco page)" },
+
+    { "name": "c-fakher", "src": "https://www.habibihubbly.co.za/images/coal-al-fakher-quick-light-box-33mm-l.jpg", "grade": false, "sizes": "140px", "alt": "A box of Al-Fakher quick lighting charcoal", "source": "client site (Charcoal page)" },
+    { "name": "c-instant", "src": "https://www.habibihubbly.co.za/images/hookahinstantlite.jpg", "grade": false, "sizes": "150px", "alt": "Hookah instant-lite charcoal in gold foil rolls", "source": "client site (Charcoal page)" },
+    { "name": "c-coconut", "src": "https://www.habibihubbly.co.za/images/amaren_blue_mix_coconut_coal_cubes__75569143678273112801280.jpg", "grade": false, "sizes": "150px", "alt": "A box of Amaren coconut shell charcoal cubes", "source": "client site (Charcoal page)" },
+
+    { "name": "a-clay", "src": "https://www.habibihubbly.co.za/images/claytop.jpg", "grade": false, "sizes": "150px", "alt": "Two classic clay tops", "source": "client site (Accessories page)" },
+    { "name": "a-hose", "src": "https://www.habibihubbly.co.za/images/hose.jpg", "grade": false, "sizes": "150px", "alt": "Plastic hubbly hoses in four colours", "source": "client site (Accessories page)" },
+    { "name": "a-bottle", "src": "https://www.habibihubbly.co.za/images/egyptbott.jpg", "grade": false, "sizes": "150px", "alt": "Large painted Egyptian bottles in blue and green", "source": "client site (Accessories page)" },
+    { "name": "a-brush", "src": "https://www.habibihubbly.co.za/images/cleaningbrushes.jpg", "grade": false, "sizes": "120px", "alt": "Two blue hubbly cleaning brushes", "source": "client site (Accessories page)" }
+  ]
+}

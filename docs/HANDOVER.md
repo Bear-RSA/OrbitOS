@@ -57,6 +57,8 @@ Vercel under Project Settings, Environment Variables.
 | `BILLING_GUARDRAILS_ENABLED` | Must be `true` for plan limits to apply | Plan limits are not enforced. Hard cost ceilings still apply |
 | `GIPHY_API_KEY` | GIPHY developer dashboard | The GIF tab says it is unavailable. Emoji still work |
 | `NEXT_PUBLIC_SALES_EMAIL` | Optional | Upgrade requests go to `accounts@miraistack.co.za` |
+| `NEXT_PUBLIC_SALES_DESK_ORG_ID` | The id of the MiraiStack workspace (Firebase console, Firestore, `organizations`) | The sales desk at `/desk` and the concept sites at `/s/<id>` are switched off |
+| `PIXABAY_API_KEY` | pixabay.com, API docs page, while signed in | The sales desk cannot search for photos and videos for concept sites |
 
 Generate a random secret with:
 

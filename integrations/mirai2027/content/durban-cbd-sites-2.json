@@ -1,0 +1,1303 @@
+{
+  "date": "10 December 2026",
+  "leads": [
+    {
+      "slug": "a-bassa-and-sons",
+      "name": "A.Bassa & Sons",
+      "domain": "abassa.co.za",
+      "address": "46 Denis Hurley Street, Durban, KwaZulu-Natal, 4001",
+      "contact": {
+        "name": "Naseem Yunus Bassa",
+        "role": "Member / director",
+        "salutation": "Dear Mr Bassa"
+      },
+      "contactRoute": "info@abassa.co.za or 031 306 2667. Named as member/director/owner of A.Bassa & Sons CC on the B-BBEE sworn affidavit dated 18 October 2023, published on their own Certificates page: https://abassa.co.za/wp-content/uploads/2023/10/BEE.pdf",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "E-commerce Setup",
+          "why": "Your 2,600-plus products, basket and PayFast checkout need to move across intact."
+        }
+      ],
+      "headline": "More orders and enquiries from buyers who find A.Bassa & Sons online",
+      "subhead": "A.Bassa & Sons already runs a real online shop, with thousands of products, PayFast checkout and same-day dispatch. A few gaps, such as two different free-delivery amounts and no description for Google, cost it buyers who are ready to order.",
+      "opening": [
+        "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at abassa.co.za as a hardware buyer would, on a phone.",
+        "Most of the shop works well. Four things get in the way of an order, and we have fixed each one in a concept you can click through."
+      ],
+      "findings": [
+        {
+          "title": "Google gets no description of the shop",
+          "evidence": "<title>Wholesale Distributors - A.Bassa &amp; Sons</title>; no <h1>; no <meta name=\"description\">",
+          "impact": "Buyers searching for a hardware or household wholesaler in Durban see a vague result, or none, so a business trading since 1943 loses searches to newer competitors."
+        },
+        {
+          "title": "Two different free-delivery amounts on one page",
+          "evidence": "\"Free Delivery Over R500.00\" and \"Over R1000 Free Delivery.\"",
+          "impact": "A buyer can't tell what delivery will cost. Some will email to ask, and some will leave the basket."
+        },
+        {
+          "title": "Phone visitors can't zoom in",
+          "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
+          "impact": "Prices, sizes and product codes are small on a phone. Buyers who can't enlarge them, especially older ones, are more likely to give up."
+        },
+        {
+          "title": "Spelling mistakes on the first screen",
+          "evidence": "MAINTANANCE; TRMMING KNIVES BLADE 18MM 10 PC IN BOX; A.Bassa &amp; Sons 2025 Powered by Webfox",
+          "impact": "Small errors make a careful, long-established business look careless, and spelling mistakes in product names also make them harder to find in search."
+        }
+      ],
+      "keep": [
+        "Your catalogue, product counts, PayFast checkout and the detailed delivery FAQ are worth keeping as they are."
+      ],
+      "plan": [
+        "A first screen that says what you sell, where you are and since when, with your number and an enquiry form one tap away.",
+        "Your nine biggest ranges on the homepage, with the number of products in each.",
+        "Delivery explained once: courier, same-day dispatch before 15:00, delivery times by region and a single free-delivery amount.",
+        "Pinch-zoom restored and a lighter first screen for buyers on mobile data.",
+        "A proper title, description and business details for Google, with every heading spell-checked."
+      ],
+      "previewUrl": "https://a-bassa-and-sons-preview.vercel.app",
+      "scoreBefore": 72
+    },
+    {
+      "slug": "habibi-hubbly",
+      "name": "Habibi Hubbly",
+      "domain": "habibihubbly.co.za",
+      "address": "86 Bertha Mkhize Street, Durban, 4001",
+      "contact": {
+        "name": "",
+        "role": "Owner",
+        "salutation": "Dear Habibi Hubbly team"
+      },
+      "contactRoute": "info@habibihubbly.co.za or (031) 301 1867, both from https://www.habibihubbly.co.za/contact.html. No owner or director is named on the site; web search was unavailable for this round, so LinkedIn and directory checks are still to do.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Wholesale enquiries arrive in your inbox with the buyer's name, company and phone number already filled in."
+        }
+      ],
+      "headline": "More wholesale buyers who know where to find you and how to order",
+      "subhead": "Habibi Hubbly stocks the brands hubbly smokers ask for, at wholesale and retail. The website, unchanged since 2016, hides the address and phone number from anyone who lands on the homepage.",
+      "opening": [
+        "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at habibihubbly.co.za as a shop or lounge owner looking for a supplier would, on a phone.",
+        "We found four things that stand between a buyer and a call to your store, and we have fixed each one in a concept you can click through."
+      ],
+      "findings": [
+        {
+          "title": "The homepage doesn't say where you are or how to call",
+          "evidence": "index.html: 0 tel: links, 0 mailto: links, no 'Bertha Mkhize' anywhere on the page",
+          "impact": "A buyer who lands on the homepage has to hunt for the Contact page to find the store or a phone number. The range pages say 'visit our store' without saying where it is."
+        },
+        {
+          "title": "Google sees 'HOME' and no heading",
+          "evidence": "<title>HABIBI HUBBLY | HOME</title>; no <h1>",
+          "impact": "Searches for hubbly wholesale or hubbly tobacco in Durban have little to match, so the store is easy to miss."
+        },
+        {
+          "title": "Every word is in capital letters",
+          "evidence": "HABIBI HUBBLY IS A DURBAN BASED WHOLESALER AND RETAILER OF THE FINEST HUBBLY PRODUCTS AND ACCESSORIES.",
+          "impact": "Long paragraphs in capitals are slow to read on a phone, and buyers skim past the brands and pipe sizes they came for."
+        },
+        {
+          "title": "The site was last touched in 2016",
+          "evidence": "<meta name=\"generator\" content=\"2015.2.1.352\"/>; © 2016 Habibi Hubbly. All Rights Reserved",
+          "impact": "A footer from 2016 makes buyers wonder if the store is still trading. The tool it was built with is no longer supported, so even small changes are hard to make."
+        }
+      ],
+      "keep": [
+        "Your logo, your red and black look, and the range lists for pipes, tobacco, charcoal and accessories are worth keeping."
+      ],
+      "plan": [
+        "A first screen that says what you sell and where, with a tap-to-call number and the store address.",
+        "Your whole range (pipes, tobacco brands, charcoal and accessories) on one easy-to-scan page.",
+        "An enquiry form for wholesale buyers, with a field for company name.",
+        "Directions and a map to 86 Bertha Mkhize Street, and a call button that stays on every phone screen.",
+        "A proper title and description for Google, in a modern site you can update."
+      ],
+      "previewUrl": "https://habibi-hubbly-preview.vercel.app",
+      "scoreBefore": 36
+    },
+    {
+      "slug": "namisile-cleaning",
+      "name": "Namisile Cleaning and Truck Washing",
+      "domain": "namisilecleaning.co.za",
+      "address": "1415 Arnleigh Court, 186 Victoria Embankment (Margaret Mncadi Avenue), Durban, 4001",
+      "contact": {
+        "name": "Namisile Gumede",
+        "role": "Founder",
+        "salutation": "Dear Ms Gumede"
+      },
+      "contactRoute": "info@namisilecleaning.co.za or 076 127 9358. Namisile Gumede is named as Founder (with Nosipho and Nkululeko Gumede as Directors) on https://namisilecleaning.co.za/about/",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Quote requests arrive with the service, the site details and a phone number, ready to price."
+        }
+      ],
+      "headline": "More quote requests from facilities and fleet managers",
+      "subhead": "Namisile Cleaning has been trading since 2006 and has worked for clients such as Transnet and eThekwini Municipality. Its website still leads with a COVID-19 notice, and its 'Request a quote' button doesn't work.",
+      "opening": [
+        "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at namisilecleaning.co.za as a facilities manager looking for a cleaning contractor would, on a phone.",
+        "We found five things that stop a ready buyer from asking for a quote, and we have fixed each one in a concept you can click through."
+      ],
+      "findings": [
+        {
+          "title": "The 'Ready to book' buttons don't do anything",
+          "evidence": "<p class=\"elementor-icon-box-description\"> Request a quote</p> (no <a> around Call, Email or Request a quote)",
+          "impact": "The visitor who is ready to buy taps 'Request a quote' and nothing happens. Some will try the menu; many will simply go to the next contractor."
+        },
+        {
+          "title": "A COVID-19 notice still leads the homepage",
+          "evidence": "COVID-19 update ... Daily body temperature checks; © Copyright 2022 ; Namisile Cleaning",
+          "impact": "Procurement teams judge a contractor partly on how current it looks. A 2020 notice and a 2022 footer suggest a business that has gone quiet."
+        },
+        {
+          "title": "The first screen doesn't say what you do",
+          "evidence": "no <h1>; no <meta name=\"description\">; first screen: 'Namisile Cleaning and Truck Washing · Get Started'",
+          "impact": "A visitor sees a stock photo of an empty office and 'Get Started'. Google gets no description and no main heading to work with."
+        },
+        {
+          "title": "Your client list is a picture Google can't read",
+          "evidence": "<img ... alt=\"\" data-src=\".../2023/03/Our_Client_logos.jpg\">",
+          "impact": "Transnet and eThekwini Municipality are strong proof for a buyer, but they sit on a separate page as one image, so search engines and many visitors never see them."
+        },
+        {
+          "title": "Typos and two different postal codes",
+          "evidence": "servicesfrom; government.We; 186 Victoria Embankment | DurbanKZN | South Africa | 4000",
+          "impact": "Small slips in the copy and address undermine a company that sells attention to detail."
+        }
+      ],
+      "keep": [
+        "Your logo and blue, your service lists, your team photos and the Meet the Team section are worth keeping."
+      ],
+      "plan": [
+        "A first screen that says what you do, where and since when, beside your own truck-washing photo.",
+        "A working quote form, with the service chosen from a list, plus call and email buttons that really work.",
+        "Your six services written out clearly, with the COVID-era notice gone.",
+        "Your clients listed on the homepage as text that buyers and Google can read.",
+        "Your founder and directors named in an About section, and one correct address with directions."
+      ],
+      "previewUrl": "https://namisile-cleaning-preview.vercel.app",
+      "scoreBefore": 50
+    },
+    {
+      "slug": "saito-sewing-machines",
+      "name": "Saito Sewing Machines",
+      "domain": "saito.co.za",
+      "address": "Saito Head Office, 31 Florence Nzama (Prince Alfred) Street, Durban, 4001",
+      "contact": {
+        "name": "",
+        "role": "Owner / director",
+        "salutation": "Dear Saito team"
+      },
+      "contactRoute": "orders@saito.co.za (from https://www.saito.co.za/shipping-returns) or 0861 746 437. The site is run by Ramsi CC / the Ramsi Group (footer copyright, logo alt text, and the shipping and warranty terms), but no person is named. Web search was unavailable this round, so LinkedIn and CIPC checks for Ramsi CC's directors are still to do.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "E-commerce Setup",
+          "why": "Your online shop, product range and checkout need to move across intact."
+        },
+        {
+          "name": "Form Integration",
+          "why": "Machine and spare-part enquiries arrive with the make, model and a phone number."
+        }
+      ],
+      "headline": "More calls and enquiries from buyers who already want a Saito",
+      "subhead": "Saito has a strong story: its own machine range, over 10,000 spare parts and more than 700 dealers. But on a phone, the website makes it hard to call, and its Contact page has no number or email.",
+      "opening": [
+        "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at saito.co.za as a dressmaker looking for a machine or a spare part would, on a phone.",
+        "We found four things that stop a ready buyer from getting in touch, and we have fixed each one in a concept you can click through."
+      ],
+      "findings": [
+        {
+          "title": "The phone number can't be tapped",
+          "evidence": "<li class=\"phone\"><span>0861 746 437</span></li>; 0 tel: links",
+          "impact": "Sewing machine buyers want to ask before they spend R3,000 or more. On a phone they have to copy the number by hand, so questions go unasked, or get left where nobody answers them."
+        },
+        {
+          "title": "The Contact page has no phone number or email",
+          "evidence": "/contactus: 0 tel: links, 0 mailto: links; 'orders@saito.co.za' appears only on /shipping-returns",
+          "impact": "Dealers and buyers who go to 'Contact us' expect a number and an email. They find only an address and a form, with no idea when they will hear back."
+        },
+        {
+          "title": "Placeholder text and typos in the menu and footer",
+          "evidence": "<span class=\"description\">JHGGS</span>; PRESSER FOOTS; <img alt=\"Ramsi\" src=\".../0000237_Saito Logo.png\" />",
+          "impact": "A buyer comparing suppliers notices the small things. Leftover test text makes a 44-year-old business look unfinished."
+        },
+        {
+          "title": "Google sees the name twice and nothing else",
+          "evidence": "<title>Saito Sewing Machines | Saito Sewing Machines</title>; <meta name=\"description\" content=\"Saito Sewing Machines\" />; no <h1>",
+          "impact": "Searches for sewing machine repairs, spare parts or embroidery machines in Durban have nothing to match on the homepage."
+        }
+      ],
+      "keep": [
+        "Your logo and red, the showroom photo, the online shop with prices including VAT, and the detailed warranty terms are worth keeping."
+      ],
+      "plan": [
+        "A first screen that says what Saito sells and repairs, with a tap-to-call number and the head office address.",
+        "Machines, parts and service set out clearly, with warranty periods stated.",
+        "An enquiry form that asks for the machine or part, so your team can answer in one reply.",
+        "Your dealer reach and the countries you supply, shown on the homepage.",
+        "A proper title, description and business details for Google, with the leftover test text removed."
+      ],
+      "previewUrl": "https://saito-sewing-machines-preview.vercel.app",
+      "scoreBefore": 56
+    },
+    {
+      "slug": "lamphivi-con",
+      "name": "Lamphivi Con",
+      "domain": "lamphivico.co.za",
+      "address": "56 Bertha Mkhize Street, Durban, 4001",
+      "contact": {
+        "name": "Achina Busisiwe Vicente",
+        "role": "Director",
+        "salutation": "Dear Ms Vicente"
+      },
+      "contactRoute": "info@lamphivico.co.za or 066 357 9413. Named as Director in the 'Our Director' section of https://lamphivico.co.za/",
+      "package": "starter",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Quote requests arrive with the type of work, the address and a phone number."
+        }
+      ],
+      "headline": "More quote requests from homeowners and insurers",
+      "subhead": "Lamphivi Con has a real edge: a director who knows insurance claims from the inside, and a uniformed team. The website hides both behind four copies of the same stock-photo slide.",
+      "opening": [
+        "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at lamphivico.co.za as a homeowner or insurer looking for a building contractor would, on a phone.",
+        "We found five things that stop a visitor from getting in touch, and we have fixed each one in a concept you can click through."
+      ],
+      "findings": [
+        {
+          "title": "The same welcome slide, four times, over stock photos",
+          "evidence": "4 × <h1>Welcome to Lamphivi Con</h1>; slide 2 background: 1610038232-pexels-saviesa-home-2089698.jpg",
+          "impact": "A visitor waiting for the slider to say something new learns nothing more about what you do. Stock kitchens also look like every other builder's site, while your real team is hidden."
+        },
+        {
+          "title": "Phone and email can't be tapped",
+          "evidence": "0 tel: links, 0 mailto: links",
+          "impact": "Someone with a leaking roof wants to call now. On a phone they have to copy the number by hand, and some will call the next contractor instead."
+        },
+        {
+          "title": "Eight services with nothing underneath",
+          "evidence": "<h3>Roofing</h3> <p class=\"color-primary\"><br data-mce-bogus=\"1\"></p>",
+          "impact": "A visitor who reads 'Roofing' or 'Plumbing' and sees a blank space below can't tell what you actually take on."
+        },
+        {
+          "title": "Typos in the director's profile, and a 2021 footer",
+          "evidence": "For the past of 5 years; indepth; COPYRIGHT &copy; 2021 Powered by TREND",
+          "impact": "The profile is your strongest selling point for insurers. Typos there, and a footer from 2021, make the business look less careful than it is."
+        },
+        {
+          "title": "Google sees only the company name",
+          "evidence": "<title>Lamphivi Con </title>; <meta name=\"description\" content=''>",
+          "impact": "Searches for building repairs, roofing or insurance repairs in Durban have nothing to match."
+        }
+      ],
+      "keep": [
+        "Your logo and teal, your team photos, the quote form are worth keeping."
+      ],
+      "plan": [
+        "A first screen that says what you do and for whom, beside a real photo of your team.",
+        "Tap-to-call and email buttons, and a call-and-quote bar on every phone screen.",
+        "Your eight services in one list, linked to a quote form where the visitor picks the service.",
+        "A clean About section with Achina's insurance and Roofing Academy experience.",
+        "A proper title and description for Google, and a map with directions to Bertha Mkhize Street."
+      ],
+      "previewUrl": "https://lamphivi-con-preview.vercel.app",
+      "scoreBefore": 55
+    },
+    {
+      "slug": "thekwini-city-college",
+      "name": "Thekwini City College",
+      "domain": "thekwinicitycollege.co.za",
+      "address": "6th Floor, Commercial City Building, 40 Dr AB Xuma Street, Durban 4001",
+      "contact": {
+        "name": "",
+        "role": "Principal",
+        "salutation": "Dear Thekwini City College team"
+      },
+      "contactRoute": "No named principal or director found. The Durban campus page signs off 'Yours in Education, PRINCIPAL' with no name (https://thekwinicitycollege.co.za/page/durban-campus). Send to info@thekwinicitycollege.co.za (also admissions@thekwinicitycollege.co.za) and ask that it reach the principal; phone 031 301 1731.",
+      "package": "professional",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Course enquiries reach admissions with the student's name, number and course, so no one is lost to a button that does nothing."
+        }
+      ],
+      "headline": "More 2027 applications from students who find you on their phones",
+      "subhead": "Thekwini City College has a strong offer: N1 to N6 and QCTO courses, DHET, QCTO and Umalusi accreditation, and six campuses. But the apply buttons go nowhere and the numbers can't be tapped, so interested students drop off before they reach you.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at thekwinicitycollege.co.za as a school leaver or parent comparing colleges would, on a phone.",
+        "Here is what stopped them from applying, and how we would fix it."
+      ],
+      "findings": [
+        {
+          "title": "The phone numbers can't be tapped",
+          "evidence": "Call Us (+ 27)31 301 1731 / (+27)31 301 3677  (tel: links on page: 0)",
+          "impact": "Most applicants look on a phone. If they can't tap to call, they have to copy the number by hand, and many will try the next college instead."
+        },
+        {
+          "title": "The 'apply now' buttons go nowhere",
+          "evidence": "<a class=\"btn-read\" href=\"#\">apply now",
+          "impact": "A student who has picked a course and taps 'apply now' is ready to commit. When nothing happens, that application is lost."
+        },
+        {
+          "title": "Template leftovers make the college look unfinished",
+          "evidence": "href=\"https://www.linkedin.com/a\"  |  src=\"https://demo.smart-school.in/uploads/gallery/media/cap.svg\"",
+          "impact": "Parents are judging whether a private college is legitimate. Dead social links and files borrowed from a software demo make it look neglected."
+        },
+        {
+          "title": "Spelling mistakes and a claim that doesn't add up",
+          "evidence": "<h3>100</h3> Student Campuses  |  ACHEIVEMENTS  |  Department of Higher Education & Trainingon",
+          "impact": "A college that teaches business communication loses credibility when its own homepage has typos, and an inflated number invites doubt about the rest."
+        },
+        {
+          "title": "Google sees a page called 'Home'",
+          "evidence": "<title>Home</title>  <meta name=\"description\" content=\"\">  (no <h1>)",
+          "impact": "People searching for N4 to N6 or QCTO courses in Durban get no hint from the search result that this is a college, or where it is."
+        }
+      ],
+      "keep": [
+        "Your course pages are thorough: modules, durations, admission requirements and career options for every qualification, which is exactly what applicants need to see."
+      ],
+      "plan": [
+        "A first screen that says what you teach, where you are and that 2027 applications are open, with one button to enquire.",
+        "A course enquiry form (name, phone, course) that lands in the admissions inbox, replacing the dead 'apply now' buttons.",
+        "Tap-to-call and WhatsApp on every phone screen, plus your hours and a map to Commercial City Building.",
+        "Every course listed on one page, with proofread copy and the six campuses named correctly.",
+        "A proper page title, description and college details for Google, with no template leftovers."
+      ],
+      "previewUrl": "https://thekwini-city-college-preview.vercel.app",
+      "scoreBefore": 63
+    },
+    {
+      "slug": "excellence-institute",
+      "name": "The Excellence College",
+      "domain": "excellenceinstitute.co.za",
+      "address": "6th & 7th Floor, Zumaysha Building, 21 Joe Slovo Street, Durban 4001",
+      "contact": {
+        "name": "",
+        "role": "Principal / Director",
+        "salutation": "Dear Excellence College team"
+      },
+      "contactRoute": "No owner, director or principal is named on excellenceinstitute.co.za (home, about, services and contact pages checked 10 Dec 2026), and the web search for a name could not be completed this round. Send to info@excellenceinstitute.co.za or call 031 023 2903 and ask for the principal.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Course enquiries arrive with the student's name, number and course, instead of four fields all called 'Fieldname'."
+        },
+        {
+          "name": "Content Writing",
+          "why": "Most pages are still lorem ipsum. We write the about, course and contact copy with you so the site says something real."
+        }
+      ],
+      "headline": "A website that tells students what you teach, and lets them ask",
+      "subhead": "The Excellence College has a clear name, a city-centre address and three ways to study. But the site is still full of the template's demo text, so students can't see what they would study or how to enquire.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at excellenceinstitute.co.za as a school leaver looking for a college would, on a phone.",
+        "Here is what a student sees today, and how we would fix it."
+      ],
+      "findings": [
+        {
+          "title": "The template was never finished",
+          "evidence": "To be updated / John Doe  |  Lorem ipsum dolor sit amet  |  >ddd<  |  href=\"https://www.facebook.com/sitepad\"",
+          "impact": "A student choosing where to spend their fees needs to trust the college. Dummy text and made-up names tell them nobody is looking after the site."
+        },
+        {
+          "title": "The 'popular courses' are not your courses",
+          "evidence": "popular courses: Real things art painting by jason ni (Arts), your complete guide to photography (Online Education)",
+          "impact": "The first thing a student wants to know is what they can study. Demo courses about painting and photography make the college look like something it isn't."
+        },
+        {
+          "title": "Phone and email can't be tapped",
+          "evidence": "+27 31 023 2903 (tel: links: 0, mailto: links: 0)",
+          "impact": "On a phone, a number that can't be tapped is a number that doesn't get called. The student has to copy it by hand or give up."
+        },
+        {
+          "title": "The contact form was never set up",
+          "evidence": "<input type=\"text\" placeholder=\"name\" name=\"Fieldname\" /> ... placeholder=\"email\" name=\"Fieldname\"",
+          "impact": "If an enquiry arrives without the student's name or email, the college cannot answer it, and the student thinks they were ignored."
+        },
+        {
+          "title": "Google sees a page called 'Home -'",
+          "evidence": "<title>Home - </title>  <meta name=\"description\" content=\"\">",
+          "impact": "Students searching for engineering or cosmetology training in Durban get no sign from the search result that this is a college."
+        }
+      ],
+      "keep": [
+        "Your own words about the college, 'Your future is our heartbeat', and the choice of classroom, online and distance learning are worth putting front and centre."
+      ],
+      "plan": [
+        "A first screen that says you teach engineering, cosmetology and technology in Durban, with a course enquiry form beside it.",
+        "Tap-to-call, tap-to-email and a map to the Zumaysha Building on every phone screen.",
+        "No lorem ipsum, demo courses or builder links: only what is true about the college.",
+        "A courses section and a 'ways to study' section, ready for your full course list.",
+        "A proper page title and description so the college shows up in local searches."
+      ],
+      "previewUrl": "https://excellence-institute-preview.vercel.app",
+      "scoreBefore": 56
+    },
+    {
+      "slug": "da-beauty-palace",
+      "name": "Da Beauty Palace",
+      "domain": "dabeautypalace.co.za",
+      "address": "Shop 64, Upper Level, The Workshop Shopping Centre, 99 Samora Machel Street, Durban 4001",
+      "contact": {
+        "name": "Michelle",
+        "role": "Owner",
+        "salutation": "Dear Michelle"
+      },
+      "contactRoute": "The About page names 'Michelle – owner' (https://www.dabeautypalace.co.za/about-us/) and the Contact page lists michelle@dabeautypalace.co.za (https://www.dabeautypalace.co.za/contact/). Surname not published. Also 031 306 5059 or WhatsApp 071 846 2527.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Appointment requests arrive with the client's number, treatment and date, so you can confirm the booking in one message."
+        }
+      ],
+      "headline": "More booked treatments straight from your website",
+      "subhead": "Da Beauty Palace has 29 years of history, a team of 11 and a new store at The Workshop. But the site says 'Book your next appointment today' with no way to book, and the numbers can't be tapped.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at dabeautypalace.co.za as a client looking to book a treatment would, on a phone.",
+        "Here is what got between them and a booking, and how we would fix it."
+      ],
+      "findings": [
+        {
+          "title": "'Book your next appointment today', but there is no way to book",
+          "evidence": "BOOK YOUR NEXT APPOINTMENT TODAY ... <a href=\"/about-us\">LEARN MORE ABOUT US",
+          "impact": "A client who has decided on a treatment wants to book there and then. Sending them to an About page instead loses the booking."
+        },
+        {
+          "title": "Calls and WhatsApp can't be tapped",
+          "evidence": "Calls: 031 306 5059 / Whatsapp: 071 846 2527  (tel: links: 0, wa.me links: 0)",
+          "impact": "Most salon clients book from their phone. If they can't tap the number, many won't bother copying it."
+        },
+        {
+          "title": "The link to your most popular treatment is broken",
+          "evidence": "<a href=\"http://our-services/permanent-makeup\">Permanent Makeup</a>",
+          "impact": "A client tapping 'Permanent Makeup' to find out more hits an error page and may assume the salon no longer offers it."
+        },
+        {
+          "title": "A 2017 date and typos undersell a modern salon",
+          "evidence": "© Copyright 2017 - Da Beauty Palace  |  fore front  |  staff compliment  |  Public Hoildays",
+          "impact": "Clients judge a beauty salon on polish. An old date and spelling mistakes suggest the business isn't looked after, even though the new store is."
+        },
+        {
+          "title": "The first screen doesn't say what you do",
+          "evidence": "Indulge in a New Experience!  (no <h1>, no <meta name=\"description\">)",
+          "impact": "A visitor who lands on the homepage sees a slogan, not 'hair, beauty, nails and spa in Durban'. Google gets no clear heading either."
+        }
+      ],
+      "keep": [
+        "Your photos of the new store and the team at the opening are genuine and warm. They belong at the top of the page."
+      ],
+      "plan": [
+        "A first screen that says hair, beauty, nails and spa at The Workshop, with your team photo, hours and a booking button.",
+        "An appointment request form (name, number, treatment, date) that lands in your inbox.",
+        "WhatsApp and tap-to-call on every phone screen, plus a map and your seven-day hours.",
+        "All your treatments on one page, with no broken links.",
+        "Proofread copy and your new-store photos instead of the 2017 footer."
+      ],
+      "previewUrl": "https://da-beauty-palace-preview.vercel.app",
+      "scoreBefore": 48
+    },
+    {
+      "slug": "dr-levan-sagathavan-dentist",
+      "name": "Dr Levan Sagathavan, Dentist",
+      "domain": "durbandental.co.za",
+      "address": "1118 Durdoc Medical Centre, 460 Anton Lembede Street, Durban",
+      "contact": {
+        "name": "Dr Levan Sagathavan",
+        "role": "Dentist and practice owner",
+        "salutation": "Dear Dr Sagathavan"
+      },
+      "contactRoute": "dr.levan@yahoo.com, listed on every page of durbandental.co.za; his bio says he opened the practice in 2005 (https://www.durbandental.co.za/dr-levan-sagathavan-dentist.php). Phone 031 304 6688 (Durdoc) or 031 465 4020 (Bellair and Hillary); Zinhle runs the front desk.",
+      "package": "professional",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Appointment requests arrive with the patient's number, preferred practice and date, ready for Zinhle to confirm."
+        }
+      ],
+      "headline": "More appointments booked from your website, at all three practices",
+      "subhead": "Your practice has real strengths: over 15 years of experience, implant training and three convenient locations. But the numbers can't be tapped and the booking form is hidden, so phone visitors drift away.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at durbandental.co.za as a patient looking for a dentist would, on a phone.",
+        "Here is what made it harder for them to book, and how we would fix it."
+      ],
+      "findings": [
+        {
+          "title": "The phone numbers can't be tapped",
+          "evidence": "<p><span class=\"textbold\">Tel:</span> 031 304 6688</p>  (tel: links: 0)",
+          "impact": "A patient with toothache wants to call now. If the number can't be tapped on a phone, they may call the next dentist in the search results instead."
+        },
+        {
+          "title": "The appointment form is hidden on the Contact page",
+          "evidence": "Homepage: no <form>, no link labelled book/appointment. Form only at /contact-dentist-dr-levan-sagathavan.php",
+          "impact": "Patients who would rather book than phone have to hunt for the form, and some give up before they find it."
+        },
+        {
+          "title": "Patients can't zoom in on a phone",
+          "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no\">",
+          "impact": "Older patients and anyone with weaker eyesight need to pinch to zoom to read addresses and numbers. The site blocks it."
+        },
+        {
+          "title": "The homepage opens with 'Welcome'",
+          "evidence": "<h1>Welcome  <h1>Dental Practice  <h1>Dental Services  <h1>&nbsp;",
+          "impact": "In the first few seconds a patient wants to know that this is a dentist, where, and how to book. 'Welcome' tells them none of that."
+        },
+        {
+          "title": "Your name is misspelt in the footer",
+          "evidence": "© 2026 Dr Levan Sagathevan, Dentist",
+          "impact": "Patients search for a dentist by name. A misspelling on every page looks careless and confuses search engines about who you are."
+        }
+      ],
+      "keep": [
+        "Your team pages are warm and personal. Patients like knowing that Luxmi has worked with you since 2006, and we bring that onto the homepage."
+      ],
+      "plan": [
+        "A first screen that says what you do and where, with both numbers and a 'Request an appointment' button.",
+        "An appointment form that asks which of the three practices suits the patient.",
+        "Tap-to-call on every phone screen, plus a card with a call button for each practice.",
+        "Pinch-to-zoom restored and an easy-to-read typeface for older patients.",
+        "Your name spelt correctly everywhere, with your qualifications and team on the homepage."
+      ],
+      "previewUrl": "https://dr-levan-sagathavan-dentist-preview.vercel.app",
+      "scoreBefore": 56
+    },
+    {
+      "slug": "dr-nn-buthelezi",
+      "name": "Dr NN Buthelezi",
+      "domain": "drnnbuthelezi.co.za",
+      "address": "Room 402, 4th Floor, Durban Medical Centre, 94 Charlotte Maxeke Street, Durban",
+      "contact": {
+        "name": "Dr Nkululeko Buthelezi",
+        "role": "Specialist physician and gastroenterologist (practice owner)",
+        "salutation": "Dear Dr Buthelezi"
+      },
+      "contactRoute": "Named on the About page as Dr Nkululeko Buthelezi, in private practice since 2016 (https://drnnbuthelezi.co.za/about-us/). Reach him through receptionist@drnnbuthelezi.co.za, 031 309 4385 or WhatsApp 065 875 4798 (https://drnnbuthelezi.co.za/contact-us/).",
+      "package": "professional",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Your booking form moves across intact, with the patient's preferred date and consulting time going straight to reception."
+        }
+      ],
+      "headline": "More patients booking straight from their phones",
+      "subhead": "Your practice already has a working booking form and clear procedure pages. But on a phone there is no number, address or booking button in the first screen, so patients have to dig for them.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at drnnbuthelezi.co.za as a patient referred to a gastroenterologist would, on a phone.",
+        "Your booking form works, so this is about getting patients to it faster."
+      ],
+      "findings": [
+        {
+          "title": "On a phone, the first screen has no way to book or call",
+          "evidence": "First phone screen: logo, menu, stock photo, heading, paragraph. BOOK APPOINTMENT comes after the intro and a photo.",
+          "impact": "Patients who are unwell or worried want to book quickly. If the first screen only shows a photo and a long paragraph, some leave before they reach the button."
+        },
+        {
+          "title": "The homepage has no phone number, email or address",
+          "evidence": "TEL: 0313094385 / WhatsApp: 065 8754798 (Contact Us only; tel: links: 0, wa.me links: 0)",
+          "impact": "A patient checking where to go, or wanting to call reception, has to find the Contact Us page first. On a phone, even there the number can't be tapped."
+        },
+        {
+          "title": "The copy undersells a specialist",
+          "evidence": "Our expert gastroenterologists specialise  |  Our medical practice situated in the heart of Durban  |  flactulence",
+          "impact": "Patients are trusting a doctor with an invasive procedure. Grammar slips and copy that doesn't match the practice make it feel less professional than it is."
+        },
+        {
+          "title": "Google can't tell where you are",
+          "evidence": "<meta name=\"description\" content=\"Specialist Physician &amp; Gastroenterologist\" />  |  alt=\"photo_2022-03-08_17-34-28\"",
+          "impact": "Most patients search for 'gastroenterologist Durban'. A title and description that never say Durban make the practice easier to miss."
+        }
+      ],
+      "keep": [
+        "Your procedure explanations are clear and patient-friendly, and your booking form with the doctor's consulting times is genuinely useful. We keep both."
+      ],
+      "plan": [
+        "A first screen that says what you treat and where, with 'Request an appointment', WhatsApp and your hours.",
+        "The appointment form brought forward, with your consulting times as choices.",
+        "Tap-to-call, email, address and a map on the homepage and on every phone screen.",
+        "Procedures and conditions listed clearly, with proofread copy about Dr Buthelezi.",
+        "A title, description and doctor details that help Google show you for 'gastroenterologist Durban'."
+      ],
+      "previewUrl": "https://dr-nn-buthelezi-preview.vercel.app",
+      "scoreBefore": 57
+    },
+    {
+      "slug": "isle-of-capri-cruises",
+      "name": "Isle of Capri Cruises",
+      "domain": "isleofcapri.co.za",
+      "address": "Wilson's Wharf, 14 Boatman's Road, Durban 4000",
+      "contact": {
+        "name": "Amanda Janse van Rensburg",
+        "role": "Contact person in the company's PAIA manual",
+        "salutation": "Dear Ms Janse van Rensburg"
+      },
+      "contactRoute": "Named as the contact person in Isle of Capri Cruises' PAIA manual: https://www.isleofcapri.co.za/PAIA%20information.html. Reach her via info@isleofcapri.co.za or 031 305 3099. Her exact role (owner or manager) is not stated on the site.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "The booking form sends each request to info@isleofcapri.co.za with the date and cruise already filled in."
+        }
+      ],
+      "headline": "More cruises booked straight from your website",
+      "subhead": "Isle of Capri has the boats, the whale watching permit and a clear price list. The website makes booking harder than it should be: the office number dials the wrong phone and two booking buttons open on February 2025.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at isleofcapri.co.za as a visitor planning a boat trip in Durban would, on a phone.",
+        "We found five things that cost you bookings, and we have built a working concept site that fixes each one."
+      ],
+      "findings": [
+        {
+          "title": "The office number dials the wrong phone",
+          "evidence": "<a href=\"tel:+27 061 435 8202\">+27 031 305 3099</a> ... <a href=\"https://wa.me/27 061 435 8202\">",
+          "impact": "Someone who taps the office number expecting the booking line reaches a cellphone instead, or gives up. The WhatsApp link next to it is also broken."
+        },
+        {
+          "title": "Two booking buttons open on February 2025",
+          "evidence": "activitar.com/services/2102?adults=1&children=0&date=2025-02-17 ; services/14556?...&date=2025-02-23",
+          "impact": "A visitor who taps 'Harbour cruises BOOK HERE' lands on a booking page set to a date that has passed, and has to work out how to change it."
+        },
+        {
+          "title": "The whale watching price says two things",
+          "evidence": "\"CALL US FOR WHALE WATCHING RATES \" ... WHALE WATCHING R1650 per person",
+          "impact": "Whale watching is the trip people plan ahead for. If the page shows a price and then says to call for rates, they are not sure what it costs and put off booking."
+        },
+        {
+          "title": "The first phone screen has no way to book",
+          "evidence": "Mobile first screen: logo, photo collage, slogan; no BOOK HERE button or number visible",
+          "impact": "Most people find a boat trip on their phone. If the first screen has no button and no number, many scroll past or go back to the search results."
+        },
+        {
+          "title": "Google sees 'Home' and a typo",
+          "evidence": "<title>ISLE OF CAPRI CRUISES Home</title>; content=\"Boat cruises, Whale and Dolphin Watcing in Durban\"",
+          "impact": "The search result is the first thing a visitor sees. A shouting title and a misspelt description make the business look careless, and leave out the words people search for."
+        }
+      ],
+      "keep": [
+        "Your price list, your own photos of the whales and the boats, and the whale watching permit are strong. The new site puts them front and centre."
+      ],
+      "plan": [
+        "One booking form with any date and a choice of cruise, confirmed by phone or WhatsApp",
+        "Tap-to-call 031 305 3099 and a working WhatsApp button on every screen",
+        "Every cruise listed once with price, minimum group size and season",
+        "Your own whale and boat photos, in your logo and blue",
+        "A proper Google title and description for Durban boat cruises and whale watching"
+      ],
+      "previewUrl": "https://isle-of-capri-cruises-preview.vercel.app",
+      "scoreBefore": 64
+    },
+    {
+      "slug": "diakonia-council-of-churches",
+      "name": "Diakonia Council of Churches",
+      "domain": "diakonia.org.za",
+      "address": "Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+      "contact": {
+        "name": "Nomabelu Mvambo-Dandala",
+        "role": "Executive Director (as at September 2019)",
+        "salutation": "Dear Ms Mvambo-Dandala"
+      },
+      "contactRoute": "Signs Diakonia's statements as Executive Director in posts on diakonia.org.za up to 2 September 2019 (e.g. https://www.diakonia.org.za/diakonia-concerned-over-ethekwini-affairs/ and https://www.diakonia.org.za/statement-social-justice-work-continues-at-diakonia/). The site lists the.director@diakonia.org.za and 031 310 3500. Not confirmed as still in post: confirm with reception before sending.",
+      "package": "business",
+      "hosting": "business",
+      "npo": true,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "The message form replaces the broken Contact Form 7 code and sends each message to your office with its topic."
+        }
+      ],
+      "headline": "A website that shows Diakonia's work is still going on",
+      "subhead": "Diakonia has four decades of social justice work, the Good Friday service and the Diakonia Centre behind it. The website shows a 2019 blog and a broken contact form, so supporters and venue clients cannot reach you.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at diakonia.org.za as a church member or partner would, on a phone.",
+        "We found five problems that stop people getting in touch, and we have built a working concept site that fixes each one."
+      ],
+      "findings": [
+        {
+          "title": "The contact form is broken code",
+          "evidence": "[contact-form-7 id=”4457″ title=”Diakonia Contact Form 1″] ... [row] [span4] [address] [map src=”https://www.google.com/maps/embed?...",
+          "impact": "Anyone who wants to support Diakonia, book a venue or ask a question finds no form to fill in, only lines of code. Many will leave without getting in touch."
+        },
+        {
+          "title": "The home page says 'Blog' and stops in 2019",
+          "evidence": "<h1 class=\"wp-block-heading has-text-align-left\">Blog ... September 3, 2019",
+          "impact": "A visitor sees an old news item first and no word on what Diakonia does. They may assume the council has closed."
+        },
+        {
+          "title": "The footer is the theme's placeholder",
+          "evidence": "<a href=\"#\">Blog</a> ... <a href=\"#\">Shop</a> <a href=\"#\">Patterns</a> <a href=\"#\">Themes</a> ... Designed with WordPress",
+          "impact": "Links that go nowhere make a long-standing institution look unfinished, and waste the spot where visitors look for contact details."
+        },
+        {
+          "title": "No logo, and a garbled menu item",
+          "evidence": "<p class=\"wp-block-site-title\">...Diakonia Council of Churches</a></p>; navigation-item__label\">News u0026#038; Events",
+          "impact": "The logo is how people recognise Diakonia from its banners and the Good Friday service. Garbled text in the menu looks like a broken site."
+        },
+        {
+          "title": "Search engines get no description",
+          "evidence": "<meta name=\"description\"> missing; no og: tags",
+          "impact": "Without a description, Google picks random text from old posts, so people searching for the Good Friday service or the Diakonia Centre see a muddled result."
+        }
+      ],
+      "keep": [
+        "Your history, the member churches, the Diakonia Centre details and your Good Friday photos are worth keeping. The new site leads with them."
+      ],
+      "plan": [
+        "A first screen that says who Diakonia is, with your logo, purple and Good Friday photo",
+        "A working message form, including venue bookings and offers of support",
+        "Your work, member churches and history on one clear page",
+        "Tap-to-call 031 310 3500, email and a map on every screen",
+        "A proper Google title and description"
+      ],
+      "previewUrl": "https://diakonia-preview.vercel.app",
+      "scoreBefore": 65
+    },
+    {
+      "slug": "refugee-social-services",
+      "name": "Refugee Social Services",
+      "domain": "refugeesocialservices.co.za",
+      "address": "N242 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+      "contact": {
+        "name": "Yasmin Rajah",
+        "role": "Director",
+        "salutation": "Dear Ms Rajah"
+      },
+      "contactRoute": "Listed as Director on https://refugeesocialservices.co.za/our-team/. Reach her via admin@refugeesocialservices.co.za or 031 001 7293 (from the site's contact page).",
+      "package": "business",
+      "hosting": "business",
+      "npo": true,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "The message form sorts people seeking help from volunteers and donors before it reaches admin@refugeesocialservices.co.za."
+        }
+      ],
+      "headline": "Help that is easy to find on a phone",
+      "subhead": "RSS offers a full set of services to refugees and asylum seekers, and has done so as an independent NPO since 2008. On a phone, the website hides the number, the phone link does not dial, and template text and a 2020 feed make it look out of date.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at refugeesocialservices.co.za as a refugee looking for help, or a volunteer or donor, would, on a phone.",
+        "We found five things that make RSS harder to reach, and we have built a working concept site that fixes each one."
+      ],
+      "findings": [
+        {
+          "title": "The phone number cannot be dialled",
+          "evidence": "<a href=\"tel:+(031)0017293\">(031) 001 7293</a>",
+          "impact": "For someone in crisis, a phone call is often the first step. Tapping the number does not connect, and they may not try again."
+        },
+        {
+          "title": "The first phone screen does not say how to get help",
+          "evidence": "No <h1> in page source; mobile first screen: logo, photo, 'OUR STORY'",
+          "impact": "A refugee or a new volunteer arriving on a phone sees a photo and 'Our story', but no service, no number and no next step."
+        },
+        {
+          "title": "Template text and a 2020 feed are still live",
+          "evidence": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ; Instagram feed data-date from 2020-03-13 to 2020-06-19",
+          "impact": "Placeholder text makes a serious organisation look unfinished, and old posts make visitors and funders wonder whether RSS is still open."
+        },
+        {
+          "title": "The home page is heavy on mobile data",
+          "evidence": "Page-Header-02.png 2700x398, 1,625 KB; Banner02.jpg 890 KB; english-class-lesson01.jpg 930 KB",
+          "impact": "Many of the people RSS serves use prepaid data. A page that eats data loads slowly and costs them money before they find the help they need."
+        },
+        {
+          "title": "Google sees only the name",
+          "evidence": "<title>Refugee Social Services &#8211; RSS</title>; <meta name=\"description\"> missing",
+          "impact": "People searching for refugee help in Durban will not see what RSS offers in the search result."
+        }
+      ],
+      "keep": [
+        "Your list of services, the orientation times, your team photos and your story are clear and worth keeping. The new site leads with them."
+      ],
+      "plan": [
+        "A first screen that says who RSS helps, with a working call button and the Monday orientation time",
+        "All your services on one page, in plain words",
+        "A short message form for people seeking help, volunteers and donors",
+        "Light, compressed pages that cost less mobile data",
+        "A proper Google title and description"
+      ],
+      "previewUrl": "https://refugee-social-services-preview.vercel.app",
+      "scoreBefore": 49
+    },
+    {
+      "slug": "project-empower",
+      "name": "Project Empower",
+      "domain": "projectempower.org.za",
+      "address": "E310 Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+      "contact": {
+        "name": "Laura Washington",
+        "role": "Director",
+        "salutation": "Dear Ms Washington"
+      },
+      "contactRoute": "Named as Director on https://www.projectempower.org.za/web/team.html and as Projects Director on https://www.projectempower.org.za/web/contact-us.html, with laura@projectempower.org.za and +27 31 301 3581. The site footer is dated 2020, so confirm she is still in post.",
+      "package": "business",
+      "hosting": "business",
+      "npo": true,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Partnership and funding enquiries arrive in your inbox with the sender's organisation already filled in."
+        }
+      ],
+      "headline": "A website that shows funders your work at a glance",
+      "subhead": "Project Empower has more than 20 years of tested work against HIV and violence against women, with strong research partners. The website hides it behind a 'Click here...' page, a layout that does not fit a phone, and no way to send a message.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at projectempower.org.za as a funder or research partner would, on a phone.",
+        "We found five problems that make Project Empower hard to read and hard to contact, and we have built a working concept site that fixes each one."
+      ],
+      "findings": [
+        {
+          "title": "The home page is a 'Click here...' link, and tiny on a phone",
+          "evidence": "<META HTTP-EQUIV=\"Refresh\" CONTENT=\"0; URL=web/index.html\"> ... <A HREF=\"web/index.html\"><h3>Click here...</h3></A>; no <meta name=\"viewport\">",
+          "impact": "The first thing a funder sees is a bare link, then a desktop page shrunk to unreadable text on a phone. Many will not pinch and zoom to find out more."
+        },
+        {
+          "title": "The phone number cannot be tapped",
+          "evidence": "Tel: +27 31 3013581 (plain text); 0 tel: links across 8 pages",
+          "impact": "A partner on a phone has to copy the number by hand. Some will email instead, or not get in touch at all."
+        },
+        {
+          "title": "There is no way to send a message",
+          "evidence": "<form name=\"actionForm\" method=\"post\" action=\"http://www.projectempower.org.za/web/thanks-subscribe.asp\">",
+          "impact": "Funders and researchers who want to start a conversation need a quick way in. Without a form, enquiries depend on someone opening their own email app."
+        },
+        {
+          "title": "The site looks unfinished and dated",
+          "evidence": "<a href=\"http://>www.projectempower.org.za/\">; gallerry.html contains only images/gallery.jpg",
+          "impact": "Funders check that an organisation is active and careful. A 2020 date, a broken link and a stock photo in the gallery suggest otherwise."
+        },
+        {
+          "title": "Google and screen readers get very little",
+          "evidence": "<title>Project Empower</title>; <img src=\"../images/logo-2.png\" />",
+          "impact": "People searching for HIV or gender-based violence prevention in Durban will not find Project Empower, and screen-reader users hear no name for the logo."
+        }
+      ],
+      "keep": [
+        "Your history, programmes, partners and team biographies are detailed and credible. The new site leads with them."
+      ],
+      "plan": [
+        "One home page at your own address that fits any phone",
+        "Your programmes and results set out clearly for funders",
+        "Your partners and team, so visitors can see who stands behind the work",
+        "A message form and tap-to-call 031 301 3581 on every screen",
+        "A proper Google title and description"
+      ],
+      "previewUrl": "https://project-empower-preview.vercel.app",
+      "scoreBefore": 19
+    },
+    {
+      "slug": "cardinal-properties",
+      "name": "Cardinal Properties",
+      "domain": "cardinalproperties.co.za",
+      "address": "2 Samora Machel Street, Durban 4001",
+      "contact": {
+        "name": "",
+        "role": "",
+        "salutation": "Dear Cardinal Properties team"
+      },
+      "contactRoute": "No named owner or director on cardinalproperties.co.za (home, about, property and contact pages checked). Web search was unavailable in this run. Send to info@cardinalproperties.co.za and ask for the person responsible for leasing; phone 031 492 5030.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "The enquiry form replaces the broken Caldera Forms code and tells you which building and size each enquiry is for."
+        }
+      ],
+      "headline": "More office enquiries from your website",
+      "subhead": "Cardinal Properties has well-located, secure buildings in central Durban with space available now. The website hides them: every enquiry form is broken code, and the home page has no phone number and no buildings.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at cardinalproperties.co.za as a business owner looking for office space in Durban would, on a phone.",
+        "We found five things that cost you tenant enquiries, and we have built a working concept site that fixes each one."
+      ],
+      "findings": [
+        {
+          "title": "Every enquiry form is broken code",
+          "evidence": "[caldera_form id=”CF5f88a2ca0b23b”] (Contact Us); [caldera_form id=”CF5f8899a60977f”] (Samora House)",
+          "impact": "A business ready to rent an office has nowhere to leave its details. Each lost enquiry could be a lease worth years of rent."
+        },
+        {
+          "title": "No phone number on the home page",
+          "evidence": "0 tel: links across 8 pages; home page text contains no phone number",
+          "impact": "Tenants looking for space usually want to call and ask what is free. If they cannot find or tap a number, they call the next landlord."
+        },
+        {
+          "title": "The buildings are hidden",
+          "evidence": "Menu: Property Search > Samora House, Richmond Forum; corporate-place and zumaysha-house not in menu",
+          "impact": "Visitors want to see what is available and how big it is. Hiding the buildings behind a search page means fewer people get as far as asking."
+        },
+        {
+          "title": "The first screen does not say 'offices to let'",
+          "evidence": "No <h1> in page source; first screen text: CLIENT FOCUSED / REAL ESTATE SOLUTIONS",
+          "impact": "Someone who lands from Google needs to know in a second that you have offices in central Durban. A slogan over a pier photo does not tell them."
+        },
+        {
+          "title": "Google sees 'Home' and a cut-off sentence",
+          "evidence": "<title>Home - Cardinal Properties</title>; content=\"With over a decade of experience ... across Southern Africa, Cardinal Properties\"",
+          "impact": "Searches for office space in Durban CBD are where new tenants start. A vague title and an unfinished description lose those clicks."
+        }
+      ],
+      "keep": [
+        "Your building descriptions and space sizes are clear and specific. The new site puts all four buildings on the home page."
+      ],
+      "plan": [
+        "A first screen that says 'office space to let in central Durban', with your logo and blue",
+        "A working enquiry form: name, phone, building and space needed",
+        "All four buildings with address, sizes and a call button",
+        "Tap-to-call 031 492 5030 on every screen",
+        "A proper Google title and description for Durban office space"
+      ],
+      "previewUrl": "https://cardinal-properties-preview.vercel.app",
+      "scoreBefore": 61
+    },
+    {
+      "slug": "bayside-hotels",
+      "name": "Bayside Hotel Group",
+      "domain": "baysidegroup.co.za",
+      "address": "116 Dr Pixley KaSeme (West) Street, Durban, 4001",
+      "contact": {
+        "name": "",
+        "role": "Group management",
+        "salutation": "Dear Bayside Hotels team"
+      },
+      "contactRoute": "No owner, director or manager is named on baysidegroup.co.za (homepage, contact, group bookings, hotel and privacy pages checked 10 Dec 2026). Send to 116weststreet@baysidehotels.co.za or call 031 332 0460 and ask for group management (https://www.baysidegroup.co.za/contact-us/). Web search for a named director was not available in this run, so check LinkedIn before sending.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Room requests go straight to the hotel the guest chose, with the date, instead of a general enquiry without one."
+        }
+      ],
+      "headline": "More rooms booked straight from your website, at every city hotel",
+      "subhead": "Bayside has seven well-kept, affordable hotels within reach of Durban's beachfront. Today the homepage has no number to tap and a form that can't take a date, so phone visitors drift to the booking sites.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at baysidegroup.co.za as a traveller looking for an affordable room in the CBD would, on a phone.",
+        "The rooms look good and the prices are right, but the homepage makes it hard to book, and here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "There is no hotel number to tap on the homepage",
+          "evidence": "Homepage: 0 tel: links, 0 mailto: links; only number shown: 'Phone: 031 002 6048' (Wimpy)",
+          "impact": "Most budget-hotel bookings start with a quick call or WhatsApp from a phone. A guest who can't find a number on the first page books the next hotel on Google instead."
+        },
+        {
+          "title": "The homepage form can't take a booking",
+          "evidence": "Please select a Hotel/Lodge (Required): Durban, Pinetown, Isipingo, PMB, Empangeni, Port Shepstone",
+          "impact": "A guest who wants a room on a set date has to fill in a form that doesn't ask for one, then wait to be asked. Some give up and book elsewhere."
+        },
+        {
+          "title": "Hotel links and numbers lead to the wrong place",
+          "evidence": "href=\"/14-monty-naicker-street/\" → 301 to the homepage; <a href=\"tel: +27 332 4715\">",
+          "impact": "A guest who taps a hotel in the footer lands back on the homepage, and one hotel's listed number can't connect. Each dead end costs a booking."
+        },
+        {
+          "title": "Typos and leftover shop text",
+          "evidence": "<a href=\"#\">Privacy Policy</a> | <a style=\"color: #000000\">Terms and Conditions</a>",
+          "impact": "Small mistakes make guests wonder whether the rest of the information, such as addresses and rates, is correct."
+        },
+        {
+          "title": "Google can't tell what the homepage is about",
+          "evidence": "<title>Home | Bayside Hotels</title>; no <meta name=\"description\">; no <h1>; user-scalable=no",
+          "impact": "People search for 'cheap hotel Durban CBD' or 'hotel West Street Durban'. A vague title and no description make it harder for Bayside to show up and get the click."
+        }
+      ],
+      "keep": [
+        "Your own room photos, the Best Room, Best Rate promise and the per-hotel contact details on the Contact page are worth keeping."
+      ],
+      "plan": [
+        "A call button and WhatsApp in the header and at the bottom of every phone screen.",
+        "A four-field room request on the homepage: name, mobile, which city hotel and check-in date.",
+        "One card per city hotel, each with one name, its street address and its own tap-to-call number.",
+        "Correct spelling of every hotel and street name, and no template leftovers.",
+        "A search title and description that name affordable hotels in Durban's CBD, with hotel details Google can read."
+      ],
+      "previewUrl": "https://bayside-hotels-preview.vercel.app",
+      "scoreBefore": 63
+    },
+    {
+      "slug": "bike-and-bean-on-point",
+      "name": "Bike & Bean On Point Waterfront",
+      "domain": "bikebeandurban.com",
+      "address": "On Point Waterfront, 1 Mahatma Gandhi Road, Durban, 4025",
+      "contact": {
+        "name": "Viki Ferreira",
+        "role": "Owner",
+        "salutation": "Dear Ms Ferreira"
+      },
+      "contactRoute": "Viki Ferreira is named as the 'hands-on owner' on https://bikebeandurban.com/about/. Email viki@bikebeandurban.com or call 082 065 7096 (site footer).",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Catering requests arrive with the event date and type, so you can quote quickly."
+        }
+      ],
+      "headline": "More regulars and more catering bookings from your website",
+      "subhead": "Bike & Bean has one of the best coffee views in Durban and a strong catering story. Today the site hides both: the number can't be tapped, the menu is a picture and the catering is in a blog post.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at bikebeandurban.com as a visitor looking for coffee with a view at the Point would, on a phone.",
+        "The photos are lovely and the hours are clear, but a few things are getting in the way. Here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "Tapping the phone number does nothing",
+          "evidence": "<a href=\"#\">…<span>082 065 7096<small>Viki Ferreira",
+          "impact": "Someone organising a function, or checking whether you're open, taps the number and nothing happens. Most won't retype it."
+        },
+        {
+          "title": "The first screen doesn't say where or when",
+          "evidence": "<title>Home - Bike and Bean</title>; no <h1>; no <meta name=\"description\">",
+          "impact": "Visitors deciding where to have coffee want three things: where it is, whether it's open, and what the view is like. The homepage answers none of them up front."
+        },
+        {
+          "title": "The menu is a picture on an inner page",
+          "evidence": "<img … src=\"…/2025/04/B-B-On-Point-Menu-FOR-WEB-826x1024.png\"> (On Point page only)",
+          "impact": "People choose a coffee stop by what's on offer. A menu that is only a picture is hard to read on a phone, and Google can't read it at all."
+        },
+        {
+          "title": "Pop-up catering is hidden in a blog post",
+          "evidence": "bikebeandurban.com/2025/04/22/pop-ups/; homepage form fields: your-name, your-email, your-message",
+          "impact": "Catering a wedding or a corporate event is worth far more than a cup of coffee, but people only ask if they know you do it."
+        },
+        {
+          "title": "Old posts and a typo in the menu",
+          "evidence": "Enviromental Impact; /2017/06/10/environmental-impact/; 'Each of the four shops offers…'",
+          "impact": "Out-of-date details make visitors wonder whether the rest of the site, such as the opening hours, is still right."
+        }
+      ],
+      "keep": [
+        "Your own photos of On Point and the harbour, the opening hours, and the story of Durban's 'Coffee Queen' are worth keeping."
+      ],
+      "plan": [
+        "A headline that names On Point, the harbour view and the 05:30 opening, with a search title to match.",
+        "082 065 7096 as a call button in the header and at the bottom of every phone screen.",
+        "The On Point menu as real text on the homepage.",
+        "A pop-up catering request: name, phone, event date and type of event.",
+        "A short, current About section, with nothing from 2017 and no typos."
+      ],
+      "previewUrl": "https://bike-and-bean-on-point-preview.vercel.app",
+      "scoreBefore": 48
+    },
+    {
+      "slug": "kunene-travel-and-tours",
+      "name": "Kunene Travel and Tours",
+      "domain": "kunenetravelandtours.co.za",
+      "address": "160 Monty Naicker Rd, Durban Central (per the visitdurban.travel listing; the website gives only 'Durban, KwaZulu-Natal')",
+      "contact": {
+        "name": "",
+        "role": "Owner",
+        "salutation": "Dear Kunene Travel and Tours team"
+      },
+      "contactRoute": "No owner or director is named on kunenetravelandtours.co.za (home, about, contact, tour and terms pages checked 10 Dec 2026; tour pages list only 'Owner kun_admin'). Send to bookings@kunenetravelandtours.co.za or call 079 953 9954 (https://www.kunenetravelandtours.co.za/contact/). Web search for a named owner was not available in this run.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Price requests arrive with the tour and the travel date, so you can quote straight away."
+        }
+      ],
+      "headline": "Real prices and more tour bookings from your website",
+      "subhead": "Kunene has good Durban heritage tours and a clear story. Today every tour is priced at R0,00, the header number is wrong and the Contact page shows error messages, which costs bookings.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at kunenetravelandtours.co.za as a traveller comparing Durban tour operators would, on a phone.",
+        "Your tours are well described, but a few problems would stop a traveller from booking. Here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "Every tour is priced at R0,00",
+          "evidence": "'R0,00' appears 13 times on the homepage; tour page: 'From: R0,00'",
+          "impact": "A price of R0,00 looks like a mistake or a broken site, and travellers comparing operators move on to one that looks finished."
+        },
+        {
+          "title": "The header phone number is missing a digit",
+          "evidence": "<a href=\"tel:+27%2079%20953%209954\">…+27 79 953 954</a>",
+          "impact": "Anyone who copies or writes down the number from the top of the page gets a number that doesn't exist."
+        },
+        {
+          "title": "The Contact page shows code errors and placeholder text",
+          "evidence": "'Excepteur sint occaecat cupidatat non proident…'; 'Warning: Undefined variable $class in /home/kunenetravel/public_html/wp-content/plugins/…'",
+          "impact": "The Contact page is where a traveller decides to trust you with a booking. Error messages and Latin filler text make the business look abandoned."
+        },
+        {
+          "title": "Template blog posts sit beside your own tours",
+          "evidence": "/luxury-tours-in-bahamas/; /scuba-diving-to-dos-dont/; /top-tour-destination-of-2024/",
+          "impact": "Posts about the Bahamas and scuba diving pull attention away from the Durban tours you actually sell, and a 2024 'top destination' post makes the site look out of date."
+        },
+        {
+          "title": "Google gets very little to work with",
+          "evidence": "<title>Kunene Travel and Tours</title>; no <meta name=\"description\">; no og: tags; user-scalable=0",
+          "impact": "People search for 'Durban city tour' or 'Valley of 1000 Hills tour'. Without a description or a clear title, the site is easy to miss and its links share badly on WhatsApp."
+        }
+      ],
+      "keep": [
+        "Your detailed tour itineraries, the photos of Durban and the mission to connect travellers with local communities are worth keeping."
+      ],
+      "plan": [
+        "No R0,00 prices: each tour says what it covers, with a request form for the real price.",
+        "The correct number as a call button in the header and at the bottom of every phone screen, with WhatsApp beside it.",
+        "A clean contact section with office hours and the weekend emergency number.",
+        "Only Kunene's own tours on the homepage, with no template blog posts.",
+        "A search title and description that name Durban tours and the main destinations."
+      ],
+      "previewUrl": "https://kunene-travel-and-tours-preview.vercel.app",
+      "scoreBefore": 53
+    },
+    {
+      "slug": "african-wild-travel",
+      "name": "African Wild Travel",
+      "domain": "africanwildtravel.co.za",
+      "address": "391 Anton Lembede Street, Durban, 4000",
+      "contact": {
+        "name": "",
+        "role": "Owner",
+        "salutation": "Dear African Wild Travel team"
+      },
+      "contactRoute": "No owner or director is named on africanwildtravel.co.za or on its visitdurban.travel listing (checked 10 Dec 2026). The most senior named staff member is Nondumiso Cele, Supervisor Travel Consultant, nondumiso@africanwildtravel.co.za (https://africanwildtravel.co.za/about/); ask her to pass it to the owner. Otherwise bookings@africanwildtravel.co.za or 031 941 4226 (https://africanwildtravel.co.za/contact/). Web search for a named owner was not available in this run.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Quote requests arrive complete, with the package and travel date, straight in the bookings inbox."
+        }
+      ],
+      "headline": "More package quotes straight from your website",
+      "subhead": "African Wild Travel has a wide range of packages, from MSC cruises out of Durban to Dubai group tours. Today the site has no tap-to-call, a hidden booking form and a homepage that doesn't say what you sell.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at africanwildtravel.co.za as a holidaymaker looking for a package deal from Durban would, on a phone.",
+        "Your packages are good value and clearly priced, but visitors struggle to reach you. Here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "No way to call, WhatsApp or email from the site",
+          "evidence": "Contact page: 'Office Number: +27 31 941 4226 / WhatsApp: +27 71 186 6448 Email: bookings@africanwildtravel.co.za'; 0 tel:, wa.me or mailto: links",
+          "impact": "Package holidays are usually booked after a quick chat. If a phone visitor can't tap to call or WhatsApp, the deal goes to an agent who makes it easy."
+        },
+        {
+          "title": "The booking form is hidden, and its answers can overwrite each other",
+          "evidence": "placeholder=\"NAME\" name=\"name\"; placeholder=\"SURNAME\" name=\"name\"; placeholder=\"HOW MANY ADULTS\" name=\"Surname\"; placeholder=\"HOW MANY CHILDREN\" name=\"Surname\"",
+          "impact": "A quote request that arrives without a surname or the number of adults means extra calls back and forth, and some travellers never answer."
+        },
+        {
+          "title": "The homepage doesn't say what you sell or where you are",
+          "evidence": "<title>African Wild Travel</title>; no <h1>; 'Here is our Hot deals for 2026'",
+          "impact": "A visitor from Google sees a slogan and five tiles, and has to click around to find out that you're a Durban agent selling cruises, getaways and overseas packages."
+        },
+        {
+          "title": "Typos and website-builder leftovers",
+          "evidence": "391 Anton Lembede Stree; from R 3 3070; <a href=\"https://www.linkedin.com/sitepad\">",
+          "impact": "Mistakes in an address or a price make travellers wonder whether the rest of the package details can be trusted with their money."
+        }
+      ],
+      "keep": [
+        "Your package pages with prices, your photos and the named consultants on the About page are worth keeping."
+      ],
+      "plan": [
+        "A headline that says you sell holiday packages from Durban, with the address, phone and email in the first screen.",
+        "Call and WhatsApp buttons in the header and at the bottom of every phone screen.",
+        "A four-field quote request on the homepage, with each answer in its own field.",
+        "All packages on one page as clear text: KZN, Cape Town, Johannesburg, MSC cruises, the Blue Train and international.",
+        "Correct spelling throughout, and no website-builder leftovers."
+      ],
+      "previewUrl": "https://african-wild-travel-preview.vercel.app",
+      "scoreBefore": 45
+    },
+    {
+      "slug": "zulu-safaris",
+      "name": "Zulu Safaris",
+      "domain": "zulusafaris.com",
+      "address": "Shop G01, uShaka Marine Village, 1 King Shaka Avenue, Point, Durban, 4001",
+      "contact": {
+        "name": "Sotiri Spetsiotis",
+        "role": "Director",
+        "salutation": "Dear Mr Spetsiotis"
+      },
+      "contactRoute": "Sotiri Spetsiotis introduces himself as director on the homepage (https://zulusafaris.com/), and the Contact page lists '+27 82 776 6771 (Sotiri)' (https://zulusafaris.com/contact-us/). Email bookings@zulusafaris.com or info@zulusafaris.com.",
+      "package": "business",
+      "hosting": "business",
+      "npo": false,
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "Booking requests arrive with the tour and date in clearly labelled fields, in one inbox."
+        }
+      ],
+      "headline": "More safaris booked from the first tap",
+      "subhead": "Zulu Safaris has decades of experience, a TripAdvisor record since 2013 and strong photos. Today the call links don't dial, and the booking form is long and mislabelled, which costs bookings from tourists in a hurry.",
+      "opening": [
+        "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at zulusafaris.com as a tourist or cruise passenger booking a safari from Durban would, on a phone.",
+        "Your site is in better shape than most we review, but a few problems sit right where people book. Here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "The call buttons leave out the '+'",
+          "evidence": "<a href=\"tel:27827766771\">; <a href=\"tel:27721449184\">; href=\"tel:27315634790\"",
+          "impact": "Cruise passengers and tourists book in a hurry, often on a foreign SIM. If the number doesn't connect at the first tap, they book with the next operator."
+        },
+        {
+          "title": "The booking form asks for twelve things",
+          "evidence": "<strong>CONTACT INIFORMATION</strong>; type=\"tel\" name=\"form_fields[email]\" placeholder=\"phone*\"; type=\"email\" name=\"form_fields[message]\" placeholder=\"email*\"",
+          "impact": "Every extra field loses bookings, especially on a phone. Someone who only wants to check whether a tour runs tomorrow gives up halfway."
+        },
+        {
+          "title": "Two addresses and two booking emails",
+          "evidence": "mailto:bookings@zulusafaris.com; mailto:bookings@safarisdurban.co.za; '2 Maryland Avenue Virginia Durban North 4051'",
+          "impact": "Visitors don't know where to go or which address to write to, and a booking sent to the wrong inbox can be missed."
+        },
+        {
+          "title": "Google sees a vague title and four main headings",
+          "evidence": "<title>Home - Zulu Safaris</title> (19 characters); 4 <h1> tags",
+          "impact": "People search for 'Durban safari' or 'half day safari Durban'. A title that only says 'Home' and a page with four competing headings rank below operators that are clearer."
+        }
+      ],
+      "keep": [
+        "Your own wildlife and cultural photos, your tour range and your track record since 1988 are worth keeping."
+      ],
+      "plan": [
+        "Call buttons that dial correctly, in the header and at the bottom of every phone screen.",
+        "A four-field booking request: name, phone, tour and date.",
+        "One booking shop, the meeting point, one booking email and plain hours in one place.",
+        "Durban day tours up front, with the Richards Bay, Pietermaritzburg and Cape Town tours below.",
+        "A search title that names safaris and day tours from Durban, with one clear main heading."
+      ],
+      "previewUrl": "https://zulu-safaris-preview.vercel.app",
+      "scoreBefore": 72
+    }
+  ]
+}

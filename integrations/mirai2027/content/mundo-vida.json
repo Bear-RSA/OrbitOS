@@ -1,0 +1,107 @@
+{
+  "_comment": "Mundo Vida, 1 South Beach Road, Umdloti Beach. mundovida.co.za returns HTTP 404 'Squarespace - Domain Not Claimed' — the domain points at Squarespace but was never connected to a site. NOTE: Umdloti, not Umhlanga proper. VERIFY whether a live Squarespace site exists on a .squarespace.com address before sending.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Mundo Vida",
+    "location": "Umdloti Beach",
+    "sector": "Restaurant — contemporary beachfront dining",
+    "contactRoute": "No owner named publicly. 1 South Beach Road, Umdloti — phone the restaurant and ask who manages the website."
+  },
+  "_brand_note": "Nothing to extract — the domain serves a platform error. Coastal palette matching the concept imagery. Replace with real brand assets on approval.",
+  "brand": {
+    "colors": [
+      {
+        "hex": "#2f7d94",
+        "weight": 38
+      },
+      {
+        "hex": "#d9b38a",
+        "weight": 20
+      },
+      {
+        "hex": "#1d2a30",
+        "weight": 30
+      }
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "wordmark": "Mundo Vida"
+  },
+  "headline": "Beachfront dining above the sea at Umdloti.",
+  "subhead": "Grilled line fish, seasonal salads and a deck over the Indian Ocean — twenty minutes from Umhlanga, ten from King Shaka.",
+  "cta": "Book a table",
+  "reassurance": "Booking recommended for the deck, especially at sunset",
+  "services": [
+    {
+      "name": "Line fish",
+      "desc": "Whatever came off the boat, grilled simply with lemon and herbs.",
+      "link": "Today's catch"
+    },
+    {
+      "name": "Seasonal salads",
+      "desc": "Bright, generous plates built around what is in season.",
+      "link": "See the menu"
+    },
+    {
+      "name": "The deck",
+      "desc": "Tables directly above the beach — the reason people come back.",
+      "link": "Book the deck"
+    },
+    {
+      "name": "Functions",
+      "desc": "Beachfront celebrations and company lunches.",
+      "link": "Enquire"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where exactly are you?",
+      "a": "1 South Beach Road, Umdloti Beach — about twenty minutes north of Umhlanga."
+    },
+    {
+      "q": "Can I book a table on the deck?",
+      "a": "Yes, and we recommend it — deck tables go first, particularly at sunset."
+    },
+    {
+      "q": "Is there parking?",
+      "a": "Yes, street parking directly outside."
+    }
+  ],
+  "narrative": {
+    "coverHeadline": "Your domain is not connected to your website.",
+    "coverSub": "mundovida.co.za returns a Squarespace error reading 'Domain Not Claimed'. You are paying for a domain and a platform that have never been joined up.",
+    "summary": [
+      "mundovida.co.za returns HTTP 404 with a Squarespace page reading 'Domain Not Claimed'. The domain's DNS points at Squarespace, but the domain was never claimed inside the Squarespace account, so the platform refuses to serve anything for it.",
+      "The certificate served is Squarespace's own wildcard, which does not cover mundovida.co.za — so browsers show a security warning before the 404 is even reached.",
+      "The practical effect is that the address on your menus, your listings and your social profiles goes nowhere."
+    ],
+    "criticalSummary": "The domain is not claimed inside the hosting platform, so it returns a 404 and serves a certificate that does not cover it. Visitors see a security warning followed by an error page.",
+    "desktopFoldCaption": "What a customer sees at your own web address: a platform error page.",
+    "mobileFoldCaption": "The same on a phone, after a full-screen certificate warning.",
+    "visitorExperience": [
+      "The browser blocks the page with a certificate warning, because the certificate presented is for *.squarespace.com and not for your domain.",
+      "Past that, the domain returns a 404 error page reading 'Domain Not Claimed'.",
+      "There is no menu, no booking, no hours and no directions at the address you advertise.",
+      "Everyone searching for Mundo Vida is handed to Tripadvisor and Facebook instead."
+    ],
+    "recommendations": [
+      "Claim the domain inside the hosting platform so it resolves to your site and gets a valid certificate — this is same-day work.",
+      "If no site exists behind it, build one: menu as real text, online booking, directions and the deck front and centre.",
+      "Add analytics and a Google Business listing so the traffic can finally be measured.",
+      "Move to managed hosting with monitoring so a broken domain is caught by us, not by a customer."
+    ],
+    "mockIntro": "Because the domain serves no site today, the mock-up below proposes what should sit behind it. It is real, responsive HTML you can open in a browser.",
+    "proposalIntro": "The first step is connecting the domain correctly; the proposal below covers that and the site that should sit behind it."
+  },
+  "design": {
+    "fontHeading": "'Jost',-apple-system,'Segoe UI',Roboto,sans-serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "-.01em",
+    "radius": "10px"
+  },
+  "_design_note": "Typography chosen for this restaurant tier from Sept 2026 sector research, not a shared template.",
+  "cta2": "See the menu"
+}

@@ -1,0 +1,41 @@
+{
+  "_comment": "The Chefs' Table. Design brief from Sept 2026 sector research. Opened 2016. Co-owners Soti Sonitis and Sean Gray; head chef Kayla-Ann Osborn (Eat Out Rising Star 2017). Do NOT print awards without confirming they are current.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "The Chefs' Table",
+    "location": "Umhlanga",
+    "sector": "Restaurant — fine dining",
+    "contactName": "Soti Sonitis",
+    "contactRole": "Co-owner",
+    "contactRoute": "Co-owners Soti Sonitis and Sean Gray — approach either"
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Cormorant Garamond',Garamond,Georgia,serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 600,
+    "headingTracking": "0em",
+    "radius": "0px"
+  },
+  "headline": "Fine dining in Umhlanga Village.",
+  "subhead": "An open kitchen at the heart of the room. See the menu, check the hours and reserve a table.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "Tasting menu"
+    },
+    {
+      "name": "À la carte"
+    },
+    {
+      "name": "Open kitchen counter"
+    },
+    {
+      "name": "Private dining"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

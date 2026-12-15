@@ -1,0 +1,1102 @@
+{
+  "date": "10 December 2026",
+  "note": "Introductory proposals, Durban CBD batch. Every finding was checked against the live site or its page code on 10 Dec 2026. No invented figures, testimonials or credentials.",
+  "leads": [
+    {
+      "slug": "vuyo-kela-attorneys-inc",
+      "name": "Vuyo Kela Attorneys Inc",
+      "domain": "vuyokelaattorneysinc.co.za",
+      "address": "Suite 601A, Corporate Place, 9 Dorothy Nyembe Street, Durban",
+      "contact": {
+        "name": "Vuyokazi Kela",
+        "role": "Founder Director",
+        "salutation": "Dear Vuyokazi Kela"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Turning searches for an attorney into calls to Vuyo Kela Attorneys",
+      "subhead": "Your website was built in 2015 and has not kept up with how clients now look for an attorney: on their phones, and ready to call.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at vuyokelaattorneysinc.co.za the way a potential client would, on a phone and on a computer, trying to get in touch with your firm.",
+        "Your firm offers a wide range of services from a central Durban office, but the website makes it hard for someone to act on that. Here is what they run into, and what we would change."
+      ],
+      "findings": [
+        {
+          "title": "On a phone, the site shows a shrunken desktop page",
+          "evidence": "no mobile viewport tag in the page code; on a phone screen the text is too small to read without zooming",
+          "impact": "Many people look up an attorney on their phone. If they have to pinch and zoom to read, they are likely to go back to the search results and call the next firm."
+        },
+        {
+          "title": "Your number and email cannot be tapped",
+          "evidence": "no tel: or mailto: links anywhere in the page code",
+          "impact": "A visitor has to copy your number by hand to call. Each extra step loses some of the people who were ready to make contact."
+        },
+        {
+          "title": "There is no way to send an enquiry",
+          "evidence": "no contact form on any of the three pages (Home, Gallery, Contacts)",
+          "impact": "People who research in the evening or over a weekend cannot leave their details for your team to call back."
+        },
+        {
+          "title": "The site shows its age",
+          "evidence": "footer reads 'Copyright © 2015 by www.sawebs.co.za'; the founder's biography says 'more than eight (10) years'",
+          "impact": "Clients choosing an attorney judge the firm by how current and careful it looks. An old site with a visible slip undersells an active practice."
+        },
+        {
+          "title": "You cannot see who visits",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "There is no way to know how many people look you up, or how many leave without calling."
+        }
+      ],
+      "keep": [
+        "Your list of services and your mission statement are clear and carry straight over into the new site."
+      ],
+      "plan": [
+        "A mobile-first site with a page for each practice area, so someone searching for a specific legal problem in Durban lands on the right page.",
+        "Tap-to-call, WhatsApp and email buttons on every page, and a three-field enquiry form that arrives in your inbox.",
+        "Your Corporate Place address with a map and directions, plus a Google Business Profile set up and linked.",
+        "Up-to-date, proofread copy and a proper team page introducing you and your attorneys.",
+        "Analytics that count calls, WhatsApp taps and form enquiries, so you can see what the site brings in."
+      ]
+    },
+    {
+      "slug": "amods-attorneys",
+      "name": "Amods Attorneys",
+      "domain": "amodsattorneys.co.za",
+      "address": "Suite 900, Nedbank House, 30 Ingcuce Street, Durban",
+      "contact": {
+        "name": "Ahmed Rashid Amod",
+        "role": "Principal",
+        "salutation": "Dear Ahmed Rashid Amod"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "A website that matches the standing of a practice founded in 1988",
+      "subhead": "Amods Attorneys has served Durban for decades. The website, last updated in 2012, tells visitors a different story.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we reviewed amodsattorneys.co.za as a prospective client would, first on a phone and then on a computer.",
+        "A practice with your history should be easy to find, easy to trust and easy to contact online. Today the site works against all three. Here is what we found."
+      ],
+      "findings": [
+        {
+          "title": "Unreadable on a phone",
+          "evidence": "no mobile viewport tag; on a phone the page shows as a shrunken desktop layout, with small text on a dark wood-grain background",
+          "impact": "A client checking you out on their phone cannot read what you do without zooming in, and many will not bother."
+        },
+        {
+          "title": "The page title is just 'Home'",
+          "evidence": "<title>Home</title>; no meta description",
+          "impact": "Google shows the page title in search results. 'Home' tells a searcher nothing about a Durban law firm, so the listing is easy to skip."
+        },
+        {
+          "title": "No tap-to-call, email link or enquiry form",
+          "evidence": "no tel: or mailto: links and no <form> in the page code",
+          "impact": "Contacting you means copying details by hand. People ready to enquire after hours have no way to leave a message."
+        },
+        {
+          "title": "The site is visibly from 2012",
+          "evidence": "footer reads 'Copyright 2012'; pages named page2.html to page4.html",
+          "impact": "An old site makes an established practice look inactive, and clients compare firms on first impressions."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot tell how many people find the site, or which services they look for."
+        }
+      ],
+      "keep": [
+        "Your services and your people are already set out across the site, and that content carries over."
+      ],
+      "plan": [
+        "A modern, mobile-first site with a page for each service, written so that people searching for that service in Durban can find you.",
+        "Tap-to-call, WhatsApp and email on every page, plus a short enquiry form that goes straight to you.",
+        "A page about the practice and its history since 1988, with your Nedbank House address, a map and directions.",
+        "Search basics done properly: descriptive page titles, descriptions, a sitemap and a Google Business Profile.",
+        "Analytics that count calls and enquiries, so you can see what the site brings in."
+      ]
+    },
+    {
+      "slug": "vengadesan-and-associates",
+      "name": "Vengadesan & Associates",
+      "domain": "vamanagement.co.za",
+      "address": "703 Nedbank House, 30 Ingcuce Street, Durban",
+      "contact": {
+        "salutation": "Dear Vengadesan & Associates team"
+      },
+      "package": "starter",
+      "hosting": "basic",
+      "headline": "A website that tells people what Vengadesan & Associates does",
+      "subhead": "Your site gives your address and phone number but not a single line about your services. A visitor cannot tell why they should call.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at vamanagement.co.za as a potential client would.",
+        "We wanted to tell you what the site says about your services, but it does not say anything about them. That is the main finding, and it is the easiest to fix."
+      ],
+      "findings": [
+        {
+          "title": "The site does not say what you do",
+          "evidence": "one page with a heading 'Welcome to Vengadesan & Associates', a stock photo of a building, an address, a phone number and an email; no services text and no meta description",
+          "impact": "A visitor, or Google, cannot tell what you offer, so you cannot be found by anyone searching for your services."
+        },
+        {
+          "title": "The phone number cannot be tapped",
+          "evidence": "no tel: link in the page code",
+          "impact": "On a phone, calling you means copying the number by hand."
+        },
+        {
+          "title": "No enquiry form or call-to-action",
+          "evidence": "no <form> and no button or call-to-action link in the page code",
+          "impact": "There is nothing inviting a visitor to get in touch, and no way to leave details after hours."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot tell whether anyone finds the site at all."
+        }
+      ],
+      "keep": [
+        "Your contact details are clearly displayed and correct."
+      ],
+      "plan": [
+        "A three-page site: what you do and who you do it for, about the firm, and contact.",
+        "Copy written around the services you offer, so people searching for them in Durban can find you.",
+        "Tap-to-call, email and WhatsApp buttons and a short enquiry form.",
+        "A Google Business Profile and basic analytics so you can see what the site brings in."
+      ],
+      "nextStep": [
+        "A 15-minute call is the right first step here: you tell us what the practice does and who your best clients are, and we will send a free mock-up of a new homepage in your own brand. There is no obligation.",
+        "Reply to info@miraistack.co.za or to the email this came with, and we will find a time that suits you."
+      ]
+    },
+    {
+      "slug": "duma-attorneys-inc",
+      "name": "Duma Attorneys Inc",
+      "domain": "dumaattorneysinc.co.za",
+      "address": "Durban Club Chambers, 10th Floor, 303 Anton Lembede Street, Durban",
+      "contact": {
+        "name": "Prudence Nokuphiwa Duma",
+        "role": "Founder",
+        "salutation": "Dear Prudence Nokuphiwa Duma"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Helping people who find Duma Attorneys online pick up the phone",
+      "subhead": "Your site looks reasonable at first glance, but the first screen on a phone gives a visitor no reason to call and no easy way to do it.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we reviewed dumaattorneysinc.co.za as someone looking for an attorney would, first on a phone.",
+        "The firm you founded in 2013 offers a broad range of services. The website has not been updated since around 2019, and several gaps now stand between a visitor and an enquiry."
+      ],
+      "findings": [
+        {
+          "title": "The first screen says nothing about what you do",
+          "evidence": "on a phone, the first screen shows a photograph of a building and 'Duma Attorneys, Durban', with no description and no button",
+          "impact": "People decide in a few seconds whether a site is for them. Without a clear line about your services and a call button, many scroll away."
+        },
+        {
+          "title": "Your number cannot be tapped",
+          "evidence": "no tel: link in the page code; no phone number on the homepage",
+          "impact": "A visitor on a phone has to find your number on another page and copy it by hand."
+        },
+        {
+          "title": "No enquiry form on the homepage",
+          "evidence": "no <form> element in the homepage code",
+          "impact": "People researching after hours have no quick way to leave their details."
+        },
+        {
+          "title": "Google has little to show",
+          "evidence": "no meta description and no social sharing (Open Graph) tags",
+          "impact": "Your search listing and any link shared on WhatsApp or Facebook show no summary of the firm, so they are easy to skip."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many people visit, or what they look at before calling."
+        }
+      ],
+      "keep": [
+        "You already have a page per service area, and that structure is worth keeping."
+      ],
+      "plan": [
+        "A first screen that says, in one line, who you help and with what, with Call and WhatsApp buttons on it.",
+        "Tap-to-call, WhatsApp and email on every page and a three-field enquiry form that reaches your inbox.",
+        "Your service pages rewritten so people searching for those services in Durban can find them.",
+        "Search descriptions, sharing previews and a Google Business Profile.",
+        "Analytics that count calls and enquiries, so you can see what the site brings in."
+      ]
+    },
+    {
+      "slug": "mkhwanazi-khanyile-attorneys-inc",
+      "name": "Mkhwanazi Khanyile Attorneys Inc",
+      "domain": "mkattorneys-inc.co.za",
+      "address": "Suite 906, 9th Floor, Zumaysha House, 21 Joe Slovo Street, Durban",
+      "contact": {
+        "name": "Ayanda Brilliant Mkhwanazi and Sizwe Khanyile",
+        "role": "Co-founders",
+        "salutation": "Dear Ayanda Mkhwanazi and Sizwe Khanyile"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Turning visits to your website into consultations for Mkhwanazi Khanyile Attorneys",
+      "subhead": "You already have a WhatsApp button and a contact form, which puts you ahead of many firms. A few gaps are still losing you enquiries.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at mkattorneys-inc.co.za as a potential client would, on a phone and on a computer.",
+        "The site was built around 2021 as a single long page. Here is what a visitor runs into today, and what we would change."
+      ],
+      "findings": [
+        {
+          "title": "Your browser tab and search listing say 'Mkattorneys-Inc.'",
+          "evidence": "<title>Mkattorneys-Inc.</title>; the hero heading reads 'Home'",
+          "impact": "Google shows the title in search results. It does not say 'attorneys in Durban' or name what you do, so people searching for legal help pass it by."
+        },
+        {
+          "title": "Everything is on one page",
+          "evidence": "one page detected; the menu links jump to sections of the same page",
+          "impact": "Google ranks pages, not sections. With one page you can only rank for your name, not for each service you offer."
+        },
+        {
+          "title": "Phone and email cannot be tapped",
+          "evidence": "no tel: or mailto: links in the page code; the phone number is plain text",
+          "impact": "Visitors who prefer to call rather than WhatsApp have to copy the number by hand."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot tell how many people visit, or how many WhatsApp messages and form enquiries the site produces."
+        }
+      ],
+      "keep": [
+        "The WhatsApp button and the contact form already work in your favour, and we would keep both."
+      ],
+      "plan": [
+        "A multi-page site with a page per practice area, each written so it can rank for that service in Durban.",
+        "A clear first screen naming who you help, with Call and WhatsApp buttons.",
+        "Tap-to-call and email on every page, and your existing form kept and tracked.",
+        "Partner profiles for both of you, your Zumaysha House address with a map, and a Google Business Profile.",
+        "Analytics that count calls, WhatsApp taps and form enquiries."
+      ]
+    },
+    {
+      "slug": "electra-hardware",
+      "name": "Electra Hardware",
+      "domain": "electrahw.co.za",
+      "address": "36 Bertha Mkhize Street, Durban",
+      "contact": {
+        "salutation": "Dear Electra Hardware team"
+      },
+      "package": "business",
+      "hosting": "business",
+      "addOns": [
+        {
+          "name": "E-commerce Setup",
+          "why": "A simple online catalogue with Click and Collect ordering, so customers can order before they come in."
+        }
+      ],
+      "headline": "Helping Electra Hardware customers order before they reach Bertha Mkhize Street",
+      "subhead": "Your homepage is heavy, its promotions are out of date, and the Click and Collect button leads to an enquiry form rather than an order.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at electrahw.co.za as a customer would, on a phone, looking for stock, prices and a way to order.",
+        "You stock everything a builder or homeowner needs under one roof. The website could be bringing you orders. Here is what is getting in the way."
+      ],
+      "findings": [
+        {
+          "title": "The homepage is very slow to load",
+          "evidence": "about 10.8 MB downloaded to show the homepage",
+          "impact": "On mobile data a page this heavy can take many seconds to appear, and people waiting for it give up. It also uses up their data."
+        },
+        {
+          "title": "Promotions are out of date",
+          "evidence": "the Instagram feed on the homepage shows grey placeholder images and Black Friday 2024 posts; the footer reads 2023",
+          "impact": "Old specials tell visitors the site is not looked after, and they stop trusting what it says about stock and prices."
+        },
+        {
+          "title": "No Click and Collect ordering",
+          "evidence": "'Click and Collect' leads to an enquiry form; there is no catalogue or cart",
+          "impact": "Customers who want to order and collect cannot, so they phone around or go elsewhere."
+        },
+        {
+          "title": "No tap-to-call or email link, and no measurement",
+          "evidence": "no tel: or mailto: links and no Google Analytics or Tag Manager in the page code",
+          "impact": "Calling you takes extra steps, and you cannot see how many people visit or what they look for."
+        }
+      ],
+      "keep": [
+        "Your WhatsApp chat button already makes it easy to message you, and we would keep it."
+      ],
+      "plan": [
+        "A fast homepage, under 1 MB, that loads quickly on mobile data.",
+        "A simple online catalogue of your main ranges with Click and Collect ordering.",
+        "Tap-to-call and WhatsApp on every page, with your enquiry form kept and tracked.",
+        "A promotions section that is easy for your team to update, so specials are always current.",
+        "Analytics that count calls, WhatsApp chats, form enquiries and orders."
+      ]
+    },
+    {
+      "slug": "ig-hoosen-and-co",
+      "name": "IG Hoosen & Co",
+      "domain": "ighoosen.com",
+      "address": "140 Denis Hurley Street, Durban",
+      "contact": {
+        "salutation": "Dear IG Hoosen & Co team"
+      },
+      "package": "business",
+      "hosting": "business",
+      "addOns": [
+        {
+          "name": "E-commerce Setup",
+          "why": "Online ordering or a trade quote request on your catalogue, with prices where you want to show them."
+        }
+      ],
+      "headline": "Turning IG Hoosen's online catalogue into trade orders",
+      "subhead": "Since 1935 IG Hoosen has built a name on Denis Hurley Street. Your site already lists your ranges, but visitors cannot order, ask for a quote, or easily call you.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at ighoosen.com as a trade buyer would, on a phone, looking for products and a way to order.",
+        "You carry hardware, plumbing, electrical, haberdashery and sports ranges from many brands. The catalogue is a strong start, but it stops short of turning interest into orders."
+      ],
+      "findings": [
+        {
+          "title": "No way to order or request a quote",
+          "evidence": "the product catalogue has no prices, cart or quote button",
+          "impact": "A buyer who finds the right product online still has to phone or visit to buy it, and many will buy from a supplier who lets them order online."
+        },
+        {
+          "title": "The first screen does not say who you are",
+          "evidence": "on a phone the first screen shows the logo and a brand slider; no heading (<h1>) in the code and the page title is just 'IG Hoosen'",
+          "impact": "New visitors and Google cannot tell that you are a wholesale merchant in central Durban, or what you sell."
+        },
+        {
+          "title": "Heavy pages and dead links",
+          "evidence": "about 8.7 MB downloaded for the homepage; the 'Learn Our Story' button links to '#'",
+          "impact": "Slow pages lose mobile visitors, and buttons that go nowhere make the site feel neglected."
+        },
+        {
+          "title": "No tap-to-call, email link or measurement",
+          "evidence": "no tel: or mailto: links and no Google Analytics or Tag Manager in the page code",
+          "impact": "Calling you takes extra steps, and you cannot see which products people look at."
+        }
+      ],
+      "keep": [
+        "Your catalogue structure and brand pages are a good foundation, and we would build on them."
+      ],
+      "plan": [
+        "A clear first screen: who you are, what you stock, and Call, WhatsApp and Request a quote buttons.",
+        "Your catalogue with a quote request or online ordering, with prices shown where you choose.",
+        "Your story since 1935 on a proper About page, and the Denis Hurley Street store with a map.",
+        "Lighter, faster pages, and a newsletter sign-up for trade customers that feeds a mailing list you can use.",
+        "Analytics that count calls, WhatsApp taps and quote requests."
+      ]
+    },
+    {
+      "slug": "mn-eye-specialists",
+      "name": "MN Eye Specialists",
+      "domain": "mn-eyespecialists.co.za",
+      "address": "Suite 1020, Durdoc Centre, 460 Anton Lembede Street, Durban",
+      "contact": {
+        "name": "Dr N Majola and Dr L T Ndlovu",
+        "role": "Ophthalmologists",
+        "salutation": "Dear Dr Majola and Dr Ndlovu"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Making it easier for patients to reach MN Eye Specialists",
+      "subhead": "Your site looks professional and already invites people to make an appointment. A few broken paths and missing contact options are still turning patients away.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at mn-eyespecialists.co.za as a patient would, on a phone, looking for a way to book or call.",
+        "The site has the right pages: your profiles, services, equipment and an appointment page. The problems are in the details that decide whether a visitor actually gets in touch."
+      ],
+      "findings": [
+        {
+          "title": "The 'Contact' button leads back to the homepage",
+          "evidence": "the first-screen CONTACT button links to https://www.mn-eyespecialists.co.za, the page the visitor is already on",
+          "impact": "A patient who taps Contact expecting your number or a form goes nowhere, and some will give up there."
+        },
+        {
+          "title": "Your number cannot be tapped",
+          "evidence": "no tel: link in the homepage code",
+          "impact": "Patients who would rather phone than fill in a form have to copy the number by hand."
+        },
+        {
+          "title": "No email link or enquiry form on the homepage",
+          "evidence": "no mailto: link and no <form> in the homepage code",
+          "impact": "Patients with a question rather than a booking have no quick way to ask it."
+        },
+        {
+          "title": "You cannot see how patients use the site",
+          "evidence": "no Google Analytics or Tag Manager detected; /sitemap.xml returns 404",
+          "impact": "You cannot tell how many people reach the appointment page, or how many leave without booking. A missing sitemap also makes it harder for Google to find all your pages."
+        }
+      ],
+      "keep": [
+        "Your doctor profiles, service pages and the Make an Appointment button are strong, and the new site keeps them."
+      ],
+      "plan": [
+        "Every button going where it says: Contact opens a contact page with tap-to-call, WhatsApp and a short form.",
+        "Tap-to-call and WhatsApp on every page, and your appointment request kept prominent.",
+        "Service pages written so patients searching for eye surgery or laser treatment in Durban can find them.",
+        "Your Durdoc Centre address with a map and directions, and a Google Business Profile.",
+        "Analytics that count calls, WhatsApp taps and appointment requests."
+      ]
+    },
+    {
+      "slug": "roma-revolving-restaurant",
+      "name": "Roma Revolving Restaurant",
+      "domain": "roma.co.za",
+      "address": "32nd Floor, John Ross House, Margaret Mncadi Avenue, Durban",
+      "contact": {
+        "name": "Gino Leopardi",
+        "role": "Manager",
+        "salutation": "Dear Gino Leopardi"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Bringing more table bookings to Roma straight from your website",
+      "subhead": "Roma has a story no other restaurant can tell: the only revolving restaurant in the Southern Hemisphere. The website, last redesigned in 2016, makes booking harder than it should be.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at roma.co.za as a diner would, on a phone, planning a special evening out.",
+        "People who find Roma online are usually ready to book. Here is what slows them down today, and what we would change."
+      ],
+      "findings": [
+        {
+          "title": "The booking number is part of a picture",
+          "evidence": "on a phone, 'CALL 031 337 6707' appears inside an image; there is no tel: link anywhere in the page code",
+          "impact": "Diners cannot tap to call. They have to remember or retype the number, and some will book somewhere easier instead."
+        },
+        {
+          "title": "There is no booking form",
+          "evidence": "'BOOKINGS ENQUIRY' opens an email (mailto:info@roma.co.za); no <form> on the page",
+          "impact": "People planning an anniversary or a birthday want to pick a date, time and party size and get a confirmation. An open email is a slower, less certain route."
+        },
+        {
+          "title": "The homepage has no title",
+          "evidence": "no <title> tag and no meta description in the page code",
+          "impact": "Google has to guess what to show in search results, and the browser tab is blank. Searches for a special-occasion restaurant in Durban are easy to lose."
+        },
+        {
+          "title": "The site is visibly from 2016",
+          "evidence": "footer reads 'Copyright 2016 Roma Revolving Restaurant'",
+          "impact": "Diners choose special-occasion restaurants on atmosphere. A dated site undersells the view and the experience."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many people look at the menu or try to book."
+        }
+      ],
+      "keep": [
+        "Your story, the 360-degree views and the menu are exactly what diners want to see, and they lead the new site."
+      ],
+      "plan": [
+        "A first screen built around the view and the story, with Book a table, Call and WhatsApp buttons.",
+        "An online booking request with date, time and number of guests, confirmed to the diner and to you.",
+        "Menu, special occasions and functions pages, each with a clear way to book.",
+        "Page titles, descriptions and a Google Business Profile so Roma comes up for special-occasion searches in Durban.",
+        "Analytics that count booking requests, calls and WhatsApp taps."
+      ]
+    },
+    {
+      "slug": "pakkiri-attorneys",
+      "name": "Pakkiri Attorneys",
+      "domain": "pakkiriattorneys.co.za",
+      "address": "Suite 1604, Nedbank House, 30 Ingcuce Street, Durban",
+      "contact": {
+        "name": "Elizabeth Pakkiri",
+        "role": "Director",
+        "salutation": "Dear Elizabeth Pakkiri"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Helping more visitors become clients of Pakkiri & Associates",
+      "subhead": "Your site has a Call Us button, which many firms lack. A typo in the very first heading, a heavy homepage and no enquiry form are costing you credibility and enquiries.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at pakkiriattorneys.co.za as a potential client would, on a phone and on a computer.",
+        "You established the firm in January 2020. Here is what a visitor runs into on the website today."
+      ],
+      "findings": [
+        {
+          "title": "A typo in the first heading a visitor sees",
+          "evidence": "the hero reads 'Striving For Legal Execellence.'",
+          "impact": "Clients choosing an attorney look for care and precision. A spelling mistake in the headline is the first thing they read."
+        },
+        {
+          "title": "No enquiry form",
+          "evidence": "no <form> element in the page code",
+          "impact": "People researching after hours cannot leave their details, so they move on to a firm that lets them."
+        },
+        {
+          "title": "The homepage is heavy",
+          "evidence": "about 4.8 MB downloaded for the homepage",
+          "impact": "On mobile data the page is slow to appear, and some visitors leave before it does."
+        },
+        {
+          "title": "Google has little to work with",
+          "evidence": "no heading (<h1>) in the page code, no meta description and no social sharing tags",
+          "impact": "Your listing in search results and on WhatsApp shares shows no summary of what the firm does."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many people visit, or how many tap Call Us."
+        }
+      ],
+      "keep": [
+        "The Call Us and See Our Services buttons on the first screen are well placed, and the new site keeps that approach."
+      ],
+      "plan": [
+        "A proofread first screen naming who you help, with Call, WhatsApp and Enquire buttons.",
+        "A three-field enquiry form that reaches your inbox, and WhatsApp alongside the call button.",
+        "A page per service so people searching for that service in Durban can find you, plus a page about you and the team.",
+        "A light, fast homepage, search descriptions and a Google Business Profile.",
+        "Analytics that count calls, WhatsApp taps and enquiries."
+      ]
+    },
+    {
+      "slug": "ip-cell",
+      "name": "IP Cell",
+      "domain": "ipcellsa.com",
+      "address": "63 Victoria Street, Durban Central",
+      "contact": {
+        "salutation": "Dear IP Cell team"
+      },
+      "package": "business",
+      "hosting": "business",
+      "headline": "Making sure every customer who taps Call reaches IP Cell",
+      "subhead": "Your site looks modern, but most of its call buttons dial a number that is not yours, and the headline sells home appliances rather than the phones and gadgets you stock.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at ipcellsa.com as a shopper would, on a phone, looking for a deal and a way to contact you.",
+        "The site has a clean design and clear Browse Products and Find Us buttons. One problem, though, is costing you calls every day, and it is quick to fix."
+      ],
+      "findings": [
+        {
+          "title": "Three of your five call buttons dial the wrong number",
+          "evidence": "the header shows 9624368292, and three tel: links dial 9624368292, which is not a South African number; only two dial +27 74 545 0609",
+          "impact": "Customers who tap Call from the top of the page cannot reach you. They will assume the shop is closed or not answering."
+        },
+        {
+          "title": "The headline describes a different shop",
+          "evidence": "page title and main heading: 'Best Home Appliances in Durban', above a list of mobile phones, accessories, LED TVs and laptops",
+          "impact": "People searching for phones or accessories may not click a result that promises home appliances."
+        },
+        {
+          "title": "Everything is on one page",
+          "evidence": "one page detected; no product or category pages",
+          "impact": "Google can only rank a single page, so you cannot come up for searches for a specific phone model or accessory."
+        },
+        {
+          "title": "No email or enquiry form, and no measurement",
+          "evidence": "no mailto: link, no <form> and no Google Analytics or Tag Manager in the page code",
+          "impact": "Customers cannot send a stock enquiry after hours, and you cannot see how many people visit or tap Call."
+        }
+      ],
+      "keep": [
+        "The modern design, the Browse Products and Find Us buttons and your WhatsApp number are good, and we would keep them."
+      ],
+      "plan": [
+        "Every call button fixed to dial your real number, with WhatsApp next to it.",
+        "A headline and page title that say what you sell: phones, accessories, gadgets and electronics in Durban Central.",
+        "Category pages for phones, accessories, TVs and laptops, so each can be found on Google.",
+        "A stock-enquiry form and a weekly specials section your team can update.",
+        "Analytics that count calls, WhatsApp taps and enquiries."
+      ]
+    },
+    {
+      "slug": "gamula-attorneys",
+      "name": "Gamula Attorneys",
+      "domain": "gamulaattorneys.co.za",
+      "address": "Suite 612, Salmon Grove Chambers, Anton Lembede Street, Durban",
+      "contact": {
+        "name": "Sithembiso Lawrence Mathenjwa",
+        "role": "Director",
+        "salutation": "Dear Sithembiso Lawrence Mathenjwa"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Making Gamula Attorneys look as established online as it is",
+      "subhead": "Your site still shows template placeholder images, and its Meet Our Director and Request Quote buttons go nowhere. These are quick to fix and they matter to clients.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at gamulaattorneys.co.za as a potential client would, on a phone and on a computer.",
+        "You formed the firm in July 2019 and cover a wide range of matters. The site was last updated around 2021, and it shows. Here is what a visitor runs into."
+      ],
+      "findings": [
+        {
+          "title": "Template placeholder images are still live",
+          "evidence": "four 'dummy.png' placeholder images in the homepage code",
+          "impact": "Visitors see blank or stock theme images where your firm should be, which makes the site look unfinished."
+        },
+        {
+          "title": "Key buttons go nowhere",
+          "evidence": "'Meet Our Director' and 'Request Quote' both link to '#'",
+          "impact": "The two buttons a serious client is most likely to press lead nowhere, at exactly the moment they were ready to engage."
+        },
+        {
+          "title": "Your number cannot be tapped",
+          "evidence": "no tel: link in the page code",
+          "impact": "People on a phone have to copy your number by hand to call."
+        },
+        {
+          "title": "Typos and missing search basics",
+          "evidence": "'Drafting of Tittle Deeds' in your conveyancing services; no heading (<h1>), no meta description; footer © 2021",
+          "impact": "Clients notice spelling in a law firm's work. Google has little to describe you with in search results."
+        },
+        {
+          "title": "The homepage is heavy and unmeasured",
+          "evidence": "about 5.6 MB downloaded; no Google Analytics or Tag Manager",
+          "impact": "The page is slow on mobile data, and you cannot see how many people visit or enquire."
+        }
+      ],
+      "keep": [
+        "Your practice areas are well described, and the content carries over."
+      ],
+      "plan": [
+        "Real content in place of every placeholder: your profile, the team and the firm's story since 2019.",
+        "Every button working: Meet the Director opens your profile, Request a Quote opens a short form that reaches you.",
+        "Tap-to-call, WhatsApp and email on every page.",
+        "Proofread practice-area pages that can rank for those services in Durban, plus a Google Business Profile.",
+        "A light, fast site with analytics that count calls and enquiries."
+      ]
+    },
+    {
+      "slug": "howard-fet-college",
+      "name": "Howard FET College",
+      "domain": "howardfetcollege.co.za",
+      "address": "10th Floor, Zumaysha Building, 21 Joe Slovo Street, Durban",
+      "contact": {
+        "name": "Kholeka Satisfy Dlamini",
+        "role": "Founder and Director",
+        "salutation": "Dear Kholeka Satisfy Dlamini"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "An online application and enquiry form that sends each applicant's details straight to your admissions team."
+        }
+      ],
+      "headline": "Turning 'Apply today' into applications for Howard FET College",
+      "subhead": "Your homepage tells students to apply today, but there is no way to apply online, and it still announces classes starting in January 2025.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at howardfetcollege.co.za as a prospective student or parent would, on a phone, ready to apply.",
+        "Students often choose a college on their phones, in the evenings and in the weeks before registration. Here is what they find on your site today."
+      ],
+      "findings": [
+        {
+          "title": "'Apply today' but no way to apply online",
+          "evidence": "the first screen reads 'APPLY TODAY!'; there is no <form> anywhere on the homepage",
+          "impact": "A student ready to apply has to phone or visit during office hours. Some will apply to a college that lets them do it online that evening."
+        },
+        {
+          "title": "The dates are a year out of date",
+          "evidence": "the homepage says 'Classes Commence 23 January 2025' and links to the 2025 academic calendar",
+          "impact": "Applicants for 2027 may assume the college is not taking new students, or that the information cannot be trusted."
+        },
+        {
+          "title": "Placeholder images and dead links",
+          "evidence": "four 'dummy.png' placeholder images in the homepage code; 'Book a Tour' and 'Media' link to '#'",
+          "impact": "Parents paying fees look for signs of a well-run institution. Unfinished pages raise doubts."
+        },
+        {
+          "title": "Hard to find on Google",
+          "evidence": "no heading (<h1>), no meta description and no social sharing tags",
+          "impact": "Without these basics your listing gives people searching for a private college in Durban little reason to click."
+        },
+        {
+          "title": "No measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many prospective students visit, or which courses they look at."
+        }
+      ],
+      "keep": [
+        "Your course and campus information is already on the site, and the tap-to-call links work."
+      ],
+      "plan": [
+        "An online application and enquiry form, linked from every Apply button.",
+        "Current dates for 2027 intakes, and a simple way for your team to update them each year.",
+        "Course pages written so they can be found on Google, each with an Apply button.",
+        "Real campus and team content in place of placeholders, and a working Book a Tour request.",
+        "Analytics that count applications, enquiries, calls and WhatsApp taps."
+      ]
+    },
+    {
+      "slug": "m-s-omar-and-associates",
+      "name": "M.S Omar & Associates",
+      "domain": "msolaw.co.za",
+      "address": "Suite 1603, Nedbank House, 30 Ingcuce Street, Durban",
+      "contact": {
+        "name": "M S Omar",
+        "role": "Principal",
+        "salutation": "Dear Mr Omar"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Bringing more of the right clients to a specialist practice",
+      "subhead": "Your articles on Islamic finance, zakah and Shariah law are a real asset that very few firms have. The website around them dates from 2018 and makes it hard for readers to become clients.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at msolaw.co.za as a potential client would, on a phone and on a computer.",
+        "Your practice serves a niche where expertise is everything, and your published articles show that expertise. Here is what stops a reader from getting in touch."
+      ],
+      "findings": [
+        {
+          "title": "No tap-to-call and no email address",
+          "evidence": "no tel: or mailto: links in the page code; no email address published",
+          "impact": "A reader convinced by an article has to copy your number by hand, or use a form."
+        },
+        {
+          "title": "The site has not been updated since 2021",
+          "evidence": "footer © 2018; the most recent article is dated 8 May 2021; built on an older Joomla setup",
+          "impact": "Readers may assume the practice is less active than it is, especially in a field where rulings and finance products change."
+        },
+        {
+          "title": "Your expertise is hard to find on Google",
+          "evidence": "no heading (<h1>) on the homepage, no social sharing tags, /sitemap.xml returns 404",
+          "impact": "Your articles answer questions people search for, but without a sitemap and clear headings Google indexes them poorly."
+        },
+        {
+          "title": "No measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see which articles bring readers in, or which readers go on to contact you."
+        }
+      ],
+      "keep": [
+        "Your article library is the strongest part of the site. The new site gives it pride of place and links every article to a consultation request."
+      ],
+      "plan": [
+        "A modern, mobile-first design that keeps every article, so nothing you have published is lost.",
+        "A clear consultation path from each article: tap-to-call, WhatsApp, email and a short enquiry form.",
+        "Service pages for conveyancing, family law, Islamic law of succession and Islamic finance, written to be found on Google.",
+        "A sitemap, proper headings and sharing previews so your articles can be found and shared.",
+        "Analytics showing which articles bring in enquiries."
+      ]
+    },
+    {
+      "slug": "trade-like-solomon",
+      "name": "Trade Like Solomon",
+      "domain": "tradelikesolomon.com",
+      "address": "Ground Floor, 74/76 Mahatma Gandhi Road, Point Waterfront, Durban",
+      "contact": {
+        "salutation": "Dear Trade Like Solomon team"
+      },
+      "package": "business",
+      "hosting": "business",
+      "addOns": [
+        {
+          "name": "Form Integration",
+          "why": "A working quote-request form for freight and relocations that sends each request straight to your team."
+        }
+      ],
+      "headline": "Turning shippers who find Trade Like Solomon online into quote requests",
+      "subhead": "Your site still shows the template's placeholder text in the FAQ and Request a Call Back sections, and its social icons link to google.com. Importers notice details like these.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at tradelikesolomon.com as an importer or exporter would, looking for a freight forwarder to trust with their cargo.",
+        "Freight buyers compare forwarders on trust and responsiveness. Here is what they find on your site today."
+      ],
+      "findings": [
+        {
+          "title": "Template placeholder text is still live",
+          "evidence": "'Lorem ipsum dolor sit amet...' appears under 'Frequently Asked Questions' and under 'Request a Call Back'",
+          "impact": "A buyer about to request a call-back sees dummy text where your answer should be. It makes the business look unfinished."
+        },
+        {
+          "title": "Social links and team are placeholders",
+          "evidence": "three social icons link to https://www.google.com; the team section shows the theme's demo staff (for example 'Alica Bendor, Engineer')",
+          "impact": "Buyers who try to check your track record find nothing, which undermines trust."
+        },
+        {
+          "title": "No tap-to-call or email link",
+          "evidence": "no tel: or mailto: links in the page code; no phone number on the homepage",
+          "impact": "A buyer in a hurry cannot call you from the page."
+        },
+        {
+          "title": "Heavy, unmeasured pages",
+          "evidence": "about 6.9 MB downloaded for the homepage; no Google Analytics or Tag Manager; /sitemap.xml returns an error",
+          "impact": "Slow pages lose mobile visitors, and you cannot see how many people visit or ask for a quote."
+        }
+      ],
+      "keep": [
+        "Your service pages for freight forwarding, customs and relocations are a sound structure, and we would build on them."
+      ],
+      "plan": [
+        "Real FAQ answers and real company information in place of every placeholder.",
+        "A quote-request form asking only what you need: origin, destination, cargo type and contact details.",
+        "Tap-to-call, WhatsApp and email on every page, with your Point Waterfront address and a map.",
+        "Lighter, faster pages, a working sitemap and a Google Business Profile.",
+        "Analytics that count quote requests, calls and WhatsApp taps."
+      ]
+    },
+    {
+      "slug": "durban-manor-hotel",
+      "name": "Durban Manor Hotel & Conference Centre",
+      "domain": "durbanmanorhotel.com",
+      "address": "92-96 Margaret Mncadi Avenue, Durban",
+      "contact": {
+        "salutation": "Dear General Manager"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Filling more rooms and conference days at Durban Manor through your own website",
+      "subhead": "Every direct booking saves you commission. Your site carries template placeholder text, a default 'Hello world!' post and news that stopped in 2023, which puts guests off booking direct.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at durbanmanorhotel.com as a guest or a conference organiser would, comparing hotels on the Margaret Mncadi Avenue waterfront.",
+        "Every guest who books direct rather than through a booking site saves you commission. Here is what stands in the way on your site today."
+      ],
+      "findings": [
+        {
+          "title": "Template placeholder text is still live",
+          "evidence": "'Lorem ipsum' and 'Sem Porta Mollis Parturient Nullam Lorem Mattis Purus' appear on the homepage",
+          "impact": "Guests deciding whether to trust you with a booking see dummy text, which makes them more likely to book through a third-party site instead."
+        },
+        {
+          "title": "A default 'Hello world!' post and news that stopped in 2023",
+          "evidence": "'Hello world!' appears in the news list; the latest news is from 2023 and the footer reads 2023",
+          "impact": "An out-of-date site suggests an out-of-date hotel, even when the rooms are well kept."
+        },
+        {
+          "title": "No email link",
+          "evidence": "no mailto: link in the page code",
+          "impact": "Conference organisers who want to send a brief cannot email you with one tap."
+        },
+        {
+          "title": "Hard to find on Google, heavy to load",
+          "evidence": "no heading (<h1>), no meta description, no social sharing tags; about 4.5 MB downloaded",
+          "impact": "Your listing gives searchers little reason to click, and the page is slow on mobile data."
+        },
+        {
+          "title": "No measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many visitors start a booking, or how many go on to book elsewhere."
+        }
+      ],
+      "keep": [
+        "Your rooms, conference facilities and online booking link are already in place, and the new site makes them easier to reach."
+      ],
+      "plan": [
+        "A first screen built around booking direct: Check availability, Call and WhatsApp.",
+        "Clear pages for rooms, conferences and events, each with a booking or enquiry button.",
+        "A conference enquiry form for organisers: date, number of delegates and requirements.",
+        "Real, current content in place of every placeholder, plus search basics and a Google Business Profile.",
+        "Analytics that count booking clicks, enquiries, calls and WhatsApp taps."
+      ]
+    },
+    {
+      "slug": "zibukezulu-eye-care",
+      "name": "Zibukezulu Eye Care",
+      "domain": "zibukezulu.com",
+      "address": "Shop 5, Mercury House, 320 Anton Lembede Street, Durban",
+      "contact": {
+        "name": "Ndumiso Zondi",
+        "role": "Director",
+        "salutation": "Dear Ndumiso Zondi"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Helping more patients book an eye test at Zibukezulu, at every branch",
+      "subhead": "Your mission of eye care with no borders comes through on the site. A few gaps make it harder than it should be for patients to book or call the right branch.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at zibukezulu.com as a patient would, on a phone, looking for the nearest branch and a way to book.",
+        "With branches in Durban, Pinetown and Stanger and a mobile clinic, the site has an important job: getting each patient to the right branch quickly. Here is what gets in the way."
+      ],
+      "findings": [
+        {
+          "title": "Branch phone numbers cannot be tapped",
+          "evidence": "no tel: links in the page code; numbers for Durban, Pinetown and Stanger are plain text",
+          "impact": "A patient on a phone has to copy the number by hand to book."
+        },
+        {
+          "title": "No email link or booking form",
+          "evidence": "no mailto: link and no email address on the homepage; no booking form",
+          "impact": "Patients who want to book after hours have no way to do it."
+        },
+        {
+          "title": "The first screen and Google listing say little",
+          "evidence": "the hero heading is just 'ZIBUKEZULU'; no meta description or sharing tags; pages use ?page_id= addresses",
+          "impact": "Someone searching for an optometrist in Durban, or a link shared on WhatsApp, gets no description of what you offer."
+        },
+        {
+          "title": "Small signs of an older site",
+          "evidence": "footer reads 'Copyright © 2017 – 2024'; a placeholder 'default-logo' image in the code",
+          "impact": "Small signs of neglect make patients less confident about booking."
+        },
+        {
+          "title": "No measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see which branch pages get the most visits or calls."
+        }
+      ],
+      "keep": [
+        "Your mission, your team page and the branch details are good content, and the new site builds on them."
+      ],
+      "plan": [
+        "A branch finder: each branch with tap-to-call, WhatsApp, a map and opening hours.",
+        "An online booking request that goes to the branch the patient chooses.",
+        "A first screen that says what you offer and who you serve, with Book and Call buttons.",
+        "Readable page addresses, search descriptions and a Google Business Profile for each branch.",
+        "Analytics per branch, counting calls, WhatsApp taps and bookings. We are happy to work alongside your own web and business strategist."
+      ]
+    },
+    {
+      "slug": "semart-wholesalers",
+      "name": "seMart Wholesalers",
+      "domain": "semart.co.za",
+      "address": "33 Monty Naicker Street, Durban",
+      "contact": {
+        "name": "Chandrika Harie",
+        "role": "Owner, The Spice Emporium",
+        "salutation": "Dear Chandrika Harie"
+      },
+      "package": "business",
+      "hosting": "business",
+      "addOns": [
+        {
+          "name": "E-commerce Setup",
+          "why": "Online ordering or quote requests for trade customers, with prices where you choose to show them."
+        }
+      ],
+      "headline": "Turning seMart's product range into wholesale orders online",
+      "subhead": "Your site lists spices, rice, groceries and kitchenware for trade buyers, but they cannot see prices, place an order or send an enquiry from it.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at semart.co.za as a trade buyer would: a shop owner or caterer looking for a supplier.",
+        "seMart has the range and the Spice Emporium name behind it. The website shows the range but stops before the sale."
+      ],
+      "findings": [
+        {
+          "title": "No way to order, see prices or ask for a quote",
+          "evidence": "product categories with no prices, cart or quote button",
+          "impact": "A buyer ready to stock up has to phone or visit, and some will order from a supplier who lets them do it online."
+        },
+        {
+          "title": "No enquiry form",
+          "evidence": "contact is by email link only; no contact form on the site",
+          "impact": "Buyers who want a price list or delivery terms after hours have no structured way to ask."
+        },
+        {
+          "title": "The first screen says only 'Welcome to seMart'",
+          "evidence": "hero heading 'WELCOME TO seMart' with no description below it",
+          "impact": "New visitors do not immediately see that you are a wholesaler, what you stock, or who you supply."
+        },
+        {
+          "title": "Typos and no measurement",
+          "evidence": "'KwaZulul' and 'distributer' in the site copy; no Google Analytics or Tag Manager",
+          "impact": "Spelling slips undermine a trade supplier's credibility, and you cannot see which products buyers look at."
+        }
+      ],
+      "keep": [
+        "Your tap-to-call links, product categories and the Spice Emporium connection are strong, and the new site builds on them."
+      ],
+      "plan": [
+        "A first screen that says who you supply and what you stock, with Order, Call and WhatsApp buttons.",
+        "Online ordering or quote requests on your product range, with trade pricing where you choose.",
+        "A trade-account enquiry form: business name, what they need, delivery area.",
+        "Proofread copy, search descriptions and a Google Business Profile for the Monty Naicker Street store.",
+        "Analytics that count orders, quote requests, calls and WhatsApp taps."
+      ]
+    },
+    {
+      "slug": "m-h-s-attorneys-inc",
+      "name": "M.H.S Attorneys Inc",
+      "domain": "mhsattorneys.co.za",
+      "address": "Suite 1001, 10th Floor, Zumaysha House, 21 Joe Slovo Street, Durban",
+      "contact": {
+        "name": "Sabelo Mtembu, Haseenah Myezah and Minenhle Mbambo",
+        "role": "Directors",
+        "salutation": "Dear Sabelo Mtembu, Haseenah Myezah and Minenhle Mbambo"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Bringing M.H.S Attorneys' website up to date with how clients find attorneys",
+      "subhead": "Your site makes it easy to call, which is a good start. It has not been updated since 2019, still links to Google+, and gives a visitor no way to send an enquiry.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at mhsattorneys.co.za as a potential client would, on a phone and on a computer.",
+        "Here is what a visitor runs into today, and what we would change."
+      ],
+      "findings": [
+        {
+          "title": "No enquiry form or email link",
+          "evidence": "no <form> and no mailto: link in the page code",
+          "impact": "People who prefer to write, or who are researching after hours, have no way to reach you from the site."
+        },
+        {
+          "title": "The site still links to Google+",
+          "evidence": "two links to plus.google.com, a service Google closed in 2019; footer © 2018-2019",
+          "impact": "Dead social links are a clear sign to visitors that the site has not been looked after."
+        },
+        {
+          "title": "The first screen does not say what you do",
+          "evidence": "no descriptive copy on the first screen; the page title is just 'M.H.S Attorneys Inc.'",
+          "impact": "Visitors and Google cannot immediately see your practice areas or that you are in central Durban."
+        },
+        {
+          "title": "Weak search listing",
+          "evidence": "meta description only 27 characters; /sitemap.xml returns 404",
+          "impact": "Your listing in search results says almost nothing, and Google may miss some of your pages."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many people visit or how many tap to call."
+        }
+      ],
+      "keep": [
+        "Your tap-to-call links work, and your practice-area content carries over."
+      ],
+      "plan": [
+        "A first screen naming who you help and with what, with Call, WhatsApp and Enquire buttons.",
+        "A three-field enquiry form and email link on every page.",
+        "Current social links, director profiles for all three of you, and your Zumaysha House address with a map.",
+        "A page per practice area, a proper search description, a sitemap and a Google Business Profile.",
+        "Analytics that count calls, WhatsApp taps and enquiries."
+      ]
+    },
+    {
+      "slug": "ml-attorneys-inc",
+      "name": "ML Attorneys Inc",
+      "domain": "ml-attorneys.co.za",
+      "address": "Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street, Durban",
+      "contact": {
+        "name": "Lindokuhle Michael Myeni",
+        "role": "Founder, Attorney and Conveyancer",
+        "salutation": "Dear Lindokuhle Michael Myeni"
+      },
+      "package": "professional",
+      "hosting": "business",
+      "headline": "Fixing the details that cost ML Attorneys enquiries",
+      "subhead": "Your browser tab and Google listing say 'Washington, DC', the call button in your header dials nothing, and the site gives two different office addresses.",
+      "opening": [
+        "We are MiraiStack, a South African web design and hosting studio. On 10 December 2026 we looked at ml-attorneys.co.za as a potential client would, on a phone and on a computer.",
+        "The site has a good structure and a strong page about you. A few errors in the details are undoing that work."
+      ],
+      "findings": [
+        {
+          "title": "Your page title says 'Washington, DC'",
+          "evidence": "<title>ml-attorneys.co.za - Washington, DC</title>",
+          "impact": "This is the text Google shows in search results and the browser shows on the tab. People looking for an attorney in Durban may skip a result that says Washington."
+        },
+        {
+          "title": "The call button in your header dials nothing",
+          "evidence": "the header phone link is empty (href=\"tel:\")",
+          "impact": "A visitor who taps it on a phone gets an error rather than your office."
+        },
+        {
+          "title": "Two different office addresses",
+          "evidence": "the header gives Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street; the homepage text says 1100A Salmon Grove Chambers",
+          "impact": "A client who goes to the wrong building may not come back, and Google may be unsure which address to trust."
+        },
+        {
+          "title": "No enquiry form, thin search listing",
+          "evidence": "no <form> element in the page code; meta description only 18 characters",
+          "impact": "People researching after hours cannot leave their details, and your search listing says almost nothing about you."
+        },
+        {
+          "title": "No visitor measurement",
+          "evidence": "no Google Analytics or Tag Manager in the page code",
+          "impact": "You cannot see how many people visit or try to contact you."
+        }
+      ],
+      "keep": [
+        "Your founder profile and practice-area pages are good content, and the new site keeps them."
+      ],
+      "plan": [
+        "A correct page title and description naming the firm, its services and Durban.",
+        "Working tap-to-call, WhatsApp and email on every page.",
+        "One correct address everywhere, with a map, matched on a Google Business Profile.",
+        "A three-field enquiry form that reaches your inbox.",
+        "Analytics that count calls, WhatsApp taps and enquiries."
+      ]
+    }
+  ]
+}

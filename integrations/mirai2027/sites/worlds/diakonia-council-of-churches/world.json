@@ -1,0 +1,116 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.05
+  },
+  "images": [
+    {
+      "name": "crowd",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2016/11/P1070378-Copy-Copy.jpg",
+      "sizes": "100vw",
+      "alt": "Thousands gathered for the 2016 Diakonia Good Friday service, seen from the Durban City Hall balcony, with dancers on the steps below",
+      "source": "client site diakonia.org.za",
+      "max": 2400,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "tib",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2017/08/Ms-Nomabelu-Mvambo-Dandala-Executive-Director-of-Diakonia-Council-of-Churches-with-staff-members-supporting-the-Thursdays-in-Black-Campaign.jpeg",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "Diakonia's executive director and staff dressed in black for the Thursdays in Black campaign, holding white wooden crosses in a garden",
+      "source": "client site"
+    },
+    {
+      "name": "talk",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2017/10/DSC_0813.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Lukhona Mnguni speaking at a lectern at Conversations@Diakonia in the Denis Hurley Hall, October 2017",
+      "source": "client site"
+    },
+    {
+      "name": "interfaith",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2018/05/xeno-interfaith-pray.jpeg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "Church and interfaith leaders gathered around a lit candle after Diakonia's urgent meeting on xenophobic threats",
+      "source": "client site"
+    },
+    {
+      "name": "plaque",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2015/11/153_Plaque-1.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "The granite plaque marking the first ecumenical Good Friday procession on 5 April 1985 to Durban Central Prison, unveiled for its 30th anniversary",
+      "source": "client site"
+    },
+    {
+      "name": "procession",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2018/05/DSC_0777.jpeg",
+      "sizes": "(min-width: 960px) 42vw, 100vw",
+      "alt": "Clergy in purple stoles leading the Good Friday procession, with a Diakonia banner carried behind them",
+      "source": "client site"
+    },
+    {
+      "name": "crosses",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2017/04/GFS-GPR2-pic-.jpeg",
+      "sizes": "(min-width: 960px) 26vw, 100vw",
+      "alt": "People dressed in white carrying wooden crosses marked Here I Am along a Durban beach",
+      "source": "client site"
+    },
+    {
+      "name": "prayer",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2016/09/DSC_0947A.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "50% 30%",
+      "alt": "Church leaders from different denominations lay hands on a seated woman in prayer, in front of Diakonia's Our Vision banner",
+      "source": "client site"
+    },
+    {
+      "name": "torches",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2016/12/48lcdiakonia-13.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "focus": "50% 35%",
+      "alt": "Young people holding lit bamboo torches at Diakonia's 40th anniversary dinner",
+      "source": "client site"
+    },
+    {
+      "name": "candles",
+      "src": "https://www.diakonia.org.za/wp-content/uploads/2016/12/IMG_8461.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "Candles wrapped in purple ribbon being lit on a purple velvet table, in front of Diakonia's Our Vision banner",
+      "source": "client site"
+    }
+  ],
+  "videos": [
+    {
+      "name": "flame",
+      "src": "https://cdn.pixabay.com/video/2021/04/17/71431-538962669_large.mp4",
+      "start": 12,
+      "duration": 10,
+      "fade": 1.2,
+      "width": 1920,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "1:1",
+        "width": 640,
+        "x": 0.18,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "A single white candle burning steadily in the dark",
+      "credit": {
+        "what": "Candle flame in the dark (video)",
+        "by": "ChristianBodhi",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-71431/",
+        "via": "Pixabay"
+      },
+      "crf": 22,
+      "crfM": 24
+    }
+  ]
+}

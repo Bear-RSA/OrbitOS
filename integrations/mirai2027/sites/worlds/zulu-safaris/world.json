@@ -1,0 +1,168 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.97,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "rhino",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/07/Rhino.webp",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "focus": "50% 42%",
+      "alt": "A white rhino grazing on a Zulu Safaris game drive",
+      "source": "client site zulusafaris.com (Half Day Safari card)"
+    },
+    {
+      "name": "giraffe",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/02/Giraffe.webp",
+      "sizes": "(min-width: 960px) 62vw, 100vw",
+      "alt": "A young giraffe lying in long grass, with green hills behind",
+      "source": "client site (Safari and PheZulu card)"
+    },
+    {
+      "name": "python",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/04/T1A7.webp",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "A visitor holding a large python at PheZulu Reptile Park",
+      "source": "client site"
+    },
+    {
+      "name": "isithumba",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/05/Isithumba-13.webp",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "Green hills and homesteads around iSithumba village",
+      "source": "client site (Authentic Zulu Cultural Experience card)"
+    },
+    {
+      "name": "dancers",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/07/DSC_2038-1.webp",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Zulu dancers performing inside a large thatched hut at Shakaland",
+      "source": "client site"
+    },
+    {
+      "name": "stadium",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/07/Moses-Mabhida.webp",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "The arch of Moses Mabhida Stadium against a clear sky",
+      "source": "client site"
+    },
+    {
+      "name": "cityhall",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/04/City-Hall.webp",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "Durban City Hall between palm trees",
+      "source": "client site (Durban City and PheZulu card)"
+    },
+    {
+      "name": "gandhi",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/07/Gandhi-Press.webp",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "The Mahatma Gandhi International Printing Press building, founded in 1903",
+      "source": "client site (Top 10 card)"
+    },
+    {
+      "name": "heli",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/02/1-e1717495698186.jpg.webp",
+      "sizes": "(min-width: 960px) 62vw, 100vw",
+      "alt": "Two helicopters flying over the Durban skyline and beachfront",
+      "source": "client site (Helicopter card)"
+    },
+    {
+      "name": "beads",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/04/T1A8-1.webp",
+      "max": 1920,
+      "sizes": "100vw",
+      "crop": {
+        "right": 0.12
+      },
+      "focus": "50% 30%",
+      "alt": "A woman in a beaded headdress and beadwork collar, with blue hills behind her",
+      "source": "client site (PheZulu card)"
+    },
+    {
+      "name": "cruise",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/04/cruise-ship-docked-at-nmct.webp",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "A cruise ship docked at the Durban cruise terminal",
+      "source": "client site"
+    },
+    {
+      "name": "lioness",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/07/Lioness.webp",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "alt": "A lioness resting in dry grass",
+      "source": "client site (Hluhluwe-iMfolozi card)"
+    },
+    {
+      "name": "stlucia",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/03/DSC_0238.webp",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "A tour boat on the St Lucia estuary, with hippos in the water in front of it",
+      "source": "client site (St Lucia card)"
+    },
+    {
+      "name": "rockart",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/02/DSC_4368.webp",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "Visitors with a guide looking at rock paintings under a sandstone overhang",
+      "source": "client site (Drakensberg Kamberg card)"
+    },
+    {
+      "name": "sani",
+      "src": "https://zulusafaris.com/wp-content/uploads/2025/06/sani-pass-lesotho_result.webp",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "alt": "Travellers at the Sani Pass sign reading Highest Point, 3240 m",
+      "source": "client site (Sani Pass card)"
+    },
+    {
+      "name": "sotiri",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/10/sotiri-profile-web.webp",
+      "sizes": "(min-width: 960px) 300px, 70vw",
+      "alt": "Sotiri Spetsiotis, director of Zulu Safaris, on a mountain trail",
+      "source": "client site"
+    },
+    {
+      "name": "ushaka",
+      "src": "https://zulusafaris.com/wp-content/uploads/2026/04/Ushaka-Village-Walk.webp",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "The shipwreck building and palms on the uShaka Marine Village Walk",
+      "source": "client site (City Sightseeing card)"
+    }
+  ],
+  "videos": [
+    {
+      "name": "bush",
+      "src": "https://cdn.pixabay.com/video/2025/09/25/306209_large.mp4",
+      "start": 0.5,
+      "duration": 9,
+      "fade": 1.2,
+      "width": 1600,
+      "fps": 25,
+      "crf": 34,
+      "crfM": 33,
+      "flip": true,
+      "focus": "60% 45%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 480,
+        "x": 0.62,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "A white rhino grazing in green bushveld, then turning to face the camera",
+      "credit": {
+        "what": "White rhino grazing (video)",
+        "by": "Thamnguyen_TBVN",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-306209/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

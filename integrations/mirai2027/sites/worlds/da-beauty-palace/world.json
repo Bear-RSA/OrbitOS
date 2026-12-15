@@ -1,0 +1,113 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "team",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24-3.jpeg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "The Da Beauty Palace team outside the new salon at The Workshop, under an arch of red, black and white balloons",
+      "source": "client site"
+    },
+    {
+      "name": "front",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24-2.jpeg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "The salon entrance under the Da Beauty Palace sign, with the retail counter and treatment chairs inside",
+      "source": "client site"
+    },
+    {
+      "name": "tattoo",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23-2.jpeg",
+      "sizes": "(min-width: 960px) 32vw, 100vw",
+      "alt": "A tattoo artist at work in the salon's tattoo room",
+      "source": "client site"
+    },
+    {
+      "name": "nails",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24.jpeg",
+      "sizes": "(min-width: 960px) 32vw, 100vw",
+      "alt": "A nail station with a red towel and a red chair",
+      "source": "client site"
+    },
+    {
+      "name": "station",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23.jpeg",
+      "sizes": "(min-width: 960px) 32vw, 100vw",
+      "alt": "A therapist in black scrubs in one of the private treatment rooms",
+      "source": "client site"
+    },
+    {
+      "name": "rooms",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.24-1.jpeg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The corridor of private rooms, marked Tattoos and Beauty, with red chairs along the wall",
+      "source": "client site"
+    },
+    {
+      "name": "counter",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23-3.jpeg",
+      "sizes": "(min-width: 960px) 28vw, 100vw",
+      "alt": "The retail counter with fragrances on lit shelves",
+      "source": "client site"
+    },
+    {
+      "name": "basins",
+      "src": "https://www.dabeautypalace.co.za/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-02-at-14.10.23-1.jpeg",
+      "sizes": "(min-width: 960px) 32vw, 100vw",
+      "alt": "Hair wash basins with red towels in the hair salon",
+      "source": "client site"
+    },
+    {
+      "name": "polish",
+      "src": "sites/assets/stock/polish-drip.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "mood": true,
+      "alt": "Red nail polish dripping from a brush into its bottle",
+      "credit": {
+        "what": "Red nail polish",
+        "by": "spurekar",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_Nail_Polish_-_Flickr_-_spurekar.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "brushes",
+      "src": "https://cdn.pixabay.com/video/2021/01/15/62076-502737708_large.mp4",
+      "start": 1.4,
+      "duration": 6,
+      "fade": 1,
+      "width": 1600,
+      "flip": true,
+      "focus": "50% 70%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 608,
+        "x": 0.62,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "fps": 24,
+      "crf": 30,
+      "crfM": 30,
+      "alt": "A slow pass along a roll of make-up brushes laid out on a dark towel",
+      "credit": {
+        "what": "Make-up brush roll (video)",
+        "by": "Josh_Malic",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-62076/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

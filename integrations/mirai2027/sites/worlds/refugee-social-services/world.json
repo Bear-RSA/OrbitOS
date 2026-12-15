@@ -1,0 +1,90 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "class",
+      "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/03/english-class-lesson01.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "focus": "58% 38%",
+      "alt": "Adults around a table in an English class at Refugee Social Services, with their teacher standing at the front",
+      "source": "client site refugeesocialservices.co.za"
+    },
+    {
+      "name": "certs",
+      "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/03/Join-Us-1.jpg",
+      "max": 2400,
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "alt": "Women holding their course certificates, some with small children on their hips",
+      "source": "client site"
+    },
+    {
+      "name": "opening",
+      "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/04/RSS-opening01.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "grade": {
+        "brightness": 1.85
+      },
+      "alt": "Staff and guests celebrating together outdoors, holding gold and white balloons in front of a red-brick building",
+      "source": "client site (published darkened; brightened back)"
+    },
+    {
+      "name": "team",
+      "src": "https://refugeesocialservices.co.za/wp-content/uploads/2017/06/Team01.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "grade": {
+        "brightness": 3.2
+      },
+      "focus": "50% 40%",
+      "alt": "The Refugee Social Services team standing together on a lawn in their red and brown waistcoats",
+      "source": "client site (published darkened; brightened back)"
+    },
+    {
+      "name": "wave",
+      "src": "https://refugeesocialservices.co.za/wp-content/uploads/2019/11/Team-Happy01.jpg",
+      "sizes": "(max-width: 640px) 180vw, 142vw",
+      "grade": {
+        "brightness": 3.4
+      },
+      "alt": "The Refugee Social Services team waving up at the camera, in their red and brown waistcoats",
+      "source": "client site (published darkened; brightened back)"
+    }
+  ],
+  "videos": [
+    {
+      "name": "canopy",
+      "src": "https://cdn.pixabay.com/video/2017/06/02/9491-220088147_large.mp4",
+      "start": 1,
+      "duration": 8,
+      "fade": 1.2,
+      "width": 1440,
+      "fps": 25,
+      "crf": 33,
+      "crfM": 33,
+      "focus": "50% 40%",
+      "mobile": {
+        "aspect": "3:4",
+        "width": 640,
+        "x": 0.35,
+        "focus": "50% 40%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Looking up through a green tree canopy, with sunlight flickering between the leaves",
+      "credit": {
+        "what": "Sunlight through a tree canopy (video)",
+        "by": "chayka1270",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-9491/",
+        "via": "Pixabay"
+      },
+      "flip": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "currency": "ZAR",
+  "symbol": "R",
+  "vatNote": "All prices in South African Rand (ZAR). Website packages are once-off unless stated otherwise.",
+  "source": "MiraiStack Updated Pricing Model.pdf",
+  "company": {
+    "name": "MiraiStack",
+    "email": "info@miraistack.co.za",
+    "web": "www.miraistack.co.za"
+  },
+
+  "websitePackages": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "price": 1499,
+      "once": true,
+      "for": "Sole traders, freelancers, small startups",
+      "maxPages": 3,
+      "buildDays": "5-7 business days",
+      "freeMaintenanceMonths": 2,
+      "features": ["Up to 3 pages", "Mobile-responsive", "Contact form", "Google Maps", "Social media links", "SSL certificate", "2 months FREE maintenance"],
+      "capabilities": ["responsive", "contactForm", "maps", "social", "ssl"]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "price": 1999,
+      "once": true,
+      "for": "Established small businesses, clinics, professional services",
+      "maxPages": 5,
+      "buildDays": "7-10 business days",
+      "freeMaintenanceMonths": 3,
+      "features": ["Up to 5 pages", "Blog/News section", "Image gallery", "Testimonials", "Advanced SEO", "Google Business Profile", "Basic analytics", "3 months FREE maintenance"],
+      "capabilities": ["responsive", "contactForm", "maps", "social", "ssl", "blog", "gallery", "testimonials", "advancedSeo", "gbp", "basicAnalytics"]
+    },
+    {
+      "id": "professional",
+      "name": "Professional",
+      "price": 2499,
+      "once": true,
+      "for": "Law firms, medical practices, agencies",
+      "maxPages": 10,
+      "buildDays": "10-14 business days",
+      "freeMaintenanceMonths": 3,
+      "features": ["Custom pages", "Custom design", "AI Chatbot", "Online booking", "Team profiles", "Case studies", "Newsletter signup", "Advanced analytics", "Speed optimization", "3 months FREE maintenance"],
+      "capabilities": ["responsive", "contactForm", "maps", "social", "ssl", "blog", "gallery", "testimonials", "advancedSeo", "gbp", "basicAnalytics", "customDesign", "chatbot", "booking", "team", "caseStudies", "newsletter", "advancedAnalytics", "speedOpt"]
+    }
+  ],
+
+  "hosting": [
+    {
+      "id": "basic", "name": "Basic", "price": 199, "per": "month",
+      "mailboxes": 5, "storageGB": 10, "maintenance": "5 hrs/mo",
+      "contentUpdates": "R150/hr", "seoReporting": null, "supportResponse": "48 hours"
+    },
+    {
+      "id": "business", "name": "Business", "price": 249, "per": "month",
+      "mailboxes": 10, "storageGB": 25, "maintenance": "Standard",
+      "contentUpdates": "2 hrs/mo incl.", "seoReporting": "Monthly report", "supportResponse": "24 hours"
+    },
+    {
+      "id": "premium", "name": "Premium", "price": 299, "per": "month",
+      "mailboxes": "Unlimited", "storageGB": 50, "maintenance": "Priority",
+      "contentUpdates": "4 hrs/mo incl.", "seoReporting": "Weekly report", "supportResponse": "4 hours"
+    }
+  ],
+  "hostingCommon": ["Website Hosting", "SSL Certificate", "Daily Backups", "Unlimited Bandwidth", "99.9% Uptime Guarantee", "Security Monitoring"],
+
+  "addOns": [
+    { "id": "mailbox",      "name": "Additional Mailbox",      "price": 120, "unit": "mailbox", "recurring": false, "desc": "Extra professional email accounts beyond package limits" },
+    { "id": "chatbot",      "name": "A.I Chatbot",             "price": 200, "unit": "month",  "recurring": true,  "desc": "Advanced AI chatbot setup and ongoing management" },
+    { "id": "paygate",      "name": "PayGate Payment Page",    "price": 599, "unit": "once",   "recurring": false, "desc": "Secure payment page integration via PayGate" },
+    { "id": "form",         "name": "Form Integration",        "price": 150, "unit": "form",   "recurring": false, "desc": "Custom form setup and integration (quote forms, surveys)" },
+    { "id": "page",         "name": "Additional Pages",        "price": 150, "unit": "page",   "recurring": false, "desc": "Beyond package page limits" },
+    { "id": "ecommerce",    "name": "E-commerce Setup",        "price": 599, "unit": "once",   "from": true, "recurring": false, "desc": "Product catalogue, cart, and payment integration" },
+    { "id": "logo",         "name": "Logo Design",             "price": 599, "unit": "once",   "recurring": false, "desc": "Professional logo with source files" },
+    { "id": "copy",         "name": "Content Writing",         "price": 150, "unit": "page",   "recurring": false, "desc": "SEO-optimized copy" },
+    { "id": "photos",       "name": "Professional Photos",     "price": 999, "unit": "once",   "from": true, "recurring": false, "desc": "Stock photo package (10 images)" },
+    { "id": "video",        "name": "Video Integration",       "price": 299, "unit": "once",   "recurring": false, "desc": "Embed and optimize videos" },
+    { "id": "socialSetup",  "name": "Social Media Setup",      "price": 499, "unit": "once",   "recurring": false, "desc": "Profile creation & optimization" },
+    { "id": "googleAds",    "name": "Google Ads Setup",        "price": 999, "unit": "once",   "recurring": false, "desc": "Campaign creation (excl. ad budget)" },
+    { "id": "emailMarketing","name": "Email Marketing Setup",  "price": 599, "unit": "once",   "recurring": false, "desc": "Newsletter template & automation" },
+    { "id": "redesign",     "name": "Website Redesign",        "price": 699, "unit": "once",   "from": true, "recurring": false, "desc": "Refresh existing MiraiStack sites" }
+  ],
+
+  "seoPackages": [
+    { "id": "starter",   "name": "SEO Starter",   "price": 499,  "per": "month", "keywords": 5,  "blogPosts": 0, "backlinks": 0,  "features": ["Monthly SEO audit", "Google Search Console monitoring", "Monthly performance report", "Basic on-page optimization"] },
+    { "id": "growth",    "name": "SEO Growth",    "price": 999,  "per": "month", "keywords": 20, "blogPosts": 2, "backlinks": 5,  "features": ["Everything in Starter", "Competitor analysis", "Content optimization recommendations", "Local SEO optimization"] },
+    { "id": "dominance", "name": "SEO Dominance", "price": 1999, "per": "month", "keywords": 50, "blogPosts": 4, "backlinks": 15, "features": ["Everything in Growth", "Technical SEO fixes", "Conversion rate optimization", "Weekly strategy calls"] }
+  ],
+
+  "offers": [
+    { "id": "launch",    "name": "Launch Special",     "detail": "20% off any website package for first 10 clients", "type": "percent", "value": 20 },
+    { "id": "referral",  "name": "Referral Program",   "detail": "R200 credit for each successful referral", "type": "credit", "value": 200 },
+    { "id": "bundle",    "name": "Bundle Deal",        "detail": "Free Basic Hosting for 3 months with Pro package (first 5 clients)" },
+    { "id": "npo",       "name": "Non-Profit Discount","detail": "30% off for registered NPOs", "type": "percent", "value": 30 },
+    { "id": "annual",    "name": "Annual Payment",     "detail": "Pay yearly, get 2 months FREE hosting" }
+  ],
+
+  "paymentTerms": [
+    "50% deposit required to start work",
+    "50% balance due upon completion, before website goes live",
+    "Hosting fees billed monthly in advance",
+    "Accepted methods: EFT, Credit Card, PayFast",
+    "7-day money-back guarantee on website packages",
+    "No long-term contracts - cancel hosting anytime with 30 days' notice"
+  ],
+
+  "marketBenchmark": [
+    { "option": "Freelance Developers", "range": "R3,000 - R8,000",   "low": 3000, "high": 8000,  "notes": "Inconsistent quality, no support" },
+    { "option": "Agency Average",       "range": "R8,000 - R25,000",  "low": 8000, "high": 25000, "notes": "High prices, slow turnaround" },
+    { "option": "DIY Builders",         "range": "R200 - R500/mo",    "low": 2400, "high": 6000,  "notes": "Limited features, time-consuming" },
+    { "option": "MiraiStack",           "range": "R1,499 - R2,499",   "low": 1499, "high": 2499,  "notes": "Professional, fully supported, fast delivery" }
+  ],
+
+  "customScope": {
+    "note": "Used when audit-derived scope exceeds what a standard package honestly covers. Rates are derived from MiraiStack add-on pricing so the comparison stays internally consistent.",
+    "emergencyFixesBase": 1499,
+    "perPageDesignBuild": 450,
+    "perPageCopy": 150,
+    "seoFoundationSetup": 899,
+    "analyticsSetup": 599,
+    "schemaSetup": 399,
+    "caseStudyBuild": 350,
+    "accessibilityRemediation": 699,
+    "speedOptimisation": 599,
+    "migrationLaunch": 499,
+    "discoveryStrategy": 899
+  }
+}

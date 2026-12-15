@@ -1,0 +1,88 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "mark",
+      "src": "https://www.projectempower.org.za/images/logo-2.png",
+      "grade": false,
+      "max": 480,
+      "sizes": "150px",
+      "crop": {
+        "left": 0.2963,
+        "right": 0.2893,
+        "top": 0.0545,
+        "bottom": 0.0636
+      },
+      "alt": "Project Empower",
+      "source": "client site, logo-2.png cropped inside its white card"
+    },
+    {
+      "name": "circle",
+      "src": "https://www.projectempower.org.za/images/feature-2.jpg",
+      "sizes": "(min-width: 1440px) 1360px, (min-width: 700px) 94vw, 230vw",
+      "focus": "42% 50%",
+      "alt": "Young people sitting in a circle on the grass during a group session",
+      "source": "client site projectempower.org.za"
+    },
+    {
+      "name": "outdoor",
+      "src": "https://www.projectempower.org.za/images/feature-4.jpg",
+      "sizes": "(min-width: 1440px) 1360px, (min-width: 700px) 94vw, 230vw",
+      "focus": "48% 50%",
+      "alt": "A facilitator with a sheet of paper talking with a group of young men seated outdoors between parked cars",
+      "source": "client site projectempower.org.za"
+    },
+    {
+      "name": "lane",
+      "src": "https://www.projectempower.org.za/images/feature-1.jpg",
+      "sizes": "(min-width: 700px) 100vw, 260vw",
+      "focus": "38% 50%",
+      "alt": "Shacks of corrugated iron and timber with washing hanging out to dry",
+      "source": "client site projectempower.org.za"
+    },
+    {
+      "name": "tables",
+      "src": "https://www.projectempower.org.za/images/feature-3.jpg",
+      "sizes": "(min-width: 1440px) 1360px, (min-width: 700px) 94vw, 230vw",
+      "focus": "50% 50%",
+      "alt": "Young women writing at round tables during a workshop",
+      "source": "client site projectempower.org.za"
+    }
+  ],
+  "videos": [
+    {
+      "name": "grass",
+      "src": "https://cdn.pixabay.com/video/2024/10/12/236096_large.mp4",
+      "start": 3.3,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "crf": 31,
+      "crfM": 31,
+      "focus": "60% 40%",
+      "mobile": {
+        "aspect": "3:4",
+        "width": 600,
+        "x": 0.6,
+        "focus": "50% 40%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Tall dry grass moving in the wind against a low sun",
+      "credit": {
+        "what": "Grass against the low sun (video)",
+        "by": "JoshuaWoroniecki",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-236096/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

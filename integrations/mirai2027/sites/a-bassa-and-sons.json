@@ -1,0 +1,169 @@
+{
+  "slug": "a-bassa-and-sons",
+  "name": "A.Bassa & Sons",
+  "domain": "abassa.co.za",
+  "date": "10 December 2026",
+  "family": "trade",
+  "schemaType": "HardwareStore",
+  "brand": {
+    "primary": "#1246ab",
+    "logo": "https://abassa.co.za/wp-content/uploads/2022/11/67.png"
+  },
+  "seo": {
+    "title": "A.Bassa & Sons | Hardware wholesaler in Durban since 1943",
+    "description": "Family-run Durban wholesale merchant since 1943: hardware, household goods and haberdashery, with door-to-door courier delivery across South Africa."
+  },
+  "nav": [
+    ["#services", "What we stock"],
+    ["#more", "Delivery"],
+    ["#about", "Our story"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Hardware, household goods and haberdashery, wholesale from Durban since 1943",
+    "lede": "A family-run wholesale merchant, now in its fifth generation. We import, distribute and manufacture domestic and industrial hardware, building supplies and household products, and deliver door to door across South Africa.",
+    "image": "https://abassa.co.za/wp-content/uploads/2024/11/WhatsApp-Image-2023-02-23-at-12.18.39-1-1.jpg",
+    "imageAlt": "Hand tools on a workbench: a tool belt, measuring tape, hammer, pliers and bolt cutters",
+    "focus": "50% 60%",
+    "facts": [
+      { "icon": "pin", "text": "46 Denis Hurley Street, Durban" },
+      { "icon": "clock", "text": "Mon to Fri, 9:00 to 17:00" },
+      { "icon": "phone", "text": "031 306 2667" }
+    ]
+  },
+  "cta": {
+    "primary": "Send an enquiry",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 306 2667",
+    "formTitle": "Send us an enquiry",
+    "formLead": "Looking for a product, or a quantity you can't find in the online shop? Tell us what you need and how to reach you.",
+    "formNote": "We reply during store hours, Monday to Friday.",
+    "submit": "Send my enquiry",
+    "dock": "Enquire",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "need", "label": "What are you looking for?", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "What we stock",
+    "intro": "Our biggest ranges, with the number of products in each in the online shop today. Order online and pay securely with PayFast.",
+    "navLabel": "What we stock",
+    "items": [
+      { "name": "Hardware", "line": "1,089 products, from adhesives and abrasives to locks, keys and taps" },
+      { "name": "Household goods", "line": "687 products for the home" },
+      { "name": "Haberdashery", "line": "Elastic, needles, pins and tailors' accessories" },
+      { "name": "Sports, games and toys", "line": "249 products" },
+      { "name": "Animal", "line": "210 products: traps, ear tags, cow bells, chains, collars and veterinary items" },
+      { "name": "Garden tools", "line": "157 products: spades, forks, rakes, saws, hose pipes, sprayers and watering cans" },
+      { "name": "School project kits", "line": "153 products, including door bell and LED kits" },
+      { "name": "Key rings", "line": "37 products" },
+      { "name": "Clothing", "line": "32 products" }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "delivery",
+    "heading": "Delivery and ordering",
+    "intro": "Door-to-door courier anywhere in South Africa. The courier cost is shown before you pay.",
+    "items": [
+      "Orders placed before 15:00 leave the same day",
+      "Gauteng: 1 to 2 working days",
+      "Cape Town: 2 to 4 working days",
+      "Rest of the country: 2 to 6 working days",
+      "Remote areas: 2 to 7 working days",
+      "Secure payment by PayFast",
+      "Item missing or wrong? Tell us within 7 days"
+    ]
+  },
+  "about": {
+    "heading": "A family business since 1943",
+    "paras": [
+      "A. Bassa & Sons CC has been a wholesale merchant since 1943. We are a family-run business, now in our fifth generation, based in Durban. We mainly supply KwaZulu-Natal, and we have clients throughout the rest of the country.",
+      "We are proud of our history and of being a family business. It lets us give every customer a personal touch, and we hold ourselves to the same standards of honesty, fairness and quality that have kept us going since 1943."
+    ]
+  },
+  "contact": {
+    "phone": "031 306 2667",
+    "email": "info@abassa.co.za",
+    "address": "46 Denis Hurley Street, Durban, 4001",
+    "mapQuery": "A.Bassa & Sons, 46 Denis Hurley Street, Durban",
+    "hours": [["Mon to Fri", "09:00 to 17:00"]]
+  },
+  "visit": {
+    "heading": "Find us",
+    "intro": "We close for the holidays on 18 December 2026 and reopen on 11 January 2027. Orders placed in between are dispatched after we reopen."
+  },
+  "closing": {
+    "heading": "Can't find what you need?",
+    "text": "We carry thousands of lines across hardware, household and haberdashery. Call or email us and we will tell you what is in stock."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["E-commerce Setup"]
+  },
+  "review": {
+    "visitor": "hardware buyer looking for a Durban wholesaler",
+    "scoreBefore": 72,
+    "issues": [
+      {
+        "title": "Google gets no description of the shop",
+        "pain": "Buyers searching for a hardware or household wholesaler in Durban see a vague result, or none, so a business trading since 1943 loses searches to newer competitors.",
+        "now": "The homepage has no main heading (<h1>) and no meta description. The page title, 'Wholesale Distributors - A.Bassa & Sons', doesn't mention Durban, hardware or household goods.",
+        "evidence": "<title>Wholesale Distributors - A.Bassa &amp; Sons</title>; no <h1>; no <meta name=\"description\">",
+        "fix": "A title and description that name hardware, household goods and haberdashery, Durban and 1943, one clear main heading, and business details Google can read directly.",
+        "target": "title"
+      },
+      {
+        "title": "Two different free-delivery amounts on one page",
+        "pain": "A buyer can't tell what delivery will cost. Some will email to ask, and some will leave the basket.",
+        "now": "The Shipping/Courier block says free delivery starts at R500. A few lines lower, the FAQ answer to 'What is the cost of the courier?' says R1000.",
+        "evidence": "\"Free Delivery Over R500.00\" and \"Over R1000 Free Delivery.\"",
+        "fix": "Delivery is explained once, in one place: door-to-door courier, same-day dispatch before 15:00 and delivery times by region. We left the free-delivery amount out of the concept rather than guess; it goes in once you confirm the right figure.",
+        "target": "delivery"
+      },
+      {
+        "title": "Phone visitors can't zoom in",
+        "pain": "Prices, sizes and product codes are small on a phone. Buyers who can't enlarge them, especially older ones, are more likely to give up.",
+        "now": "The page tells phones to block pinch-zoom. The homepage HTML alone is about 680 KB, before any images, scripts or styles load.",
+        "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
+        "fix": "Pinch-zoom works everywhere, and the first screen is light: compressed photos, no slider and no heavy scripts.",
+        "target": "mobile"
+      },
+      {
+        "title": "Spelling mistakes on the first screen",
+        "pain": "Small errors make a careful, long-established business look careless, and spelling mistakes in product names also make them harder to find in search.",
+        "now": "The homepage slider reads 'ENGINE MAINTANANCE'. A best-seller is listed as 'TRMMING KNIVES BLADE 18MM'. The desktop holiday banner says 'reepening'. The footer still reads '2025'.",
+        "evidence": "MAINTANANCE; TRMMING KNIVES BLADE 18MM 10 PC IN BOX; A.Bassa &amp; Sons 2025 Powered by Webfox",
+        "fix": "Every heading and range name is spell-checked and written in sentence case, so the site reads as carefully as a business that has been trading since 1943.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "46 Denis Hurley Street, Durban, KwaZulu-Natal, 4001",
+    "contact": { "name": "Naseem Yunus Bassa", "role": "Member / director", "salutation": "Dear Mr Bassa" },
+    "contactRoute": "info@abassa.co.za or 031 306 2667. Named as member/director/owner of A.Bassa & Sons CC on the B-BBEE sworn affidavit dated 18 October 2023, published on their own Certificates page: https://abassa.co.za/wp-content/uploads/2023/10/BEE.pdf",
+    "headline": "More orders and enquiries from buyers who find A.Bassa & Sons online",
+    "subhead": "A.Bassa & Sons already runs a real online shop, with thousands of products, PayFast checkout and same-day dispatch. A few gaps, such as two different free-delivery amounts and no description for Google, cost it buyers who are ready to order.",
+    "opening": [
+      "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at abassa.co.za as a hardware buyer would, on a phone.",
+      "Most of the shop works well. Four things get in the way of an order, and we have fixed each one in a concept you can click through."
+    ],
+    "keep": ["Your catalogue, product counts, PayFast checkout and the detailed delivery FAQ are worth keeping as they are."],
+    "plan": [
+      "A first screen that says what you sell, where you are and since when, with your number and an enquiry form one tap away.",
+      "Your nine biggest ranges on the homepage, with the number of products in each.",
+      "Delivery explained once: courier, same-day dispatch before 15:00, delivery times by region and a single free-delivery amount.",
+      "Pinch-zoom restored and a lighter first screen for buyers on mobile data.",
+      "A proper title, description and business details for Google, with every heading spell-checked."
+    ],
+    "addOns": [
+      { "name": "E-commerce Setup", "why": "Your 2,600-plus products, basket and PayFast checkout need to move across intact." }
+    ]
+  }
+}

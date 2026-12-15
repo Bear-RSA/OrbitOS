@@ -1,0 +1,190 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 0.93,
+  "contrast": 1.03
+ },
+ "images": [
+  {
+   "name": "deck",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/10/MSC13013724.jpg",
+   "max": 2400,
+   "sizes": "(max-width: 640px) 250vw, 100vw",
+   "alt": "The pool deck of an MSC cruise ship at sea, with palms and two hot tubs",
+   "source": "client site (MSC cruise page)"
+  },
+  {
+   "name": "drakensberg",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Drakensberg-views.jpg",
+   "sizes": "(min-width: 960px) 52vw, 100vw",
+   "alt": "Green valleys below the Drakensberg escarpment",
+   "source": "client site (South Africa getaways)"
+  },
+  {
+   "name": "hluhluwe",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Hluhluwe-Game-Reserve.jpg",
+   "sizes": "(min-width: 960px) 30vw, 100vw",
+   "alt": "An elephant crossing the road beside a game-drive vehicle in Hluhluwe Game Reserve",
+   "source": "client site"
+  },
+  {
+   "name": "zimbali",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Zimbali-Lodge-Pool.jpg",
+   "sizes": "(min-width: 960px) 30vw, 100vw",
+   "alt": "The long pool at Zimbali Lodge between rows of loungers and palms",
+   "source": "client site"
+  },
+  {
+   "name": "joburg",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Johannesburg.jpg",
+   "sizes": "(min-width: 960px) 56vw, 100vw",
+   "alt": "Johannesburg's city centre from the air",
+   "source": "client site"
+  },
+  {
+   "name": "capetown",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/South-Africa-Cape-Town-1.jpg",
+   "sizes": "(min-width: 960px) 40vw, 100vw",
+   "focus": "50% 40%",
+   "alt": "Clear water and boulders on a Cape Town beach, with the Twelve Apostles behind",
+   "source": "client site"
+  },
+  {
+   "name": "dining",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/10/Bule-Train-fine-dining-19.jpg",
+   "sizes": "(min-width: 960px) 50vw, 100vw",
+   "alt": "A steward setting a table in the Blue Train's wood-panelled dining car",
+   "source": "client site (Blue Train page)"
+  },
+  {
+   "name": "bluetrain",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/10/blue-train01.jpg",
+   "sizes": "(min-width: 960px) 24vw, 60vw",
+   "alt": "The Blue Train's locomotive with Table Mountain behind it",
+   "source": "client site"
+  },
+  {
+   "name": "maldives",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/09/Maldives-1.jpg",
+   "sizes": "(min-width: 960px) 66vw, 100vw",
+   "alt": "A Maldives island resort from the air, with water villas on a curved jetty",
+   "source": "client site"
+  },
+  {
+   "name": "phuket",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/11/Seaview-Patong-Hotel-pool.jpg",
+   "sizes": "(min-width: 960px) 36vw, (min-width: 641px) 50vw, 100vw",
+   "alt": "A hotel pool in Patong, Phuket, between palms and pink balconies",
+   "source": "client site (international specials)"
+  },
+  {
+   "name": "istanbul",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/11/Istanbul-Cultural-2.jpg",
+   "sizes": "(min-width: 960px) 36vw, (min-width: 641px) 50vw, 100vw",
+   "alt": "Hagia Sophia in Istanbul lit up at dusk",
+   "source": "client site (international specials)"
+  },
+  {
+   "name": "marina",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Dubai-5.jpg",
+   "sizes": "(min-width: 960px) 36vw, (min-width: 641px) 50vw, 100vw",
+   "alt": "Dubai Marina's towers and moored boats",
+   "source": "client site"
+  },
+  {
+   "name": "bali",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Bali-final.jpg",
+   "sizes": "(min-width: 960px) 36vw, (min-width: 641px) 50vw, 100vw",
+   "alt": "A temple on a lake in Bali, with a wooden outrigger boat in front",
+   "source": "client site"
+  },
+  {
+   "name": "china",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2026/09/China.jpg",
+   "sizes": "(min-width: 960px) 50vw, 100vw",
+   "alt": "A Chinese city skyline lit up at night above a river and its bridge",
+   "source": "client site (international specials)"
+  },
+  {
+   "name": "dubai",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/09/Dubai.png",
+   "max": 1920,
+   "sizes": "(min-width: 960px) 52vw, 100vw",
+   "alt": "The Burj Al Arab and Jumeirah beach in Dubai from the air",
+   "source": "client site (Dubai group tour)"
+  },
+  {
+   "name": "vicfalls",
+   "src": "sites/assets/stock/african-wild-travel-vicfalls.jpg",
+   "max": 2400,
+   "sizes": "(max-width: 640px) 280vw, 100vw",
+   "focus": "40% 60%",
+   "mood": true,
+   "alt": "Victoria Falls from the air, with spray and a rainbow over the gorge",
+   "credit": {
+    "what": "Victoria Falls, Zambia and Zimbabwe",
+    "by": "Diego Delso",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg",
+    "via": "Wikimedia Commons"
+   }
+  },
+  {
+   "name": "nondumiso",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/09/Nondumiso.png",
+   "max": 640,
+   "crop": {
+    "left": 0.2,
+    "right": 0.05
+   },
+   "sizes": "120px",
+   "alt": "Nondumiso Cele",
+   "source": "client site (About page)"
+  },
+  {
+   "name": "zinhle",
+   "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/09/Zinhle-1.png",
+   "max": 640,
+   "crop": {
+    "left": 0.3,
+    "right": 0.22
+   },
+   "sizes": "120px",
+   "alt": "Zinhle Magayela",
+   "source": "client site (About page)"
+  }
+ ],
+ "videos": [
+  {
+   "name": "elephants",
+   "src": "https://cdn.pixabay.com/video/2022/10/13/134765-760133537_large.mp4",
+   "start": 0.3,
+   "duration": 9,
+   "fade": 1,
+   "width": 1600,
+   "fps": 25,
+   "crf": 30,
+   "crfM": 32,
+   "focus": "50% 30%",
+   "mobile": {
+    "aspect": "9:16",
+    "width": 540,
+    "x": 0.72,
+    "focus": "50% 100%"
+   },
+   "priority": true,
+   "sizes": "100vw",
+   "mood": true,
+   "alt": "A small herd of elephants walking along a river bank on an open floodplain",
+   "credit": {
+    "what": "Elephants walking by a river (video)",
+    "by": "Teshy",
+    "licence": "Pixabay Content License",
+    "licenceUrl": "https://pixabay.com/service/license-summary/",
+    "page": "https://pixabay.com/videos/id-134765/",
+    "via": "Pixabay"
+   }
+  }
+ ]
+}

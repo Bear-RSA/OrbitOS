@@ -1,0 +1,177 @@
+{
+  "slug": "african-wild-travel",
+  "name": "African Wild Travel",
+  "domain": "africanwildtravel.co.za",
+  "date": "10 December 2026",
+  "family": "hospitality",
+  "schemaType": "TravelAgency",
+  "brand": {
+    "primary": "#587127",
+    "logo": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/09/AWT-Logo.png"
+  },
+  "seo": {
+    "title": "African Wild Travel | Holiday packages and tours from Durban",
+    "description": "Group and tailor-made holiday packages from Durban: KZN and Cape Town getaways, Joburg tours, MSC cruises, the Blue Train and international specials."
+  },
+  "nav": [
+    ["#services", "Packages"],
+    ["#about", "Our team"],
+    ["#enquire", "Request a quote"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Holiday packages and tours, from Durban",
+    "lede": "African Wild Travel plans group and tailor-made packages for local and international travellers: getaways in KZN, Cape Town and Johannesburg, MSC cruises from Durban, the Blue Train and international holiday specials.",
+    "image": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Hluhluwe-Game-Reserve.jpg",
+    "imageAlt": "An elephant crossing the road beside a game-drive vehicle in Hluhluwe Game Reserve",
+    "focus": "50% 50%",
+    "facts": [
+      { "icon": "pin", "text": "391 Anton Lembede Street, Durban" },
+      { "icon": "phone", "text": "Office: 031 941 4226" },
+      { "icon": "mail", "text": "bookings@africanwildtravel.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a package quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 941 4226",
+    "formTitle": "Request a package quote",
+    "formLead": "Tell us which package you're interested in and when you want to travel. A consultant replies with the price and availability.",
+    "formNote": "Four quick fields. A travel consultant replies with your quote.",
+    "submit": "Send my quote request",
+    "dock": "Quote",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "package", "label": "Which package?", "type": "select", "options": [
+        "KZN getaway",
+        "Cape Town getaway",
+        "Johannesburg tour",
+        "MSC cruise from Durban",
+        "Blue Train",
+        "International holiday",
+        "Dubai group tour",
+        "Something tailor-made"
+      ] },
+      { "name": "date", "label": "When do you want to travel?", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "Packages and tours",
+    "intro": "Group and tailor-made packages, for local and international travellers.",
+    "navLabel": "Packages",
+    "items": [
+      { "name": "KZN getaways", "line": "Safari and cultural experiences, the Drakensberg, a Zinkwazi weekend, a Durban weekend away, Zimbali Lodge, Jozini and more." },
+      { "name": "Cape Town getaways", "line": "Midweek packages, family getaways, a girls' trip and an Easter weekend in 2027." },
+      { "name": "Johannesburg tours", "line": "Joburg city tour, Soweto, Sun City and Pilanesberg, Lesedi and the Cradle of Humankind, Pretoria and Cullinan." },
+      { "name": "MSC cruises from Durban", "line": "3-night cruises to Portuguese Island and 4-night cruises to Pomene in Mozambique." },
+      { "name": "The Blue Train", "line": "Pretoria to Cape Town, Cape Town to Pretoria, and Pretoria to Kruger and back." },
+      { "name": "International holidays", "line": "Thailand, the Maldives, Mauritius, Bali, Dubai and Zanzibar, with return flights, transfers, accommodation and breakfast." },
+      { "name": "Dubai group tour", "line": "6 nights in Dubai, departing 9 September 2027, with flights, a 4-star hotel, a city tour, a sunset cruise, a desert safari and your visa." },
+      { "name": "Ground handling for agents", "line": "For international agents, we manage travel in South Africa, Namibia, Botswana, Swaziland, Victoria Falls and the Indian Ocean islands." }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "more",
+    "fix": "photos gallery",
+    "heading": "Where we can take you",
+    "intro": "A few of the trips we package: an MSC cruise out of Durban, a stay at Zimbali Lodge and the Blue Train.",
+    "items": [
+      { "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/10/MSC13013724.jpg", "alt": "The pool deck of an MSC cruise ship at sea" },
+      { "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2021/10/Zimbali-Lodge-Pool.jpg", "alt": "The pool at Zimbali Lodge" },
+      { "src": "https://africanwildtravel.co.za/sitepad-data/uploads/2025/10/blue-train01.jpg", "alt": "The Blue Train with Table Mountain behind it" }
+    ]
+  },
+  "about": {
+    "heading": "Discover Southern Africa with us",
+    "paras": [
+      "African Wild Travel is a Durban destination management company, tour operator and travel agent. We specialise in group and tailor-made packages for local and international travellers.",
+      "As ground handlers for international agents, we manage all travel needs in South Africa, Namibia, Botswana, Swaziland, Victoria Falls and the Indian Ocean islands. Our consultants are listed below."
+    ],
+    "people": [
+      { "name": "Nondumiso Cele", "role": "Supervisor, travel consultant" },
+      { "name": "Zinhle Magayela", "role": "Senior travel consultant" },
+      { "name": "Mayenziwe Thabede", "role": "Junior travel consultant" },
+      { "name": "Nontobeko Vezi", "role": "Junior travel consultant" }
+    ]
+  },
+  "contact": {
+    "phone": "031 941 4226",
+    "whatsapp": "071 186 6448",
+    "email": "bookings@africanwildtravel.co.za",
+    "address": "391 Anton Lembede Street, Durban, 4000",
+    "mapQuery": "391 Anton Lembede Street, Durban"
+  },
+  "visit": {
+    "heading": "Visit or contact us",
+    "intro": "Our office is at 391 Anton Lembede Street in central Durban. Call, WhatsApp or email bookings."
+  },
+  "closing": {
+    "heading": "Planning a group trip?",
+    "text": "Group and tailor-made packages are what we do. Tell us where you'd like to go and how many of you are travelling."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "holidaymaker looking for a package deal from Durban",
+    "scoreBefore": 45,
+    "issues": [
+      {
+        "title": "No way to call, WhatsApp or email from the site",
+        "pain": "Package holidays are usually booked after a quick chat. If a phone visitor can't tap to call or WhatsApp, the deal goes to an agent who makes it easy.",
+        "now": "The homepage has no phone number, WhatsApp number or email address. The Contact page lists them as plain text, with no tap-to-call, WhatsApp or email links anywhere on the site.",
+        "evidence": "Contact page: 'Office Number: +27 31 941 4226 / WhatsApp: +27 71 186 6448 Email: bookings@africanwildtravel.co.za'; 0 tel:, wa.me or mailto: links",
+        "fix": "A call button in the header and in the bar at the bottom of every phone screen, a WhatsApp button in the first screen, and a tap-to-email link.",
+        "target": "call"
+      },
+      {
+        "title": "The booking form is hidden, and its answers can overwrite each other",
+        "pain": "A quote request that arrives without a surname or the number of adults means extra calls back and forth, and some travellers never answer.",
+        "now": "The only form is on a separate 'booking request' page, reached from a 'CONTACT US' button on the Contact page. In its code, 'Name' and 'Surname' share one field name, 'How many adults' and 'How many children' share another, and the email box is named after your bookings address.",
+        "evidence": "placeholder=\"NAME\" name=\"name\"; placeholder=\"SURNAME\" name=\"name\"; placeholder=\"HOW MANY ADULTS\" name=\"Surname\"; placeholder=\"HOW MANY CHILDREN\" name=\"Surname\"",
+        "fix": "A four-field quote request on the homepage: name, phone, which package and travel date. Each answer has its own field.",
+        "target": "form"
+      },
+      {
+        "title": "The homepage doesn't say what you sell or where you are",
+        "pain": "A visitor from Google sees a slogan and five tiles, and has to click around to find out that you're a Durban agent selling cruises, getaways and overseas packages.",
+        "now": "The first screen reads 'Luxury. Adventure. Authentic Experiences.' There is no main heading, the page title is just 'African Wild Travel', and one tile reads 'Here is our Hot deals for 2026'.",
+        "evidence": "<title>African Wild Travel</title>; no <h1>; 'Here is our Hot deals for 2026'",
+        "fix": "A headline that names holiday packages from Durban, a first screen with the address, office number and email, and a search title and description to match.",
+        "target": "headline"
+      },
+      {
+        "title": "Typos and website-builder leftovers",
+        "pain": "Mistakes in an address or a price make travellers wonder whether the rest of the package details can be trusted with their money.",
+        "now": "The Contact page reads '391 Anton Lembede Stree'. A Johannesburg package is called 'reedom tour' and the Pretoria and Cullinan tour is priced 'from R 3 3070'. The LinkedIn icon on every page links to the website builder's own LinkedIn page.",
+        "evidence": "391 Anton Lembede Stree; from R 3 3070; <a href=\"https://www.linkedin.com/sitepad\">",
+        "fix": "The address and package names are spelt correctly, and there are no links to the website builder's pages.",
+        "target": "contact"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "391 Anton Lembede Street, Durban, 4000",
+    "contact": { "name": "", "role": "Owner", "salutation": "Dear African Wild Travel team" },
+    "contactRoute": "No owner or director is named on africanwildtravel.co.za or on its visitdurban.travel listing (checked 10 Dec 2026). The most senior named staff member is Nondumiso Cele, Supervisor Travel Consultant, nondumiso@africanwildtravel.co.za (https://africanwildtravel.co.za/about/); ask her to pass it to the owner. Otherwise bookings@africanwildtravel.co.za or 031 941 4226 (https://africanwildtravel.co.za/contact/). Web search for a named owner was not available in this run.",
+    "headline": "More package quotes straight from your website",
+    "subhead": "African Wild Travel has a wide range of packages, from MSC cruises out of Durban to Dubai group tours. Today the site has no tap-to-call, a hidden booking form and a homepage that doesn't say what you sell.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at africanwildtravel.co.za as a holidaymaker looking for a package deal from Durban would, on a phone.",
+      "Your packages are good value and clearly priced, but visitors struggle to reach you. Here is what we found."
+    ],
+    "keep": ["Your package pages with prices, your photos and the named consultants on the About page are worth keeping."],
+    "plan": [
+      "A headline that says you sell holiday packages from Durban, with the address, phone and email in the first screen.",
+      "Call and WhatsApp buttons in the header and at the bottom of every phone screen.",
+      "A four-field quote request on the homepage, with each answer in its own field.",
+      "All packages on one page as clear text: KZN, Cape Town, Johannesburg, MSC cruises, the Blue Train and international.",
+      "Correct spelling throughout, and no website-builder leftovers."
+    ],
+    "addOns": [{ "name": "Form Integration", "why": "Quote requests arrive complete, with the package and travel date, straight in the bookings inbox." }]
+  }
+}

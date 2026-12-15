@@ -1,0 +1,159 @@
+{
+  "slug": "cardinal-properties",
+  "name": "Cardinal Properties",
+  "domain": "cardinalproperties.co.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "RealEstateAgent",
+  "brand": {
+    "primary": "#1773ba",
+    "logo": "https://cardinalproperties.co.za/wp-content/uploads/2020/09/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-HOME-7-LOGO.jpg"
+  },
+  "seo": {
+    "title": "Cardinal Properties | Office space to let in central Durban",
+    "description": "Secure, air-conditioned offices to let in Samora House, Corporate Place and Zumaysha House, Durban CBD, from 15 m² to 3 400 m². Call 031 492 5030."
+  },
+  "nav": [
+    ["#more", "Our buildings"],
+    ["#services", "What we do"],
+    ["#about", "About us"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Office space to let in central Durban, from 15 m² to 3 400 m²",
+    "lede": "Cardinal Properties leases offices in Samora House, Corporate Place and Zumaysha House in the city centre: secure, air-conditioned offices with back-up water, many with harbour views.",
+    "facts": [
+      { "icon": "pin", "text": "Samora House, 2 Samora Machel Street, Durban" },
+      { "icon": "phone", "text": "031 492 5030" }
+    ]
+  },
+  "cta": {
+    "primary": "Call 031 492 5030",
+    "formTitle": "Ask about office space",
+    "formNote": "We reply with the spaces available in the building you choose.",
+    "submit": "Ask about space",
+    "dock": "Enquire",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "building", "label": "Which building?", "type": "select", "options": ["Not sure yet", "Samora House, Durban", "Corporate Place, Durban", "Zumaysha House, Durban", "Richmond Forum, Johannesburg"] },
+      { "name": "size", "label": "Space you need (m²)", "type": "text" }
+    ]
+  },
+  "extra": {
+    "type": "branches",
+    "id": "more",
+    "fix": "buildings properties",
+    "heading": "Our buildings",
+    "intro": "Spaces of many sizes are available now. Call us to arrange a viewing.",
+    "items": [
+      { "name": "Samora House", "address": "2 Samora Machel Street, Durban. Spaces from 160 m² to 3 400 m², with city and harbour views, 24-hour security and secure covered parking.", "phone": "031 492 5030" },
+      { "name": "Corporate Place", "address": "9 Dorothy Nyembe (Gardiner) Street, Durban. Spaces from 25 m² to 3 100 m², close to the High Court, with secure undercover parking.", "phone": "031 492 5030" },
+      { "name": "Zumaysha House", "address": "21 Joe Slovo (Field) Street, Durban. Spaces from 15 m² to 2 800 m², with select offices overlooking the harbour.", "phone": "031 492 5030" },
+      { "name": "Richmond Forum", "address": "18 Cedar Avenue, Auckland Park, Johannesburg. Spaces from 200 m² to 1 300 m², with ample parking and easy access to the M1.", "phone": "031 492 5030" }
+    ]
+  },
+  "services": {
+    "heading": "What we do",
+    "intro": "Our focus is commercial and industrial property.",
+    "navLabel": "What we do",
+    "items": [
+      { "name": "Office leasing", "line": "Offices to let in Durban and Johannesburg, from 15 m² to 3 400 m²." },
+      { "name": "Property management", "line": "We manage a portfolio of commercial and industrial buildings." },
+      { "name": "Property investment", "line": "We invest in high-growth areas across Southern Africa to grow our portfolio." },
+      { "name": "Urban renewal", "line": "We refurbish and repurpose buildings to suit future business needs." }
+    ]
+  },
+  "about": {
+    "heading": "Over a decade in property",
+    "paras": [
+      "Cardinal Properties has more than ten years of experience in developing, managing and investing in property across Southern Africa. We invest in and lease high-quality properties in high-growth areas that improve our tenants' business.",
+      "Our office is in Samora House, a fully refurbished landmark in the city centre with 24-hour security, access control, CCTV, a back-up generator and water tanks. Naming rights to the building are available."
+    ]
+  },
+  "contact": {
+    "phone": "031 492 5030",
+    "email": "info@cardinalproperties.co.za",
+    "address": "2 Samora Machel Street, Durban 4001",
+    "mapQuery": "Samora House, 2 Samora Machel Street, Durban"
+  },
+  "visit": {
+    "heading": "Visit us at Samora House",
+    "intro": "Call ahead and we will show you the spaces that fit your business."
+  },
+  "closing": {
+    "heading": "Looking for an office in town?",
+    "text": "Tell us the size you need and we will tell you what is available in our buildings."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "business owner looking for office space in Durban",
+    "scoreBefore": 61,
+    "issues": [
+      {
+        "title": "Every enquiry form is broken code",
+        "pain": "A business ready to rent an office has nowhere to leave its details. Each lost enquiry could be a lease worth years of rent.",
+        "now": "The Contact Us page and the 'Contact us to find out more about this property' pop-up on each building page show a form shortcode as plain text instead of a form.",
+        "evidence": "[caldera_form id=”CF5f88a2ca0b23b”] (Contact Us); [caldera_form id=”CF5f8899a60977f”] (Samora House)",
+        "fix": "A working four-field enquiry form in the first screen: name, phone, building and the space needed.",
+        "target": "form"
+      },
+      {
+        "title": "No phone number on the home page",
+        "pain": "Tenants looking for space usually want to call and ask what is free. If they cannot find or tap a number, they call the next landlord.",
+        "now": "The home page has no phone number or email. The contact page shows 031 492 5030 as plain text, with no tap-to-call link on any page we checked.",
+        "evidence": "0 tel: links across 8 pages; home page text contains no phone number",
+        "fix": "031 492 5030 is a tap-to-call button in the header, the first screen, on every building card and in the bar at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The buildings are hidden",
+        "pain": "Visitors want to see what is available and how big it is. Hiding the buildings behind a search page means fewer people get as far as asking.",
+        "now": "The home page does not name a single building or space size. The menu lists only Samora House and Richmond Forum, so Corporate Place and Zumaysha House can only be found from the Property Search page.",
+        "evidence": "Menu: Property Search > Samora House, Richmond Forum; corporate-place and zumaysha-house not in menu",
+        "fix": "All four buildings on the home page, each with its address, space sizes and a call button.",
+        "target": "buildings"
+      },
+      {
+        "title": "The first screen does not say 'offices to let'",
+        "pain": "Someone who lands from Google needs to know in a second that you have offices in central Durban. A slogan over a pier photo does not tell them.",
+        "now": "The page has no H1 heading. On a phone the first screen reads 'CLIENT FOCUSED REAL ESTATE SOLUTIONS' over a photo of the pier, with three buttons: About Us, Property Search and Contact Us.",
+        "evidence": "No <h1> in page source; first screen text: CLIENT FOCUSED / REAL ESTATE SOLUTIONS",
+        "fix": "The first screen says 'Office space to let in central Durban, from 15 m² to 3 400 m²', with the call button and the enquiry form.",
+        "target": "headline"
+      },
+      {
+        "title": "Google sees 'Home' and a cut-off sentence",
+        "pain": "Searches for office space in Durban CBD are where new tenants start. A vague title and an unfinished description lose those clicks.",
+        "now": "The page title is 'Home - Cardinal Properties' and the meta description stops mid-sentence after the company name.",
+        "evidence": "<title>Home - Cardinal Properties</title>; content=\"With over a decade of experience ... across Southern Africa, Cardinal Properties\"",
+        "fix": "A clear title and description naming office space, your buildings and Durban CBD, plus business details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "2 Samora Machel Street, Durban 4001",
+    "contact": { "name": "", "role": "", "salutation": "Dear Cardinal Properties team" },
+    "contactRoute": "No named owner or director on cardinalproperties.co.za (home, about, property and contact pages checked). Web search was unavailable in this run. Send to info@cardinalproperties.co.za and ask for the person responsible for leasing; phone 031 492 5030.",
+    "headline": "More office enquiries from your website",
+    "subhead": "Cardinal Properties has well-located, secure buildings in central Durban with space available now. The website hides them: every enquiry form is broken code, and the home page has no phone number and no buildings.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at cardinalproperties.co.za as a business owner looking for office space in Durban would, on a phone.",
+      "We found five things that cost you tenant enquiries, and we have built a working concept site that fixes each one."
+    ],
+    "keep": ["Your building descriptions and space sizes are clear and specific. The new site puts all four buildings on the home page."],
+    "plan": [
+      "A first screen that says 'office space to let in central Durban', with your logo and blue",
+      "A working enquiry form: name, phone, building and space needed",
+      "All four buildings with address, sizes and a call button",
+      "Tap-to-call 031 492 5030 on every screen",
+      "A proper Google title and description for Durban office space"
+    ],
+    "addOns": [{ "name": "Form Integration", "why": "The enquiry form replaces the broken Caldera Forms code and tells you which building and size each enquiry is for." }]
+  }
+}

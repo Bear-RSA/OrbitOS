@@ -1,0 +1,276 @@
+{
+  "slug": "dr-levan-sagathavan-dentist",
+  "name": "Dr Levan Sagathavan, Dentist",
+  "domain": "durbandental.co.za",
+  "date": "10 December 2026",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#2a7cae",
+    "logo": "https://www.durbandental.co.za/images/logo.png"
+  },
+  "seo": {
+    "title": "Dr Levan Sagathavan | Dentist in Durban, Bellair and Hillary",
+    "description": "Restorative and cosmetic dentistry with over 15 years of experience: implants, crowns, veneers and whitening. Durdoc Medical Centre, Bellair and Hillary."
+  },
+  "nav": [
+    [
+      "#services",
+      "Treatments"
+    ],
+    [
+      "#more",
+      "Practices"
+    ],
+    [
+      "#about",
+      "About"
+    ],
+    [
+      "#enquire",
+      "Appointments"
+    ]
+  ],
+  "hero": {
+    "headline": "Personal dental care in Durban, from check-ups to implants",
+    "lede": "Dr Levan Sagathavan has over 15 years of experience in restorative and cosmetic dentistry. See him at Durdoc Medical Centre in central Durban, in Bellair or in Hillary.",
+    "image": "https://www.durbandental.co.za/images/slide-2.jpg",
+    "crop": {
+      "right": 0.18
+    },
+    "imageAlt": "A bright, modern dental surgery with the patient chair",
+    "focus": "45% 50%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "1118 Durdoc Medical Centre, 460 Anton Lembede Street"
+      },
+      {
+        "icon": "phone",
+        "text": "Durdoc: 031 304 6688"
+      },
+      {
+        "icon": "phone",
+        "text": "Bellair and Hillary: 031 465 4020"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 304 6688",
+    "formTitle": "Request an appointment",
+    "formLead": "Choose the practice that suits you and a date. The practice will contact you to confirm a time.",
+    "formNote": "The practice contacts you to confirm the time.",
+    "submit": "Request my appointment",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "practice",
+        "label": "Practice",
+        "type": "select",
+        "options": [
+          "Durdoc, Durban central",
+          "Wakesleigh, Bellair",
+          "Hillary Dental, Hillary"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Preferred date",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Treatments",
+    "navLabel": "Treatments",
+    "intro": "Comprehensive treatment planning, with restorative and cosmetic dentistry. The practice believes preventive care and education are key to dental health.",
+    "items": [
+      {
+        "name": "Oral hygiene"
+      },
+      {
+        "name": "Root canal treatment"
+      },
+      {
+        "name": "Crowns and bridges",
+        "line": "Including same-day crowns."
+      },
+      {
+        "name": "Complete or partial dentures"
+      },
+      {
+        "name": "Veneers and smile design"
+      },
+      {
+        "name": "Dental implants",
+        "line": "Dr Sagathavan completed a post-graduate course in dental implantology at the University of Pretoria in 2013."
+      },
+      {
+        "name": "Teeth whitening"
+      },
+      {
+        "name": "Orthodontics and clear aligners"
+      },
+      {
+        "name": "Mouth guards"
+      }
+    ]
+  },
+  "extra": {
+    "type": "branches",
+    "id": "more",
+    "fix": "practices branches",
+    "heading": "Three practices in Durban",
+    "intro": "Dr Sagathavan sees patients in central Durban and in Durban South.",
+    "items": [
+      {
+        "name": "Durdoc Medical Centre",
+        "address": "1118 Durdoc Hospital, 460 Anton Lembede Street, Durban Central",
+        "phone": "031 304 6688"
+      },
+      {
+        "name": "Wakesleigh Medical Centre",
+        "address": "251 Wakesleigh Road, Bellair, Durban South",
+        "phone": "031 465 4020"
+      },
+      {
+        "name": "Hillary Dental",
+        "address": "Hillary Shopping Centre, 120 Stella Road, Hillary, Durban South",
+        "phone": "031 465 4020"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Gentle, personal care since 2005",
+    "paras": [
+      "Dr Levan Sagathavan obtained his BChD degree from the University of the Western Cape in 2003. After community service in the Eastern Cape, he opened his first practice in 2005 and his practice at Durdoc in 2009.",
+      "He gets to know each patient and works to put them at ease. Luxmi, his registered dental assistant, has worked with him since 2006, and Zinhle has run the front desk since 2013."
+    ],
+    "people": [
+      {
+        "name": "Dr Levan Sagathavan",
+        "role": "Dentist, BChD (UWC)"
+      },
+      {
+        "name": "Luxmi",
+        "role": "Registered dental assistant"
+      },
+      {
+        "name": "Zinhle",
+        "role": "Practice receptionist"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 304 6688",
+    "email": "dr.levan@yahoo.com",
+    "address": "1118 Durdoc Medical Centre, 460 Anton Lembede Street, Durban",
+    "mapQuery": "Durdoc Centre, 460 Anton Lembede Street, Durban"
+  },
+  "visit": {
+    "heading": "Visit the Durdoc practice",
+    "intro": "1118 Durdoc Medical Centre, 460 Anton Lembede Street, in central Durban. For Bellair or Hillary, call 031 465 4020."
+  },
+  "closing": {
+    "heading": "Time for a check-up?",
+    "text": "Call the practice nearest you or request an appointment online."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "patient looking for a dentist",
+    "scoreBefore": 56,
+    "issues": [
+      {
+        "title": "The phone numbers can't be tapped",
+        "pain": "A patient with toothache wants to call now. If the number can't be tapped on a phone, they may call the next dentist in the search results instead.",
+        "now": "Every page lists 'Tel: 031 465 4020' and 'Tel: 031 304 6688' as plain text, including the Contact page. There is no tel: link anywhere on the site.",
+        "evidence": "<p><span class=\"textbold\">Tel:</span> 031 304 6688</p>  (tel: links: 0)",
+        "fix": "031 304 6688 is a tap-to-call button in the header, the first screen and a bar fixed to the bottom of every phone screen, and each practice card has its own call button.",
+        "target": "call"
+      },
+      {
+        "title": "The appointment form is hidden on the Contact page",
+        "pain": "Patients who would rather book than phone have to hunt for the form, and some give up before they find it.",
+        "now": "The homepage has no booking button or form. The appointment form is only on the Contact page, below the three practice addresses.",
+        "evidence": "Homepage: no <form>, no link labelled book/appointment. Form only at /contact-dentist-dr-levan-sagathavan.php",
+        "fix": "'Request an appointment' is the first button on the page. The form asks for name, phone number, which of the three practices suits you and a preferred date.",
+        "target": "booking"
+      },
+      {
+        "title": "Patients can't zoom in on a phone",
+        "pain": "Older patients and anyone with weaker eyesight need to pinch to zoom to read addresses and numbers. The site blocks it.",
+        "now": "The page tells phones not to allow zooming.",
+        "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no\">",
+        "fix": "Zoom works everywhere on the new site, and the text uses a typeface designed to be easy to read.",
+        "target": "mobile"
+      },
+      {
+        "title": "The homepage opens with 'Welcome'",
+        "pain": "In the first few seconds a patient wants to know that this is a dentist, where, and how to book. 'Welcome' tells them none of that.",
+        "now": "The first heading is 'Welcome'. The page has four H1 headings: 'Welcome', 'Dental Practice', 'Dental Services' and an empty one.",
+        "evidence": "<h1>Welcome  <h1>Dental Practice  <h1>Dental Services  <h1>&nbsp;",
+        "fix": "One clear headline saying what the practice does, with the experience, the three locations and both numbers in the first screen.",
+        "target": "headline"
+      },
+      {
+        "title": "Your name is misspelt in the footer",
+        "pain": "Patients search for a dentist by name. A misspelling on every page looks careless and confuses search engines about who you are.",
+        "now": "The footer on every page reads 'Dr Levan Sagathevan, Dentist', while the rest of the site spells it Sagathavan.",
+        "evidence": "© 2026 Dr Levan Sagathevan, Dentist",
+        "fix": "Your name is spelt the same everywhere, and your qualifications, Luxmi and Zinhle are introduced on the homepage.",
+        "target": "about"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1118 Durdoc Medical Centre, 460 Anton Lembede Street, Durban",
+    "contact": {
+      "name": "Dr Levan Sagathavan",
+      "role": "Dentist and practice owner",
+      "salutation": "Dear Dr Sagathavan"
+    },
+    "contactRoute": "dr.levan@yahoo.com, listed on every page of durbandental.co.za; his bio says he opened the practice in 2005 (https://www.durbandental.co.za/dr-levan-sagathavan-dentist.php). Phone 031 304 6688 (Durdoc) or 031 465 4020 (Bellair and Hillary); Zinhle runs the front desk.",
+    "headline": "More appointments booked from your website, at all three practices",
+    "subhead": "Your practice has real strengths: over 15 years of experience, implant training and three convenient locations. But the numbers can't be tapped and the booking form is hidden, so phone visitors drift away.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at durbandental.co.za as a patient looking for a dentist would, on a phone.",
+      "Here is what made it harder for them to book, and how we would fix it."
+    ],
+    "keep": [
+      "Your team pages are warm and personal. Patients like knowing that Luxmi has worked with you since 2006, and we bring that onto the homepage."
+    ],
+    "plan": [
+      "A first screen that says what you do and where, with both numbers and a 'Request an appointment' button.",
+      "An appointment form that asks which of the three practices suits the patient.",
+      "Tap-to-call on every phone screen, plus a card with a call button for each practice.",
+      "Pinch-to-zoom restored and an easy-to-read typeface for older patients.",
+      "Your name spelt correctly everywhere, with your qualifications and team on the homepage."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Appointment requests arrive with the patient's number, preferred practice and date, ready for Zinhle to confirm."
+      }
+    ]
+  }
+}

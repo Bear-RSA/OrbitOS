@@ -1,0 +1,17 @@
+# Professional services, Durban Central / CBD - stage 1 candidate pool
+# Mix of sub-trades: attorneys, accountants, quantity surveyors, consultants.
+# Large national firms and Umhlanga/La Lucia office-park addresses flagged in notes.
+Mtshali & Sishi Inc,mtshalisishi.co.za
+Ash Naidoo Attorneys,ashnaidoo.co.za
+Goodway & Buck Attorneys,goodwaybuck.co.za
+Khumalo Attorneys,khumalo-law.co.za
+MWS Chartered Accountants,mwsca.co.za
+Sinolwazi Accountants,sinolwazi.co.za
+NCM Quantity Surveyors,ncmqs.co.za
+P&I Associates,pandi.co.za
+MHS Consulting,mhsconsulting.co.za
+SRS Quantity Surveyors,srsqs.co.za
+CNG Attorneys,cngattorneys.co.za
+Cox Yeats Attorneys,coxyeats.co.za
+D-Scape Quantity Surveyors,dscape.co.za
+SBDS Construction Cost Consultants,sbds.co.za

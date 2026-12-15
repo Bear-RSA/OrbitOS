@@ -1,0 +1,253 @@
+{
+  "slug": "diakonia-council-of-churches",
+  "name": "Diakonia Council of Churches",
+  "domain": "diakonia.org.za",
+  "date": "10 December 2026",
+  "family": "services",
+  "schemaType": "NGO",
+  "brand": {
+    "primary": "#5b318d",
+    "logo": "https://www.diakonia.org.za/wp-content/uploads/2015/11/cropped-DCofC-web-logo.png"
+  },
+  "seo": {
+    "title": "Diakonia Council of Churches | Churches for justice, Durban",
+    "description": "An ecumenical council of churches working for a more just society in the greater Durban area. Home of the Good Friday service and the Diakonia Centre."
+  },
+  "nav": [
+    [
+      "#services",
+      "Our work"
+    ],
+    [
+      "#more",
+      "Member churches"
+    ],
+    [
+      "#about",
+      "Our story"
+    ],
+    [
+      "#visit",
+      "Contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Durban's churches, working together for a more just society",
+    "lede": "Diakonia Council of Churches is an ecumenical agency founded by the late Archbishop Denis Hurley. We bring churches and church organisations together to work for justice and a better life for the poor in the greater Durban area.",
+    "image": "https://www.diakonia.org.za/wp-content/uploads/2016/11/P1070378-Copy-Copy.jpg",
+    "imageAlt": "Thousands gathered for the 2016 Diakonia Good Friday Service, seen from the Durban City Hall balcony",
+    "layout": "split",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Diakonia Centre, 20 Diakonia Avenue, Durban"
+      },
+      {
+        "icon": "phone",
+        "text": "031 310 3500"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Send us a message",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 310 3500",
+    "formTitle": "Send us a message",
+    "formLead": "Ask about our work, offer support, or book a venue at the Diakonia Centre. Your message goes straight to our office.",
+    "formNote": "Your message goes to the Diakonia office. We reply by email or phone.",
+    "submit": "Send my message",
+    "dock": "Message",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "email",
+        "label": "Email or phone",
+        "type": "text",
+        "auto": "email"
+      },
+      {
+        "name": "topic",
+        "label": "What is it about?",
+        "type": "select",
+        "options": [
+          "A general question",
+          "Supporting Diakonia's work",
+          "Booking a venue at the Diakonia Centre",
+          "The Good Friday service",
+          "Volunteering"
+        ]
+      },
+      {
+        "name": "message",
+        "label": "Your message",
+        "type": "textarea"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Our work",
+    "intro": "Diakonia means 'service to people' in Greek. This is how we serve.",
+    "navLabel": "Our work",
+    "items": [
+      {
+        "name": "The Good Friday service",
+        "line": "Our flagship: a dawn service at the Durban Exhibition Centre and a silent procession through the city to the City Hall. Entry is free and all are welcome."
+      },
+      {
+        "name": "Conversations@Diakonia",
+        "line": "Public discussions on South Africa's social and political life, held at the Diakonia Centre."
+      },
+      {
+        "name": "Speaking out for justice",
+        "line": "Statements and interfaith meetings on what affects eThekwini, from xenophobic threats to attacks on places of worship."
+      },
+      {
+        "name": "Ending abuse and violence",
+        "line": "Thursdays in Black, the 16 Days of Activism and our Gender Awareness Day."
+      },
+      {
+        "name": "The Diakonia Centre",
+        "line": "Office space for organisations committed to justice, peace and development, in a Durban landmark."
+      },
+      {
+        "name": "Conference venues",
+        "line": "Four air-conditioned venues, a 30 m stage in the Denis Hurley Hall, and Archie's Cafe for catering. 35 minutes from King Shaka International Airport."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "members churches",
+    "heading": "Our member churches",
+    "intro": "These churches are full members and are represented on our Council.",
+    "items": [
+      "Anglican Church of Southern Africa",
+      "African Methodist Episcopal Church",
+      "Dutch Reformed Church",
+      "Ethiopian Episcopal Church",
+      "Evangelical Lutheran Church in Southern Africa",
+      "Evangelical Lutheran Church in Southern Africa (Natal-Transvaal)",
+      "Methodist Church of Southern Africa",
+      "Religious Society of Friends",
+      "Roman Catholic Church",
+      "Salvation Army",
+      "United Congregational Church of Southern Africa",
+      "United Methodist Church",
+      "Uniting Presbyterian Church in Southern Africa",
+      "Uniting Reformed Church in Southern Africa"
+    ]
+  },
+  "about": {
+    "heading": "Founded by Archbishop Denis Hurley",
+    "paras": [
+      "Diakonia was founded in the 1970s by the late Archbishop Denis Hurley, who shared his vision of an ecumenical organisation working for justice in the greater Durban area. Paddy Kearney headed its work for nearly 30 years.",
+      "Since 1998 we have run the Diakonia Centre, on the site of the old Convent High School. It is home to social agencies committed to justice, peace and development, and a place where people of every race, culture, language and religion should feel welcome."
+    ]
+  },
+  "contact": {
+    "phone": "031 310 3500",
+    "email": "the.director@diakonia.org.za",
+    "address": "Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "mapQuery": "Diakonia Council of Churches, 20 Diakonia Avenue, Durban"
+  },
+  "visit": {
+    "heading": "Visit the Diakonia Centre",
+    "intro": "The Diakonia Centre is a Durban landmark, central for public transport."
+  },
+  "closing": {
+    "heading": "Stand with us",
+    "text": "Our social justice work depends on member churches, partners and friends. Call us to find out how you can help."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "npo": true
+  },
+  "review": {
+    "visitor": "church member or partner looking for Diakonia's work",
+    "scoreBefore": 65,
+    "issues": [
+      {
+        "title": "The contact form is broken code",
+        "pain": "Anyone who wants to support Diakonia, book a venue or ask a question finds no form to fill in, only lines of code. Many will leave without getting in touch.",
+        "now": "The Contact Us page shows the form's shortcode as plain text where the form should be. The page layout and map codes also show as text.",
+        "evidence": "[contact-form-7 id=”4457″ title=”Diakonia Contact Form 1″] ... [row] [span4] [address] [map src=”https://www.google.com/maps/embed?...",
+        "fix": "A working four-field message form on the home page: name, email or phone, topic and message. The topic list includes venue bookings and offers of support.",
+        "target": "form"
+      },
+      {
+        "title": "The home page says 'Blog' and stops in 2019",
+        "pain": "A visitor sees an old news item first and no word on what Diakonia does. They may assume the council has closed.",
+        "now": "The main heading is 'Blog'. Below it the newest post is 'Diakonia concerned over eThekwini Affairs', dated September 3, 2019.",
+        "evidence": "<h1 class=\"wp-block-heading has-text-align-left\">Blog ... September 3, 2019",
+        "fix": "The first screen says who Diakonia is and what it works for, with your own Good Friday photo, a message button and the phone number.",
+        "target": "headline"
+      },
+      {
+        "title": "The footer is the theme's placeholder",
+        "pain": "Links that go nowhere make a long-standing institution look unfinished, and waste the spot where visitors look for contact details.",
+        "now": "Every page footer lists 'Blog, About, FAQs, Authors, Events, Shop, Patterns, Themes', all linking to '#', and ends with 'Twenty Twenty-Five' and 'Designed with WordPress'.",
+        "evidence": "<a href=\"#\">Blog</a> ... <a href=\"#\">Shop</a> <a href=\"#\">Patterns</a> <a href=\"#\">Themes</a> ... Designed with WordPress",
+        "fix": "Your address, phone and email in their own section, with directions and a map. Every link on the page goes somewhere real.",
+        "target": "contact"
+      },
+      {
+        "title": "No logo, and a garbled menu item",
+        "pain": "The logo is how people recognise Diakonia from its banners and the Good Friday service. Garbled text in the menu looks like a broken site.",
+        "now": "The header shows the name as plain text with no logo. The first menu item reads 'News u0026& Events'.",
+        "evidence": "<p class=\"wp-block-site-title\">...Diakonia Council of Churches</a></p>; navigation-item__label\">News u0026#038; Events",
+        "fix": "Your own logo in the header, in your purple, with a short, clean menu.",
+        "target": "logo"
+      },
+      {
+        "title": "Search engines get no description",
+        "pain": "Without a description, Google picks random text from old posts, so people searching for the Good Friday service or the Diakonia Centre see a muddled result.",
+        "now": "The home page has no meta description and no social preview tags.",
+        "evidence": "<meta name=\"description\"> missing; no og: tags",
+        "fix": "A clear title and description, plus organisation details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Diakonia Centre, 20 Diakonia Avenue, Durban 4001",
+    "contact": {
+      "name": "Nomabelu Mvambo-Dandala",
+      "role": "Executive Director (as at September 2019)",
+      "salutation": "Dear Ms Mvambo-Dandala"
+    },
+    "contactRoute": "Signs Diakonia's statements as Executive Director in posts on diakonia.org.za up to 2 September 2019 (e.g. https://www.diakonia.org.za/diakonia-concerned-over-ethekwini-affairs/ and https://www.diakonia.org.za/statement-social-justice-work-continues-at-diakonia/). The site lists the.director@diakonia.org.za and 031 310 3500. Not confirmed as still in post: confirm with reception before sending.",
+    "headline": "A website that shows Diakonia's work is still going on",
+    "subhead": "Diakonia has four decades of social justice work, the Good Friday service and the Diakonia Centre behind it. The website shows a 2019 blog and a broken contact form, so supporters and venue clients cannot reach you.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 10 December 2026 we looked at diakonia.org.za as a church member or partner would, on a phone.",
+      "We found five problems that stop people getting in touch, and we have built a working concept site that fixes each one."
+    ],
+    "keep": [
+      "Your history, the member churches, the Diakonia Centre details and your Good Friday photos are worth keeping. The new site leads with them."
+    ],
+    "plan": [
+      "A first screen that says who Diakonia is, with your logo, purple and Good Friday photo",
+      "A working message form, including venue bookings and offers of support",
+      "Your work, member churches and history on one clear page",
+      "Tap-to-call 031 310 3500, email and a map on every screen",
+      "A proper Google title and description"
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "The message form replaces the broken Contact Form 7 code and sends each message to your office with its topic."
+      }
+    ]
+  },
+  "deployName": "diakonia-preview"
+}

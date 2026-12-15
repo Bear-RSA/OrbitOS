@@ -1,0 +1,131 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "skyline",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/09/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-HOME-7-DESKTOP-BANNER.jpg",
+      "crop": {
+        "top": 0.096
+      },
+      "max": 1920,
+      "sizes": "100vw",
+      "alt": "Durban's city centre at night, its office towers lit and reflected in the bay",
+      "source": "client site cardinalproperties.co.za (home page banner)",
+      "focus": "50% 60%"
+    },
+    {
+      "name": "samora",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-CONTENT-BANNERS-4-7.jpg",
+      "crop": {
+        "top": 0.192
+      },
+      "sizes": "(min-width: 1440px) 1360px, 100vw",
+      "alt": "Samora House from the air, a dark glass tower in Durban's city centre",
+      "source": "client site (Samora House page banner)"
+    },
+    {
+      "name": "corporate",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-CONTENT-BANNERS-4-8.jpg",
+      "crop": {
+        "top": 0.192
+      },
+      "sizes": "(min-width: 1440px) 1360px, 100vw",
+      "focus": "6% 50%",
+      "alt": "The entrance lobby of Corporate Place, with the building's name on the glass doors and granite pillars",
+      "source": "client site (Corporate Place page banner)"
+    },
+    {
+      "name": "zumaysha",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-CONTENT-BANNERS-4-9.jpg",
+      "crop": {
+        "top": 0.192
+      },
+      "sizes": "(min-width: 1440px) 1360px, 100vw",
+      "focus": "50% 50%",
+      "alt": "Durban's city blocks from the air, running down to the harbour",
+      "source": "client site (Zumaysha House page banner)"
+    },
+    {
+      "name": "richmond",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-CONTENT-BANNERS-4-10-1.jpg",
+      "crop": {
+        "top": 0.192
+      },
+      "sizes": "(min-width: 1440px) 1360px, 100vw",
+      "focus": "30% 50%",
+      "alt": "Richmond Forum, a sandstone office building with palms at its entrance in Auckland Park",
+      "source": "client site (Richmond Forum page banner)"
+    },
+    {
+      "name": "lounge",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-PROPERTY-PAGE-CAROUSEL-1-2.jpg",
+      "sizes": "(min-width: 1181px) 280px, 240px",
+      "alt": "A lounge in Samora House with leather couches and a view over Durban harbour",
+      "source": "client site (Samora House page)"
+    },
+    {
+      "name": "facade",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-PROPERTY-PAGE-CAROUSEL-1-7.jpg",
+      "sizes": "(min-width: 1181px) 280px, 240px",
+      "alt": "The facade of Corporate Place, with a glass stair tower between its office wings",
+      "source": "client site (Corporate Place page)"
+    },
+    {
+      "name": "lifts",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-PROPERTY-PAGE-CAROUSEL-1-12.jpg",
+      "sizes": "(min-width: 1181px) 280px, 240px",
+      "alt": "The lift lobby at Zumaysha House, three steel lift doors in a dark tiled wall",
+      "source": "client site (Zumaysha House page)"
+    },
+    {
+      "name": "openplan",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-PROPERTY-PAGE-CAROUSEL-1-15.jpg",
+      "sizes": "(min-width: 1181px) 280px, 240px",
+      "alt": "An open-plan floor at Richmond Forum with booth seating and meeting pods",
+      "source": "client site (Richmond Forum page)"
+    },
+    {
+      "name": "tower",
+      "src": "https://cardinalproperties.co.za/wp-content/uploads/2020/10/OO1706-CARDINAL-PROPERTIES-WEBSITE-DEVELOPMENT-PROPERTY-PAGE-CAROUSEL-1-1.jpg",
+      "sizes": "(min-width: 960px) 460px, 100vw",
+      "alt": "Samora House from above, its glass tower rising over the streets of the city centre",
+      "source": "client site (Samora House page)"
+    }
+  ],
+  "videos": [
+    {
+      "name": "city",
+      "src": "https://cdn.pixabay.com/video/2016/05/12/3134-166335905_large.mp4",
+      "start": 3,
+      "duration": 9,
+      "fade": 1,
+      "width": 1600,
+      "flip": true,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.3,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "crf": 26,
+      "crfM": 28,
+      "alt": "A city centre at dusk from a high floor: office towers with their windows lit and traffic moving along an avenue below",
+      "credit": {
+        "what": "City offices at dusk (video)",
+        "by": "Life-Of-Vids",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-3134/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}

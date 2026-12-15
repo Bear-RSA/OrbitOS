@@ -1,0 +1,92 @@
+{
+  "_comment": "Content pack — the hand-off between the automated engine and written judgement. Every field is OPTIONAL; anything omitted falls back to a value derived from the crawl. Pass with: node src/cli.js build <url> --content templates/content.example.json. The business below is fictional: replace every value with the real prospect's details.",
+
+  "preparedBy": "MiraiStack — web design & hosting",
+
+  "business": {
+    "name": "Example Plumbing Co",
+    "location": "Durban",
+    "sector": "Plumbing",
+    "phone": "+27 31 000 0000",
+    "email": "info@example.co.za",
+    "whatsapp": "27310000000",
+    "linkedin": ""
+  },
+
+  "_headline_note": "Give the mock-up a real proposition. Name the outcome and the buyer — never a slogan. Without this the engine falls back to sector copy ('Plumbing in Durban'), which is accurate but says nothing only you could say.",
+  "headline": "Plumbers across Durban who arrive the same day and quote before they start.",
+  "subhead": "Burst pipes, geysers, blocked drains and bathroom renovations for homes and businesses from uMhlanga to Amanzimtoti.",
+  "cta": "Book a call-out",
+  "cta2": "WhatsApp us a photo",
+  "reassurance": "Free quote · We reply within one working hour",
+
+  "_brand_note2": "Supply `brand` when there is nothing to extract — a parked or suspended domain has no logo or colours. Omit it to use what the crawler found on the live site.",
+  "_images_note": "Imagery is picked up automatically from assets/prospects/<slug>/ — nothing to configure here. A hero-*.png switches the mock-up to a full-bleed photographic hero. The concept-imagery disclosure is added automatically and must not be removed.",
+
+  "_proofPoints_note": "ONLY use figures the client has confirmed. Never invent statistics for a document that goes to a prospect. The values below are placeholders.",
+  "proofPoints": [
+    { "n": "[years]", "l": "Years in business (confirm with client)" },
+    { "n": "Durban", "l": "Areas served" },
+    { "n": "1 hour", "l": "Reply to every enquiry" }
+  ],
+
+  "services": [
+    { "name": "Emergency call-outs", "desc": "Burst pipes and leaks fixed the same day.", "link": "Book a call-out" },
+    { "name": "Geysers", "desc": "Repairs, replacements and solar geyser installs.", "link": "Fix my geyser" },
+    { "name": "Blocked drains", "desc": "Cleared and camera-checked so it does not come back.", "link": "Clear a drain" },
+    { "name": "Bathroom renovations", "desc": "From quote to finished bathroom, one team.", "link": "Plan a renovation" }
+  ],
+
+  "caseStudies": [
+    { "sector": "Residential", "title": "[Real project title]", "problem": "[What the client was dealing with]", "result": "[Confirmed result only]", "thumbLabel": "Project photo" }
+  ],
+
+  "process": [
+    { "t": "Get in touch", "d": "Call, WhatsApp or send the form. We reply within the hour." },
+    { "t": "Fixed quote", "d": "A written price before any work starts." },
+    { "t": "We do the work", "d": "On time, cleaned up after, no surprises." },
+    { "t": "Guarantee", "d": "Workmanship guaranteed, with a certificate of compliance where needed." }
+  ],
+
+  "testimonial": { "quote": "Real client quote goes here.", "author": "Name, Suburb" },
+  "award": { "title": "", "detail": "" },
+
+  "faqs": [
+    { "q": "What does a call-out cost?", "a": "Our call-out fee is R X, deducted from the job if you go ahead." },
+    { "q": "How fast can you get here?", "a": "Usually within N hours anywhere in the Durban metro." },
+    { "q": "Do you issue compliance certificates?", "a": "Yes, for every installation that needs one." }
+  ],
+
+  "_narrative_note": "Overrides for the audit PDF. Omit any key to use the crawl-derived default, which is accurate but generic.",
+  "narrative": {
+    "coverHeadline": "A website that brings Example Plumbing Co more call-outs.",
+    "coverSub": "An audit of example.co.za, the issues costing you jobs, and a redesign built to turn visitors into bookings.",
+    "summary": [
+      "We reviewed example.co.za from a visitor's point of view and under the hood — page code, server behaviour and search-engine readiness.",
+      "The site loads, but it is not doing the one job a business website has: turning visitors into enquiries."
+    ],
+    "criticalSummary": "Describe the single most damaging finding here, in one or two plain sentences, with evidence from the crawl.",
+    "desktopFoldCaption": "What a visitor sees on the first screen of a laptop, and what is missing.",
+    "mobileFoldCaption": "What a visitor sees on the first screen of a phone.",
+    "visitorExperience": [
+      "What you saw in the screenshots, one observation per line."
+    ],
+    "recommendations": [
+      "Immediate fixes (first week): working contact form, tap-to-call and WhatsApp, analytics installed.",
+      "Redesign the homepage around a clear headline, real photos, one call to action and reviews.",
+      "Add service and area pages so Google can find you for the work you actually sell.",
+      "Ongoing hosting and care so the site stays fast, secure and up to date."
+    ],
+    "mockIntro": "A working mock-up of the new homepage has been built — real, responsive HTML, not a drawing. Your actual logo and brand colours are used.",
+    "principles": [
+      { "t": "Say it in five seconds", "d": "A visitor knows immediately whether you can help." },
+      { "t": "Show the work", "d": "Real job photos beat stock images." },
+      { "t": "Make contact effortless", "d": "WhatsApp, phone and email visible; a three-field form." },
+      { "t": "Earn the ranking", "d": "A page per service and area with real copy and structured data." }
+    ],
+    "comparison": [
+      { "k": "First impression", "now": "What the current homepage shows first", "next": "Outcome headline, real photo, one clear button, proof" }
+    ],
+    "proposalIntro": "A working mock-up of the new homepage has already been built using your existing logo and brand colours."
+  }
+}

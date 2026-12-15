@@ -1,0 +1,41 @@
+{
+  "_comment": "Lord Prawn Umhlanga. Design brief from Sept 2026 sector research. Opened 2 May 1975 by the Chemaly brothers; John moved it to Umhlanga in 1989 and still runs it. Heritage is the strongest asset and appears nowhere prominent on the current site.",
+  "preparedBy": "MiraiStack — web design & hosting",
+  "business": {
+    "name": "Lord Prawn Umhlanga",
+    "location": "Umhlanga",
+    "sector": "Restaurant — seafood",
+    "contactName": "John Chemaly",
+    "contactRole": "Owner",
+    "contactRoute": "lordprawnumh@gmail.com · 031 561 1133 — owner-operator, ask for John"
+  },
+  "_design_note": "Typography and treatment chosen for this restaurant tier, not a shared template. Fine dining = restrained serif, tight radius; family = warm sans, rounded; coastal = geometric sans.",
+  "design": {
+    "fontHeading": "'Outfit',-apple-system,'Segoe UI',Roboto,sans-serif",
+    "fontBody": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif",
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap",
+    "headingWeight": 700,
+    "headingTracking": "-.02em",
+    "radius": "16px"
+  },
+  "headline": "Durban seafood since 1975.",
+  "subhead": "Family-run, in the same Umhlanga premises since 1989. See the menu, check the hours and book a table.",
+  "cta": "Book a table",
+  "cta2": "See the menu",
+  "_services_note": "Menu categories, not invented dishes.",
+  "services": [
+    {
+      "name": "Prawns & shellfish"
+    },
+    {
+      "name": "Line fish"
+    },
+    {
+      "name": "Grills"
+    },
+    {
+      "name": "Takeaways"
+    }
+  ],
+  "_omitted": "proofPoints, testimonial, award and caseStudies are deliberately absent — nothing is asserted that has not been confirmed with the client."
+}

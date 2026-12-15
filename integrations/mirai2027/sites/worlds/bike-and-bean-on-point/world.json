@@ -1,0 +1,151 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.05,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "dawn",
+      "src": "sites/assets/stock/bike-and-bean-on-point-ships-first-light.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "crop": {
+        "right": 0.18
+      },
+      "focus": "70% 50%",
+      "grade": {
+        "contrast": 1.12,
+        "saturation": 1.15
+      },
+      "mood": true,
+      "alt": "Two ships on the horizon off Durban at first light, waiting to enter the harbour, under breaking cloud",
+      "credit": {
+        "what": "Tanker waiting to enter Durban harbour",
+        "by": "Clusteringcoefficient",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Tanker_waiting_to_enter_Durban_harbour.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "umbrellas",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_OnPoint2.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Red umbrellas and picnic tables under string lights at On Point Waterfront, looking across Durban harbour",
+      "source": "client site"
+    },
+    {
+      "name": "ship",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_OnPoint1.jpg",
+      "sizes": "(min-width: 960px) 34vw, 80vw",
+      "alt": "A ship passing the lawn and umbrellas at On Point Waterfront, at the Durban harbour entrance",
+      "source": "client site"
+    },
+    {
+      "name": "mugs",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean-Slider4.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "focus": "50% 50%",
+      "alt": "Two cappuccinos with heart latte art in yellow Bike & Bean enamel mugs",
+      "source": "client site"
+    },
+    {
+      "name": "croissant",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_On_Point8.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Two takeaway coffees and a croissant on the counter at Bike & Bean On Point",
+      "source": "client site"
+    },
+    {
+      "name": "trailer",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2025/04/pop1.jpg",
+      "max": 2048,
+      "sizes": "100vw",
+      "focus": "62% 40%",
+      "alt": "The Bike & Bean pop-up trailer with its menu board and chilled display, under palm trees",
+      "source": "client site"
+    },
+    {
+      "name": "msc",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2025/04/pop2.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "The Bike & Bean team beside their pop-up trailer, with an MSC cruise ship behind",
+      "source": "client site"
+    },
+    {
+      "name": "mercy",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2025/04/481239205_933415635632804_2989550001691445627_n.jpg",
+      "sizes": "(min-width: 960px) 22vw, 60vw",
+      "focus": "50% 55%",
+      "alt": "The hospital ship Africa Mercy alongside in Durban",
+      "source": "client site"
+    },
+    {
+      "name": "viki",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/VikiFerreiraBikeandBeanOwner.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "focus": "50% 30%",
+      "alt": "Viki Ferreira, owner of Bike & Bean",
+      "source": "client site"
+    },
+    {
+      "name": "kiosk",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2022/08/BikeandBean_On_Point4.jpg",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "alt": "The black Bike & Bean kiosk at On Point Waterfront, with its menu boards above the serving hatch",
+      "source": "client site"
+    },
+    {
+      "name": "d-ship",
+      "src": "https://bikebeandurban.com/wp-content/uploads/2025/04/B-B-On-Point-Menu-FOR-WEB.png",
+      "grade": false,
+      "max": 300,
+      "sizes": "150px",
+      "crop": {
+        "left": 0.3879,
+        "top": 0.1217,
+        "right": 0.3966,
+        "bottom": 0.7623
+      },
+      "alt": "Line drawing of a cruise ship, from the On Point menu board",
+      "source": "client site (menu board)"
+    }
+  ],
+  "videos": [
+    {
+      "name": "espresso",
+      "src": "https://cdn.pixabay.com/video/2026/08/04/368639_large.mp4",
+      "start": 0.25,
+      "duration": 9,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "crf": 29,
+      "crfM": 30,
+      "flip": true,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "9:16",
+        "width": 540,
+        "x": 0.5,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "An espresso pouring into a double-walled glass on a dark marble counter, with coffee beans scattered around it",
+      "credit": {
+        "what": "Espresso pouring into a glass (video)",
+        "by": "Openly",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-368639/",
+        "via": "Pixabay"
+      },
+      "aspect": "4:3",
+      "x": 0
+    }
+  ]
+}

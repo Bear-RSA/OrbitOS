@@ -1,0 +1,155 @@
+{
+  "slug": "habibi-hubbly",
+  "name": "Habibi Hubbly",
+  "domain": "habibihubbly.co.za",
+  "date": "10 December 2026",
+  "family": "trade",
+  "schemaType": "Store",
+  "brand": {
+    "primary": "#c1272d",
+    "logo": "https://www.habibihubbly.co.za/images/web_habibi.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Habibi Hubbly | Hubbly wholesaler and retailer in Durban",
+    "description": "Hubbly pipes, tobacco, charcoal and accessories, wholesale and retail, at 86 Bertha Mkhize Street, Durban. Al-Fakher, Afzal, Amaren, El-Nakhla and more."
+  },
+  "nav": [
+    ["#services", "Our range"],
+    ["#more", "Brands"],
+    ["#about", "About us"],
+    ["#visit", "Visit the store"]
+  ],
+  "hero": {
+    "headline": "Hubbly pipes, tobacco, charcoal and accessories, wholesale and retail in Durban",
+    "lede": "Habibi Hubbly is a Durban wholesaler and retailer of hubbly products and accessories: a wide range of quality products at the best prices. Visit the store on Bertha Mkhize Street to see the full range.",
+    "image": "https://www.habibihubbly.co.za/images/qpthwro.jpg",
+    "imageAlt": "Smoke drifting from a hubbly pipe against a black background",
+    "focus": "60% 50%",
+    "facts": [
+      { "icon": "pin", "text": "86 Bertha Mkhize Street, Durban" },
+      { "icon": "phone", "text": "031 301 1867" }
+    ]
+  },
+  "cta": {
+    "primary": "Send an enquiry",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 301 1867",
+    "formTitle": "Ask about products or orders",
+    "formLead": "Buying for yourself, a lounge or a shop? Tell us what you are looking for and we will get back to you.",
+    "formNote": "We reply by phone or email.",
+    "submit": "Send my enquiry",
+    "dock": "Enquire",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "company", "label": "Company (if buying wholesale)", "type": "text", "auto": "organization" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "need", "label": "What are you looking for?", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Our range",
+    "intro": "A selection of our most popular lines. Visit the store to see the complete range of brands and flavours.",
+    "navLabel": "Our range",
+    "items": [
+      { "name": "Hubbly pipes", "line": "Single, double, triple, four and five pipe. Al-Fakher glass, ceramic and LED-light pipes, Egyptian pipes from medium to extra large, rotating pipes and mini hand-held pipes." },
+      { "name": "Hubbly tobacco", "line": "Afzal, Al-Fakher, Amaren, El-Nakhla and Lemby, in a wide range of flavours." },
+      { "name": "Charcoal", "line": "Al-Fakher, Amaren and Hookah instant-lite charcoal, and Amaren natural coconut shell charcoal." },
+      { "name": "Accessories", "line": "Bottle and hose rubbers, classic clay tops, cleaning brushes, large Egyptian bottles and plastic hoses." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "brands",
+    "heading": "Brands on our shelves",
+    "intro": "Pipes, tobacco and charcoal from the names hubbly smokers ask for.",
+    "items": ["Al-Fakher", "Afzal", "Amaren", "El-Nakhla", "Lemby"]
+  },
+  "about": {
+    "heading": "Durban's hubbly specialist, for beginners and regulars",
+    "paras": [
+      "Habibi Hubbly is a Durban-based wholesaler and retailer of hubbly products and accessories. We are committed to the best customer service, and to a wide range of quality products at the best prices.",
+      "New to the hubbly? Our smoking guide covers the basics for beginners and regular smokers: filling the base, attaching the stem, preparing the bowl and foil, and placing the coal for the best session."
+    ]
+  },
+  "contact": {
+    "phone": "031 301 1867",
+    "email": "info@habibihubbly.co.za",
+    "address": "86 Bertha Mkhize Street, Durban, 4001",
+    "mapQuery": "Habibi Hubbly, 86 Bertha Mkhize Street, Durban"
+  },
+  "visit": {
+    "heading": "Visit the store",
+    "intro": "See the complete range of pipes, brands and flavours in person on Bertha Mkhize Street."
+  },
+  "closing": {
+    "heading": "Buying for a lounge or a shop?",
+    "text": "We sell wholesale as well as retail. Call or email us with what you need."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "shop or lounge owner looking for a hubbly supplier in Durban",
+    "scoreBefore": 36,
+    "issues": [
+      {
+        "title": "The homepage doesn't say where you are or how to call",
+        "pain": "A buyer who lands on the homepage has to hunt for the Contact page to find the store or a phone number. The range pages say 'visit our store' without saying where it is.",
+        "now": "The homepage has no phone number, email or street address, and no tap-to-call or email links. The Hubblys, Tobacco, Charcoal and Accessories pages end with 'VISIT OUR STORE TO VIEW OUR COMPLETE RANGE' but don't give the address either. It appears only on the Contact page.",
+        "evidence": "index.html: 0 tel: links, 0 mailto: links, no 'Bertha Mkhize' anywhere on the page",
+        "fix": "The address and a tap-to-call number are on the first screen, in the header, and in a bar that stays at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "Google sees 'HOME' and no heading",
+        "pain": "Searches for hubbly wholesale or hubbly tobacco in Durban have little to match, so the store is easy to miss.",
+        "now": "The page title is 'HABIBI HUBBLY | HOME', and the homepage has no main heading (<h1>).",
+        "evidence": "<title>HABIBI HUBBLY | HOME</title>; no <h1>",
+        "fix": "A title, a description and a main heading that name hubbly pipes, tobacco and charcoal, wholesale and retail, in Durban, plus business details Google can read directly.",
+        "target": "title"
+      },
+      {
+        "title": "Every word is in capital letters",
+        "pain": "Long paragraphs in capitals are slow to read on a phone, and buyers skim past the brands and pipe sizes they came for.",
+        "now": "Headings, buttons and the About paragraph are all in capitals. Brands and pipe types are scattered across four separate pages.",
+        "evidence": "HABIBI HUBBLY IS A DURBAN BASED WHOLESALER AND RETAILER OF THE FINEST HUBBLY PRODUCTS AND ACCESSORIES.",
+        "fix": "Plain sentence case throughout, with the whole range (pipes, tobacco brands, charcoal and accessories) on one screen that buyers can scan.",
+        "target": "services"
+      },
+      {
+        "title": "The site was last touched in 2016",
+        "pain": "A footer from 2016 makes buyers wonder if the store is still trading. The tool it was built with is no longer supported, so even small changes are hard to make.",
+        "now": "The footer reads '© 2016 Habibi Hubbly'. The site was built in Adobe Muse (2015 release), a tool Adobe has since discontinued, and the homepage uses 22 'blank.gif' spacer images that scripts later swap for the real pictures.",
+        "evidence": "<meta name=\"generator\" content=\"2015.2.1.352\"/>; © 2016 Habibi Hubbly. All Rights Reserved",
+        "fix": "A modern, light site you can update yourself, in your own logo and red.",
+        "target": "logo"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "86 Bertha Mkhize Street, Durban, 4001",
+    "contact": { "name": "", "role": "Owner", "salutation": "Dear Habibi Hubbly team" },
+    "contactRoute": "info@habibihubbly.co.za or (031) 301 1867, both from https://www.habibihubbly.co.za/contact.html. No owner or director is named on the site; web search was unavailable for this round, so LinkedIn and directory checks are still to do.",
+    "headline": "More wholesale buyers who know where to find you and how to order",
+    "subhead": "Habibi Hubbly stocks the brands hubbly smokers ask for, at wholesale and retail. The website, unchanged since 2016, hides the address and phone number from anyone who lands on the homepage.",
+    "opening": [
+      "We are MiraiStack, a Durban web studio. On 10 December 2026 we looked at habibihubbly.co.za as a shop or lounge owner looking for a supplier would, on a phone.",
+      "We found four things that stand between a buyer and a call to your store, and we have fixed each one in a concept you can click through."
+    ],
+    "keep": ["Your logo, your red and black look, and the range lists for pipes, tobacco, charcoal and accessories are worth keeping."],
+    "plan": [
+      "A first screen that says what you sell and where, with a tap-to-call number and the store address.",
+      "Your whole range (pipes, tobacco brands, charcoal and accessories) on one easy-to-scan page.",
+      "An enquiry form for wholesale buyers, with a field for company name.",
+      "Directions and a map to 86 Bertha Mkhize Street, and a call button that stays on every phone screen.",
+      "A proper title and description for Google, in a modern site you can update."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Wholesale enquiries arrive in your inbox with the buyer's name, company and phone number already filled in." }
+    ]
+  }
+}

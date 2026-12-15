@@ -1,0 +1,141 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "brass",
+      "src": "sites/assets/stock/excellence-institute-brass.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 861px) 44vw, 100vw",
+      "focus": "45% 50%",
+      "mood": true,
+      "alt": "Brass gear wheels meshing inside an old clock mechanism",
+      "credit": {
+        "what": "Brass clockwork gears",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_Uhrwerk_--_2019_--_3063.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "shears",
+      "src": "sites/assets/stock/excellence-institute-shears.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 861px) 44vw, 100vw",
+      "focus": "60% 50%",
+      "mood": true,
+      "alt": "A row of professional hair-cutting shears hanging against dark wood",
+      "credit": {
+        "what": "Professional hair-cutting shears",
+        "by": "Pittigrilli",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Various_professional_haircutting_scissors_from_different_companies,_some_hand-forged_like_a_Samurai_sword_and_costing_up_to_about_2.000_USD.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "board",
+      "src": "sites/assets/stock/excellence-institute-board.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 861px) 44vw, 100vw",
+      "focus": "40% 45%",
+      "mood": true,
+      "alt": "Close-up of a green circuit board with an inductor, a chip and rows of small components",
+      "credit": {
+        "what": "Controller board",
+        "by": "marsupium photography",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Controller_board_(14837601847).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "spiral",
+      "src": "sites/assets/stock/excellence-institute-spiral.jpg",
+      "max": 2400,
+      "sizes": "(min-width: 641px) 142vw, 100vw",
+      "focus": "64% 50%",
+      "mood": true,
+      "alt": "The wire spiral of an open squared notebook, close up",
+      "credit": {
+        "what": "Spiral-bound notebook",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Spiralbinder%C3%BCcken_--_2022_--_9722.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "steel",
+      "src": "sites/assets/stock/excellence-institute-steel.jpg",
+      "max": 2048,
+      "sizes": "(min-width: 860px) 40vw, 100vw",
+      "mood": true,
+      "alt": "Machined steel gear wheels bolted to their shafts",
+      "credit": {
+        "what": "Steel gears",
+        "by": "Bachelot Pierre J-P",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Engrenages_2.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "cbd",
+      "src": "sites/assets/stock/excellence-institute-cbd.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 860px) 52vw, 100vw",
+      "mood": true,
+      "alt": "Office towers of the Durban city centre under a blue sky",
+      "credit": {
+        "what": "Durban CBD skyline",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_CBD_Skyline.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "gears",
+      "src": "https://cdn.pixabay.com/video/2024/05/14/212000_large.mp4",
+      "start": 0.3,
+      "duration": 9,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "crf": 30,
+      "crfM": 30,
+      "focus": "50% 42%",
+      "mobile": {
+        "aspect": "3:4",
+        "width": 600,
+        "x": 0.22,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Brass gear wheels turning slowly, backlit against a bright window",
+      "credit": {
+        "what": "Brass gears turning (video)",
+        "by": "TungArt7",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-212000/",
+        "via": "Pixabay"
+      }
+    }
+  ]
+}
