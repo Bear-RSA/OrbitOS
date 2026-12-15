@@ -77,8 +77,8 @@ export const GUIDES: Guide[] = [
         title: "Learn your way around",
         points: [
           { label: "The icon row", body: "Each icon at the top is a main page. Hover one to see its name. The bolder icon is the page you're on." },
-          { label: "The help button", body: "The question mark starts a walkthrough of the page you're on. Each page also runs its own the first time you open it." },
-          { label: "This page", body: "The graduation cap brings you back to these guides at any time." },
+          { label: "The help button", body: "Click the question mark and choose Show me around for a walkthrough of the page you're on. Each page also runs its own the first time you open it." },
+          { label: "This page", body: "Click the question mark and choose Learn to come back to these guides at any time." },
         ],
       },
       {
@@ -428,7 +428,7 @@ export const GUIDES: Guide[] = [
       {
         title: "Find something later",
         steps: [
-          "Open Transcripts.",
+          "Open Messages and click Transcripts at the bottom of the list.",
           "Search in plain words, such as 'what did we agree about the logo?'",
           "Open a call to read it line by line, or download it.",
         ],

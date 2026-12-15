@@ -37,12 +37,12 @@ const HEADER_STEPS: TourStep[] = [
   {
     target: '[data-tour="nav"]',
     title: "Getting around",
-    body: "These icons are the main pages: Dashboard, Projects, Calendar, Team, Messages, Tickets, Transcripts, the Vault and Learn. Hover one to see its name. The one with the bolder outline is the page you're on.",
+    body: "These icons are the main pages: Dashboard, Projects, Calendar, Team, Messages, Tickets and the Vault. Hover one to see its name. The one with the bolder outline is the page you're on.",
   },
   {
     target: '[data-tour="help"]',
     title: "Help on any page",
-    body: "Every page has its own walkthrough like this one. Click this button whenever you want to see it again.",
+    body: "Every page has its own walkthrough like this one. Click this button to see it again, or to open Learn for step-by-step guides.",
   },
   {
     target: '[data-tour="settings"]',
@@ -109,7 +109,7 @@ export const TOURS: Tour[] = [
       },
       {
         title: "You're set",
-        body: "Each page has its own short tour the first time you open it. For step-by-step guides to every feature, open Learn, the graduation cap in the icon row.",
+        body: "Each page has its own short tour the first time you open it. For step-by-step guides to every feature, click the question mark at the top and choose Learn.",
       },
     ],
   },
@@ -225,7 +225,7 @@ export const TOURS: Tour[] = [
       {
         target: '[data-tour="messages"] > :first-child',
         title: "Your conversations",
-        body: "Chats lists your direct messages, groups and Town Hall, the channel everyone in the company is in. People lists your whole team, so you can start a chat with anyone. A red dot means unread.",
+        body: "Chats lists your direct messages, groups and Town Hall, the channel everyone in the company is in. People lists your whole team, so you can start a chat with anyone. A red dot means unread. Transcripts of past calls are at the bottom.",
       },
       {
         target: '[data-tour="message-thread"]',

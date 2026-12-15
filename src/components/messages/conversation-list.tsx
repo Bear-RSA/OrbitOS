@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronRight, Eraser, Hash, Plus, Search, Users, X } from "lucide-react";
+import { ChevronRight, Eraser, Hash, Plus, ScrollText, Search, Users, X } from "lucide-react";
 import { TownHallAvatar } from "@/components/messages/town-hall-avatar";
 import {
   conversationCleared,
@@ -515,6 +516,20 @@ export function ConversationList({
           </button>
         </div>
       )}
+
+      {/* ── Transcripts ────────────────────────────────────────── */}
+      {/* Calls start from these threads, so their written records are
+          reached from here rather than from a slot in the nav bar. */}
+      <div className="shrink-0 border-t border-line/[0.05] p-2">
+        <Link
+          href="/transcripts"
+          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[12px] text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+        >
+          <ScrollText className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span className="flex-1">Transcripts</span>
+          <ChevronRight className="h-3 w-3 shrink-0 text-ink-faint" aria-hidden />
+        </Link>
+      </div>
     </GlassSurface>
   );
 }

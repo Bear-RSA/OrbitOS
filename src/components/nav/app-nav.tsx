@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, ScrollText, Briefcase, Lock, GraduationCap, Settings, LucideIcon } from "lucide-react";
+import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
 import { isDeskOrg } from "@/lib/desk/access-client";
 import { cn } from "@/lib/utils/classnames";
@@ -41,13 +41,9 @@ const ITEMS: NavItem[] = [
   { href: "/teams", label: "Teams", icon: Users },
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/tickets", label: "Tickets", icon: Ticket },
-  /* Past calls, read back and searched. Beside the Vault because both
-     are records you look something up in. */
-  { href: "/transcripts", label: "Transcripts", icon: ScrollText },
   /* Sits after the day-to-day destinations and before Settings: the
      Vault is something you go to on purpose, not somewhere you live. */
   { href: "/vault", label: "Vault", icon: Lock },
-  { href: "/learn", label: "Learn", icon: GraduationCap },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

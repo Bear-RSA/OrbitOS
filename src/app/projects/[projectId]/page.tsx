@@ -25,7 +25,7 @@ import { SystemRoadmap } from "@/components/dashboard/system-roadmap";
 import { PersonnelHub } from "@/components/dashboard/personnel-hub";
 import { cn } from "@/lib/utils/classnames";
 import { ActionButton, CardEyebrow } from "@/components/dashboard/dashboard-card";
-import { TourButton } from "@/components/tours/tour-button";
+import { HelpMenu } from "@/components/nav/help-menu";
 
 export default function ProjectDashboardPage({ params }: { params: Promise<{ projectId: string }> }) {
   const router = useRouter();
@@ -116,8 +116,8 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
         </button>
 
         <div className="flex items-center gap-2">
-          {/* This page has no app header, so the tour button sits here. */}
-          <TourButton />
+          {/* This page has no app header, so the help menu sits here. */}
+          <HelpMenu />
           <ActionButton
             icon={RefreshCw}
             label="Refresh"
