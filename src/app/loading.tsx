@@ -8,10 +8,14 @@ import { OrbitLoader } from "@/components/brand/orbit-loader";
  * `ThemeScript` stamps synchronously in <head>. Everything here is therefore
  * a token, never a literal: a hardcoded dark panel would flash on every
  * navigation for anyone using the light theme.
+ *
+ * It waits 200ms, then fades in quickly. Most navigations finish inside
+ * that, so they go straight to the page; the old one-second fade began on
+ * every click and was cut off half-drawn, which read as a flicker.
  */
 export default function Loading() {
   return (
-    <div className="animate-in fade-in flex min-h-[100dvh] w-full flex-col items-center justify-center gap-6 bg-ground duration-1000">
+    <div className="animate-in fade-in flex min-h-[100dvh] w-full flex-col items-center justify-center gap-6 bg-ground duration-300 delay-200">
       <OrbitLoader />
 
       <div className="flex flex-col items-center gap-2">

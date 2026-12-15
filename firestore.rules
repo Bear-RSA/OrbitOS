@@ -53,6 +53,31 @@ service cloud.firestore {
         );
     }
 
+    /* The people above every department: Owners, and Executives, who
+       carry Owner powers. They see every team's channels. Mirrors
+       `isOverseerRole` in `lib/messages/access`. */
+    function isOverseer(orgId) {
+      return isInOrg(orgId) &&
+        (userRole() == 'OWNER' || userRole() == 'owner' || userRole() == 'EXECUTIVE');
+    }
+
+    /* Whether the caller belongs in a team channel: filed in its
+       department on their live user doc, or above every department.
+       Derived, never stored — see `ConversationType` in `types/message`.
+       `get` with a default because a person in no department has no
+       such field, and reading a missing field is an error, not null. */
+    function inChannelTeam(channel) {
+      return isInOrg(channel.orgId) &&
+        (isOverseer(channel.orgId) ||
+         (channel.departmentId is string &&
+          userData().get('departmentId', null) == channel.departmentId));
+    }
+
+    /* A channel stays readable once archived; it is closed to posts. */
+    function channelOpen(channel) {
+      return channel.get('archivedAt', null) == null;
+    }
+
     /* Fields whose values differ between the incoming write and the
        stored document. Unchanged fields are not reported, so a write
        that re-sends an identical value is always permitted. */
@@ -259,10 +284,15 @@ service cloud.firestore {
 
          The permission granted is unchanged: townhall => any member of
          the org; anything else => a participant, in the org. */
+      /* A channel adds a third operand in the same form. The channel
+         rail's query pins `type` and `departmentId` by equality, which is
+         what proves it — and for the dm/group query above, which pins
+         neither, the participant operand still proves the OR alone. */
       function mayRead() {
         return isInOrg(resource.data.orgId)
           && (resource.data.type == 'townhall' ||
-              request.auth.uid in resource.data.participantIds);
+              request.auth.uid in resource.data.participantIds ||
+              (resource.data.type == 'channel' && inChannelTeam(resource.data)));
       }
 
       /* The same split `lib/messages/access` makes: in Town Hall,
@@ -271,8 +301,10 @@ service cloud.firestore {
       function mayPost() {
         return resource.data.type == 'townhall'
           ? isOwner(resource.data.orgId)
-          : (isInOrg(resource.data.orgId) &&
-             request.auth.uid in resource.data.participantIds);
+          : resource.data.type == 'channel'
+            ? (inChannelTeam(resource.data) && channelOpen(resource.data))
+            : (isInOrg(resource.data.orgId) &&
+               request.auth.uid in resource.data.participantIds);
       }
 
       /* `lastReadAt` is one map shared by everyone in the thread, so
@@ -387,12 +419,44 @@ service cloud.firestore {
           return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
         }
 
-        allow read: if isSignedIn() && (
-          conversation().type == 'townhall'
+        function mayReadThread() {
+          return conversation().type == 'townhall'
             ? isInOrg(conversation().orgId)
-            : (isInOrg(conversation().orgId) &&
-               request.auth.uid in conversation().participantIds)
-        );
+            : conversation().type == 'channel'
+              ? inChannelTeam(conversation())
+              : (isInOrg(conversation().orgId) &&
+                 request.auth.uid in conversation().participantIds);
+        }
+
+        allow read: if isSignedIn() && mayReadThread();
+
+        /* The reactions anyone may leave. Mirrored, in this order, in
+           `REACTION_PALETTE` in `lib/messages/reactions` — a test there
+           reads this list and fails if the two drift. */
+        function reactionPalette() {
+          return ['👍', '❤️', '😂', '😮', '😢', '🎉', '🙏', '👀', '✅', '🔥', '💯', '👏'];
+        }
+
+        /* `reactions` is keyed by person, so "only your own key" is the
+           same one-line rule `lastReadAt` uses. The map is absent on a
+           message nobody has reacted to, and `diff` cannot read a field
+           that is not there — so a first reaction is checked on the
+           incoming map, which a dotted write leaves holding one key. */
+        function touchesOnlyOwnReaction() {
+          return 'reactions' in resource.data
+            ? request.resource.data.reactions
+                .diff(resource.data.reactions)
+                .affectedKeys()
+                .hasOnly([request.auth.uid])
+            : request.resource.data.reactions.keys().hasOnly([request.auth.uid]);
+        }
+
+        function ownReactionIsSound() {
+          return !(request.auth.uid in request.resource.data.reactions) ||
+            (request.resource.data.reactions[request.auth.uid] is list &&
+             request.resource.data.reactions[request.auth.uid].size() <= 12 &&
+             request.resource.data.reactions[request.auth.uid].hasOnly(reactionPalette()));
+        }
 
         /* The client writes this one directly, so this rule is the only
            thing standing between a text field and the collection: it
@@ -481,8 +545,14 @@ service cloud.firestore {
         allow create: if isSignedIn()
           && request.resource.data.keys().hasOnly([
                'senderId', 'createdAt', 'text', 'editedAt', 'deletedAt', 'attachment',
-               'asCompany', 'replyToId'
+               'asCompany', 'replyToId', 'mentions'
              ])
+          /* Who the message names, by uid. Bounded so one line cannot
+             fan a push out to the whole workspace; whether each uid may
+             read the thread is checked by the server before it pushes. */
+          && (!('mentions' in request.resource.data) ||
+              (request.resource.data.mentions is list &&
+               request.resource.data.mentions.size() <= 20))
           /* A reply names the message it answers by id and nothing more.
              The path keeps it inside this thread, and the quote is drawn
              from that message, so there is no text here to forge. Not
@@ -508,8 +578,10 @@ service cloud.firestore {
           && (
             conversation().type == 'townhall'
               ? isOwner(conversation().orgId)
-              : (isInOrg(conversation().orgId) &&
-                 request.auth.uid in conversation().participantIds)
+              : conversation().type == 'channel'
+                ? (inChannelTeam(conversation()) && channelOpen(conversation()))
+                : (isInOrg(conversation().orgId) &&
+                   request.auth.uid in conversation().participantIds)
           );
 
         /* No client edits or deletes. Both go through
@@ -518,8 +590,61 @@ service cloud.firestore {
            a browser able to change a message directly could change it
            without the record, and the account holder's view of what was
            said would quietly stop being true. */
-        allow update: if false;
+        /* The one client update: your own reactions, and nothing else.
+           It is not an edit — it changes nothing anybody said — so it
+           does not need the history record that keeps edits on the
+           Admin SDK. Anyone who can read the thread may react, which is
+           what lets a Member answer a Town Hall notice with a 👍 without
+           being able to post in it. An archived channel is read-only all
+           the way down. */
+        allow update: if isSignedIn()
+          && editedKeys().hasOnly(['reactions'])
+          && mayReadThread()
+          && (conversation().type != 'channel' || channelOpen(conversation()))
+          && resource.data.get('deletedAt', null) == null
+          && touchesOnlyOwnReaction()
+          && ownReactionIsSound();
         allow delete: if false;
+      }
+
+      /* "Sarah is typing…" — one document per typist, written at most
+         every few seconds while they type. See `lib/messages/typing` for
+         why it is a subcollection and not a map on the conversation.
+
+         Your own document only, stamped with the server's clock, and
+         only where you could post the message you are typing — so
+         nobody can make a colleague appear to be typing, or type into
+         Town Hall without the right to post there. */
+      match /typing/{typistId} {
+        function typingIn() {
+          return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+        }
+
+        allow read: if isSignedIn() && (
+          typingIn().type == 'townhall'
+            ? isInOrg(typingIn().orgId)
+            : typingIn().type == 'channel'
+              ? inChannelTeam(typingIn())
+              : (isInOrg(typingIn().orgId) &&
+                 request.auth.uid in typingIn().participantIds)
+        );
+
+        allow create, update: if isSignedIn()
+          && typistId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && (
+            typingIn().type == 'townhall'
+              ? isOwner(typingIn().orgId)
+              : typingIn().type == 'channel'
+                ? (inChannelTeam(typingIn()) && channelOpen(typingIn()))
+                : (isInOrg(typingIn().orgId) &&
+                   request.auth.uid in typingIn().participantIds)
+          );
+
+        /* Stopping is always allowed for your own: a typist who has just
+           lost access must still be able to stop showing as typing. */
+        allow delete: if isSignedIn() && typistId == request.auth.uid;
       }
 
       /* Every edit and delete, with the words as they stood. Closed in
@@ -576,8 +701,40 @@ service cloud.firestore {
           'lastActivity',
           'operationalStatus',
           'manualOverride',
-          'preferences'
+          'preferences',
+          'inCallAt',
+          'statusMessage'
         ]);
+      }
+
+      /* The statuses a person may pick — mirrored by `ChosenStatus` in
+         `lib/members/presence`. Anything else would draw as "available"
+         everywhere and mean nothing. */
+      function statusIsSound() {
+        return !editedKeys().hasAny(['operationalStatus']) ||
+          request.resource.data.operationalStatus in
+            ['available', 'focused', 'busy', 'dnd', 'away', 'offline'];
+      }
+
+      /* "In a call" is stamped with the server's clock or cleared — a
+         client clock could put somebody in a call for a week. */
+      function inCallIsSound() {
+        return !editedKeys().hasAny(['inCallAt']) ||
+          request.resource.data.inCallAt == null ||
+          request.resource.data.inCallAt == request.time;
+      }
+
+      /* A short line, an expiry or none, and an out-of-office flag. */
+      function statusMessageIsSound() {
+        return !editedKeys().hasAny(['statusMessage']) ||
+          request.resource.data.statusMessage == null ||
+          (request.resource.data.statusMessage is map &&
+           request.resource.data.statusMessage.keys().hasOnly(['text', 'expiresAt', 'outOfOffice']) &&
+           request.resource.data.statusMessage.text is string &&
+           request.resource.data.statusMessage.text.size() <= 140 &&
+           (request.resource.data.statusMessage.get('expiresAt', null) == null ||
+            request.resource.data.statusMessage.expiresAt is timestamp) &&
+           request.resource.data.statusMessage.get('outOfOffice', false) is bool);
       }
 
       /* Workspace genesis — the one legitimate client-side org binding.
@@ -607,7 +764,10 @@ service cloud.firestore {
 
       allow update: if isSignedIn()
         && request.auth.uid == userId
-        && (isProfileEdit() || isWorkspaceGenesis());
+        && (isProfileEdit() || isWorkspaceGenesis())
+        && statusIsSound()
+        && inCallIsSound()
+        && statusMessageIsSound();
     }
 
     match /organizations/{orgId} {

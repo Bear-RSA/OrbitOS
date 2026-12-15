@@ -72,7 +72,7 @@ function AdminView() {
       <AppHeader user={user} />
 
       <ScrollReveal>
-        <div className="mb-12">
+        <div data-tour="admin-header" className="mb-12">
           <h1 className="mb-4 text-5xl font-light tracking-tighter text-ink">Admin Tools</h1>
           <p className="max-w-xl text-[13px] leading-relaxed text-ink-dim">
             Ranks, Internal Management and the account, for the people who run OrbitOS for this workspace.
@@ -80,6 +80,7 @@ function AdminView() {
         </div>
       </ScrollReveal>
 
+      <div data-tour="admin-body">
       {!status?.member ? (
         <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-16 text-center">
           <p className="text-[14px] text-ink">Admin Tools is for Internal Management</p>
@@ -92,6 +93,7 @@ function AdminView() {
       ) : (
         <AdminPasscodeGate passcodeSet={status.passcodeSet} resetToken={resetToken} onUnlocked={handleUnlocked} />
       )}
+      </div>
     </DashboardShell>
   );
 }

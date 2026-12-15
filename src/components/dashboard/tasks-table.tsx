@@ -2,14 +2,18 @@
 
 import { useState, useEffect, useRef, Fragment } from "react";
 import { format } from "date-fns";
-import { Plus, Pencil, ChevronDown, ChevronRight, Check, CheckCircle2, ListChecks } from "lucide-react";
+import { Plus, Pencil, ChevronDown, ChevronRight, Check, CheckCircle2, ListChecks, MessageSquare, Repeat } from "lucide-react";
 import { Task } from "@/types/task";
 import { Member } from "@/types/member";
 import { CreateTaskDialog } from "@/components/tasks/create-task-dialog";
 import { EditTaskDialog } from "@/components/tasks/edit-task-dialog";
 import { DeleteTaskDialog } from "@/components/tasks/delete-task-dialog";
 import { ForwardTaskDialog } from "@/components/tasks/forward-task-dialog";
-import { addTaskNoteAction, updateTaskStatusAction, toggleTaskBlockedAction, deleteTaskAction } from "@/app/actions/tasks";
+import { TaskSubtasks } from "@/components/tasks/task-subtasks";
+import { TaskComments } from "@/components/tasks/task-comments";
+import { subtaskProgress } from "@/lib/tasks/checklist";
+import { repeatLabel } from "@/lib/tasks/repeat";
+import { updateTaskStatusAction, toggleTaskBlockedAction, deleteTaskAction } from "@/app/actions/tasks";
 import { cn } from "@/lib/utils/classnames";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -47,9 +51,6 @@ export function TasksTable({
   const [createOpen, setCreateOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [expandedTasks, setExpandedTasks] = useState<Record<string, boolean>>({});
-  const [activeNoteInputId, setActiveNoteInputId] = useState<string | null>(null);
-  const [noteContent, setNoteContent] = useState("");
-  const [isSubmittingNote, setIsSubmittingNote] = useState(false);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
   /* The directive being sent into a chat. Held here rather than per row
      so one dialog serves the whole checklist — a picker mounted under
@@ -441,7 +442,6 @@ export function TasksTable({
                 }
 
                 const canEdit = true; // Full operational clearance for all org members
-                const canAddNote = true;
                 const isDone = task.status === "done";
                 const isExpanded = expandedTasks[task.id];
                 const taskId = task.id.slice(0, 4).toUpperCase();
@@ -490,6 +490,7 @@ export function TasksTable({
                             )}>
                               {task.title}
                             </p>
+                            <TaskRowFacts task={task} />
                           </div>
                         </div>
                       </td>
@@ -508,7 +509,7 @@ export function TasksTable({
                       <td colSpan={2} className="p-0">
                         <div className={cn(
                           "overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                          isExpanded ? "max-h-[1600px] opacity-100 mb-8 mx-0 mt-2 sm:mx-2" : "max-h-0 opacity-0"
+                          isExpanded ? "max-h-[6000px] opacity-100 mb-8 mx-0 mt-2 sm:mx-2" : "max-h-0 opacity-0"
                         )}>
                           <div className="border border-line/[0.06] bg-surface-card/40 backdrop-blur-sm p-4 sm:p-5 font-mono shadow-raised rounded-xl ring-1 ring-line/5">
                             {/* Node handle — kept out of the collapsed row to keep the
@@ -556,9 +557,6 @@ export function TasksTable({
                                 </Select>
                               </div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <button onClick={(e) => { e.stopPropagation(); setActiveNoteInputId(task.id); setNoteContent(""); }} className="px-2 py-1 rounded bg-surface-card text-ink-dim border border-line/[0.05] hover:text-ink-muted hover:border-line/[0.1] text-[11px] uppercase tracking-widest transition-all">
-                                  [ADD NOTE]
-                                </button>
                                 {/* Open to everyone, on purpose. Anyone who can
                                     see a directive can ask about it — where it
                                     may land is the only thing gated, and that
@@ -609,89 +607,15 @@ export function TasksTable({
                             </div>
 
 
-                            <div className="mb-8">
-                              <h4 className="text-[11px] text-ink-dim uppercase tracking-[0.3em] mb-4">Task Notes //</h4>
-                              
-                              {task.taskNotes && task.taskNotes.length > 0 ? (
-                                <div className="space-y-2 mb-4">
-                                  {task.taskNotes.slice().sort((a, b) => {
-                                    const getT = (t: any) => t?.toMillis ? t.toMillis() : new Date(t).getTime();
-                                    return getT(a.createdAt) - getT(b.createdAt);
-                                  }).map((note) => (
-                                    <div key={note.id} className="flex flex-col gap-1 border-l-2 border-line/[0.06] pl-3 py-1">
-                                      <div className="flex items-center gap-2">
-                                        <span className="text-[11px] text-ink-dim tabular-nums">{format(typeof (note.createdAt as any).toDate === 'function' ? (note.createdAt as any).toDate() : new Date(note.createdAt as any), "dd MMM HH:mm")}</span>
-                                        <span className="text-[11px] text-orbit-green uppercase tracking-widest">{getMemberName(note.createdBy)}</span>
-                                      </div>
-                                      <p className="text-[11px] text-ink-muted font-mono whitespace-pre-wrap break-words">{note.content}</p>
-                                    </div>
-                                  ))}
-                                </div>
-                              ) : (
-                                <p className="text-[11px] text-ink-dim italic mb-4">No notes yet.</p>
-                              )}
+                            <TaskSubtasks task={task} />
 
-                              {activeNoteInputId === task.id && (
-                                <div className="flex flex-col gap-2 mt-2" onClick={(e) => e.stopPropagation()}>
-                                  <textarea
-                                    className="w-full bg-surface-card border border-line/[0.06] rounded p-2 text-[11px] text-ink font-mono focus:outline-none focus:border-line/[0.16] resize-none"
-                                    rows={2}
-                                    placeholder="Add a note…"
-                                    value={noteContent}
-                                    onChange={(e) => setNoteContent(e.target.value)}
-                                  />
-                                  <div className="flex justify-end gap-2">
-                                    <button
-                                      className="px-3 py-1 text-[11px] uppercase tracking-widest text-ink-dim hover:text-ink transition-colors"
-                                      onClick={() => { setActiveNoteInputId(null); setNoteContent(""); }}
-                                    >
-                                      [CANCEL]
-                                    </button>
-                                    <button
-                                      className="px-3 py-1 text-[11px] uppercase tracking-widest bg-surface-control hover:bg-surface-hover text-ink-strong rounded transition-colors"
-                                      disabled={!noteContent.trim() || isSubmittingNote}
-                                      onClick={async (e) => {
-                                        e.stopPropagation();
-                                        if (!noteContent.trim()) return;
-                                        setIsSubmittingNote(true);
-                                          try {
-                                            const noteResult = await addTaskNoteAction({
-                                              taskId: task.id,
-                                              content: noteContent.trim(),
-                                              createdBy: currentUserId,
-                                            });
-                                            if (!noteResult.success) {
-                                              throw new Error(noteResult.error || "Failed to add note");
-                                            }
-                                            
-                                            // Clear UI immediately for responsiveness
-                                            const savedContent = noteContent.trim();
-                                            setNoteContent("");
-                                            setActiveNoteInputId(null);
-                                            onTaskUpdated();
-
-                                            const actorName = getMemberName(currentUserId);
-                                            // Background telemetry (fire-and-forget)
-                                            recordTelemetryAction({
-                                              eventType: "NOTE_ADDED",
-                                              orgId,
-                                              projectId,
-                                              actor: { uid: currentUserId, name: actorName },
-                                              metadata: { taskTitle: task.title, content: savedContent }
-                                            }).catch(err => console.error("[Telemetry Error]:", err));
-                                        } catch (err) {
-                                          console.error("Failed to add note", err);
-                                        } finally {
-                                          setIsSubmittingNote(false);
-                                        }
-                                      }}
-                                    >
-                                      {isSubmittingNote ? "[LOGGING...]" : "[LOG NOTE]"}
-                                    </button>
-                                  </div>
-                                </div>
-                              )}
-                            </div>
+                            <TaskComments
+                              task={task}
+                              members={members}
+                              currentUserId={currentUserId}
+                              orgId={orgId}
+                              projectId={projectId}
+                            />
                             <div className="pt-2">
                               <span className="text-[12px] text-ink-dim">
                                 {task.assignedTo.length > 0 
@@ -759,6 +683,39 @@ export function TasksTable({
           }
         }}
       />
+    </div>
+  );
+}
+
+/** Subtask progress, comment count and repeat rule, under a task's title. */
+function TaskRowFacts({ task }: { task: Task }) {
+  const progress = subtaskProgress(task.subtasks);
+  const comments = task.taskNotes?.length ?? 0;
+  const repeat = repeatLabel(task.repeat);
+  if (!progress && comments === 0 && !repeat) return null;
+  return (
+    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums text-ink-dim">
+      {progress && (
+        <span
+          className={cn("inline-flex items-center gap-1", progress.done === progress.total && "text-orbit-green")}
+          title={`${progress.done} of ${progress.total} subtasks done`}
+        >
+          <ListChecks className="h-3 w-3" aria-hidden />
+          {progress.done}/{progress.total}
+        </span>
+      )}
+      {comments > 0 && (
+        <span className="inline-flex items-center gap-1" title={`${comments} comment${comments === 1 ? "" : "s"}`}>
+          <MessageSquare className="h-3 w-3" aria-hidden />
+          {comments}
+        </span>
+      )}
+      {repeat && (
+        <span className="inline-flex items-center gap-1" title={repeat}>
+          <Repeat className="h-3 w-3" aria-hidden />
+          {repeat}
+        </span>
+      )}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { usePreferences } from "@/hooks/use-preferences";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
 import { playMessageChime, primeMessageChime } from "@/lib/messages/chime";
+import { wantsQuiet } from "@/lib/members/presence";
 import { markConversationDelivered } from "@/lib/queries/messages";
 
 /* ------------------------------------------------------------------ */
@@ -32,6 +33,7 @@ export function MessageNotifier() {
   const { user } = useAuth();
   const { preferences } = usePreferences();
   const unread = useUnreadMessages(user?.id, user?.orgId);
+  const quiet = user ? wantsQuiet(user) : false;
 
   /* The newest message this session has already accounted for. A ref
      rather than state: it must not cause a render, and it has to be
@@ -100,9 +102,10 @@ export function MessageNotifier() {
 
     if (newest > highWater.current) {
       highWater.current = newest;
-      if (preferences.messageSounds) playMessageChime();
+      /* Do not disturb means no chime — see `wantsQuiet`. */
+      if (preferences.messageSounds && !quiet) playMessageChime();
     }
-  }, [newest, user?.id, preferences.messageSounds]);
+  }, [newest, user?.id, preferences.messageSounds, quiet]);
 
   return null;
 }

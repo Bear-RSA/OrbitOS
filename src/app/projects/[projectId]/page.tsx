@@ -25,6 +25,7 @@ import { SystemRoadmap } from "@/components/dashboard/system-roadmap";
 import { PersonnelHub } from "@/components/dashboard/personnel-hub";
 import { cn } from "@/lib/utils/classnames";
 import { ActionButton, CardEyebrow } from "@/components/dashboard/dashboard-card";
+import { TourButton } from "@/components/tours/tour-button";
 
 export default function ProjectDashboardPage({ params }: { params: Promise<{ projectId: string }> }) {
   const router = useRouter();
@@ -105,7 +106,7 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
   return (
     <DashboardShell className="selection:bg-surface-hover selection:text-ink-strong pb-32">
       {/* Navigation Map */}
-      <div className="flex items-center justify-between mb-12 tracking-tight pt-4">
+      <div data-tour="project-back" className="flex items-center justify-between mb-12 tracking-tight pt-4">
         <button
           onClick={() => router.push("/dashboard")}
           className="group flex items-center gap-3 rounded-lg text-ink-dim transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-base"
@@ -114,15 +115,19 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
           <span className="text-[12px]">Workspace</span>
         </button>
 
-        <ActionButton
-          icon={RefreshCw}
-          label="Refresh"
-          variant="ghost"
-          collapsed
-          disabled={refreshing}
-          onClick={() => { setRefreshing(true); setRefreshKey(prev => prev + 1); loadProjectMetadata(); }}
-          className={cn(refreshing && "[&_svg]:animate-spin")}
-        />
+        <div className="flex items-center gap-2">
+          {/* This page has no app header, so the tour button sits here. */}
+          <TourButton />
+          <ActionButton
+            icon={RefreshCw}
+            label="Refresh"
+            variant="ghost"
+            collapsed
+            disabled={refreshing}
+            onClick={() => { setRefreshing(true); setRefreshKey(prev => prev + 1); loadProjectMetadata(); }}
+            className={cn(refreshing && "[&_svg]:animate-spin")}
+          />
+        </div>
       </div>
 
       {/* Project Header Layer */}
@@ -152,6 +157,7 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
             )}
          </div>
          {/* Settings Control Container */}
+         <div data-tour="project-settings" className="shrink-0">
          <ProjectSettingsMenu
            projectId={project.id}
            projectName={project.name}
@@ -161,10 +167,11 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
            isArchived={project.archived === true}
            onArchiveChange={loadProjectMetadata}
          />
+         </div>
       </div>
 
       <div key={refreshKey}>
-        <div className="animate-fade-in" style={{ animationDelay: '50ms', animationFillMode: 'both' }}>
+        <div data-tour="project-pulse" className="animate-fade-in" style={{ animationDelay: '50ms', animationFillMode: 'both' }}>
            <ProjectPulse projectId={project.id} members={members} />
         </div>
 
@@ -177,7 +184,9 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
             </div>
 
             {/* View Toggle */}
-            <ExecutionViewTabs value={viewMode} onChange={setViewMode} />
+            <div data-tour="project-views">
+              <ExecutionViewTabs value={viewMode} onChange={setViewMode} />
+            </div>
          </div>
 
          {viewMode === "calendar" && (
@@ -208,6 +217,7 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
            </div>
          )}
 
+         <div data-tour="project-tasks">
          <TasksTable
             tasks={tasks}
             selectedAssignee={selectedAssignee}
@@ -220,15 +230,18 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
                 console.log("[Telemetry] Objective synchronization triggered - scanning network for state changes");
              }}
          />
+         </div>
       </div>
 
       {/* System Modules Plane */}
-      <div className="mt-20">
+      <div data-tour="project-files" className="mt-20">
         <SystemExplorer projectId={project.id} members={members} isOwner={user!.role === 'OWNER'} uid={user!.id} />
       </div>
 
       {/* Command Center — Activity Feed Plane */}
-      <CommandCenter projectId={project.id} />
+      <div data-tour="project-activity">
+        <CommandCenter projectId={project.id} />
+      </div>
       </div>
     </DashboardShell>
   );

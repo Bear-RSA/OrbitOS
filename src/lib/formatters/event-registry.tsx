@@ -28,6 +28,7 @@ import {
   ShieldAlert,
   FileLock2,
   Captions,
+  ListChecks,
   Lock,
   MailQuestion,
   Award,
@@ -355,6 +356,20 @@ export const EVENT_REGISTRY: Record<ActivityEventType, EventDescriptor> = {
       <>
         transcribed <Target val={(m.title as string) || "a meeting"} />
         <Detail val={`${m.lines ?? 0} lines`} />
+      </>
+    ),
+  },
+
+  /* A recap is generated once per meeting; the action count is what
+     says whether it produced work for anybody. */
+  MEETING_RECAPPED: {
+    label: "RCP",
+    icon: ListChecks,
+    tone: "info",
+    describe: (m) => (
+      <>
+        recapped <Target val={(m.title as string) || "a meeting"} />
+        <Detail val={`${m.actionItems ?? 0} action items`} />
       </>
     ),
   },

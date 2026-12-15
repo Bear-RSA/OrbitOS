@@ -4,8 +4,14 @@ import { adminDb } from "@/lib/firebase/admin";
 import { getServerSession } from "@/lib/auth/session";
 import { requireCaller } from "@/lib/auth/caller";
 import {
+  addSubtask,
   addTaskNote,
   createTask,
+  deleteTaskNote,
+  editTaskNote,
+  removeSubtask,
+  renameSubtask,
+  setSubtaskDone,
   setTaskBlocked,
   setTaskStatus,
   updateTask,
@@ -28,22 +34,25 @@ import type { TaskStatus } from "@/types/task";
 /* ------------------------------------------------------------------ */
 
 /** The session's caller as a task actor, or the error to return. */
-async function sessionActor(): Promise<{ actor: TaskActor } | { error: string }> {
+async function sessionActor(): Promise<{ actor: TaskActor; isOwner: boolean } | { error: string }> {
   const caller = await requireCaller();
   if (!caller.ok) return { error: caller.error };
-  return { actor: { uid: caller.uid, orgId: caller.orgId, name: caller.name } };
+  return {
+    actor: { uid: caller.uid, orgId: caller.orgId, name: caller.name },
+    isOwner: caller.role === "OWNER",
+  };
 }
 
 /** Never lets an unexpected throw reach the client as a rejected promise. */
 async function guarded<T extends { success: boolean; error?: string }>(
   label: string,
   fallback: string,
-  run: (actor: TaskActor) => Promise<T>
+  run: (actor: TaskActor, isOwner: boolean) => Promise<T>
 ): Promise<T | { success: false; error: string }> {
   try {
     const resolved = await sessionActor();
     if ("error" in resolved) return { success: false, error: resolved.error };
-    return await run(resolved.actor);
+    return await run(resolved.actor, resolved.isOwner);
   } catch (err: any) {
     console.error(`[TaskAction] Failed to ${label}:`, err);
     return { success: false, error: err.message || fallback };
@@ -63,6 +72,69 @@ export async function addTaskNoteAction(
 ): Promise<{ success: boolean; error?: string }> {
   return guarded("add note", "Failed to add note.", (actor) =>
     addTaskNote(actor, payload.taskId, payload.content)
+  );
+}
+
+/** Changes the text of your own comment. */
+export async function editTaskNoteAction(payload: {
+  taskId: string;
+  noteId: string;
+  content: string;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("edit comment", "Could not save the comment.", (actor) =>
+    editTaskNote(actor, payload.taskId, payload.noteId, payload.content)
+  );
+}
+
+/** Deletes a comment: your own, or anyone's if you own the workspace. */
+export async function deleteTaskNoteAction(payload: {
+  taskId: string;
+  noteId: string;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("delete comment", "Could not delete the comment.", (actor, isOwner) =>
+    deleteTaskNote(actor, payload.taskId, payload.noteId, isOwner)
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Subtasks                                                           */
+/* ------------------------------------------------------------------ */
+
+export async function addSubtaskAction(payload: {
+  taskId: string;
+  title: string;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("add subtask", "Could not add the subtask.", (actor) =>
+    addSubtask(actor, payload.taskId, payload.title)
+  );
+}
+
+export async function setSubtaskDoneAction(payload: {
+  taskId: string;
+  subtaskId: string;
+  done: boolean;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("tick subtask", "Could not update the subtask.", (actor) =>
+    setSubtaskDone(actor, payload.taskId, payload.subtaskId, Boolean(payload.done))
+  );
+}
+
+export async function renameSubtaskAction(payload: {
+  taskId: string;
+  subtaskId: string;
+  title: string;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("rename subtask", "Could not rename the subtask.", (actor) =>
+    renameSubtask(actor, payload.taskId, payload.subtaskId, payload.title)
+  );
+}
+
+export async function removeSubtaskAction(payload: {
+  taskId: string;
+  subtaskId: string;
+}): Promise<{ success: boolean; error?: string }> {
+  return guarded("remove subtask", "Could not remove the subtask.", (actor) =>
+    removeSubtask(actor, payload.taskId, payload.subtaskId)
   );
 }
 
@@ -169,6 +241,8 @@ interface UpdateTaskPayload {
     assignedTo?: string[];
     milestone?: string;
     dueDate?: string | null; // ISO string — converted server-side
+    /** "daily" | "weekdays" | "weekly" | "monthly", or "none" to stop. */
+    repeat?: string | null;
   };
 }
 
@@ -195,6 +269,10 @@ interface CreateTaskPayload {
   /** @deprecated Ignored — the author's identity comes from the session. */
   createdBy?: string;
   dueDate?: string | null; // ISO string — converted server-side
+  /** "daily" | "weekdays" | "weekly" | "monthly", or "none". */
+  repeat?: string | null;
+  /** Checklist lines to start with. */
+  subtasks?: string[];
 }
 
 export async function createTaskAction(
@@ -208,6 +286,8 @@ export async function createTaskAction(
       assignedTo: payload.assignedTo,
       milestone: payload.milestone,
       dueDate: payload.dueDate,
+      repeat: payload.repeat ?? null,
+      subtasks: payload.subtasks,
     })
   );
 }

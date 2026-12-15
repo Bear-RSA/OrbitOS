@@ -12,8 +12,12 @@ import {
   canManageTownHall,
   canOpenDm,
   canPostToConversation,
+  canReadConversation,
+  conversationFacts,
+  type ConversationDocFacts,
 } from "@/lib/messages/access";
 import { attachmentPreview } from "@/lib/messages/attachment";
+import { readMentions } from "@/lib/messages/mentions";
 import {
   PREVIEW_WIDTH_PX,
   admitChatImage,
@@ -31,10 +35,19 @@ import {
   messagePreview,
   notifyMessageSchema,
   openDmSchema,
+  messageRefSchema,
+  sendFileMessageSchema,
   sendImageMessageSchema,
 } from "@/lib/validations/messages";
 import { sendMessagePush } from "@/lib/notifications/push-sender";
-import { TOWN_HALL_NAME, type ImageAttachment } from "@/types/message";
+import { TOWN_HALL_NAME, type FileAttachment, type ImageAttachment } from "@/types/message";
+import {
+  CHAT_FILE_LINK_SECONDS,
+  HARD_MAX_FILE_BYTES,
+  admitChatFile,
+  cleanFileName,
+  isChatFilePublicId,
+} from "@/lib/messages/chat-files";
 
 /* ------------------------------------------------------------------ */
 /*  Message Server Actions                                             */
@@ -69,7 +82,14 @@ export type ConversationResult =
 
 /** Same shape as the guard in `actions/calls`, with an explicit discriminant. */
 type Caller =
-  | { ok: true; uid: string; orgId: string; name: string; role: string }
+  | {
+      ok: true;
+      uid: string;
+      orgId: string;
+      name: string;
+      role: string;
+      departmentId: string | null;
+    }
   | { ok: false; error: string };
 
 async function requireCaller(): Promise<Caller> {
@@ -92,6 +112,7 @@ async function requireCaller(): Promise<Caller> {
     orgId: data.orgId as string,
     name: (data.name as string) || "Operative",
     role: (data.role as string) || "MEMBER",
+    departmentId: typeof data.departmentId === "string" ? data.departmentId : null,
   };
 }
 
@@ -401,14 +422,9 @@ export async function forwardTaskAction(input: unknown): Promise<ConversationRes
 
     /* The same decision the composer's disabled state asks, so a thread
        you cannot type in is not a thread you can forward into either. */
-    const decision = canPostToConversation({
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: caller.uid,
-      viewerOrgId: caller.orgId,
-      viewerRole: caller.role,
-    });
+    const decision = canPostToConversation(
+      conversationFacts(conversation as ConversationDocFacts, caller)
+    );
     if (!decision.allowed) return { success: false, error: decision.message };
 
     const assigneeUids = Array.isArray(task.assignedTo) ? (task.assignedTo as string[]) : [];
@@ -515,8 +531,17 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
         error: parsed.error.issues[0]?.message ?? "Invalid picture.",
       };
     }
-    const { conversationId, publicId, width, height, bytes, text, asCompany, replyToId } =
-      parsed.data;
+    const {
+      conversationId,
+      publicId,
+      width,
+      height,
+      bytes,
+      text,
+      asCompany,
+      replyToId,
+      mentions,
+    } = parsed.data;
 
     const caller = await requireCaller();
     if (!caller.ok) return { success: false, error: caller.error };
@@ -532,14 +557,7 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
     }
     const conversation = conversationSnap.data()!;
 
-    const facts = {
-      type: conversation.type,
-      conversationOrgId: (conversation.orgId as string) ?? "",
-      participantIds: (conversation.participantIds as string[]) ?? [],
-      viewerUid: caller.uid,
-      viewerOrgId: caller.orgId,
-      viewerRole: caller.role,
-    };
+    const facts = conversationFacts(conversation as ConversationDocFacts, caller);
     const decision = canPostToConversation(facts);
     if (!decision.allowed) return { success: false, error: decision.message };
 
@@ -606,6 +624,7 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
         createdAt: AdminTimestamp.now(),
         asCompany,
         replyToId,
+        ...(mentions.length ? { mentions } : {}),
         editedAt: null,
         deletedAt: null,
       });
@@ -624,19 +643,195 @@ export async function sendImageMessageAction(input: unknown): Promise<Conversati
     if (refused) return { success: false, error: refused };
     /* After the response, so the sender is not held up — and not a bare
        un-awaited promise, which Vercel freezes along with the function. */
-    after(() =>
-      pushNewMessage(
-        conversationId,
-        conversation,
-        caller,
-        text ? messagePreview(text) : attachmentPreview("image")
-      )
-    );
+    const preview = text ? messagePreview(text) : attachmentPreview("image");
+    after(async () => {
+      const named = await deliverMentions(conversationRef, conversation, caller, mentions, preview);
+      await pushNewMessage(conversationId, conversation, caller, preview, named);
+    });
 
     return { success: true, conversationId };
   } catch (err: any) {
     console.error("[MessageAction] Failed to send picture:", err);
     return { success: false, error: "Could not send that picture." };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Sending a document                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Records a document the browser has already uploaded as a message.
+ *
+ * The same shape as `sendImageMessageAction`, for the same reasons —
+ * the server builds the attachment from a `public_id` it signed, and
+ * admission runs in the transaction that records the message. Two
+ * differences: there is no url to build (see `FileAttachment`), and the
+ * size is read back from Cloudinary rather than taken from the client,
+ * because a raw upload cannot be capped at signing the way a picture's
+ * edge can, and a size the sender made up would slip past the byte
+ * ceiling.
+ */
+export async function sendFileMessageAction(input: unknown): Promise<ConversationResult> {
+  try {
+    const parsed = sendFileMessageSchema.safeParse(input);
+    if (!parsed.success) {
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid file." };
+    }
+    const { conversationId, publicId, bytes, text, asCompany, replyToId, mentions } = parsed.data;
+    const name = cleanFileName(parsed.data.name);
+
+    const caller = await requireCaller();
+    if (!caller.ok) return { success: false, error: caller.error };
+
+    if (!isChatFilePublicId(publicId, caller.orgId, conversationId, name)) {
+      return { success: false, error: "That file was not uploaded for this conversation." };
+    }
+
+    const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
+    const conversationSnap = await conversationRef.get();
+    if (!conversationSnap.exists) {
+      return { success: false, error: "That conversation no longer exists." };
+    }
+    const conversation = conversationSnap.data()!;
+
+    const facts = conversationFacts(conversation as ConversationDocFacts, caller);
+    const decision = canPostToConversation(facts);
+    if (!decision.allowed) return { success: false, error: decision.message };
+    if (asCompany) {
+      const speaking = canManageTownHall(facts);
+      if (!speaking.allowed) return { success: false, error: speaking.message };
+    }
+
+    /* The stored size, from the provider. If the lookup itself fails the
+       client's figure stands in — refusing every document while the
+       Admin API is busy would be worse than counting one on trust. */
+    let size = bytes;
+    try {
+      const stored = await cloudinary.api.resource(publicId, {
+        resource_type: "raw",
+        type: "authenticated",
+      });
+      if (typeof stored?.bytes === "number") size = stored.bytes;
+    } catch (err: unknown) {
+      const status = (err as { error?: { http_code?: number } })?.error?.http_code;
+      if (status === 404) return { success: false, error: "That file did not finish uploading." };
+      console.warn("[MessageAction] Could not read back an upload's size:", err);
+    }
+    if (size > HARD_MAX_FILE_BYTES) {
+      void cloudinary.uploader
+        .destroy(publicId, { resource_type: "raw", type: "authenticated" })
+        .catch(() => undefined);
+    }
+
+    const attachment: FileAttachment = {
+      kind: "file",
+      name,
+      size,
+      provider: "cloudinary",
+      providerId: publicId,
+    };
+
+    const maxUploads = chatImageAllowance(await resolveChatImageLimit(caller.orgId));
+    const orgRef = adminDb.collection("organizations").doc(caller.orgId);
+    const messageRef = conversationRef.collection(MESSAGES).doc();
+    const preview = text ? messagePreview(text) : attachmentPreview("file", name);
+
+    const refused = await adminDb.runTransaction(async (tx) => {
+      const orgSnap = await tx.get(orgRef);
+      const usage = readChatImageUsage(orgSnap.data());
+
+      const admission = admitChatFile({
+        name,
+        size,
+        usedUploads: usage.images,
+        maxUploads,
+        usedBytes: usage.bytes,
+      });
+      if (!admission.allowed) return admission.error ?? "That file cannot be sent.";
+
+      tx.set(messageRef, {
+        senderId: caller.uid,
+        text,
+        attachment,
+        createdAt: AdminTimestamp.now(),
+        asCompany,
+        replyToId,
+        ...(mentions.length ? { mentions } : {}),
+        editedAt: null,
+        deletedAt: null,
+      });
+      tx.update(conversationRef, {
+        lastMessageAt: AdminTimestamp.now(),
+        lastMessagePreview: preview,
+        lastMessageBy: caller.uid,
+        lastMessageAsCompany: asCompany,
+      });
+      tx.set(orgRef, { chatImageUsage: applyChatImageDelta(usage, size) }, { merge: true });
+      return null;
+    });
+
+    if (refused) return { success: false, error: refused };
+    after(async () => {
+      const named = await deliverMentions(conversationRef, conversation, caller, mentions, preview);
+      await pushNewMessage(conversationId, conversation, caller, preview, named);
+    });
+
+    return { success: true, conversationId };
+  } catch (err) {
+    console.error("[MessageAction] Failed to send file:", err);
+    return { success: false, error: "Could not send that file." };
+  }
+}
+
+/**
+ * A short-lived download link for a document in a thread.
+ *
+ * The read check is the whole access control on the file: the asset is
+ * `authenticated`, so without this signature Cloudinary serves nothing.
+ * Asked per click and never cached, so somebody moved out of a team
+ * cannot keep opening the channel's documents from an old tab.
+ */
+export async function getChatFileUrlAction(
+  input: unknown
+): Promise<{ success: true; url: string } | { success: false; error: string }> {
+  try {
+    const parsed = messageRefSchema.safeParse(input);
+    if (!parsed.success) return { success: false, error: "Invalid file." };
+    const { conversationId, messageId } = parsed.data;
+
+    const caller = await requireCaller();
+    if (!caller.ok) return { success: false, error: caller.error };
+
+    const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
+    const [conversationSnap, messageSnap] = await Promise.all([
+      conversationRef.get(),
+      conversationRef.collection(MESSAGES).doc(messageId).get(),
+    ]);
+    /* One answer for "no such file" and "not yours to open", so the
+       action cannot be used to learn which threads hold documents. */
+    const notFound = { success: false as const, error: "That file is not available." };
+    if (!conversationSnap.exists || !messageSnap.exists) return notFound;
+
+    const decision = canReadConversation(
+      conversationFacts(conversationSnap.data() as ConversationDocFacts, caller)
+    );
+    if (!decision.allowed) return notFound;
+
+    const attachment = messageSnap.data()?.attachment;
+    if (attachment?.kind !== "file" || typeof attachment.providerId !== "string") return notFound;
+    if (messageSnap.data()?.deletedAt) return notFound;
+
+    const url = cloudinary.utils.private_download_url(attachment.providerId, "", {
+      resource_type: "raw",
+      type: "authenticated",
+      attachment: true,
+      expires_at: Math.round(Date.now() / 1000) + CHAT_FILE_LINK_SECONDS,
+    });
+    return { success: true, url };
+  } catch (err) {
+    console.error("[MessageAction] Failed to mint file link:", err);
+    return { success: false, error: "Could not open that file." };
   }
 }
 
@@ -656,12 +851,19 @@ function pushNewMessage(
   conversationId: string,
   conversation: FirebaseFirestore.DocumentData,
   caller: { uid: string; name: string },
-  preview: string
+  preview: string,
+  /** People already told by a mention push, so nobody's phone buzzes twice. */
+  alreadyTold: readonly string[] = []
 ): Promise<void> {
-  if (conversation.type === "townhall") return Promise.resolve();
+  /* A channel has no participant list either, and it is left out for the
+     same reason: a team's chatter is not addressed to anyone. Naming
+     somebody is how a channel reaches a phone — see `deliverMentions`. */
+  if (conversation.type === "townhall" || conversation.type === "channel") {
+    return Promise.resolve();
+  }
 
   const toUids = ((conversation.participantIds as string[]) ?? []).filter(
-    (uid) => uid !== caller.uid
+    (uid) => uid !== caller.uid && !alreadyTold.includes(uid)
   );
   const title =
     conversation.type === "group" && conversation.name
@@ -669,6 +871,72 @@ function pushNewMessage(
       : caller.name;
 
   return sendMessagePush({ toUids, title, body: preview, conversationId });
+}
+
+/**
+ * Tells the people a message names.
+ *
+ * The list came from the sender's browser, so every uid is checked: it
+ * must be somebody else, in the workspace, and able to read this
+ * thread — a mention cannot be used to push a channel's words to a
+ * phone outside the team, or Town Hall's to another workspace. Those
+ * who pass get `mentionedAt` stamped, so their rail shows an @ until
+ * they read past it, and a push saying who named them and where.
+ *
+ * Returns who was told, so the ordinary push can leave them out.
+ */
+async function deliverMentions(
+  conversationRef: FirebaseFirestore.DocumentReference,
+  conversation: FirebaseFirestore.DocumentData,
+  caller: { uid: string; name: string },
+  rawMentions: unknown,
+  preview: string
+): Promise<string[]> {
+  try {
+    const uids = Array.from(new Set(readMentions(rawMentions))).filter((id) => id !== caller.uid);
+    if (uids.length === 0) return [];
+
+    const snaps = await adminDb.getAll(
+      ...uids.map((id) => adminDb.collection("users").doc(id))
+    );
+    const allowed = snaps
+      .filter((snap) => snap.exists)
+      .filter((snap) => {
+        const user = snap.data()!;
+        return canReadConversation(
+          conversationFacts(conversation as ConversationDocFacts, {
+            uid: snap.id,
+            orgId: (user.orgId as string) ?? "",
+            role: (user.role as string) ?? null,
+            departmentId: typeof user.departmentId === "string" ? user.departmentId : null,
+          })
+        ).allowed;
+      })
+      .map((snap) => snap.id);
+    if (allowed.length === 0) return [];
+
+    const now = AdminTimestamp.now();
+    await conversationRef.update(
+      Object.fromEntries(allowed.map((uid) => [`mentionedAt.${uid}`, now]))
+    );
+
+    const where =
+      conversation.type === "dm"
+        ? ""
+        : conversation.type === "channel"
+          ? ` in #${(conversation.name as string) || "channel"}`
+          : ` in ${(conversation.name as string) || "a group"}`;
+    await sendMessagePush({
+      toUids: allowed,
+      title: `${caller.name} mentioned you${where}`,
+      body: preview,
+      conversationId: conversationRef.id,
+    });
+    return allowed;
+  } catch (err) {
+    console.error("[MessageAction] Failed to deliver mentions:", err);
+    return [];
+  }
 }
 
 /** A message older than this is history, not news, and is never pushed. */
@@ -729,9 +997,16 @@ export async function notifyMessageAction(input: unknown): Promise<void> {
     const text = typeof message.text === "string" ? message.text : "";
     const preview = text
       ? messagePreview(text)
-      : attachmentPreview(message.attachment?.kind ?? "gif");
+      : attachmentPreview(message.attachment?.kind ?? "gif", message.attachment?.name);
 
-    await pushNewMessage(conversationId, conversation, caller, preview);
+    const named = await deliverMentions(
+      conversationRef,
+      conversation,
+      caller,
+      message.mentions,
+      preview
+    );
+    await pushNewMessage(conversationId, conversation, caller, preview, named);
   } catch (err) {
     console.error("[MessageAction] Failed to push message:", err);
   }

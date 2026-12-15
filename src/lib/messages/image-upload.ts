@@ -58,7 +58,8 @@ export async function sendImageMessage(
   file: File,
   text: string,
   asCompany = false,
-  replyToId: string | null = null
+  replyToId: string | null = null,
+  mentions: string[] = []
 ): Promise<void> {
   /* ── 1. A signature for this conversation ── */
   const signResponse = await fetch("/api/messages/sign-image", {
@@ -103,6 +104,7 @@ export async function sendImageMessage(
     text,
     asCompany,
     replyToId,
+    mentions,
   });
   if (!result.success) throw new ImageSendError(result.error);
 }

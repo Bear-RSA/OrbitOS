@@ -135,3 +135,18 @@ export function conversationUnread(
     viewerUid,
   });
 }
+
+/**
+ * Whether somebody @mentioned this reader here since they last read it.
+ * Louder than unread in the rail: a line that names you is waiting on
+ * you in a way the rest of a busy channel is not.
+ */
+export function conversationMentionsYou(
+  conversation: Pick<Conversation, "mentionedAt" | "lastReadAt">,
+  viewerUid: string
+): boolean {
+  const mentioned = conversation.mentionedAt?.[viewerUid]?.toMillis?.() ?? 0;
+  if (!mentioned) return false;
+  const read = conversation.lastReadAt?.[viewerUid]?.toMillis?.() ?? 0;
+  return mentioned > read;
+}

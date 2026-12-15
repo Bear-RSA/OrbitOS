@@ -272,8 +272,9 @@ const config: Config = {
       );
       matchUtilities(
         {
-          "blur-in": (v) => ({ "--tw-enter-blur": v }),
-          "blur-out": (v) => ({ "--tw-exit-blur": v }),
+          /* Only these pay for a filter; see `enter` in globals.css. */
+          "blur-in": (v) => ({ "--tw-enter-blur": v, animationName: "enter-blur" }),
+          "blur-out": (v) => ({ "--tw-exit-blur": v, animationName: "exit-blur" }),
         },
         { values: blur }
       );

@@ -1,5 +1,6 @@
 import { createHash } from "crypto";
 import { adminDb, adminMessaging } from "@/lib/firebase/admin";
+import { wantsQuiet } from "@/lib/members/presence";
 
 /* ------------------------------------------------------------------ */
 /*  Sending a push                                                     */
@@ -156,6 +157,32 @@ export async function sendPush(
   }
 }
 
+/**
+ * The people in `uids` who have not asked for quiet.
+ *
+ * Do not disturb is the one status that changes what OrbitOS does
+ * rather than only what it shows: whoever picked it gets no pushes, from
+ * messages or from calls, until they pick something else. Read off the
+ * stored choice, not the heartbeat — closing the laptop does not undo it.
+ * A lookup that fails sends to everyone rather than to nobody.
+ */
+async function withoutQuiet(uids: string[]): Promise<string[]> {
+  const unique = [...new Set(uids)];
+  if (unique.length === 0) return unique;
+  try {
+    const snaps = await adminDb.getAll(
+      ...unique.map((uid) => adminDb.collection("users").doc(uid))
+    );
+    const quiet = new Set(
+      snaps.filter((snap) => snap.exists && wantsQuiet(snap.data() ?? {})).map((snap) => snap.id)
+    );
+    return unique.filter((uid) => !quiet.has(uid));
+  } catch (err) {
+    console.warn("[Push] Could not read Do not disturb:", err);
+    return unique;
+  }
+}
+
 export interface CallPush {
   /** Who to ring. */
   toUid: string;
@@ -165,9 +192,10 @@ export interface CallPush {
 }
 
 /** Rings every device this person has registered. */
-export function sendCallPush(push: CallPush): Promise<void> {
+export async function sendCallPush(push: CallPush): Promise<void> {
+  const toUids = await withoutQuiet([push.toUid]);
   return sendPush(
-    [push.toUid],
+    toUids,
     {
       title: `${push.fromName} is calling`,
       body: "Open OrbitOS to answer.",
@@ -199,14 +227,42 @@ export interface MessagePush {
  * per thread, replaced by the next message rather than stacked, so a
  * burst of ten lines is one notification showing the latest.
  */
-export function sendMessagePush(push: MessagePush): Promise<void> {
+export async function sendMessagePush(push: MessagePush): Promise<void> {
+  const toUids = await withoutQuiet(push.toUids);
   return sendPush(
-    push.toUids,
+    toUids,
     {
       title: push.title,
       body: push.body,
       tag: `orbit-thread-${push.conversationId}`,
       url: `/messages?c=${encodeURIComponent(push.conversationId)}`,
+    },
+    { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
+  );
+}
+
+export interface TaskCommentPush {
+  toUids: string[];
+  title: string;
+  body: string;
+  taskId: string;
+  projectId: string;
+}
+
+/**
+ * Tells people about a comment on a task: the ones it @mentions, and the
+ * people the task is assigned to. One card per task, replaced by the
+ * next comment, like a chat thread. Do not disturb is respected.
+ */
+export async function sendTaskCommentPush(push: TaskCommentPush): Promise<void> {
+  const toUids = await withoutQuiet(push.toUids);
+  return sendPush(
+    toUids,
+    {
+      title: push.title,
+      body: push.body,
+      tag: `orbit-task-${push.taskId}`,
+      url: `/projects/${encodeURIComponent(push.projectId)}#task-${encodeURIComponent(push.taskId)}`,
     },
     { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
   );

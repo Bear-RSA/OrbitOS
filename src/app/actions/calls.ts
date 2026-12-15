@@ -261,6 +261,10 @@ export async function joinScheduledCallAction(input: unknown): Promise<Scheduled
       identity: caller.uid,
       displayName: caller.name,
       isMember: true,
+      lobby: true,
+      /* Chat is OrbitOS's, saved to the meeting's thread in Messages;
+         guests reach it with a ticket. See `actions/call-chat`. */
+      providerChat: false,
       minutes: scheduledCallMinutes(
         (found.data.endAt as FirebaseFirestore.Timestamp).toMillis(),
         now
@@ -323,6 +327,12 @@ export async function walkInToScheduledCallAction(
       identity: `w_${randomBytes(8).toString("hex")}`,
       displayName: fullName,
       isMember: false,
+      /* A link alone gets you to the door. Somebody in the meeting opens
+         it, from Daily's own lobby — see `CreateRoomOptions.lobby`. */
+      lobby: true,
+      mustKnock: true,
+      providerChat: false,
+      guestChat: true,
       minutes: scheduledCallMinutes(
         (found.data.endAt as FirebaseFirestore.Timestamp).toMillis(),
         now
@@ -370,6 +380,7 @@ export async function startCallAction(input: unknown): Promise<CallActionResult>
     }
     const target = targetSnap.data()!;
 
+
     const [limits, activeSnap] = await Promise.all([
       resolveCallLimits(caller.orgId),
       /* Equality-only, so no composite index. Counts the workspace's live
@@ -406,6 +417,8 @@ export async function startCallAction(input: unknown): Promise<CallActionResult>
       name: roomId,
       expiresAt: capRoomExpiry(new Date(Date.now() + DIRECT_CALL_MINUTES * 60_000)),
       maxParticipants: directCallSeats(limits.maxParticipants),
+      /* Members only, so the chat is ours: saved to Messages. */
+      providerChat: false,
     });
 
     const now = AdminTimestamp.now();
@@ -650,6 +663,7 @@ export async function answerCallAction(callId: string): Promise<AnswerResult> {
         identity: caller.uid,
         displayName: caller.name,
         isMember: true,
+        providerChat: false,
         minutes: DIRECT_CALL_MINUTES,
       });
 
@@ -672,6 +686,7 @@ export async function answerCallAction(callId: string): Promise<AnswerResult> {
       identity: caller.uid,
       displayName: caller.name,
       isMember: true,
+      providerChat: false,
       minutes: DIRECT_CALL_MINUTES,
     });
 
@@ -786,6 +801,7 @@ export async function addToCallAction(input: unknown): Promise<CallActionResult>
     }
     const target = targetSnap.data()!;
 
+
     const now = Date.now();
     const pending = ringingSnap.docs
       .filter(
@@ -884,6 +900,7 @@ export async function getDirectCallGrantAction(callId: string): Promise<GrantRes
       identity: caller.uid,
       displayName: caller.name,
       isMember: true,
+      providerChat: false,
       minutes: DIRECT_CALL_MINUTES,
     });
 
@@ -1162,6 +1179,7 @@ export async function startGroupCallAction(input: unknown): Promise<GrantResult>
       identity: caller.uid,
       displayName: caller.name,
       isMember: true,
+      providerChat: false,
       minutes: GROUP_CALL_MINUTES,
       maxParticipants: seats,
     });

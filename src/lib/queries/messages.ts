@@ -1,5 +1,9 @@
 import {
+  Timestamp as FirestoreTimestamp,
+  arrayRemove,
+  arrayUnion,
   collection,
+  deleteDoc,
   doc,
   getDocs,
   limit as limitTo,
@@ -7,6 +11,7 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   startAfter,
   updateDoc,
   where,
@@ -18,6 +23,8 @@ import { db } from "@/lib/firebase/client";
 import type { Conversation, Message, MessageAttachment } from "@/types/message";
 import { messagePreview, messageTextSchema } from "@/lib/validations/messages";
 import { attachmentPreview, hasContent, isValidAttachment } from "@/lib/messages/attachment";
+import { MAX_MENTIONS } from "@/lib/messages/mentions";
+import type { Reaction } from "@/lib/messages/reactions";
 
 /* ------------------------------------------------------------------ */
 /*  Message subscriptions and writes                                   */
@@ -120,6 +127,52 @@ export function subscribeToConversations(
       callback(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }) as Conversation)),
     (err) => {
       console.error("[Conversations Subscription Error]:", err);
+      callback([]);
+    }
+  );
+}
+
+/**
+ * How many channels the Teams tab holds open. A team holds at most
+ * `MAX_CHANNELS_PER_TEAM` live ones; this bounds an Owner watching every
+ * team at once, archived channels included.
+ */
+export const CHANNEL_PAGE_SIZE = 300;
+
+/**
+ * The team channels this person can see, live.
+ *
+ * A separate query from the rail's, because a channel has no
+ * `participantIds` to match on — its membership is the department. The
+ * shape of the query is what the read rule is proven against, so it
+ * has to say what the rule says:
+ *
+ * - Someone filed in a team asks for `departmentId == theirs`, which is
+ *   the operand `inChannelTeam` checks.
+ * - An Owner or Executive asks for every channel in the org, which
+ *   `isOverseer` proves without looking at the department at all.
+ *
+ * Equality filters only, and the order is decided on the client, so no
+ * composite index is needed.
+ */
+export function subscribeToChannels(
+  orgId: string,
+  scope: { all: true } | { departmentId: string },
+  callback: (channels: Conversation[]) => void
+) {
+  const filters = [
+    where("orgId", "==", orgId),
+    where("type", "==", "channel"),
+    ...("departmentId" in scope ? [where("departmentId", "==", scope.departmentId)] : []),
+  ];
+  const q = query(collection(db, CONVERSATIONS_COLLECTION), ...filters, limitTo(CHANNEL_PAGE_SIZE));
+
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      callback(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }) as Conversation)),
+    (err) => {
+      console.error("[Channels Subscription Error]:", err);
       callback([]);
     }
   );
@@ -281,7 +334,9 @@ export function queueMessage(
   /** Town Hall only: post under the company's name. The rules hold it there. */
   asCompany = false,
   /** The message in this thread being answered, if any. */
-  replyToId: string | null = null
+  replyToId: string | null = null,
+  /** Who the text names with an @mention, already checked against it. */
+  mentions: string[] = []
 ): { messageId: string; committed: Promise<void> } {
   const text = rawText.trim();
 
@@ -312,6 +367,8 @@ export function queueMessage(
     /* Only on a reply. An ordinary line carries no such key, so it still
        passes a ruleset deployed before replies existed. */
     ...(replyToId ? { replyToId } : {}),
+    /* Same reasoning: only when somebody is named. */
+    ...(mentions.length ? { mentions: mentions.slice(0, MAX_MENTIONS) } : {}),
     editedAt: null,
     deletedAt: null,
   });
@@ -382,4 +439,80 @@ export async function markConversationRead(
   await updateDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId), {
     [`lastReadAt.${uid}`]: serverTimestamp(),
   });
+}
+
+/**
+ * Adds or takes back one of this person's reactions.
+ *
+ * A dotted path into `reactions`, so it touches this person's key and
+ * nobody else's — exactly what the rule allows. `arrayUnion` and
+ * `arrayRemove` rather than writing the list back, so two quick taps on
+ * different emoji from two tabs cannot overwrite each other.
+ */
+export async function setReaction(
+  conversationId: string,
+  messageId: string,
+  uid: string,
+  emoji: Reaction,
+  on: boolean
+): Promise<void> {
+  await updateDoc(doc(messagesRef(conversationId), messageId), {
+    [`reactions.${uid}`]: on ? arrayUnion(emoji) : arrayRemove(emoji),
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typing                                                             */
+/* ------------------------------------------------------------------ */
+
+const TYPING_SUBCOLLECTION = "typing";
+
+/** Says "I am typing here" — one write, throttled by the caller. */
+export async function announceTyping(conversationId: string, uid: string): Promise<void> {
+  await setDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION, uid), {
+    at: serverTimestamp(),
+  });
+}
+
+/** Stops showing as typing: on send, on an emptied box, on leaving. */
+export async function stopTyping(conversationId: string, uid: string): Promise<void> {
+  await deleteDoc(doc(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION, uid));
+}
+
+/**
+ * Who has pulsed in this thread since a moment before it opened, live,
+ * as uid → the pulse's server millis.
+ *
+ * Bounded by time rather than by count: everyone who typed here last
+ * month has a document, and none of them is news. Anyone who pulses
+ * after `since` is in the results from then on, which is exactly who
+ * the thread needs to hear about.
+ */
+export function subscribeToTyping(
+  conversationId: string,
+  since: Date,
+  callback: (pulses: Record<string, number>) => void
+) {
+  const q = query(
+    collection(db, CONVERSATIONS_COLLECTION, conversationId, TYPING_SUBCOLLECTION),
+    where("at", ">", FirestoreTimestamp.fromDate(since))
+  );
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      callback(
+        Object.fromEntries(
+          snapshot.docs
+            .filter((d) => !d.metadata.hasPendingWrites)
+            .map((d) => [
+              d.id,
+              (d.data({ serverTimestamps: "estimate" }).at as FirestoreTimestamp | null)?.toMillis?.() ?? 0,
+            ])
+        )
+      ),
+    (err) => {
+      console.error("[Typing Subscription Error]:", err);
+      callback({});
+    }
+  );
 }

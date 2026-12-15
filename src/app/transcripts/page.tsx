@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Download, Search, Vault, X } from "lucide-react";
+import { Download, ListChecks, Search, Vault, X } from "lucide-react";
+import { RecapDialog } from "@/components/calls/recap-dialog";
+import { RecordingsSection } from "@/components/calls/recordings-section";
 
 import {
   listTranscriptsAction,
@@ -66,6 +68,7 @@ function Highlighted({ snippet }: { snippet: Snippet }) {
 function Reader({ roomId, onClose }: { roomId: string; onClose: () => void }) {
   const { transcript, error, filed, download, file, presetFile } = useTranscript(roomId);
   const [filing, setFiling] = useState(false);
+  const [recapOpen, setRecapOpen] = useState(false);
 
   return (
     <section className={cn(SECTION, "mb-6")} aria-label="Open transcript">
@@ -84,6 +87,17 @@ function Reader({ roomId, onClose }: { roomId: string; onClose: () => void }) {
         <div className="flex shrink-0 items-center gap-1">
           {transcript && (
             <>
+              {transcript.lineCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRecapOpen(true)}
+                  aria-label="Recap and action items"
+                  title="Recap and action items"
+                  className="rounded-lg p-2 text-ink-dim transition-colors hover:bg-surface-control hover:text-ink"
+                >
+                  <ListChecks className="h-4 w-4" aria-hidden />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={download}
@@ -128,6 +142,10 @@ function Reader({ roomId, onClose }: { roomId: string; onClose: () => void }) {
 
       {presetFile && (
         <VaultDocumentDialog open={filing} onOpenChange={setFiling} presetFile={presetFile} onSubmit={file} />
+      )}
+
+      {transcript && (
+        <RecapDialog roomId={roomId} title={transcript.title} open={recapOpen} onOpenChange={setRecapOpen} />
       )}
     </section>
   );
@@ -213,7 +231,7 @@ export default function TranscriptsPage() {
       <AppHeader user={user} />
 
       <ScrollReveal>
-        <div className="mb-10">
+        <div data-tour="transcripts-header" className="mb-10">
           <h1 className="mb-4 text-5xl font-light tracking-tighter text-ink">Transcripts</h1>
           <p className="max-w-xl text-[13px] leading-relaxed text-ink-dim">
             Every transcribed call you were in. Only the people who were asked to agree can see a transcript.
@@ -269,7 +287,7 @@ export default function TranscriptsPage() {
         {openId && <Reader key={openId} roomId={openId} onClose={() => setOpenId(null)} />}
       </div>
 
-      <div className="flex flex-col gap-6 pb-24">
+      <div data-tour="transcripts-list" className="flex flex-col gap-6 pb-24">
         {results ? (
           <section className={SECTION}>
             <h2 className="mb-3 text-[15px] font-light tracking-tight text-ink">
@@ -331,6 +349,8 @@ export default function TranscriptsPage() {
             )}
           </section>
         )}
+
+        <RecordingsSection className={SECTION} />
       </div>
     </DashboardShell>
   );

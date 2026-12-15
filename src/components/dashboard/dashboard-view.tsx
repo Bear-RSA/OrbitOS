@@ -131,6 +131,7 @@ export function DashboardView({
     <div className="flex flex-col gap-6 sm:gap-8">
       {/* Operational Timeline Layer */}
       <ScrollReveal>
+        <div data-tour="coming-up">
         <UrgencyBucketsCard
           buckets={showingMine ? data.myUrgencyBuckets : data.urgencyBuckets}
           projects={showingMine ? data.myProjects : data.projects}
@@ -161,13 +162,14 @@ export function DashboardView({
             </div>
           }
         />
+        </div>
       </ScrollReveal>
 
       {/* Workspace numbers — the whole org's percentages, always in view.
           They used to sit folded inside the Overview, so the dashboard
           opened with no sense of how the workspace as a whole was doing. */}
       <ScrollReveal delay={40}>
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+        <div data-tour="workspace-numbers" className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
           <SystemHealthCard tasks={tasks} hasProject={hasProject} />
           <WorkspaceAttentionCard metrics={data.metrics} hasProject={hasProject} />
         </div>
@@ -179,7 +181,7 @@ export function DashboardView({
           of those were empty and the third read "0 online", so the row
           meant to say what needs attention mostly said nothing. */}
       <ScrollReveal delay={60}>
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div data-tour="right-now" className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
           <NeedsYouCard
             uid={userId}
             orgId={orgId}
@@ -202,7 +204,7 @@ export function DashboardView({
           Empty, they fold into one line, so a quiet day costs a sentence
           rather than two panels of empty state. Activity fills the row. */}
       <ScrollReveal delay={80}>
-        <div className="flex flex-col gap-4">
+        <div data-tour="activity" className="flex flex-col gap-4">
           {(!hasBlocked || !hasToday) && (
             <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-[13px] text-ink-dim">
               {!hasBlocked && (
@@ -248,7 +250,7 @@ export function DashboardView({
 
       {/* Overview — the numbers. Useful for a weekly look, not for
           deciding what to do next, so it sits behind one disclosure. */}
-      <section aria-labelledby="dashboard-overview-heading" className="pt-2">
+      <section aria-labelledby="dashboard-overview-heading" data-tour="overview" className="pt-2">
         <button
           type="button"
           onClick={toggleOverview}

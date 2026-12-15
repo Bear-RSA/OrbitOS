@@ -1,6 +1,7 @@
 import { participantName } from "./display-name";
 import { getCallProvider, assertServerOnly } from "./provider";
 import { capParticipants, capRoomExpiry, capTokenSeconds } from "./ceiling";
+import { signChatTicket } from "./chat-ticket";
 import type { CallGrant } from "@/types/call";
 
 /* ------------------------------------------------------------------ */
@@ -36,6 +37,14 @@ export interface GrantRequest {
    * would turn the third person away from a call they belong in.
    */
   maxParticipants?: number;
+  /** See `CreateRoomOptions.providerChat`. */
+  providerChat?: boolean;
+  /** See `CreateRoomOptions.lobby`. */
+  lobby?: boolean;
+  /** See `MintTokenOptions.mustKnock`. Never for a member. */
+  mustKnock?: boolean;
+  /** Issue a guest a pass to the meeting's saved chat — see `chat-ticket`. */
+  guestChat?: boolean;
 }
 
 /**
@@ -61,6 +70,8 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
       name: request.roomId,
       expiresAt: capRoomExpiry(new Date(Date.now() + request.minutes * 60_000)),
       maxParticipants: capParticipants(request.maxParticipants ?? 2),
+      providerChat: request.providerChat,
+      lobby: request.lobby,
     }),
     provider.mintAccessToken({
       room: request.roomId,
@@ -73,16 +84,22 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
          check and a second Join button is only delay. A guest keeps it —
          it is where they see the name they typed before others do. */
       skipPrejoin: request.isMember,
+      mustKnock: request.mustKnock === true && !request.isMember,
     }),
   ]);
 
+  const expiresAt = Date.now() + ttlSeconds * 1000;
+
   return {
+    ...(request.guestChat && !request.isMember
+      ? { chatTicket: signChatTicket({ roomId: request.roomId, identity: request.identity, name: displayName, exp: expiresAt }) }
+      : {}),
     provider: provider.id,
     roomId: request.roomId,
     roomUrl: room.roomUrl,
     token,
     displayName,
-    expiresAt: Date.now() + ttlSeconds * 1000,
+    expiresAt,
     roomClosesAt: room.expiresAt?.getTime() ?? null,
   };
 }

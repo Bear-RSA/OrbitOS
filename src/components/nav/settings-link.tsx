@@ -22,6 +22,7 @@ export function SettingsLink({ className }: { className?: string }) {
     <Link
       href="/settings"
       aria-label="Settings"
+      data-tour="settings"
       title="Settings"
       aria-current={active ? "page" : undefined}
       className={cn(

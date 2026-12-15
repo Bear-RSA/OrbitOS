@@ -1,3 +1,5 @@
+import type { ConversationType } from "@/types/message";
+
 /* ------------------------------------------------------------------ */
 /*  Delivered and Read                                                 */
 /*                                                                     */
@@ -23,7 +25,7 @@ export interface Receipt {
 }
 
 export function receiptFor(params: {
-  type: "dm" | "group" | "townhall";
+  type: ConversationType;
   senderId: string;
   /** Null while the server timestamp is still on its way. */
   sentAtMs: number | null;
@@ -34,7 +36,10 @@ export function receiptFor(params: {
   lastDeliveredAt: Readonly<Record<string, number | null | undefined>>;
 }): Receipt | null {
   const { type, senderId, sentAtMs, participantIds, lastReadAt, lastDeliveredAt } = params;
-  if (type === "townhall") return null;
+  /* A notice board and a team channel are read by whoever is in the
+     workspace or the team at the time, which is not a list a receipt
+     can count against. */
+  if (type === "townhall" || type === "channel") return null;
   if (sentAtMs === null) return { state: "sending", label: "Sending…" };
 
   const others = participantIds.filter((uid) => uid !== senderId);

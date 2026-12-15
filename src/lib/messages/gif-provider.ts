@@ -1,4 +1,4 @@
-import type { MessageAttachment } from "@/types/message";
+import type { GiphyAttachment } from "@/types/message";
 
 /* ------------------------------------------------------------------ */
 /*  GIF provider seam — GIPHY                                          */
@@ -81,7 +81,7 @@ function pick(
   return null;
 }
 
-function toAttachment(result: GiphyResult, kind: MediaKind): MessageAttachment | null {
+function toAttachment(result: GiphyResult, kind: MediaKind): GiphyAttachment | null {
   /* `downsized` before `original`: a reaction does not need a 5MB
      master, and every participant pays to load whichever is stored. */
   const main = pick(result.images, ["downsized", "fixed_width", "original"]);
@@ -116,14 +116,14 @@ interface SearchOptions {
 /**
  * Searches GIPHY, or returns what is trending when the query is empty.
  *
- * Results are shaped into `MessageAttachment` here so nothing outside
+ * Results are shaped into `GiphyAttachment` here so nothing outside
  * this file handles a provider's response format — and so everything
  * the client is offered is already the shape it would store.
  */
 export async function searchMedia({
   query,
   kind,
-}: SearchOptions): Promise<MessageAttachment[]> {
+}: SearchOptions): Promise<GiphyAttachment[]> {
   const key = process.env.GIPHY_API_KEY;
   if (!key) throw new GifProviderUnconfigured();
 
@@ -155,5 +155,5 @@ export async function searchMedia({
 
   return (body.data ?? [])
     .map((result) => toAttachment(result, kind))
-    .filter((a): a is MessageAttachment => a !== null);
+    .filter((a): a is GiphyAttachment => a !== null);
 }

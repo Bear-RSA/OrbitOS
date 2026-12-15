@@ -41,6 +41,10 @@ interface TeamLoadCardProps {
 const PRESENCE_LABEL: Record<Presence, string> = {
   available: "Available",
   focused: "Heads down",
+  busy: "Busy",
+  dnd: "Do not disturb",
+  away: "Away",
+  "in-call": "In a call",
   offline: "Offline",
 };
 
@@ -66,6 +70,7 @@ export function TeamLoadCard({ members, tasks, events, viewerId, clock24h, max =
           operationalStatus: member.operationalStatus,
           manualOverride: member.manualOverride,
           lastActivityMs: member.lastActivity?.toMillis() ?? null,
+          inCallMs: member.inCallAt?.toMillis?.() ?? null,
         }),
         meeting: inMeeting[member.id],
       }))

@@ -202,3 +202,106 @@ export function cardWires(
     .filter(([child, parent]) => cardIds.has(child) && cardIds.has(parent))
     .map(([to, from]) => ({ from, to }));
 }
+
+/* ------------------------------------------------------------------ */
+/*  A tidy tree, for a chart nobody has arranged                       */
+/* ------------------------------------------------------------------ */
+
+const TREE_GAP_X = 28;
+const TREE_GAP_Y = 56;
+
+/**
+ * Positions for a chart drawn as a tree: every card centred over the
+ * cards wired beneath it, siblings side by side, rows stacked by depth
+ * so no wire crosses another.
+ *
+ * Only for a chart with no saved positions. The row-by-rank start the
+ * canvas uses is a fine place to begin dragging from, but read as a
+ * finished chart it puts managers below their own departments and
+ * crosses every wire. Once Internal Management has arranged the canvas,
+ * their arrangement is the chart and this is never used.
+ *
+ * Rows are as tall as their tallest card, so heights are passed in —
+ * the Teams mirror measures its cards and lays out again once it knows.
+ */
+export function treePositions(
+  cards: readonly { id: string; width: number; kind: string; name: string }[],
+  parents: Readonly<Record<string, string>>,
+  heightOf: (id: string) => number
+): Record<string, ChartPosition> {
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  const order = (a: string, b: string) => {
+    const ca = byId.get(a)!;
+    const cb = byId.get(b)!;
+    /* People before departments under the same boss, then by name. */
+    const da = ca.kind === "DEPARTMENT" ? 1 : 0;
+    const db = cb.kind === "DEPARTMENT" ? 1 : 0;
+    return da - db || ca.name.localeCompare(cb.name);
+  };
+
+  const children = new Map<string, string[]>();
+  for (const card of cards) {
+    const parent = parents[card.id];
+    if (parent && byId.has(parent) && parent !== card.id) {
+      children.set(parent, [...(children.get(parent) ?? []), card.id]);
+    }
+  }
+  for (const list of children.values()) list.sort(order);
+  const roots = cards
+    .filter((c) => !(parents[c.id] && byId.has(parents[c.id])))
+    .map((c) => c.id)
+    .sort(order);
+
+  /* Depth and subtree width, guarded against a cycle in the wiring. */
+  const depth = new Map<string, number>();
+  const span = new Map<string, number>();
+  const measure = (id: string, d: number, seen: Set<string>): number => {
+    if (seen.has(id)) return 0;
+    seen.add(id);
+    depth.set(id, d);
+    const kids = (children.get(id) ?? []).filter((k) => !seen.has(k));
+    children.set(id, kids);
+    const kidsWidth = kids.reduce(
+      (sum, k, i) => sum + measure(k, d + 1, seen) + (i > 0 ? TREE_GAP_X : 0),
+      0
+    );
+    const width = Math.max(byId.get(id)!.width, kidsWidth);
+    span.set(id, width);
+    return width;
+  };
+  const seen = new Set<string>();
+  for (const root of roots) measure(root, 0, seen);
+  /* Anything only reachable through a cycle becomes a root of its own. */
+  for (const card of cards) if (!seen.has(card.id)) { roots.push(card.id); measure(card.id, 0, seen); }
+
+  const rowTop: number[] = [];
+  const maxDepth = Math.max(0, ...depth.values());
+  for (let d = 0, top = 0; d <= maxDepth; d++) {
+    rowTop[d] = top;
+    const tallest = Math.max(
+      0,
+      ...cards.filter((c) => depth.get(c.id) === d).map((c) => heightOf(c.id))
+    );
+    top += tallest + TREE_GAP_Y;
+  }
+
+  const positions: Record<string, ChartPosition> = {};
+  const place = (id: string, left: number) => {
+    const card = byId.get(id)!;
+    const width = span.get(id)!;
+    positions[id] = { x: left + (width - card.width) / 2, y: rowTop[depth.get(id)!] };
+    const kids = children.get(id) ?? [];
+    const kidsWidth = kids.reduce((sum, k, i) => sum + span.get(k)! + (i > 0 ? TREE_GAP_X : 0), 0);
+    let x = left + (width - kidsWidth) / 2;
+    for (const kid of kids) {
+      place(kid, x);
+      x += span.get(kid)! + TREE_GAP_X;
+    }
+  };
+  let left = 0;
+  for (const root of roots) {
+    place(root, left);
+    left += span.get(root)! + TREE_GAP_X * 2;
+  }
+  return positions;
+}

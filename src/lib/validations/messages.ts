@@ -129,6 +129,20 @@ export const sendImageMessageSchema = z.object({
   asCompany: z.boolean().optional().default(false),
   /** The message this picture answers, if any. */
   replyToId: messageIdSchema.nullable().optional().default(null),
+  /** Who the caption names. Checked against the thread before any push. */
+  mentions: z.array(z.string().min(1).max(128)).max(20).optional().default([]),
+});
+
+/** What the browser reports back after uploading a document. Shape only. */
+export const sendFileMessageSchema = z.object({
+  conversationId: conversationIdSchema,
+  publicId: z.string().trim().min(1).max(300),
+  name: z.string().trim().min(1).max(300),
+  bytes: z.number().int().min(1),
+  text: z.string().trim().max(MAX_MESSAGE_LENGTH, "That message is too long.").optional().default(""),
+  asCompany: z.boolean().optional().default(false),
+  replyToId: messageIdSchema.nullable().optional().default(null),
+  mentions: z.array(z.string().min(1).max(128)).max(20).optional().default([]),
 });
 
 export type OpenDmInput = z.infer<typeof openDmSchema>;
@@ -178,3 +192,57 @@ export const townHallProfileSchema = z.object({
      with the asset the server just signed. */
   photoPublicId: z.string().trim().min(1).max(300).nullable().optional(),
 });
+
+/* ------------------------------------------------------------------ */
+/*  Channels                                                           */
+/* ------------------------------------------------------------------ */
+
+export const MAX_CHANNEL_NAME_LENGTH = 50;
+export const MAX_CHANNEL_DESCRIPTION_LENGTH = 200;
+
+/**
+ * Live channels in one team. Not a tier limit — it bounds the team's
+ * list in the rail, which every member of the team holds open.
+ */
+export const MAX_CHANNELS_PER_TEAM = 30;
+
+const channelName = z
+  .string()
+  .trim()
+  .min(1, "Give the channel a name.")
+  .max(MAX_CHANNEL_NAME_LENGTH, "That name is too long.");
+
+const channelDescription = z
+  .string()
+  .trim()
+  .max(MAX_CHANNEL_DESCRIPTION_LENGTH, "That description is too long.");
+
+/** A department id: a Firestore auto id, or anything safe as a path segment. */
+const departmentIdSchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{1,128}$/, "Not a valid team.");
+
+export const createChannelSchema = z.object({
+  departmentId: departmentIdSchema,
+  name: channelName,
+  description: channelDescription.optional().default(""),
+});
+
+export const updateChannelSchema = z.object({
+  conversationId: conversationIdSchema,
+  name: channelName,
+  description: channelDescription.optional().default(""),
+});
+
+export const archiveChannelSchema = z.object({
+  conversationId: conversationIdSchema,
+  archived: z.boolean(),
+});
+
+/** Two channels in one team are told apart by name, ignoring case and spacing. */
+export function channelNameKey(name: string): string {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+export type CreateChannelInput = z.infer<typeof createChannelSchema>;
+export type UpdateChannelInput = z.infer<typeof updateChannelSchema>;

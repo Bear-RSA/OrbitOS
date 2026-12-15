@@ -26,14 +26,22 @@ import { db } from "@/lib/firebase/client";
 /** Must stay under `PRESENCE_STALE_AFTER_MS` so one missed pulse is not offline. */
 const PULSE_MS = 2 * 60_000;
 
-export function useHeartbeat(uid: string | undefined) {
+export function useHeartbeat(
+  uid: string | undefined,
+  /**
+   * Keep pulsing while the tab is hidden. True during a call: somebody
+   * talking with the call minimized behind another window is plainly
+   * there, and going offline mid-call would contradict "In a call".
+   */
+  keepAlive = false
+) {
   useEffect(() => {
     if (!uid) return;
 
     let lastPulse = 0;
 
     const pulse = async () => {
-      if (document.visibilityState !== "visible") return;
+      if (!keepAlive && document.visibilityState !== "visible") return;
       lastPulse = Date.now();
       try {
         await updateDoc(doc(db, "users", uid), { lastActivity: serverTimestamp() });
@@ -57,5 +65,5 @@ export function useHeartbeat(uid: string | undefined) {
       clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [uid]);
+  }, [uid, keepAlive]);
 }

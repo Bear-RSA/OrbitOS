@@ -158,7 +158,7 @@ export function WorkspaceProjects({
   if (displayProjects.length === 0 && archived.length === 0) return <>{emptyState}</>;
 
   return (
-    <div className="w-full">
+    <div data-tour="projects-list" className="w-full">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="mb-3 text-2xl font-light tracking-tight text-ink sm:text-3xl">{title}</h2>

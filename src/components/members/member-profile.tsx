@@ -18,7 +18,12 @@ import { getTasksByOrg } from "@/lib/queries/tasks";
 import { findDirectThread } from "@/lib/queries/messages";
 import { getEventsInRange } from "@/lib/queries/events";
 import { sharedEngagements, workloadFor } from "@/lib/members/profile";
-import { presenceTone, resolvePresence } from "@/lib/members/presence";
+import {
+  presenceLabel,
+  presenceTone,
+  resolvePresence,
+  statusMessageOf,
+} from "@/lib/members/presence";
 import { engagementPresenceByMember } from "@/lib/calendar/presence";
 import { cn } from "@/lib/utils/classnames";
 import type { Member } from "@/types/member";
@@ -238,9 +243,13 @@ export function MemberProfile({
     operationalStatus: member.operationalStatus,
     manualOverride: member.manualOverride,
     lastActivityMs: member.lastActivity?.toMillis?.() ?? null,
+    inCallMs: member.inCallAt?.toMillis?.() ?? null,
   });
 
-  const status = presence ? presence.label : heartbeat;
+  const status = presence ? presence.label : presenceLabel(heartbeat);
+  /* What they wrote about where they are. Shown whatever the dot says:
+     "On leave until the 14th" matters most when they look offline. */
+  const note = statusMessageOf(member);
   const statusTone = presence ? "bg-orbit-amber" : presenceTone(heartbeat);
 
   const descriptor =
@@ -321,8 +330,14 @@ export function MemberProfile({
                 </p>
                 <p className="mt-2 flex items-center gap-2 text-[11px] text-ink-muted">
                   <span className={cn("h-1.5 w-1.5 rounded-full", statusTone)} />
-                  <span className="capitalize">{status}</span>
+                  <span className="first-letter:uppercase">{status}</span>
+                  {note?.outOfOffice && <span className="text-orbit-violet">· Out of office</span>}
                 </p>
+                {note?.text && (
+                  <p className="mt-1.5 break-words rounded-lg bg-surface-control/70 px-2.5 py-1.5 text-[12px] leading-snug text-ink-muted ring-1 ring-inset ring-line/[0.06]">
+                    {note.text}
+                  </p>
+                )}
               </div>
             </div>
           </div>

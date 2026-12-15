@@ -12,6 +12,7 @@ import { MessageNotifier } from "@/components/messages/message-notifier";
 import { PresenceHeartbeat } from "@/components/presence-heartbeat";
 import { OrbitBackdrop } from "@/components/marketing/orbit-backdrop";
 import { SiteCredit } from "@/components/site-credit";
+import { TourProvider } from "@/components/tours/tour-provider";
 
 // Self-hosted at build time by next/font — no render-blocking @import, no FOUT,
 // and a size-adjusted fallback so there is no layout shift while they load.
@@ -112,17 +113,21 @@ export default function RootLayout({
                 session is held here and the host renders it, and every
                 screen underneath can come and go around a live call. */}
             <CallProvider>
-              {children}
+              {/* First-visit walkthroughs, one per page; replayed from the
+                  help button in the header. */}
+              <TourProvider>{children}</TourProvider>
               <SiteCredit />
               <CallHost />
+              {/* Renders nothing; tells teammates you are here, and when
+                  you are in a call — which is why it sits inside the
+                  call provider. */}
+              <PresenceHeartbeat />
             </CallProvider>
             {/* Renders nothing; chimes when a colleague writes to you.
                 Mounted here for the same reason the phone is — a
                 notification that only reaches the page you are already
                 looking at has not notified anyone. */}
             <MessageNotifier />
-            {/* Renders nothing; tells teammates you are here, on every page. */}
-            <PresenceHeartbeat />
           </AuthProvider>
         </InteractionProvider>
       </body>

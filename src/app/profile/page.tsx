@@ -352,6 +352,7 @@ export default function ProfilePage() {
               onClick={handleSave}
               disabled={isSaving || !hasChanges || !name.trim()}
               aria-label={isSaving ? "Saving" : saveSuccess ? "Saved" : "Save profile changes"}
+              data-tour="profile-save"
               title={isSaving ? "Saving" : saveSuccess ? "Saved" : "Save"}
               className={cn(
                 "inline-flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-on-ink",
@@ -376,7 +377,7 @@ export default function ProfilePage() {
         }
       />
 
-      <div className="flex flex-col gap-6 sm:gap-8">
+      <div data-tour="profile-body" className="flex flex-col gap-6 sm:gap-8">
         {/* ══ Identity ═══════════════════════════════════════════════════ */}
         <ScrollReveal>
           <DashboardCard

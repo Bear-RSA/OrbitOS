@@ -6,6 +6,7 @@ export const createTaskSchema = z.object({
   assignedTo: z.array(z.string()).default([]),
   milestone: z.string().nullable().optional(),
   dueDate: z.string().nullable().optional(),
+  repeat: z.enum(["none", "daily", "weekdays", "weekly", "monthly"]).optional().default("none"),
 });
 
 export const updateTaskStatusSchema = z.object({
