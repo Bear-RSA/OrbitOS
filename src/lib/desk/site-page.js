@@ -9,6 +9,11 @@
 // content visible with scripting off, transform/opacity motion only, and a
 // reduced-motion fallback.
 
+// OrbitOS's Cloudinary account, desk media only (see app/api/desk/media/route.ts).
+const CLD_NAME = String(process.env.CLOUDINARY_CLOUD_NAME || '').replace(/[^\w-]/g, '');
+const CLD = CLD_NAME
+  ? new RegExp(`^https://res\\.cloudinary\\.com/${CLD_NAME}/(image|video)/upload/(v\\d+/)?orbitos/desk/[\\w-]+/sites/`)
+  : /^$(?!)/;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = (v, d) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : d);
 const digits = s => String(s || '').replace(/[^\d+]/g, '');
@@ -101,7 +106,10 @@ export function page(l) {
   const formAct = acts.find(a => a.href === '#contact');
   const showForm = !!formAct;
   const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name, telephone: phone || undefined, email: email || undefined, address: addr || undefined, openingHours: hours || undefined, sameAs: social.length ? social.map(s => s.href) : undefined };
-  const mOk = u => /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u || '');
+  // Hero media is shown only from our own storage: OrbitOS's Cloudinary desk
+  // folder (where the desk copies picks now), or the old desk's Vercel Blob
+  // store (picks made before the move, which still live there).
+  const mOk = u => /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//.test(u || '') || CLD.test(u || '');
   const m = g.media && mOk(g.media.url) ? g.media : null;
   const poster = m && mOk(m.poster) ? m.poster : '';
   const R = f.r;
