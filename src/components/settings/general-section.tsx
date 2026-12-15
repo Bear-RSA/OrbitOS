@@ -172,6 +172,7 @@ export function GeneralSection({ user }: { user: User }) {
             options={PRESENCE_OPTIONS}
             onChange={handlePresence}
             disabled={presenceSaving}
+            stacked
           />
         </SettingsList>
 

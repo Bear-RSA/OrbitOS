@@ -137,7 +137,13 @@ export function ToggleRow({
   );
 }
 
-/** Small set of mutually exclusive choices — cheaper to read than a select. */
+/**
+ * Small set of mutually exclusive choices — cheaper to read than a select.
+ *
+ * `stacked` puts the choices under the text at every width, where they can
+ * wrap. Use it past three or four options: beside the text, the strip does
+ * not shrink, so a long one crushes the description and runs off the card.
+ */
 export function SegmentedRow<T extends string>({
   title,
   description,
@@ -145,6 +151,7 @@ export function SegmentedRow<T extends string>({
   options,
   onChange,
   disabled = false,
+  stacked = false,
 }: {
   title: string;
   description?: string;
@@ -152,14 +159,18 @@ export function SegmentedRow<T extends string>({
   options: { value: T; label: string; icon?: LucideIcon }[];
   onChange: (next: T) => void;
   disabled?: boolean;
+  stacked?: boolean;
 }) {
   return (
-    <SettingsRow>
+    <SettingsRow className={stacked ? "sm:flex-col sm:items-start sm:gap-4" : undefined}>
       <RowLabel title={title} description={description} />
       <div
         role="radiogroup"
         aria-label={title}
-        className="flex shrink-0 flex-wrap gap-1 rounded-xl bg-surface-raised p-1 ring-1 ring-inset ring-line/[0.06]"
+        className={cn(
+          "flex flex-wrap gap-1 rounded-xl bg-surface-raised p-1 ring-1 ring-inset ring-line/[0.06]",
+          stacked ? "max-w-full" : "shrink-0"
+        )}
       >
         {options.map((option) => {
           const active = option.value === value;
