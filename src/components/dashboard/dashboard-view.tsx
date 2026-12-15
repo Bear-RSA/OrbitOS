@@ -19,6 +19,8 @@ import { RecentActivityCard } from "./recent-activity-card";
 import { BlockedWorkCard } from "./blocked-work-card";
 import { WeeklyProgressCard } from "./weekly-progress-card";
 import { RecentWinsCard } from "./recent-wins-card";
+import { SalesDeskCards } from "./sales-desk-cards";
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { Member } from "@/types/member";
 import { Task } from "@/types/task";
 import { cn } from "@/lib/utils/classnames";
@@ -129,6 +131,15 @@ export function DashboardView({
      fourth, below nine cards of equal weight. */
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
+      {/* Sales desk — money goals, prospects, then events, each a full
+          card. MiraiStack leads with these; in any other workspace they
+          don't exist and the page opens on Coming up. */}
+      {isDeskOrg(orgId) && (
+        <ScrollReveal>
+          <SalesDeskCards orgId={orgId} refreshKey={refreshKey} />
+        </ScrollReveal>
+      )}
+
       {/* Operational Timeline Layer */}
       <ScrollReveal>
         <div data-tour="coming-up">

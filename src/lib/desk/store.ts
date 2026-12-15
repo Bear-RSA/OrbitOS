@@ -58,6 +58,17 @@ export async function readDeskState(orgId: string): Promise<DeskState> {
   return state;
 }
 
+/** Just the records of the named collections, for figures that need no history. */
+export async function readDeskCollections(orgId: string, cols: string[]): Promise<Record<string, DeskDoc[]>> {
+  const out: Record<string, DeskDoc[]> = Object.fromEntries(cols.map((c) => [c, []]));
+  const snap = await items(orgId).where("col", "in", cols).get();
+  for (const d of snap.docs) {
+    const { col, json } = d.data();
+    if (typeof col === "string" && out[col]) out[col].push(parse<DeskDoc>(json, {}));
+  }
+  return out;
+}
+
 /** One lead, for the public concept website. */
 export async function readDeskLead(orgId: string, id: string): Promise<DeskDoc | null> {
   const snap = await items(orgId).doc(docKey("leads", id)).get();
