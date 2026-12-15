@@ -39,7 +39,7 @@ export const config = { maxDuration: 60 };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!authorised(req)) return res.status(401).json({ error: 'Wrong team password' });
+  if (!(await authorised(req))) return res.status(401).json({ error: 'Wrong team password' });
   if (!KEY() || !MEDIA_TOKEN()) return res.status(500).json({ error: 'Media is not set up on the server' });
   try {
     if (req.method === 'GET') {

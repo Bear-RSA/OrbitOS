@@ -1,6 +1,7 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { applyRules, applyTxnSet, cleanImport, cleanTxn, type BankBook, type BankChange, type BankImport, type BankTxn } from "./bank";
-import { applyOps, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
+import { applyOps, DESK_ID, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
+import { checkOps, isDeskAdmin, leadsBehind, type DeskWho } from "./roles";
 
 /* ------------------------------------------------------------------ */
 /*  Sales desk storage                                                 */
@@ -10,6 +11,7 @@ import { applyOps, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } fr
 /*    deskHistory/{auto}      one line of "who changed what"           */
 /*    deskBankTxns/{txnId}    one imported bank transaction            */
 /*    deskBank/meta           learned category rules and imports       */
+/*    deskUsers/{uid}         access, commission, mailbox (people.ts)  */
 /*                                                                     */
 /*  Each record's body is stored as JSON text, not as Firestore        */
 /*  fields: the desk keeps free-form shapes (lists inside lists, keys  */
@@ -63,8 +65,8 @@ export async function readDeskCollections(orgId: string, cols: string[]): Promis
   const out: Record<string, DeskDoc[]> = Object.fromEntries(cols.map((c) => [c, []]));
   const snap = await items(orgId).where("col", "in", cols).get();
   for (const d of snap.docs) {
-    const { col, json } = d.data();
-    if (typeof col === "string" && out[col]) out[col].push(parse<DeskDoc>(json, {}));
+    const { col, id, json } = d.data();
+    if (typeof col === "string" && out[col]) out[col].push({ ...parse<DeskDoc>(json, {}), id });
   }
   return out;
 }
@@ -75,8 +77,20 @@ export async function readDeskLead(orgId: string, id: string): Promise<DeskDoc |
   return snap.exists ? parse<DeskDoc | null>(snap.data()?.json, null) : null;
 }
 
-/** Applies the page's operations in one transaction and records the history lines. */
-export async function mutateDesk(orgId: string, ops: DeskOp[], by: string): Promise<void> {
+/** The proposal saved last for a lead: its prices show on the lead's public page. */
+export async function readLatestProposal(orgId: string, leadId: string): Promise<DeskDoc | null> {
+  const { proposals } = await readDeskCollections(orgId, ["proposals"]);
+  const latestFirst = proposals
+    .filter((p) => p.lead === leadId)
+    .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+  return latestFirst[0] ?? null;
+}
+
+/**
+ * Applies the page's operations in one transaction and records the history
+ * lines. Nothing is saved if any of them is more than `who` may change.
+ */
+export async function mutateDesk(orgId: string, ops: DeskOp[], by: string, who: DeskWho): Promise<void> {
   const keys = [...new Set(ops.map((op) => docKey(op.col, op.id)))];
   const refs = keys.map((k) => items(orgId).doc(k));
 
@@ -84,6 +98,16 @@ export async function mutateDesk(orgId: string, ops: DeskOp[], by: string): Prom
     const snaps = await tx.getAll(...refs);
     const docs = new Map<string, DeskDoc | null>();
     snaps.forEach((s, i) => docs.set(keys[i], s.exists ? parse<DeskDoc>(s.data()?.json, {}) : null));
+
+    if (!isDeskAdmin(who)) {
+      const ids = leadsBehind(docs, ops).filter((id) => DESK_ID.test(id));
+      const leads = new Map<string, DeskDoc | null>();
+      if (ids.length) {
+        const found = await tx.getAll(...ids.map((id) => items(orgId).doc(docKey("leads", id))));
+        found.forEach((s, i) => leads.set(ids[i], s.exists ? parse<DeskDoc>(s.data()?.json, {}) : null));
+      }
+      checkOps(docs, leads, ops, who);
+    }
 
     const now = new Date().toISOString();
     const lines = applyOps(docs, ops, by, now);
@@ -195,17 +219,4 @@ export async function changeBank(orgId: string, body: BankChange, by: string): P
 
   await commitInChunks(writes);
   return readBank(orgId);
-}
-
-/* ------------------------------------------------------------------ */
-/*  Team                                                               */
-/* ------------------------------------------------------------------ */
-
-/** Names of everyone in the workspace, for assigning leads and follow-ups. */
-export async function readTeamNames(orgId: string): Promise<string[]> {
-  const snap = await adminDb.collection("users").where("orgId", "==", orgId).get();
-  return snap.docs
-    .map((d) => String(d.data().name || "").trim())
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b));
 }

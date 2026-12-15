@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireDeskCaller } from "./access";
+import { readDeskWho } from "./people";
 
 /* ------------------------------------------------------------------ */
 /*  Shared plumbing for the /api/desk/* route handlers.                */
@@ -16,11 +17,22 @@ export function deskJson(body: unknown, status = 200): NextResponse {
 
 type DeskCaller = Extract<Awaited<ReturnType<typeof requireDeskCaller>>, { ok: true }>;
 
-/** Runs `fn` for a desk member, or answers 401/404 for anyone else. */
+/** Runs `fn` for a desk member, or answers 401/403/404 for anyone else. */
 export async function withDeskCaller(fn: (caller: DeskCaller) => Promise<NextResponse>): Promise<NextResponse> {
   const caller = await requireDeskCaller();
   if (!caller.ok) return deskJson({ error: caller.error }, caller.status);
   return fn(caller);
+}
+
+/** As `withDeskCaller`, for desk admins only: an employee is answered 403 with `refusal`. */
+export async function withDeskAdmin(
+  refusal: string,
+  fn: (caller: DeskCaller) => Promise<NextResponse>
+): Promise<NextResponse> {
+  return withDeskCaller(async (caller) => {
+    const who = await readDeskWho(caller.orgId, caller.uid);
+    return who.role === "admin" ? fn(caller) : deskJson({ error: refusal }, 403);
+  });
 }
 
 /** The request body as JSON, or {} when it is empty or malformed. */

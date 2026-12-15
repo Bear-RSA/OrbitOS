@@ -1,12 +1,14 @@
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withDeskAdmin } from "@/lib/desk/http";
 import { changeBank, readBank } from "@/lib/desk/store";
 import type { BankChange } from "@/lib/desk/bank";
 
 /* Bank statement books: imported transactions, learned rules, imports. */
 export const maxDuration = 30;
 
+const ADMINS_ONLY = "Only an admin can see the bank data";
+
 export async function GET() {
-  return withDeskCaller(async (caller) => {
+  return withDeskAdmin(ADMINS_ONLY, async (caller) => {
     try {
       return deskJson({ bank: await readBank(caller.orgId) });
     } catch (err) {
@@ -17,7 +19,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withDeskAdmin(ADMINS_ONLY, async (caller) => {
     const body = (await readJson(req)) as BankChange;
     try {
       return deskJson({ bank: await changeBank(caller.orgId, body, caller.name) });

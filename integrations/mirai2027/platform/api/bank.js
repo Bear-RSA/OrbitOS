@@ -67,8 +67,9 @@ export const config = { maxDuration: 30 };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const who = whoIs(req);
+  const who = await whoIs(req);
   if (!who.ok) return res.status(401).json({ error: 'Wrong password' });
+  if (who.role === 'employee') return res.status(403).json({ error: 'Only an admin can see the bank data' });
   try {
     if (req.method === 'GET') {
       const { state } = await readState(PATH);

@@ -7,6 +7,9 @@
     "seed": "node scripts/load-seed.js"
   },
   "dependencies": {
-    "@vercel/blob": "^2.0.0"
+    "@sparticuz/chromium": "158.0.1",
+    "@vercel/blob": "^2.0.0",
+    "nodemailer": "^7.0.13",
+    "puppeteer-core": "26.0.0"
   }
 }

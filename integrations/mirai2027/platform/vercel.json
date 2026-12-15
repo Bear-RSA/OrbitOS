@@ -23,5 +23,10 @@
       "source": "/s/:id",
       "destination": "/api/site?id=:id"
     }
-  ]
+  ],
+  "functions": {
+    "api/shot.js": {
+      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
+    }
+  }
 }

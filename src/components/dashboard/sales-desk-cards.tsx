@@ -102,7 +102,7 @@ const GOAL_STATUS = {
   late: { label: "Past deadline", text: "text-orbit-red", bar: themeColor.red },
 } as const;
 
-function GoalsCard({ goals }: { goals: DeskDashboardStats["goals"] }) {
+function GoalsCard({ goals }: { goals: NonNullable<DeskDashboardStats["goals"]> }) {
   return (
     <DashboardCard interactive={false}>
       <CardHeader title="Money goals" icon={PiggyBank} action={<OpenLink section="goals" label="Open money goals" />} />
@@ -314,11 +314,11 @@ function EventsCard({ events }: { events: DeskDashboardStats["events"] }) {
   );
 }
 
-/** The three cards in reading order, given the figures. */
+/** The cards in reading order, given the figures. Desk employees have no goals card. */
 export function SalesDeskStack({ stats }: { stats: DeskDashboardStats }) {
   return (
     <>
-      <GoalsCard goals={stats.goals} />
+      {stats.goals && <GoalsCard goals={stats.goals} />}
       <ProspectsCard prospects={stats.prospects} />
       <EventsCard events={stats.events} />
     </>

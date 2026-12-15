@@ -176,7 +176,7 @@ function buildHtml(params: SendTaskReminderParams): string {
     </div>
     <div class="footer">
       ${footerReason(tasks, orgName, additionalCount)} Turn reminders off under Settings → Notifications.<br>
-      OrbitOS by Mirai Stack
+      OrbitOS by MiraiStack
     </div>
   </div>
 </body>

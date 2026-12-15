@@ -173,6 +173,45 @@ td button.link,#xList button.link{background:none;border:0;padding:0;font:inheri
 [hidden]{display:none!important}
 th.num{text-align:right}
 nav.side{overflow-y:auto}
+.emp [data-admin]{display:none!important}
+.dial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+@media(max-width:1000px){.dial{grid-template-columns:1fr}}
+.dq{max-height:46vh;overflow:auto}
+.dpadv{display:flex;gap:8px;margin:14px 0 10px}.dpadv input{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:52px;padding:6px 14px;font:600 24px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px}
+.dpad button{border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:58px;font:600 22px/1 "Inter Tight",Inter,sans-serif;color:var(--ink);display:grid;place-items:center;gap:2px;padding:6px 0}
+.dpad button small{font:500 11px/1 Inter,sans-serif;color:var(--ink2)}
+.dpad button:hover{border-color:var(--ink2)}.dpad button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.dpad button:active{transform:none}}
+.dq .item.on{background:var(--panel);margin:0 -10px;padding:10px}
+.dnum{font:700 clamp(26px,3vw,38px)/1.1 "Inter Tight",Inter,sans-serif;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.dtime{font:600 18px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dout{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.dout button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 14px;min-height:38px;font-weight:600;color:var(--ink2)}
+.dout button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dialfab{position:fixed;top:14px;right:18px;z-index:40;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}
+.dialfab:hover{filter:brightness(1.08)}.dialfab small{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font:700 12px/20px Inter,sans-serif;text-align:center}.dialfab small:empty{display:none}
+.dialfab.on{background:var(--ok)}.dialfab.oncall{background:var(--ok);outline:3px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+main .top{padding-right:64px}
+.stnav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:0 0 22px;padding-right:64px}
+.stnav a{padding:10px 14px;text-decoration:none;color:var(--ink2);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.stnav a.on{color:var(--ink);border-bottom-color:var(--blue)}.stnav a small{font-size:12px;color:var(--ink2)}
+.stnav+.top{padding-right:0}
+.dlive{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--panel)}.dlive.live{border-color:var(--ok)}.dlive.incoming{border-color:var(--blue)}
+.dstate{margin:0 0 4px;font-size:17px}.dstate .dTime{font-variant-numeric:tabular-nums;font-weight:600}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dwrap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.dwrap.on{border:2px solid var(--blue);border-radius:12px;padding:14px;background:var(--blueBg)}
+.dwraphead{margin:0 0 6px}.dgroup{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--ink2)}.dgroup+.dout{margin-top:4px}
+.dpad button.dtmf{border-color:var(--ok)}
+.callbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:var(--deep);color:#e6f0ef;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:calc(100% - 24px);flex-wrap:wrap}
+.callbar[hidden]{display:none}.callbar .btn{background:transparent;color:#e6f0ef;border-color:#2b4a48}.callbar .btn.pri{background:var(--blue);border-color:var(--blue)}
+#zdrmWPhI{position:fixed!important;left:-9999px!important;top:0!important;opacity:0!important;pointer-events:none!important}
+.dscript{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;margin:0}
+.tm select{min-width:128px}.tm td:first-child{min-width:180px}.tm [data-k=password]{min-width:150px}
+.tm td input,.tm td select{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:6px 10px;width:100%}
+.rowform{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.rowform .f{flex:1 1 160px}
 nav.side .navh{font-size:12px;color:#7fa3a0;margin:14px 12px 2px;font-weight:600}
 button.link{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}button.link:hover{color:var(--blue)}
 .segs{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--panel);margin-bottom:16px}
@@ -240,6 +279,15 @@ nav.side a{min-height:40px;padding:9px 12px}
 .svpick{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 12px}.svpick legend{font-weight:600;padding:0 4px}
 .adds .addh{grid-column:1/-1;margin:10px 0 0;font-weight:600}
 .gset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:grid;gap:10px;background:var(--bg)}.gset legend{font-weight:600;padding:0 4px}
+.shots{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.shotrow{display:flex;flex-wrap:wrap;gap:12px}
+.shotf{margin:0;width:120px;display:grid;gap:4px}.shotf img{width:120px;height:260px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px;display:block}
+.shotf figcaption{font-size:13px;color:var(--ink2)}
+.shotf.none{height:260px;border:1px dashed var(--line);border-radius:12px;place-items:center;text-align:center;padding:8px;font-size:13px;color:var(--ink2)}
+.rvrow{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rvn{width:28px;height:28px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:14px}
+.rvf{display:grid;gap:8px}
+.rvf textarea{min-height:64px}
 .dlist{list-style:none;margin:0;padding:0;display:grid}
 .dlist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .dlist li:last-child{border-bottom:0}
@@ -254,6 +302,9 @@ select.stin{min-width:176px}
 .bph{font-size:13px;color:var(--ink2);font-weight:600}.bpr>input{border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px;background:var(--bg);width:100%;font:inherit;color:var(--ink)}
 .bpr .note{font-size:13px}.bmain{display:grid;place-items:center;min-height:40px}.bmain input{width:18px;height:18px}
 @media(max-width:700px){.bph{display:none}.bpr{grid-template-columns:1fr 48px;border-top:1px solid var(--line);padding-top:8px}.bpr>input,.bpr>span{grid-column:1/-1}.bpr .bmain{grid-row:1;grid-column:2}}
+.nodial #dialFab,.nodial [data-dial],.nodial a[href="#dialer"],.nodial .stsec:has(#stPhone),.nodial [data-dialonly]{display:none!important}
+.mailnudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}
+.teamwide{margin:0 0 28px}.teamwide table{width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -266,20 +317,18 @@ select.stin{min-width:176px}
   <a href="#pipeline" data-v="pipeline">Pipeline <small id="nPipe"></small></a>
   <a href="#leads" data-v="leads">All leads <small id="nLeads"></small></a>
   <a href="#sites" data-v="sites">Concept websites <small id="nSites"></small></a>
-  <a href="#tenders" data-v="tenders">Tenders <small id="nTenders"></small></a>
+  <a href="#tenders" data-v="tenders" data-admin>Tenders <small id="nTenders"></small></a>
   <a href="#proposals" data-v="proposals">Proposals <small id="nProps"></small></a>
-  <a href="#services" data-v="services">Services</a>
-  <span class="navh">Money</span>
-  <a href="#money" data-v="money">Money calendar <small id="nMoney"></small></a>
-  <a href="#expenses" data-v="expenses">Debit orders <small id="nExp"></small></a>
-  <a href="#accounts" data-v="accounts">Accounts</a>
-  <a href="#goals" data-v="goals">Money goals <small id="nGoals"></small></a>
+  <a href="#commission" data-v="commission">Commission</a>
+  <span class="navh" data-admin>Accounting</span>
+  <a href="#money" data-v="money" data-admin>Money calendar <small id="nMoney"></small></a>
+  <a href="#expenses" data-v="expenses" data-admin>Debit orders <small id="nExp"></small></a>
+  <a href="#accounts" data-v="accounts" data-admin>Accounts</a>
+  <a href="#goals" data-v="goals" data-admin>Finance goals <small id="nGoals"></small></a>
   <span class="navh">Events and content</span>
   <a href="#events" data-v="events">Events <small id="nEv"></small></a>
   <a href="#content" data-v="content">Content calendar <small id="nCt"></small></a>
-  <span class="navh">Team</span>
-  <a href="#history" data-v="history">History <small id="nHist"></small></a>
-  <a href="#settings" data-v="settings">Settings <small id="nSet"></small></a>
+  <a href="#settings" data-v="settings" id="navSet" class="navset">Settings <small id="nSet"></small></a>
   <div class="who" id="who">Connecting to the shared workspace…</div>
 </nav>
 <main>
@@ -296,7 +345,7 @@ select.stin{min-width:176px}
   <p class="note" id="liDone" role="status" style="margin:0 0 12px"></p>
   <div class="filters">
     <input type="search" id="q" placeholder="Search name, sector, contact, notes" aria-label="Search leads">
-    <select id="fKind" aria-label="Type"><option value="">All types</option><option value="revamp">Website revamps</option><option value="down">Site down</option><option value="tender">Tenders</option><option value="custom">Added by the team</option></select>
+    <select id="fKind" aria-label="Type"><option value="">All types</option><option value="revamp">Website revamps</option><option value="down">Site down</option><option value="tender" data-admin>Tenders</option><option value="custom">Added by the team</option></select>
     <select id="fStage" aria-label="Stage"><option value="">Any stage</option></select>
     <select id="fWave" aria-label="Wave"><option value="">Any wave</option></select>
     <select id="fSite" aria-label="Concept website"><option value="">Any website status</option><option value="none">No concept website yet</option><option value="has">Has a concept website</option></select>
@@ -393,7 +442,30 @@ select.stin{min-width:176px}
   </div>
   <div class="scroll" id="xList"></div>
 </section>
+<section class="view" id="v-dialer">
+  <div class="top"><div><h1>Dialer</h1><p>Work through today's calls one after another, right here in the desk. Pick the outcome after each call and the lead moves to the right stage of the pipeline, with your notes on its log.</p><p class="note" id="wpState" style="margin-top:8px"></p></div></div>
+  <div class="figs" id="dFigs"></div>
+  <div class="dial"><div style="display:grid;gap:20px;align-content:start"><div class="card"><div class="filters" style="margin-bottom:6px"><select id="dqWhich" aria-label="Which calls"><option value="due">Due today and overdue</option><option value="new">Never contacted</option><option value="all">All open leads with a number</option></select><label class="note" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="dqFree"> Include unassigned</label></div><div class="dq" id="dQueue"></div>
+    </div>
+   <div class="card dpadc"><label class="f">Find a client<input id="dFind" list="dClients" autocomplete="off" placeholder="Type a name or a number"></label><datalist id="dClients"></datalist>
+    <div class="dpadv"><input id="dAny" type="tel" inputmode="tel" aria-label="Number to call" placeholder="Enter a number"><button class="btn" type="button" id="dBack" aria-label="Delete last digit">&#9003;</button></div>
+    <div class="dpad" role="group" aria-label="Dialpad"><button type="button" data-key="1">1<small>&nbsp;</small></button><button type="button" data-key="2">2<small>ABC</small></button><button type="button" data-key="3">3<small>DEF</small></button><button type="button" data-key="4">4<small>GHI</small></button><button type="button" data-key="5">5<small>JKL</small></button><button type="button" data-key="6">6<small>MNO</small></button><button type="button" data-key="7">7<small>PQRS</small></button><button type="button" data-key="8">8<small>TUV</small></button><button type="button" data-key="9">9<small>WXYZ</small></button><button type="button" data-key="*">*<small>&nbsp;</small></button><button type="button" data-key="0">0<small>+</small></button><button type="button" data-key="#">#<small>&nbsp;</small></button></div>
+    <div class="dacts" style="margin-bottom:0"><a class="btn pri" id="dAnyGo" href="#">Call from this device</a><button class="btn" type="button" id="dAnyRing" hidden>Ring my desk phone first</button></div>
+    <p class="note" id="dPadMsg" role="status" style="margin:8px 0 0"></p></div></div>
+   <div class="card" id="dCard"></div></div>
+</section>
+<section class="view" id="v-commission">
+  <div class="top"><div><h1 id="cmTitle">Commission</h1><p id="cmSub">Commission is earned when a lead you own becomes a paying client: the stage reaches Deposit paid (won).</p></div></div>
+  <div class="figs" id="cmFigs"></div>
+  <div id="cmBody"></div>
+</section>
+<section class="view" id="v-profile">
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
+  <div class="top"><div><h1>My profile</h1><p>Your phone extension, your Zoho mailbox for sending from the desk, and your password. Your mail password is stored encrypted on the server and never shown again.</p></div></div>
+  <div id="pfBody"></div>
+</section>
 <section class="view" id="v-history">
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
   <div class="top"><div><h1>History</h1><p>Every change anyone makes: who, what and when. Recorded by the server as it saves, so it cannot be edited from here.</p></div></div>
   <div class="filters">
     <input type="search" id="hQ" placeholder="Search name, field or value" aria-label="Search history">
@@ -407,8 +479,8 @@ select.stin{min-width:176px}
 <section class="view" id="v-pipeline">
   <div class="top"><div><h1>Pipeline</h1><p>Every lead from first contact to won: stages, proposals sent, projects applied for, who responded and which follow-ups are due.</p></div></div>
   <div class="figs" id="pipeFigs"></div>
-  <div class="segs" id="pipeTabs" role="group" aria-label="Pipeline view"><button type="button" data-pm="board">Stages</button><button type="button" data-pm="fu">Follow-ups<span id="pmFu"></span></button><button type="button" data-pm="sent">Proposals sent</button><button type="button" data-pm="applied">Applied for</button></div>
-  <div class="filters" id="pipeBoardBar"><div class="segs sm" id="pipeKind" role="group" aria-label="Which leads"><button type="button" data-pk="web">Website leads</button><button type="button" data-pk="tender">Tenders and projects</button></div><input type="search" id="pq" placeholder="Search the board" aria-label="Search the board"><select id="pOwner" aria-label="Owner"></select><span class="note">Drag a card to another column to change its stage.</span></div>
+  <div class="segs" id="pipeTabs" role="group" aria-label="Pipeline view"><button type="button" data-pm="board">Stages</button><button type="button" data-pm="fu">Follow-ups<span id="pmFu"></span></button><button type="button" data-pm="sent">Proposals sent</button><button type="button" data-pm="applied" data-admin>Applied for</button></div>
+  <div class="filters" id="pipeBoardBar"><div class="segs sm" id="pipeKind" role="group" aria-label="Which leads"><button type="button" data-pk="web">Website leads</button><button type="button" data-pk="tender" data-admin>Tenders and projects</button></div><input type="search" id="pq" placeholder="Search the board" aria-label="Search the board"><select id="pOwner" aria-label="Owner"></select><span class="note">Drag a card to another column to change its stage.</span></div>
   <div id="pipeBody"></div>
 </section>
 <section class="view" id="v-accounts">
@@ -421,7 +493,10 @@ select.stin{min-width:176px}
   <div id="bkBody"></div>
 </section>
 <section class="view" id="v-settings">
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
   <div class="top"><div><h1>Settings</h1><p>Our prices, our services and the documents we keep on file. Proposals use these prices, and every tender is checked against the documents list so you can see what is missing before you bid.</p></div></div>
+  <div class="stsec"><h2>Team and access</h2><p class="note" style="margin:0 0 12px">Admins see everything. Employees see their own leads, unassigned leads, their proposals, their commission and their own stats, never the company money, accounts or goals.</p><div id="stTeam"></div></div>
+  <div class="stsec"><h2>Phone line</h2><div id="stPhone"></div></div>
   <div class="stsec"><h2>Pricing</h2><p class="note" style="margin:0 0 12px">Change a price and it is used in every new proposal straight away. Saved for the whole team.</p><div id="stPrice"></div></div>
   <div class="stsec"><h2>Services</h2><div id="stSvc"></div></div>
   <div class="stsec"><h2>Documents on hand</h2><p class="note" style="margin:0 0 12px">Mark what you have, when it expires and where it is kept. Nothing is assumed: a document counts as ready only once someone marks it On hand.</p><div class="figs" id="stFigs"></div><div id="stTodo"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px"><label class="btn pri" for="dcFiles">Upload documents</label><input type="file" id="dcFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,application/pdf,image/*" hidden><button class="btn" type="button" id="dcAdd">Add a document by hand</button></div>
@@ -429,13 +504,14 @@ select.stin{min-width:176px}
   <div id="dcUpMsg" role="status" style="margin:0 0 16px"></div><div id="stDocs"></div></div>
 </section>
 <section class="view" id="v-services">
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
   <div class="top"><div><h1>Services</h1><p>Everything MiraiStack sells, in two lines: Web and digital, and Automations (the services that came over from Kengan Automations). Set a price on an Automations service and it shows up as an add-on in proposals. Tick services on a lead to track what they need.</p></div><button class="btn pri" type="button" id="svAdd">Add a service</button></div>
   <h2 style="margin:0 0 12px">Automations</h2><div id="svAuto"></div>
   <h2 style="margin:36px 0 12px">Web and digital</h2><p class="note" style="margin:-6px 0 12px">Fixed prices from the MiraiStack price list.</p><div id="svWeb"></div>
   <div id="svArch"></div>
 </section>
 <section class="view" id="v-goals">
-  <div class="top"><div><h1>Money goals</h1><p>Short, medium and long-term goals in one place. Set the amount and the date; the dashboard shows how far you are from each one, what to put away each week, and warns you when you fall behind.</p></div><button class="btn pri" type="button" id="gAdd">Add a money goal</button></div>
+  <div class="top"><div><h1>Finance goals</h1><p>Short, medium and long-term goals in one place. Set the amount and the date; the dashboard shows how far you are from each one, what to put away each week, and warns you when you fall behind.</p></div><button class="btn pri" type="button" id="gAdd">Add a money goal</button></div>
   <div class="segs" id="gTerms" role="group" aria-label="Show goals"></div>
   <div class="figs" id="gFigs"></div>
   <div class="card" style="margin-bottom:22px"><h3>Quick add</h3><div class="tpl" id="gTpl"></div></div>
@@ -461,6 +537,8 @@ select.stin{min-width:176px}
   <div id="ctBody"></div>
 </section>
 </main>
+<div id="callBar" class="callbar" hidden role="status" aria-live="polite"></div>
+<a href="#dialer" class="dialfab" id="dialFab" aria-label="Dialer" title="Dialer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><small id="nDial"></small></a>
 </div>
 
 <dialog id="login" aria-labelledby="lgT"><form id="lgForm"><div class="logo"><img src="logo.png" alt="MiraiStack" width="323" height="88"></div><h2 id="lgT">Sales desk</h2><p class="note" style="margin:0">The shared MiraiStack lead list, concept sites, tenders and proposals.</p><label class="f">Your name<input id="lgName" autocomplete="name" required maxlength="40"></label><label class="f">Password<input id="lgKey" type="password" autocomplete="current-password" required></label><button class="btn pri" type="submit">Sign in</button><p class="note" id="lgMsg" role="status" style="margin:0;color:var(--bad)"></p></form></dialog>
@@ -499,7 +577,7 @@ select.stin{min-width:176px}
 <dialog id="liDlg" class="fdlg wide" aria-labelledby="liT"><div class="bkr">
   <h2 id="liT">Leads list</h2>
   <p class="note" id="liSum" style="margin:0"></p>
-  <div class="grid2"><label class="f">Add new ones as<select id="liKind"><option value="auto">Decide per row (tenders when there is a closing date or reference)</option><option value="revamp">Website leads</option><option value="down">Site down</option><option value="tender">Tenders and projects</option><option value="custom">Added by the team</option></select></label><label class="chk" style="align-self:end"><input type="checkbox" id="liUpd" checked> <span>Update the details of leads already in the list (stage, dates and notes you already have are kept)</span></label></div>
+  <div class="grid2"><label class="f">Add new ones as<select id="liKind"><option value="auto">Decide per row (tenders when there is a closing date or reference)</option><option value="revamp">Website leads</option><option value="down">Site down</option><option value="tender" data-admin>Tenders and projects</option><option value="custom">Added by the team</option></select></label><label class="chk" style="align-self:end"><input type="checkbox" id="liUpd" checked> <span>Update the details of leads already in the list (stage, dates and notes you already have are kept)</span></label></div>
   <div><h3 style="margin:0 0 8px">Columns in your file</h3><div class="limap" id="liMap"></div></div>
   <div class="scroll bkrlist" id="liList"></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri" type="button" id="liGo">Import</button><button class="btn" type="button" id="liCancel">Cancel</button><p class="note" id="liMsg" role="status" style="margin:0"></p></div>
@@ -591,6 +669,16 @@ select.stin{min-width:176px}
   <div class="scroll bkrlist" id="bkrList"></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri" type="button" id="bkrGo">Import</button><button class="btn" type="button" id="bkrCancel">Cancel</button><p class="note" id="bkrMsg" role="status" style="margin:0"></p></div>
 </div></dialog>
+<dialog id="mailDlg" aria-labelledby="mlT" style="margin:auto;height:auto;max-height:94vh;max-width:640px;border-radius:14px"><form id="mlForm" method="dialog" style="padding:24px;display:grid;gap:14px">
+  <h2 id="mlT">Email</h2>
+  <p class="note" id="mlFrom" style="margin:0"></p>
+  <label class="f">To<input id="mlTo" type="email" multiple required></label>
+  <label class="f">Subject<input id="mlSubj" required maxlength="200"></label>
+  <label class="f">Message<textarea id="mlBody" style="min-height:220px" required></textarea></label>
+  <p class="note" style="margin:0">An opt-out line is added at the end if the message has none, as POPIA requires.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="button" id="mlSend">Send</button><button class="btn" type="button" id="mlClose">Cancel</button></div>
+  <p class="note" id="mlMsg" role="status" style="margin:0"></p>
+</form></dialog>
 <dialog id="sendDlg" aria-labelledby="sdT"><form id="sdForm" method="dialog">
   <h2 id="sdT">Email this proposal?</h2>
   <p class="note" style="margin:0">Your email app opens with this message and the PDF already attached. Check it, change anything you like, then press Send.</p>
@@ -599,6 +687,7 @@ select.stin{min-width:176px}
   <label class="f">Message<textarea id="sdBody" style="min-height:240px"></textarea></label>
   <div class="att"><span>PDF attached: <b id="sdFile"></b></span><a id="sdPrev" href="#" target="_blank" rel="noopener">Preview</a></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button class="btn pri" type="button" id="sdZoho" hidden>Send from my Zoho mailbox</button>
     <button class="btn pri" type="button" id="sdOpen">Open in my email app</button>
     <button class="btn" type="button" id="sdShare" hidden>Share to Outlook / Mail</button>
     <button class="btn" type="button" id="sdMailto">Plain email + download PDF</button>
@@ -638,11 +727,17 @@ const PRICE={
 const leads=new Map(), props=new Map(), money=new Map();let team=[];let fin={balance:0,asOf:""};
 let leadsReady=false, openId=null, editProp=null;
 let me=localStorage.msName||'', key=localStorage.msKey||'';
+/* Calling is locked for now: set to false to bring the dialer back. */
+const DIAL_OFF=true;document.body.classList.toggle('nodial',DIAL_OFF);
+let role=localStorage.msRole||'admin', profile={}, teamInfo=null, payouts=new Map();
+const isEmp=()=>role==='employee';
+const ADMIN_VIEWS=new Set(['tenders','money','expenses','accounts','goals','settings']);
+function takeWho(r){if(!r)return;if(r.role){role=r.role;localStorage.msRole=role}if(r.profile)profile=r.profile;document.body.classList.toggle('emp',isEmp());$('#navSet').href=isEmp()?'#profile':'#settings';if(isEmp()&&ADMIN_VIEWS.has(location.hash.slice(1)))location.hash='#overview'}
 const canWrite=true, db=true;
 
 /* ---------- shared data (Vercel API) ---------- */
 async function api(path,body){
- const r=await fetch(path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-team-key':key},body:body?JSON.stringify(body):undefined});
+ const r=await fetch(path,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-team-key':key,'x-team-user':encodeURIComponent(me||'')},body:body?JSON.stringify(body):undefined});
  const j=await r.json().catch(()=>({}));
  if(r.status===401){showLogin('That password is not right.');throw new Error('Wrong password')}
  if(!r.ok)throw new Error(j.error||('Error '+r.status));
@@ -650,18 +745,18 @@ async function api(path,body){
 function applyState(s){
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
- money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
+ money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
-async function pull(){if(!key||busy)return;try{const r=await api('/api/state');if(Array.isArray(r.team))team=r.team;applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
-async function send(ops){busy++;try{applyState((await api('/api/patch',{by:me,ops})).state);banner('')}finally{busy--}}
+async function pull(){if(!key||busy)return;try{const r=await api('/api/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
+async function send(ops){busy++;try{const r=await api('/api/patch',{by:me,ops});takeWho(r);applyState(r.state);banner('')}finally{busy--}}
 const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- navigation ---------- */
-const VIEWS=['overview','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
- $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));render();}
-addEventListener('hashchange',route);
+const VIEWS=['overview','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer')){v='overview';history.replaceState(null,'','#overview')}
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
+addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
 
 /* ---------- people ---------- */
 function resolveNames(){}
@@ -678,6 +773,7 @@ function banner(t){const b=$('#banner');b.textContent=t||'';b.style.display=t?'b
 
 /* ---------- overview ---------- */
 function renderOverview(){
+ if(isEmp())return renderMyOverview();
  const L=arr(); const el=$('#ovBody');
  if(!leadsReady){el.innerHTML='<p class="note">Loading the shared lead list…</p>';return}
  if(!L.length){el.innerHTML=emptyState();bindEmpty();return}
@@ -701,6 +797,7 @@ function renderOverview(){
   <div class="fig"><b>${won.length}</b><span>won (${R(won.reduce((s,l)=>s+(+l.price||0),0))})</span></div>
   <div class="fig"><b>${R(hostWon)}</b><span>hosting a month, signed</span></div>
   <div class="fig"><b>${props.size}</b><span>proposals saved</span></div></div>
+ <div class="teamwide">${teamCard()}</div>
  <div class="cols"><div class="card"><h3>Calls and sends due this week</h3><div class="agenda">${agenda}</div></div>
  <div style="display:grid;gap:28px;align-content:start">${moneyCard()}<div class="card"><h3>Website leads by stage</h3><div class="bars">${bars}</div></div>
  <div class="card"><h3>Tenders closing next</h3>${tend.map(l=>`<div class="item"><div><button class="link" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${esc(l.line)} · ${esc(l.type)}</small></div><span class="pill ${l.priority==='A'?'blue':''}">${esc(fmtD(l.closes))}</span></div>`).join('')||'<p class="note">No open tenders.</p>'}</div></div></div>`;
@@ -764,7 +861,7 @@ function openLead(id){
  const links=[['Current site',safeUrl(l.site)],['Concept site',safeUrl(l.concept)],['Review tab',safeUrl(l.review)]].filter(x=>x[1]).map(([a,u])=>`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${a}</a>`).join('');
  $('#dBody').innerHTML=`${ro?'<p class="note">View only: ask the owner for Contributor access to make changes.</p>':''}
  <div class="grid2">${F('Stage','e_stage',l.stage,{sel:T?TSTAGES:STAGES})}${F(T?'Closes':'Next action date','e_next',T?l.closes:l.next,{type:'date'})}
-  <label class="f">Owner<select id="e_owner"><option value="">Unassigned</option>${[...new Set([...allPeople(),l.owner].filter(Boolean))].map(n=>`<option value="${esc(n)}" ${l.owner===n?'selected':''}>${esc(n===me?n+' (me)':n)}</option>`).join('')}</select></label>
+  <label class="f">Owner<select id="e_owner"><option value="">Unassigned</option>${(isEmp()?[me]:[...new Set([...allPeople(),l.owner].filter(Boolean))]).map(n=>`<option value="${esc(n)}" ${l.owner===n?'selected':''}>${esc(n===me?n+' (me)':n)}</option>`).join('')}</select></label>
   ${T?F('Priority','e_priority',l.priority,{sel:['A','B','C']}):F('Build price (R)','e_price',l.price||'',{type:'number'})}${F(T?'Response':'Client responded','e_resp',l.resp||(T?'Waiting':'No response yet'),{sel:T?TRESP:RESP})}</div>
  ${svcPick(l)}
  ${docBlock(l)}
@@ -778,7 +875,7 @@ function openLead(id){
  ${F('Research notes','e_research',l.research,{ta:1})}
  ${!T?msgBox('First touch',l.first)+msgBox('Email: '+(l.subject||''),l.emailBody)+msgBox('WhatsApp version',l.waMsg)+msgBox('Call opener',l.call):''}
  ${!T&&(l.f1||l.f2||l.f3)?`<p class="note">Follow-ups: call ${esc(fmtD(l.f1))}; call or walk in ${esc(fmtD(l.f2))}; last call ${esc(fmtD(l.f3))}.</p>`:''}
- ${canWrite!==false?`<div><button class="btn sm" type="button" id="e_del" style="color:var(--bad)">Delete this lead</button></div>`:''}`;
+ ${canWrite!==false&&!isEmp()?`<div><button class="btn sm" type="button" id="e_del" style="color:var(--bad)">Delete this lead</button></div>`:''}`;
  renderLog(l);
  $$('#dBody input,#dBody select,#dBody textarea').forEach(i=>{if(ro&&i.id!=='e_log')i.disabled=true});
  if(!$('#dlg').open)$('#dlg').showModal();
@@ -848,7 +945,7 @@ function proposalHTML(p,forDoc){const c=calc(p);const d=new Date(),until=new Dat
  <h2>Website proposal for ${esc(p.client||'your business')}</h2>
  <p class="muted">${p.contact?'Prepared for '+esc(p.contact)+'. ':''}${esc(dt(d))}. Valid until ${esc(dt(until))}.</p>
  ${found.length?`<h4>What we found${p.site?' on '+esc(p.site.replace(/^https?:\/\//,'')):''}</h4><ul>${found.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
- ${cu?`<h4>Your concept website</h4><p>${/\/s\/[\w-]+$/.test(cu)?'We built a working concept of a new website for your business, so you can see the difference before deciding anything.':'We built a working concept of the new site in your own logo and colours.'} Open it on your phone:<a href="${esc(cu)}">${esc(cu)}</a></p>`:''}
+ ${cu?`<h4>Your concept website</h4><p>${/\/s\/[\w-]+$/.test(cu)?'We built a working concept of a new website for your business, so you can see the difference before deciding anything.':'We built a working concept of the new site in your own logo and colours.'} Open it on your phone:<a href="${esc(cu)}">${esc(cu)}</a></p>${/\/s\/[\w-]+$/.test(cu)&&leads.get(p.lead)?.gen?.issues?.length?`<p>The <b>Website review</b> tab on the same link shows each problem we found on your current site and how the new one fixes it:<a href="${esc(cu)}#review">${esc(cu)}#review</a></p>`:''}`:''}
  <h4>What you get: ${esc(c.pk.name)} package</h4><ul>${c.pk.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p class="muted">Live in ${esc(c.pk.days)} from the deposit and your content.</p>
  <h4>Price</h4><table><thead><tr><th>Item</th><th style="text-align:right">Amount</th></tr></thead><tbody>
  <tr><td>${esc(c.pk.name)} website package</td><td style="text-align:right">${R(c.pk.price)}</td></tr>
@@ -866,7 +963,7 @@ function renderPaper(){if(edited)return;$('#paper').innerHTML=proposalHTML(readP
 $('#pform').addEventListener('input',e=>{if(e.target.id==='pLead'){startProp(e.target.value);return}renderPaper()});
 $('#newProp').addEventListener('click',()=>startProp(''));
 async function saveProp(){const p=readProp();if(!p.client){$('#pMsg').textContent='Add the client name first.';return null}
- const c=calc(p);const data={...p,once:c.once,monthly:c.monthly,by:me,html:edited?$('#paper').innerHTML:null};
+ const c=calc(p);const lines=[{n:c.pk.name+' website package'+(c.pct?' ('+c.pct+'% off)':''),amt:c.pk.price-c.disc},...c.items.map(i=>({n:i.name+(i.qty>1?' x '+i.qty:''),amt:i.total,mo:!!i.rec})),{n:c.h.name+' hosting',amt:c.h.price,mo:true}];const data={...p,once:c.once,monthly:c.monthly,lines,by:me,html:edited?$('#paper').innerHTML:null};
  try{const id=editProp||newId('p');await send([{col:'proposals',id,set:data}]);editProp=id;$('#pMsg').textContent='Saved for the team.';return id}
  catch(x){$('#pMsg').textContent='Could not save: '+(x?.message||x);return null}}
 $('#pform').addEventListener('submit',async e=>{e.preventDefault();const b=$('#pSave');b.disabled=true;try{const id=await saveProp();if(id)await openSend(id)}finally{b.disabled=false}});
@@ -948,12 +1045,42 @@ function siteBlock(l){
   <div class="row">${F('Short facts under the buttons (one per line)','g_facts',(g.facts||[]).join('\n'),{ta:1})}<label class="f">Colour<input type="color" id="g_accent" value="${esc(g.accent)}"></label></div>
   <div class="f">Hero background (video or photo)<div class="mrow"><input id="g_q" value="${esc(MQ[famOf(l)])}" aria-label="Search stock footage"><select id="g_kind" aria-label="Type"><option value="video">Videos</option><option value="image">Photos</option></select><button class="btn sm" type="button" id="g_search">Search</button></div><div class="mgrid" id="g_media"><p class="note">Finding footage…</p></div><span class="note" style="font-weight:400">Free stock from Pixabay. The chosen file is copied to MiraiStack storage when you save.</span></div>
   ${genBtnPicker(l,g)}
+  ${genReview(l,g)}
   ${F('Services: one per line as Title | description','g_serv',(g.services||[]).map(s=>s.t+' | '+(s.d||'')).join('\n'),{ta:1})}
   ${F('How it works: three lines as Step | description','g_steps',(g.steps||[]).join('\n'),{ta:1})}
   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="g_save">${l.gen?'Save changes':'Create the website'}</button><button class="btn" type="button" id="g_cancel">Cancel</button></div></div>`}
- if(l.gen)return `<div class="gen"><h3>Proposal website</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm pri" href="${esc(safeUrl(l.concept))}" target="_blank" rel="noopener">Open the website</a><button class="btn sm" type="button" data-gen="${esc(l.id)}">Edit website</button><button class="btn sm" type="button" data-copylink="${esc(l.concept)}">Copy link</button><button class="btn sm" type="button" data-prop="${esc(l.id)}">Add to a proposal</button></div><p class="note" style="margin:0">${esc(l.concept)}<br>Saved proposals for this lead carry this link, and a new proposal fills it in for you.</p></div>`;
+ if(l.gen)return `<div class="gen"><h3>Proposal website</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm pri" href="${esc(safeUrl(l.concept))}" target="_blank" rel="noopener">Open the website</a><button class="btn sm" type="button" data-gen="${esc(l.id)}">Edit website</button><button class="btn sm" type="button" data-copylink="${esc(l.concept)}">Copy link</button><button class="btn sm" type="button" data-prop="${esc(l.id)}">Add to a proposal</button></div><p class="note" style="margin:0">${esc(l.concept)}<br>Saved proposals for this lead carry this link, and a new proposal fills it in for you.</p>${shotBlock(l)}</div>`;
  if(!l.concept)return `<div class="gen"><h3>No concept website yet</h3><p class="note" style="margin:0">Create a one-page proposal website for ${esc(l.name)} to send with the proposal.</p><div><button class="btn pri" type="button" data-gen="${esc(l.id)}">Generate proposal website</button></div></div>`;
  return ''}
+const RV_T={hero:'First screen',call:'Call button',whatsapp:'WhatsApp button',email:'Email button',form:'Enquiry form',book:'Booking button',directions:'Directions',services:'Services',find:'Find us and contact',social:'Social media links',hours:'Opening hours'};
+const RV_G=[[/whats ?app/i,'whatsapp','A WhatsApp button in the first screen and in the bar at the bottom of every phone screen.'],[/tap|call|phone number|click-to-call|clickable/i,'call','A call button in the header, the first screen and the bar at the bottom of every phone screen.'],[/book|appointment|reserv/i,'book','A booking button in the first screen, so a visitor can book without phoning first.'],[/form|enquir|quote|contact us/i,'form','A short enquiry form on the page itself, each answer in its own field, that sends straight to your inbox once the site is live.'],[/e-?mail/i,'email','A tap-to-email link with your address written out in full.'],[/map|address|directions|find you|location/i,'find','Your address, a map and a directions button, all in one place.'],[/facebook|instagram|social|tiktok|linkedin/i,'social','Links to your social media pages, with their names, in the contact section and the footer.'],[/hours|open(ing)? times/i,'hours','Your opening hours next to the contact details.'],[/service|menu|price list|what you (do|sell)|offer/i,'services','Every service on the page in plain words, so nobody has to guess what you do.'],[/mobile|phone screen|cellphone|not built for phones|zoom/i,'hero','Built for phones first: what you do and the main button fit the first screen.'],[/slow|heavy|speed|loads?|weight|mb/i,'hero','A light page that opens quickly on mobile data.'],[/first screen|headline|slogan|title|heading|h1/i,'hero','A headline that says what you do and where, with the main button right under it.']];
+const rvGuess=t=>{const m=RV_G.find(([re])=>re.test(String(t||'')));return m?{go:m[1],fix:m[2]}:{go:'hero',fix:''}};
+const longDate=d=>new Date((d||today())+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function genReview(l,g){const base=Array.isArray(g.issues)&&g.issues.length?g.issues:String(l.pains||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(t=>({t,...rvGuess(t)}));
+ const rows=[...base,...Array(Math.max(0,Math.min(8,base.length+2)-base.length)).fill({})].slice(0,8);
+ return `<fieldset class="gset"><legend>Website review tab</legend><p class="note" style="margin:0">The site gets two tabs, like the premium previews: the new website, and a review of their current site. Each problem shows why it costs them, what we found, and our fix with a button that jumps to it on the new site. Filled from the pain points; empty rows are left off. Write only what you saw on their site.</p>
+ <div class="grid2">${F('Date of the review','g_rdate',g.auditDate||longDate(today()))}${F('Score today, out of 100 (leave empty to hide)','g_score',g.score??(typeof l.score==='number'?l.score:''),{type:'number'})}</div>
+ ${rows.map((x,i)=>`<div class="rvrow"><div class="rvn">${i+1}</div><div class="rvf">${F('Problem (short, plain words)','rv_t'+i,x.t||'')}<div class="grid2">${F('Why it costs them','rv_p'+i,x.pain||'',{ta:1})}${F('What we found on their site','rv_f'+i,x.found||'',{ta:1})}</div>${F('Evidence, if any (a quote or the code we saw)','rv_e'+i,x.ev||'')}<div class="grid2">${F('Our fix','rv_x'+i,x.fix||'',{ta:1})}<label class="f">Show me on the new site<select id="rv_g${i}">${Object.entries(RV_T).map(([k,n])=>`<option value="${k}" ${(x.go||'hero')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div></div></div>`).join('')}</fieldset>`}
+function readReview(){const out=[];for(let i=0;i<8;i++){const t=($('#rv_t'+i)?.value||'').trim();if(!t)continue;const v=k=>($('#rv_'+k+i)?.value||'').trim();out.push({t,pain:v('p'),found:v('f'),ev:v('e'),fix:v('x'),go:$('#rv_g'+i)?.value||'hero'})}return out}
+$('#dBody').addEventListener('change',e=>{const m=/^rv_t(\d)$/.exec(e.target.id||'');if(!m)return;const i=m[1],x=$('#rv_x'+i),gsel=$('#rv_g'+i);if(x&&!x.value.trim()){const gu=rvGuess(e.target.value);x.value=gu.fix;if(gsel)gsel.value=gu.go}});
+/* before-and-after screenshots for the review tab */
+const shotState={};
+function shotBlock(l){const sh=l.gen?.shots||{},st=shotState[l.id],dis=st?.busy?'disabled':'';
+ const th=(x,lab)=>x?.url?`<figure class="shotf"><img src="${esc(x.url)}" alt="${esc(lab)}" loading="lazy"><figcaption>${esc(lab)}${x.src==='uploaded'?' (uploaded)':''}</figcaption></figure>`:`<figure class="shotf none"><span>${esc(lab)}: none yet</span></figure>`;
+ return `<div class="shots"><h3 style="margin:8px 0 0">Before and after slider</h3><p class="note" style="margin:0">Phone screenshots of their site today and of the new site, shown as a slider on the Website review tab. They are taken automatically when you save the website.</p>
+ <div class="shotrow">${th(sh.before,'Their site today')}${th(sh.after,'The new site')}</div>
+ <p class="note" role="status" style="margin:0">${esc(st?.msg||'')}</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" type="button" data-shots="${esc(l.id)}" ${dis}>${sh.before||sh.after?'Retake both screenshots':'Take the screenshots'}</button><button class="btn sm" type="button" data-shotup="${esc(l.id)}" ${dis}>Upload a screenshot of their site today</button></div></div>`}
+async function takeShots(id,which){const say=(msg,busy)=>{shotState[id]={msg,busy};if(openId===id&&$('#dlg').open&&genOpen!==id&&!document.activeElement?.matches('#dBody input,#dBody textarea,#dBody select'))openLead(id)};
+ const done=[];for(const w of which){say(w==='before'?'Photographing their current site on a phone… (up to a minute)':'Photographing the new site on a phone…',true);
+  try{const j=await api('/api/shot',{lead:id,which:w});const l=leads.get(id);if(!l?.gen)return;await send([{col:'leads',id,set:{gen:{...l.gen,shots:{...(l.gen.shots||{}),[w]:j.shot}}}}]);done.push(w)}
+  catch(x){say(x.message,false);return}}
+ say(done.length===2?'Both screenshots taken. The slider is on the Website review tab.':done.includes('after')?'New-site screenshot updated.':'Screenshot saved.',false)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-shots]');if(a){takeShots(a.dataset.shots,['before','after']);return}
+ const u=e.target.closest('[data-shotup]');if(u){const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg';i.onchange=async()=>{const fl=i.files[0],id=u.dataset.shotup;if(!fl)return;
+  shotState[id]={msg:'Uploading '+fl.name+'…',busy:true};openLead(id);
+  try{if(fl.size>4*1024*1024)throw new Error('The screenshot must be under 4 MB');const j=await api('/api/shot',{lead:id,which:'before',data:await fileB64(fl)});const l=leads.get(id);await send([{col:'leads',id,set:{gen:{...l.gen,shots:{...(l.gen.shots||{}),before:j.shot}}}}]);shotState[id]={msg:'Screenshot uploaded. Use one taken on a phone, of the first screen, so it lines up with the new site.',busy:false}}
+  catch(x){shotState[id]={msg:x.message,busy:false}}openLead(id)};i.click()}});
 function genBtnPicker(l,g){const b=g.btn||genButtons(l,g.cta),main=g.main&&b[g.main]?.on?g.main:'form',so=g.social||{};
  return `<fieldset class="gset"><legend>Buttons on the website</legend><p class="note" style="margin:0">Tick the buttons this business needs. The main one goes in the header, the hero and the phone bar; the next one sits beside it in the hero. Every ticked button is also listed under Find us.</p>
  <div class="bpick"><div class="bph" aria-hidden="true"><span>Show</span><span>Button text</span><span>Goes to</span><span>Main</span></div>
@@ -989,11 +1116,12 @@ $('#dBody').addEventListener('click',async e=>{
    headline:$('#g_head').value.trim(),intro:$('#g_intro').value.trim(),cta:bt.btn.form.label||'Get in touch',font:$('#g_font').value,accent:$('#g_accent').value,
    facts:$('#g_facts').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3),
    services:$('#g_serv').value.split('\n').map(s=>s.split('|')).filter(x=>x[0].trim()).slice(0,6).map(([t,...d])=>({t:t.trim(),d:d.join('|').trim()})),
-   steps:$('#g_steps').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
+   steps:$('#g_steps').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3),
+   shots:leads.get(id)?.gen?.shots||null,issues:readReview(),auditDate:$('#g_rdate').value.trim(),score:$('#g_score').value===''?null:Math.max(0,Math.min(100,Math.round(+$('#g_score').value)))};
   b.disabled=true;b.textContent='Creating…';
   try{if(genPick&&!genPick.current){b.textContent=genPick.kind==='video'?'Copying the video…':'Copying the photo…';gen.media=(await api('/api/media',{lead:id,kind:genPick.kind,src:genPick.src,poster:genPick.poster,page:genPick.page,user:genPick.user})).media}else if(genPick&&genPick.current){const {current,...m}=genPick;gen.media=m}else gen.media=null;
   b.textContent='Creating…';const url=SITE_ORIGIN+'/s/'+id;const pops=[...props.values()].filter(p=>p.lead===id&&p.concept!==url).map(p=>({col:'proposals',id:p.id,set:{concept:url}}));
-  await send([{col:'leads',id,set:{gen,concept:url}},{col:'leads',id,push:{field:'log',item:{text:'Proposal website '+(leads.get(id)?.gen?'updated':'created')+': '+url+(pops.length?' (attached to '+pops.length+' saved proposal'+(pops.length>1?'s':'')+')':'')}}},...pops]);genOpen=null;openLead(id)}
+  await send([{col:'leads',id,set:{gen,concept:url,review:gen.issues.length?url+'#review':''}},{col:'leads',id,push:{field:'log',item:{text:'Proposal website '+(leads.get(id)?.gen?'updated':'created')+': '+url+(pops.length?' (attached to '+pops.length+' saved proposal'+(pops.length>1?'s':'')+')':'')}}},...pops]);genOpen=null;openLead(id);takeShots(id,leads.get(id)?.gen?.shots?.before?['after']:['before','after'])}
   catch(x){b.disabled=false;b.textContent='Try again';banner('Could not create the website: '+x.message)}}
 });
 document.addEventListener('click',async e=>{const g=e.target.closest('[data-gen]');if(g){showGen(g.dataset.gen);return}
@@ -1046,14 +1174,14 @@ async function buildEml({to,subject,text,pdf,name}){const B='=_ms_'+Math.random(
   '--'+B,'Content-Type: application/pdf; name="'+name+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+name+'"','',b64(await pdf.arrayBuffer()),'--'+B+'--',''].join('\r\n')}
 function saveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function defaultEmail(p){const c=calc(p),first=(p.contact||'').split(/\s+/)[0];const cu=safeUrl(p.concept);
- return `Hi ${first||'there'},\n\n${cu?`I put together a concept of a new website for ${p.client}, so you can see the difference before deciding anything:\n${cu}\nIt is best opened on your phone.\n\n`:''}Attached is our proposal: the ${c.pk.name} package at ${R(c.once)} once-off (a 50% deposit of ${R(c.deposit)} starts the work), with ${c.h.name} hosting at ${R(c.monthly)} a month. It is live in ${c.pk.days} once we have your go-ahead.\n\nIf it looks right, reply to this email and we will send the deposit invoice the same day. I am happy to talk it through on a short call too.\n\nKind regards,\n${me}\nMiraiStack\ninfo@miraistack.co.za | www.miraistack.co.za\n\nIf you would rather not hear from us again, reply "no thanks" and we will not contact you again.`}
+ return `Hi ${first||'there'},\n\n${cu?`I put together a concept of a new website for ${p.client}, so you can see the difference before deciding anything:\n${cu}\nIt is best opened on your phone.${/\/s\/[\w-]+$/.test(cu)&&leads.get(p.lead)?.gen?.issues?.length?` The Website review tab at the top shows what we found on your current site and how the new one fixes it.`:''}\n\n`:''}Attached is our proposal: the ${c.pk.name} package at ${R(c.once)} once-off (a 50% deposit of ${R(c.deposit)} starts the work), with ${c.h.name} hosting at ${R(c.monthly)} a month. It is live in ${c.pk.days} once we have your go-ahead.\n\nIf it looks right, reply to this email and we will send the deposit invoice the same day. I am happy to talk it through on a short call too.\n\nKind regards,\n${me}\nMiraiStack\ninfo@miraistack.co.za | www.miraistack.co.za\n\nIf you would rather not hear from us again, reply "no thanks" and we will not contact you again.`}
 let sendCtx=null;
 async function openSend(propId){const p=readProp();$('#pMsg').textContent='Making the PDF…';
  let pdf;try{pdf=await makePdf()}catch(x){$('#pMsg').textContent='Could not make the PDF: '+x.message;return}
  const name=fileName(p)+'.pdf';if(sendCtx?.url)URL.revokeObjectURL(sendCtx.url);sendCtx={propId,pdf,name,lead:p.lead,url:URL.createObjectURL(pdf)};
  $('#sdTo').value=p.email||'';$('#sdSubj').value=`Website proposal for ${p.client}`;$('#sdBody').value=defaultEmail(p);
  $('#sdFile').textContent=name;$('#sdPrev').href=sendCtx.url;$('#sdMsg').textContent='';$('#sdSent').hidden=true;
- $('#sdShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([pdf],name,{type:'application/pdf'})]}));
+ $('#sdZoho').hidden=!profile.mail?.ready;$('#sdOpen').classList.toggle('pri',!profile.mail?.ready);$('#sdShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([pdf],name,{type:'application/pdf'})]}));
  $('#pMsg').textContent='';$('#sendDlg').showModal()}
 const opened=how=>{$('#sdMsg').textContent=how;$('#sdSent').hidden=false};
 $('#sdOpen').addEventListener('click',async()=>{const eml=await buildEml({to:$('#sdTo').value,subject:$('#sdSubj').value,text:$('#sdBody').value,pdf:sendCtx.pdf,name:sendCtx.name});
@@ -1232,7 +1360,7 @@ function stagePatch(l,stage){const p={stage},t=today();
  return p}
 const waNum=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='27'+d.slice(1);return d.length>=10?d:''};
 function contactLinks(l){const ph=String(l.phone||'').split(/[,;/]/)[0].trim(),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0];
- return [ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',/@/.test(em)?`<a class="btn sm" href="mailto:${esc(em)}">Email</a>`:''].join('')}
+ return [ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect Zoho to send from the desk</a>`):''].join('')}
 function pipeFigs(){const L=arr(),W=L.filter(l=>l.kind!=='tender'),T=L.filter(l=>l.kind==='tender'),t=today();
  const contacted=W.filter(l=>l.stage&&l.stage!=='Not contacted'),sent=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status));
  const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['Replied','Call booked','Scope confirmed'].includes(l.stage)||WON.has(l.stage));
@@ -1273,7 +1401,7 @@ function renderApplied(){const L=arr().filter(l=>l.kind==='tender'&&(APPLIED.has
  if(!L.length)return head+'<p class="note">Nothing applied for yet.</p>';
  return head+`<div class="scroll"><table class="stack"><thead><tr><th>Organisation</th><th>Stage</th><th>Applied</th><th>Closes</th><th>Value</th><th>Response</th><th>Next follow-up</th></tr></thead><tbody>${L.map(l=>`<tr><td><b><button class="link" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button></b><br><span class="note">${esc((l.need||l.line||'').slice(0,90))}</span></td><td>${stagePill(l.stage)}</td><td>${l.appliedAt?esc(fmtD(l.appliedAt)):''}</td><td>${esc(fmtD(l.closes))}</td><td>${esc(l.budget||'')}</td>
   <td><select data-tresp="${esc(l.id)}" aria-label="Response">${TRESP.map(x=>`<option ${x===(l.resp||'Waiting')?'selected':''}>${x}</option>`).join('')}</select></td><td><input type="date" data-lnext="${esc(l.id)}" value="${esc(l.next||'')}" aria-label="Next follow-up"></td></tr>`).join('')}</tbody></table></div>`}
-function renderPipeline(){if(!leadsReady){$('#pipeBody').innerHTML='<p class="note">Loading…</p>';return}
+function renderPipeline(){if(isEmp()){if(pKind==='tender')pKind='web';if(pMode==='applied')pMode=$('#pipeTabs button')?.dataset.pm||pMode}if(!leadsReady){$('#pipeBody').innerHTML='<p class="note">Loading…</p>';return}
  $('#pipeFigs').innerHTML=pipeFigs();
  $$('#pipeTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===pMode));
  $('#pipeBoardBar').hidden=pMode!=='board';$$('#pipeKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pk===pKind));
@@ -1975,24 +2103,351 @@ $('#dcFiles').addEventListener('change',async e=>{const files=[...e.target.files
   show(true)}
  show(false);renderSettings()});
 
+/* ---------- roles: personal stats, commission, dialer, Zoho mail, team ---------- */
+const startOf=p=>{const d=new Date();if(p==='week')d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p==='month')d.setDate(1);return iso(d)};
+const mmss=s=>{s=Math.max(0,Math.round(+s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const logsOf=l=>Array.isArray(l.log)?l.log:[];
+const phoneOf=l=>{const p=String(l.phone||'').split(/[,;/]/)[0].trim();return p.replace(/\D/g,'').length>=9?p:''};
+function repStats(name,from){
+ const L=arr().filter(l=>l.owner===name),W=L.filter(l=>l.kind!=='tender');
+ const acts=arr().flatMap(l=>logsOf(l).filter(x=>x.by===name&&x.t&&String(x.t).slice(0,10)>=from).map(x=>({...x,l})));
+ const calls=acts.filter(x=>x.call&&x.call.outcome),spoke=calls.filter(x=>x.call.spoke||/^Spoke/.test(x.call.outcome)).length,talk=calls.reduce((s,x)=>s+(+x.call.secs||0),0);
+ const emails=acts.filter(x=>x.email||/^(Email sent|Proposal emailed)/.test(x.text||''));
+ const P=[...props.values()].filter(p=>p.by===name||leads.get(p.lead)?.owner===name);
+ const sent=P.filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status)),sentP=sent.filter(p=>String(p.sentAt||p.updatedAt||'').slice(0,10)>=from);
+ const won=L.filter(l=>WON.has(l.stage)),wonP=won.filter(l=>String(l.wonAt||'')>=from);
+ const contacted=W.filter(l=>l.stage&&l.stage!=='Not contacted');
+ return {L,W,open:L.filter(isOpenLead),calls,spoke,talk,emails,P,sent,sentP,acc:P.filter(p=>p.status==='Accepted'),won,wonP,contacted,conv:contacted.length?W.filter(l=>WON.has(l.stage)).length/contacted.length:0}}
+
+/* team info (admins): rates, extensions, mailbox status */
+let teamTried=false;
+async function loadTeam(){if(isEmp()||!key)return;teamTried=true;try{teamInfo=await api('/api/users')}catch(e){banner('Could not load the team: '+e.message)}render()}
+const needTeam=()=>{if(!isEmp()&&!teamInfo&&!teamTried)loadTeam()};
+function rateOf(name){if(name===me&&(isEmp()||!teamInfo))return {rate:+profile.rate||0,flat:+profile.flat||0};const u=teamInfo?.users?.find(x=>x.name===name);return u?{rate:+u.rate||0,flat:+u.flat||0}:null}
+
+/* commission: earned once a lead you own becomes a paying client */
+function dealValue(l){const P=[...props.values()].filter(p=>p.lead===l.id).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));const p=P.find(x=>x.status==='Accepted')||P[0];
+ if(p){try{const c=calc(p);if(c.once>0)return c.once}catch(e){}}return +l.price||0}
+function commLines(name){const r=rateOf(name);
+ return arr().filter(l=>l.owner===name&&WON.has(l.stage)).map(l=>{const paid=[...payouts.values()].filter(p=>p.lead===l.id&&p.rep===name),base=dealValue(l),set=r&&(r.rate>0||r.flat>0);
+  const amt=set?Math.round(base*r.rate/100+r.flat):null,paidAmt=paid.reduce((s,p)=>s+(+p.amount||0),0);
+  return {l,rep:name,base,amt,paid,paidAmt,owed:amt==null?0:Math.max(0,amt-paidAmt)}}).sort((a,b)=>String(b.l.wonAt||'').localeCompare(String(a.l.wonAt||'')))}
+const rateText=r=>!r||(!r.rate&&!r.flat)?'not set yet':[r.rate?r.rate+'% of the build price':'',r.flat?R(r.flat)+' per client won':''].filter(Boolean).join(' plus ');
+
+/* employee overview: their own numbers only */
+function renderMyOverview(){const el=$('#ovBody');
+ if(!leadsReady){el.innerHTML='<p class="note">Loading your leads…</p>';return}
+ const t=today(),m=startOf('month'),S=repStats(me,m),Wk=repStats(me,startOf('week')),cm=commLines(me);
+ const earnM=cm.filter(c=>String(c.l.wonAt||'')>=m).reduce((s,c)=>s+(c.amt||0),0),owed=cm.reduce((s,c)=>s+c.owed,0);
+ $('#ovTitle').textContent=`Your desk, ${me}`;
+ $('#ovSub').textContent=`Your leads, calls, proposals and commission. ${arr().filter(l=>!l.owner&&isOpenLead(l)).length} unassigned leads are free to pick up in All leads.`;
+ const due=S.open.filter(l=>l.next&&l.next<=addDays(t,7)).sort((a,b)=>a.next.localeCompare(b.next)||String(a.name).localeCompare(b.name));
+ const sc={};S.W.forEach(l=>sc[l.stage||'Not contacted']=(sc[l.stage||'Not contacted']||0)+1);const mx=Math.max(1,...Object.values(sc));
+ const bars=STAGES.filter(s=>sc[s]).map(s=>`<div class="bar"><span>${esc(s)}</span><span class="t"><i style="width:${sc[s]/mx*100}%;${WON.has(s)?'background:var(--ok)':DEAD.has(s)?'background:var(--ink2)':''}"></i></span><em>${sc[s]}</em></div>`).join('');
+ const P=S.P.slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,6);
+ el.innerHTML=`<div class="figs">
+  <div class="fig"><b>${Wk.calls.length}</b><span>calls this week${Wk.talk?', '+mmss(Wk.talk)+' talking':''}</span></div>
+  <div class="fig"><b>${S.open.length}</b><span>open leads you own</span></div>
+  <div class="fig"><b>${S.sentP.length}</b><span>proposals sent this month</span></div>
+  <div class="fig"><b>${S.wonP.length}</b><span>clients won this month</span></div>
+  <div class="fig"><b>${S.contacted.length?Math.round(S.conv*100)+'%':'-'}</b><span>of contacted leads won</span></div>
+  <div class="fig"><b>${R(earnM)}</b><span>commission this month${owed?', '+R(owed)+' owed':''}</span></div></div>
+ <div class="cols"><div class="card"><h3>Calls and follow-ups due</h3><div class="agenda">${due.length?due.slice(0,30).map(l=>`<div class="item"><div><button class="link" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${l.next<t?'Overdue, ':l.next===t?'Today, ':''}${esc(fmtD(l.next))}${phoneOf(l)?' · '+esc(phoneOf(l)):''}</small></div>${stagePill(l.stage)}</div>`).join(''):'<p class="note">Nothing due in the next seven days.</p>'}</div>
+  <p style="margin:14px 0 0"><a class="btn pri" href="#dialer">Open the dialer</a></p></div>
+ <div style="display:grid;gap:28px;align-content:start">
+  <div class="card"><h3>Your leads by stage</h3>${bars?`<div class="bars">${bars}</div>`:'<p class="note">You do not own any website leads yet. Take one from All leads by setting yourself as the owner.</p>'}</div>
+  <div class="card"><h3>Your proposals</h3>${P.length?P.map(p=>`<div class="item"><div><b>${esc(p.client||'Proposal')}</b><small>${esc(fmtD(String(p.sentAt||p.updatedAt||'').slice(0,10)))}</small></div><span class="pill ${p.status==='Accepted'?'ok':p.status==='Sent'?'blue':''}">${esc(p.status||'Draft')}</span></div>`).join(''):'<p class="note">No proposals yet.</p>'}<p style="margin:12px 0 0"><a href="#proposals">All proposals</a></p></div>
+  <div class="card"><h3>Commission</h3><p class="note" style="margin:0">Your rate: ${esc(rateText(rateOf(me)))}. ${S.won.length} client${S.won.length===1?'':'s'} won in total.</p><p style="margin:12px 0 0"><a href="#commission">See every payment</a></p></div>
+ </div></div>`}
+
+/* admin overview: the team at a glance */
+function teamCard(){needTeam();const m=startOf('month');
+ const U=(teamInfo?.users||[]).filter(u=>u.active);
+ const ppl=U.length?U.map(u=>u.name):allPeople();
+ const known=new Set(ppl.map(n=>n.toLowerCase()));
+ const stray=[...new Set(arr().filter(l=>l.owner&&isOpenLead(l)).map(l=>l.owner))].filter(n=>!known.has(String(n).toLowerCase())&&!['Import','Someone','MiraiStack setup'].includes(n)).sort();
+ const rows=ppl.map(n=>{const s=repStats(n,m),u=U.find(x=>x.name===n),owed=commLines(n).reduce((a,c)=>a+c.owed,0);
+  return `<tr><td><b>${esc(n)}</b>${n===me?' (you)':''}<br><span class="note">${esc([u?.title,u?(u.role==='employee'?'Employee':'Admin'):''].filter(Boolean).join(', '))}</span></td><td class="num">${s.open.length}</td><td class="num">${s.calls.length}</td><td class="num">${s.spoke}</td><td class="num">${s.sentP.length}</td><td class="num">${s.wonP.length}</td><td class="num">${s.contacted.length?Math.round(s.conv*100)+'%':'–'}</td><td class="num">${owed?R(owed):'R0'}</td></tr>`}).join('');
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3>Team this month</h3><a href="#settings" data-team-edit>Manage the team</a></div><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th class="num">Open leads</th><th class="num">Calls</th><th class="num">Conversations</th><th class="num">Proposals sent</th><th class="num">Won</th><th class="num">Win rate</th><th class="num">Commission owed</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="note">No team members yet.</td></tr>'}</tbody></table></div>
+ ${stray.length?`<p class="note" style="margin:12px 0 0">Open leads are also assigned to ${esc(stray.join(', '))}, who ${stray.length===1?'has':'have'} no login. Add them as a team member or reassign those leads.</p>`:''}
+ <p style="margin:12px 0 0"><a href="#commission">Commission</a></p></div>`}
+
+/* commission view */
+function renderCommission(){if(!leadsReady){$('#cmBody').innerHTML='<p class="note">Loading…</p>';return}needTeam();
+ const emp=isEmp(),m=startOf('month');
+ const people=emp?[me]:[...new Set([...allPeople(),...arr().filter(l=>WON.has(l.stage)&&l.owner).map(l=>l.owner)])].sort();
+ const all=people.flatMap(n=>commLines(n));
+ const month=all.filter(c=>String(c.l.wonAt||'')>=m).reduce((s,c)=>s+(c.amt||0),0),owed=all.reduce((s,c)=>s+c.owed,0),paid=all.reduce((s,c)=>s+c.paidAmt,0);
+ $('#cmTitle').textContent=emp?'Your commission':'Commission';
+ $('#cmSub').textContent=emp?`Earned when a lead you own becomes a paying client (the stage reaches Deposit paid). Your rate: ${rateText(rateOf(me))}. Worked out on the accepted proposal's once-off total, or the lead's build price.`:'Earned when a lead reaches Deposit paid (won), at each person\'s rate from Settings, on the accepted proposal\'s once-off total or the lead\'s build price. Mark a payment once it is paid out.';
+ $('#cmFigs').innerHTML=`<div class="fig"><b>${R(month)}</b><span>earned this month</span></div><div class="fig"><b>${R(owed)}</b><span>${emp?'owed to you':'owed to the team'}</span></div><div class="fig"><b>${R(paid)}</b><span>paid out to date</span></div><div class="fig"><b>${all.length}</b><span>paying clients ${emp?'you brought in':'won'}</span></div>`;
+ const unset=people.filter(n=>{const r=rateOf(n);return (emp||commLines(n).length)&&(!r||(!r.rate&&!r.flat))});
+ const warn=emp?(unset.length?'<p class="note">Your commission rate has not been set yet, so amounts show once an admin sets it.</p>':''):(unset.length&&teamInfo?`<p class="note">No rate set for ${esc(unset.join(', '))}. <a href="#settings">Set rates in Settings</a>.</p>`:'');
+ $('#cmBody').innerHTML=warn+(all.length?`<div class="scroll"><table class="stack"><thead><tr><th>Client</th><th>Won on</th>${emp?'':'<th>Person</th>'}<th class="num">Deal value</th><th class="num">Commission</th><th>Status</th></tr></thead><tbody>${all.map(c=>`<tr><td><button class="link" data-open="${esc(c.l.id)}">${esc(c.l.name)}</button></td><td>${esc(fmtD(c.l.wonAt))}</td>${emp?'':`<td>${esc(c.rep)}</td>`}<td class="num">${c.base?R(c.base):'<span class="note">No price yet</span>'}</td><td class="num">${c.amt==null?'<span class="note">Rate not set</span>':R(c.amt)}</td><td>${c.amt==null?'':c.owed<=0?`<span class="pill ok">Paid ${esc(fmtD(c.paid[c.paid.length-1]?.paidAt))}</span>`:emp?`<span class="pill warn">Owed ${R(c.owed)}</span>`:`<button class="btn sm" type="button" data-payout="${esc(c.l.id)}" data-rep="${esc(c.rep)}">${payAsk===c.l.id+'|'+c.rep?'Press again: paid '+R(c.owed)+' to '+esc(c.rep):'Mark '+R(c.owed)+' paid'}</button>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><h2>No paying clients yet</h2><p>${emp?'When a lead you own reaches Deposit paid (won), the commission shows here.':'Commission shows here once a lead with an owner reaches Deposit paid (won).'}</p></div>`)}
+
+/* ---------- dialer ---------- */
+/* Call outcomes. Each one moves the lead to the matching pipeline stage (forward only, or out to a closed stage),
+   sets the response, can update the lead's latest proposal, and suggests the next call date (d days, null = none). */
+const DISPO=[
+ {g:'No connection',o:'No answer',d:2},
+ {g:'No connection',o:'Left voicemail',d:3,st:'Contacted'},
+ {g:'No connection',o:'Wrong number',d:null},
+ {g:'Talked',o:'Call back later',d:3,st:'Contacted',resp:'Responded'},
+ {g:'Talked',o:'Not interested right now',d:90,st:'Not now (revisit)',resp:'Not interested'},
+ {g:'Talked',o:'Do not call again',d:null,st:'Lost / opted out',resp:'Not interested'},
+ {g:'Moving forward',o:'Interested: send the concept',d:2,st:'Replied',resp:'Interested'},
+ {g:'Moving forward',o:'Meeting booked',d:2,st:'Call booked',resp:'Interested'},
+ {g:'Moving forward',o:'Scope agreed: send the proposal',d:1,st:'Scope confirmed',resp:'Interested'},
+ {g:'Proposal',o:'Reviewing the proposal',d:3,st:'Scope confirmed',prop:'Sent'},
+ {g:'Proposal',o:'Accepted: send the deposit invoice',d:2,st:'Scope confirmed',prop:'Accepted',resp:'Interested'},
+ {g:'Proposal',o:'Declined the proposal',d:null,st:'Lost / opted out',prop:'Declined',resp:'Not interested'},
+ {g:'Proposal',o:'Deposit paid',d:null,st:'Deposit paid (won)',prop:'Accepted',resp:'Interested'}];
+const TDISPO=[
+ {g:'No connection',o:'No answer',d:2},
+ {g:'No connection',o:'Left voicemail',d:3},
+ {g:'Talked',o:'Question answered',d:3,resp:'Clarification asked'},
+ {g:'Talked',o:'Preparing our bid',d:3,st:'Preparing bid'},
+ {g:'Outcome',o:'Shortlisted',d:5,resp:'Shortlisted'},
+ {g:'Outcome',o:'Awarded to us',d:null,st:'Won',resp:'Awarded'},
+ {g:'Outcome',o:'Not awarded',d:null,st:'Lost',resp:'Not awarded'}];
+const dispoFor=l=>l?.kind==='tender'?TDISPO:DISPO;
+const latestProp=id=>[...props.values()].filter(p=>p.lead===id).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
+function stageMoves(cur,st,T){const SL=T?TSTAGES:STAGES;cur=cur||SL[0];if(!st||st===cur)return false;if(DEAD.has(st))return true;if(DEAD.has(cur))return true;return SL.indexOf(st)>SL.indexOf(cur)}
+function dispoEffect(l,D){if(!l||!D)return '';const T=l.kind==='tender',bits=[];
+ if(D.st&&stageMoves(l.stage,D.st,T))bits.push('moves to '+D.st);else bits.push('stays at '+(l.stage||(T?'Not started':'Not contacted')));
+ if(D.prop){const P=latestProp(l.id);bits.push(P?(P.status===D.prop?'proposal already '+D.prop:'proposal marked '+D.prop):'no proposal yet'+(D.prop==='Sent'?'':': make one from the lead'))}
+ if(D.st==='Deposit paid (won)')bits.push('counts as a paying client for commission');
+ if(D.o==='Do not call again')bits.push('POPIA: no further contact');
+ return bits.join(', ')}
+
+let payAsk='',dFindMap=new Map();let dSel=null,dOut='',dStart=0,dSecs=0,dTimer=0,dNotes='';
+function dialQueue(){const t=today(),w=$('#dqWhich').value,free=$('#dqFree').checked;
+ return arr().filter(l=>isOpenLead(l)&&phoneOf(l)&&(l.owner===me||(free&&!l.owner))&&(w==='all'||(w==='due'?(l.next&&l.next<=t):(!l.stage||l.stage==='Not contacted'||l.stage==='Not started'))))
+  .sort((a,b)=>String(a.next||'9').localeCompare(String(b.next||'9'))||String(a.name).localeCompare(String(b.name)))}
+function stopTimer(){if(dStart){dSecs=Math.round((Date.now()-dStart)/1000);dStart=0}clearInterval(dTimer);dTimer=0}
+function startTimer(){stopTimer();dSecs=0;dStart=Date.now();dTimer=setInterval(()=>{$$('.dTime').forEach(e=>e.textContent=mmss((Date.now()-dStart)/1000))},1000)}
+const teamPhoneReady=()=>!!(profile.phoneReady||teamInfo?.phone?.ready);
+const toE164=raw=>{let d=String(raw||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='27'+d.slice(1);return /^\d{9,15}$/.test(d)?d:''};
+const samePhone=(a,b)=>{const x=toE164(a),y=toE164(b);return !!x&&x===y};
+
+/* ---------- browser phone: Zadarma WebRTC behind our own buttons ---------- */
+const ZW='https://my.zadarma.com/webphoneWebRTCWidget/v9/js/';
+const WP={st:'off',err:'',call:'',num:'',lead:null,muted:false,held:false,wrap:null,loading:null,price:''};
+const wpOn=()=>!DIAL_OFF&&teamPhoneReady()&&!!profile.ext;
+function wpInit(){if(!wpOn()){WP.st='off';return Promise.resolve()}if(WP.st==='ready')return Promise.resolve();if(WP.loading)return WP.loading;
+ WP.st='loading';WP.err='';wpPaint();
+ WP.loading=(async()=>{try{
+  const r=await api('/api/call',{webrtc:true});
+  if(!window.zdrmWebrtcPhoneInterface){await new Promise((ok,no)=>{const s=document.createElement('script');s.src=ZW+'loader-phone-lib.js';s.onload=ok;s.onerror=()=>no(new Error('Could not load the Zadarma phone'));document.head.append(s)});
+   for(let i=0;i<150&&!(window.zdrmWebrtcPhoneInterface&&window.ZadarmaWebphoneAPI&&window.JsSIP);i++)await new Promise(z=>setTimeout(z,100))}
+  if(!window.zdrmWebrtcPhoneInterface)throw new Error('The Zadarma phone did not load');
+  zdWidget(r.key,r.sip);WP.st='ready'}catch(e){WP.st='error';WP.err=e.message}finally{WP.loading=null}wpPaint()})();
+ return WP.loading}
+function zdWidget(key,sip){const ui=f=>{try{f()}catch(e){}};
+ new window.zdrmWebrtcPhoneInterface({type:'site',key,sip,language:'en',fixed:true,position:{right:'10px',bottom:'5px'},form:'square',
+  getSipsCallback:(sips,code,text)=>{if(sips&&sips.disabled){WP.st='error';WP.err=`Zadarma: ${code||''} ${text||'the browser phone is switched off for this account'}`.trim();wpPaint()}},
+  getStatusMessage:(msg,p)=>wpStatus(msg,p||{}),
+  callbackGetPrice:d=>{WP.price=d&&d.iso?`${d.title}, ${d.cost} ${d.sign} a minute`:'';wpPaint()},
+  callbackEndCall:()=>{ui(()=>zdrmWPhI.finishCall());wpEnded('ended')},
+  labelsCallbackFn:()=>{}})}
+function wpStatus(msg,p){const ui=f=>{try{f()}catch(e){}};
+ if(msg==='BROWSER_NOT_SUPPORTED'||msg==='browserNotSupported'){WP.st='error';WP.err='This browser cannot make calls. Use Chrome, Edge or Firefox.'}
+ else if(msg==='outgoing'){WP.call='dialing'}
+ else if(msg==='confirmed'||msg==='accepted'){if(WP.call!=='live'){WP.call='live';startTimer()}}
+ else if(msg==='incoming'){WP.call='incoming';WP.num=String(p.caller||'');WP.lead=(arr().find(l=>samePhone(phoneOf(l),WP.num))||{}).id||null;ui(()=>{zdrmWPhI.status='incoming'});if(location.hash!=='#dialer')location.hash='#dialer'}
+ else if(msg==='hold'||msg==='unhold'){WP.held=msg==='hold'}
+ else if(/^(canceled|cancelled|rejected|busy|failed|ended|terminated|bye)$/i.test(msg)){ui(()=>{zdrmWPhI.finishCall()});wpEnded(msg)}
+ wpPaint()}
+async function wpCall(raw,leadId){const n=toE164(raw);if(!n){wpNote('That number does not look right.');return}
+ if(WP.call){wpNote('Finish the current call first.');return}
+ if(WP.st!=='ready'){await wpInit();if(WP.st!=='ready'){wpNote(WP.err||'The browser phone is not ready.');return}}
+ WP.num=n;WP.lead=leadId||null;WP.call='dialing';WP.muted=false;WP.held=false;WP.wrap=null;WP.price='';dSecs=0;stopTimer();
+ if(leadId&&leadId!==dSel){dSel=leadId;dOut='';dNotes=''}
+ try{zdrmWPhI.status='call';zdrmWPhI.apiWidget.call(n)}catch(e){WP.call='';wpNote('Could not start the call: '+e.message)}
+ renderDialer()}
+function wpHang(){try{zdrmWPhI.finishCall()}catch(e){}wpEnded('you hung up')}
+function wpEnded(why){if(!WP.call)return;const was=WP.call;WP.call='';stopTimer();
+ if(was==='incoming'&&!WP.lead){wpPaint();return}
+ WP.wrap={lead:WP.lead,secs:was==='live'?dSecs:0,connected:was==='live',why};
+ if(WP.lead){dSel=WP.lead;if(!dOut&&!WP.wrap.connected)dOut='No answer';if(location.hash!=='#dialer')location.hash='#dialer'}
+ renderDialer();setTimeout(()=>$('#dNotes')?.focus(),50)}
+function wpNote(t){const e=$('#dCallMsg')||$('#dPadMsg');if(e)e.textContent=t}
+function wpPaint(){const s=$('#wpState');
+ if(s)s.innerHTML=!wpOn()?(teamPhoneReady()?'Browser phone: add your Zadarma extension under <a href="#profile">My profile</a>':'Browser phone: not connected (an admin adds Zadarma in Settings). Calls use your own phone.')
+  :WP.st==='ready'?'<span class="pill ok">Browser phone ready</span> Calls go out through Zadarma, from extension '+esc(profile.ext)
+  :WP.st==='loading'?'<span class="pill">Connecting the browser phone…</span>':WP.st==='error'?'<span class="pill bad">Browser phone off</span> '+esc(WP.err):'';
+ const box=$('#dCallBox');if(box)box.innerHTML=callBoxHtml();
+ const fab=$('#dialFab');if(fab)fab.classList.toggle('oncall',!!WP.call);const bar=$('#callBar');if(bar){const show=!!WP.call&&location.hash!=='#dialer';bar.hidden=!show;if(show){const l=WP.lead&&leads.get(WP.lead);bar.innerHTML=`<span>${WP.call==='incoming'?'Incoming call':WP.call==='live'?'On a call':'Calling'} ${esc(l?l.name:WP.num)} <b class="dTime">${WP.call==='live'?mmss(dStart?(Date.now()-dStart)/1000:0):''}</b></span>${WP.call==='incoming'?'<button class="btn sm pri" type="button" data-wp="answer">Answer</button>':''}<button class="btn sm" type="button" data-wp="hang">${WP.call==='incoming'?'Decline':'Hang up'}</button><a class="btn sm" href="#dialer">Open the dialer</a>`}}
+ $$('#dAnyGo').forEach(b=>b.textContent=wpOn()&&WP.st!=='error'?'Call':'Call from this device');
+ $$('[data-key]').forEach(b=>b.classList.toggle('dtmf',WP.call==='live'))}
+function callBoxHtml(){const l=dSel&&leads.get(dSel);if(!l)return '';const ph=phoneOf(l),mine=WP.lead===l.id||samePhone(WP.num,ph);
+ if(WP.call&&mine){const st=WP.call==='incoming'?'Incoming call':WP.call==='dialing'?'Calling…':WP.held?'On hold':'Connected';
+  return `<div class="dlive ${WP.call}"><p class="dstate"><b>${st}</b> <span class="dTime">${WP.call==='live'?mmss(dStart?(Date.now()-dStart)/1000:0):''}</span>${WP.price?` <span class="note">${esc(WP.price)}</span>`:''}</p>
+   <div class="dacts">${WP.call==='incoming'?'<button class="btn pri" type="button" data-wp="answer">Answer</button><button class="btn bad" type="button" data-wp="hang">Decline</button>':`${WP.call==='live'?`<button class="btn" type="button" data-wp="mute" aria-pressed="${WP.muted}">${WP.muted?'Unmute':'Mute'}</button><button class="btn" type="button" data-wp="hold" aria-pressed="${WP.held}">${WP.held?'Resume':'Hold'}</button>`:''}<button class="btn bad" type="button" data-wp="hang">Hang up</button>`}</div>
+   ${WP.call==='live'?'<p class="note" style="margin:0">Use the dialpad for menu options (press 1 for…). Write notes while you talk.</p>':''}</div>`}
+ if(WP.call)return `<p class="note">You are on another call. Hang up there first.</p>`;
+ const tel=`<a class="btn${wpOn()&&WP.st!=='error'?'':' pri'}" href="tel:${esc(ph.replace(/[^\d+]/g,''))}" data-dstart>${wpOn()&&WP.st!=='error'?'Use my phone instead':'Call from this device'}</a>`;
+ return `<div class="dacts">${wpOn()&&WP.st!=='error'?`<button class="btn pri" type="button" data-wp="call" ${WP.st==='loading'?'disabled':''}>Call ${esc(ph)}</button>`:''}${tel}${wpOn()?'<button class="btn" type="button" data-dring>Ring my desk phone first</button>':''}</div><p class="note" id="dCallMsg" role="status" style="margin:0"></p>`}
+
+function renderDialer(){if(!leadsReady){$('#dQueue').innerHTML='<p class="note">Loading…</p>';return}
+ if(wpOn()&&WP.st==='off')WP.st='idle';if(wpOn()&&(WP.st==='idle'))wpInit();
+ const Q=dialQueue(),TS=repStats(me,today());
+ if(!dSel||!leads.has(dSel))dSel=Q[0]?.id||null;
+ $('#dFigs').innerHTML=`<div class="fig"><b>${TS.calls.length}</b><span>calls today</span></div><div class="fig"><b>${TS.spoke}</b><span>conversations</span></div><div class="fig"><b>${mmss(TS.talk)}</b><span>talk time today</span></div><div class="fig"><b>${Q.length}</b><span>in this list</span></div>`;
+ if(document.activeElement?.id!=='dFind'){dFindMap=new Map();$('#dClients').innerHTML=arr().filter(l=>phoneOf(l)&&!DEAD.has(l.stage)).sort((a,b)=>String(a.name).localeCompare(String(b.name))).map(l=>{const v=l.name+' · '+phoneOf(l);dFindMap.set(v,l.id);return `<option value="${esc(v)}">`}).join('')}
+ $('#dAnyRing').hidden=!wpOn();
+ $('#dQueue').innerHTML=Q.length?Q.slice(0,200).map(l=>`<div class="item ${l.id===dSel?'on':''}"><div><button class="link" type="button" data-dpick="${esc(l.id)}">${esc(l.name)}</button><small>${esc(phoneOf(l))}${l.next?' · '+(l.next<today()?'overdue, ':'')+esc(fmtD(l.next)):''}${l.owner?'':' · unassigned'}</small></div>${stagePill(l.stage)}</div>`).join(''):`<p class="note">${$('#dqFree').checked?'No calls in this list.':'No calls in this list. Tick Include unassigned to pick up new leads: a lead you call becomes yours.'}</p>`;
+ if(document.activeElement?.closest('#dCard')&&$('#dCallBox')){wpPaint();return}
+ const l=dSel&&leads.get(dSel);if(!l){$('#dCard').innerHTML='<p class="note">Pick someone from the list, find a client, or dial a number.</p>';wpPaint();return}
+ const ph=phoneOf(l),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0],T=l.kind==='tender';
+ const last=logsOf(l).slice(-3).reverse(),DS=dispoFor(l),D=DS.find(x=>x.o===dOut);
+ const nx=D?(D.d!=null?addDays(today(),D.d):''):(l.next&&l.next>today()?l.next:'');
+ const wrap=WP.wrap&&WP.wrap.lead===l.id;const P=latestProp(l.id);
+ const groups=[...new Set(DS.map(x=>x.g))];
+ $('#dCard').innerHTML=`<p class="note" style="margin:0">${esc([l.sector||l.line,l.dm].filter(Boolean).join(', '))} ${stagePill(l.stage)}${P?` <span class="pill">Proposal: ${esc(P.status||'Draft')}</span>`:''}${l.owner?'':' <span class="pill warn">unassigned: becomes yours when you save the call</span>'}</p>
+  <h2 style="margin-top:8px"><button class="link" type="button" data-open="${esc(l.id)}" style="font:inherit">${esc(l.name)}</button></h2>
+  <div class="dnum">${esc(ph)}</div>
+  <div id="dCallBox"></div>
+  <div class="dacts" style="margin-top:0">${wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${/@/.test(em)&&profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:''}${!T?`<button class="btn sm" type="button" data-prop="${esc(l.id)}">${P?'Open the proposal':'Make a proposal'}</button>`:''}</div>
+  ${l.call?`<details ${WP.call?'open':''}><summary><b>Call opener</b></summary><p class="dscript" style="margin-top:8px">${esc(l.call)}</p></details>`:''}
+  <div class="dwrap ${wrap?'on':''}">
+  ${wrap?`<p class="dwraphead"><b>Call ended${WP.wrap.connected?' after '+mmss(WP.wrap.secs):', not answered'}.</b> Pick the outcome and add your notes, then save.</p>`:'<h3 style="margin:0">After the call</h3>'}
+  ${groups.map(g=>`<p class="dgroup">${esc(g)}</p><div class="dout" role="group" aria-label="${esc(g)}">${DS.filter(x=>x.g===g).map(x=>`<button type="button" data-dout="${esc(x.o)}" aria-pressed="${x.o===dOut}">${esc(x.o)}</button>`).join('')}</div>`).join('')}
+  <p class="note" id="dEffect" style="margin:0 0 10px">${D?esc(dispoEffect(l,D)):'Each outcome moves the lead to the matching stage in the pipeline.'}</p>
+  <div class="grid2"><label class="f">Call notes<textarea id="dNotes" style="min-height:110px" placeholder="What they said, objections, what you promised">${esc(dNotes)}</textarea></label><label class="f">Next call<input id="dNext" type="date" value="${esc(nx)}"></label></div>
+  <div class="dacts"><button class="btn pri" type="button" id="dSave">Save and next</button><button class="btn" type="button" id="dSaveStay">Save</button><button class="btn" type="button" id="dSkip">Skip</button></div><p class="note" id="dMsg" role="status" style="margin:0"></p></div>
+  ${last.length?`<h3 style="margin:18px 0 6px">Last notes</h3><div class="log">${last.map(x=>`<div>${esc(x.text)}<br><small>${esc(x.by?nm(x.by):'')}${x.t?' · '+esc(new Date(x.t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</small></div>`).join('')}</div>`:''}`;
+ wpPaint()}
+function dialNext(){const Q=dialQueue(),i=Q.findIndex(l=>l.id===dSel);dSel=(Q[i+1]||Q.find(l=>l.id!==dSel)||{}).id||null;dOut='';dNotes='';dSecs=0;renderDialer()}
+async function saveCall(next){const l=leads.get(dSel);if(!l)return;const msg=$('#dMsg');
+ if(WP.call&&(WP.lead===l.id)){msg.textContent='Hang up first, then save the call.';return}
+ stopTimer();const D=dispoFor(l).find(x=>x.o===dOut);
+ if(!D){msg.textContent='Pick how the call went first.';return}
+ const notes=$('#dNotes').value.trim(),nx=$('#dNext').value,T=l.kind==='tender',t=today(),secs=WP.wrap&&WP.wrap.lead===l.id?WP.wrap.secs:dSecs;
+ let p={lastTouch:t,fuCount:(+l.fuCount||0)+1};if(!l.owner)p.owner=me;p.next=nx||'';
+ if(D.st&&stageMoves(l.stage,D.st,T))p={...p,...stagePatch(l,D.st)};
+ if(D.resp){p.resp=D.resp;p.respAt=t}
+ const how=WP.wrap&&WP.wrap.lead===l.id?'browser':'phone';
+ const text=`Call${secs?' ('+mmss(secs)+')':''}: ${D.o}${notes?'. '+notes:''}`;
+ const ops=[{col:'leads',id:l.id,set:p,push:{field:'log',item:{text,call:{outcome:D.o,secs,how,spoke:/^(Talked|Moving forward|Proposal|Outcome)$/.test(D.g)}}}}];
+ const P=latestProp(l.id);if(D.prop&&P&&P.status!==D.prop)ops.push({col:'proposals',id:P.id,set:{status:D.prop,...(D.prop==='Sent'&&!P.sentAt?{sentAt:new Date().toISOString()}:{})}});
+ $$('#dSave,#dSaveStay').forEach(b=>b.disabled=true);
+ try{await send(ops);WP.wrap=null;const said=dispoEffect(l,D);dOut='';dNotes='';dSecs=0;
+  if(next)dialNext();else renderDialer();banner('');const m=$('#dMsg')||$('#dPadMsg');if(m)m.textContent=`Saved for ${l.name}: ${said}.`}
+ catch(x){msg.textContent='Could not save: '+x.message;$$('#dSave,#dSaveStay').forEach(b=>b.disabled=false)}}
+
+/* ---------- Zoho mail from a lead ---------- */
+let mlLead=null;
+function openMail(id){const l=leads.get(id);if(!l)return;if(!profile.mail?.ready){location.hash='#profile';return}mlLead=id;
+ $('#mlT').textContent='Email '+l.name;$('#mlFrom').textContent='From '+profile.mail.user+', your Zoho mailbox. It is logged on the lead.';
+ $('#mlTo').value=String(l.email||'').split(/[,;\s]/)[0];$('#mlSubj').value=l.subject||'';$('#mlBody').value=l.emailBody||'';$('#mlMsg').textContent='';$('#mlSend').disabled=false;$('#mailDlg').showModal()}
+
+/* ---------- my profile ---------- */
+const ZHOSTS=[['smtppro.zoho.com','Business email on your own domain (most common)'],['smtp.zoho.com','Personal @zoho.com address'],['smtppro.zoho.eu','Business email, Zoho Europe account'],['smtp.zoho.eu','Personal, Zoho Europe account'],['smtppro.zoho.in','Business email, Zoho India account']];
+function renderProfile(){if(document.activeElement?.closest('#pfBody'))return;const m=profile.mail||{},emp=isEmp();
+ $('#pfBody').innerHTML=`<div class="cols"><div style="display:grid;gap:28px;align-content:start">
+ <div class="card"><h3>Zoho Mail</h3><p class="note">${m.ready?`Connected as <b>${esc(m.user)}</b>. Proposals and lead emails can go straight from your mailbox, with a copy in your Zoho Sent folder.`:'Connect your Zoho mailbox to send proposals and lead emails from the desk.'}</p>
+  <div class="grid2"><label class="f">Your Zoho email address<input id="pfMail" type="email" value="${esc(m.user||'')}" placeholder="you@miraistack.co.za"></label>
+  <label class="f">Mail server<select id="pfHost">${ZHOSTS.map(([h,d])=>`<option value="${h}" ${(m.host||'smtppro.zoho.com')===h?'selected':''}>${esc(d)}</option>`).join('')}</select></label></div>
+  <label class="f" style="margin-top:12px">App password<input id="pfPass" type="password" autocomplete="new-password" placeholder="${m.ready?'Saved. Leave blank to keep it':'Paste the app password from Zoho'}"></label>
+  <p class="note">In your Zoho account (accounts.zoho.com) open Security, then App passwords, and generate one named MiraiStack desk. If Zoho refuses the login, check that SMTP access is switched on in Zoho Mail settings under Mail accounts.</p>
+  <div class="dacts"><button class="btn pri" type="button" id="pfSaveM">Save</button>${m.ready?'<button class="btn" type="button" id="pfTest">Test the connection</button><button class="btn" type="button" id="pfOff">Disconnect</button>':''}</div><p class="note" id="pfMMsg" role="status" style="margin:0"></p></div>
+ <div class="card" data-dialonly><h3>Phone</h3><p class="note">Your Zadarma extension, for "Ring my desk phone first" in the dialer: Zadarma rings you, then dials the client, so the client sees the business number. Without it the dialer still calls from your phone.</p>
+  <div class="grid2"><label class="f">Zadarma extension<input id="pfExt" value="${esc(profile.ext||'')}" placeholder="100" inputmode="numeric"></label><label class="f">Your mobile<input id="pfPhone" type="tel" value="${esc(profile.phone||'')}"></label></div>
+  <div class="dacts"><button class="btn" type="button" id="pfSaveP">Save</button></div><p class="note" id="pfPMsg" role="status" style="margin:0"></p></div></div>
+ <div style="display:grid;gap:28px;align-content:start">
+ <div class="card"><h3>Your access</h3><p style="margin:0">${emp?'<b>Employee.</b> You see your own leads and the unassigned ones, your proposals, your calls and your commission. Company money, accounts, goals and settings are for admins.':'<b>Admin.</b> You see and manage everything, including the team, prices and company money.'}</p>${emp?`<p class="note" style="margin:10px 0 0">Commission: ${esc(rateText(rateOf(me)))}.</p>`:''}</div>
+ <div class="card"><h3>Password</h3><p class="note">At least 8 characters. You use it with your name to sign in.</p><div class="grid2"><label class="f">New password<input id="pfPw1" type="password" autocomplete="new-password"></label><label class="f">Again<input id="pfPw2" type="password" autocomplete="new-password"></label></div>
+  <div class="dacts"><button class="btn" type="button" id="pfPw">Change password</button></div><p class="note" id="pfWMsg" role="status" style="margin:0"></p></div></div></div>`}
+async function profileSave(body,msgEl){const e=$(msgEl);e.textContent='Saving…';try{const r=await api('/api/users',body);const u=r.users?.find(x=>x.name===me);if(u)profile={...profile,...u};if(!isEmp())teamInfo=r;e.textContent='Saved.';return r}catch(x){e.textContent=x.message;throw x}}
+
+/* ---------- settings: team and phone line (admins) ---------- */
+function renderTeam(){if(isEmp())return;if(!teamInfo){needTeam();$('#stTeam').innerHTML='<p class="note">Loading the team…</p>';return}
+ if(document.activeElement?.closest('#stTeam,#stPhone'))return;
+ const U=teamInfo.users||[];
+ $('#stTeam').innerHTML=`<div class="scroll"><table class="stack tm"><thead><tr><th>Name</th><th>Job title</th><th>Access</th><th>Commission %</th><th>Per client won (R)</th><th>Zadarma ext</th><th>Zoho mail</th><th>New password</th><th></th></tr></thead><tbody>${U.map(u=>`<tr data-tm="${esc(u.name)}" ${u.active?'':'style="opacity:.6"'}><td><b>${esc(u.name)}</b>${u.name===me?' (you)':''}<br><span class="note">${u.active?(u.env?'Signs in with the server password':'Signs in with a desk password'):'Removed'}</span></td>
+  <td><input data-k="title" value="${esc(u.title||'')}" placeholder="Sales rep" aria-label="Job title"></td>
+  <td><select data-k="role" aria-label="Access" ${u.name===me?'disabled':''}><option value="admin" ${u.role!=='employee'?'selected':''}>Admin</option><option value="employee" ${u.role==='employee'?'selected':''}>Employee</option></select></td>
+  <td><input data-k="rate" type="number" min="0" max="100" step="0.5" value="${u.rate||''}" aria-label="Commission percent"></td><td><input data-k="flat" type="number" min="0" step="50" value="${u.flat||''}" aria-label="Amount per client"></td>
+  <td><input data-k="ext" value="${esc(u.ext||'')}" aria-label="Extension"></td><td>${u.mail?.ready?`<span class="pill ok">${esc(u.mail.user)}</span>`:'<span class="note">Not connected</span>'}</td>
+  <td><input data-k="password" type="password" autocomplete="new-password" aria-label="New password" placeholder="Keep current"></td>
+  <td style="white-space:nowrap"><button class="btn sm" type="button" data-tmsave>Save</button> ${u.name===me?'':u.active?'<button class="btn sm" type="button" data-tmdel>Remove</button>':'<button class="btn sm" type="button" data-tmback>Restore</button>'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card" style="margin-top:16px"><h3>Add a team member</h3><div class="rowform"><label class="f">Name<input id="tmName" maxlength="40"></label><label class="f">Job title<input id="tmTitle" maxlength="60" placeholder="Sales rep"></label><label class="f">Access<select id="tmRole"><option value="employee">Employee</option><option value="admin">Admin</option></select></label><label class="f">Password<input id="tmPw" type="password" autocomplete="new-password" placeholder="8 characters or more"></label><label class="f">Commission %<input id="tmRate" type="number" min="0" max="100" step="0.5"></label><label class="f">Per client won (R)<input id="tmFlat" type="number" min="0" step="50"></label><button class="btn pri" type="button" id="tmAdd">Add</button></div>
+ <p class="note" style="margin:10px 0 0">They sign in with their name and this password, and can change the password under My profile. Removing someone signs them out; their leads stay where they are.</p></div><p class="note" id="tmMsg" role="status">${esc(teamMsg)}</p>`;
+ const ph=teamInfo.phone||{};
+ $('#stPhone').innerHTML=`<div class="card"><p style="margin:0 0 8px">${ph.ready?`<span class="pill ok">Zadarma connected</span> API key ${esc(ph.key||'')}`:'<span class="pill">Not connected</span>'}</p>
+  <p class="note">Calls work without this: the dialer opens your phone's dialer (or a softphone on a computer) and logs the call. Connect Zadarma so the desk rings each person's extension first and then the client, from a business number. Zadarma's cloud PBX is free with its free account, browser and app softphones included, and it has Durban 031 numbers. Calls are paid per minute from prepaid credit.</p>
+  <ol class="note" style="margin:0 0 12px;padding-left:20px"><li>Sign up at zadarma.com and choose a South African number, or port your existing one.</li><li>In the PBX, create one extension per person and put it on their row above.</li><li>Under Settings, Integrations and API, generate the API key and secret and paste them here.</li></ol>
+  <div class="rowform"><label class="f">API key<input id="phKey" autocomplete="off"></label><label class="f">Secret<input id="phSecret" type="password" autocomplete="off"></label><button class="btn pri" type="button" id="phSave">Connect</button>${ph.ready?'<button class="btn" type="button" id="phTest">Test</button><button class="btn" type="button" id="phClear">Disconnect</button>':''}</div><p class="note" id="phMsg" role="status" style="margin:8px 0 0"></p></div>`}
+let teamMsg='';async function teamPost(body,msg){teamMsg='';const e=$(msg);e.textContent='Saving…';try{teamInfo=await api('/api/users',body);const done=body.action==='save'&&body.password&&$('#tmName')?.value?body.name+' can now sign in with their name and that password.':'Saved.';if(body.action==='save')['tmName','tmTitle','tmPw','tmRate','tmFlat'].forEach(i=>{const x=$('#'+i);if(x&&x.value&&$('#tmName').value===body.name)x.value=''});document.activeElement?.blur?.();const u=teamInfo.users?.find(x=>x.name===me);if(u)profile={...profile,...u};renderTeam();render();if(msg==='#tmMsg')teamMsg=done;const e2=$(msg);if(e2)e2.textContent=done}catch(x){const e2=$(msg);if(e2)e2.textContent=x.message}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.dial!==undefined){if(DIAL_OFF)return;dSel=t.dataset.dial;dOut='';dNotes='';dSecs=0;if($('#dlg').open)$('#dlg').close();if(location.hash!=='#dialer')location.hash='#dialer';else renderDialer();return}
+ if(t.dataset.mail!==undefined){e.preventDefault();openMail(t.dataset.mail);return}
+ if(t.dataset.dpick!==undefined){if(!WP.call)stopTimer();dSel=t.dataset.dpick;dOut='';dNotes='';dSecs=0;const l=leads.get(dSel);if(l)$('#dAny').value=phoneOf(l);renderDialer();return}
+ if(t.dataset.dstart!==undefined){startTimer();return}
+ if(t.dataset.dring!==undefined){const l=leads.get(dSel);if(!l)return;t.disabled=true;$('#dMsg').textContent='Ringing your extension…';try{const r=await api('/api/call',{lead:l.id,to:phoneOf(l)});$('#dMsg').textContent=r.message;startTimer()}catch(x){$('#dMsg').textContent=x.message}finally{t.disabled=false}return}
+ if(t.dataset.dout!==undefined){dOut=t.dataset.dout;dNotes=$('#dNotes')?.value||'';const l=leads.get(dSel),D=dispoFor(l).find(x=>x.o===dOut);$$('[data-dout]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dout===dOut));if(D)$('#dNext').value=D.d!=null?addDays(today(),D.d):'';$('#dEffect').textContent=dispoEffect(l,D);return}
+ if(t.dataset.wp!==undefined){const w=t.dataset.wp;try{if(w==='call'){const l=leads.get(dSel);if(l)wpCall(phoneOf(l),l.id)}else if(w==='hang')wpHang();else if(w==='answer'){zdrmWPhI.answer();WP.call='live';startTimer();if(location.hash!=='#dialer')location.hash='#dialer';wpPaint()}else if(w==='mute'){WP.muted=!WP.muted;zdrmWPhI.apiWidget.micSwitch(WP.muted?'off':'on');wpPaint()}else if(w==='hold'){zdrmWPhI.apiWidget.isOnHold()?zdrmWPhI.apiWidget.unhold():zdrmWPhI.apiWidget.hold();WP.held=!WP.held;wpPaint()}}catch(x){wpNote('The phone did not respond: '+x.message)}return}
+ if(t.id==='dSave')return saveCall(true);
+ if(t.id==='dSaveStay')return saveCall(false);
+ if(t.id==='dSkip'){if(!WP.call)stopTimer();WP.wrap=null;dialNext();return}
+ if(t.dataset.key!==undefined){if(WP.call==='live'){try{zdrmWPhI.apiWidget.sendDTMF(t.dataset.key)}catch(x){}return}const i=$('#dAny');i.value+=t.dataset.key;$('#dPadMsg').textContent='';return}
+ if(t.id==='dBack'){const i=$('#dAny');i.value=i.value.slice(0,-1);return}
+ if(t.id==='dAnyGo'){e.preventDefault();const n=$('#dAny').value.replace(/[^\d+*#]/g,'');if(n.replace(/\D/g,'').length>=9){const ml=arr().find(l=>samePhone(phoneOf(l),n));if(wpOn()&&WP.st!=='error'){wpCall(n,ml?ml.id:null)}else{padLog(n);location.href='tel:'+n}}else{$('#dPadMsg').textContent='Enter a full number, or pick a client above.';$('#dAny').focus()}return}
+ if(t.id==='dAnyRing'){const n=$('#dAny').value.trim();if(n.replace(/\D/g,'').length<9){$('#dPadMsg').textContent='Enter a full number, or pick a client above.';return}t.disabled=true;$('#dPadMsg').textContent='Ringing your extension…';
+  const l=dSel&&leads.get(dSel),lead=l&&phoneOf(l).replace(/\D/g,'')===n.replace(/\D/g,'')?l.id:'';
+  try{const r=await api('/api/call',{lead,to:n});$('#dPadMsg').textContent=r.message;if(lead)startTimer()}catch(x){$('#dPadMsg').textContent=x.message}finally{t.disabled=false}return}
+ if(t.id==='mlClose'){$('#mailDlg').close();return}
+ if(t.id==='mlSend'){const f=$('#mlForm');if(!f.reportValidity())return;t.disabled=true;$('#mlMsg').textContent='Sending from '+profile.mail.user+'…';
+  try{const r=await api('/api/mail',{lead:mlLead,to:$('#mlTo').value,subject:$('#mlSubj').value,text:$('#mlBody').value});$('#mlMsg').textContent=r.message+'.';setTimeout(()=>$('#mailDlg').close(),900);pull()}catch(x){$('#mlMsg').textContent=x.message;t.disabled=false}return}
+ if(t.dataset.payout!==undefined){const c=commLines(t.dataset.rep).find(x=>x.l.id===t.dataset.payout);if(!c||!c.owed)return;
+  const k=c.l.id+'|'+c.rep;if(payAsk!==k){payAsk=k;t.textContent='Press again: paid '+R(c.owed)+' to '+c.rep;return}payAsk='';t.disabled=true;const r=rateOf(c.rep)||{};
+  try{await send([{col:'payouts',id:newId('po'),set:{rep:c.rep,lead:c.l.id,client:c.l.name,amount:c.owed,base:c.base,rate:r.rate||0,flat:r.flat||0,paidAt:today()}}])}catch(x){banner('Could not save: '+x.message);t.disabled=false}return}
+ if(t.dataset.tmsave!==undefined||t.dataset.tmdel!==undefined||t.dataset.tmback!==undefined){const row=t.closest('[data-tm]'),g=k=>row.querySelector(`[data-k="${k}"]`)?.value;const name=row.dataset.tm;
+  if(t.dataset.tmdel!==undefined){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to remove '+name;return}return teamPost({action:'remove',name},'#tmMsg')}
+  return teamPost({action:'save',name,title:g('title'),role:g('role'),rate:g('rate'),flat:g('flat'),ext:g('ext'),password:g('password')||undefined,active:true},'#tmMsg')}
+ if(t.id==='tmAdd'){const name=$('#tmName').value.trim();if(!name){$('#tmName').focus();return}return teamPost({action:'save',name,title:$('#tmTitle').value.trim(),role:$('#tmRole').value,password:$('#tmPw').value,rate:$('#tmRate').value,flat:$('#tmFlat').value,active:true},'#tmMsg')}
+ if(t.id==='phSave')return teamPost({action:'phone',key:$('#phKey').value,secret:$('#phSecret').value},'#phMsg');
+ if(t.id==='phClear'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to disconnect';return}return teamPost({action:'phone',clear:true},'#phMsg')}
+ if(t.id==='phTest'){$('#phMsg').textContent='Checking…';try{const r=await api('/api/call',{test:true});$('#phMsg').textContent='Connected. Zadarma balance: '+r.balance+' '+r.currency}catch(x){$('#phMsg').textContent=x.message}return}
+ if(t.id==='pfSaveM'){const pass=$('#pfPass').value;try{await profileSave({action:'profile',mailUser:$('#pfMail').value.trim(),mailHost:$('#pfHost').value,mailPass:pass||undefined},'#pfMMsg');if(pass&&profile.mail?.ready){$('#pfMMsg').textContent='Saved. Checking the connection…';try{const r=await api('/api/mail',{test:true});$('#pfMMsg').textContent=r.message}catch(x){$('#pfMMsg').textContent=x.message}}document.activeElement.blur();renderProfile()}catch(x){}return}
+ if(t.id==='pfTest'){$('#pfMMsg').textContent='Checking…';try{const r=await api('/api/mail',{test:true});$('#pfMMsg').textContent=r.message}catch(x){$('#pfMMsg').textContent=x.message}return}
+ if(t.id==='pfOff'){try{await profileSave({action:'profile',mailUser:''},'#pfMMsg');document.activeElement.blur();renderProfile()}catch(x){}return}
+ if(t.id==='pfSaveP'){try{await profileSave({action:'profile',ext:$('#pfExt').value.trim(),phone:$('#pfPhone').value.trim()},'#pfPMsg')}catch(x){}return}
+ if(t.id==='pfPw'){const a=$('#pfPw1').value,b=$('#pfPw2').value;if(a.length<8){$('#pfWMsg').textContent='Use at least 8 characters.';return}if(a!==b){$('#pfWMsg').textContent='The two passwords do not match.';return}
+  try{await profileSave({action:'password',password:a},'#pfWMsg');key=a;localStorage.msKey=a;$('#pfPw1').value=$('#pfPw2').value='';$('#pfWMsg').textContent='Password changed. Use it next time you sign in.'}catch(x){}return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='dNotes')dNotes=e.target.value;
+ if(e.target.id==='dFind'){const v=e.target.value.trim(),id=dFindMap.get(v);if(id){const l=leads.get(id);stopTimer();dSel=id;dOut='';dNotes='';dSecs=0;$('#dAny').value=phoneOf(l);$('#dPadMsg').textContent='';e.target.value='';e.target.blur();renderDialer()}else if(/^[\d\s+()-]{6,}$/.test(v)){$('#dAny').value=v}}});
+$('#dAny').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#dAnyGo').click()}});
+function padLog(n){const l=dSel&&leads.get(dSel);if(l&&phoneOf(l).replace(/\D/g,'')===n.replace(/\D/g,''))startTimer()}
+$('#dqWhich').addEventListener('change',()=>{dSel=null;renderDialer()});$('#dqFree').addEventListener('change',()=>{dSel=null;renderDialer()});
+$('#sdZoho').addEventListener('click',async()=>{const b=$('#sdZoho'),c=sendCtx;if(!c)return;b.disabled=true;$('#sdMsg').textContent='Sending from '+profile.mail.user+'…';
+ try{const r=await api('/api/mail',{lead:c.lead&&leads.has(c.lead)?c.lead:'',to:$('#sdTo').value,subject:$('#sdSubj').value,text:$('#sdBody').value,attach:{name:c.name,type:'application/pdf',data:await fileB64(c.pdf)}});
+  const to=oneLine($('#sdTo').value),ops=[{col:'proposals',id:c.propId,set:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to}}];
+  if(c.lead&&leads.has(c.lead)&&['Not contacted','Not started'].includes(leads.get(c.lead).stage))ops.push({col:'leads',id:c.lead,set:stagePatch(leads.get(c.lead),'Contacted')});
+  await send(ops);$('#pStatus').value='Sent';$('#sendDlg').close();$('#pMsg').textContent=r.message+'. Marked as sent and logged on the lead.'}catch(x){$('#sdMsg').textContent=x.message}finally{b.disabled=false}});
+
 /* ---------- render all ---------- */
 function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
- $('#nSet').textContent=docTodo().length||'';$('#nHist').textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
+ $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();const v=location.hash.slice(1)||'overview';
- if(v==='overview'||!VIEWS.includes(v))renderOverview();if(v==='leads')renderLeads();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 /* ---------- boot ---------- */
 initProp();renderPaper();route();
-function showWho(){$('#who').innerHTML=me?`Signed in as <b>${esc(me)}</b><br><button type="button" id="signOut" class="btn sm" style="margin-top:8px;background:transparent;color:#cfe0de;border-color:#2b4a48">Sign out</button>`:''}
+function showWho(){$('#who').innerHTML=me?`Signed in as <b>${esc(me)}</b>${isEmp()?' (employee)':''}<br><button type="button" id="signOut" class="btn sm" style="margin-top:8px;background:transparent;color:#cfe0de;border-color:#2b4a48">Sign out</button>`:''}
 function showLogin(msg){const d=$('#login');$('#lgMsg').textContent=msg||'';$('#lgName').value=me;if(!d.open)d.showModal()}
 $('#lgForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#lgName').value.trim(),k=$('#lgKey').value;if(!n||!k)return;
  me=n;key=k;$('#lgMsg').textContent='Checking…';
- try{const r=await api('/api/state');if(r.me)me=r.me;if(Array.isArray(r.team))team=r.team;applyState(r.state);localStorage.msName=me;localStorage.msKey=key;$('#lgMsg').textContent='';$('#login').close();showWho()}catch(x){$('#lgMsg').textContent=x.message}});
+ try{const r=await api('/api/state');if(r.me)me=r.me;if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);localStorage.msName=me;localStorage.msKey=key;$('#lgMsg').textContent='';$('#login').close();showWho()}catch(x){$('#lgMsg').textContent=x.message}});
 $('#login').addEventListener('cancel',e=>e.preventDefault());
-document.addEventListener('click',e=>{if(e.target.id==='signOut'){localStorage.removeItem('msKey');key='';leads.clear();props.clear();leadsReady=false;render();showLogin('')}});
-if(me&&key){showWho();pull()}else showLogin('');
+document.addEventListener('click',e=>{if(e.target.id==='signOut'){localStorage.removeItem('msKey');localStorage.removeItem('msRole');role='admin';profile={};teamInfo=null;document.body.classList.remove('emp');key='';leads.clear();props.clear();leadsReady=false;render();showLogin('')}});
+document.body.classList.toggle('emp',isEmp());if(me&&key){showWho();pull()}else showLogin('');
 setInterval(()=>{if(document.visibilityState==='visible'&&!$('#dlg').open)pull()},45000);
 addEventListener('focus',()=>pull());
 }

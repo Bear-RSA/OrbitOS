@@ -16,7 +16,7 @@ export const SELF_SERVE_CHECKOUT =
 
 /**
  * Where upgrade requests are sent, and the address shown on the
- * contact-sales page. OrbitOS is a Mirai Stack product, so sales goes to
+ * contact-sales page. OrbitOS is a MiraiStack product, so sales goes to
  * Mirai's accounts inbox; NEXT_PUBLIC_SALES_EMAIL overrides it.
  */
 export const SALES_EMAIL =

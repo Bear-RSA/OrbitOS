@@ -11,7 +11,9 @@ const safe = n => String(n || 'document').normalize('NFKD').replace(/[^\w.\- ]+/
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!whoIs(req).ok) return res.status(401).json({ error: 'Wrong password' });
+  const who = await whoIs(req);
+  if (!who.ok) return res.status(401).json({ error: 'Wrong password' });
+  if (req.method === 'POST' && who.role === 'employee') return res.status(403).json({ error: 'Only an admin can upload company documents' });
   try {
     if (req.method === 'POST') {
       const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});

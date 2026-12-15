@@ -1,6 +1,8 @@
 "use server";
 
 import { requireDeskCaller } from "@/lib/desk/access";
+import { readDeskWho } from "@/lib/desk/people";
+import { canSeeLead, canSeeProposal, isDeskAdmin } from "@/lib/desk/roles";
 import { eventFigures, goalFigures, isDeskDate, prospectFigures, type DeskDashboardStats } from "@/lib/desk/stats";
 import { readDeskCollections } from "@/lib/desk/store";
 
@@ -10,6 +12,9 @@ import { readDeskCollections } from "@/lib/desk/store";
 /*  Goals, events and prospects, as the desk itself counts them. Only  */
 /*  members of the desk's workspace get an answer; for everyone else   */
 /*  it says there is nothing to show, and the dashboard shows nothing. */
+/*                                                                     */
+/*  An employee's figures count only the leads and proposals they see  */
+/*  on the desk, and leave the money goals out.                        */
 /*                                                                     */
 /*  `today` is the viewer's own calendar day (YYYY-MM-DD), because     */
 /*  "due today" and "this month" mean the viewer's day, not the        */
@@ -24,17 +29,18 @@ export async function getDeskDashboardStatsAction(today: string): Promise<Result
 
   const day = isDeskDate(today) ? today : new Date().toISOString().slice(0, 10);
   try {
-    const { leads, proposals, goals, events } = await readDeskCollections(caller.orgId, [
-      "leads",
-      "proposals",
-      "goals",
-      "events",
+    const [all, who] = await Promise.all([
+      readDeskCollections(caller.orgId, ["leads", "proposals", "goals", "events"]),
+      readDeskWho(caller.orgId, caller.uid),
     ]);
+    const leads = all.leads.filter((l) => canSeeLead(l, who));
+    const seen = new Set(leads.map((l) => l.id));
+    const proposals = all.proposals.filter((p) => canSeeProposal(p, who, (id) => seen.has(id)));
     return {
       success: true,
       stats: {
-        goals: goalFigures(goals, day),
-        events: eventFigures(events, leads, day),
+        goals: isDeskAdmin(who) ? goalFigures(all.goals, day) : null,
+        events: eventFigures(all.events, leads, day),
         prospects: prospectFigures(leads, proposals, day),
       },
     };

@@ -3,34 +3,62 @@
 // and retry if someone else saved in between.
 import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { createHash, timingSafeEqual } from 'node:crypto';
+import { readUsers, checkPassword } from './_users.js';
 
 const PATH = 'desk/state.json';
-const COLS = new Set(['leads', 'proposals', 'money', 'settings', 'events', 'content', 'goals', 'services', 'docs']);
+const COLS = new Set(['leads', 'proposals', 'money', 'settings', 'events', 'content', 'goals', 'services', 'docs', 'payouts']);
 const ID = /^[\w-]{1,80}$/;
 
 const h = v => createHash('sha256').update(String(v)).digest();
 const same = (a, b) => a.length === b.length && timingSafeEqual(a, b);
 
-// Who is signing in: the shared team password, or a personal password from
-// TEAM_USERS (JSON of name -> sha256 hex of that person's password).
-export function whoIs(req) {
-  const got = h(req.headers['x-team-key'] || '');
+// Who is signing in, and with what role:
+//  1. a personal desk login (name + password, scrypt-hashed in desk/users.json)
+//  2. a personal password from TEAM_USERS (JSON of name -> sha256 hex)
+//  3. the shared team password (setup key, admin)
+// Roles: 'admin' sees everything; 'employee' sees their own and unassigned leads,
+// their proposals and commission, never company money.
+export async function whoIs(req) {
+  const key = req.headers['x-team-key'] || '';
+  if (!key) return { ok: false, user: null };
+  let name = '';
+  try { name = decodeURIComponent(req.headers['x-team-user'] || '').trim(); } catch { name = ''; }
   let users = {};
-  try { users = JSON.parse(process.env.TEAM_USERS || '{}'); } catch { users = {}; }
-  for (const [name, hex] of Object.entries(users)) {
-    if (/^[0-9a-f]{64}$/i.test(String(hex)) && same(got, Buffer.from(hex, 'hex'))) return { ok: true, user: name };
+  try { users = (await readUsers()).users || {}; } catch { users = {}; }
+  const found = Object.keys(users).find(n => n.toLowerCase() === name.toLowerCase());
+  if (found) {
+    const u = users[found];
+    if (u.hash && u.active !== false && checkPassword(found, key, u.hash)) return { ok: true, user: found, role: u.role || 'employee', u };
+  }
+  const got = h(key);
+  let env = {};
+  try { env = JSON.parse(process.env.TEAM_USERS || '{}'); } catch { env = {}; }
+  for (const [n, hex] of Object.entries(env)) {
+    if (/^[0-9a-f]{64}$/i.test(String(hex)) && same(got, Buffer.from(hex, 'hex'))) {
+      const u = users[n] || {};
+      if (u.active === false) return { ok: false, user: null };
+      return { ok: true, user: n, role: u.role || 'admin', u };
+    }
   }
   const want = process.env.TEAM_PASSWORD || '';
-  if (want && same(got, h(want))) return { ok: true, user: null };
+  if (want && same(got, h(want))) return { ok: true, user: null, role: 'admin', u: {} };
   return { ok: false, user: null };
 }
 
-export function teamNames() {
+export function envNames() {
   try { return Object.keys(JSON.parse(process.env.TEAM_USERS || '{}')); } catch { return []; }
 }
 
-export function authorised(req) {
-  return whoIs(req).ok;
+export async function teamNames() {
+  let users = {};
+  try { users = (await readUsers()).users || {}; } catch { users = {}; }
+  const names = new Set(envNames());
+  for (const [n, u] of Object.entries(users)) { if (u.active === false) names.delete(n); else if (u.hash || names.has(n)) names.add(n); }
+  return [...names].sort();
+}
+
+export async function authorised(req) {
+  return (await whoIs(req)).ok;
 }
 
 export async function readState(path = PATH) {
@@ -109,9 +137,10 @@ export function applyOps(state, ops, by) {
   return state;
 }
 
-export async function mutate(ops, by) {
+export async function mutate(ops, by, check) {
   for (let i = 0; i < 6; i++) {
     const { state, etag } = await readState();
+    if (check) check(state);
     applyOps(state, ops, by);
     try { await writeState(state, etag); return state; }
     catch (e) {

@@ -336,7 +336,7 @@ export async function sendEngagementInvite(params: SendInviteParams): Promise<Se
           content: Buffer.from(ics, "utf8").toString("base64"),
           /* The method has to travel on the content type. Without it the
              attachment is just a file, and the client renders no RSVP. */
-          content_type: `text/calendar; charset=utf-8; method=${method}`,
+          contentType: `text/calendar; charset=utf-8; method=${method}`,
         },
       ],
     });

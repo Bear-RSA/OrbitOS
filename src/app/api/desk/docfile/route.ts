@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cloudinary } from "@/lib/cloudinary";
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withDeskAdmin, withDeskCaller } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
 
 /* ------------------------------------------------------------------ */
@@ -42,7 +42,7 @@ const folderFor = (orgId: string) => `orbitos/desk/${orgId}/docs`;
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withDeskAdmin("Only an admin can upload company documents", async (caller) => {
     const body = await readJson(req);
     if (!DESK_ID.test(String(body.id || ""))) return deskJson({ error: "Bad document id" }, 400);
     const type = TYPES.test(String(body.type || "")) ? String(body.type) : "application/octet-stream";

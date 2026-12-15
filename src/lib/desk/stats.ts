@@ -270,7 +270,8 @@ export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: s
 }
 
 export interface DeskDashboardStats {
-  goals: GoalFigures;
+  /** Null for a desk employee, who does not see company money. */
+  goals: GoalFigures | null;
   events: EventFigures;
   prospects: ProspectFigures;
 }

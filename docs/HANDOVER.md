@@ -67,7 +67,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 ```
 
 Never rotate `CALENDAR_FEED_SECRET` casually. Doing so breaks every calendar
-subscription and every RSVP link already sitting in a guest's inbox.
+subscription and every RSVP link already sitting in a guest's inbox, and
+everyone has to reconnect their Zoho mailbox in the sales desk.
 
 ## 4. Deploying
 

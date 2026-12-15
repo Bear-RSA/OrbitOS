@@ -20,6 +20,7 @@ export const DESK_COLLECTIONS = [
   "goals",
   "services",
   "docs",
+  "payouts",
 ] as const;
 
 export type DeskCollection = (typeof DESK_COLLECTIONS)[number];

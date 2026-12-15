@@ -150,7 +150,7 @@ function buildHtml(params: SendHealthReportParams): string {
     <div class="footer">
       You're receiving this as an owner of <strong>${esc(orgName)}</strong>.
       Turn it off under <a href="${esc(settingsUrl)}">Settings → Notifications</a>.<br>
-      OrbitOS by Mirai Stack
+      OrbitOS by MiraiStack
     </div>
   </div>
 </body>

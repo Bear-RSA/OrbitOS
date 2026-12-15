@@ -162,7 +162,7 @@ export default function OnboardingPage() {
                 autoComplete="organization"
                 aria-invalid={errors.orgName ? true : undefined}
                 aria-describedby={errors.orgName ? "onboard-org-error" : undefined}
-                placeholder="e.g. Mirai Stack"
+                placeholder="e.g. MiraiStack"
                 {...register("orgName")}
               />
               {errors.orgName && (

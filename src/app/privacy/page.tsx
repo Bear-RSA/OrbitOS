@@ -170,7 +170,7 @@ export default function PrivacyPage() {
             <section className="pt-20 border-t border-white/[0.04]">
               <div className="bg-surface-card p-10 rounded-2xl ring-1 ring-white/[0.04]">
                 <h2 className="text-xl mb-4">Contact Information</h2>
-                <p className="text-sm mb-6">For questions regarding this policy, please contact our Information Officer: Mirai Stack (Pty) Ltd</p>
+                <p className="text-sm mb-6">For questions regarding this policy, please contact our Information Officer: MiraiStack (Pty) Ltd</p>
                 <Link href="mailto:feedback@miraistack.co.za" className="text-ink font-medium hover:underline">feedback@miraistack.co.za</Link>
               </div>
             </section>

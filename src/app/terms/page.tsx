@@ -35,7 +35,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-2xl mb-6">1. Acceptance of Terms</h2>
               <p>
-                By accessing or using OrbitOS (&quot;Service&quot;), operated by Miraistack (Pty) Ltd (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, you may not access or use the Service.
+                By accessing or using OrbitOS (&quot;Service&quot;), operated by MiraiStack (Pty) Ltd (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, you may not access or use the Service.
               </p>
             </section>
 
@@ -127,7 +127,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-2xl mb-6">13. Limitation of Liability</h2>
               <p>
-                To the maximum extent permitted by law, Miraistack (Pty) Ltd shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the Service.
+                To the maximum extent permitted by law, MiraiStack (Pty) Ltd shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the Service.
               </p>
             </section>
 

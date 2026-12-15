@@ -1,5 +1,7 @@
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DeskOpError, validateOps } from "@/lib/desk/ops";
+import { readDeskWho } from "@/lib/desk/people";
+import { viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskState } from "@/lib/desk/store";
 
 /* Saves a batch of the page's changes. They are recorded under the
@@ -9,8 +11,9 @@ export async function POST(req: Request) {
     const body = await readJson(req);
     try {
       const ops = validateOps(body.ops);
-      await mutateDesk(caller.orgId, ops, caller.name);
-      return deskJson({ state: await readDeskState(caller.orgId), me: caller.name });
+      const who = await readDeskWho(caller.orgId, caller.uid);
+      await mutateDesk(caller.orgId, ops, caller.name, who);
+      return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role });
     } catch (err) {
       if (err instanceof DeskOpError) return deskJson({ error: err.message }, err.status);
       console.error("[Desk] Could not save:", err);

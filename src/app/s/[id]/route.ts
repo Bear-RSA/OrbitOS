@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { deskOrgId } from "@/lib/desk/access-client";
 import { DESK_ID } from "@/lib/desk/ops";
-import { readDeskLead } from "@/lib/desk/store";
+import { readDeskLead, readLatestProposal } from "@/lib/desk/store";
 import { page } from "@/lib/desk/site-page.js";
 
 /* ------------------------------------------------------------------ */
@@ -10,7 +10,9 @@ import { page } from "@/lib/desk/site-page.js";
 /*  The link the sales desk sends a prospect. No account is needed to  */
 /*  open it, so the path is listed in `lib/auth/public-routes`. Only   */
 /*  leads the desk has generated a site for are served, and the page   */
-/*  renders only public-safe fields (`site-page.js` says which).       */
+/*  renders only public-safe fields (`site-page.js` says which). Its   */
+/*  review tab shows the lead's pain points and the prices on the      */
+/*  proposal saved last.                                               */
 /* ------------------------------------------------------------------ */
 
 const notFound = () =>
@@ -27,7 +29,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   try {
     const lead = await readDeskLead(orgId, id);
     if (!lead || !lead.gen) return notFound();
-    return new NextResponse(page(lead) as string, {
+    return new NextResponse(page(lead, await readLatestProposal(orgId, id)) as string, {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
