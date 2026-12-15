@@ -21,6 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { setPresenceMode } from "@/lib/queries/status";
 import { User } from "@/types/auth";
 import { PresenceMode, ThemeMode } from "@/types/preferences";
@@ -200,6 +201,16 @@ export function GeneralSection({ user }: { user: User }) {
             busy={pending === "reducedMotion"}
             onChange={(next) => update({ reducedMotion: next })}
           />
+          {isDeskOrg(user.orgId) && (
+            <ToggleRow
+              id="pref-desk-glass"
+              title="See-through sales desk"
+              description="Shows the moving planet behind the sales desk. Off keeps the desk solid and easier to read."
+              checked={preferences.deskGlass}
+              busy={pending === "deskGlass"}
+              onChange={(next) => update({ deskGlass: next })}
+            />
+          )}
           <SegmentedRow<ThemeMode>
             title="Appearance"
             description={

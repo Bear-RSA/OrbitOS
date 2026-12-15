@@ -31,6 +31,11 @@ export interface UserPreferences {
   theme: ThemeMode;
   /** Suppresses animation and scroll-reveal motion app-wide. */
   reducedMotion: boolean;
+  /**
+   * Lets the planet show through the sales desk's panels. Off by default:
+   * the desk is a working screen, so it starts solid and still.
+   */
+  deskGlass: boolean;
   /** 24-hour clock in the dashboard chrome; otherwise 12-hour. */
   clock24h: boolean;
   /** Presence shown to teammates in the personnel hub. */
@@ -109,6 +114,7 @@ export interface UserPreferences {
 export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: "dark",
   reducedMotion: false,
+  deskGlass: false,
   clock24h: true,
   presence: "auto",
   taskReminders: true,

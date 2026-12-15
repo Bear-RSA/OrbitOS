@@ -458,14 +458,18 @@ dialog[open]{animation:o-sheet 420ms var(--ease)}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 
 /* ══ Glass over the orbit ═════════════════════════════════════════════
-   Framed by OrbitOS, the desk has no ground of its own: the page around
+   Only when the member turns on "See-through sales desk" in OrbitOS's
+   General settings (html.glass). Otherwise the solid block at the end of
+   this sheet wins, because the desk is read and worked in all day.
+
+   Framed by OrbitOS, the glass desk has no ground of its own: the page around
    it draws the planet, and these panels are the app's fog material
    (`.material-fog` in globals.css) laid over it. Opened on its own there
    is no planet, so it keeps the solid ground.
 
    Only outermost panels blur. Rows, cells and cards inside one are a
    wash, because each blur is redrawn whenever the planet moves. */
-html.framed,html.framed body{background:transparent}
+html.framed.glass,html.framed.glass body{background:transparent}
 :root{--fog:rgb(var(--o-card)/.4);--fog-hi:rgb(var(--o-card)/.55);--well:rgb(var(--o-sunken)/.5);--blur:blur(4px);
  --edge:0 0 0 1px rgb(var(--o-line)/.05)}
 .card,.site,.figs,.cal,.waiting .item,.empty,.drop,.pcol,#pform,.view .scroll:not(.card *,.bkrlist){
@@ -513,13 +517,27 @@ dialog{background:rgb(var(--o-raised)/.72);-webkit-backdrop-filter:blur(28px) sa
  dialog{background:rgb(var(--o-raised)/.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root{--fog:rgb(var(--o-card));--fog-hi:var(--fog);--well:rgb(var(--o-sunken));--blur:none}
  nav.side{background:rgb(var(--o-base))}dialog,.dh{background:rgb(var(--o-raised))}}
+
+/* ══ Solid: the default ═══════════════════════════════════════════════
+   Opaque panels on the plain ground, no blur, and sheets that open in
+   place. Keep this last so it overrides the glass above. */
+html:not(.glass){--fog:rgb(var(--o-card));--fog-hi:var(--fog);--well:rgb(var(--o-sunken));--blur:none}
+html:not(.glass) body{background:rgb(var(--o-base))}
+html:not(.glass) nav.side{background:rgb(var(--o-card));-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(.glass) nav.side a.on,html:not(.glass) nav.side a:hover:not(.on){background:rgb(var(--o-control))}
+html:not(.glass) :is(dialog,.dh){background:rgb(var(--o-raised));-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(.glass) dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(.glass) dialog[open]{animation:none}
+html:not(.glass) .pcard{background:rgb(var(--o-raised))}
+html:not(.glass) :is(.cal .d:hover,tbody tr:hover td){background:rgb(var(--o-control))}
 </style>
 <script>
-/* Follow the OrbitOS theme of the page this frame sits in, and keep
-   following it if the member switches theme while the desk is open. */
+/* Follow the OrbitOS theme of the page this frame sits in, and its
+   see-through desk setting, and keep following both if the member
+   changes them while the desk is open. */
 (()=>{const root=document.documentElement;if(window.parent!==window)root.classList.add('framed');
- const sync=()=>{try{const t=window.parent!==window&&window.parent.document.documentElement.getAttribute('data-theme');root.setAttribute('data-theme',t||'dark')}catch{root.setAttribute('data-theme','dark')}};
- sync();try{if(window.parent!==window)new MutationObserver(sync).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch{}})();
+ const sync=()=>{try{const t=window.parent!==window&&window.parent.document.documentElement.getAttribute('data-theme');root.setAttribute('data-theme',t||'dark');root.classList.toggle('glass',window.parent!==window&&window.parent.document.documentElement.hasAttribute('data-desk-glass'))}catch{root.setAttribute('data-theme','dark')}};
+ sync();try{if(window.parent!==window)new MutationObserver(sync).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-theme','data-desk-glass']})}catch{}})();
 </script>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

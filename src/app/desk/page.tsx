@@ -19,8 +19,9 @@ import { isDeskOrg } from "@/lib/desk/access-client";
 /*  the server; the check here only spares other workspaces an empty   */
 /*  frame.                                                             */
 /*                                                                     */
-/*  The frame is see-through: the planet behind every OrbitOS page is  */
-/*  behind the desk too, and the desk's glass panels blur it. Both     */
+/*  The desk paints its own solid ground unless the member turns on    */
+/*  "See-through sales desk" in General settings. Then the planet      */
+/*  behind every OrbitOS page shows through its glass panels, and both */
 /*  documents must resolve to the same colour scheme, or the browser   */
 /*  paints the frame an opaque ground.                                 */
 /* ------------------------------------------------------------------ */

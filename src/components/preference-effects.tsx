@@ -17,7 +17,7 @@ const THEME_FADE_MS = 320;
 
 export function PreferenceEffects() {
   const { user } = useAuth();
-  const { reducedMotion, theme } = resolvePreferences(user?.preferences);
+  const { reducedMotion, deskGlass, theme } = resolvePreferences(user?.preferences);
   // The theme the document currently shows; null until the first apply.
   const appliedTheme = useRef<string | null>(null);
 
@@ -29,6 +29,11 @@ export function PreferenceEffects() {
       root.removeAttribute("data-reduced-motion");
     }
   }, [reducedMotion]);
+
+  // Read by the framed sales desk (lib/desk/desk.html), which watches it.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-desk-glass", deskGlass);
+  }, [deskGlass]);
 
   useEffect(() => {
     // Only reconcile once a profile has actually loaded. Running on the
