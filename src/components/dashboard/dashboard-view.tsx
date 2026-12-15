@@ -20,6 +20,8 @@ import { BlockedWorkCard } from "./blocked-work-card";
 import { WeeklyProgressCard } from "./weekly-progress-card";
 import { RecentWinsCard } from "./recent-wins-card";
 import { SalesDeskCards } from "./sales-desk-cards";
+import { useAuth } from "@/contexts/auth-context";
+import { canOpenPage } from "@/lib/access/pages";
 import { isDeskOrg } from "@/lib/desk/access-client";
 import { Member } from "@/types/member";
 import { Task } from "@/types/task";
@@ -71,6 +73,8 @@ export function DashboardView({
   onRefresh,
 }: DashboardViewProps) {
   const router = useRouter();
+  const { user } = useAuth();
+  const seesCalendar = canOpenPage(user, "calendar");
   const isOwner = data.role === "OWNER";
   const hasProject = data.projectsHealth.length > 0;
 
@@ -98,7 +102,7 @@ export function DashboardView({
 
   // One read of today's engagements, shared by the schedule and by presence
   // (which needs it to tell whether someone is currently in a room).
-  const { events, failed: eventsFailed } = useTodayEvents(orgId, refreshKey);
+  const { events, failed: eventsFailed } = useTodayEvents(orgId, refreshKey, seesCalendar);
 
   // Same test the schedule card applies, so the fold and the card agree.
   const hasBlocked = data.blockedWork.length > 0;
@@ -134,7 +138,7 @@ export function DashboardView({
       {/* Sales desk — money goals, prospects, then events, each a full
           card. MiraiStack leads with these; in any other workspace they
           don't exist and the page opens on Coming up. */}
-      {isDeskOrg(orgId) && (
+      {isDeskOrg(orgId) && canOpenPage(user, "desk") && (
         <ScrollReveal>
           <SalesDeskCards orgId={orgId} refreshKey={refreshKey} />
         </ScrollReveal>
@@ -216,7 +220,7 @@ export function DashboardView({
           rather than two panels of empty state. Activity fills the row. */}
       <ScrollReveal delay={80}>
         <div data-tour="activity" className="flex flex-col gap-4">
-          {(!hasBlocked || !hasToday) && (
+          {(!hasBlocked || (!hasToday && seesCalendar)) && (
             <p className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-[13px] text-ink-dim">
               {!hasBlocked && (
                 <span className="inline-flex items-center gap-2">
@@ -224,7 +228,7 @@ export function DashboardView({
                   Nothing is blocked
                 </span>
               )}
-              {!hasToday && (
+              {!hasToday && seesCalendar && (
                 <span className="inline-flex items-center gap-2">
                   <CalendarClock className="h-3.5 w-3.5 text-ink-faint" aria-hidden />
                   {events === null && !eventsFailed

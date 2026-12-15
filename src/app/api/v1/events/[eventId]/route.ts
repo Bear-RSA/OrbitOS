@@ -19,14 +19,14 @@ export const dynamic = "force-dynamic";
 
 type Params = { eventId: string };
 
-export const GET = apiRoute<Params>({ scope: "read", kind: "read" }, async ({ caller, params }) => {
+export const GET = apiRoute<Params>({ scope: "read", kind: "read", page: "calendar" }, async ({ caller, params }) => {
   const result = await getEvent(caller, params.eventId);
   if (!result.success) return apiError(404, result.error);
   return NextResponse.json({ event: result.event });
 });
 
 export const PATCH = apiRoute<Params>(
-  { scope: "write", kind: "mail" },
+  { scope: "write", kind: "mail", page: "calendar" },
   async ({ caller, params, body }) => {
     if (!body) return apiError(400, "Send a JSON object.");
 

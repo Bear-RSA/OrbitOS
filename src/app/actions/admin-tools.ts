@@ -3,6 +3,9 @@
 import { createHash, randomBytes } from "crypto";
 import { Timestamp } from "firebase-admin/firestore";
 
+import { parseAccessGrant, type AccessGrant } from "@/lib/access/pages";
+import { grantOf, loadDeskChoices, writeAccess } from "@/lib/access/store";
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { adminDb } from "@/lib/firebase/admin";
 import { requireCaller } from "@/lib/auth/caller";
 import { resolveOrgTier, resolveRankLimits, validateTierQuota } from "@/lib/auth/permissions";
@@ -298,10 +301,14 @@ export interface AdminPerson {
   photoURL: string | null;
   role: StoredRole;
   leadsDepartment: boolean;
+  /** The pages they may open. An Owner always has all of them. */
+  access: AccessGrant;
 }
 
 export interface AdminOverview {
   workspaceName: string;
+  /** This workspace has the sales desk, so it can be given. */
+  salesDesk: boolean;
   planName: string;
   people: AdminPerson[];
   internalManagementIds: string[];
@@ -316,7 +323,7 @@ export async function getAdminOverviewAction(): Promise<Result<{ overview: Admin
   if (!caller.ok) return { success: false, error: caller.error };
 
   try {
-    const [orgSnap, usersSnap, departmentsSnap, ids, seatLimit, rankLimits, tier] = await Promise.all([
+    const [orgSnap, usersSnap, departmentsSnap, ids, seatLimit, rankLimits, tier, deskChoices] = await Promise.all([
       adminDb.collection("organizations").doc(caller.orgId).get(),
       adminDb.collection(USERS).where("orgId", "==", caller.orgId).get(),
       adminDb.collection(DEPARTMENTS).where("orgId", "==", caller.orgId).get(),
@@ -324,6 +331,7 @@ export async function getAdminOverviewAction(): Promise<Result<{ overview: Admin
       loadSeatLimit(caller.orgId),
       resolveRankLimits(caller.orgId),
       resolveOrgTier(caller.orgId),
+      loadDeskChoices(caller.orgId),
     ]);
 
     const leads = new Set(departmentsSnap.docs.map((d) => d.data().leadId).filter(Boolean));
@@ -337,6 +345,7 @@ export async function getAdminOverviewAction(): Promise<Result<{ overview: Admin
           photoURL: (data.photoURL as string | null) ?? null,
           role: normaliseRole(data.role),
           leadsDepartment: leads.has(doc.id),
+          access: grantOf(caller.orgId, data, deskChoices.get(doc.id)),
         };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -345,6 +354,7 @@ export async function getAdminOverviewAction(): Promise<Result<{ overview: Admin
       success: true,
       overview: {
         workspaceName: (orgSnap.data()?.name as string) || "",
+        salesDesk: isDeskOrg(caller.orgId),
         planName: TIER_DEFINITIONS[tier].name,
         people,
         internalManagementIds: ids,
@@ -432,6 +442,40 @@ export async function adminSetRankAction(input: { targetUid: string; rank: Store
   } catch (err) {
     console.error("[AdminTools] Rank change failed:", err);
     return { success: false, error: "Could not change their rank. Try again." };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Access: which pages each person may open                           */
+/* ------------------------------------------------------------------ */
+
+export async function setAccessAction(input: { targetUid: string; access: AccessGrant }): Promise<Result> {
+  const caller = await requireAdminTools();
+  if (!caller.ok) return { success: false, error: caller.error };
+
+  const grant = parseAccessGrant(input?.access, isDeskOrg(caller.orgId));
+  if (!grant || typeof input.targetUid !== "string" || !input.targetUid) {
+    return { success: false, error: "Choose their access first." };
+  }
+
+  try {
+    const target = (await adminDb.collection(USERS).doc(input.targetUid).get()).data();
+    if (!target || target.orgId !== caller.orgId) {
+      return { success: false, error: "That person isn't in your workspace." };
+    }
+    if (normaliseRole(target.role) === "OWNER") {
+      return { success: false, error: "Owners always have every page. Change their rank first." };
+    }
+
+    const batch = adminDb.batch();
+    writeAccess(batch, caller.orgId, input.targetUid, grant);
+    await batch.commit();
+
+    console.log(`[AdminTools] ${caller.orgId}: ${caller.uid} set access for ${input.targetUid}:`, grant);
+    return { success: true };
+  } catch (err) {
+    console.error("[AdminTools] Access change failed:", err);
+    return { success: false, error: "Could not change their access. Try again." };
   }
 }
 

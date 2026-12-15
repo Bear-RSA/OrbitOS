@@ -1,7 +1,7 @@
 "use server";
 
 import { adminDb } from "@/lib/firebase/admin";
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 import { resolveRankLimits } from "@/lib/auth/permissions";
 import { loadInternalManagementIds, requireAdminTools } from "@/lib/internal-management/store";
 import { RANK_LABEL } from "@/lib/members/rank";
@@ -207,7 +207,7 @@ function routeToDesk(desk: DeskId, raiserUid: string, s: LoadedStructure) {
 }
 
 export async function getTicketsAction(): Promise<Result<{ tickets: TicketView[]; form: TicketForm }>> {
-  const caller = await requireCaller();
+  const caller = await requirePage("tickets");
   if (!caller.ok) return { success: false, error: caller.error };
 
   try {
@@ -273,7 +273,7 @@ function titleFor(fields: StoredTicket["fields"], subjectName: string | null): s
 }
 
 export async function raiseTicketAction(input: unknown): Promise<Result<{ id: string }>> {
-  const caller = await requireCaller();
+  const caller = await requirePage("tickets");
   if (!caller.ok) return { success: false, error: caller.error };
 
   const parsed = parseTicketInput(input);
@@ -343,7 +343,7 @@ export type TicketStep = "note" | "resolve" | "escalate" | "withdraw";
 
 /** A note, a resolution, an escalation or a withdrawal, from the Tickets page. */
 export async function ticketStepAction(input: { ticketId: string; step: TicketStep; note?: string }): Promise<Result> {
-  const caller = await requireCaller();
+  const caller = await requirePage("tickets");
   if (!caller.ok) return { success: false, error: caller.error };
   if (typeof input?.ticketId !== "string" || !input.ticketId) return { success: false, error: "That ticket doesn't exist." };
 
@@ -556,7 +556,7 @@ export async function applyTicketAction(input: { ticketId: string }): Promise<Re
           const sent = await createInviteAction({ email: f.email });
           if (!sent.success) return { success: false, error: sent.error ?? "Couldn't send the invite." };
           const message = sent.emailSent
-            ? `Invite sent to ${f.email}. Once they join, apply this ticket again to set their rank and department.`
+            ? `Invite sent to ${f.email}. Once they join, apply this ticket again to set their rank and department, and set their pages under Access.`
             : `The invite for ${f.email} is ready, but the email didn't send. Copy its link from Invites.`;
           await record(input.ticketId, caller, sent.emailSent ? `Invite sent to ${f.email}` : `Invite created for ${f.email}; the email didn't send`, false);
           return { success: true, message };

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Timestamp } from "firebase-admin/firestore";
 
+import { canOpenPage, type PageKey } from "@/lib/access/pages";
+import { pageRefusal } from "@/lib/auth/caller";
 import { adminDb } from "@/lib/firebase/admin";
 import { resolveApiTokenLimit } from "@/lib/auth/permissions";
 import {
@@ -33,7 +35,8 @@ import {
 /*    3. the token exists, is not revoked, has not expired (one read)  */
 /*    4. its owner is still in that workspace (one read)               */
 /*    5. the workspace has not switched the API off (cached)           */
-/*    6. the scope covers this route; the plan allows tokens (cached)  */
+/*    6. the scope covers this route, and so do the pages its owner    */
+/*       was given; the plan allows tokens (cached)                    */
 /*    7. the per-token throttle admits it (one transaction)            */
 /*    8. the body is under the size cap                                */
 /*                                                                     */
@@ -94,7 +97,7 @@ function clientAddress(headers: Headers): string {
 type Gate = { ok: true; caller: ApiCaller } | { ok: false; response: NextResponse };
 
 /** Steps 1 to 7 above. */
-async function authenticate(headers: Headers, scope: TokenScope, kind: RequestKind): Promise<Gate> {
+async function authenticate(headers: Headers, scope: TokenScope, kind: RequestKind, page?: PageKey): Promise<Gate> {
   const now = Date.now();
   const address = clientAddress(headers);
 
@@ -135,6 +138,9 @@ async function authenticate(headers: Headers, scope: TokenScope, kind: RequestKi
   if (!stored.scopes.includes(scope)) {
     return refuse(403, scope === "write" ? "This token is read-only." : "This token cannot do that.");
   }
+
+  // A token reaches no further than the person holding it.
+  if (page && !canOpenPage(user, page)) return refuse(403, pageRefusal(page));
 
   if ((await resolveApiTokenLimit(stored.orgId)) === 0) {
     return refuse(402, "API access needs a paid plan.");
@@ -244,13 +250,14 @@ export interface ApiContext<P> {
 /**
  * Wraps a route handler in the front door. `kind` is what the request
  * costs against the throttle: "mail" for anything that sends email.
+ * `page` is the page whose data it serves, when it serves one.
  */
 export function apiRoute<P = Record<string, never>>(
-  options: { scope: TokenScope; kind: RequestKind },
+  options: { scope: TokenScope; kind: RequestKind; page?: PageKey },
   handler: (ctx: ApiContext<P>) => Promise<NextResponse>
 ) {
   return async (req: NextRequest, context: { params: Promise<P> }): Promise<NextResponse> => {
-    const gate = await authenticate(req.headers, options.scope, options.kind);
+    const gate = await authenticate(req.headers, options.scope, options.kind, options.page);
     if (!gate.ok) return harden(gate.response);
 
     let body: Record<string, unknown> | null = null;

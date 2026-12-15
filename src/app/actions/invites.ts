@@ -1,5 +1,8 @@
 "use server";
 
+import { BASIC_ACCESS, describeAccess, PAGE_KEYS, parseAccessGrant, type AccessGrant } from "@/lib/access/pages";
+import { clearAccess, writeAccess } from "@/lib/access/store";
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { adminDb } from "@/lib/firebase/admin";
 import type { MemberInvite } from "@/types/member";
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
@@ -63,6 +66,12 @@ async function loadInviteNames(orgId: string, invitedBy: string) {
 
 interface CreateInvitePayload {
   email: string;
+  /**
+   * What they can open once they join. Left out by an onboarding ticket,
+   * which has nowhere to ask: a new invite then gets BASIC_ACCESS, and one
+   * already waiting keeps what was chosen for it.
+   */
+  access?: AccessGrant;
   /** @deprecated Ignored — the workspace name is read from the org. */
   projectName?: string;
   /** @deprecated Ignored — the workspace comes from the caller's session. */
@@ -100,6 +109,10 @@ export async function createInviteAction(
     if (!caller.ok) return { success: false, error: caller.error };
     const invitedBy = caller.uid;
     const orgId = caller.orgId;
+
+    const salesDesk = isDeskOrg(orgId);
+    const chosen = payload.access === undefined ? null : parseAccessGrant(payload.access, salesDesk);
+    if (payload.access !== undefined && !chosen) return { success: false, error: "Choose their access first." };
 
     // Enforce tier seat limit before proceeding
     const quota = await validateTierQuota(orgId, "members");
@@ -139,10 +152,12 @@ export async function createInviteAction(
           tx.update(inviteDoc.ref, {
             token,
             expiresAt: AdminTimestamp.fromDate(expires),
+            ...(chosen && { access: chosen }),
           });
         } else {
           // Valid pending invite — reuse existing token
           token = inviteData.token;
+          if (chosen) tx.update(inviteDoc.ref, { access: chosen });
         }
       } else {
         // No existing invite — create new document
@@ -154,6 +169,7 @@ export async function createInviteAction(
           role: "MEMBER",
           status: "pending",
           token,
+          access: chosen ?? BASIC_ACCESS,
           createdAt: AdminTimestamp.fromDate(now),
           expiresAt: AdminTimestamp.fromDate(expires),
         });
@@ -365,6 +381,15 @@ export async function redeemInviteAction(payload: RedeemPayload): Promise<{ succ
       });
     }
 
+    // Their checklist lands with their membership, in the same write.
+    if (currentOrgId !== invite.orgId) {
+      if (invite.access) {
+        writeAccess(batch, invite.orgId, uid, parseAccessGrant(invite.access, isDeskOrg(invite.orgId)) ?? BASIC_ACCESS);
+      } else {
+        clearAccess(batch, uid);
+      }
+    }
+
     // Mark Invite Consumed
     batch.update(inviteDoc.ref, {
       status: "accepted",
@@ -428,6 +453,8 @@ export interface PendingInvite {
   /** ISO time the link stops working. */
   expiresAt: string;
   expired: boolean;
+  /** What they get on joining, in words. */
+  access: string;
   inviteLink: string;
 }
 
@@ -448,6 +475,8 @@ export async function listPendingInvitesAction(): Promise<InviteResult<{ invites
     const inviterSnaps = await Promise.all(inviterIds.map((id) => adminDb.collection("users").doc(id).get()));
     const inviterNames = new Map(inviterSnaps.map((u) => [u.id, (u.data()?.name as string)?.trim() || "A teammate"]));
 
+    const salesDesk = isDeskOrg(caller.orgId);
+    const everything: AccessGrant = { pages: [...PAGE_KEYS], desk: salesDesk ? "employee" : "none" };
     const now = Date.now();
     const invites = snap.docs
       .map((doc) => {
@@ -459,6 +488,7 @@ export async function listPendingInvitesAction(): Promise<InviteResult<{ invites
           inviterName: inviterNames.get(data.invitedBy) ?? "A teammate",
           expiresAt: expiresAt.toISOString(),
           expired: expiresAt.getTime() < now,
+          access: describeAccess(data.access ?? everything, salesDesk),
           inviteLink: joinLink(data.token),
         };
       })

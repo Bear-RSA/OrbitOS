@@ -30,14 +30,14 @@ export const dynamic = "force-dynamic";
 
 type Params = { taskId: string };
 
-export const GET = apiRoute<Params>({ scope: "read", kind: "read" }, async ({ caller, params }) => {
+export const GET = apiRoute<Params>({ scope: "read", kind: "read", page: "projects" }, async ({ caller, params }) => {
   const result = await getTask(caller, params.taskId);
   if (!result.success) return apiError(404, result.error);
   return NextResponse.json({ task: result.task });
 });
 
 export const PATCH = apiRoute<Params>(
-  { scope: "write", kind: "write" },
+  { scope: "write", kind: "write", page: "projects" },
   async ({ caller, params, body }) => {
     if (!body) return apiError(400, "Send a JSON object.");
     const { taskId } = params;

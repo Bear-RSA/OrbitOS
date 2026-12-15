@@ -719,10 +719,14 @@ export const GUIDES: Guide[] = [
         title: "Bring someone in",
         steps: [
           "Open Admin Tools and enter your passcode.",
-          "Go to Invites and enter their email address.",
+          "Go to Invites, enter their email address and choose what they can open. Start from Sales, Developer, Operations or Everything, then tick or untick pages.",
           "Send the invite. It stays listed until it's accepted, and you can withdraw it.",
           "Once they've joined, give them a rank and place them on the org chart.",
         ],
+      },
+      {
+        title: "Change what someone can open",
+        intro: "Under Access, press Change next to a person, tick the pages they need and save. It applies at once. Owners always have every page.",
       },
       {
         title: "Set ranks",

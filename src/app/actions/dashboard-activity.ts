@@ -1,7 +1,7 @@
 "use server";
 
 import { adminDb } from "@/lib/firebase/admin";
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 
 /* ------------------------------------------------------------------ */
 /*  Recent activity for the dashboard                                  */
@@ -56,7 +56,7 @@ function plain(value: Record<string, any>): Record<string, any> {
 export async function getRecentActivityAction(
   count = 8
 ): Promise<{ success: true; events: DashboardActivityEvent[] } | { success: false; error: string }> {
-  const caller = await requireCaller();
+  const caller = await requirePage("projects");
   if (!caller.ok) return { success: false, error: caller.error };
 
   try {

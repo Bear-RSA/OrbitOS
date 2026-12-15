@@ -10,9 +10,11 @@ import { StuckLoaderEscape } from "@/components/brand/stuck-loader-escape";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { MailHealthBanner } from "@/components/dashboard/mail-health-banner";
 import { DashboardView } from "@/components/dashboard/dashboard-view";
+import { LimitedDashboard } from "@/components/dashboard/limited-dashboard";
 import { EmptyDashboardState } from "@/components/dashboard/empty-dashboard-state";
 import { CreateProjectDialog } from "@/components/dashboard/create-project-dialog";
 import { AppHeader } from "@/components/nav/app-header";
+import { canOpenPage } from "@/lib/access/pages";
 import { Task } from "@/types/task";
 import { Member } from "@/types/member";
 import { DashboardData } from "@/types/dashboard";
@@ -119,6 +121,7 @@ export default function DashboardPage() {
   if (!user || !user.orgId) return null;
 
   const isOwner = user.role === "OWNER";
+  const seesProjects = canOpenPage(user, "projects");
   const clock24h = resolvePreferences(user.preferences).clock24h;
 
   // Safe resolution if data fails to load due to index propagation
@@ -130,7 +133,9 @@ export default function DashboardPage() {
       <AppHeader
         user={user}
         actions={
-          <ActionButton icon={Plus} label="Create project" iconOnly onClick={() => setCreateProjectOpen(true)} />
+          seesProjects && (
+            <ActionButton icon={Plus} label="Create project" iconOnly onClick={() => setCreateProjectOpen(true)} />
+          )
         }
       />
 
@@ -160,6 +165,8 @@ export default function DashboardPage() {
             </div>
             <ActionButton icon={RefreshCw} label="Retry" onClick={refresh} disabled={refreshing} />
           </div>
+        ) : !seesProjects ? (
+          <LimitedDashboard user={user} members={rawMembers} clock24h={clock24h} refreshKey={refreshKey} />
         ) : !data || !hasProject ? (
           /* Empty now means the workspace has no projects, for everyone —
              it is no longer possible for one seat to see an empty

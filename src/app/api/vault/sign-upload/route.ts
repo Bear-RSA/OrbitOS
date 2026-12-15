@@ -9,6 +9,8 @@ import {
   vaultStorageAllowance,
 } from "@/lib/vault/ceiling";
 import { isVaultCategory, DEFAULT_VAULT_CATEGORY } from "@/types/vault";
+import { canOpenPage } from "@/lib/access/pages";
+import { pageRefusal } from "@/lib/auth/caller";
 import { isWorkspaceRole } from "@/lib/members/rank";
 
 /* ------------------------------------------------------------------ */
@@ -60,6 +62,10 @@ export async function POST(req: NextRequest) {
         { error: "Only workspace members can upload to the vault." },
         { status: 403 }
       );
+    }
+
+    if (!canOpenPage(userData, "vault")) {
+      return NextResponse.json({ error: pageRefusal("vault") }, { status: 403 });
     }
 
     const body = await req.json();

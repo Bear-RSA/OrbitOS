@@ -1,5 +1,6 @@
 import { Timestamp } from "firebase/firestore";
 import { UserPreferences } from "./preferences";
+import type { PageKey } from "@/lib/access/pages";
 import type { StoredRole } from "@/lib/members/rank";
 import type { Member } from "./member";
 
@@ -11,6 +12,8 @@ export interface User {
   role: StoredRole;
   /** See `Member.departmentId`. Absent or null means unassigned. */
   departmentId?: string | null;
+  /** The pages they were given; absent means all of them. Read it through `canOpenPage`. */
+  pageAccess?: PageKey[] | null;
   /* Presence, as `Member` carries it — see `lib/members/presence`. */
   operationalStatus?: Member["operationalStatus"];
   manualOverride?: boolean;

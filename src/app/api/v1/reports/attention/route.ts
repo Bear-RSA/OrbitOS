@@ -14,7 +14,7 @@ import { loadAttention } from "@/lib/reports/brief-loader";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, caller }) => {
+export const GET = apiRoute({ scope: "read", kind: "read", page: "projects" }, async ({ req, caller }) => {
   const projectId = req.nextUrl.searchParams.get("projectId") || undefined;
   return NextResponse.json(await loadAttention(caller, projectId));
 });

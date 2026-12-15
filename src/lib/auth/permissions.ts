@@ -1,4 +1,5 @@
 import { adminDb } from "@/lib/firebase/admin";
+import { canOpenPage } from "@/lib/access/pages";
 import { isWorkspaceRole, type RankLimits } from "@/lib/members/rank";
 
 /**
@@ -25,6 +26,10 @@ export async function verifyProjectAccess(userId: string, projectId: string) {
 
     if (!userData || !isWorkspaceRole(userData.role)) {
       return { hasAccess: false, error: "Access denied. Valid operational role required." };
+    }
+
+    if (!canOpenPage(userData, "projects")) {
+      return { hasAccess: false, error: "You don't have access to Projects. Ask Internal Management to turn it on." };
     }
 
     // 3. Compare org IDs

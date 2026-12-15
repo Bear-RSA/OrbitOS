@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
+import { canOpenPage } from "@/lib/access/pages";
 import { subscribeToConversation, subscribeToConversations } from "@/lib/queries/messages";
 import { townHallConversationId } from "@/lib/messages/conversation-id";
 import { conversationUnread } from "@/lib/messages/summary";
@@ -32,6 +34,8 @@ export function useUnreadMessages(
   uid: string | undefined,
   orgId: string | undefined
 ): Conversation[] {
+  const { user } = useAuth();
+  const open = canOpenPage(user, "messages");
   const [threads, setThreads] = useState<Conversation[]>([]);
   const [townHall, setTownHall] = useState<Conversation | null>(null);
 
@@ -41,17 +45,17 @@ export function useUnreadMessages(
   );
 
   useEffect(() => {
-    if (!uid || !orgId) return;
+    if (!uid || !orgId || !open) return;
     return subscribeToConversations(uid, orgId, setThreads);
-  }, [uid, orgId]);
+  }, [uid, orgId, open]);
 
   useEffect(() => {
-    if (!townHallId) return;
+    if (!townHallId || !open) return;
     return subscribeToConversation(townHallId, setTownHall);
-  }, [townHallId]);
+  }, [townHallId, open]);
 
   return useMemo(() => {
-    if (!uid) return [];
+    if (!uid || !open) return [];
 
     const candidates = townHall ? [townHall, ...threads] : threads;
 
@@ -61,5 +65,5 @@ export function useUnreadMessages(
         (a, b) =>
           (b.lastMessageAt?.toMillis?.() ?? 0) - (a.lastMessageAt?.toMillis?.() ?? 0)
       );
-  }, [threads, townHall, uid]);
+  }, [threads, townHall, uid, open]);
 }

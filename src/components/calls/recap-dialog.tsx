@@ -8,6 +8,7 @@ import { DialogHeading, DialogNotice } from "@/components/ui/dialog-parts";
 import { CreateTaskDialog } from "@/components/tasks/create-task-dialog";
 import { useAuth } from "@/contexts/auth-context";
 import { generateRecapAction, getRecapAction } from "@/app/actions/recaps";
+import { canOpenPage } from "@/lib/access/pages";
 import { getProjectsByOrg } from "@/lib/queries/projects";
 import { getMembersByOrg } from "@/lib/queries/members";
 import type { Member } from "@/types/member";
@@ -177,7 +178,7 @@ export function RecapDialog({ roomId, title, open, onOpenChange }: RecapDialogPr
                             {item.due ? ` · ${item.due}` : ""}
                           </p>
                         </div>
-                        <button
+                        {canOpenPage(user, "projects") && <button
                           type="button"
                           onClick={() => startTask(item, i)}
                           disabled={added.has(i)}
@@ -186,7 +187,7 @@ export function RecapDialog({ roomId, title, open, onOpenChange }: RecapDialogPr
                           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line/[0.06] bg-surface-control text-ink transition-colors hover:bg-surface-raised disabled:opacity-50"
                         >
                           {added.has(i) ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Plus className="h-3.5 w-3.5" aria-hidden />}
-                        </button>
+                        </button>}
                       </li>
                     ))}
                   </ul>

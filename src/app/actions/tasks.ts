@@ -1,8 +1,7 @@
 "use server";
 
 import { adminDb } from "@/lib/firebase/admin";
-import { getServerSession } from "@/lib/auth/session";
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 import {
   addSubtask,
   addTaskNote,
@@ -35,7 +34,7 @@ import type { TaskStatus } from "@/types/task";
 
 /** The session's caller as a task actor, or the error to return. */
 async function sessionActor(): Promise<{ actor: TaskActor; isOwner: boolean } | { error: string }> {
-  const caller = await requireCaller();
+  const caller = await requirePage("projects");
   if (!caller.ok) return { error: caller.error };
   return {
     actor: { uid: caller.uid, orgId: caller.orgId, name: caller.name },
@@ -198,23 +197,16 @@ export async function deleteTaskAction(
   try {
     const { taskId } = payload;
 
-    const session = await getServerSession();
-    if (!session) {
-      return { success: false, error: "Your session has expired. Sign in again." };
-    }
-    const uid = session.uid;
-
-    const userSnap = await adminDb.collection("users").doc(uid).get();
-    if (!userSnap.exists || !userSnap.data()?.orgId) {
-      return { success: false, error: "Unauthorized." };
-    }
+    const caller = await requirePage("projects");
+    if (!caller.ok) return { success: false, error: caller.error };
+    const { uid } = caller;
 
     const taskSnap = await adminDb.collection("tasks").doc(taskId).get();
     if (!taskSnap.exists) {
       return { success: false, error: "Task not found." };
     }
 
-    if (taskSnap.data()!.orgId !== userSnap.data()!.orgId) {
+    if (taskSnap.data()!.orgId !== caller.orgId) {
       return { success: false, error: "Unauthorized." };
     }
 

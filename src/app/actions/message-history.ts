@@ -2,7 +2,7 @@
 
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { requireCaller, type Caller } from "@/lib/auth/caller";
+import { requirePage, type Caller } from "@/lib/auth/caller";
 import {
   canDeleteMessage,
   canEditMessage,
@@ -104,7 +104,7 @@ export async function editMessageAction(input: unknown): Promise<Result> {
     }
     const { conversationId, messageId, text } = parsed.data;
 
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return { success: false, error: caller.error };
 
     const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
@@ -161,7 +161,7 @@ export async function deleteMessageAction(input: unknown): Promise<Result> {
     if (!parsed.success) return { success: false, error: "Invalid message." };
     const { conversationId, messageId } = parsed.data;
 
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return { success: false, error: caller.error };
 
     const conversationRef = adminDb.collection(CONVERSATIONS).doc(conversationId);
@@ -217,7 +217,7 @@ export async function deleteMessageAction(input: unknown): Promise<Result> {
 /** Whether the caller is in Internal Management, and so may open message history. */
 export async function canViewMessageHistoryAction(): Promise<boolean> {
   try {
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return false;
     return await isInternalManagement(caller.orgId, caller.uid);
   } catch (err) {
@@ -239,7 +239,7 @@ export async function getMessageHistoryAction(
     const parsedId = conversationIdSchema.safeParse(conversationId);
     if (!parsedId.success) return { success: false, error: "Invalid conversation." };
 
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return { success: false, error: caller.error };
 
     const conversationRef = adminDb.collection(CONVERSATIONS).doc(parsedId.data);

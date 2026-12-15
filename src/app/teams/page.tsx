@@ -25,6 +25,7 @@ import { getOrCreateDmAction } from "@/app/actions/messages";
 import { getMembersByOrg, subscribeToMembersByOrg } from "@/lib/queries/members";
 import { presenceOfMember, type Presence } from "@/lib/members/presence";
 import { useNow } from "@/hooks/use-now";
+import { canOpenPage } from "@/lib/access/pages";
 import { getTasksByOrg } from "@/lib/queries/tasks";
 import { getProjectsByOrg } from "@/lib/queries/projects";
 import { calculateMemberWorkload } from "@/lib/utils/dashboard-logic";
@@ -140,13 +141,16 @@ export default function TeamsPage() {
   );
   const rankOfMember = useCallback((member: Member) => rankOf(member.role, leadIds.has(member.id)), [leadIds]);
 
+  // Without Projects the roster still shows, with no workload on it.
+  const seesProjects = canOpenPage(user, "projects");
+
   const load = useCallback(async () => {
     if (!user?.orgId) return;
 
     try {
       const [orgTasks, orgProjects, members, structureResult, chartResult] = await Promise.all([
-        getTasksByOrg(user.orgId),
-        getProjectsByOrg(user.orgId),
+        seesProjects ? getTasksByOrg(user.orgId) : [],
+        seesProjects ? getProjectsByOrg(user.orgId) : [],
         getMembersByOrg(user.orgId),
         getTeamStructureAction(),
         getOrgChartAction(),
@@ -166,7 +170,7 @@ export default function TeamsPage() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [user?.orgId]);
+  }, [user?.orgId, seesProjects]);
 
   useEffect(() => {
     if (authLoading) return;

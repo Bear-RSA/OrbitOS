@@ -6,6 +6,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { createPortal } from "react-dom";
 import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
+import { useAuth } from "@/contexts/auth-context";
+import { canOpenPage, pageForPath } from "@/lib/access/pages";
 import { isDeskOrg } from "@/lib/desk/access-client";
 import { cn } from "@/lib/utils/classnames";
 
@@ -66,11 +68,15 @@ function isActive(href: string, pathname: string): boolean {
 
 export function AppNav({ uid, orgId, className, hide }: AppNavProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
   const unread = useUnreadMessages(uid, orgId);
   const hasUnread = unread.length > 0;
-  const items = ITEMS.filter(
-    (item) => (!item.deskOnly || isDeskOrg(orgId)) && !(hide?.length && hide.includes(item.href))
-  );
+  const items = ITEMS.filter((item) => {
+    const page = pageForPath(item.href);
+    return (
+      (!item.deskOnly || isDeskOrg(orgId)) && !hide?.includes(item.href) && (!page || canOpenPage(user, page))
+    );
+  });
 
   const listRef = useRef<HTMLUListElement>(null);
   // Which edges have destinations scrolled out of view, for the edge fades.

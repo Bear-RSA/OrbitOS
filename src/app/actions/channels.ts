@@ -2,7 +2,7 @@
 
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 import {
   canCreateChannel,
   canManageChannel,
@@ -100,7 +100,7 @@ async function liveChannels(orgId: string, departmentId: string) {
  */
 export async function ensureTeamChannelsAction(): Promise<Result> {
   try {
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return { success: false, error: caller.error };
 
     let departmentIds: string[];
@@ -174,7 +174,7 @@ export async function createChannelAction(input: unknown): Promise<ChannelResult
     }
     const { departmentId, name, description } = parsed.data;
 
-    const caller = await requireCaller();
+    const caller = await requirePage("messages");
     if (!caller.ok) return { success: false, error: caller.error };
 
     const dept = await adminDb.collection(DEPARTMENTS).doc(departmentId).get();
@@ -229,7 +229,7 @@ export async function createChannelAction(input: unknown): Promise<ChannelResult
 
 /** Reads a channel and decides whether the caller may change it. */
 async function manageable(conversationId: string) {
-  const caller = await requireCaller();
+  const caller = await requirePage("messages");
   if (!caller.ok) return { ok: false as const, error: caller.error };
 
   const ref = adminDb.collection(CONVERSATIONS).doc(conversationId);

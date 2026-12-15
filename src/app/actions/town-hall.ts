@@ -3,7 +3,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { cloudinary } from "@/lib/cloudinary";
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 import { canManageTownHall } from "@/lib/messages/access";
 import { townHallConversationId } from "@/lib/messages/conversation-id";
 import { isTownHallPhotoPublicId } from "@/lib/messages/town-hall";
@@ -29,7 +29,7 @@ const CONVERSATIONS = "conversations";
 
 /** The caller's Town Hall, if they may manage it. */
 async function loadManagedTownHall() {
-  const caller = await requireCaller();
+  const caller = await requirePage("messages");
   if (!caller.ok) return { ok: false as const, error: caller.error };
 
   const ref = adminDb.collection(CONVERSATIONS).doc(townHallConversationId(caller.orgId));

@@ -3,6 +3,8 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { validateOwner, verifyProjectAccess, validateTierQuota } from "@/lib/auth/permissions";
+import { canOpenPage } from "@/lib/access/pages";
+import { pageRefusal } from "@/lib/auth/caller";
 import { getServerSession } from "@/lib/auth/session";
 import { logActivity } from "@/lib/telemetry";
 
@@ -518,6 +520,9 @@ export async function createProjectAction(
     const orgId = userData.orgId as string | undefined;
     if (!orgId) {
       return { success: false, error: "User is not assigned to a workspace." };
+    }
+    if (!canOpenPage(userData, "projects")) {
+      return { success: false, error: pageRefusal("projects") };
     }
 
     // 2. Enforce tier quota for projects

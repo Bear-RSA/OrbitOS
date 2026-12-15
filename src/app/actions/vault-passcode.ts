@@ -4,7 +4,7 @@ import { createHash, randomBytes } from "crypto";
 import { Timestamp } from "firebase-admin/firestore";
 
 import { adminDb } from "@/lib/firebase/admin";
-import { requireCaller, requireOwner } from "@/lib/auth/caller";
+import { requireCaller, requireOwner, requirePage } from "@/lib/auth/caller";
 import { logActivity } from "@/lib/telemetry";
 import {
   hashPasscode,
@@ -141,7 +141,7 @@ interface VerifyResult {
 
 export async function verifyVaultPasscodeAction(code: string): Promise<VerifyResult> {
   try {
-    const caller = await requireCaller();
+    const caller = await requirePage("vault");
     if (!caller.ok) return { success: false, error: caller.error };
     const { uid, orgId, role } = caller;
 

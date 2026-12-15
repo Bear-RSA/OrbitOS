@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { KeyRound, Lock, MailPlus, Network, ShieldCheck, Ticket, Users, UserPlus, X } from "lucide-react";
+import { KeyRound, LayoutGrid, Lock, MailPlus, Network, ShieldCheck, Ticket, Users, UserPlus, X } from "lucide-react";
 
 import {
   addToInternalManagementAction,
@@ -9,6 +9,7 @@ import {
   getAdminOverviewAction,
   lockAdminToolsAction,
   removeFromInternalManagementAction,
+  setAccessAction,
   setAdminPasscodeAction,
   type AdminOverview,
   type AdminPerson,
@@ -22,11 +23,13 @@ import { DialogNotice } from "@/components/ui/dialog-parts";
 import { RANK_TEXT } from "@/components/ui/rank-styles";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserAvatar } from "@/components/ui/user-avatar";
+import { describeAccess, type AccessGrant } from "@/lib/access/pages";
 import { ADMIN_LOCKED_ERROR } from "@/lib/internal-management/rules";
 import { RANK_LABEL, rankOf, STORED_ROLES, type StoredRole } from "@/lib/members/rank";
 import { cn } from "@/lib/utils/classnames";
 import { refreshInternalManagementBadges } from "@/hooks/use-internal-management-badges";
 
+import { AccessPicker } from "./access-picker";
 import { NewPasscodeScreen } from "./admin-passcode-gate";
 import { InvitesSection } from "./invites-section";
 import { TicketsSection } from "./tickets-section";
@@ -34,9 +37,9 @@ import { TicketsSection } from "./tickets-section";
 /* ------------------------------------------------------------------ */
 /*  Admin Tools, once unlocked                                         */
 /*                                                                     */
-/*  Six blocks, in the order an IT lead reaches for them: the ticket   */
-/*  queue, who holds the key, who is coming in, the structure,         */
-/*  everyone's rank, and the account itself.                           */
+/*  Seven blocks, in the order an IT lead reaches for them: the ticket */
+/*  queue, who holds the key, who is coming in, what each person can   */
+/*  open, the structure, everyone's rank, and the account itself.      */
 /*  Every button goes through `requireAdminTools` on the server; when  */
 /*  the 15-minute unlock runs out, the first refused action locks the  */
 /*  page again.                                                        */
@@ -120,7 +123,8 @@ export function AdminToolsPanel({ onLocked, viewerId }: { onLocked: () => void; 
 
       <TicketsSection className={SECTION} heading={<SectionHeading icon={Ticket} title="Tickets" />} onLocked={onLocked} />
       <InternalManagementSection overview={overview} run={run} />
-      <InvitesSection className={SECTION} heading={<SectionHeading icon={MailPlus} title="Invites" />} onLocked={onLocked} />
+      <InvitesSection className={SECTION} heading={<SectionHeading icon={MailPlus} title="Invites" />} salesDesk={overview.salesDesk} onLocked={onLocked} />
+      <AccessSection overview={overview} run={run} />
       <StructureSection version={version} viewerId={viewerId} onLocked={onLocked} />
       <RanksSection overview={overview} run={run} />
 
@@ -356,6 +360,74 @@ function RanksSection({ overview, run }: { overview: AdminOverview; run: Run }) 
             </Select>
           </PersonLine>
         ))}
+      </ul>
+    </section>
+  );
+}
+
+function AccessSection({ overview, run }: { overview: AdminOverview; run: Run }) {
+  // One person at a time, with the ticks as they stand before saving.
+  const [editing, setEditing] = useState<{ id: string; draft: AccessGrant } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async () => {
+    if (!editing) return;
+    setBusy(true);
+    setError(null);
+    const failed = await run(() => setAccessAction({ targetUid: editing.id, access: editing.draft }));
+    setBusy(false);
+    if (failed) setError(failed);
+    else setEditing(null);
+  };
+
+  return (
+    <section className={cn(SECTION, "flex flex-col gap-4")}>
+      <SectionHeading icon={LayoutGrid} title="Access" />
+      <p className="max-w-2xl text-[13px] leading-relaxed text-ink-dim">
+        Which pages each person can open. Changes apply at once, even to a page they already have open. Owners always
+        have every page.
+      </p>
+
+      <ul className="divide-y divide-line/[0.06]">
+        {overview.people.map((person) => {
+          const open = editing?.id === person.id;
+          return (
+            <PersonLine key={person.id} person={person}>
+              <p className="w-full text-[12px] text-ink-dim sm:w-auto sm:max-w-sm sm:text-right">
+                {person.role === "OWNER" ? "Every page" : describeAccess(person.access, overview.salesDesk)}
+              </p>
+              {person.role !== "OWNER" && (
+                <Button
+                  variant="ghost"
+                  disabled={busy}
+                  aria-expanded={open}
+                  aria-label={open ? `Cancel changing ${person.name}'s access` : `Change ${person.name}'s access`}
+                  onClick={() => {
+                    setError(null);
+                    setEditing(open ? null : { id: person.id, draft: person.access });
+                  }}
+                >
+                  {open ? "Cancel" : "Change"}
+                </Button>
+              )}
+              {open && (
+                <div className="flex w-full flex-col gap-4 pb-2 pt-1">
+                  <AccessPicker
+                    value={editing.draft}
+                    onChange={(draft) => setEditing({ id: person.id, draft })}
+                    salesDesk={overview.salesDesk}
+                    disabled={busy}
+                  />
+                  {error && <DialogNotice tone="red">{error}</DialogNotice>}
+                  <Button className="self-start" isLoading={busy} disabled={busy} onClick={save}>
+                    Save access
+                  </Button>
+                </div>
+              )}
+            </PersonLine>
+          );
+        })}
       </ul>
     </section>
   );

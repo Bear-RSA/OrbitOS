@@ -13,7 +13,7 @@ import { apiRoute } from "@/lib/api/request";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, caller }) => {
+export const GET = apiRoute({ scope: "read", kind: "read", page: "projects" }, async ({ req, caller }) => {
   const includeArchived = req.nextUrl.searchParams.get("includeArchived") === "true";
   const snap = await adminDb.collection("projects").where("orgId", "==", caller.orgId).get();
 

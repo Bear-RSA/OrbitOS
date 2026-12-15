@@ -35,6 +35,7 @@ export async function removeFromWorkspace(params: {
       orgId: FieldValue.delete(),
       role: FieldValue.delete(),
       departmentId: FieldValue.delete(),
+      pageAccess: FieldValue.delete(),
     });
     tasksSnap.forEach((taskDoc) => {
       tx.update(taskDoc.ref, { assignedTo: FieldValue.arrayRemove(targetUid) });

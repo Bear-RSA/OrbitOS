@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 const DAY_MS = 86_400_000;
 
-export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, caller }) => {
+export const GET = apiRoute({ scope: "read", kind: "read", page: "calendar" }, async ({ req, caller }) => {
   const params = req.nextUrl.searchParams;
   const from = params.get("from") ? new Date(params.get("from")!) : new Date();
   const to = params.get("to") ? new Date(params.get("to")!) : new Date(from.getTime() + 7 * DAY_MS);
@@ -36,7 +36,7 @@ export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, calle
   return NextResponse.json({ events: result.events });
 });
 
-export const POST = apiRoute({ scope: "write", kind: "mail" }, async ({ caller, body }) => {
+export const POST = apiRoute({ scope: "write", kind: "mail", page: "calendar" }, async ({ caller, body }) => {
   if (!body) return apiError(400, "Send a JSON object.");
 
   const refused = refuseGuestsWithoutScope(caller, body);

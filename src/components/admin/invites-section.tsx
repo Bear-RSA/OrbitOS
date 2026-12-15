@@ -14,8 +14,11 @@ import { Button } from "@/components/ui/button";
 import { DialogNotice } from "@/components/ui/dialog-parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { AccessGrant } from "@/lib/access/pages";
 import { ADMIN_LOCKED_ERROR } from "@/lib/internal-management/rules";
 import { cn } from "@/lib/utils/classnames";
+
+import { AccessPicker } from "./access-picker";
 
 /* ------------------------------------------------------------------ */
 /*  Invites, in Admin Tools                                            */
@@ -40,14 +43,18 @@ function expiryLabel(invite: PendingInvite): string {
 export function InvitesSection({
   className,
   heading,
+  salesDesk,
   onLocked,
 }: {
   className?: string;
   heading: React.ReactNode;
+  /** Whether this workspace has the sales desk to give. */
+  salesDesk: boolean;
   onLocked: () => void;
 }) {
   const [invites, setInvites] = useState<PendingInvite[] | null>(null);
   const [email, setEmail] = useState("");
+  const [access, setAccess] = useState<AccessGrant | null>(null);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   // Which row is busy, and with what: "resend-<id>" or "revoke-<id>".
@@ -85,16 +92,18 @@ export function InvitesSection({
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const address = email.trim();
-    if (!address) return;
+    if (!address || !access) return;
     setSending(true);
     setNotice(null);
-    const result = await createInviteAction({ email: address });
+    const result = await createInviteAction({ email: address, access });
     setSending(false);
     if (!result.success) {
       setNotice(failed(result.error ?? "Couldn't create the invite. Try again."));
       return;
     }
     setEmail("");
+    // The next hire gets their own choice, not a copy of this one.
+    setAccess(null);
     setNotice(
       result.emailSent
         ? { tone: "green", text: `Invite sent to ${result.email}.` }
@@ -157,13 +166,13 @@ export function InvitesSection({
       {heading}
       <p className="max-w-2xl text-[13px] leading-relaxed text-ink-dim">
         Only Internal Management brings people into the workspace. Each link works for 7 days, and only for the
-        address it was sent to.
+        address it was sent to. Their access is ready when they join, and you can change it later under Access.
       </p>
 
-      <form onSubmit={send} className="flex flex-col gap-2.5 sm:max-w-xl">
-        <Label htmlFor="admin-invite-email">Email address</Label>
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <div className="relative flex-1">
+      <form onSubmit={send} className="flex flex-col gap-5 sm:max-w-xl">
+        <div className="flex flex-col gap-2.5">
+          <Label htmlFor="admin-invite-email">Email address</Label>
+          <div className="relative">
             <Mail
               className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim"
               aria-hidden
@@ -180,11 +189,12 @@ export function InvitesSection({
               className="pl-11"
             />
           </div>
-          <Button type="submit" isLoading={sending} disabled={sending || !email.trim()}>
-            {!sending && <Send className="h-3.5 w-3.5" aria-hidden />}
-            {sending ? "Sending…" : "Send invite"}
-          </Button>
         </div>
+        <AccessPicker value={access} onChange={setAccess} salesDesk={salesDesk} disabled={sending} />
+        <Button type="submit" className="self-start" isLoading={sending} disabled={sending || !email.trim() || !access}>
+          {!sending && <Send className="h-3.5 w-3.5" aria-hidden />}
+          {sending ? "Sending…" : "Send invite"}
+        </Button>
       </form>
 
       {notice && (
@@ -215,6 +225,7 @@ export function InvitesSection({
                       Sent by {invite.inviterName} ·{" "}
                       <span className={invite.expired ? "text-orbit-amber" : undefined}>{expiryLabel(invite)}</span>
                     </p>
+                    <p className="truncate text-[12px] text-ink-dim">{invite.access}</p>
                   </div>
 
                   {confirming === invite.id ? (

@@ -21,6 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 
+import { canOpenPage } from "@/lib/access/pages";
 import { isDeskOrg } from "@/lib/desk/access-client";
 import { setPresenceMode } from "@/lib/queries/status";
 import { User } from "@/types/auth";
@@ -201,7 +202,7 @@ export function GeneralSection({ user }: { user: User }) {
             busy={pending === "reducedMotion"}
             onChange={(next) => update({ reducedMotion: next })}
           />
-          {isDeskOrg(user.orgId) && (
+          {isDeskOrg(user.orgId) && canOpenPage(user, "desk") && (
             <ToggleRow
               id="pref-desk-glass"
               title="See-through sales desk"

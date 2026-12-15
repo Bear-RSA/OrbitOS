@@ -1,6 +1,6 @@
 "use server";
 
-import { requireCaller } from "@/lib/auth/caller";
+import { requirePage } from "@/lib/auth/caller";
 import {
   cancelEvent,
   createEvent,
@@ -27,7 +27,7 @@ export type { InviteOutcome } from "@/lib/events/core";
 export async function createEventAction(
   input: CreateEventInput
 ): Promise<CreateEventResult> {
-  const caller = await requireCaller();
+  const caller = await requirePage("calendar");
   if (!caller.ok) return { success: false, error: caller.error };
   return createEvent(caller, input);
 }
@@ -36,7 +36,7 @@ export async function updateEventAction(
   eventId: string,
   updates: UpdateEventInput
 ): Promise<UpdateEventResult> {
-  const caller = await requireCaller();
+  const caller = await requirePage("calendar");
   if (!caller.ok) return { success: false, error: caller.error };
   return updateEvent(caller, eventId, updates);
 }
@@ -45,7 +45,7 @@ export async function setRsvpAction(
   eventId: string,
   status: RsvpStatus
 ): Promise<ActionResult> {
-  const caller = await requireCaller();
+  const caller = await requirePage("calendar");
   if (!caller.ok) return { success: false, error: caller.error };
   return setRsvp(caller, eventId, status);
 }
@@ -54,7 +54,7 @@ export async function setRsvpAction(
 export async function cancelEventAction(
   eventId: string
 ): Promise<ActionResult> {
-  const caller = await requireCaller();
+  const caller = await requirePage("calendar");
   if (!caller.ok) return { success: false, error: caller.error };
   return cancelEvent(caller, eventId);
 }
@@ -62,7 +62,7 @@ export async function cancelEventAction(
 export async function getEngagementGuestsAction(
   eventId: string
 ): Promise<GuestsResult> {
-  const caller = await requireCaller();
+  const caller = await requirePage("calendar");
   if (!caller.ok) return { success: false, error: caller.error };
   return getEngagementGuests(caller, eventId);
 }

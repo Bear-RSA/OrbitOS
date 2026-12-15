@@ -1,4 +1,5 @@
 import { Timestamp } from "firebase/firestore";
+import type { AccessGrant, PageKey } from "@/lib/access/pages";
 import type { StoredRole } from "@/lib/members/rank";
 
 export interface Member {
@@ -10,6 +11,8 @@ export interface Member {
   roleDescriptor?: string;
   /** See `types/department`. Absent or null means unassigned. */
   departmentId?: string | null;
+  /** The pages they were given; absent means all of them. Read it through `canOpenPage`. */
+  pageAccess?: PageKey[] | null;
   operationalStatus?: "available" | "focused" | "busy" | "dnd" | "away" | "offline";
   /** Set when the person chose their status in Settings rather than "auto". */
   manualOverride?: boolean;
@@ -39,6 +42,8 @@ export interface MemberInvite {
   /** "revoked": withdrawn from Admin Tools before anyone used it. */
   status: "pending" | "accepted" | "expired" | "revoked";
   token: string;
+  /** What they get on joining. Absent on invites sent before access could be chosen: everything. */
+  access?: AccessGrant;
   createdAt: Timestamp;
   expiresAt: Timestamp;
   acceptedBy?: string;

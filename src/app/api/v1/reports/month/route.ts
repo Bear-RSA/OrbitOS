@@ -15,7 +15,7 @@ import { loadMonthReport } from "@/lib/reports/brief-loader";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, caller }) => {
+export const GET = apiRoute({ scope: "read", kind: "read", page: "projects" }, async ({ req, caller }) => {
   if (caller.role !== "OWNER") {
     return apiError(403, "The monthly report is for workspace owners.");
   }

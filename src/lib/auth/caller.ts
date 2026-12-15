@@ -1,4 +1,5 @@
 import { adminDb } from "@/lib/firebase/admin";
+import { canOpenPage, PAGE_LABEL, pagesOf, type PageKey } from "@/lib/access/pages";
 import { requireServerUid } from "./session";
 
 /* ------------------------------------------------------------------ */
@@ -31,6 +32,8 @@ export type Caller =
       role: string;
       /** The department (team) they are filed in, or null. */
       departmentId: string | null;
+      /** The pages they may open. See `lib/access/pages`. */
+      pages: PageKey[];
     }
   | { ok: false; error: string };
 
@@ -60,7 +63,20 @@ export async function requireCaller(): Promise<Caller> {
     name: (data.name as string) || "Operative",
     role: (data.role as string) || "MEMBER",
     departmentId: typeof data.departmentId === "string" ? data.departmentId : null,
+    pages: pagesOf(data),
   };
+}
+
+/** What a refused page says, here and on the API. */
+export function pageRefusal(page: PageKey): string {
+  return `You don't have access to ${PAGE_LABEL[page]}. Ask Internal Management to turn it on.`;
+}
+
+/** The caller, required to have been given this page in Admin Tools. */
+export async function requirePage(page: PageKey): Promise<Caller> {
+  const caller = await requireCaller();
+  if (!caller.ok) return caller;
+  return caller.pages.includes(page) ? caller : { ok: false, error: pageRefusal(page) };
 }
 
 /**
@@ -92,13 +108,12 @@ export async function requireOwner(): Promise<Caller> {
  */
 export async function requireVaultUnlock(orgId: string, uid: string): Promise<boolean> {
   try {
-    const snap = await adminDb
-      .collection("organizations")
-      .doc(orgId)
-      .collection("vaultUnlocks")
-      .doc(uid)
-      .get();
-    if (!snap.exists) return false;
+    const [snap, userSnap] = await Promise.all([
+      adminDb.collection("organizations").doc(orgId).collection("vaultUnlocks").doc(uid).get(),
+      adminDb.collection("users").doc(uid).get(),
+    ]);
+    // Losing the Vault page closes it at once, even mid-unlock.
+    if (!snap.exists || !canOpenPage(userSnap.data(), "vault")) return false;
 
     const unlockedUntil = snap.data()?.unlockedUntil;
     if (!unlockedUntil?.toDate) return false;

@@ -4,6 +4,8 @@ import { after } from "next/server";
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { cloudinary } from "@/lib/cloudinary";
+import { canOpenPage } from "@/lib/access/pages";
+import { pageRefusal } from "@/lib/auth/caller";
 import { requireServerUid } from "@/lib/auth/session";
 import { resolveChatImageLimit } from "@/lib/auth/permissions";
 import { dmConversationId, townHallConversationId } from "@/lib/messages/conversation-id";
@@ -105,6 +107,7 @@ async function requireCaller(): Promise<Caller> {
 
   const data = snap.data()!;
   if (!data.orgId) return { ok: false, error: "Unauthorized." };
+  if (!canOpenPage(data, "messages")) return { ok: false, error: pageRefusal("messages") };
 
   return {
     ok: true,

@@ -16,6 +16,7 @@ import {
 import { Loader } from "@/components/ui/loader";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { canOpenPage } from "@/lib/access/pages";
 import { getTasksByOrg } from "@/lib/queries/tasks";
 import { getProjectsByOrg } from "@/lib/queries/projects";
 import { db } from "@/lib/firebase/client";
@@ -185,12 +186,13 @@ export default function ProfilePage() {
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   // Load operational data
+  const seesProjects = canOpenPage(user, "projects");
   const loadData = useCallback(async () => {
     if (!user?.orgId) return;
     try {
       const [taskData, projectData] = await Promise.allSettled([
-        getTasksByOrg(user.orgId),
-        getProjectsByOrg(user.orgId),
+        seesProjects ? getTasksByOrg(user.orgId) : [],
+        seesProjects ? getProjectsByOrg(user.orgId) : [],
       ]);
       setTasks(taskData.status === "fulfilled" ? taskData.value : []);
       setProjects(projectData.status === "fulfilled" ? projectData.value : []);
@@ -200,7 +202,7 @@ export default function ProfilePage() {
       setDataLoading(false);
       setRefreshing(false);
     }
-  }, [user?.orgId]);
+  }, [user?.orgId, seesProjects]);
 
   useEffect(() => {
     if (!authLoading) {

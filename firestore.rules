@@ -53,6 +53,17 @@ service cloud.firestore {
         );
     }
 
+    /* Whether the caller was given this page in Admin Tools. Mirrors
+       `canOpenPage` in `lib/access/pages`: no list means every page, and
+       an Owner is never narrowed. It says nothing about the workspace,
+       so it always sits beside a check that does. `pageAccess` is
+       written only by the server; `isProfileEdit` below leaves it out. */
+    function mayOpen(page) {
+      return userRole() == 'OWNER' || userRole() == 'owner' ||
+        userData().get('pageAccess', null) == null ||
+        (userData().pageAccess is list && page in userData().pageAccess);
+    }
+
     /* The people above every department: Owners, and Executives, who
        carry Owner powers. They see every team's channels. Mirrors
        `isOverseerRole` in `lib/messages/access`. */
@@ -100,10 +111,10 @@ service cloud.firestore {
     }
 
     match /tasks/{taskId} {
-      allow read: if isMember(resource.data.orgId);
-      allow create: if isMember(request.resource.data.orgId);
-      allow update: if isMember(resource.data.orgId);
-      allow delete: if isMember(resource.data.orgId);
+      allow read: if isMember(resource.data.orgId) && mayOpen('projects');
+      allow create: if isMember(request.resource.data.orgId) && mayOpen('projects');
+      allow update: if isMember(resource.data.orgId) && mayOpen('projects');
+      allow delete: if isMember(resource.data.orgId) && mayOpen('projects');
     }
 
     /* Engagements — scheduled time with people in it.
@@ -115,8 +126,8 @@ service cloud.firestore {
        status to 'cancelled' and keeps the record, so a Member has no
        reason to remove the document outright. */
     match /events/{eventId} {
-      allow read: if isMember(resource.data.orgId);
-      allow create: if isMember(request.resource.data.orgId);
+      allow read: if isMember(resource.data.orgId) && mayOpen('calendar');
+      allow create: if isMember(request.resource.data.orgId) && mayOpen('calendar');
 
       /* The guest half of an engagement is server-owned. Every path that
          touches it — resolving an address to a guest record, recording a
@@ -134,6 +145,7 @@ service cloud.firestore {
          attendees walk into it. `callActive` is the gate the walk-in
          path checks, so forging it would re-open a forwarded link. */
       allow update: if isMember(resource.data.orgId)
+        && mayOpen('calendar')
         && !editedKeys().hasAny([
           'guests', 'guestRsvp', 'guestNames', 'sequence',
           'callProvider', 'roomId', 'callActive', 'callStartedAt'
@@ -290,6 +302,7 @@ service cloud.firestore {
          neither, the participant operand still proves the OR alone. */
       function mayRead() {
         return isInOrg(resource.data.orgId)
+          && mayOpen('messages')
           && (resource.data.type == 'townhall' ||
               request.auth.uid in resource.data.participantIds ||
               (resource.data.type == 'channel' && inChannelTeam(resource.data)));
@@ -387,7 +400,8 @@ service cloud.firestore {
          said the last thing. So the trio needs post rights, which in
          Town Hall means the OWNER — otherwise a Member who cannot post
          a notice could still forge the preview of one. */
-      allow update: if isSignedIn()
+      allow update: if isInOrg(resource.data.orgId)
+        && mayOpen('messages')
         && editedKeys().hasOnly([
              'lastMessageAt', 'lastMessagePreview', 'lastMessageBy',
              'lastMessageAsCompany', 'lastReadAt', 'lastDeliveredAt', 'clearedAt'
@@ -428,7 +442,7 @@ service cloud.firestore {
                  request.auth.uid in conversation().participantIds);
         }
 
-        allow read: if isSignedIn() && mayReadThread();
+        allow read: if hasUserDoc() && mayOpen('messages') && mayReadThread();
 
         /* The reactions anyone may leave. Mirrored, in this order, in
            `REACTION_PALETTE` in `lib/messages/reactions` — a test there
@@ -542,7 +556,8 @@ service cloud.firestore {
            client message carrying the field, and the update rule below
            refuses adding one to a message afterwards — so a card in a
            thread is provably server-written. */
-        allow create: if isSignedIn()
+        allow create: if hasUserDoc()
+          && mayOpen('messages')
           && request.resource.data.keys().hasOnly([
                'senderId', 'createdAt', 'text', 'editedAt', 'deletedAt', 'attachment',
                'asCompany', 'replyToId', 'mentions'
@@ -597,7 +612,8 @@ service cloud.firestore {
            what lets a Member answer a Town Hall notice with a 👍 without
            being able to post in it. An archived channel is read-only all
            the way down. */
-        allow update: if isSignedIn()
+        allow update: if hasUserDoc()
+          && mayOpen('messages')
           && editedKeys().hasOnly(['reactions'])
           && mayReadThread()
           && (conversation().type != 'channel' || channelOpen(conversation()))
@@ -620,7 +636,7 @@ service cloud.firestore {
           return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
         }
 
-        allow read: if isSignedIn() && (
+        allow read: if hasUserDoc() && mayOpen('messages') && (
           typingIn().type == 'townhall'
             ? isInOrg(typingIn().orgId)
             : typingIn().type == 'channel'
@@ -629,7 +645,8 @@ service cloud.firestore {
                  request.auth.uid in typingIn().participantIds)
         );
 
-        allow create, update: if isSignedIn()
+        allow create, update: if hasUserDoc()
+          && mayOpen('messages')
           && typistId == request.auth.uid
           && request.resource.data.keys().hasOnly(['at'])
           && request.resource.data.at == request.time
@@ -667,7 +684,7 @@ service cloud.firestore {
     }
 
     match /projects/{projectId} {
-      allow read: if isMember(resource.data.orgId);
+      allow read: if isMember(resource.data.orgId) && mayOpen('projects');
       /* Created only by `createProjectAction` on the Admin SDK, which
          enforces the plan's project limit. A client create would skip it. */
       allow create: if false;
@@ -675,7 +692,8 @@ service cloud.firestore {
       allow delete: if isOwner(resource.data.orgId);
 
       match /files/{fileId} {
-        allow read: if isMember(get(/databases/$(database)/documents/projects/$(projectId)).data.orgId);
+        allow read: if isMember(get(/databases/$(database)/documents/projects/$(projectId)).data.orgId)
+          && mayOpen('projects');
       }
     }
 
@@ -788,6 +806,7 @@ service cloud.firestore {
          leaking, which is the right direction to fail. */
       match /vault/{documentId} {
         allow read: if isMember(orgId)
+          && mayOpen('vault')
           && hasVaultUnlock(orgId)
           && (
             resource.data.clearance == 'INTERNAL'

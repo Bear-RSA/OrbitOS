@@ -20,7 +20,7 @@ function optionalNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
-export const POST = apiRoute({ scope: "read", kind: "read" }, async ({ caller, body }) => {
+export const POST = apiRoute({ scope: "read", kind: "read", page: "calendar" }, async ({ caller, body }) => {
   if (!body) return apiError(400, "Send a JSON object.");
 
   const attendees = body.attendees ?? [];

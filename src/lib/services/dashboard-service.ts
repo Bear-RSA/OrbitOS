@@ -17,6 +17,7 @@ import { Task } from "@/types/task";
 import { startOfWeek, isAfter, addDays, format, differenceInCalendarDays } from "date-fns";
 import { Project } from "@/types/project";
 import { sortProjectsByPriority } from "@/lib/utils/project-order";
+import { canOpenPage } from "@/lib/access/pages";
 import { normaliseRole } from "@/lib/members/rank";
 
 /**
@@ -145,9 +146,10 @@ export async function getDashboardData(userId: string): Promise<DashboardPayload
   if (!user || !user.orgId) return null;
 
   // 2. Fetch Raw Workspace Data (Independent execution for resilience)
+  const seesProjects = canOpenPage(user, "projects");
   const [tasksResult, projectResult, membersResult] = await Promise.allSettled([
-    getTasksByOrg(user.orgId),
-    getProjectsByOrg(user.orgId),
+    seesProjects ? getTasksByOrg(user.orgId) : [],
+    seesProjects ? getProjectsByOrg(user.orgId) : [],
     getMembersByOrg(user.orgId)
   ]);
 

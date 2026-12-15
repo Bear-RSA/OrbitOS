@@ -21,10 +21,16 @@ export interface TodayEventsState {
   failed: boolean;
 }
 
-export function useTodayEvents(orgId: string, refreshKey = 0): TodayEventsState {
+export function useTodayEvents(orgId: string, refreshKey = 0, enabled = true): TodayEventsState {
   const [state, setState] = useState<TodayEventsState>({ events: null, failed: false });
 
   useEffect(() => {
+    // Without the Calendar page there is nothing to read: an empty day, not a failure.
+    if (!enabled) {
+      setState({ events: [], failed: false });
+      return;
+    }
+
     let cancelled = false;
 
     const start = new Date();
@@ -48,7 +54,7 @@ export function useTodayEvents(orgId: string, refreshKey = 0): TodayEventsState 
     return () => {
       cancelled = true;
     };
-  }, [orgId, refreshKey]);
+  }, [orgId, refreshKey, enabled]);
 
   return state;
 }

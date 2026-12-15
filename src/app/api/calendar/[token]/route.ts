@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { Timestamp } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
+import { canOpenPage } from "@/lib/access/pages";
 import { verifyFeedToken } from "@/lib/calendar/feed-token";
 import { buildCalendar, IcsEntry } from "@/lib/calendar/ics";
 
@@ -66,7 +67,8 @@ export async function GET(
 
     // A revoked URL is indistinguishable from one that never existed.
     if (currentVersion !== identity.version) return notFound();
-    if (!user.orgId) return notFound();
+    if (!user.orgId || !canOpenPage(user, "calendar")) return notFound();
+    const showTasks = canOpenPage(user, "projects");
 
     const now = Date.now();
     const todayKey = new Date().toISOString().slice(0, 10);
@@ -88,7 +90,7 @@ export async function GET(
     /* ---- Directives → all-day entries ---- */
     for (const doc of taskSnap.docs) {
       const task = doc.data();
-      if (task.orgId !== user.orgId) continue;
+      if (!showTasks || task.orgId !== user.orgId) continue;
       if (task.status === "done") continue; // completed work is not a commitment
 
       const dueDateKey: string | null =

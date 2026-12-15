@@ -136,6 +136,51 @@ await t("still cannot change own role", updateDoc(me("sarah"), { role: "OWNER" }
 await t("still cannot change own department", updateDoc(me("sarah"), { departmentId: "sales" }), false);
 await t("heartbeat still works", updateDoc(me("sarah"), { lastActivity: serverTimestamp() }), true);
 
+// page access, as ticked in Admin Tools
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  const u = (id, role, pageAccess) => setDoc(doc(db, "users", id), { orgId: ORG, role, name: id, departmentId: "design", pageAccess });
+  await u("none", "MEMBER", []); await u("dev", "MEMBER", ["projects"]); await u("planner", "MEMBER", ["calendar"]);
+  await u("chatty", "MEMBER", ["messages"]); await u("keeper", "MEMBER", ["vault"]);
+  await u("shutexec", "EXECUTIVE", []); await u("shutowner", "OWNER", []); await u("nulled", "MEMBER", null); await u("broken", "MEMBER", "projects");
+  await setDoc(doc(db, "projects", "p1"), { orgId: ORG, name: "P" });
+  await setDoc(doc(db, "projects", "p1", "files", "f1"), { name: "F" });
+  await setDoc(doc(db, "tasks", "t1"), { orgId: ORG, projectId: "p1", title: "T", assignedTo: [] });
+  await setDoc(doc(db, "events", "e1"), { orgId: ORG, title: "E", attendees: [] });
+  await setDoc(doc(db, "organizations", ORG), { name: "Org", ownerId: "owner" });
+  await setDoc(doc(db, "organizations", ORG, "vault", "v1"), { clearance: "INTERNAL", uploadedBy: "owner" });
+  for (const id of ["none", "keeper", "sarah"]) {
+    await setDoc(doc(db, "organizations", ORG, "vaultUnlocks", id), { unlockedUntil: Timestamp.fromMillis(Date.now() + 3600e3) });
+  }
+});
+const orgQ = (uid, name) => getDocs(query(collection(as(uid), name), where("orgId", "==", ORG)));
+const railQ = (uid) => getDocs(query(collection(as(uid), "conversations"), where("orgId", "==", ORG), where("participantIds", "array-contains", uid), orderBy("lastMessageAt", "desc"), limit(50)));
+for (const [uid, ok] of [["sarah", true], ["nulled", true], ["dev", true], ["shutowner", true], ["planner", false], ["none", false], ["shutexec", false], ["broken", false]]) {
+  await t(`${uid} lists projects`, orgQ(uid, "projects"), ok);
+  await t(`${uid} lists tasks`, orgQ(uid, "tasks"), ok);
+  await t(`${uid} reads a project file`, getDoc(doc(as(uid), "projects", "p1", "files", "f1")), ok);
+  await t(`${uid} edits a task`, updateDoc(doc(as(uid), "tasks", "t1"), { title: uid }), ok);
+}
+for (const [uid, ok] of [["sarah", true], ["planner", true], ["shutowner", true], ["dev", false], ["none", false]]) {
+  await t(`${uid} lists events`, orgQ(uid, "events"), ok);
+  await t(`${uid} edits an event`, updateDoc(doc(as(uid), "events", "e1"), { title: uid }), ok);
+}
+for (const [uid, ok] of [["chatty", true], ["none", false]]) {
+  await t(`${uid} runs the rail query`, railQ(uid), ok);
+  await t(`${uid} reads town hall`, getDoc(doc(as(uid), "conversations", "th")), ok);
+  await t(`${uid} reads channel messages`, getDocs(collection(as(uid), "conversations", CH, "messages")), ok);
+  await t(`${uid} posts`, setDoc(newMsg(as(uid), CH), msg(uid)), ok);
+  await t(`${uid} reacts`, updateDoc(m1(as(uid), CH), { [`reactions.${uid}`]: ["👍"] }), ok);
+  await t(`${uid} marks read`, updateDoc(doc(as(uid), "conversations", CH), { [`lastReadAt.${uid}`]: serverTimestamp() }), ok);
+  await t(`${uid} types`, setDoc(ty(as(uid), CH, uid), { at: serverTimestamp() }), ok);
+}
+for (const [uid, ok] of [["sarah", true], ["keeper", true], ["none", false]]) {
+  await t(`${uid} reads the vault while unlocked`, getDoc(doc(as(uid), "organizations", ORG, "vault", "v1")), ok);
+}
+await t("cannot open pages for yourself", updateDoc(me("none"), { pageAccess: ["projects"] }), false);
+await t("cannot close them for someone else", updateDoc(doc(as("owner"), "users", "sarah"), { pageAccess: [] }), false);
+await t("narrowed member still edits their profile", updateDoc(me("none"), { bio: "hi" }), true);
+
 console.log(`pass ${pass} fail ${fail}`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

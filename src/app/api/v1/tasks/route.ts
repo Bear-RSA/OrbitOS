@@ -18,7 +18,7 @@ import { createTask, isTaskStatus, listTasks } from "@/lib/tasks/core";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, caller }) => {
+export const GET = apiRoute({ scope: "read", kind: "read", page: "projects" }, async ({ req, caller }) => {
   const params = req.nextUrl.searchParams;
   const status = params.get("status") ?? undefined;
   if (status !== undefined && !isTaskStatus(status)) {
@@ -36,7 +36,7 @@ export const GET = apiRoute({ scope: "read", kind: "read" }, async ({ req, calle
   return NextResponse.json({ tasks });
 });
 
-export const POST = apiRoute({ scope: "write", kind: "write" }, async ({ caller, body }) => {
+export const POST = apiRoute({ scope: "write", kind: "write", page: "projects" }, async ({ caller, body }) => {
   if (!body) return apiError(400, "Send a JSON object.");
 
   try {

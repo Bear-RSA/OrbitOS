@@ -9,6 +9,7 @@ import { ThemeScript } from "@/components/theme-script";
 import { CallProvider } from "@/contexts/call-context";
 import { CallHost } from "@/components/calls/call-host";
 import { MessageNotifier } from "@/components/messages/message-notifier";
+import { PageAccessGate } from "@/components/nav/page-access-gate";
 import { PresenceHeartbeat } from "@/components/presence-heartbeat";
 import { OrbitBackdrop } from "@/components/marketing/orbit-backdrop";
 import { SiteCredit } from "@/components/site-credit";
@@ -115,7 +116,9 @@ export default function RootLayout({
             <CallProvider>
               {/* First-visit walkthroughs, one per page; replayed from the
                   help button in the header. */}
-              <TourProvider>{children}</TourProvider>
+              <TourProvider>
+                <PageAccessGate>{children}</PageAccessGate>
+              </TourProvider>
               <SiteCredit />
               <CallHost />
               {/* Renders nothing; tells teammates you are here, and when
