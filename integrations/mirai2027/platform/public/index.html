@@ -161,6 +161,16 @@ td button.link,#xList button.link{background:none;border:0;padding:0;font:inheri
 .mgrid button{position:relative;display:block;width:100%;height:0;padding:56.25% 0 0;border:0;border-radius:8px;overflow:hidden;background:var(--line);cursor:pointer;outline:2px solid transparent;outline-offset:1px;font-weight:600;font-size:13px;color:var(--ink2)}
 .mgrid button.on{outline-color:var(--blue);box-shadow:0 0 0 4px color-mix(in oklab,var(--blue) 25%,transparent)}.mgrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.mgrid button.none{display:grid;place-items:center}.mgrid button.none{padding:0;height:auto;aspect-ratio:16/9}
 .mgrid button span{position:absolute;right:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.65);color:#fff;padding:1px 6px;border-radius:4px}
+.tpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;max-height:470px;overflow:auto;padding:4px}
+.tc{display:grid;gap:3px;align-content:start;text-align:left;padding:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;outline:2px solid transparent;outline-offset:1px}
+.tc:hover{border-color:var(--ink2)}.tc:focus-visible{outline-color:var(--blue)}.tc.on{outline-color:var(--blue);box-shadow:0 0 0 4px color-mix(in oklab,var(--blue) 25%,transparent)}
+.tc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line);margin-bottom:6px}.tc b,.tc span{padding:0 10px}.tc b{font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tc span{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.tc em{font-style:normal;font-size:11px;font-weight:600;color:var(--blue);background:var(--blueBg);border-radius:4px;padding:1px 6px}
+.lgrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start}
+.lgprev{display:grid;gap:6px}.lgprev .note{grid-column:1/-1}.lgl,.lgd{display:grid;place-items:center;height:64px;border-radius:8px;padding:10px;border:1px solid var(--line)}.lgl{background:#fff}.lgd{background:#16191b}
+.lgprev img{max-height:44px;max-width:100%;object-fit:contain}.lgd.wh img{filter:brightness(0) invert(1)}.lgd.tile img{background:#fff;padding:4px 8px;border-radius:6px}
+@media(max-width:700px){.lgrow{grid-template-columns:minmax(0,1fr)}}
+.mgrid.gsel{max-height:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.mgrid.gsel .note{grid-column:1/-1;margin:0}
 .waiting{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
 .waiting .item{flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .waiting .item>div{flex:none}
@@ -265,7 +275,7 @@ tr.dup td{opacity:.55}
 nav.side a{min-height:40px;padding:9px 12px}
 @media(max-width:760px){nav.side .navh{display:none}}
 .goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
-.goal{display:grid;gap:12px;align-content:start}.ghead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.goal{display:grid;gap:12px;align-content:start}.ghead{display:flex;justify-content:space-between;gap:12px;align-items:start}.ghead>div{flex:1;min-width:0}.ghead .pill{flex:none;margin-top:2px}
 .gnum{margin:0;font-size:15px;color:var(--ink2)}.gnum b{font:700 32px/1 "Inter Tight",Inter,sans-serif;color:var(--ink)}
 .gbar{position:relative;height:12px;border-radius:99px;background:var(--panel);overflow:visible}.gbar i{display:block;height:100%;border-radius:99px;background:var(--ok);max-width:100%}
 .gbar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
@@ -281,6 +291,12 @@ nav.side a{min-height:40px;padding:9px 12px}
 .gset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:grid;gap:10px;background:var(--bg)}.gset legend{font-weight:600;padding:0 4px}
 .shots{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .shotrow{display:flex;flex-wrap:wrap;gap:12px}
+.seobox{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.scanrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.seomiss{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.92em}
+.sfound{display:grid;gap:6px;margin-top:6px}
+.xtr{display:grid;gap:8px}.chk.xr{align-items:flex-start}.chk.xr>input{margin-top:2px;flex:none}.chk.xr>span{display:grid;gap:6px;flex:1;min-width:0}.chk.xr .xwhy{width:100%;height:auto;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;font-size:14px}.chk.xr .xwhy[hidden]{display:none}
+.chk.sf{align-items:flex-start}.chk.sf .note{word-break:break-all}
 .shotf{margin:0;width:120px;display:grid;gap:4px}.shotf img{width:120px;height:260px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:12px;display:block}
 .shotf figcaption{font-size:13px;color:var(--ink2)}
 .shotf.none{height:260px;border:1px dashed var(--line);border-radius:12px;place-items:center;text-align:center;padding:8px;font-size:13px;color:var(--ink2)}
@@ -305,6 +321,13 @@ select.stin{min-width:176px}
 .nodial #dialFab,.nodial [data-dial],.nodial a[href="#dialer"],.nodial .stsec:has(#stPhone),.nodial [data-dialonly]{display:none!important}
 .mailnudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}
 .teamwide{margin:0 0 28px}.teamwide table{width:100%}
+.bsel{width:44px;text-align:center}.bsel input{width:18px;height:18px;margin:0;cursor:pointer}
+.bulk{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.bulk select,.bulk input[type=date]{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px}
+.bulk .bdate{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2)}
+.tyweb{border-left:3px solid var(--ok);padding:2px 0 2px 14px;margin:14px 0 0}.tyweb p{margin:0 0 8px}.tyweb small{color:var(--ink2)}
+#tyScope{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit}
+#tyList .item{gap:10px}#tyList .item .pill{flex-shrink:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -314,6 +337,7 @@ select.stin{min-width:176px}
   <img src="logo.png" alt="MiraiStack" width="323" height="88">
   <a href="#overview" data-v="overview">Overview</a>
   <span class="navh">Sales</span>
+  <a href="#today" data-v="today">Today <small id="nToday"></small></a>
   <a href="#pipeline" data-v="pipeline">Pipeline <small id="nPipe"></small></a>
   <a href="#leads" data-v="leads">All leads <small id="nLeads"></small></a>
   <a href="#sites" data-v="sites">Concept websites <small id="nSites"></small></a>
@@ -339,6 +363,13 @@ select.stin{min-width:176px}
   <div id="ovBody"></div>
 </section>
 
+<section class="view" id="v-today">
+  <div class="top"><div><h1>Today</h1><p>Work the day's leads one after another: callbacks and website replies first, then late and due follow-ups, then new leads. Send a ready message or log how it went, and the next lead opens.</p></div>
+    <select id="tyScope" aria-label="Whose leads"><option value="both">My leads and unassigned</option><option value="mine">Only my leads</option><option value="free">Only unassigned</option><option value="all" data-admin>Everyone's</option></select></div>
+  <div class="figs" id="tyFigs"></div>
+  <div class="dial"><div class="card"><div class="dq" id="tyList" style="max-height:70vh"></div></div><div class="card" id="tyCard"></div></div>
+</section>
+
 <section class="view" id="v-leads">
   <div class="top"><div><h1>All leads</h1><p>Website revamps, sites that are down, and tenders. Click a row to update it: stage, next date, owner, call notes and messages.</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="upLeads" type="button">Upload a leads list</button><button class="btn pri" id="newLead" type="button">Add a lead</button><input type="file" id="liFile" accept=".csv,.tsv,.txt,.xlsx,text/csv" hidden></div></div>
@@ -352,6 +383,7 @@ select.stin{min-width:176px}
     <select id="fOwner" aria-label="Owner"><option value="">Anyone</option><option value="me">Mine</option><option value="none">Unassigned</option></select>
     <span class="count" id="lCount"></span>
   </div>
+  <div id="bulkBar"></div>
   <div id="leadsBody"></div>
 </section>
 
@@ -679,6 +711,15 @@ select.stin{min-width:176px}
   <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="button" id="mlSend">Send</button><button class="btn" type="button" id="mlClose">Cancel</button></div>
   <p class="note" id="mlMsg" role="status" style="margin:0"></p>
 </form></dialog>
+<dialog id="outDlg" aria-labelledby="otT" style="margin:auto;height:auto;max-height:94vh;max-width:640px;border-radius:14px"><form method="dialog" style="padding:24px;display:grid;gap:14px">
+  <h2 id="otT">Message</h2>
+  <div class="grid2"><label class="f">Message<select id="otTpl"></select></label><label class="f">Send by<select id="otCh"></select></label></div>
+  <label class="f" id="otSubjL">Subject<input id="otSubj" maxlength="200"></label>
+  <label class="f">Text<textarea id="otBody" style="min-height:220px"></textarea></label>
+  <p class="note" id="otEffect" style="margin:0"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="button" id="otSend">Send</button><button class="btn" type="button" id="otCopy">Copy and log it</button><button class="btn" type="button" id="otClose">Cancel</button></div>
+  <p class="note" id="otMsg" role="status" style="margin:0"></p>
+</form></dialog>
 <dialog id="sendDlg" aria-labelledby="sdT"><form id="sdForm" method="dialog">
   <h2 id="sdT">Email this proposal?</h2>
   <p class="note" style="margin:0">Your email app opens with this message and the PDF already attached. Check it, change anything you like, then press Send.</p>
@@ -712,7 +753,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const fmtD=s=>{if(!s||!/^\d{4}-\d\d-\d\d/.test(s))return s||'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
 const safeUrl=u=>(/^https:\/\//.test(u||'')||String(u||'').startsWith(location.origin+'/'))?u:(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u||'')?'https://'+u:'');
 
-const STAGES=['Not contacted','Contacted','Replied','Call booked','Scope confirmed','Deposit paid (won)','Building','Live','Not now (revisit)','Lost / opted out'];
+const STAGES=['Not contacted','Contacted','Replied','Call booked','Scope confirmed','Quote accepted','Deposit paid (won)','Building','Live','Not now (revisit)','Lost / opted out'];
 const TSTAGES=['Not started','Reviewing','Preparing bid','Submitted','Won','Lost','Not bidding'];
 const WON=new Set(['Deposit paid (won)','Building','Live','Won']), DEAD=new Set(['Lost / opted out','Not now (revisit)','Lost','Not bidding']);
 const PRICE={
@@ -753,7 +794,7 @@ async function send(ops){busy++;try{const r=await api('/api/patch',{by:me,ops});
 const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- navigation ---------- */
-const VIEWS=['overview','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+const VIEWS=['overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
 function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer')){v='overview';history.replaceState(null,'','#overview')}
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
@@ -823,9 +864,9 @@ function renderLeads(){
  const el=$('#leadsBody');if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
  if(!leads.size){el.innerHTML=emptyState();bindEmpty();return}
  fillFilters();const L=filtered();$('#lCount').textContent=`${L.length} of ${leads.size}`;
- el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Lead</th><th>Type</th><th>Stage</th><th>Next action</th><th>Owner</th><th>Score</th><th class="num">Build price</th></tr></thead><tbody>${
-  L.slice(0,300).map(l=>`<tr data-open="${esc(l.id)}" tabindex="0"><td><b>${esc(l.name)}</b><br><span class="note">${esc(l.sector||l.line||'')}${l.wave?' · wave '+esc(l.wave.split(' ')[0]):''}</span></td><td>${esc(kindLabel[l.kind]||l.kind)}${l.concept?' <span class="pill blue">concept</span>':''}</td><td>${stagePill(l.stage)}</td><td>${esc(fmtD(l.kind==='tender'?l.closes:l.next))}</td><td>${esc(nm(l.owner))}</td><td>${l.score??''}</td><td class="num">${l.price?R(l.price):''}</td></tr>`).join('')}</tbody></table></div>${L.length>300?'<p class="note">Showing the first 300: narrow the search to see more.</p>':''}`;
- resolveNames(L.map(l=>l.owner));
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th class="bsel"><input type="checkbox" id="bAll" aria-label="Select every lead shown"></th><th>Lead</th><th>Type</th><th>Stage</th><th>Next action</th><th>Owner</th><th>Score</th><th class="num">Build price</th></tr></thead><tbody>${
+  L.slice(0,300).map(l=>`<tr data-open="${esc(l.id)}" tabindex="0"><td class="bsel"><input type="checkbox" data-bsel="${esc(l.id)}" ${bSel.has(l.id)?'checked':''} aria-label="Select ${esc(l.name)}"></td><td><b>${esc(l.name)}</b><br><span class="note">${esc(l.sector||l.line||'')}${l.wave?' · wave '+esc(l.wave.split(' ')[0]):''}</span></td><td>${esc(kindLabel[l.kind]||l.kind)}${l.concept?' <span class="pill blue">concept</span>':''}</td><td>${stagePill(l.stage)}</td><td>${esc(fmtD(l.kind==='tender'?l.closes:l.next))}</td><td>${esc(nm(l.owner))}</td><td>${l.score??''}</td><td class="num">${l.price?R(l.price):''}</td></tr>`).join('')}</tbody></table></div>${L.length>300?'<p class="note">Showing the first 300: narrow the search to see more.</p>':''}`;
+ resolveNames(L.map(l=>l.owner));drawBulk();
 }
 
 /* ---------- concept sites ---------- */
@@ -1037,19 +1078,31 @@ function genDefaults(l){const t=TPL[famOf(l)],a=areaOf(l);
 let genOpen=null;
 function siteBlock(l){
  if(genOpen===l.id){const g=l.gen||genDefaults(l);return `<div class="gen" id="genForm"><h3>${l.gen?'Edit the proposal website':'Generate a proposal website'}</h3>
-  <p class="note" style="margin:0">A one-page concept site in this business's sector style, published at a link you can send. Change any wording before you create it. Only what is in these boxes and the contact details are shown on the site.</p>
+  <p class="note" style="margin:0">A premium one-page concept site with motion, published at a link you can send. Pick a template, then change any wording before you create it. Only what is in these boxes and the contact details are shown on the site.</p>
+  <fieldset class="gset"><legend>Template</legend><p class="note" style="margin:0">Each template has its own layout, type and motion. The one marked Suggested fits this sector.</p><div class="tpick" id="g_tpl"><p class="note">Loading templates…</p></div></fieldset>
+  <fieldset class="gset"><legend>Their logo</legend><p class="note" style="margin:0">Shown in the header, the footer and the opening screen. Find it on their current website or upload it (PNG with a clear background or SVG works best).</p>
+  <div class="lgrow"><div class="lgprev" id="g_lgprev"></div><div style="display:grid;gap:8px;align-content:start"><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" type="button" id="g_lgfind">Find it on their website</button><button class="btn sm" type="button" id="g_lgup">Upload a logo</button><button class="btn sm" type="button" id="g_lgdel">Remove</button></div>
+  <label class="f">Logo colours<select id="g_lgmode"><option value="auto">White over photos and dark areas (best for most logos)</option><option value="original">Keep the original colours, on a white tile</option></select></label><span class="note" id="g_lgmsg" role="status"></span></div></div></fieldset>
+  <fieldset class="gset"><legend>Write it with AI</legend><p class="note" style="margin:0">Reads their current website and fills the headline, introduction, about, services, steps, facts, section headings and the picture description below. It uses only what it finds; check every line before you save.</p><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn sm" type="button" id="g_aicopy">Write the copy with AI</button><span class="note" id="g_aimsg" role="status"></span></div></fieldset>
   <fieldset class="gset"><legend>Business details on the website</legend><p class="note" style="margin:0">Filled from the lead. Change anything here; the lead itself is not changed.</p>
   <div class="grid2">${F('Business name','g_dname',g.d?.name??l.name)}${F('Phone','g_dphone',g.d?.phone??String(l.phone||'').split(/[;,/]| or /)[0].trim())}${F('WhatsApp number','g_dwa',g.d?.wa??(l.wa||''))}${F('Email','g_demail',g.d?.email??((String(l.email||'').match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[''])[0]))}${F('Address','g_daddr',g.d?.address??(l.address||''))}${F('Opening hours','g_dhours',g.d?.hours||'',{ph:'Mon to Fri, 8am to 5pm'})}</div></fieldset>
   ${F('Headline','g_head',g.headline)}${F('Introduction','g_intro',g.intro,{ta:1})}
-  <div class="grid2">${F('Style','g_font',g.font,{sel:['modern','editorial','warm','bold']})}</div>
+  ${F('About the business (two or three sentences; leave empty to leave the section off)','g_about',g.about||'',{ta:1})}
+  <div class="grid2">${F('Services heading','g_tsv',g.servicesTitle||'',{ph:'What we do'})}${F('About heading','g_tab',g.aboutTitle||'',{ph:'About '+(g.d?.name||l.name)})}${F('Steps heading','g_thw',g.howTitle||'',{ph:'How it works'})}${F('Contact heading','g_tct',g.contactTitle||'',{ph:'Find us and get in touch'})}</div>
   <div class="row">${F('Short facts under the buttons (one per line)','g_facts',(g.facts||[]).join('\n'),{ta:1})}<label class="f">Colour<input type="color" id="g_accent" value="${esc(g.accent)}"></label></div>
-  <div class="f">Hero background (video or photo)<div class="mrow"><input id="g_q" value="${esc(MQ[famOf(l)])}" aria-label="Search stock footage"><select id="g_kind" aria-label="Type"><option value="video">Videos</option><option value="image">Photos</option></select><button class="btn sm" type="button" id="g_search">Search</button></div><div class="mgrid" id="g_media"><p class="note">Finding footage…</p></div><span class="note" style="font-weight:400">Free stock from Pixabay. The chosen file is copied to MiraiStack storage when you save.</span></div>
+  <div class="f">Hero background (video or photo, required)<div class="mrow"><input id="g_q" value="${esc(MQ[famOf(l)])}" aria-label="Search stock footage"><select id="g_kind" aria-label="Type"><option value="video">Videos</option><option value="image">Photos</option></select><button class="btn sm" type="button" id="g_search">Search</button></div><div class="mgrid" id="g_media"><p class="note">Finding footage…</p></div><span class="note" style="font-weight:400">Free stock from Pixabay, copied to MiraiStack storage when you save. Or create a photo with AI below.</span></div>
+  <div class="f">Picture description for AI<textarea id="g_iprompt" placeholder="A wide photo of … in Durban, morning light">${esc(g.imagePrompt||'')}</textarea><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn sm" type="button" id="g_aihero">Create the hero photo with AI</button><button class="btn sm" type="button" id="g_aigal">Add an AI photo to the gallery</button><span class="note" id="g_imsg" role="status"></span></div><span class="note" style="font-weight:400">Each image takes up to a minute. The site's footer says which images were made with AI.</span></div>
+  <fieldset class="gset"><legend>Gallery photos</legend><p class="note" style="margin:0">Up to 6. They fill the gallery section and appear beside services and steps on some templates. Click a photo to add it; click a chosen one to take it off. Two or more show a gallery.</p>
+  <div class="mgrid gsel" id="g_gsel"></div>
+  <div class="mrow"><input id="g_gq" value="${esc(MQ[famOf(l)])}" aria-label="Search stock photos"><button class="btn sm" type="button" id="g_gsearch">Search photos</button></div><div class="mgrid" id="g_gal"></div></fieldset>
   ${genBtnPicker(l,g)}
   ${genReview(l,g)}
+  <fieldset class="gset"><legend>Quote on the review tab</legend><div id="qtBox" style="display:grid;gap:10px">${genQuote(l)}</div></fieldset>
+  <fieldset class="gset"><legend>Optional extras on the quote</legend><div id="xtrBox" style="display:grid;gap:10px">${xtrHtml(l)}</div></fieldset>
   ${F('Services: one per line as Title | description','g_serv',(g.services||[]).map(s=>s.t+' | '+(s.d||'')).join('\n'),{ta:1})}
   ${F('How it works: three lines as Step | description','g_steps',(g.steps||[]).join('\n'),{ta:1})}
   <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="g_save">${l.gen?'Save changes':'Create the website'}</button><button class="btn" type="button" id="g_cancel">Cancel</button></div></div>`}
- if(l.gen)return `<div class="gen"><h3>Proposal website</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm pri" href="${esc(safeUrl(l.concept))}" target="_blank" rel="noopener">Open the website</a><button class="btn sm" type="button" data-gen="${esc(l.id)}">Edit website</button><button class="btn sm" type="button" data-copylink="${esc(l.concept)}">Copy link</button><button class="btn sm" type="button" data-prop="${esc(l.id)}">Add to a proposal</button></div><p class="note" style="margin:0">${esc(l.concept)}<br>Saved proposals for this lead carry this link, and a new proposal fills it in for you.</p>${shotBlock(l)}</div>`;
+ if(l.gen)return `<div class="gen"><h3>Proposal website</h3><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn sm pri" href="${esc(safeUrl(l.concept)+(l.gen.v?'?v='+l.gen.v:''))}" target="_blank" rel="noopener">Open the website</a><button class="btn sm" type="button" data-gen="${esc(l.id)}">Edit website</button><button class="btn sm" type="button" data-copylink="${esc(l.concept)}">Copy link</button><button class="btn sm" type="button" data-prop="${esc(l.id)}">Add to a proposal</button></div><p class="note" style="margin:0">${esc(l.concept)}<br>Saved proposals for this lead carry this link, and a new proposal fills it in for you.</p>${shotBlock(l)}</div>`;
  if(!l.concept)return `<div class="gen"><h3>No concept website yet</h3><p class="note" style="margin:0">Create a one-page proposal website for ${esc(l.name)} to send with the proposal.</p><div><button class="btn pri" type="button" data-gen="${esc(l.id)}">Generate proposal website</button></div></div>`;
  return ''}
 const RV_T={hero:'First screen',call:'Call button',whatsapp:'WhatsApp button',email:'Email button',form:'Enquiry form',book:'Booking button',directions:'Directions',services:'Services',find:'Find us and contact',social:'Social media links',hours:'Opening hours'};
@@ -1059,6 +1112,7 @@ const longDate=d=>new Date((d||today())+'T12:00:00').toLocaleDateString('en-GB',
 function genReview(l,g){const base=Array.isArray(g.issues)&&g.issues.length?g.issues:String(l.pains||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(t=>({t,...rvGuess(t)}));
  const rows=[...base,...Array(Math.max(0,Math.min(8,base.length+2)-base.length)).fill({})].slice(0,8);
  return `<fieldset class="gset"><legend>Website review tab</legend><p class="note" style="margin:0">The site gets two tabs, like the premium previews: the new website, and a review of their current site. Each problem shows why it costs them, what we found, and our fix with a button that jumps to it on the new site. Filled from the pain points; empty rows are left off. Write only what you saw on their site.</p>
+ <div class="seobox" id="seoBox">${seoHtml(l)}</div>
  <div class="grid2">${F('Date of the review','g_rdate',g.auditDate||longDate(today()))}${F('Score today, out of 100 (leave empty to hide)','g_score',g.score??(typeof l.score==='number'?l.score:''),{type:'number'})}</div>
  ${rows.map((x,i)=>`<div class="rvrow"><div class="rvn">${i+1}</div><div class="rvf">${F('Problem (short, plain words)','rv_t'+i,x.t||'')}<div class="grid2">${F('Why it costs them','rv_p'+i,x.pain||'',{ta:1})}${F('What we found on their site','rv_f'+i,x.found||'',{ta:1})}</div>${F('Evidence, if any (a quote or the code we saw)','rv_e'+i,x.ev||'')}<div class="grid2">${F('Our fix','rv_x'+i,x.fix||'',{ta:1})}<label class="f">Show me on the new site<select id="rv_g${i}">${Object.entries(RV_T).map(([k,n])=>`<option value="${k}" ${(x.go||'hero')===k?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div></div></div>`).join('')}</fieldset>`}
 function readReview(){const out=[];for(let i=0;i<8;i++){const t=($('#rv_t'+i)?.value||'').trim();if(!t)continue;const v=k=>($('#rv_'+k+i)?.value||'').trim();out.push({t,pain:v('p'),found:v('f'),ev:v('e'),fix:v('x'),go:$('#rv_g'+i)?.value||'hero'})}return out}
@@ -1081,6 +1135,81 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-shots]');i
   shotState[id]={msg:'Uploading '+fl.name+'…',busy:true};openLead(id);
   try{if(fl.size>4*1024*1024)throw new Error('The screenshot must be under 4 MB');const j=await api('/api/shot',{lead:id,which:'before',data:await fileB64(fl)});const l=leads.get(id);await send([{col:'leads',id,set:{gen:{...l.gen,shots:{...(l.gen.shots||{}),before:j.shot}}}}]);shotState[id]={msg:'Screenshot uploaded. Use one taken on a phone, of the first screen, so it lines up with the new site.',busy:false}}
   catch(x){shotState[id]={msg:x.message,busy:false}}openLead(id)};i.click()}});
+/* their social links and how Google sees their site: read from the site itself, no AI */
+const seoDraft={},socFound={};
+const seoOf=l=>l.id in seoDraft?seoDraft[l.id]:(l.gen?.seo||null);
+const CRUX={FAST:'good',AVERAGE:'needs work',SLOW:'poor'};
+function socFoundHtml(id){const f=socFound[id];if(!f)return '';
+ if(!f.length)return `<p class="note" style="margin:0">No social media links on their website. Look them up by name and paste the links below.</p>`;
+ return `<div class="sfound"><p class="note" style="margin:0">Found on their website. Tick the ones to put on the new site.</p>${f.map(s=>`<label class="chk sf"><input type="checkbox" data-sk="${esc(s.k)}" data-su="${esc(s.url)}" ${s.on?'checked':''}> <span><b>${esc((GS.find(g=>g[0]===s.k)||[])[1]||s.k)}</b> <span class="note">${esc(s.url)}</span></span></label>`).join('')}</div>`}
+function seoSpeed(sp){if(!sp)return 'Speed not tested yet.';if(sp.error)return esc(sp.error);
+ const lab=sp.score!=null?`Google's speed score on a phone: <b>${sp.score} out of 100</b>${sp.lcp!=null?`, the main content shows after ${sp.lcp} s`:''}${sp.weight?`, ${sp.weight>=1024?(sp.weight/1024).toFixed(1)+' MB':sp.weight+' KB'} to download`:''}.`:'';
+ const f=sp.field;return lab+' '+(f?`Real visitors over the last 28 days: main content after ${f.lcp} s (${CRUX[f.lcpCat]||'measured'}).`:'Google has too few recorded visits to this site to publish real-visitor figures.')}
+function seoHtml(l){const d=seoOf(l);let body='';
+ if(d){const bad=d.checks.filter(c=>!c.ok),host=(()=>{try{return new URL(d.url).hostname.replace(/^www\./,'')}catch{return l.site}})();
+  body=`<p style="margin:0"><b>${d.checks.length-bad.length} of ${d.checks.length} checks pass</b> on ${esc(host)}, checked ${esc(longDate(d.at))}.</p><p class="note" style="margin:0">${seoSpeed(d.speed)}</p>
+  ${bad.length?`<ul class="seomiss">${bad.map(c=>`<li><b>${esc(c.label)}.</b> ${esc(c.detail)}</li>`).join('')}</ul>`:''}
+  <label class="chk"><input type="checkbox" id="g_seoshow" ${d.show!==false?'checked':''}> Show this on the Website review tab</label>`}
+ return `<h3 style="margin:0">How Google sees their site</h3><p class="note" style="margin:0">Read from their website and Google's free speed test, with no AI. Visitor numbers are private to the owner, so only what Google publishes is shown.</p>${body}
+ <div class="scanrow"><button class="btn sm" type="button" data-scan="seo">${d?'Check again':'Check their SEO and speed'}</button><span class="note" role="status" id="seoMsg"></span></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-scan]');if(!b)return;const id=openId,l=leads.get(id);if(!l)return;
+ const seo=b.dataset.scan==='seo',say=t=>{const m=$(seo?'#seoMsg':'#gsMsg');if(m)m.textContent=t};
+ if(!l.site){say('This lead has no website address to read.');return}
+ b.disabled=true;say(seo?"Reading their site and running Google's speed test… (up to a minute)":'Reading their website…');
+ try{const j=await api('/api/ai',{action:'scan',lead:id,speed:seo});if(openId!==id||!$('#gsFound'))return;
+  const was=socFound[id]||[];socFound[id]=j.socials.map(s=>{const p=was.find(x=>x.k===s.k&&x.url===s.url);if(p)return {...s,on:p.on};const inp=$('#gs_'+s.k),v=(inp?.value||'').trim();if(inp&&!v)inp.value=s.url;return {...s,on:!v||v===s.url}});
+  $('#gsFound').innerHTML=socFoundHtml(id);
+  if(seo){seoDraft[id]={...j.seo,show:true};$('#seoBox').innerHTML=seoHtml(l);say('')}
+  if(!xtrTouched[id]&&!leads.get(id)?.gen?.extras)xtrRedraw(false);
+  else say(j.socials.length?`Found ${j.socials.length}. They are filled in below; untick any that are not theirs.`:'')}
+ catch(x){say(x.message)}finally{b.disabled=false}});
+$('#dBody').addEventListener('change',e=>{const k=e.target.dataset?.sk;if(!k)return;const inp=$('#gs_'+k),u=e.target.dataset.su,s=socFound[openId]?.find(x=>x.k===k);if(s)s.on=e.target.checked;if(!inp)return;
+ if(e.target.checked)inp.value=u;else if(inp.value.trim()===u)inp.value=''});
+/* optional extras on the quote: suggested from the research and the website check, priced from Settings */
+const xtrTouched={};
+const XMO=u=>u==='month'||u==='mailbox';
+function xtrSuggest(l){const seo=seoOf(l),miss=k=>!!seo?.checks?.find(c=>c.k===k&&!c.ok),txt=[l.pains,l.research,l.need,l.sector].join(' ').toLowerCase(),out=[];
+ const add=(id,why)=>{if(!out.some(x=>x.id===id)&&PRICE.addons.some(a=>a.id===id))out.push({id,why})};
+ const gaps=['title','description','h1','schema','sitemap'].filter(miss).map(k=>{const s=seo.checks.find(c=>c.k===k).label;return s[0].toLowerCase()+s.slice(1)});
+ if(gaps.length>=2)add('seoStarter',`Our check of your website found ${gaps.length} search basics missing: ${gaps.join(', ')}.`);
+ const sf=socFound[l.id],so=l.gen?.social||{};if(sf&&!sf.length&&!Object.keys(so).length)add('socialSetup','There are no social media links on your website yet.');
+ if(!genLogo&&!l.gen?.logo)add('logo','Your new site has no logo yet; a designed logo makes it look finished.');
+ if(/@(gmail|yahoo|outlook|hotmail|icloud|webmail|mweb|telkomsa)\./i.test(l.email||''))add('mailbox',`You use ${String(l.email).split('@')[1]}; an email address on your own domain looks more trustworthy.`);
+ if(/shop|store|retail|boutique|sell|order online|e-?commerce|product/.test(txt))add('ecommerce','You sell products, so customers could order from you online.');
+ if(/after hours|enquir|whats ?app|messages|respond|reply/.test(txt))add('chatbot','Answers common questions and takes enquiries after hours.');
+ if(/copy|wording|headline|slogan|unclear|vague|text/.test(txt))add('copy','Professionally written wording for every page, so visitors understand what you offer at a glance.');
+ if(miss('analytics'))add('googleAds','There is no visitor tracking on your website today; ads come with tracking set up, so every enquiry is counted.');
+ add('photos','The concept uses stock or AI photos; photos of your real work and team build more trust.');
+ add('seoStarter','Monthly work to rank higher on Google in your area.');
+ add('chatbot','Answers common questions and takes enquiries after hours.');
+ add('socialSetup','Matching social media profiles that link back to the new site.');
+ add('googleAds','Brings visitors from Google while the site builds its ranking.');
+ return out.slice(0,5)}
+function xtrHtml(l){const g=l.gen||{},cur=Array.isArray(g.extras)&&!xtrTouched[l.id+':fresh']?g.extras:null,sug=cur?cur.map(x=>({id:x.id,why:x.why})):xtrSuggest(l);
+ const on=new Map(sug.map(x=>[x.id,x.why])),rows=[...sug.map(x=>PRICE.addons.find(a=>a.id===x.id)).filter(Boolean),...PRICE.addons.filter(a=>!on.has(a.id))];
+ return `<p class="note" style="margin:0">Up to 5 extras appear under the price on the Website review tab. The client ticks the ones they want and the totals add up for them. Suggested from the research notes and the website check; prices come from Settings.</p>
+ <div class="xtr">${rows.map(a=>`<label class="chk xr"><input type="checkbox" data-xid="${esc(a.id)}" ${on.has(a.id)?'checked':''}> <span><b>${esc(a.name)}</b> <span class="note">${esc(R(a.price))} ${esc(unitLabel(a.unit))}</span><input class="xwhy" data-xwhy="${esc(a.id)}" value="${esc(on.get(a.id)||'')}" placeholder="Why it helps them (shown to the client)" aria-label="${esc(a.name)}: why it helps them" ${on.has(a.id)?'':'hidden'}></span></label>`).join('')}</div>
+ <div class="scanrow"><button class="btn sm" type="button" id="xtrSug">Suggest again from the research</button><span class="note" role="status" id="xtrMsg"></span></div>`}
+function readExtras(){return [...document.querySelectorAll('[data-xid]:checked')].slice(0,5).map(i=>{const a=PRICE.addons.find(x=>x.id===i.dataset.xid);return a&&{id:a.id,name:a.name,price:+a.price,unit:a.unit,mo:XMO(a.unit),why:($('[data-xwhy="'+a.id+'"]')?.value||'').trim().slice(0,200)}}).filter(Boolean)}
+function xtrRedraw(fresh){const l=leads.get(openId),box=$('#xtrBox');if(!l||!box)return;if(fresh)xtrTouched[l.id+':fresh']=true;box.innerHTML=xtrHtml(l)}
+$('#dBody').addEventListener('change',e=>{const id=e.target.dataset?.xid;if(!id)return;xtrTouched[openId]=true;const w=$('[data-xwhy="'+id+'"]');if(w)w.hidden=!e.target.checked;
+ const n=document.querySelectorAll('[data-xid]:checked').length;if(n>5){e.target.checked=false;if(w)w.hidden=true;$('#xtrMsg').textContent='Five extras at most, so the quote stays easy to read.'}else $('#xtrMsg').textContent=''});
+document.addEventListener('click',e=>{if(e.target.id==='xtrSug'){xtrRedraw(true);xtrTouched[openId]=false;$('#xtrMsg').textContent='Suggested again from the research notes and the website check.'}});
+/* the quote on the review tab: without a price or a proposal there is no quote, no extras and no Accept button */
+const leadProp=id=>[...props.values()].filter(p=>p.lead===id).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
+function genQuote(l){const p=leadProp(l.id);
+ if(p)return `<p class="note" style="margin:0">The review tab shows the quote from the proposal for ${esc(p.client||l.name)}. Change it there; the client can accept it and tick extras.</p>`;
+ const cur=+l.price>0,pk=PRICE.packages.find(x=>x.name===l.pkg)||(!cur&&PRICE.packages.find(x=>x.id==='business'));
+ const hs=+l.host>0?(PRICE.hosting.find(h=>+h.price===+l.host)?.id||'cur'):(cur?'none':'business');
+ return `<p class="note" style="margin:0">${cur?'The price on this lead. The client sees it under What it costs, with the extras and the Accept button.':'<b>This lead has no price yet.</b> Without one, the review tab has no quote, no extras and no Accept button. Filled in from your price list; change it or pick No quote.'}</p>
+ <div class="grid2"><label class="f">Package<select id="g_qpkg">${cur&&!pk?`<option value="cur" selected>${esc(l.pkg||'Current price')}</option>`:''}${PRICE.packages.map(x=>`<option value="${x.id}" ${pk?.id===x.id?'selected':''}>${esc(x.name)}, ${esc(R(x.price))}</option>`).join('')}<option value="none" ${!cur&&!pk?'selected':''}>No quote on the review tab</option></select></label>
+ ${F('Website price (R, once-off)','g_qprice',cur?l.price:(pk?.price||''),{type:'number'})}</div>
+ <label class="f">Hosting<select id="g_qhost">${hs==='cur'?`<option value="cur" selected>${esc(R(l.host))} a month</option>`:''}${PRICE.hosting.map(h=>`<option value="${h.id}" ${hs===h.id?'selected':''}>${esc(h.name)}, ${esc(R(h.price))} a month</option>`).join('')}<option value="none" ${hs==='none'?'selected':''}>No hosting on the quote</option></select></label>`}
+function readQuote(l){if(leadProp(l.id)||!$('#g_qpkg'))return {};const k=$('#g_qpkg').value,hk=$('#g_qhost').value;
+ if(k==='none')return {none:true};const pk=PRICE.packages.find(x=>x.id===k),price=Math.round(+$('#g_qprice').value||0);
+ const host=hk==='cur'?+l.host:hk==='none'?0:+(PRICE.hosting.find(h=>h.id===hk)?.price||0);
+ return {set:{price:price>0?price:null,pkg:pk?pk.name:(l.pkg||''),host:host||null}}}
+$('#dBody').addEventListener('change',e=>{if(e.target.id!=='g_qpkg')return;const pk=PRICE.packages.find(x=>x.id===e.target.value),pr=$('#g_qprice');if(pk&&pr)pr.value=pk.price;if(pr)pr.disabled=e.target.value==='none'});
 function genBtnPicker(l,g){const b=g.btn||genButtons(l,g.cta),main=g.main&&b[g.main]?.on?g.main:'form',so=g.social||{};
  return `<fieldset class="gset"><legend>Buttons on the website</legend><p class="note" style="margin:0">Tick the buttons this business needs. The main one goes in the header, the hero and the phone bar; the next one sits beside it in the hero. Every ticked button is also listed under Find us.</p>
  <div class="bpick"><div class="bph" aria-hidden="true"><span>Show</span><span>Button text</span><span>Goes to</span><span>Main</span></div>
@@ -1088,7 +1217,8 @@ function genBtnPicker(l,g){const b=g.btn||genButtons(l,g.cta),main=g.main&&b[g.m
   <input data-bl="${k}" value="${esc(x.label??GB_LABEL[k])}" placeholder="${esc(GB_LABEL[k]||'Button text')}" aria-label="${esc(n)} button text">
   ${type?`<input data-bv="${k}" type="${type==='email'?'email':type==='url'?'url':'text'}" value="${esc(x.v||'')}" placeholder="${esc(k==='call'||k==='whatsapp'||k==='email'?'Uses the details above':hint)}" aria-label="${esc(n)}: ${esc(hint)}">`:`<span class="note">${esc(hint)}</span>`}
   <label class="bmain"><input type="radio" name="g_main" value="${k}" ${main===k?'checked':''} aria-label="Make ${esc(n)} the main button"></label></div>`}).join('')}</div></fieldset>
- <fieldset class="gset"><legend>Social media buttons</legend><p class="note" style="margin:0">Paste the full link for each one they use. Empty ones are left off the site.</p>
+ <fieldset class="gset"><legend>Social media buttons</legend><p class="note" style="margin:0">Paste the full link for each one they use, or let the desk find them on their website. Empty ones are left off the site.</p>
+ <div class="scanrow"><button class="btn sm" type="button" data-scan="soc">Find their social links</button><span class="note" role="status" id="gsMsg"></span></div><div id="gsFound">${socFoundHtml(l.id)}</div>
  <div class="grid2">${GS.map(([k,n,ph])=>F(n,'gs_'+k,so[k]||'',{ph})).join('')}</div></fieldset>`}
 function readBtnPicker(){const btn={};for(const [k] of GB){btn[k]={on:!!$('[data-bk="'+k+'"]')?.checked,label:($('[data-bl="'+k+'"]')?.value||'').trim()};const v=$('[data-bv="'+k+'"]');if(v)btn[k].v=v.value.trim()}
  const social={};for(const [k] of GS){const v=($('#gs_'+k)?.value||'').trim();if(v)social[k]=v}
@@ -1099,29 +1229,81 @@ function readBtnPicker(){const btn={};for(const [k] of GB){btn[k]={on:!!$('[data
  let main=$('input[name=g_main]:checked')?.value||'form';if(!btn[main]?.on)main=GB.map(x=>x[0]).find(k=>btn[k].on);
  return {btn,main,social}}
 $('#dBody').addEventListener('change',e=>{const k=e.target.dataset?.bk;if(!k)return;const r=$('input[name=g_main][value="'+k+'"]');if(!e.target.checked&&r?.checked){const on=$$('[data-bk]').find(x=>x.checked);if(on)$('input[name=g_main][value="'+on.dataset.bk+'"]').checked=true}});
-let genPick=null,genHits=[];
-function showGen(id){genOpen=id;const l=leads.get(id);genPick=l?.gen?.media?{...l.gen.media,current:true}:null;genHits=[];openLead(id);$('#genForm')?.scrollIntoView({block:'start'});mediaSearch()}
+let genLogo=null,genPick=null,genHits=[],genAi=[],mediaList=[],genGal=[],galHits=[],genTpl='',accentTouched=false,TPLS=null;
+const loadTpls=async()=>TPLS||(TPLS=await api('/api/site?templates=1'));
+const tplSuggest=l=>TPLS?.suggest?.[famOf(l)]||TPLS?.templates?.[0]?.id||'';
+function showGen(id){genOpen=id;const l=leads.get(id);genPick=l?.gen?.media?{...l.gen.media,current:true}:null;genHits=[];genAi=[];galHits=[];
+ genGal=(l?.gen?.gallery||[]).map(x=>({...x,thumb:x.url,stored:true}));genLogo=l?.gen?.logo||null;genTpl=l?.gen?.tpl||'';accentTouched=!!l?.gen;
+ openLead(id);$('#genForm')?.scrollIntoView({block:'start'});mediaSearch();galSearch();drawGal();drawLogo();
+ loadTpls().then(()=>{if(genOpen!==id)return;if(!genTpl)genTpl=tplSuggest(l);if(!accentTouched)tplAccent();drawTpl()}).catch(x=>{const el=$('#g_tpl');if(el)el.innerHTML='<p class="note">Could not load the templates: '+esc(x.message)+'</p>'})}
+function drawLogo(){const p=$('#g_lgprev');if(!p)return;const m=$('#g_lgmode');if(m&&genLogo?.mode)m.value=genLogo.mode;
+ p.innerHTML=genLogo?.url?`<div class="lgl"><img src="${esc(genLogo.url)}" alt="Logo on a light background"></div><div class="lgd${($('#g_lgmode')?.value||'auto')==='auto'?' wh':' tile'}"><img src="${esc(genLogo.url)}" alt="Logo on a dark background"></div>`:'<p class="note" style="margin:0">No logo yet: the site shows the business name in the template font.</p>';
+ $('#g_lgdel')&&($('#g_lgdel').hidden=!genLogo)}
+async function logoCall(body,b){const msg=$('#g_lgmsg'),id=openId;b.disabled=true;msg.textContent=body.action==='find'?'Looking at their website…':'Uploading…';
+ try{const j=await api('/api/ai',{lead:id,...body});if(genOpen!==id)return;genLogo={url:j.logo.url,mode:$('#g_lgmode').value};drawLogo();msg.textContent=j.logo.how==='uploaded'?'Logo uploaded.':'Found: '+j.logo.how+'. Check it is the right one.'}
+ catch(x){msg.textContent=x.message}b.disabled=false}
+function tplAccent(){const t=TPLS?.templates?.find(x=>x.id===genTpl),a=$('#g_accent');if(t&&a)a.value=t.accent}
+function drawTpl(){const el=$('#g_tpl');if(!el||!TPLS)return;const sug=tplSuggest(leads.get(openId));
+ el.innerHTML=TPLS.templates.map(t=>`<button type="button" class="tc${t.id===genTpl?' on':''}" data-tpl="${esc(t.id)}" aria-pressed="${t.id===genTpl}" title="Fits: ${esc(t.fits)}"><img src="${esc(t.thumb)}" alt="" loading="lazy"><b>${esc(t.name)}${t.id===sug?'<em>Suggested</em>':''}</b><span>${esc(t.mood)}</span></button>`).join('')}
 function drawMedia(){const el=$('#g_media');if(!el)return;const cur=genPick?.current?[{...genPick,thumb:genPick.poster||genPick.url}]:[];
- el.innerHTML=`<button type="button" class="none${genPick===null?' on':''}" data-mpick="none">No background</button>`+[...cur,...genHits].map((m,i)=>`<button type="button" class="${(genPick&&(genPick.id?genPick.id===m.id:genPick.url===m.url))?'on':''}" data-mpick="${m.current?'cur':i-cur.length}" title="${esc(m.kind==='video'?'Video':'Photo')}${m.user?' by '+esc(m.user):''}"><img src="${esc(m.thumb||'')}" alt="" loading="lazy"><span>${m.current?'Current':m.kind==='video'?(m.secs?m.secs+'s':'Video'):'Photo'}</span></button>`).join('')}
+ mediaList=[...cur,...genAi.filter(a=>!cur.some(c=>c.url===a.url)),...genHits];
+ el.innerHTML=mediaList.map((m,i)=>`<button type="button" class="${(genPick&&(genPick.id?genPick.id===m.id:genPick.url===m.url))?'on':''}" data-mpick="${i}" title="${esc(m.ai?'Made with AI':m.kind==='video'?'Video':'Photo')}${m.user?' by '+esc(m.user):''}"><img src="${esc(m.thumb||m.poster||m.url||'')}" alt="" loading="lazy"><span>${m.current?'Current':m.ai?'AI photo':m.kind==='video'?(m.secs?m.secs+'s':'Video'):'Photo'}</span></button>`).join('')}
+const galKey=x=>x.id||x.url;
+function drawGal(){const s=$('#g_gsel'),r=$('#g_gal');if(!s)return;
+ s.innerHTML=genGal.length?genGal.map((x,i)=>`<button type="button" class="on" data-gdel="${i}" title="Take this photo off"><img src="${esc(x.thumb||x.url)}" alt="" loading="lazy"><span>${x.ai?'AI, ':''}remove</span></button>`).join(''):'<p class="note">No gallery photos yet.</p>';
+ if(r)r.innerHTML=galHits.map((x,i)=>`<button type="button" class="${genGal.some(g=>galKey(g)===galKey(x))?'on':''}" data-gadd="${i}" title="${esc(x.tags||'Photo')}${x.user?' by '+esc(x.user):''}"><img src="${esc(x.thumb)}" alt="" loading="lazy"><span>Photo</span></button>`).join('')||'<p class="note">Nothing found: try other words.</p>'}
+async function galSearch(){const r=$('#g_gal');if(!r)return;r.innerHTML='<p class="note">Finding photos…</p>';
+ try{galHits=(await api('/api/media?q='+encodeURIComponent($('#g_gq').value)+'&kind=image')).results||[];drawGal()}catch(x){r.innerHTML='<p class="note">Could not search: '+esc(x.message)+'</p>'}}
+const altFrom=p=>String(p||'').split(/(?<=\.)\s/)[0].replace(/^(a|an)\s+(wide\s+)?(photo|photograph|image)\s+of\s+/i,'').slice(0,120);
+async function aiImage(b,slot){const p=($('#g_iprompt').value||'').trim(),msg=$('#g_imsg');if(p.length<12){msg.textContent='Write the picture description first, in a sentence or two.';return}
+ if(slot==='gal'&&genGal.length>=6){msg.textContent='The gallery already has 6 photos: take one off first.';return}
+ const id=openId;$$('#g_aihero,#g_aigal').forEach(x=>x.disabled=true);msg.textContent='Creating the image… (up to a minute)';
+ try{const j=await api('/api/ai',{action:'image',lead:id,prompt:p,aspect:slot==='gal'?'4:5':'16:9'});if(genOpen!==id)return;const m={...j.media,thumb:j.media.url,stored:true};
+  if(slot==='gal'){genGal.push({url:m.url,thumb:m.url,alt:altFrom(p),ai:true,stored:true});drawGal();msg.textContent='Added to the gallery.'}
+  else{genAi.unshift(m);genPick=m;drawMedia();msg.textContent='Made and picked as the hero. It is saved with the website.'}}
+ catch(x){msg.textContent='Could not create the image: '+x.message}
+ $$('#g_aihero,#g_aigal').forEach(x=>x.disabled=false)}
+async function aiCopy(b){const id=openId,msg=$('#g_aimsg');b.disabled=true;msg.textContent='Reading their website and writing… (about 20 seconds)';
+ try{const j=await api('/api/ai',{action:'copy',lead:id});if(genOpen!==id)return;const c=j.copy||{},set=(s,v)=>{const e=$(s);if(e&&v)e.value=v};
+  set('#g_head',c.headline);set('#g_intro',c.intro);set('#g_about',c.about);set('#g_tsv',c.servicesTitle);set('#g_tab',c.aboutTitle);set('#g_thw',c.howTitle);set('#g_tct',c.contactTitle);set('#g_iprompt',c.imagePrompt);
+  if(c.services?.length)set('#g_serv',c.services.map(s=>s.t+' | '+(s.d||'')).join('\n'));if(c.steps?.length)set('#g_steps',c.steps.join('\n'));if(c.facts?.length)set('#g_facts',c.facts.join('\n'));
+  msg.textContent=(j.usedWebsite?'Written from their current website.':'Their website could not be read, so this is written from the lead details only.')+' Check every line: nothing is published until you save.'}
+ catch(x){msg.textContent='Could not write the copy: '+x.message}b.disabled=false}
 async function mediaSearch(){const el=$('#g_media');if(!el)return;el.innerHTML='<p class="note">Finding footage…</p>';
  try{const j=await api('/api/media?q='+encodeURIComponent($('#g_q').value)+'&kind='+$('#g_kind').value);genHits=j.results||[];if(!genPick&&genHits.length)genPick=genHits[0];drawMedia();if(!genHits.length)el.insertAdjacentHTML('beforeend','<p class="note">Nothing found: try other words.</p>')}catch(x){el.innerHTML='<p class="note">Could not search: '+esc(x.message)+'</p>'}}
-$('#dBody').addEventListener('click',e=>{if(e.target.id==='g_search'){mediaSearch();return}const b=e.target.closest('[data-mpick]');if(!b)return;const k=b.dataset.mpick;genPick=k==='none'?null:k==='cur'?{...leads.get(openId).gen.media,current:true}:genHits[+k];drawMedia()});
-$('#dBody').addEventListener('keydown',e=>{if(e.target.id==='g_q'&&e.key==='Enter'){e.preventDefault();mediaSearch()}});
+$('#dBody').addEventListener('click',e=>{const id=e.target.id;
+ if(id==='g_search'){mediaSearch();return}if(id==='g_gsearch'){galSearch();return}
+ if(id==='g_aicopy'){aiCopy(e.target);return}
+ if(id==='g_lgfind'){logoCall({action:'find'},e.target);return}
+ if(id==='g_lgdel'){genLogo=null;drawLogo();$('#g_lgmsg').textContent='Logo removed.';return}
+ if(id==='g_lgup'){const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp,image/svg+xml';i.onchange=async()=>{const fl=i.files[0];if(!fl)return;if(fl.size>3*1024*1024){$('#g_lgmsg').textContent='The logo must be under 3 MB.';return}logoCall({action:'upload',type:fl.type,data:await fileB64(fl)},e.target)};i.click();return}if(id==='g_aihero'||id==='g_aigal'){aiImage(e.target,id==='g_aigal'?'gal':'hero');return}
+ const t=e.target.closest('[data-tpl]');if(t){genTpl=t.dataset.tpl;if(!accentTouched)tplAccent();drawTpl();return}
+ const gd=e.target.closest('[data-gdel]');if(gd){genGal.splice(+gd.dataset.gdel,1);drawGal();return}
+ const ga=e.target.closest('[data-gadd]');if(ga){const x=galHits[+ga.dataset.gadd],i=genGal.findIndex(g=>galKey(g)===galKey(x));if(i>=0)genGal.splice(i,1);else if(genGal.length>=6){banner('The gallery holds 6 photos: take one off first.');return}else genGal.push({...x,alt:x.tags||'',stored:false});drawGal();return}
+ const b=e.target.closest('[data-mpick]');if(!b)return;genPick=mediaList[+b.dataset.mpick]||null;drawMedia()});
+$('#dBody').addEventListener('input',e=>{if(e.target.id==='g_accent')accentTouched=true});
+$('#dBody').addEventListener('change',e=>{if(e.target.id==='g_lgmode'&&genLogo){genLogo.mode=e.target.value;drawLogo()}});
+$('#dBody').addEventListener('keydown',e=>{if(e.target.id==='g_q'&&e.key==='Enter'){e.preventDefault();mediaSearch()}if(e.target.id==='g_gq'&&e.key==='Enter'){e.preventDefault();galSearch()}});
 $('#dBody').addEventListener('change',e=>{if(e.target.id==='g_kind')mediaSearch()});
 $('#dBody').addEventListener('click',async e=>{
- if(e.target.id==='g_cancel'){genOpen=null;openLead(openId)}
+ if(e.target.id==='g_cancel'){delete seoDraft[openId];delete socFound[openId];delete xtrTouched[openId];delete xtrTouched[openId+':fresh'];genOpen=null;openLead(openId)}
  if(e.target.id==='g_save'){const id=openId,b=e.target;
   const bt=readBtnPicker();if(bt.err){banner(bt.err);return}
-  const gen={btn:bt.btn,main:bt.main,social:bt.social,d:{name:$('#g_dname').value.trim(),phone:$('#g_dphone').value.trim(),wa:$('#g_dwa').value.trim(),email:$('#g_demail').value.trim(),address:$('#g_daddr').value.trim(),hours:$('#g_dhours').value.trim()},
-   headline:$('#g_head').value.trim(),intro:$('#g_intro').value.trim(),cta:bt.btn.form.label||'Get in touch',font:$('#g_font').value,accent:$('#g_accent').value,
+  if(!genTpl){banner('Pick a template first.');return}
+  const qt=readQuote(leads.get(id));if(qt.set&&!qt.set.price){banner('Add the website price under Quote on the review tab, or pick No quote.');return}
+  if(!genPick){banner('Pick a hero video or photo, or create one with AI. Every template opens on one.');return}
+  const gen={tpl:genTpl,logo:genLogo?{url:genLogo.url,mode:$('#g_lgmode').value}:null,btn:bt.btn,main:bt.main,social:bt.social,about:$('#g_about').value.trim(),servicesTitle:$('#g_tsv').value.trim(),aboutTitle:$('#g_tab').value.trim(),howTitle:$('#g_thw').value.trim(),contactTitle:$('#g_tct').value.trim(),imagePrompt:$('#g_iprompt').value.trim(),d:{name:$('#g_dname').value.trim(),phone:$('#g_dphone').value.trim(),wa:$('#g_dwa').value.trim(),email:$('#g_demail').value.trim(),address:$('#g_daddr').value.trim(),hours:$('#g_dhours').value.trim()},
+   headline:$('#g_head').value.trim(),intro:$('#g_intro').value.trim(),cta:bt.btn.form.label||'Get in touch',font:leads.get(id)?.gen?.font||TPL[famOf(leads.get(id))].font,accent:$('#g_accent').value,
    facts:$('#g_facts').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3),
    services:$('#g_serv').value.split('\n').map(s=>s.split('|')).filter(x=>x[0].trim()).slice(0,6).map(([t,...d])=>({t:t.trim(),d:d.join('|').trim()})),
    steps:$('#g_steps').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3),
-   shots:leads.get(id)?.gen?.shots||null,issues:readReview(),auditDate:$('#g_rdate').value.trim(),score:$('#g_score').value===''?null:Math.max(0,Math.min(100,Math.round(+$('#g_score').value)))};
+   shots:leads.get(id)?.gen?.shots||null,seo:(d=>d?{...d,show:!!$('#g_seoshow')?.checked}:null)(seoOf(leads.get(id))),extras:readExtras(),issues:readReview(),auditDate:$('#g_rdate').value.trim(),score:$('#g_score').value===''?null:Math.max(0,Math.min(100,Math.round(+$('#g_score').value)))};
   b.disabled=true;b.textContent='Creating…';
-  try{if(genPick&&!genPick.current){b.textContent=genPick.kind==='video'?'Copying the video…':'Copying the photo…';gen.media=(await api('/api/media',{lead:id,kind:genPick.kind,src:genPick.src,poster:genPick.poster,page:genPick.page,user:genPick.user})).media}else if(genPick&&genPick.current){const {current,...m}=genPick;gen.media=m}else gen.media=null;
-  b.textContent='Creating…';const url=SITE_ORIGIN+'/s/'+id;const pops=[...props.values()].filter(p=>p.lead===id&&p.concept!==url).map(p=>({col:'proposals',id:p.id,set:{concept:url}}));
-  await send([{col:'leads',id,set:{gen,concept:url,review:gen.issues.length?url+'#review':''}},{col:'leads',id,push:{field:'log',item:{text:'Proposal website '+(leads.get(id)?.gen?'updated':'created')+': '+url+(pops.length?' (attached to '+pops.length+' saved proposal'+(pops.length>1?'s':'')+')':'')}}},...pops]);genOpen=null;openLead(id);takeShots(id,leads.get(id)?.gen?.shots?.before?['after']:['before','after'])}
+  try{if(!genPick.current&&!genPick.stored){b.textContent=genPick.kind==='video'?'Copying the video…':'Copying the photo…';const m=(await api('/api/media',{lead:id,kind:genPick.kind,id:genPick.id,src:genPick.src,poster:genPick.poster,page:genPick.page,user:genPick.user})).media;genPick={...m,stored:true};gen.media=m}else{const {current,stored,thumb,...m}=genPick;gen.media=m}
+  for(const x of genGal){if(x.stored)continue;b.textContent='Copying gallery photos…';const m=(await api('/api/media',{lead:id,kind:'image',id:x.id,src:x.src,page:x.page,user:x.user})).media;Object.assign(x,{url:m.url,credit:m.credit||'',stored:true})}
+  gen.gallery=genGal.map(x=>({id:x.id||'',url:x.url,alt:String(x.alt||'').slice(0,120),ai:!!x.ai,credit:x.credit||x.user||''}));
+  gen.v=Date.now().toString(36);b.textContent='Creating…';const url=SITE_ORIGIN+'/s/'+id;const pops=[...props.values()].filter(p=>p.lead===id&&p.concept!==url).map(p=>({col:'proposals',id:p.id,set:{concept:url}}));
+  await send([{col:'leads',id,set:{gen,concept:url,review:gen.issues.length?url+'#review':'',...(qt.set||{})}},{col:'leads',id,push:{field:'log',item:{text:'Proposal website '+(leads.get(id)?.gen?'updated':'created')+': '+url+(pops.length?' (attached to '+pops.length+' saved proposal'+(pops.length>1?'s':'')+')':'')}}},...pops]);genOpen=null;openLead(id);takeShots(id,leads.get(id)?.gen?.shots?.before?['after']:['before','after'])}
   catch(x){b.disabled=false;b.textContent='Try again';banner('Could not create the website: '+x.message)}}
 });
 document.addEventListener('click',async e=>{const g=e.target.closest('[data-gen]');if(g){showGen(g.dataset.gen);return}
@@ -1360,10 +1542,10 @@ function stagePatch(l,stage){const p={stage},t=today();
  return p}
 const waNum=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='27'+d.slice(1);return d.length>=10?d:''};
 function contactLinks(l){const ph=String(l.phone||'').split(/[,;/]/)[0].trim(),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0];
- return [ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect Zoho to send from the desk</a>`):''].join('')}
+ return [wa||/@/.test(em)?`<button class="btn sm pri" type="button" data-out="${esc(l.id)}">Send a message</button>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect Zoho to send from the desk</a>`):''].join('')}
 function pipeFigs(){const L=arr(),W=L.filter(l=>l.kind!=='tender'),T=L.filter(l=>l.kind==='tender'),t=today();
  const contacted=W.filter(l=>l.stage&&l.stage!=='Not contacted'),sent=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status));
- const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['Replied','Call booked','Scope confirmed'].includes(l.stage)||WON.has(l.stage));
+ const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['Replied','Call booked','Scope confirmed','Quote accepted'].includes(l.stage)||WON.has(l.stage));
  const due=L.filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage)));
  const applied=T.filter(l=>APPLIED.has(l.stage)),won=W.filter(l=>WON.has(l.stage));
  const rate=contacted.length?Math.round(responded.length/contacted.length*100):0;
@@ -1647,7 +1829,7 @@ $('#bkrGo').addEventListener('click',bImport);$('#bkrCancel').addEventListener('
 
 /* ---------- events and FitSocial content ---------- */
 const events=new Map(),content=new Map();
-const EV_TYPES={MiraiStack:['Networking','Business breakfast','Conference','Expo or trade show','Workshop','Pitch event','Meetup','Webinar'],FitSocial:['Run club','Social meetup','Social hike','Beach day','Indoor soccer','FitSocial Games','Bootcamp or outdoor session','Community workout','Challenge','Picnic day','Group call','Partner run','Themed session']};
+const EV_TYPES={MiraiStack:['Callback','Networking','Business breakfast','Conference','Expo or trade show','Workshop','Pitch event','Meetup','Webinar'],FitSocial:['Run club','Social meetup','Social hike','Beach day','Indoor soccer','FitSocial Games','Bootcamp or outdoor session','Community workout','Challenge','Picnic day','Group call','Partner run','Themed session']};
 const EV_ROLE=['Attending','Hosting','Speaking','Exhibiting','Sponsoring'],EV_STATUS=['Considering','Registered','Going','Attended','Skipped','Cancelled'];
 const CT_PLAT=['TikTok','Instagram','Facebook','YouTube','WhatsApp','LinkedIn','X'];
 const CT_FMT=['Reel or TikTok','Carousel','Faceless video','Story','Photo drop','Recap video','Long-form YouTube','Founder Log','Stranger Test','Crowd Reveal','Money Video','The Invitation','The Objection','Payday Post','Ad','Post'];
@@ -2199,7 +2381,7 @@ const DISPO=[
  {g:'Moving forward',o:'Meeting booked',d:2,st:'Call booked',resp:'Interested'},
  {g:'Moving forward',o:'Scope agreed: send the proposal',d:1,st:'Scope confirmed',resp:'Interested'},
  {g:'Proposal',o:'Reviewing the proposal',d:3,st:'Scope confirmed',prop:'Sent'},
- {g:'Proposal',o:'Accepted: send the deposit invoice',d:2,st:'Scope confirmed',prop:'Accepted',resp:'Interested'},
+ {g:'Proposal',o:'Accepted: send the deposit invoice',d:2,st:'Quote accepted',prop:'Accepted',resp:'Interested'},
  {g:'Proposal',o:'Declined the proposal',d:null,st:'Lost / opted out',prop:'Declined',resp:'Not interested'},
  {g:'Proposal',o:'Deposit paid',d:null,st:'Deposit paid (won)',prop:'Accepted',resp:'Interested'}];
 const TDISPO=[
@@ -2430,12 +2612,172 @@ $('#sdZoho').addEventListener('click',async()=>{const b=$('#sdZoho'),c=sendCtx;i
   if(c.lead&&leads.has(c.lead)&&['Not contacted','Not started'].includes(leads.get(c.lead).stage))ops.push({col:'leads',id:c.lead,set:stagePatch(leads.get(c.lead),'Contacted')});
   await send(ops);$('#pStatus').value='Sent';$('#sendDlg').close();$('#pMsg').textContent=r.message+'. Marked as sent and logged on the lead.'}catch(x){$('#sdMsg').textContent=x.message}finally{b.disabled=false}});
 
+/* ---------- today: the day's leads, one after another ---------- */
+let tySel=null,tyOut='',tyCh='Call',tyNotes='',tyLast='',tyScope=localStorage.msTyScope||'both';const tySkip=new Set();
+const TY_CH=['Call','WhatsApp','Email','In person'];
+const MSG_DISPO=[{g:'Sent',o:'Message sent, waiting for a reply',d:3,st:'Contacted'},...DISPO.filter(x=>x.g!=='No connection')];
+const tyDispo=l=>l?.kind==='tender'?TDISPO:tyCh==='Call'?DISPO:MSG_DISPO;
+// Web responses the team has not acted on yet: the website entries at the end of the log.
+const webUnread=l=>{const L=l.log||[],w=[];for(let i=L.length-1;i>=0&&L[i]?.web;i--)w.push(L[i]);return w};
+function tyReason(l,t,cbs){const cb=cbs.get(l.id);if(cb)return{p:0,why:'Callback at '+cb.time,cls:'blue'};
+ const w=webUnread(l);if(w.length)return{p:1,why:w.some(x=>/Quote accepted/.test(x.text))?'Accepted the quote on the website':w.some(x=>x.feedback)?'Sent feedback on the website':'Booked a callback on the website',cls:'ok'};
+ if(l.next&&l.next<t){const n=daysSince(l.next);return{p:2,why:'Late by '+n+' day'+(n===1?'':'s'),cls:'bad'}}
+ if(l.next===t)return{p:3,why:'Due today',cls:'warn'};
+ if(l.kind!=='tender'&&(!l.stage||l.stage==='Not contacted')&&!l.next)return{p:4,why:'New lead'+(l.wave?', wave '+String(l.wave).split(' ')[0]:''),cls:''};
+ return null}
+function tyList(){const t=today(),cbs=new Map();
+ for(const e of events.values())if(e&&e.type==='Callback'&&e.lead&&e.date===t&&e.status!=='Cancelled'&&(!e.host||e.host===me||!isEmp()))cbs.set(e.lead,e);
+ const mine=l=>tyScope==='all'&&!isEmp()?true:tyScope==='free'?!l.owner:tyScope==='mine'?l.owner===me:(l.owner===me||!l.owner);
+ const out=[];for(const l of arr()){if(!isOpenLead(l)||(l.kind==='tender'&&!APPLIED.has(l.stage)))continue;if(!mine(l)&&!cbs.has(l.id))continue;const r=tyReason(l,t,cbs);if(r)out.push({l,...r})}
+ const fresh=out.filter(x=>x.p===4).sort((a,b)=>String(a.l.wave||'9').localeCompare(String(b.l.wave||'9'))||(+b.l.score||0)-(+a.l.score||0)).slice(0,25);
+ return [...out.filter(x=>x.p<4).sort((a,b)=>a.p-b.p||String(a.l.next||'').localeCompare(String(b.l.next||''))||String(a.l.name).localeCompare(String(b.l.name))),...fresh]
+  .sort((a,b)=>(tySkip.has(a.l.id)?1:0)-(tySkip.has(b.l.id)?1:0))}
+const touchedToday=()=>{const t=today();return arr().filter(l=>(l.log||[]).some(x=>x&&x.by===me&&!x.web&&x.t&&iso(new Date(x.t))===t)).length};
+function renderToday(){if(!leadsReady){$('#tyList').innerHTML='<p class="note">Loading…</p>';return}
+ const Q=tyList();if(!tySel||!Q.some(x=>x.l.id===tySel))tySel=Q[0]?.l.id||null;
+ $('#tyScope').value=tyScope;
+ $('#tyFigs').innerHTML=`<div class="fig"><b>${Q.filter(x=>x.p<2).length}</b><span>callbacks and website replies</span></div><div class="fig"><b class="${Q.some(x=>x.p===2)?'amt-out':''}">${Q.filter(x=>x.p===2).length}</b><span>late follow-ups</span></div><div class="fig"><b>${Q.filter(x=>x.p===3).length}</b><span>due today</span></div><div class="fig"><b>${Q.filter(x=>x.p===4).length}</b><span>new leads to start</span></div><div class="fig"><b class="amt-in">${touchedToday()}</b><span>leads you worked today</span></div>`;
+ $('#tyList').innerHTML=Q.length?Q.map(x=>`<div class="item ${x.l.id===tySel?'on':''}"><div><button class="link" type="button" data-tpick="${esc(x.l.id)}">${esc(x.l.name)}</button><small>${esc(x.l.sector||x.l.line||'')}${x.l.owner?'':' · unassigned'}</small></div><span class="pill ${x.cls}">${esc(x.why)}</span></div>`).join(''):'<p class="note">Nothing waiting. Every follow-up is done for today: add leads or pick another list above.</p>';
+ if(document.activeElement?.matches('#tyNotes,#tyNext'))return;
+ const it=Q.find(x=>x.l.id===tySel),l=it?.l;if(!l){$('#tyCard').innerHTML='<p class="note">Pick a lead from the list.</p>';return}
+ const ph=phoneOf(l),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0],T=l.kind==='tender',P=latestProp(l.id),DS=tyDispo(l),D=DS.find(x=>x.o===tyOut);
+ if(!D)tyOut='';const nx=D?(D.d!=null?addDays(today(),D.d):''):(l.next&&l.next>today()?l.next:'');
+ const w=it.p===1?webUnread(l).reverse():[],last=(l.log||[]).filter(x=>!x.web).slice(-3).reverse(),groups=[...new Set(DS.map(x=>x.g))],cu=safeUrl(l.concept);
+ $('#tyCard').innerHTML=`<p class="note" style="margin:0"><span class="pill ${it.cls}">${esc(it.why)}</span> ${stagePill(l.stage)}${P?` <span class="pill">Proposal: ${esc(P.status||'Draft')}</span>`:''}${l.owner?'':' <span class="pill warn">unassigned: becomes yours when you save</span>'}</p>
+  <h2 style="margin-top:10px"><button class="link" type="button" data-open="${esc(l.id)}" style="font:inherit">${esc(l.name)}</button></h2>
+  <p class="note" style="margin:0">${esc([l.sector||l.line,l.dm||l.contact,ph,em].filter(Boolean).join(' · '))}</p>
+  ${w.length?`<div class="tyweb">${w.map(x=>`<p>${esc(x.text)}<br><small>${x.t?esc(new Date(x.t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</small></p>`).join('')}</div>`:''}
+  <div class="dacts">${ph?`<a class="btn" href="tel:${esc(ph.replace(/[^\d+]/g,''))}" data-tych="Call">Call ${esc(ph)}</a>`:''}${wa||/@/.test(em)?`<button class="btn pri" type="button" data-out="${esc(l.id)}">Send a message</button>`:''}${cu?`<a class="btn" href="${esc(cu)}" target="_blank" rel="noopener">Their concept site</a>`:''}${!T?`<button class="btn" type="button" data-prop="${esc(l.id)}">${P?'Open the proposal':'Make a proposal'}</button>`:''}</div>
+  ${l.call&&tyCh==='Call'?`<details><summary><b>Call opener</b></summary><p class="dscript" style="margin-top:8px">${esc(String(l.call).replace(/\[Your name\]/g,me))}</p></details>`:''}
+  <div class="dwrap"><h3 style="margin:0">How did it go?</h3>
+  <p class="dgroup">Contacted by</p><div class="dout" role="group" aria-label="Contacted by">${TY_CH.map(c=>`<button type="button" data-tych="${c}" aria-pressed="${c===tyCh}">${c}</button>`).join('')}</div>
+  ${groups.map(g=>`<p class="dgroup">${esc(g)}</p><div class="dout" role="group" aria-label="${esc(g)}">${DS.filter(x=>x.g===g).map(x=>`<button type="button" data-tyout="${esc(x.o)}" aria-pressed="${x.o===tyOut}">${esc(x.o)}</button>`).join('')}</div>`).join('')}
+  <p class="note" id="tyEffect" style="margin:0 0 10px">${D?esc(dispoEffect(l,D)):'Each outcome moves the lead to the matching stage and sets the next follow-up.'}</p>
+  <div class="grid2"><label class="f">Notes<textarea id="tyNotes" style="min-height:96px" placeholder="What they said, what you promised">${esc(tyNotes)}</textarea></label><label class="f">Next follow-up<input id="tyNext" type="date" value="${esc(nx)}"></label></div>
+  <div class="dacts"><button class="btn pri" type="button" id="tySave">Save and next</button><button class="btn" type="button" id="tySaveStay">Save</button><button class="btn" type="button" id="tySkip">Skip for now</button></div><p class="note" id="tyMsg" role="status" style="margin:0">${esc(tyLast)}</p></div>
+  ${last.length?`<h3 style="margin:18px 0 6px">Last notes</h3><div class="log">${last.map(x=>`<div>${esc(x.text)}<br><small>${esc(x.by?nm(x.by):'')}${x.t?' · '+esc(new Date(x.t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</small></div>`).join('')}</div>`:''}`}
+// The lead after this one, from the list as it was before saving.
+function tyAdvance(fromId){const before=tyList().map(x=>x.l.id),i=before.indexOf(fromId);tyOut='';tyNotes='';
+ return ()=>{const now=new Set(tyList().map(x=>x.l.id));tySel=before.slice(i+1).find(id=>now.has(id))||[...now].find(id=>id!==fromId)||null;renderToday()}}
+async function tySave(next){const l=leads.get(tySel);if(!l)return;const msg=$('#tyMsg'),D=tyDispo(l).find(x=>x.o===tyOut);
+ if(!D){msg.textContent='Pick how it went first.';return}
+ const notes=$('#tyNotes').value.trim(),nx=$('#tyNext').value,T=l.kind==='tender',t=today();
+ let p={lastTouch:t,fuCount:(+l.fuCount||0)+1,next:nx||''};if(!l.owner)p.owner=me;
+ if(D.st&&stageMoves(l.stage,D.st,T))p={...p,...stagePatch(l,D.st)};if(D.resp){p.resp=D.resp;p.respAt=t}
+ const item={text:`${tyCh}: ${D.o}${notes?'. '+notes:''}`};if(tyCh==='Call')item.call={outcome:D.o,secs:0,how:'phone',spoke:/^(Talked|Moving forward|Proposal|Outcome)$/.test(D.g)};
+ const ops=[{col:'leads',id:l.id,set:p,push:{field:'log',item}}];
+ const P=latestProp(l.id);if(D.prop&&P&&P.status!==D.prop)ops.push({col:'proposals',id:P.id,set:{status:D.prop,...(D.prop==='Sent'&&!P.sentAt?{sentAt:new Date().toISOString()}:{})}});
+ $$('#tySave,#tySaveStay').forEach(b=>b.disabled=true);const go=next?tyAdvance(l.id):null;
+ try{await send(ops);const said=dispoEffect(l,D);tyOut='';tyNotes='';tySkip.delete(l.id);if(go)go();else renderToday();banner('');tyLast=`Saved for ${l.name}: ${said}.`;const m=$('#tyMsg');if(m)m.textContent=tyLast}
+ catch(x){msg.textContent='Could not save: '+x.message;$$('#tySave,#tySaveStay').forEach(b=>b.disabled=false)}}
+$('#tyScope').addEventListener('change',e=>{tyScope=e.target.value;localStorage.msTyScope=tyScope;tySel=null;renderToday()});
+$('#v-today').addEventListener('click',e=>{const t=e.target;
+ const pk=t.closest('[data-tpick]');if(pk){tySel=pk.dataset.tpick;tyOut='';tyNotes='';tyLast='';renderToday();return}
+ const ch=t.closest('[data-tych]');if(ch){tyNotes=$('#tyNotes')?.value||tyNotes;tyCh=ch.dataset.tych;if(!tyDispo(leads.get(tySel)).some(x=>x.o===tyOut))tyOut='';if(ch.tagName!=='A')renderToday();else setTimeout(renderToday,0);return}
+ const o=t.closest('[data-tyout]');if(o){tyNotes=$('#tyNotes')?.value||tyNotes;tyOut=o.dataset.tyout;renderToday();return}
+ if(t.id==='tySave')return tySave(true);if(t.id==='tySaveStay')return tySave(false);
+ if(t.id==='tySkip'){tySkip.add(tySel);const go=tyAdvance(tySel);go()}});
+$('#v-today').addEventListener('input',e=>{if(e.target.id==='tyNotes')tyNotes=e.target.value});
+
+/* ---------- outreach: ready messages, sent and logged in one step ---------- */
+// Each template says when the next follow-up falls (days) and whether it counts as a follow-up.
+const OUT_TPL=[
+ {k:'first',n:'First message',next:3,fu:1},
+ {k:'fu1',n:'Follow-up: did you see it?',next:4,fu:1},
+ {k:'fu2',n:'Follow-up: last message',next:21,fu:1},
+ {k:'prop',n:'Nudge about the proposal',next:3,fu:1,ok:l=>!!latestProp(l.id)},
+ {k:'cb',n:'Confirm the callback',next:null,ok:l=>!!l.callback?.date},
+ {k:'dep',n:'Quote accepted: deposit next',next:2,ok:l=>l.stage==='Quote accepted'}];
+const OPT_OUT='If you would rather not hear from us again, reply "no thanks" and we will not contact you again.';
+const firstName=l=>(String(l.dm||l.contact||'').replace(/\(.*?\)/g,'').trim().split(/\s+/)[0]||'').replace(/[^\p{L}'-]/gu,'');
+function bestTpl(l){const P=latestProp(l.id);if(l.callback?.date&&l.callback.date>=today())return 'cb';if(l.stage==='Quote accepted')return 'dep';
+ if(P&&(P.status==='Sent'||P.sentAt)&&!WON.has(l.stage))return 'prop';if(!l.stage||l.stage==='Not contacted')return 'first';return (+l.fuCount||0)>=2?'fu2':'fu1'}
+function outText(l,k,ch){const hi='Hi '+(firstName(l)||'there')+',',biz=l.gen?.d?.name||l.name,cu=safeUrl(l.concept),rv=safeUrl(l.review),em=ch==='email',P=latestProp(l.id);
+ const sign=em?`\n\nKind regards,\n${me}\nMiraiStack\ninfo@miraistack.co.za | www.miraistack.co.za\n\n${OPT_OUT}`:`\n${me}, MiraiStack`;
+ const fill=s=>String(s||'').replace(/\[Your name\]/g,me);
+ // After the greeting: a new paragraph with a capital in email, the same line in WhatsApp and SMS.
+ const say=s=>hi+(em?'\n\n'+s[0].toUpperCase()+s.slice(1):' '+s);
+ if(k==='first'){if(em&&l.emailBody)return{subject:fill(l.subject)||`A new website for ${biz}`,text:fill(l.emailBody)+(/no thanks|opt out|unsubscribe/i.test(l.emailBody)?'':'\n\n'+OPT_OUT)};
+  if(!em&&l.waMsg)return{subject:'',text:fill(l.waMsg)};
+  return{subject:`A new website for ${biz}`,text:say(`this is ${me} from MiraiStack, a Durban web studio. ${cu?`We built a free concept of a new ${biz} website. Have a look on your phone: ${cu}`:`We looked at the ${biz} website the way a new customer would and found a few things that are costing you enquiries.`}${em?'\n\n':' '}Would you be open to a short call this week?`)+(em?sign:`${sign}\n\nIf you would rather not hear from us, reply STOP.`)}}
+ if(k==='fu1')return{subject:`Following up: ${biz} website`,text:say(`just checking you saw ${cu?`the concept website we made for ${biz}: ${cu}`:`my message about the ${biz} website`}. I am happy to walk you through it on a 10-minute call. What day suits you?`)+sign};
+ if(k==='fu2')return{subject:`Last note on the ${biz} website`,text:say(`this is my last message on this. If a new website is not a priority right now, no problem.${cu?` The concept stays up for you here: ${cu}`:''} Reply any time if you want to pick it up.`)+sign};
+ if(k==='prop')return{subject:`Your website proposal for ${biz}`,text:say(`did you get a chance to look at the proposal for ${biz}?${rv?` The quote is also on the Website review tab of your concept site: ${rv}`:''} If anything needs changing, tell me and I will adjust it.`)+sign};
+ if(k==='cb'){const c=l.callback||{};return{subject:`Our call on ${fmtD(c.date)}`,text:say(`confirming our call on ${fmtD(c.date)} at ${c.time}. I will call you on ${c.phone||phoneOf(l)}.`)+sign}}
+ if(k==='dep')return{subject:`Next step for the ${biz} website`,text:say(`thank you for accepting the quote${P?` for the ${biz} website`:''}. I will send the deposit invoice today, and we start the build once it is paid.`)+sign};
+ return{subject:'',text:''}}
+let otLead=null;
+function openOut(id,ch){const l=leads.get(id);if(!l)return;otLead=id;const ph=phoneOf(l),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0];
+ const chs=[wa?['wa','WhatsApp']:null,/@/.test(em)?['email','Email']:null,ph?['sms','SMS']:null].filter(Boolean);
+ if(!chs.length){banner('This lead has no WhatsApp number, phone or email.');return}
+ $('#otT').textContent='Message '+l.name;$('#otCh').innerHTML=chs.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');$('#otCh').value=chs.some(c=>c[0]===ch)?ch:chs[0][0];
+ $('#otTpl').innerHTML=OUT_TPL.filter(t=>!t.ok||t.ok(l)).map(t=>`<option value="${t.k}">${esc(t.n)}</option>`).join('');$('#otTpl').value=bestTpl(l);if(!$('#otTpl').value)$('#otTpl').selectedIndex=0;
+ $('#otMsg').textContent='';$('#otSend').disabled=false;$('#otCopy').disabled=false;outFill();$('#outDlg').showModal();$('#otSend').focus()}
+function outFill(){const l=leads.get(otLead);if(!l)return;const ch=$('#otCh').value,k=$('#otTpl').value,m=outText(l,k,ch),T=OUT_TPL.find(t=>t.k===k);
+ $('#otSubjL').hidden=ch!=='email';$('#otSubj').value=m.subject;$('#otBody').value=m.text;
+ const zoho=ch==='email'&&profile.mail?.ready;$('#otSend').textContent=ch==='wa'?'Open WhatsApp and log it':ch==='sms'?'Open SMS and log it':zoho?'Send from '+profile.mail.user:'Open my email app and log it';
+ const bits=['Logs it on the lead'];if(!l.stage||l.stage==='Not contacted')bits.push('moves it to Contacted');if(T?.next!=null)bits.push('sets the next follow-up to '+fmtD(addDays(today(),T.next)));if(!l.owner)bits.push('makes it yours');
+ $('#otEffect').textContent=bits.join(', ')+'.'}
+async function outSend(copy){const l=leads.get(otLead);if(!l)return;const ch=$('#otCh').value,k=$('#otTpl').value,T=OUT_TPL.find(t=>t.k===k)||{n:'Message'},text=$('#otBody').value.trim(),subject=$('#otSubj').value.trim(),msg=$('#otMsg');
+ if(!text){msg.textContent='Write the message first.';return}if(ch==='email'&&!subject){msg.textContent='Add a subject.';return}
+ const ph=phoneOf(l),wa=waNum(l.wa||ph),to=String(l.email||'').split(/[,;\s]/)[0],chName={wa:'WhatsApp',email:'Email',sms:'SMS'}[ch],t=today(),zoho=!copy&&ch==='email'&&profile.mail?.ready;
+ // Open the app first, while the click still counts as the user's own action.
+ if(copy){try{await navigator.clipboard.writeText(ch==='email'?subject+'\n\n'+text:text)}catch{msg.textContent='Copying was blocked: select the text and copy it.';return}}
+ else if(ch==='wa')window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(text),'_blank','noopener');
+ else if(ch==='sms')location.href='sms:'+ph.replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(text);
+ else if(!zoho)location.href='mailto:'+encodeURIComponent(to).replace(/%40/g,'@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+ const set={lastTouch:t,...(T.fu?{fuCount:(+l.fuCount||0)+1}:{}),...(T.next!=null?{next:addDays(t,T.next)}:{}),...((!l.stage||l.stage==='Not contacted')?stagePatch(l,'Contacted'):{})};if(!l.owner)set.owner=me;
+ $('#otSend').disabled=true;$('#otCopy').disabled=true;
+ try{if(zoho){msg.textContent='Sending from '+profile.mail.user+'…';await api('/api/mail',{lead:l.id,to,subject,text});await send([{col:'leads',id:l.id,set}])}
+  else await send([{col:'leads',id:l.id,set,push:{field:'log',item:{text:`${chName}${copy?' (copied)':''}: ${T.n}${ch==='email'&&subject?' ('+subject+')':''}`,out:{ch,tpl:k}}}}]);
+  $('#outDlg').close();const go=location.hash==='#today'&&tySel===l.id?tyAdvance(l.id):null;if(go)go();
+  banner('');const left=T.next!=null?' Next follow-up '+fmtD(addDays(t,T.next))+'.':'';tyLast=`${chName} logged for ${l.name}.${left}`;const m=$('#tyMsg');if(m)m.textContent=tyLast}
+ catch(x){msg.textContent='Could not '+(zoho?'send':'log it')+': '+x.message;$('#otSend').disabled=false;$('#otCopy').disabled=false}}
+$('#otCh').addEventListener('change',outFill);$('#otTpl').addEventListener('change',outFill);
+$('#otSend').addEventListener('click',()=>outSend(false));$('#otCopy').addEventListener('click',()=>outSend(true));$('#otClose').addEventListener('click',()=>$('#outDlg').close());
+document.addEventListener('click',e=>{const o=e.target.closest('[data-out]');if(o){e.preventDefault();openOut(o.dataset.out,o.dataset.ch)}});
+
+/* ---------- bulk changes on All leads ---------- */
+const bSel=new Set();
+function drawBulk(){for(const id of bSel)if(!leads.has(id))bSel.delete(id);const el=$('#bulkBar'),n=bSel.size;
+ if(document.activeElement?.closest('#bulkBar')&&n&&el.innerHTML){$('#bCount').textContent=n+' selected';$('#bApply').textContent='Apply to '+n;return}
+ const keep=id=>$('#'+id)?.value||'';const o=keep('bOwner'),s=keep('bStage'),d=keep('bNext');
+ el.innerHTML=n?`<div class="bulk" role="region" aria-label="Change the selected leads"><b id="bCount">${n} selected</b>
+  <select id="bOwner" aria-label="Owner"><option value="">Owner: no change</option>${isEmp()?`<option value="${esc(me)}">Assign to me</option>`:[...new Set(allPeople())].map(p=>`<option value="${esc(p)}">${esc(p===me?p+' (me)':p)}</option>`).join('')+'<option value="__none">Unassigned</option>'}</select>
+  <select id="bStage" aria-label="Stage"><option value="">Stage: no change</option>${STAGES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
+  <label class="bdate">Next follow-up<input type="date" id="bNext"></label>
+  <button class="btn sm pri" type="button" id="bApply">Apply to ${n}</button><button class="btn sm" type="button" id="bCsv">Export CSV</button><button class="btn sm" type="button" id="bClear">Clear</button><span class="note" id="bMsg" role="status"></span></div>`:'';
+ if(n){$('#bOwner').value=o;$('#bStage').value=s;$('#bNext').value=d}
+ const all=$('#bAll');if(all){const shown=$$('[data-bsel]').map(c=>c.dataset.bsel);all.checked=shown.length>0&&shown.every(id=>bSel.has(id));all.indeterminate=!all.checked&&shown.some(id=>bSel.has(id))}}
+async function bulkApply(){const own=$('#bOwner').value,st=$('#bStage').value,nx=$('#bNext').value,msg=$('#bMsg');
+ if(!own&&!st&&!nx){msg.textContent='Pick an owner, a stage or a date first.';return}
+ const ops=[];let tenders=0;
+ for(const id of bSel){const l=leads.get(id);if(!l)continue;const set={},bits=[];
+  if(own){const v=own==='__none'?'':own;if((l.owner||'')!==v){set.owner=v;bits.push(v?'owner '+v:'unassigned')}}
+  if(st){if(l.kind==='tender')tenders++;else if(l.stage!==st){Object.assign(set,stagePatch(l,st));bits.push('stage '+st)}}
+  if(nx&&l.next!==nx){set.next=nx;bits.push('next follow-up '+fmtD(nx))}
+  if(bits.length)ops.push({col:'leads',id,set,push:{field:'log',item:{text:'Changed with others: '+bits.join(', ')}}})}
+ if(!ops.length){msg.textContent='Nothing to change: the selected leads already match.';return}
+ $('#bApply').disabled=true;
+ try{for(let i=0;i<ops.length;i+=50){msg.textContent=`Saving ${Math.min(i+50,ops.length)} of ${ops.length}…`;await send(ops.slice(i,i+50))}
+  const done=ops.length;bSel.clear();renderLeads();$('#liDone').textContent=`Updated ${done} lead${done===1?'':'s'}.${tenders?` ${tenders} tender${tenders===1?'':'s'} kept their stage: tenders have their own stages.`:''}`}
+ catch(x){msg.textContent='Could not save: '+x.message+'. Leads saved before this stay changed.';const b=$('#bApply');if(b)b.disabled=false}}
+function bulkCsv(){const cols=[['Name','name'],['Type','kind'],['Sector','sector'],['Stage','stage'],['Owner','owner'],['Next follow-up','next'],['Decision maker','dm'],['Phone','phone'],['Email','email'],['WhatsApp','wa'],['Address','address'],['Current website','site'],['Concept site','concept'],['Build price','price'],['Wave','wave'],['Score','score']];
+ const q=v=>{const s=String(v??'');return /[",\n\r]/.test(s)||/^[=+\-@]/.test(s)?'"'+s.replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"':s};
+ const rows=[cols.map(c=>c[0]).join(','),...[...bSel].map(id=>leads.get(id)).filter(Boolean).map(l=>cols.map(([,k])=>q(l[k])).join(','))];
+ saveFile(new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv'}),'leads-'+today()+'.csv');$('#bMsg').textContent=`Exported ${rows.length-1} leads.`}
+$('#leadsBody').addEventListener('click',e=>{const c=e.target.closest('.bsel');if(!c)return;e.stopPropagation();
+ const box=e.target.closest('input[type=checkbox]');if(!box){const i=c.querySelector('input');if(i&&e.target!==i){i.click()}return}
+ if(box.id==='bAll'){$$('[data-bsel]').forEach(x=>{x.checked=box.checked;box.checked?bSel.add(x.dataset.bsel):bSel.delete(x.dataset.bsel)})}else box.checked?bSel.add(box.dataset.bsel):bSel.delete(box.dataset.bsel);drawBulk()});
+$('#leadsBody').addEventListener('keydown',e=>{if(e.target.closest('.bsel'))e.stopPropagation()});
+$('#bulkBar').addEventListener('click',e=>{if(e.target.id==='bApply')bulkApply();if(e.target.id==='bCsv')bulkCsv();if(e.target.id==='bClear'){bSel.clear();renderLeads()}});
+
 /* ---------- render all ---------- */
 function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
-let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();const v=location.hash.slice(1)||'overview';
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1)||'overview';
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 /* ---------- boot ---------- */

@@ -1,15 +1,18 @@
 import { cloudinary } from "@/lib/cloudinary";
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
+import { download, siteFolder, stamp, storeBytes } from "@/lib/desk/media-store";
 
 /* ------------------------------------------------------------------ */
 /*  Hero media for concept websites                                    */
 /*                                                                     */
 /*  GET  ?q=...&kind=video|image  Pixabay results to pick from         */
-/*  POST {lead, kind, src, poster, page, user}                         */
+/*  POST {lead, kind, id, src, poster, page, user}                     */
 /*       copies the chosen file into Cloudinary. Pixabay asks that     */
-/*       files are downloaded rather than hotlinked; Cloudinary fetches */
-/*       it from Pixabay directly, so the bytes never pass through here.*/
+/*       files are downloaded rather than hotlinked. Videos: Cloudinary */
+/*       fetches them from Pixabay's CDN directly. Photos: Pixabay's    */
+/*       photo links only download from the server that searched, so   */
+/*       the photo is looked up again by id and downloaded here.       */
 /* ------------------------------------------------------------------ */
 
 const KEY = () => (process.env.PIXABAY_API_KEY || "").trim();
@@ -54,13 +57,13 @@ async function search(q: string, kind: "image" | "video") {
           h: h.imageHeight,
           page: h.pageURL,
           user: h.user,
+          tags: String(h.tags || "").slice(0, 80),
         };
       }
       const v = (h.videos || {}) as Record<string, PixabayVideo | undefined>;
-      const pick =
-        [v.medium, v.small, v.large].find((x) => x?.url && (!x.size || x.size <= MAX_VIDEO) && (x.width || 0) >= 960) ||
-        v.small ||
-        v.tiny;
+      // only offer a video whose file fits under the limit, or saving it is refused later
+      const fits = (x?: PixabayVideo) => !!x?.url && (!x.size || x.size <= MAX_VIDEO);
+      const pick = [v.medium, v.small, v.large].find((x) => fits(x) && (x?.width || 0) >= 960) || [v.small, v.tiny].find(fits);
       if (!pick?.url) return null;
       return {
         id: "v" + h.id,
@@ -111,11 +114,29 @@ export async function POST(req: Request) {
     const lead = String(b.lead || "");
     if (!DESK_ID.test(lead)) return deskJson({ error: "Bad lead" }, 400);
     const kind = b.kind === "image" ? "image" : "video";
-    const base = `orbitos/desk/${caller.orgId}/sites/${lead}/${Date.now().toString(36)}`;
+    const base = `${siteFolder(caller.orgId, lead)}/${stamp()}`;
     try {
-      const url = await copy(String(b.src || ""), base, kind);
+      let url: string;
+      if (kind === "image") {
+        let src = String(b.src || "");
+        if (/^i\d{1,12}$/.test(String(b.id || ""))) {
+          try {
+            const r = await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(KEY())}&id=${String(b.id).slice(1)}`);
+            const h = r.ok ? ((await r.json()) as { hits?: Array<{ largeImageURL?: string }> }).hits?.[0] : null;
+            if (h?.largeImageURL) src = h.largeImageURL;
+          } catch {
+            /* fall back to the link from the search */
+          }
+        }
+        if (!okHost(src)) throw Object.assign(new Error("Only Pixabay files can be used"), { status: 400 });
+        const { buf, type } = await download(src, MAX_VIDEO);
+        url = await storeBytes(buf, /^image\//.test(type) ? type : "image/jpeg", base);
+      } else {
+        url = await copy(String(b.src || ""), base, kind);
+      }
+      // A photo is its own poster; only a video needs one copied.
       const poster =
-        b.poster && okHost(b.poster) ? await copy(String(b.poster), `${base}-poster`, "image") : kind === "image" ? url : null;
+        kind === "video" && b.poster && okHost(b.poster) ? await copy(String(b.poster), `${base}-poster`, "image") : kind === "image" ? url : null;
       return deskJson({
         media: {
           kind,

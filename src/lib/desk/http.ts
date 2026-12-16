@@ -20,7 +20,8 @@ type DeskCaller = Extract<Awaited<ReturnType<typeof requireDeskCaller>>, { ok: t
 /** Runs `fn` for a desk member, or answers 401/403/404 for anyone else. */
 export async function withDeskCaller(fn: (caller: DeskCaller) => Promise<NextResponse>): Promise<NextResponse> {
   const caller = await requireDeskCaller();
-  if (!caller.ok) return deskJson({ error: caller.error }, caller.status);
+  // `noDesk` tells the page this is about access, not a missing lead or file (also 404).
+  if (!caller.ok) return deskJson({ error: caller.error, ...(caller.status === 404 ? { noDesk: true } : {}) }, caller.status);
   return fn(caller);
 }
 

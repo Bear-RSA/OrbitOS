@@ -220,7 +220,7 @@ const WON = new Set(["Deposit paid (won)", "Building", "Live", "Won"]);
 const DEAD = new Set(["Lost / opted out", "Not now (revisit)", "Lost", "Not bidding"]);
 const APPLIED = new Set(["Submitted", "Won", "Lost"]);
 const GOOD_RESPONSE = new Set(["Responded", "Interested", "Shortlisted", "Awarded", "Clarification asked"]);
-const ENGAGED = new Set(["Replied", "Call booked", "Scope confirmed"]);
+const ENGAGED = new Set(["Replied", "Call booked", "Scope confirmed", "Quote accepted"]);
 
 export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: string): ProspectFigures {
   const web = leads.filter((l) => l.kind !== "tender");
@@ -256,7 +256,7 @@ export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: s
     wonValue: won.reduce((s, l) => s + num(l.price), 0),
     stages: [
       { label: "Not contacted", count: web.filter((l) => !stage(l) || stage(l) === "Not contacted").length },
-      ...["Contacted", "Replied", "Call booked", "Scope confirmed"].map((label) => ({
+      ...["Contacted", "Replied", "Call booked", "Scope confirmed", "Quote accepted"].map((label) => ({
         label,
         count: web.filter((l) => stage(l) === label).length,
       })),

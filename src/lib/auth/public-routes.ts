@@ -43,9 +43,11 @@ export const PUBLIC_ROUTES = new Set([
  *
  * `/s/<lead id>` is a concept website the MiraiStack sales desk made for a
  * prospect, sent to them as a link. They have no account; the route serves
- * only leads the desk generated a site for (`app/s/[id]/route`).
+ * only leads the desk generated a site for (`app/s/[id]/route`). Its
+ * `/respond` is the same page's Accept, Feedback and Book a callback
+ * buttons; it only ever changes that one lead (`app/s/[id]/respond/route`).
  */
-export const PUBLIC_PREFIXES = [/^\/rsvp\//, /^\/call\/r_[0-9a-f]{24}$/, /^\/s\/[\w-]{1,80}$/];
+export const PUBLIC_PREFIXES = [/^\/rsvp\//, /^\/call\/r_[0-9a-f]{24}$/, /^\/s\/[\w-]{1,80}(\/respond)?$/];
 
 /** True for any path the route gate lets through without a session. */
 export function isPublicPath(pathname: string): boolean {

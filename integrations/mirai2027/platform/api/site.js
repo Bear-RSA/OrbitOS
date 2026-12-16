@@ -7,6 +7,7 @@
 // content visible with scripting off, transform/opacity motion only, and a
 // reduced-motion fallback.
 import { readState } from './_store.js';
+import { TEMPLATES, SUGGEST, premiumPage } from './_premium.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hex = (v, d) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : d);
@@ -22,6 +23,17 @@ const FONTS = {
 };
 
 // Social platforms: a link is shown only when it is https and on the platform's own domain.
+// Extras reasons are read by the client, so reasons saved in the desk's
+// older third-person wording are put into "you" here.
+// Two findings in one title read as one sentence: "…'Welcome'; Your name…" becomes "…'Welcome', and your name…".
+const joinIss = s => String(s || '').replace(/;\s+(Your|The|There|It|Its|This|No|Phone|Visitors|Patients|Customers|Some|Several|Many)\b/g, (m, w) => ', and ' + w.toLowerCase());
+const toYou = s => String(s || '')
+  .replace(/^No social media links on their website\.$/, 'There are no social media links on your website yet.')
+  .replace(/^The concept has no logo of theirs yet; a designed logo makes the site look finished\.$/, 'Your new site has no logo yet; a designed logo makes it look finished.')
+  .replace(/^Their current wording was flagged in our research\.$/, 'Professionally written wording for every page, so visitors understand what you offer at a glance.')
+  .replace(/^They (use|sell) /, 'You $1 ').replace(/^No visitor tracking on their site/, 'There is no visitor tracking on your website')
+  .replace(/\btheir (site|website)\b/g, 'your website').replace(/\btheir own domain\b/g, 'your own domain').replace(/\btheir real work\b/g, 'your real work').replace(/\bfor their area\b/g, 'in your area');
+
 export const SOCIAL = {
   facebook: { n: 'Facebook', host: /(^|\.)facebook\.com$|(^|\.)fb\.com$/, p: 'M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z' },
   instagram: { n: 'Instagram', host: /(^|\.)instagram\.com$/, s: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>' },
@@ -106,8 +118,72 @@ const GUESS = [
 export function guessFix(text) { const t = String(text || ''); const m = GUESS.find(([re]) => re.test(t)); return m ? { go: m[1], fix: m[2] } : { go: 'hero', fix: '' }; }
 const host = s => String(s || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[\/?#].*$/, '');
 const rand = n => 'R' + Math.round(+n || 0).toLocaleString('en-US');
+// Shared by the classic page and the premium templates: the concept notice,
+// the Website review tab, the before/after slider and the price table.
+export const CHROME_CSS = String.raw`.notice{background:var(--ink);color:var(--on-dark-2);font:400 14px/1.4 var(--fb);padding:8px 0}.notice b{color:var(--on-dark);font-weight:600}
+.nbar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.nbar p{margin:0}.nshort{display:none}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line-dark);border-radius:var(--r-btn)}
+.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--on-dark-2);font:600 14px/1 var(--fb);cursor:pointer;transition:background-color .2s,color .2s}
+.tabs button:hover{color:var(--on-dark)}.tabs button[aria-selected=true]{background:var(--on-dark);color:var(--ink)}.tabs button:active{transform:scale(.97)}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 8px;border-radius:11px;background:var(--accent);color:var(--on-accent);font-size:12px}
+#site:focus,#review:focus{outline:none}
+.hl{outline:3px solid var(--accent);outline-offset:6px;animation:hl 1.2s var(--ease) 2}
+@keyframes hl{50%{outline-offset:14px;outline-color:transparent}}
+.rvw{padding:clamp(48px,8vw,96px) 0 112px}
+.rv-head h1{font-size:clamp(36px,5.6vw,72px);max-width:20ch}
+.rvw>h2,.price h2{font-variant-numeric:tabular-nums;font-size:clamp(28px,3.4vw,40px);margin:64px 0 24px}
+.scores{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.score{display:grid;gap:4px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);min-width:240px}.score b{font:700 44px/1 var(--fh);color:var(--accent)}.score span{color:var(--ink-2);font-size:15px}
+.issues{display:grid;gap:12px}
+.ggl{margin-top:64px}.ggl h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 12px}
+.gchk{list-style:none;padding:0;margin:24px 0 0}.gchk li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gk{justify-self:start;align-self:start;padding:4px 10px;border-radius:var(--r-btn);font:600 13px/1.4 var(--fb)}.gk.no{background:var(--accent);color:var(--on-accent)}.gk.ok{background:var(--paper-2);color:var(--ink-2)}
+.gchk b{display:block;font-weight:600}.gchk .d{color:var(--ink-2);overflow-wrap:anywhere}
+.rgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start;margin-top:64px}.rgrid h2{margin-top:0}
+.cmpw{position:sticky;top:24px}
+.cmp{position:relative;aspect-ratio:390/844;border-radius:28px;overflow:clip;border:1px solid var(--line);background:var(--paper-2);box-shadow:0 24px 48px var(--shadow);touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cmp .ca{clip-path:inset(0 0 0 var(--split))}
+.ca-live{position:absolute;inset:0;overflow:hidden}.ca-live iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(var(--cs,.85));transform-origin:0 0;pointer-events:none;background:transparent}
+.hdl{position:absolute;top:0;bottom:0;left:var(--split);width:3px;margin-left:-1.5px;background:var(--on-dark);box-shadow:0 0 0 1px var(--shadow);pointer-events:none}
+.hdl::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--on-dark);border:3px solid var(--accent);box-shadow:0 4px 12px var(--shadow)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+.tag{position:absolute;bottom:16px;padding:4px 12px;border-radius:var(--r-btn);background:var(--scrim);color:var(--on-dark);font:600 13px/1.4 var(--fb);pointer-events:none}.tl{left:16px}.tr{right:16px}
+.cnote{text-align:center;font-size:14px;color:var(--ink-2);margin:12px 0 0}
+.issue{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:clip}
+.iss{display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;border:0;background:transparent;color:var(--ink);font:600 18px/1.3 var(--fb);text-align:left;cursor:pointer;min-height:64px}
+.iss:hover strong{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}.iss:active{background:var(--paper-2)}
+.iss .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 15px/1 var(--fb)}
+.iss strong{flex:1;font-weight:600}.chev{transition:transform .2s var(--ease)}.iss[aria-expanded=true] .chev{transform:rotate(180deg)}
+.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;padding:4px 24px 24px 72px}
+.pane h3{font:600 15px/1.3 var(--fb);color:var(--ink-2);margin:0 0 8px}.pane p{margin:0 0 12px}
+.pane code{display:block;font:400 13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--paper-2);border-radius:calc(var(--r) / 2 + 2px);padding:8px 12px;overflow-wrap:anywhere;color:var(--ink-2)}
+.pane.fix{border-left:3px solid var(--accent);padding-left:20px}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.price table{width:100%;max-width:640px;border-collapse:collapse;font-size:17px}.price td{padding:16px 0;border-bottom:1px solid var(--line)}.price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+.xo{margin:32px 0 8px;padding:0;border:0;max-width:640px;display:grid;gap:10px}.xo legend{font:600 20px/1.3 var(--fh);margin-bottom:4px;padding:0}.xo .note{margin:0 0 6px;color:var(--ink-2);font-size:15px}
+.xi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;transition:border-color .25s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.xi:hover{border-color:color-mix(in srgb,var(--ink) 28%,var(--line));box-shadow:0 6px 20px -12px var(--shadow)}.xi:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card));box-shadow:inset 0 0 0 1px var(--accent)}.xi input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:22px;height:22px;margin:1px 0 0;border:1.5px solid color-mix(in srgb,var(--ink) 35%,var(--line));border-radius:6px;background:var(--card);cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease)}.xi input::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .2s var(--ease)}.xi input:checked{background:var(--accent);border-color:var(--accent)}.xi input:checked::after{transform:rotate(45deg) scale(1)}.xi input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.xi input:disabled{cursor:default;opacity:.6}
+.xi b{display:block;font-weight:600;font-size:17px;letter-spacing:-.005em}.xi small{display:block;color:var(--ink-2);font-size:14px;line-height:1.5;margin-top:4px;max-width:46ch}.xi em{display:grid;justify-items:end;gap:2px;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}.xi em b{font-size:18px}.xi em span{font-size:13px;color:var(--ink-2)}
+.xsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:10px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line)}.xsum>div{display:grid;gap:4px;padding:18px 20px;background:var(--paper-2)}.xsum>div[hidden]{display:none}.xsum span{font-size:14px;color:var(--ink-2)}.xsum b{font:600 clamp(1.5rem,1.2rem + 1vw,2rem)/1.1 var(--fh);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@media(max-width:560px){.xi{grid-template-columns:auto minmax(0,1fr);padding:16px}.xi em{grid-column:2;justify-items:start;justify-content:start;grid-auto-flow:column;align-items:baseline;gap:6px}}@media(prefers-reduced-motion:reduce){.xi,.xi input,.xi input::after{transition:none}}
+.price .tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.rfoot{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}`;
+export const CHROME_JS = String.raw`const site=document.getElementById('site'),rvw=document.getElementById('review'),tabs=document.querySelectorAll('[data-tab]');
+const show=(tab,focus)=>{if(!rvw)return;const r=tab==='review';site.hidden=r;rvw.hidden=!r;tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));if(focus)(r?rvw:site).focus({preventScroll:true})};
+tabs.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',b.dataset.tab==='review'?'#review':location.pathname);show(b.dataset.tab,true);scrollTo(0,0)}));
+const top=()=>requestAnimationFrame(()=>scrollTo(0,0));show(location.hash==='#review'?'review':'site',false);if(location.hash==='#review'){top();addEventListener('load',top)}addEventListener('hashchange',()=>{if(location.hash==='#review'){show('review',false);top()}});
+document.querySelectorAll('.cmp').forEach(c=>{const fit=()=>c.style.setProperty('--cs',(c.clientWidth/390).toFixed(4));fit();addEventListener('resize',fit);new MutationObserver(fit).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});const i=c.querySelector('input');i.addEventListener('input',()=>c.style.setProperty('--split',i.value+'%'))});
+document.querySelectorAll('.iss').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));document.getElementById(b.getAttribute('aria-controls')).hidden=!o}));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);show('site',false);document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+ const all=[...document.querySelectorAll('[data-fix~="'+b.dataset.goto+'"]')].filter(x=>x.getClientRects().length),el=all.find(x=>x.tagName==='SECTION')||all.find(x=>!x.closest('header'))||all[0]||document.querySelector('.hero');
+ el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2600)}));`;
+export const noticeBar = (name, domain, review, n) => `<div class="notice"><div class="wrap nbar"><p><b>Concept preview by MiraiStack</b><span class="nlong"> for ${esc(name)}. Not the official website${domain ? ': the live site is ' + esc(domain) : ''}.</span><span class="nshort">, not the official ${domain ? esc(domain) + ' ' : ''}site.</span></p>${review ? `<div class="tabs" role="tablist" aria-label="Preview sections"><button type="button" role="tab" data-tab="site" aria-selected="true">New website</button><button type="button" role="tab" data-tab="review" aria-selected="false">Website review${n ? `<span class="cnt">${n}</span>` : ""}</button></div>` : ''}</div></div>`;
 
-export function page(l, prop) {
+
+export function page(l, prop, leadId = l.id || '', opts = {}) {
+  const embed = !!opts.embed; // inside the review tab's phone frame: no notice, no review, no intro
   const g = l.gen || {};
   const f = FONTS[g.font] || FONTS.modern;
   const accent = hex(g.accent, '#1f5fd0');
@@ -140,23 +216,51 @@ export function page(l, prop) {
     l.price ? { n: l.pkg ? String(l.pkg) + ' website' : 'New website', amt: l.price } : null,
     l.host ? { n: 'Hosting, SSL and backups', amt: l.host, mo: true } : null].filter(Boolean);
   const once = prop && +prop.once > 0 ? +prop.once : lines.filter(x => !x.mo).reduce((s, x) => s + (+x.amt || 0), 0);
+  // Optional extras the client can tick under the price; prices were set in the desk when the site was saved.
+  const qDone = l.stage === 'Quote accepted' || ['Deposit paid (won)', 'Building', 'Live'].includes(l.stage);
+  const monthly = lines.filter(x => x.mo).reduce((s, x) => s + (+x.amt || 0), 0);
+  const XU = { month: ' a month', mailbox: ' per mailbox a month', page: ' per page', form: ' per form' };
+  const extras = (Array.isArray(g.extras) ? g.extras : []).slice(0, 5).map((x, i) => ({ ...x, i, mo: x && (x.unit === 'month' || x.unit === 'mailbox') }))
+    .filter(x => x.name && +x.price > 0 && !lines.some(y => String(y.n || '').toLowerCase().includes(String(x.name).toLowerCase().replace(/ \(from\)$/, ''))));
+  const chosen = Array.isArray(l.accepted?.extras) ? l.accepted.extras : [];
+  const xHtml = !lines.length ? '' : qDone ? (chosen.length ? `<p class="lede">Extras you chose: ${chosen.map(x => esc(x.name) + ' (' + esc(rand(x.price)) + (XU[x.unit] || '') + ')').join(', ')}.${+l.accepted.once ? ' Once-off ' + esc(rand(l.accepted.once)) + (+l.accepted.monthly ? ', then ' + esc(rand(l.accepted.monthly)) + ' a month' : '') + '.' : ''}</p>` : '')
+    : extras.length ? `<fieldset class="xo" data-once="${once}" data-mo="${monthly}"><legend>Optional extras</legend><p class="note">Tick any you would like added. The totals update, and the ones you tick are part of the quote when you accept it.</p>
+${extras.map(x => `<label class="xi"><input type="checkbox" value="${x.i}" data-amt="${+x.price}" data-m="${x.mo ? 1 : 0}" data-n="${esc(x.name)}"><span><b>${esc(x.name)}</b>${x.why ? `<small>${esc(toYou(x.why))}</small>` : ''}</span><em><b>${esc(rand(x.price))}</b><span>${esc((XU[x.unit] || ' once-off').trim())}</span></em></label>`).join('')}
+<div class="xsum" aria-live="polite"><div><span>Your total, once-off</span><b data-t="once">${esc(rand(once))}</b></div><div data-t="mow"${monthly || extras.some(x => x.mo) ? '' : ' hidden'}><span>Then each month</span><b data-t="mo">${esc(rand(monthly))}</b></div></div></fieldset>
+<script>(()=>{const f=document.querySelector('.xo');if(!f)return;const R=n=>'R'+Math.round(n).toLocaleString('en-US');
+const up=()=>{let o=+f.dataset.once,m=+f.dataset.mo;const on=[...f.querySelectorAll('input:checked')];on.forEach(i=>{if(i.dataset.m==='1')m+=+i.dataset.amt;else o+=+i.dataset.amt});
+f.querySelector('[data-t=once]').textContent=R(o);f.querySelector('[data-t=mo]').textContent=R(m);f.querySelector('[data-t=mow]').hidden=!m;
+const qx=document.querySelector('.qx');if(qx){qx.hidden=!on.length;qx.textContent=on.length?'Including '+on.map(i=>i.dataset.n).join(', ')+'. Once-off '+R(o)+(m?', then '+R(m)+' a month':'')+'.':''}};
+f.addEventListener('change',up)})();</script>` : '';
   const shotOk = x => x && mOk(x.url) ? x.url : '';
   const before = shotOk(g.shots?.before), after = shotOk(g.shots?.after);
-  const compare = before && after ? `<div class="cmpw"><div class="cmp" style="--split:50%"><img class="cb" src="${esc(before)}" alt="${domain ? esc(domain) : 'The current website'} today, on a phone" width="390" height="844" loading="lazy"><img class="ca" src="${esc(after)}" alt="The new ${esc(name)} website, on a phone" width="390" height="844" loading="lazy"><span class="tag tl">Today</span><span class="tag tr">New</span><span class="hdl" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare today's website and the new one"></div><p class="cnote">Drag to compare, on a phone screen</p></div>` : '';
-  const review = issues.length ? `<main id="review" tabindex="-1" hidden aria-label="Website review"><div class="wrap rvw">
+  const live = leadId && !embed ? `<div class="ca ca-live" aria-hidden="true"><iframe src="/s/${esc(leadId)}?embed=1" title="The new site, live" tabindex="-1" loading="lazy" scrolling="no"></iframe></div>` : '';
+  const compare = before && (after || live) ? `<div class="cmpw"><div class="cmp" style="--split:50%"><img class="cb" src="${esc(before)}" alt="${domain ? esc(domain) : 'The current website'} today, on a phone" width="390" height="844" loading="lazy">${after ? `<img class="ca" src="${esc(after)}" alt="The new ${esc(name)} website, on a phone" width="390" height="844" loading="lazy">` : ''}${live}<span class="tag tl">Today</span><span class="tag tr">New</span><span class="hdl" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare today's website and the new one"></div><p class="cnote">Drag to compare, on a phone screen</p></div>` : '';
+  // How Google sees their site: only measured facts, from their page and Google's free speed test.
+  const seo = g.seo && g.seo.show !== false && Array.isArray(g.seo.checks) && g.seo.checks.length ? g.seo : null;
+  const CRUX = { FAST: 'good', AVERAGE: 'needs work', SLOW: 'poor' };
+  const sp = seo && seo.speed && !seo.speed.error ? seo.speed : null;
+  const seoWhen = seo && /^\d{4}-\d\d-\d\d$/.test(seo.at || '') ? new Date(seo.at + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const google = seo ? `<section class="ggl" aria-labelledby="ggl-h"><h2 id="ggl-h">How Google sees ${domain ? esc(domain) : 'your site'} today</h2>
+<p class="lede">${seoWhen ? 'Checked on ' + esc(seoWhen) + ', r' : 'R'}ead straight from your website${sp ? " and Google's own speed test on a phone" : ''}.</p>
+${sp && sp.score != null ? `<div class="scores"><div class="score"><b>${+sp.score}/100</b><span>Google's speed score on a phone</span></div>${sp.lcp != null ? `<div class="score"><b>${+sp.lcp} s</b><span>until the main content shows</span></div>` : ''}</div>` : ''}
+${sp ? `<p>${sp.field ? `Real visitors over the last 28 days waited ${+sp.field.lcp} s for the main content, which Google rates as ${esc(CRUX[sp.field.lcpCat] || 'measured')}.` : 'Google has too few recorded visits to this site to publish real-visitor figures.'}</p>` : ''}
+<ul class="gchk">${[...seo.checks.filter(c => !c.ok), ...seo.checks.filter(c => c.ok)].map(c => `<li><span class="gk ${c.ok ? 'ok' : 'no'}">${c.ok ? 'In place' : 'Missing'}</span><div><b>${esc(c.label)}</b><span class="d">${esc(c.detail)}</span></div></li>`).join('')}</ul></section>` : '';
+  const review = !embed && (issues.length || google) ? `<main id="review" tabindex="-1" hidden aria-label="Website review"><div class="wrap rvw">
 <div class="rv-head"><h1>What we changed on ${esc(name)}'s website, and why</h1>
 <p class="lede">${when ? 'On ' + esc(when) + ' we' : 'We'} looked at ${domain ? esc(domain) : 'your current website'} the way a new customer would, on a phone and on a computer. Below is each problem we found, what we saw, and how the new site fixes it. Tap a problem to see the fix, then jump straight to it on the new site.</p>
 ${score != null ? `<div class="scores"><div class="score"><b>${score}/100</b><span>${domain ? esc(domain) + ' today' : 'Your site today'}, on our conversion audit</span></div></div>` : ''}</div>
-<div class="${compare ? 'rgrid' : ''}">${compare}<div><h2>What we found, and how the new site fixes it</h2>
-<div class="issues">${issues.map((x, i) => { const go = has(x.go) ? x.go : 'hero', fix = String(x.fix || '').trim() || guessFix(x.t).fix; return `<div class="issue"><button class="iss" type="button" aria-expanded="${i ? 'false' : 'true'}" aria-controls="d-${i}"><span class="n">${i + 1}</span><strong>${esc(x.t)}</strong>${svg('chev', 'ic chev')}</button>
+<div class="${compare ? 'rgrid' : ''}">${compare}<div>${issues.length ? `<h2>What we found, and how the new site fixes it</h2>
+<div class="issues">${issues.map((x, i) => { const go = has(x.go) ? x.go : 'hero', fix = String(x.fix || '').trim() || guessFix(x.t).fix; return `<div class="issue"><button class="iss" type="button" aria-expanded="${i ? 'false' : 'true'}" aria-controls="d-${i}"><span class="n">${i + 1}</span><strong>${esc(joinIss(x.t))}</strong>${svg('chev', 'ic chev')}</button>
 <div class="det" id="d-${i}"${i ? ' hidden' : ''}><div class="panes">
 ${x.pain ? `<div class="pane"><h3>Why it costs you</h3><p>${esc(x.pain)}</p></div>` : ''}
 ${x.found || x.ev ? `<div class="pane"><h3>What we found${domain ? ' on ' + esc(domain) : ''}</h3>${x.found ? `<p>${esc(x.found)}</p>` : ''}${x.ev ? `<code>${esc(x.ev)}</code>` : ''}</div>` : ''}
 ${fix ? `<div class="pane fix"><h3>Our fix</h3><p>${esc(fix)}</p><button class="btn pri sm" type="button" data-goto="${esc(go)}">Show me on the new site</button></div>` : `<div class="pane fix"><button class="btn pri sm" type="button" data-goto="${esc(go)}">Show me on the new site</button></div>`}
-</div></div></div>`; }).join('')}</div></div></div>
-${lines.length ? `<div class="price"><h2>What it costs</h2><table><tbody>${lines.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(rand(x.amt))}${x.mo ? ' a month' : ''}</td></tr>`).join('')}${once ? `<tr class="tot"><td>Once-off build</td><td>${esc(rand(once))}</td></tr>` : ''}</tbody></table><p class="lede">A 50% deposit starts the work and the balance is due before the site goes live. Hosting is billed monthly and can be cancelled with 30 days' notice.</p></div>` : ''}
+</div></div></div>`; }).join('')}</div>` : ''}${google}</div></div>
+${lines.length ? `<div class="price"><h2>What it costs</h2><table><tbody>${lines.map(x => `<tr><td>${esc(x.n)}</td><td>${esc(rand(x.amt))}${x.mo ? ' a month' : ''}</td></tr>`).join('')}${once ? `<tr class="tot"><td>Once-off build</td><td>${esc(rand(once))}</td></tr>` : ''}</tbody></table>${xHtml}<p class="lede">A 50% deposit starts the work and the balance is due before the site goes live. Hosting is billed monthly and can be cancelled with 30 days' notice.</p></div>` : ''}${quoteActions(l, leadId, lines.length > 0, esc)}
 <p class="rfoot">Prepared by MiraiStack, www.miraistack.co.za. Prices in Rand. This preview is a concept, not ${esc(name)}'s official website.</p>
 </div></main>` : '';
+  if (g.tpl && TEMPLATES[g.tpl] && m) return premiumPage({ l, g, t: TEMPLATES[g.tpl], id: g.tpl, esc, svg, digits, name, acts, social, phone, email, addr, hours, services, steps, facts, m, poster, review, issues, domain, ld, noticeBar: embed ? () => '' : noticeBar, CHROME_CSS, CHROME_JS, embed });
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(name)}${main ? ' | ' + esc(main.label) : ''}</title>
 <meta name="robots" content="noindex,nofollow"><meta name="description" content="${esc(String(g.intro || g.headline || name).slice(0, 158))}">
@@ -176,45 +280,7 @@ body{margin:0;font:400 17px/1.6 var(--fb);color:var(--ink);background:var(--pape
 h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.04;margin:0;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word;min-width:0}p{text-wrap:pretty}a{color:inherit}
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
 .ic{width:20px;height:20px;flex:none}
-.notice{background:var(--ink);color:var(--on-dark-2);font:400 14px/1.4 var(--fb);padding:8px 0}.notice b{color:var(--on-dark);font-weight:600}
-.nbar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.nbar p{margin:0}.nshort{display:none}
-.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line-dark);border-radius:var(--r-btn)}
-.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--on-dark-2);font:600 14px/1 var(--fb);cursor:pointer;transition:background-color .2s,color .2s}
-.tabs button:hover{color:var(--on-dark)}.tabs button[aria-selected=true]{background:var(--on-dark);color:var(--ink)}.tabs button:active{transform:scale(.97)}
-.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 8px;border-radius:11px;background:var(--accent);color:var(--on-accent);font-size:12px}
-#site:focus,#review:focus{outline:none}
-.hl{outline:3px solid var(--accent);outline-offset:6px;animation:hl 1.2s var(--ease) 2}
-@keyframes hl{50%{outline-offset:14px;outline-color:transparent}}
-.rvw{padding:clamp(48px,8vw,96px) 0 112px}
-.rv-head h1{font-size:clamp(36px,5.6vw,72px);max-width:20ch}
-.rvw>h2,.price h2{font-variant-numeric:tabular-nums;font-size:clamp(28px,3.4vw,40px);margin:64px 0 24px}
-.scores{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
-.score{display:grid;gap:4px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);min-width:240px}.score b{font:700 44px/1 var(--fh);color:var(--accent)}.score span{color:var(--ink-2);font-size:15px}
-.issues{display:grid;gap:12px}
-.rgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start;margin-top:64px}.rgrid h2{margin-top:0}
-.cmpw{position:sticky;top:24px}
-.cmp{position:relative;aspect-ratio:390/844;border-radius:28px;overflow:clip;border:1px solid var(--line);background:var(--paper-2);box-shadow:0 24px 48px var(--shadow);touch-action:pan-y;user-select:none}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.cmp .ca{clip-path:inset(0 0 0 var(--split))}
-.hdl{position:absolute;top:0;bottom:0;left:var(--split);width:3px;margin-left:-1.5px;background:var(--on-dark);box-shadow:0 0 0 1px var(--shadow);pointer-events:none}
-.hdl::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--on-dark);border:3px solid var(--accent);box-shadow:0 4px 12px var(--shadow)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.cmp:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
-.tag{position:absolute;bottom:16px;padding:4px 12px;border-radius:var(--r-btn);background:var(--scrim);color:var(--on-dark);font:600 13px/1.4 var(--fb);pointer-events:none}.tl{left:16px}.tr{right:16px}
-.cnote{text-align:center;font-size:14px;color:var(--ink-2);margin:12px 0 0}
-.issue{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:clip}
-.iss{display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;border:0;background:transparent;color:var(--ink);font:600 18px/1.3 var(--fb);text-align:left;cursor:pointer;min-height:64px}
-.iss:hover strong{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}.iss:active{background:var(--paper-2)}
-.iss .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 15px/1 var(--fb)}
-.iss strong{flex:1;font-weight:600}.chev{transition:transform .2s var(--ease)}.iss[aria-expanded=true] .chev{transform:rotate(180deg)}
-.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;padding:4px 24px 24px 72px}
-.pane h3{font:600 15px/1.3 var(--fb);color:var(--ink-2);margin:0 0 8px}.pane p{margin:0 0 12px}
-.pane code{display:block;font:400 13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--paper-2);border-radius:calc(var(--r) / 2 + 2px);padding:8px 12px;overflow-wrap:anywhere;color:var(--ink-2)}
-.pane.fix{border-left:3px solid var(--accent);padding-left:20px}
-.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
-.price table{width:100%;max-width:640px;border-collapse:collapse;font-size:17px}.price td{padding:16px 0;border-bottom:1px solid var(--line)}.price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
-.price .tot td{font-weight:700;border-bottom:2px solid var(--ink)}
-.rfoot{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+${CHROME_CSS}
 header{position:sticky;top:0;z-index:20;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
 .brand{font:700 20px/1.1 var(--fh);text-decoration:none}
@@ -274,7 +340,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:
 @media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr);gap:40px}.cmpw{position:static;max-width:320px;margin-inline:auto;width:100%}.nlong{display:none}.nshort{display:inline}header .btn{min-height:44px;padding:0 16px;font-size:15px}.dock .btn{font-size:15px;gap:8px}.panes{padding:4px 20px 20px}.iss{padding:16px 20px}.tabs{width:100%}.tabs button{flex:1;justify-content:center}nav a.ln{display:none}.find,.ask,footer .wrap{grid-template-columns:minmax(0,1fr)}.dock{display:flex}.hero{min-height:min(560px,calc(100svh - 260px))}.hero .wrap{padding:56px 0 40px}.ways a,.ways div{flex-wrap:wrap;row-gap:0}.ways small{margin-left:36px;width:100%;text-align:left}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style></head><body>
-<div class="notice"><div class="wrap nbar"><p><b>Concept preview by MiraiStack</b><span class="nlong"> for ${esc(name)}. Not the official website${domain ? ': the live site is ' + esc(domain) : ''}.</span><span class="nshort">, not the official ${domain ? esc(domain) + ' ' : ''}site.</span></p>${review ? `<div class="tabs" role="tablist" aria-label="Preview sections"><button type="button" role="tab" data-tab="site" aria-selected="true">New website</button><button type="button" role="tab" data-tab="review" aria-selected="false">Website review<span class="cnt">${issues.length}</span></button></div>` : ''}</div></div>
+${embed ? '' : noticeBar(name, domain, review, issues.length)}
 <div id="site" tabindex="-1">
 <header><div class="wrap"><a class="brand" href="#top">${esc(name)}</a><nav aria-label="Main">${services.length ? '<a class="ln" href="#services">Services</a>' : ''}${steps.length ? '<a class="ln" href="#how">How it works</a>' : ''}<a class="ln" href="#find">Find us</a>${main ? link(main, 'btn pri') : ''}</nav></div></header>
 <main id="top">
@@ -304,21 +370,21 @@ ${review}
 <script>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const site=document.getElementById('site'),rvw=document.getElementById('review'),tabs=document.querySelectorAll('[data-tab]');
-const show=(tab,focus)=>{if(!rvw)return;const r=tab==='review';site.hidden=r;rvw.hidden=!r;tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));if(focus)(r?rvw:site).focus({preventScroll:true})};
-tabs.forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',b.dataset.tab==='review'?'#review':location.pathname);show(b.dataset.tab,true);scrollTo(0,0)}));
-const top=()=>requestAnimationFrame(()=>scrollTo(0,0));show(location.hash==='#review'?'review':'site',false);if(location.hash==='#review'){top();addEventListener('load',top)}addEventListener('hashchange',()=>{if(location.hash==='#review'){show('review',false);top()}});
-document.querySelectorAll('.cmp').forEach(c=>{const i=c.querySelector('input');i.addEventListener('input',()=>c.style.setProperty('--split',i.value+'%'))});
-document.querySelectorAll('.iss').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));document.getElementById(b.getAttribute('aria-controls')).hidden=!o}));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);show('site',false);document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
- const all=[...document.querySelectorAll('[data-fix~="'+b.dataset.goto+'"]')].filter(x=>x.getClientRects().length),el=all.find(x=>x.tagName==='SECTION')||all.find(x=>!x.closest('header'))||all[0]||document.querySelector('.hero');
- el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2600)}));
+${CHROME_JS}
 const v=document.getElementById('bgv'),t=document.getElementById('vt');if(v&&t){const set=p=>{p?v.pause():v.play().catch(()=>{});t.textContent=p?'Play':'Pause';t.setAttribute('aria-label',(p?'Play':'Pause')+' background video')};if(matchMedia('(prefers-reduced-motion: reduce)').matches)set(true);t.addEventListener('click',()=>set(!v.paused))}})();
 </script>
 </body></html>`;
 }
 
 export default async function handler(req, res) {
+  // The generator's template list is served here too (the Hobby plan allows 12 functions).
+  if (req.query.templates === '1') {
+    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+    return res.status(200).json({
+      templates: Object.entries(TEMPLATES).map(([tid, t]) => ({ id: tid, name: t.name, mood: t.mood, fits: t.fits, accent: t.accent, dark: !!t.dark, thumb: '/tpl/' + tid + '.jpg' })),
+      suggest: SUGGEST,
+    });
+  }
   const id = String(req.query.id || '');
   try {
     const { state } = await readState();
@@ -328,8 +394,74 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
     const prop = Object.values(state.proposals || {}).filter(p => p && p.lead === id).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))[0];
-    res.status(200).send(page(l, prop));
+    res.status(200).send(page(l, prop, id, { embed: req.query.embed === '1' }));
   } catch (e) {
     res.status(500).send('Could not load this page');
   }
+}
+
+// Accept, feedback and callback, under the quote on the review tab. Talks to /api/respond.
+function quoteActions(l, id, priced, esc) {
+  if (!id) return '';
+  const done = l.stage === 'Quote accepted' || ['Deposit paid (won)', 'Building', 'Live'].includes(l.stage);
+  const when = l.accepted?.at ? new Date(l.accepted.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const hp = '<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  return `<section class="qa" id="respond" data-lead="${esc(id)}" aria-labelledby="qa-h">
+<h2 id="qa-h">${done ? 'Quote accepted' : 'Happy with this?'}</h2>
+<p class="lede">${done ? (when ? 'Accepted on ' + esc(when) + '. ' : '') + 'We will be in touch about the deposit and start date. You can still book a call or send us a note.' : (priced ? 'Accept the quote, book a call with us, or tell us what you would change.' : 'Book a call with us, or tell us what you would change.')}</p>
+<div class="qa-b" role="group" aria-label="Your answer">${priced && !done ? '<button type="button" class="qb pri" data-qa="accept" aria-expanded="false" aria-controls="qa-accept">Accept the quote</button>' : ''}<button type="button" class="qb" data-qa="callback" aria-expanded="false" aria-controls="qa-callback">Book a callback</button><button type="button" class="qb" data-qa="feedback" aria-expanded="false" aria-controls="qa-feedback">Send feedback</button></div>
+${priced && !done ? `<form class="qf" id="qa-accept" hidden><p class="note qx" hidden></p><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label class="chk"><input type="checkbox" name="agree" required><span>I accept the quote above. A 50% deposit starts the work and the balance is due before the site goes live.</span></label>${hp}<div><button class="qb pri" type="submit">Accept the quote</button></div></form>` : ''}
+<form class="qf" id="qa-callback" hidden><p class="note">A 30-minute call with <span class="qwho">us</span>. Times are South African time.</p><div class="g2"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label></div>
+<fieldset><legend>Pick a day</legend><div class="qd"></div></fieldset><fieldset><legend>Pick a time</legend><div class="qt"></div></fieldset>
+<label>Anything we should know? (optional)<textarea name="note" maxlength="500"></textarea></label>${hp}<div><button class="qb pri" type="submit">Book this call</button></div></form>
+<form class="qf" id="qa-feedback" hidden><div class="g2"><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Phone or email (optional)<input name="contact" autocomplete="email" maxlength="120"></label></div><label>What would you change?<textarea name="message" required maxlength="2000"></textarea></label>${hp}<div><button class="qb pri" type="submit">Send feedback</button></div></form>
+<p class="qa-msg" role="status" aria-live="polite"></p>
+<style>
+.qa{margin-top:72px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:16px;background:var(--card);max-width:860px}
+.qa h2{margin:0 0 10px!important}
+.qa-b{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.qb{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.qb:hover{transform:translateY(-1px)}.qb:active{transform:scale(.98)}
+.qb.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.qb[aria-expanded=true]{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 28%,transparent)}
+.qb:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.qb:disabled{opacity:.6;cursor:wait}
+.qf{display:grid;gap:16px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.qf label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.qf input:not([type=radio]):not([type=checkbox]),.qf textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
+.qf input:focus-visible,.qf textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.qf textarea{min-height:110px;resize:vertical}
+.qf .chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}.qf .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.qf .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.qf fieldset{border:0;padding:0;margin:0;min-width:0}.qf legend{font-weight:500;font-size:15px;margin-bottom:10px;padding:0}
+.qd,.qt{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex!important}.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:14px;background:var(--paper);font-variant-numeric:tabular-nums}
+.chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.qa .note{margin:0;color:var(--ink-2);font-size:15px}
+.qa-msg{margin:18px 0 0;font-weight:500;min-height:1lh}.qa-msg+.qb{margin-top:12px}
+</style>
+<script>(()=>{const q=document.getElementById('respond');if(!q)return;const lead=q.dataset.lead,msg=q.querySelector('.qa-msg');let S=[],loaded=false;
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const show=k=>{q.querySelectorAll('.qf').forEach(f=>f.hidden=f.id!=='qa-'+k);q.querySelectorAll('[data-qa]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.qa===k)));msg.textContent='';const f=document.getElementById('qa-'+k);if(f){f.hidden=false;const i=f.querySelector('input:not(.hp),textarea');if(i)i.focus()}if(k==='callback'&&!loaded)load()};
+q.querySelectorAll('[data-qa]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.qa)));
+const times=i=>{q.querySelector('.qt').innerHTML=(S[i]&&S[i].times||[]).map(x=>'<label class="chip"><input type="radio" name="time" value="'+S[i].date+'T'+x+'"><span>'+x+'</span></label>').join('')||'<span class="note">No free times that day.</span>'};
+async function load(){const d=q.querySelector('.qd');d.textContent='Finding free times…';
+ try{const r=await fetch('/api/respond?lead='+encodeURIComponent(lead));const j=await r.json().catch(()=>({error:'Could not load the free times. Please call us or send a note instead.'}));if(!r.ok)throw new Error(j.error||'Could not load times');loaded=true;S=j.slots||[];q.querySelector('.qwho').textContent=j.host||'us';
+  d.innerHTML=S.map((x,i)=>'<label class="chip"><input type="radio" name="day" value="'+i+'"'+(i?'':' checked')+'><span>'+fmt(x.date)+'</span></label>').join('')||'No free times in the next two weeks. Send us a note instead.';times(0)}
+ catch(e){d.textContent=e.message}}
+q.querySelector('.qd').addEventListener('change',e=>{if(e.target.name==='day')times(+e.target.value)});
+q.querySelectorAll('.qf').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const k=f.id.slice(3),fd=new FormData(f),b=f.querySelector('[type=submit]');
+ const body={lead,action:k,name:fd.get('name'),website:fd.get('website')||''};
+ if(k==='accept'){body.agree=!!fd.get('agree');body.extras=[...document.querySelectorAll('.xo input:checked')].map(i=>+i.value)}
+ if(k==='feedback'){body.contact=fd.get('contact');body.message=fd.get('message')}
+ if(k==='callback'){body.phone=fd.get('phone');body.slot=fd.get('time');body.note=fd.get('note');if(!body.slot){msg.textContent='Pick a time for the call.';return}}
+ b.disabled=true;msg.textContent='Sending…';
+ try{const r=await fetch('/api/respond',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({error:'Could not send. Please call us instead.'}));if(!r.ok)throw new Error(j.error||'Could not send. Please call us instead.');
+  f.hidden=true;q.querySelectorAll('[data-qa]').forEach(x=>x.setAttribute('aria-expanded','false'));msg.textContent=j.message;
+  if(j.ics){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j.ics],{type:'text/calendar'}));a.download='call-with-miraistack.ics';a.className='qb';a.textContent='Add it to your calendar';msg.after(a)}
+  if(k==='accept'){document.querySelectorAll('.xo input').forEach(i=>i.disabled=true);const x=q.querySelector('[data-qa=accept]');if(x)x.remove();q.querySelector('#qa-h').textContent='Quote accepted'}
+  if(k==='callback'){loaded=false;f.reset()}b.disabled=false}
+ catch(x){msg.textContent=x.message;b.disabled=false;if(k==='callback')load()}}))})();</script>
+</section>`;
 }

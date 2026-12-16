@@ -21,7 +21,7 @@ const notFound = () =>
     { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } }
   );
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const orgId = deskOrgId();
   if (!orgId || !DESK_ID.test(id)) return notFound();
@@ -29,7 +29,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   try {
     const lead = await readDeskLead(orgId, id);
     if (!lead || !lead.gen) return notFound();
-    return new NextResponse(page(lead, await readLatestProposal(orgId, id)) as string, {
+    return new NextResponse(page(lead, await readLatestProposal(orgId, id), id, {
+      // ?embed=1 is the live phone preview inside the review tab's before/after slider.
+      embed: new URL(req.url).searchParams.get("embed") === "1",
+    }) as string, {
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",

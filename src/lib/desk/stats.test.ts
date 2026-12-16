@@ -117,6 +117,7 @@ describe("prospectFigures", () => {
         { label: "Replied", count: 1 },
         { label: "Call booked", count: 0 },
         { label: "Scope confirmed", count: 0 },
+        { label: "Quote accepted", count: 0 },
         { label: "Won", count: 1 },
       ],
       due: [

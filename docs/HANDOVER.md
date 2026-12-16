@@ -59,6 +59,8 @@ Vercel under Project Settings, Environment Variables.
 | `NEXT_PUBLIC_SALES_EMAIL` | Optional | Upgrade requests go to `accounts@miraistack.co.za` |
 | `NEXT_PUBLIC_SALES_DESK_ORG_ID` | The id of the MiraiStack workspace (Firebase console, Firestore, `organizations`) | The sales desk at `/desk` and the concept sites at `/s/<id>` are switched off |
 | `PIXABAY_API_KEY` | pixabay.com, API docs page, while signed in | The sales desk cannot search for photos and videos for concept sites |
+| `OPENROUTER_API_KEY` | openrouter.ai, Keys | The website generator cannot write copy or make images with AI; everything else works |
+| `PAGESPEED_API_KEY` | Google Cloud console, enable the PageSpeed Insights API, Credentials (free, 25,000 checks a day) | "Check their SEO and speed" still reads the site, but Google's speed score often fails because the shared allowance runs out |
 
 Generate a random secret with:
 

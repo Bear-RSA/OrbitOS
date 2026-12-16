@@ -172,7 +172,8 @@ function ProspectsCard({ prospects }: { prospects: DeskDashboardStats["prospects
         action={
           <div className="flex items-center gap-2">
             <StatusChip label={due ? `${due} follow-up${due === 1 ? "" : "s"} due` : "Follow-ups clear"} tone={due ? "critical" : "positive"} />
-            <OpenLink section="pipeline" label="Open the pipeline" />
+            {/* With follow-ups waiting, go straight to the desk's Today queue to work them. */}
+            <OpenLink section={due ? "today" : "pipeline"} label={due ? "Work today's follow-ups" : "Open the pipeline"} />
           </div>
         }
       />
