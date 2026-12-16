@@ -67,3 +67,21 @@ export async function phoneScreenshot(url: string, css?: string): Promise<Buffer
     await browser.close();
   }
 }
+
+/**
+ * An A4 PDF of a page we wrote ourselves (an invoice). Scripts are off and
+ * every request is refused, so nothing in the page can reach anywhere.
+ */
+export async function htmlToPdf(html: string): Promise<Buffer> {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.setJavaScriptEnabled(false);
+    await page.setRequestInterception(true);
+    page.on("request", (r) => void r.abort());
+    await page.setContent(html, { waitUntil: "load", timeout: 15_000 });
+    return Buffer.from(await page.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true }));
+  } finally {
+    await browser.close();
+  }
+}

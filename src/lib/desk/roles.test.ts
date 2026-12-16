@@ -27,6 +27,7 @@ const state = {
   },
   payouts: { a: { rep: "Thandi" }, b: { rep: "Sipho" } },
   money: { m: { amount: 1 } },
+  invoices: { i: { number: "INV-0001", amount: 100 } },
   goals: { g: { target: 1 } },
   settings: { pricing: { basic: 1 }, finance: { balance: 5 } },
   events: { e: {} },
@@ -50,6 +51,7 @@ describe("viewFor", () => {
     const view = viewFor(state, thandi);
     expect(view.money).toBeUndefined();
     expect(view.goals).toBeUndefined();
+    expect(view.invoices).toBeUndefined();
     expect(view.settings).toEqual({ pricing: { basic: 1 } });
     expect(Object.keys(view.payouts)).toEqual(["a"]);
   });
@@ -89,6 +91,7 @@ describe("checkOps", () => {
     ["attach a proposal to someone else's lead", { col: "proposals", id: "new", set: { lead: "theirs" } }],
     ["pay out commission", { col: "payouts", id: "p", set: { rep: "Thandi" } }],
     ["change money", { col: "money", id: "m", set: { amount: 2 } }],
+    ["make an invoice", { col: "invoices", id: "i2", set: { number: "INV-0002" } }],
     ["change settings", { col: "settings", id: "pricing", set: {} }],
   ])("does not let an employee %s", (_, op) => {
     expect(run(op)).toThrow(expect.objectContaining({ status: 403 }));

@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------------ */
+/*  Invoices                                                           */
+/*                                                                     */
+/*  One template for both the desk's preview and the PDF that goes to  */
+/*  the client, so what the team checks is what the client receives.  */
+/*                                                                     */
+/*  The desk sends data, never markup: every value is cleaned here and */
+/*  escaped on the way into the page. The page loads nothing (a CSP of */
+/*  default-src 'none'), so the browser that prints it reaches nothing.*/
+/*                                                                     */
+/*  VAT is added only when the company's VAT number is filled in, and  */
+/*  only then is the document titled a tax invoice: a business that is */
+/*  not registered for VAT may not issue one.                          */
+/* ------------------------------------------------------------------ */
+
+export const VAT_RATE = 0.15;
+
+export type InvoiceKind = "full" | "deposit" | "balance";
+
+export type InvoiceLine = {
+  name: string;
+  detail: string;
+  qty: number;
+  price: number;
+  /** Billed every month (hosting, retainers). Shown as such; counted once on this invoice. */
+  monthly: boolean;
+};
+
+export type Invoice = {
+  number: string;
+  kind: InvoiceKind;
+  /** The share of the total a deposit invoice asks for, and a balance invoice deducts. */
+  pct: number;
+  issued: string;
+  due: string;
+  client: { name: string; contact: string; email: string; phone: string; address: string; vat: string };
+  lines: InvoiceLine[];
+  notes: string;
+};
+
+export type InvoiceCompany = {
+  name: string;
+  address: string;
+  reg: string;
+  vat: string;
+  email: string;
+  phone: string;
+  web: string;
+  bank: string;
+  holder: string;
+  account: string;
+  branch: string;
+  accType: string;
+};
+
+const str = (v: unknown, max = 200) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
+const num = (v: unknown, min: number, max: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
+};
+const date = (v: unknown) => (/^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : "");
+
+export function cleanInvoice(raw: unknown): Invoice {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const c = (r.client && typeof r.client === "object" ? r.client : {}) as Record<string, unknown>;
+  const kind: InvoiceKind = r.kind === "deposit" || r.kind === "balance" ? r.kind : "full";
+  const lines = (Array.isArray(r.lines) ? r.lines : []).slice(0, 40).map((x) => {
+    const l = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+    return {
+      name: str(l.name, 120),
+      detail: str(l.detail, 300),
+      qty: Math.round(num(l.qty, 0, 9999) * 100) / 100,
+      price: Math.round(num(l.price, -10_000_000, 10_000_000) * 100) / 100,
+      monthly: l.monthly === true,
+    };
+  }).filter((l) => l.name && l.qty > 0);
+  return {
+    number: str(r.number, 40),
+    kind,
+    pct: kind === "full" ? 100 : Math.round(num(r.pct ?? 50, 1, 99)),
+    issued: date(r.issued),
+    due: date(r.due),
+    client: {
+      name: str(c.name, 160),
+      contact: str(c.contact, 120),
+      email: str(c.email, 200),
+      phone: str(c.phone, 60),
+      address: str(c.address, 400),
+      vat: str(c.vat, 40),
+    },
+    lines,
+    notes: str(r.notes, 1500),
+  };
+}
+
+export function cleanCompany(raw: unknown): InvoiceCompany {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  return {
+    name: str(r.name, 160) || "MiraiStack",
+    address: str(r.address, 400),
+    reg: str(r.reg, 60),
+    vat: str(r.vat, 40),
+    email: str(r.email, 200),
+    phone: str(r.phone, 60),
+    web: str(r.web, 120),
+    bank: str(r.bank, 80),
+    holder: str(r.holder, 120),
+    account: str(r.account, 40),
+    branch: str(r.branch, 20),
+    accType: str(r.accType, 40),
+  };
+}
+
+/** What stops an invoice going to a client: nothing to bill, nobody to bill, or nowhere to pay. */
+export function invoiceProblems(inv: Invoice, co: InvoiceCompany): string[] {
+  const p: string[] = [];
+  if (!inv.client.name) p.push("Add the client's name");
+  if (!inv.lines.length) p.push("Tick at least one item to invoice");
+  if (!inv.number) p.push("The invoice needs a number");
+  if (!co.bank || !co.account || !co.branch) p.push("Add your banking details under Invoice settings");
+  return p;
+}
+
+export function invoiceTotals(inv: Invoice, co: InvoiceCompany) {
+  const sub = inv.lines.reduce((s, l) => s + l.qty * l.price, 0);
+  const vat = co.vat ? sub * VAT_RATE : 0;
+  const total = sub + vat;
+  const share = total * (inv.pct / 100);
+  const due = inv.kind === "deposit" ? share : inv.kind === "balance" ? total - share : total;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  return { sub: r2(sub), vat: r2(vat), total: r2(total), share: r2(share), due: r2(due), monthly: inv.lines.some((l) => l.monthly) };
+}
+
+const esc = (s: unknown) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const br = (s: string) => esc(s).replace(/\n/g, "<br>");
+export const rand = (n: number) =>
+  (n < 0 ? "-R" : "R") + Math.abs(n).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, " ");
+const longDate = (d: string) => {
+  if (!d) return "";
+  const [y, m, day] = d.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+};
+
+/** The invoice as a self-contained A4 page. */
+export function invoiceHtml(inv: Invoice, co: InvoiceCompany): string {
+  const t = invoiceTotals(inv, co);
+  const title = co.vat ? "Tax invoice" : "Invoice";
+  const kindLine =
+    inv.kind === "deposit" ? `Deposit invoice: ${inv.pct}% of the total below`
+    : inv.kind === "balance" ? `Balance invoice: the total below, less the ${inv.pct}% deposit`
+    : "";
+  const fromLines = [co.address && br(co.address), co.reg && `Reg. no. ${esc(co.reg)}`, co.vat && `VAT no. ${esc(co.vat)}`, co.email && esc(co.email), co.phone && esc(co.phone), co.web && esc(co.web)].filter(Boolean);
+  const toLines = [inv.client.contact && `Attention: ${esc(inv.client.contact)}`, inv.client.address && br(inv.client.address), inv.client.vat && `VAT no. ${esc(inv.client.vat)}`, inv.client.email && esc(inv.client.email), inv.client.phone && esc(inv.client.phone)].filter(Boolean);
+  const bank = [["Bank", co.bank], ["Account holder", co.holder || co.name], ["Account number", co.account], ["Branch code", co.branch], ["Account type", co.accType], ["Reference", inv.number]].filter(([, v]) => v);
+  const rows = inv.lines.map((l) => `<tr><td><b>${esc(l.name)}</b>${l.detail ? `<span>${esc(l.detail)}</span>` : ""}${l.monthly ? `<span>Billed monthly</span>` : ""}</td><td class="n">${esc(String(l.qty))}</td><td class="n">${rand(l.price)}</td><td class="n">${rand(l.qty * l.price)}</td></tr>`).join("");
+  const sums = [
+    ["Subtotal", rand(t.sub)],
+    ...(co.vat ? [[`VAT at ${VAT_RATE * 100}%`, rand(t.vat)]] : []),
+    ["Total", rand(t.total)],
+    ...(inv.kind === "deposit" ? [[`Deposit, ${inv.pct}%`, rand(t.share)]] : []),
+    ...(inv.kind === "balance" ? [[`Less deposit, ${inv.pct}%`, rand(-t.share)]] : []),
+  ];
+  return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>${esc(title)} ${esc(inv.number)}</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font:13px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#16181d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;min-height:297mm;padding:18mm 18mm 16mm;display:flex;flex-direction:column;gap:9mm}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm}
+.co b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.co p,.to p{margin:4px 0 0;color:#585d68;font-size:12px}
+.doc{text-align:right}
+.doc h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em}
+.doc dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;margin:10px 0 0;font-size:12px}
+.doc dt{color:#6b7079}.doc dd{margin:0;font-weight:500;text-align:right}
+.kind{margin:0;padding:9px 12px;border-radius:8px;background:#f2f0ea;font-size:12px;color:#3c4048}
+.to small{font-size:11px;color:#6b7079}
+.to b{display:block;font-size:15px;font-weight:600;margin-top:2px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:500;color:#6b7079;text-align:left;padding:0 0 8px;border-bottom:1px solid #16181d}
+td{padding:11px 0;border-bottom:1px solid #e4e1d9;vertical-align:top}
+td span{display:block;font-size:11.5px;color:#6b7079;margin-top:2px}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
+th.n{padding-left:12px}
+.sum{margin-left:auto;width:78mm;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .due{margin-top:6px;padding:12px 14px;border-radius:10px;background:#16181d;color:#fff;font-size:15px;font-weight:600}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto}
+.pay h2{margin:0 0 6px;font-size:13px;font-weight:600}
+.pay dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
+.pay dt{color:#6b7079}.pay dd{margin:0}
+.pay p{margin:0;font-size:12px;color:#3c4048}
+footer{font-size:11px;color:#8b9099;border-top:1px solid #e4e1d9;padding-top:4mm}
+</style></head><body><div class="pg">
+<header><div class="co"><b>${esc(co.name)}</b>${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
+<div class="doc"><h1>${esc(title)}</h1><dl><dt>Number</dt><dd>${esc(inv.number)}</dd><dt>Date</dt><dd>${esc(longDate(inv.issued))}</dd>${inv.due ? `<dt>Due</dt><dd>${esc(longDate(inv.due))}</dd>` : ""}</dl></div></header>
+<div class="to"><small>Bill to</small><b>${esc(inv.client.name)}</b>${toLines.length ? `<p>${toLines.join("<br>")}</p>` : ""}</div>
+${kindLine ? `<p class="kind">${esc(kindLine)}</p>` : ""}
+<table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+<div class="sum">${sums.map(([a, b]) => `<div><span>${esc(a)}</span><span>${b}</span></div>`).join("")}<div class="due"><span>Amount due</span><span>${rand(t.due)}</span></div></div>
+<div class="pay"><div><h2>How to pay</h2>${bank.length ? `<dl>${bank.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : `<p>Banking details to follow.</p>`}</div>
+<div>${inv.notes ? `<h2>Notes</h2><p>${br(inv.notes)}</p>` : ""}</div></div>
+<footer>Please use the invoice number as your payment reference. Thank you for your business.</footer>
+</div></body></html>`;
+}
