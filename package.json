@@ -66,5 +66,10 @@
     "eslint-config-next": "15.5.18",
     "typescript": "^5",
     "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "^5.10.0"
+    }
   }
 }
