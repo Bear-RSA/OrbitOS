@@ -52,6 +52,8 @@ import { DEFAULT_OFFICE, officeSettingsOf, THEMES, type OfficeSettings } from "@
 import { officeCounts, planWorld, type MeetingRoom, type WorldCall, type WorldDepartment, type WorldPerson } from "@/lib/office/world-plan";
 import { subscribeToActiveCalls } from "@/lib/queries/calls";
 import { subscribeToMembersByOrg } from "@/lib/queries/members";
+import { saveOfficeSpot, subscribeToOfficeSpots } from "@/lib/queries/office-spots";
+import { EMOTES, type OfficeSpot } from "@/lib/office/spots";
 import { cn } from "@/lib/utils/classnames";
 import type { Member } from "@/types/member";
 import { resolvePreferences } from "@/types/preferences";
@@ -115,6 +117,7 @@ export default function OfficePage() {
   const [avatarError, setAvatarError] = useState<string | null>(null);
 
   const sceneRef = useRef<OfficeScene | null>(null);
+  const [spots, setSpots] = useState<Map<string, OfficeSpot>>(() => new Map());
   const [fullScreen, setFullScreen] = useState(false);
   useEffect(() => {
     const sync = () => setFullScreen(Boolean(document.fullscreenElement));
@@ -402,6 +405,20 @@ export default function OfficePage() {
     if (new URLSearchParams(window.location.search).get("panel") === "hr") openPanel("hr");
   }, [openPanel]);
 
+  // Where everyone has walked to, live; and where you have, shared as you go.
+  useEffect(() => {
+    if (!user?.orgId || !allowed) return;
+    return subscribeToOfficeSpots(user.orgId, setSpots);
+  }, [user?.orgId, allowed]);
+  const orgForSpots = user?.orgId ?? null;
+  const uidForSpots = user?.id ?? null;
+  const shareSpot = useCallback(
+    (spot: Omit<OfficeSpot, "at">) => {
+      if (orgForSpots && uidForSpots) void saveOfficeSpot(orgForSpots, uidForSpots, spot);
+    },
+    [orgForSpots, uidForSpots]
+  );
+
   const sceneCallbacks = useMemo(
     () => ({
       onSelectPerson: selectPerson,
@@ -410,8 +427,9 @@ export default function OfficePage() {
       onNotice: showNotice,
       // The HR desk's computer is HR itself; every other computer is someone's desktop.
       onComputer: (c: Computer) => (c.kind === "hr" ? openPanel("hr") : setComputer(c)),
+      onMove: shareSpot,
     }),
-    [selectPerson, openPanel, showNotice]
+    [selectPerson, openPanel, showNotice, shareSpot]
   );
 
   if (authLoading || (user?.orgId && allowed && members === null)) {
@@ -498,6 +516,7 @@ export default function OfficePage() {
         look={sceneLook}
         viewerId={user.id}
         viewerLook={avatarDraft}
+        spots={spots}
         sceneRef={sceneRef}
         callbacks={sceneCallbacks}
       />
@@ -508,7 +527,7 @@ export default function OfficePage() {
       </div>
 
       {/* Where you are, and who else is. */}
-      <header className="pointer-events-none absolute left-5 top-24 z-20 sm:left-8">
+      <header data-office-chrome="top" className="pointer-events-none absolute left-5 top-24 z-20 sm:left-8">
         <div className="pointer-events-auto flex items-center gap-3">
           <h1 className="text-3xl font-light tracking-tight text-white drop-shadow">{orgName ? `${orgName} office` : "Office"}</h1>
           {isOwner && !draft && (
@@ -533,6 +552,20 @@ export default function OfficePage() {
           {counts.inCall > 0 && ` · ${counts.inCall} in a call`}
           {counts.away > 0 && ` · ${counts.away} away`}
         </p>
+        <div className="pointer-events-auto mt-2 flex items-center gap-1" role="group" aria-label="Emotes">
+          {EMOTES.map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              onClick={() => sceneRef.current?.emote(e.id)}
+              title={e.label}
+              aria-label={e.label}
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-[16px] ring-1 ring-white/15 transition-transform hover:scale-110 hover:bg-white/20"
+            >
+              {e.glyph}
+            </button>
+          ))}
+        </div>
       </header>
 
       {/* The panel on the right: customising, someone picked, or a tool. */}
@@ -727,6 +760,7 @@ export default function OfficePage() {
 
       {/* The dock. */}
       <nav
+        data-office-chrome="bottom"
         aria-label="Office tools"
         className="absolute bottom-5 left-1/2 z-20 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 gap-0.5 overflow-x-auto rounded-2xl bg-surface-card/95 p-1.5 text-ink shadow-raised ring-1 ring-line/[0.08] backdrop-blur"
       >

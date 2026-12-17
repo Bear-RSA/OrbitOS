@@ -848,6 +848,29 @@ service cloud.firestore {
         && !editedKeys().hasAny([
              'subscription', 'ownerId', 'vaultUsage', 'transcriptUsage', 'chatImageUsage'
            ]);
+
+      /* ---- The virtual office: where everyone is standing ---- */
+
+      /* One small document per person, written by their own office as they
+         walk, read by everyone else's to walk their figure there. Mirrors
+         `spotOf` in `lib/office/spots`. Your own only, stamped with the
+         server's clock, inside the office, and only the emotes there are. */
+      match /officeSpots/{spotUid} {
+        allow read: if isMember(orgId);
+        allow create, update: if isMember(orgId)
+          && spotUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['x', 'z', 'a', 'seat', 'emote', 'emoteN', 'at'])
+          && request.resource.data.x is number && request.resource.data.x >= -80 && request.resource.data.x <= 80
+          && request.resource.data.z is number && request.resource.data.z >= -80 && request.resource.data.z <= 80
+          && request.resource.data.a is number && request.resource.data.a >= -4 && request.resource.data.a <= 4
+          && (request.resource.data.seat == null
+              || (request.resource.data.seat is string && request.resource.data.seat.size() <= 40))
+          && (request.resource.data.emote == null
+              || request.resource.data.emote in ['wave', 'clap', 'cheer', 'bow', 'indlamu'])
+          && request.resource.data.emoteN is int && request.resource.data.emoteN >= 0
+          && request.resource.data.at == request.time;
+        allow delete: if false;
+      }
     }
 
     match /{document=**} {

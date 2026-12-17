@@ -2,6 +2,8 @@
 
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   onAuthStateChanged,
@@ -102,6 +104,25 @@ export async function signIn(email: string, password: string) {
   const credential = await signInWithEmailAndPassword(auth, email, password);
   await syncSession(credential.user);
   return credential;
+}
+
+/**
+ * Checks the signed-in person's own password, as a lock screen does: the
+ * office computers ask for it before they unlock. Nothing changes on a match;
+ * Firebase still counts wrong tries and slows a guesser down.
+ */
+export async function confirmPassword(password: string): Promise<"ok" | "wrong" | "throttled" | "unavailable"> {
+  const user = auth.currentUser;
+  if (!user?.email) return "unavailable";
+  try {
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    return "ok";
+  } catch (err) {
+    const code = (err as { code?: string }).code ?? "";
+    if (code === "auth/too-many-requests") return "throttled";
+    if (code === "auth/wrong-password" || code === "auth/invalid-credential" || code === "auth/invalid-login-credentials" || code === "auth/missing-password") return "wrong";
+    return "unavailable";
+  }
 }
 
 export async function signOut() {

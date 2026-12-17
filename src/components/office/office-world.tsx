@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
 
 import type { AvatarLook } from "@/lib/office/avatar";
+import type { OfficeSpot } from "@/lib/office/spots";
 import type { WorldPlan } from "@/lib/office/world-plan";
 
 import type { OfficeScene, SceneCallbacks, SceneLook, ScenePerson } from "./world/scene";
@@ -23,6 +24,7 @@ export function OfficeWorld({
   look,
   viewerId,
   viewerLook,
+  spots,
   sceneRef,
   callbacks,
 }: {
@@ -32,6 +34,8 @@ export function OfficeWorld({
   viewerId: string;
   /** Your look while you edit it, shown before it is saved. */
   viewerLook: AvatarLook | null;
+  /** Where everyone has walked to, as they share it. */
+  spots: Map<string, OfficeSpot>;
   sceneRef: MutableRefObject<OfficeScene | null>;
   callbacks: SceneCallbacks;
 }) {
@@ -58,6 +62,7 @@ export function OfficeWorld({
             onSeatState: (state) => callbacksRef.current.onSeatState(state),
             onNotice: (message) => callbacksRef.current.onNotice(message),
             onComputer: (computer) => callbacksRef.current.onComputer(computer),
+            onMove: (spot) => callbacksRef.current.onMove?.(spot),
           });
           sceneRef.current = scene;
           setReady(true);
@@ -85,6 +90,10 @@ export function OfficeWorld({
   useEffect(() => {
     if (ready && viewerLook) sceneRef.current?.setViewerLook(viewerLook);
   }, [ready, viewerLook, sceneRef]);
+
+  useEffect(() => {
+    if (ready) sceneRef.current?.setSpots(spots);
+  }, [ready, spots, sceneRef]);
 
   return (
     <div className="absolute inset-0">

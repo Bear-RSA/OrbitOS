@@ -7,6 +7,7 @@ import type { Presence } from "@/lib/members/presence";
 import { presenceLabel, presenceTone } from "@/lib/members/presence";
 import type { OfficeTheme } from "@/lib/office/themes";
 import { inkOn } from "@/lib/office/themes";
+import { emoteOf, isFresh, SPOT_WRITE_MS, type EmoteId, type OfficeSpot } from "@/lib/office/spots";
 import { LOUNGE_LAYOUT, type HrOffice, type WorldPlan, type WorldSeat } from "@/lib/office/world-plan";
 
 /** What every room in a wing has: where it is, which side, front or back. */
@@ -65,6 +66,8 @@ export interface SceneCallbacks {
   onNotice: (message: string) => void;
   /** A computer was clicked. */
   onComputer: (computer: Computer) => void;
+  /** Where you are now, to share: sent as you move (at most every few hundred ms), when you stop, and when you emote. */
+  onMove?: (spot: Omit<OfficeSpot, "at">) => void;
 }
 
 export interface OfficeScene {
@@ -82,6 +85,10 @@ export interface OfficeScene {
   focusOn: (x: number, z: number, zoom?: number) => void;
   /** Free seats and who holds the rest, for the Seats panel. */
   seats: () => { seat: WorldSeat; occupiedBy: string | null }[];
+  /** Where everyone else is standing, as they share it; people without a fresh spot stay where the plan puts them. */
+  setSpots: (spots: Map<string, OfficeSpot>) => void;
+  /** Play an emote on your figure, and share it. */
+  emote: (id: EmoteId) => void;
   dispose: () => void;
 }
 
@@ -129,6 +136,17 @@ interface Actor {
   label: HTMLButtonElement;
   presence: Presence;
   disposables: T.BufferGeometry[];
+  name: string;
+  /** Someone else's walk to where they last said they were. */
+  route: T.Vector3[];
+  /** Where they are headed, and the chair to sit in on arrival. */
+  goal: { x: number; z: number; angle: number; seatId: string | null } | null;
+  moving: boolean;
+  /** 0 standing, 1 seated, eased between. */
+  pose: number;
+  emote: { id: EmoteId; start: number; until: number } | null;
+  /** The last emote number seen from their spot, so each plays once. */
+  emoteN: number;
 }
 
 interface SeatSlot {
@@ -223,9 +241,9 @@ export function createOfficeScene(
   let screenOn: T.Material = mat("#5140a1");
   let screenOff: T.Material = mat("#333147");
   let roomTags: { el: HTMLDivElement; x: number; z: number }[] = [];
-  let officeTags: { el: HTMLDivElement; x: number; z: number; index: number }[] = [];
+  let officeTags: { el: HTMLDivElement; x: number; z: number; y: number; index: number }[] = [];
   /** Tags whose text never changes, like the HR office's. */
-  let fixedTags: { el: HTMLDivElement; x: number; z: number }[] = [];
+  let fixedTags: { el: HTMLDivElement; x: number; z: number; y: number }[] = [];
 
   function block(x: number, z: number, w: number, d: number) {
     blocks.push([x, z, w / 2 + 0.28, d / 2 + 0.28]);
@@ -366,8 +384,8 @@ export function createOfficeScene(
 
     /* The brand sign, between the meeting rooms. */
     b(building, signX, 1.62, back + 0.11, 3.86, 3.28, 0.17, shade(look.accent, 0.55));
-    const sign = texture(760, 224, (c) => paintSign(c, look, null));
-    flat(building, signX, 2.12, back + 0.21, 3.74, 1.1, sign.material);
+    const sign = texture(760, 340, (c) => paintSign(c, look, null));
+    flat(building, signX, 2.15, back + 0.21, 3.74, 1.67, sign.material);
     if (look.logo) {
       const img = new Image();
       img.onload = () => {
@@ -488,7 +506,9 @@ export function createOfficeScene(
         partition(x + (side * w) / 2, z, 0.13, d, 1.1, shade(colour, 0.85));
         partition(x + (side * (w / 2 + 1.72)) / 2, front, w / 2 - 1.72, 0.13, 0.64, shade(colour, 0.95));
       }
-      roomSign(`${room.name} Meeting Room  ·  10 seats`, x, 1.27, back + 0.29, 4.3, shade(colour, 0.6));
+      // On a board of its own, so the sign reads as a sign and not as a strip across the windows.
+      b(building, x, 1.27, back + 0.2, 4.5, 0.62, 0.1, shade(colour, 0.4));
+      roomSign(`${room.name}  ·  10 seats`, x, 1.27, back + 0.26, 4.3, shade(colour, 0.6));
       table(x, z, 5.98, 1.75);
       b(building, x, 0.922, z, 3.74, 0.04, 0.23, shade(colour, 0.5));
       for (const seat of plan.seats.filter((st) => st.areaId === room.id)) chair(seat, colour);
@@ -558,7 +578,8 @@ export function createOfficeScene(
       tag.style.background = shade(colour, 0.55);
       tag.style.color = "#fff";
       labelLayer.append(tag);
-      return { el: tag, x: o.x, z: o.z - o.d / 2 + 0.3 };
+      // On the floor at the front of the room, so the tag sits inside its own room and below the heads.
+      return { el: tag, x: o.x, z: o.z + o.d / 2 - 0.45, y: 0.15 };
     };
 
     /* The directors' offices, in the wings. */
@@ -625,7 +646,7 @@ export function createOfficeScene(
   /** The brand sign: logo and/or name on the accent, or the Orbit mark when there is neither. */
   function paintSign(c: CanvasRenderingContext2D, look: SceneLook, logo: HTMLImageElement | null) {
     const W = 760;
-    const H = 224;
+    const H = 340;
     c.clearRect(0, 0, W, H);
     c.fillStyle = shade(look.accent, 0.7);
     c.fillRect(0, 0, W, H);
@@ -634,7 +655,7 @@ export function createOfficeScene(
     let textX = W / 2;
     c.textAlign = "center";
     if (logo && logo.width && logo.height) {
-      const maxH = 150;
+      const maxH = 230;
       const maxW = name ? 280 : 620;
       const scale = Math.min(maxH / logo.height, maxW / logo.width);
       const lw = logo.width * scale;
@@ -653,7 +674,7 @@ export function createOfficeScene(
       const cx = name ? 112 : W / 2;
       for (const a of [58, 23]) {
         c.beginPath();
-        c.ellipse(cx, 112, a === 58 ? 58 : 99, a, -0.6, 0, 7);
+        c.ellipse(cx, H / 2, a === 58 ? 58 : 99, a, -0.6, 0, 7);
         c.stroke();
       }
       c.globalAlpha = 1;
@@ -664,15 +685,39 @@ export function createOfficeScene(
     }
     if (name) {
       const room = c.textAlign === "left" ? W - textX - 30 : W - 60;
-      let size = 120;
-      c.font = `bold ${size}px Arial`;
-      while (size > 36 && c.measureText(name).width > room) {
-        size -= 4;
-        c.font = `bold ${size}px Arial`;
-      }
       c.fillStyle = ink;
       c.textBaseline = "middle";
-      c.fillText(name, textX, H / 2 + 6);
+      // One line as large as fits; a long name goes onto two lines before it gets small.
+      const fits = (text: string, size: number) => {
+        c.font = `bold ${size}px Arial`;
+        return c.measureText(text).width <= room;
+      };
+      let size = 120;
+      while (size > 64 && !fits(name, size)) size -= 4;
+      const words = name.split(/\s+/);
+      if (!fits(name, size) && words.length > 1) {
+        // The split that keeps the two lines most even.
+        let lines = [name, ""];
+        let worst = Infinity;
+        for (let i = 1; i < words.length; i++) {
+          const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+          c.font = "bold 100px Arial";
+          const longest = Math.max(...pair.map((l) => c.measureText(l).width));
+          if (longest < worst) {
+            worst = longest;
+            lines = pair;
+          }
+        }
+        size = 110;
+        while (size > 30 && !lines.every((l) => fits(l, size))) size -= 4;
+        c.font = `bold ${size}px Arial`;
+        c.fillText(lines[0], textX, H / 2 - size * 0.55);
+        c.fillText(lines[1], textX, H / 2 + size * 0.6);
+      } else {
+        while (size > 30 && !fits(name, size)) size -= 4;
+        c.font = `bold ${size}px Arial`;
+        c.fillText(name, textX, H / 2 + 6);
+      }
     }
   }
 
@@ -819,11 +864,14 @@ export function createOfficeScene(
   }
 
   function setLabel(a: Actor, name: string, mine: boolean) {
+    a.name = name;
     const dot = mine ? "" : `<i class="h-2 w-2 rounded-full ${presenceTone(a.presence)}" title="${presenceLabel(a.presence)}"></i>`;
     // First names only: a floor of full names overlaps. The full name is on hover and for screen readers.
     const first = mine ? "You" : name.split(" ")[0] || name;
     const safe = first.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-    a.label.innerHTML = `${dot}${safe}`;
+    const glyph = a.emote ? `<span class="text-[14px] leading-none" aria-hidden="true">${emoteOf(a.emote.id)?.glyph ?? ""}</span>` : "";
+    const html = `${dot}${safe}${glyph}`;
+    if (a.label.innerHTML !== html) a.label.innerHTML = html;
     a.label.title = name;
     a.label.setAttribute("aria-label", mine ? "Your avatar" : `${name}, ${presenceLabel(a.presence)}`);
   }
@@ -849,6 +897,13 @@ export function createOfficeScene(
       label,
       presence,
       disposables: parts.geos,
+      name: existing?.name ?? "",
+      route: existing?.route ?? [],
+      goal: existing?.goal ?? null,
+      moving: false,
+      pose: existing?.pose ?? 0,
+      emote: existing?.emote ?? null,
+      emoteN: existing?.emoteN ?? -1,
     };
     if (position) actor.g.position.copy(position);
     actor.g.rotation.y = rotation;
@@ -869,6 +924,188 @@ export function createOfficeScene(
     a.g.position.set(x, 0.04 + lift, z);
     a.g.rotation.y = angle;
     a.seatId = seatId;
+  }
+
+  /* ---------- everyone else: walking to where they say they are ---------- */
+
+  let spots = new Map<string, OfficeSpot>();
+  let lastPeople = new Map<string, ScenePerson>();
+
+  /** Put someone straight there: in the chair, or standing on the spot. */
+  function arriveAt(a: Actor, goal: NonNullable<Actor["goal"]>) {
+    const slot = goal.seatId ? slots.get(goal.seatId) : null;
+    if (slot && (!slot.occupiedBy || slot.occupiedBy === a.id)) place(a, slot.seat.x, slot.seat.z, slot.seat.angle, goal.seatId);
+    else {
+      a.seatId = null;
+      a.g.position.y = 0.04;
+      if (free(goal.x, goal.z) || !free(a.g.position.x, a.g.position.z)) a.g.position.set(goal.x, 0.04, goal.z);
+      a.g.rotation.y = goal.angle;
+    }
+  }
+
+  /** Send someone towards a spot: on foot when they can get there, straight there when they are new or can't. */
+  function headTo(a: Actor, x: number, z: number, angle: number, seatId: string | null, instant: boolean) {
+    const g = a.goal;
+    if (!instant && g && g.seatId === seatId && Math.abs(g.x - x) < 0.04 && Math.abs(g.z - z) < 0.04) {
+      g.angle = angle;
+      if (!a.route.length && !a.seatId) a.g.rotation.y = angle;
+      return;
+    }
+    const goal = { x, z, angle, seatId };
+    a.goal = goal;
+    if (instant) {
+      a.route = [];
+      arriveAt(a, goal);
+      a.pose = a.seatId ? 1 : 0;
+      return;
+    }
+    if (seatId && a.seatId === seatId) return;
+    // Out of the chair first, to where they'd have pulled it out from.
+    if (a.seatId) {
+      const was = slots.get(a.seatId);
+      const p = was ? approachSeat(was.seat) : null;
+      a.seatId = null;
+      if (p) a.g.position.set(p[0], 0.04, p[1]);
+      else a.g.position.y = 0.04;
+    }
+    const slot = seatId ? slots.get(seatId) : null;
+    const to = slot ? approachSeat(slot.seat) ?? [slot.seat.x, slot.seat.z] : [x, z];
+    const r = route(a.g.position, to[0], to[1], 0.04);
+    if (r.distance > 0.6 && !slot) {
+      // Nowhere to walk from (hemmed in) or no way through: appear there rather than stop short.
+      a.route = [];
+      arriveAt(a, goal);
+      return;
+    }
+    a.route = r.path;
+    if (!a.route.length) arriveAt(a, goal);
+  }
+
+  function playEmote(a: Actor, id: EmoteId) {
+    const e = emoteOf(id);
+    if (!e) return;
+    const now = performance.now();
+    a.emote = { id, start: now, until: now + e.ms };
+    setLabel(a, a.name, a === me);
+  }
+
+  /** Everyone but you, where their spot says (if fresh) or where the plan puts them. */
+  function placeOthers(plan: WorldPlan, people: Map<string, ScenePerson>) {
+    for (const slot of slots.values()) if (slot.occupiedBy !== viewerId) slot.occupiedBy = null;
+    const now = Date.now();
+    const placedIds = new Set<string>();
+    for (const p of plan.placements) {
+      if (p.personId === viewerId) continue;
+      const person = people.get(p.personId);
+      if (!person) continue;
+      placedIds.add(p.personId);
+      const isNew = !actors.has(p.personId);
+      const actor = ensureActor(p.personId, person.look, person.presence);
+      const spot = spots.get(p.personId);
+      const live = spot && isFresh(spot, now) ? spot : null;
+      if (live) {
+        const seat = live.seat && slots.has(live.seat) && slots.get(live.seat)!.occupiedBy !== viewerId ? live.seat : null;
+        headTo(actor, live.x, live.z, live.a, seat, isNew);
+        if (live.emoteN !== actor.emoteN) {
+          // The first sight of someone's spot only notes their last emote; a new one plays.
+          if (actor.emoteN !== -1 && live.emote) playEmote(actor, live.emote);
+          actor.emoteN = live.emoteN;
+        }
+      } else headTo(actor, p.x, p.z, p.angle, p.seatId, isNew);
+      const held = actor.goal?.seatId ? slots.get(actor.goal.seatId) : null;
+      if (held && !held.occupiedBy) held.occupiedBy = p.personId;
+      setLabel(actor, person.name, false);
+    }
+    for (const actor of [...actors.values()]) if (actor.id !== viewerId && !placedIds.has(actor.id)) removeActor(actor);
+  }
+
+  /** Someone else's step along their route, this frame. */
+  function stepOther(a: Actor, elapsed: number) {
+    if (!a.route.length) {
+      a.moving = false;
+      return;
+    }
+    const p = a.g.position;
+    // A long way behind (a slow tab, a long walk): hurry, so they don't lag far behind where they are.
+    let travel = Math.min(0.66, elapsed) * 5.1 * (a.route.length > 30 ? 2.2 : 1);
+    while (travel > 0 && a.route.length) {
+      const v = a.route[0].clone().sub(p);
+      const d = v.length();
+      if (d > 0.001) a.g.rotation.y = Math.atan2(v.x, v.z);
+      if (d <= travel) p.copy(a.route.shift()!);
+      else p.addScaledVector(v.normalize(), travel);
+      travel -= d;
+    }
+    a.moving = true;
+    if (!a.route.length && a.goal) arriveAt(a, a.goal);
+  }
+
+  /** The emote's pose, over the standing or walking one. */
+  function poseEmote(a: Actor, t: number) {
+    a.body.rotation.x = 0;
+    a.head.rotation.x = 0;
+    const e = a.emote;
+    if (!e) return;
+    if (t >= e.until) {
+      a.emote = null;
+      setLabel(a, a.name, a === me);
+      return;
+    }
+    // A frame's time can trail the click that started the emote by a few ms.
+    const k = Math.max(0, t - e.start);
+    const ease = Math.max(0, Math.min(1, k / 220, (e.until - t) / 260));
+    const L = T.MathUtils.lerp;
+    const [right, left] = a.arms;
+    switch (e.id) {
+      case "wave":
+        right.rotation.z = L(right.rotation.z, -2.43 + 0.3 * Math.sin(t * 0.022), ease);
+        break;
+      case "clap": {
+        const c = Math.abs(Math.sin(t * 0.017));
+        for (const arm of a.arms) arm.rotation.x = L(arm.rotation.x, -1.2, ease);
+        right.rotation.z = L(right.rotation.z, 0.12 + 0.4 * c, ease);
+        left.rotation.z = L(left.rotation.z, -(0.12 + 0.4 * c), ease);
+        break;
+      }
+      case "cheer": {
+        const s = Math.sin(t * 0.02);
+        right.rotation.z = L(right.rotation.z, -2.75 + 0.22 * s, ease);
+        left.rotation.z = L(left.rotation.z, 2.75 - 0.22 * s, ease);
+        if (!a.seatId) a.body.position.y += ease * 0.24 * Math.abs(Math.sin(t * 0.0105));
+        break;
+      }
+      case "bow": {
+        const b = ease * Math.min(1, Math.sin(Math.min(pi, (k / (e.until - e.start)) * pi)) * 1.5);
+        a.body.rotation.x = 0.42 * b;
+        a.head.rotation.x = 0.3 * b;
+        for (const arm of a.arms) arm.rotation.x = L(arm.rotation.x, 0.15, b);
+        break;
+      }
+      case "indlamu": {
+        /* Indlamu, the Zulu war dance: a leg kicked high, held, and stamped down
+           hard, then the other; the shield held up in front, the stick raised. */
+        const beat = 1050;
+        const ph = (k % beat) / beat;
+        const which = Math.floor(k / beat) % 2;
+        const lift = ph < 0.42 ? Math.sin((ph / 0.42) * (pi / 2)) : ph < 0.58 ? 1 : ph < 0.66 ? 1 - (ph - 0.58) / 0.08 : 0;
+        const stamp = ph >= 0.64 && ph < 0.86 ? Math.sin(((ph - 0.64) / 0.22) * pi) : 0;
+        const kick = a.legs[which];
+        const stand = a.legs[1 - which];
+        kick.rotation.x = L(kick.rotation.x, -1.95 * lift, ease);
+        a.knees[which].rotation.x = L(a.knees[which].rotation.x, 0.15 * lift, ease);
+        stand.rotation.x = L(stand.rotation.x, 0.12 * lift, ease);
+        a.knees[1 - which].rotation.x = L(a.knees[1 - which].rotation.x, 0.5 * stamp + 0.15 * lift, ease);
+        a.body.rotation.x = -0.14 * lift * ease;
+        a.body.position.y -= 0.13 * stamp * ease;
+        // Shield arm forward and up; the stick arm rising with the kick.
+        right.rotation.x = L(right.rotation.x, -1.45, ease);
+        right.rotation.z = L(right.rotation.z, 0.35, ease);
+        left.rotation.x = L(left.rotation.x, -0.9 - 1.5 * lift, ease);
+        left.rotation.z = L(left.rotation.z, -0.25, ease);
+        a.head.rotation.x = 0.12 * stamp * ease;
+        break;
+      }
+    }
   }
 
   /* ---------- your figure: walking and sitting ---------- */
@@ -900,9 +1137,8 @@ export function createOfficeScene(
   const free = (x: number, z: number) =>
     Math.abs(x) < halfW - 0.37 && Math.abs(z) < halfD - 0.37 && !blocks.some(([a, bb, c, d]) => Math.abs(x - a) < c && Math.abs(z - bb) < d);
 
-  function walk(x: number, z: number, done?: () => void): number {
-    if (!me) return Infinity;
-    const origin = me.g.position;
+  /** A walkable route from `origin` towards (x, z), round the furniture: as close as it can get. */
+  function route(origin: T.Vector3, x: number, z: number, y = origin.y): { path: T.Vector3[]; end: [number, number]; distance: number } {
     type Node = [number, number, Node | null, number, number];
     const queue: Node[] = [[origin.x, origin.z, null, 0, 0]];
     const seen = new Set([0]);
@@ -929,16 +1165,23 @@ export function createOfficeScene(
         queue.push([X, Z, node, i, k]);
       }
     }
-    path = [];
-    target.position.set(best[0], 0, best[1]);
+    const out: T.Vector3[] = [];
     let n: Node | null = best;
     while (n && n[2]) {
-      path.unshift(V(n[0], me.g.position.y, n[1]));
+      out.unshift(V(n[0], y, n[1]));
       n = n[2];
     }
+    return { path: out, end: [best[0], best[1]], distance };
+  }
+
+  function walk(x: number, z: number, done?: () => void): number {
+    if (!me) return Infinity;
+    const r = route(me.g.position, x, z);
+    path = r.path;
+    target.position.set(r.end[0], 0, r.end[1]);
     arrive = done ?? null;
     target.visible = path.length > 0;
-    return distance;
+    return r.distance;
   }
 
   function cancelWalk() {
@@ -1040,10 +1283,25 @@ export function createOfficeScene(
   const pan = V();
   let w = 1;
   let h = 1;
-  /* The page's chrome: the header and title above, the dock below. The office fills what's between. */
+  /* The page's chrome: the header and title above, the dock below. The office fills what's between.
+     The page marks them (`data-office-chrome="top|bottom"`) and they are measured, so a long
+     workspace name or a second line under it never sits on the office; these are the least. */
   const CHROME_TOP = 84;
   const CHROME_BOTTOM = 92;
-  const CHROME_SIDE = 8;
+  const CHROME_SIDE = 12;
+  const GAP = 14;
+  function chrome(): { top: number; bottom: number } {
+    const box = canvas.getBoundingClientRect();
+    let top = CHROME_TOP;
+    let bottom = CHROME_BOTTOM;
+    for (const el of document.querySelectorAll<HTMLElement>("[data-office-chrome]")) {
+      const r = el.getBoundingClientRect();
+      if (!r.height) continue;
+      if (el.dataset.officeChrome === "top") top = Math.max(top, r.bottom - box.top + GAP);
+      else bottom = Math.max(bottom, box.bottom - r.top + GAP);
+    }
+    return { top, bottom };
+  }
   // Straight down the middle aisle, so the mirrored office reads as mirrored.
   const VIEW = V(0, 19, 28);
   function updateCamera() {
@@ -1065,12 +1323,13 @@ export function createOfficeScene(
           minY = Math.min(minY, v.y);
           maxY = Math.max(maxY, v.y);
         }
+    const { top: chromeTop, bottom: chromeBottom } = chrome();
     const roomW = Math.max(120, w - CHROME_SIDE * 2);
-    const roomH = Math.max(120, h - CHROME_TOP - CHROME_BOTTOM);
+    const roomH = Math.max(120, h - chromeTop - chromeBottom);
     const unit = Math.min(roomW / (maxX - minX), roomH / (maxY - minY)) * zoom;
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
-    const middle = CHROME_TOP + roomH / 2;
+    const middle = chromeTop + roomH / 2;
     const focus = pan.clone().add(base);
     cam.position.copy(focus).add(VIEW);
     cam.lookAt(focus);
@@ -1091,6 +1350,8 @@ export function createOfficeScene(
   }
   const observer = new ResizeObserver(resize);
   if (canvas.parentElement) observer.observe(canvas.parentElement);
+  // The title and the dock: when either changes size, the office refits between them.
+  for (const el of document.querySelectorAll("[data-office-chrome]")) observer.observe(el);
   resize();
   const zoomBy = (f: number) => {
     zoom = Math.max(0.63, Math.min(3.8, zoom * f));
@@ -1174,6 +1435,8 @@ export function createOfficeScene(
   const MOVE_KEYS = ["w", "a", "s", "d", "arrowleft", "arrowright", "arrowup", "arrowdown"];
   const onKeyDown = (e: KeyboardEvent) => {
     if (typing(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    // A computer or a profile is open over the office: the keys are its, not your feet's.
+    if (document.querySelector('[aria-modal="true"]')) return;
     const key = e.key.toLowerCase();
     if (MOVE_KEYS.includes(key)) {
       e.preventDefault();
@@ -1194,6 +1457,31 @@ export function createOfficeScene(
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("keyup", onKeyUp);
   window.addEventListener("blur", onBlur);
+
+  /* ---------- sharing where you are ---------- */
+
+  let shared: Omit<OfficeSpot, "at"> | null = null;
+  let sharedAt = 0;
+  let myEmote: EmoteId | null = null;
+  let myEmoteN = 0;
+  function shareSpot(t: number, moving: boolean) {
+    if (!me || !callbacks.onMove) return;
+    const p = me.g.position;
+    const now: Omit<OfficeSpot, "at"> = { x: p.x, z: p.z, a: me.g.rotation.y, seat: seated, emote: myEmote, emoteN: myEmoteN };
+    const changed =
+      !shared ||
+      shared.seat !== now.seat ||
+      shared.emoteN !== now.emoteN ||
+      Math.hypot(shared.x - now.x, shared.z - now.z) > 0.05 ||
+      Math.abs(shared.a - now.a) > 0.3;
+    if (!changed) return;
+    // While walking, every few hundred ms; the moment you stop, emote or sit, at once.
+    const urgent = !shared || shared.seat !== now.seat || shared.emoteN !== now.emoteN || !moving;
+    if (!urgent && t - sharedAt < SPOT_WRITE_MS) return;
+    shared = now;
+    sharedAt = t;
+    callbacks.onMove(now);
+  }
 
   /* ---------- the frame loop ---------- */
 
@@ -1240,13 +1528,17 @@ export function createOfficeScene(
       }
     }
     target.visible = path.length > 0;
+    if (me) shareSpot(t, moving);
 
     let index = 0;
     for (const actor of actors.values()) {
       const mine = actor === me;
-      const step = mine && moving && !actor.seatId ? Math.sin(t * 0.016) * 0.66 : 0;
+      if (!mine) stepOther(actor, elapsed);
+      const walking = mine ? moving : actor.moving;
+      const step = walking && !actor.seatId ? Math.sin(t * 0.016) * 0.66 : 0;
       if (mine) seatPose = T.MathUtils.lerp(seatPose, actor.seatId ? 1 : 0, Math.min(1, dt * 10));
-      const pose = mine ? seatPose : actor.seatId ? 1 : 0;
+      else actor.pose = T.MathUtils.lerp(actor.pose, actor.seatId ? 1 : 0, Math.min(1, dt * 10));
+      const pose = mine ? seatPose : actor.pose;
       actor.body.position.y = (0.018 * Math.sin(t * 0.003 + index) + Math.abs(step) * 0.08) * (1 - pose) - 0.035 * pose;
       actor.head.rotation.y = 0.115 * Math.sin(t * 0.001 + index);
       actor.legs.forEach((leg, i) => {
@@ -1255,13 +1547,15 @@ export function createOfficeScene(
         actor.arms[i].rotation.x = (i ? step : -step) - 0.48 * pose;
       });
       actor.arms[0].rotation.z = actor.wave > t ? -2.43 + 0.28 * Math.sin(t * 0.022) : -0.14;
+      actor.arms[1].rotation.z = 0.14;
+      poseEmote(actor, t);
       const at = actor.g.position.clone().add(V(0, 2.19 - 0.05 * pose, 0)).project(cam);
       actor.label.style.left = `${((at.x + 1) * w) / 2}px`;
       actor.label.style.top = `${((1 - at.y) * h) / 2}px`;
       index++;
     }
     for (const tag of [...officeTags, ...fixedTags]) {
-      const at = V(tag.x, 2.6, tag.z).project(cam);
+      const at = V(tag.x, tag.y, tag.z).project(cam);
       tag.el.style.left = `${((at.x + 1) * w) / 2}px`;
       tag.el.style.top = `${((1 - at.y) * h) / 2}px`;
     }
@@ -1320,21 +1614,9 @@ export function createOfficeScene(
     if (hrScreen) hrScreen.material = screenOn;
 
     for (const slot of slots.values()) slot.occupiedBy = null;
-    const placedIds = new Set<string>();
-    for (const p of plan.placements) {
-      if (p.personId === viewerId) continue;
-      const person = people.get(p.personId);
-      if (!person) continue;
-      placedIds.add(p.personId);
-      const actor = ensureActor(p.personId, person.look, person.presence);
-      place(actor, p.x, p.z, p.angle, p.seatId);
-      if (p.seatId) {
-        const slot = slots.get(p.seatId);
-        if (slot) slot.occupiedBy = p.personId;
-      }
-      setLabel(actor, person.name, false);
-    }
-    for (const actor of [...actors.values()]) if (actor.id !== viewerId && !placedIds.has(actor.id)) removeActor(actor);
+    if (rebuilt) for (const a of actors.values()) if (a !== me) a.goal = null;
+    lastPeople = people;
+    placeOthers(plan, people);
 
     /* You. Where the plan puts you decides where you start, and moves you
        when it changes room — a call starting takes you to its table. */
@@ -1458,6 +1740,18 @@ export function createOfficeScene(
       updateCamera();
     },
     seats: () => [...slots.values()].map((slot) => ({ seat: slot.seat, occupiedBy: slot.occupiedBy })),
+    setSpots(next) {
+      spots = next;
+      if (lastPlan) placeOthers(lastPlan, lastPeople);
+    },
+    emote(id) {
+      if (!me) return;
+      // Clapping and waving can be done sitting; the rest need you on your feet.
+      if (seated && id !== "wave" && id !== "clap") standUp();
+      myEmote = id;
+      myEmoteN = Math.floor(Date.now() / 1000);
+      playEmote(me, id);
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(raf);
