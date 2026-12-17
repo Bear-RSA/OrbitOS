@@ -574,12 +574,15 @@ export function createOfficeScene(
     };
     const wingTag = (o: WingRoomShape, colour: string) => {
       const tag = document.createElement("div");
-      tag.className = "pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium shadow-lg";
+      tag.className = "pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium shadow-lg ring-1 ring-white/25";
       tag.style.background = shade(colour, 0.55);
       tag.style.color = "#fff";
       labelLayer.append(tag);
-      // On the floor at the front of the room, so the tag sits inside its own room and below the heads.
-      return { el: tag, x: o.x, z: o.z + o.d / 2 - 0.45, y: 0.15 };
+      /* On the room's own back wall, so there is one name per wall and no doubt whose
+         room it is: high on the tall outer wall for a back room, and on the short
+         wall it shares with the room behind for a front one. */
+      const top = o.z - o.d / 2;
+      return o.row > 0 ? { el: tag, x: o.x, z: top + 0.15, y: 0.62 } : { el: tag, x: o.x, z: top + 0.05, y: 2.25 };
     };
 
     /* The directors' offices, in the wings. */
@@ -1467,7 +1470,13 @@ export function createOfficeScene(
   function shareSpot(t: number, moving: boolean) {
     if (!me || !callbacks.onMove) return;
     const p = me.g.position;
-    const now: Omit<OfficeSpot, "at"> = { x: p.x, z: p.z, a: me.g.rotation.y, seat: seated, emote: myEmote, emoteN: myEmoteN };
+    /* A click-to-walk shares where the walk ends, once: everyone else walks the same
+       route at the same pace, so they see you go there as you do. Only walking by the
+       keys, with no end in sight, shares the way along, about once a second. */
+    const dest = path.length ? path[path.length - 1] : null;
+    const now: Omit<OfficeSpot, "at"> = dest
+      ? { x: dest.x, z: dest.z, a: 0, seat: pendingSeat ?? seated, emote: myEmote, emoteN: myEmoteN }
+      : { x: p.x, z: p.z, a: me.g.rotation.y, seat: seated, emote: myEmote, emoteN: myEmoteN };
     const changed =
       !shared ||
       shared.seat !== now.seat ||
@@ -1475,9 +1484,11 @@ export function createOfficeScene(
       Math.hypot(shared.x - now.x, shared.z - now.z) > 0.05 ||
       Math.abs(shared.a - now.a) > 0.3;
     if (!changed) return;
-    // While walking, every few hundred ms; the moment you stop, emote or sit, at once.
-    const urgent = !shared || shared.seat !== now.seat || shared.emoteN !== now.emoteN || !moving;
-    if (!urgent && t - sharedAt < SPOT_WRITE_MS) return;
+    // A new seat or emote goes at once; a destination or a stop soon after; the way along, at the write rate.
+    // Held back, not dropped: the next frame tries again.
+    const urgent = !shared || shared.seat !== now.seat || shared.emoteN !== now.emoteN;
+    const gap = dest || !moving ? 250 : SPOT_WRITE_MS;
+    if (!urgent && t - sharedAt < gap) return;
     shared = now;
     sharedAt = t;
     callbacks.onMove(now);

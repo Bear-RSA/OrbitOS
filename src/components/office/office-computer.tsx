@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowRight,
   Briefcase,
@@ -143,7 +144,10 @@ export function OfficeComputer({
   const date = clock.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
   const wallpaper = `radial-gradient(ellipse at 30% 20%, ${accent}cc, #141826 55%, #07080d)`;
 
-  return (
+  if (typeof document === "undefined") return null;
+  /* On <body>, above everything: inside the office's fixed layer, the page's own
+     footer and bars would paint over the screen and swallow "Leave computer". */
+  return createPortal(
     <div className="fixed inset-0 z-50 flex bg-black" role="dialog" aria-modal="true" aria-label={`${label} computer`}>
       {/* The screen, edge to edge. */}
       <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#0b0c12]">
@@ -282,7 +286,8 @@ export function OfficeComputer({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

@@ -31,8 +31,9 @@ export const SPOT_LIMIT = 80;
 /** A spot older than this is somebody who closed the office: the plan places them instead. */
 export const SPOT_FRESH_MS = 10 * 60_000;
 
-/** How often, at most, your client writes while you move. */
-export const SPOT_WRITE_MS = 450;
+/** How often, at most, your client writes while you walk by the keys: Firestore
+ *  holds one document to about a write a second, and faster writes queue up and lag. */
+export const SPOT_WRITE_MS = 1000;
 
 export interface OfficeSpot {
   x: number;
