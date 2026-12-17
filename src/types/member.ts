@@ -30,6 +30,8 @@ export interface Member {
   /** The wide image across the top of their profile card. None shows their department's colour. */
   bannerURL?: string | null;
   bannerPublicId?: string | null;
+  /** How they look in the virtual office. Read it through `lookOf` in `lib/office/avatar`. */
+  officeAvatar?: unknown;
   createdAt: Timestamp;
 }
 

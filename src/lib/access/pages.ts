@@ -64,6 +64,8 @@ const PAGE_PATHS: readonly [string, PageKey][] = [
   ["/projects", "projects"],
   ["/calendar", "calendar"],
   ["/teams", "teams"],
+  // The virtual office is a view of the team, so it opens with Teams.
+  ["/office", "teams"],
   ["/messages", "messages"],
   ["/transcripts", "messages"],
   ["/tickets", "tickets"],

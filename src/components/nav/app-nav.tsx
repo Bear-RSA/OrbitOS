@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LayoutGrid, FolderKanban, CalendarDays, Users, MessageSquare, Ticket, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
+import { LayoutGrid, FolderKanban, CalendarDays, Users, Building2, MessageSquare, Ticket, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
 import { useAuth } from "@/contexts/auth-context";
 import { canOpenPage, pageForPath } from "@/lib/access/pages";
@@ -41,6 +41,8 @@ const ITEMS: NavItem[] = [
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/teams", label: "Teams", icon: Users },
+  /* Who is in, as a floor plan. Opens with Teams (lib/access/pages). */
+  { href: "/office", label: "Office", icon: Building2 },
   { href: "/messages", label: "Messages", icon: MessageSquare },
   { href: "/tickets", label: "Tickets", icon: Ticket },
   /* Sits after the day-to-day destinations and before Settings: the

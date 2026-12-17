@@ -70,6 +70,7 @@ const APP_STOPS: [prefix: string, stop: Stop][] = [
   ["/messages", { lon: 428, sun: -4, sat: 30, horizon: "86vh", roll: -1 }],
   ["/calendar", { lon: 440, sun: -8, sat: -26, horizon: "84vh", roll: 0 }],
   ["/teams", { lon: 452, sun: -12, sat: -28, horizon: "84vh", roll: -1 }],
+  ["/office", { lon: 458, sun: -14, sat: 26, horizon: "84vh", roll: -0.5 }],
   ["/tickets", { lon: 464, sun: -16, sat: 26, horizon: "84vh", roll: 0.5 }],
   ["/vault", { lon: 476, sun: -20, sat: 28, horizon: "84vh", roll: 1 }],
   ["/transcripts", { lon: 488, sun: -14, sat: -28, horizon: "84vh", roll: -0.5 }],

@@ -47,6 +47,8 @@ describe("pageForPath", () => {
     expect(pageForPath("/projects/abc")).toBe("projects");
     expect(pageForPath("/vault/reset-passcode")).toBe("vault");
     expect(pageForPath("/transcripts")).toBe("messages");
+    // The virtual office shows the team, so whoever can't open Teams can't open it.
+    expect(pageForPath("/office")).toBe("teams");
   });
 
   it("leaves the dashboard, settings and lookalikes alone", () => {
