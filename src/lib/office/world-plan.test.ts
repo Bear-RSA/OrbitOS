@@ -52,14 +52,39 @@ describe("planWorld", () => {
     expect(plan.rooms[0].callId).toBe("early");
   });
 
-  it("adds rooms and widens the floor when more calls run than two rooms hold", () => {
+  it("adds rooms in pairs and widens the floor when more calls run than two rooms hold", () => {
     const people = ["a", "b", "c"].map((id) => person(id, "in-call"));
     const calls = people.map((p, i) => ({ id: `call${i}`, participants: [p.id], startedMs: i }));
     const two = planWorld(people.slice(0, 2), [], calls.slice(0, 2));
     const three = planWorld(people, [], calls);
     expect(two.rooms).toHaveLength(2);
-    expect(three.rooms).toHaveLength(3);
+    expect(three.rooms).toHaveLength(4);
     expect(three.halfW).toBeGreaterThan(two.halfW);
+  });
+
+  it("is a mirror image about the middle of the floor", () => {
+    const people = Array.from({ length: 9 }, (_, i) => person(`p${i}`, "available"));
+    for (const plan of [planWorld(people), planWorld(people, [], [1, 2, 3].map((i) => ({ id: `c${i}`, participants: [], startedMs: i })))]) {
+      const mirrored = (xs: number[]) => {
+        const sorted = [...xs].sort((a, b) => a - b);
+        sorted.forEach((x, i) => expect(x).toBeCloseTo(-sorted[sorted.length - 1 - i]));
+      };
+      mirrored(plan.rooms.map((r) => r.x));
+      mirrored(plan.cubicles.map((c) => c.x));
+      mirrored([...plan.offices.map((o) => o.x), plan.hr.x]);
+      mirrored(plan.plants.map(([x]) => x));
+      expect(plan.lounge.x).toBe(0);
+      expect(plan.signX).toBe(0);
+      expect(plan.cubicles.filter((c) => c.side < 0)).toHaveLength(plan.cubicles.length / 2);
+    }
+  });
+
+  it("keeps the cubicles clear of the lounge and inside the wings", () => {
+    const plan = planWorld(Array.from({ length: 20 }, (_, i) => person(`p${i}`, "available")));
+    for (const c of plan.cubicles) {
+      expect(Math.abs(c.x) - 1.54).toBeGreaterThan(plan.lounge.w / 2);
+      expect(Math.abs(c.x) + 1.54).toBeLessThan(plan.coreHalfW);
+    }
   });
 
   it("groups people in a call no visible call names", () => {
@@ -111,6 +136,31 @@ describe("planWorld", () => {
     expect(plan.placements).toHaveLength(people.length);
   });
 
+  it("meets in the room a call was started from", () => {
+    const people = ["a", "b"].map((id) => person(id, "in-call"));
+    const plan = planWorld(people, [], [{ id: "m", participants: ["a", "b"], startedMs: 0, roomId: "nova" }]);
+    expect(plan.placements.every((p) => p.areaId === "nova")).toBe(true);
+    expect(plan.rooms.find((r) => r.id === "nova")!.callId).toBe("m");
+  });
+
+  it("opens enough rooms for the room asked for, and gives a taken room's latecomer the next free one", () => {
+    const people = ["a", "b", "c"].map((id) => person(id, "in-call"));
+    const plan = planWorld(people, [], [
+      { id: "first", participants: ["a"], startedMs: 1, roomId: "orion" },
+      { id: "second", participants: ["b"], startedMs: 2, roomId: "orion" },
+      { id: "third", participants: ["c"], startedMs: 3 },
+    ]);
+    expect(plan.rooms).toHaveLength(4);
+    const roomOf = (id: string) => plan.placements.find((p) => p.personId === id)!.areaId;
+    expect(roomOf("a")).toBe("orion");
+    expect(new Set([roomOf("a"), roomOf("b"), roomOf("c")]).size).toBe(3);
+  });
+
+  it("ignores a room that doesn't exist", () => {
+    const plan = planWorld([person("a", "in-call")], [], [{ id: "x", participants: ["a"], startedMs: 0, roomId: "basement" }]);
+    expect(plan.placements[0].areaId).toBe("atlas");
+  });
+
   it("is the same plan for the same people", () => {
     const people = [person("b", "available"), person("a", "away"), person("c", "in-call")];
     expect(planWorld(people)).toEqual(planWorld([...people].reverse()));
@@ -141,12 +191,27 @@ describe("directors' offices", () => {
     expect(plan.placements[0].area).toBe("meeting");
   });
 
-  it("keeps the offices inside the floor, clear of the lounge", () => {
+  it("keeps the offices in the wings, inside the floor and outside the middle", () => {
     const plan = planWorld([person("a", "available")]);
-    for (const o of plan.offices) {
-      expect(o.x + o.w / 2).toBeLessThanOrEqual(plan.halfW + 1e-9);
-      expect(o.x - o.w / 2).toBeGreaterThan(plan.lounge.x + plan.lounge.w / 2);
+    for (const o of [...plan.offices, plan.hr]) {
+      expect(Math.abs(o.x) + o.w / 2).toBeCloseTo(plan.halfW);
+      expect(Math.abs(o.x) - o.w / 2).toBeCloseTo(plan.coreHalfW);
+      expect(Math.abs(o.z) + o.d / 2).toBeLessThanOrEqual(plan.halfD + 1e-9);
     }
+    // The Owner's office is top left, two each side.
+    expect(plan.offices[0]).toMatchObject({ side: -1, row: 0 });
+    expect([...plan.offices, plan.hr].filter((o) => o.side < 0)).toHaveLength(2);
+  });
+
+  it("puts the HR office at the front of the right wing, below a director's, with two free chairs", () => {
+    const plan = planWorld([person("a", "available")]);
+    const above = plan.offices.find((o) => o.side === 1 && o.row === 0)!;
+    expect(plan.hr.side).toBe(1);
+    expect(plan.hr.x).toBeCloseTo(above.x);
+    expect(plan.hr.z - plan.hr.d / 2).toBeCloseTo(above.z + above.d / 2);
+    expect(plan.hr.z + plan.hr.d / 2).toBeCloseTo(plan.halfD);
+    expect(plan.seats.filter((s) => s.areaId === "hr").map((s) => s.id)).toEqual(["hr-desk", "hr-visit"]);
+    expect(plan.placements.some((p) => p.areaId === "hr")).toBe(false);
   });
 });
 

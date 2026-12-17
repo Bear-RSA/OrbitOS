@@ -35,6 +35,14 @@ export interface CallTarget {
   uid: string;
   name: string;
   photoURL?: string | null;
+  /**
+   * A meeting: more people to ring in once someone picks up. Rung one
+   * after another until somebody answers, then the rest are added to
+   * that call. Set by the virtual office's "Start meeting".
+   */
+  invite?: { uid: string; name: string; photoURL?: string | null }[];
+  /** The virtual office's meeting room this was started from. */
+  officeRoom?: string | null;
 }
 
 export interface GroupRoom {

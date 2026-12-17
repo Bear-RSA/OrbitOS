@@ -267,3 +267,30 @@ export async function sendTaskCommentPush(push: TaskCommentPush): Promise<void> 
     { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
   );
 }
+
+export interface LeavePush {
+  toUids: string[];
+  title: string;
+  body: string;
+  /** One card per request, replaced as it moves on. */
+  requestId: string;
+}
+
+/**
+ * Tells people about a leave request: approvers when one is asked for,
+ * the requester when it is decided. Opens the HR office. Do not disturb
+ * is respected — leave can wait until they pick something else.
+ */
+export async function sendLeavePush(push: LeavePush): Promise<void> {
+  const toUids = await withoutQuiet(push.toUids);
+  return sendPush(
+    toUids,
+    {
+      title: push.title,
+      body: push.body,
+      tag: `orbit-leave-${push.requestId}`,
+      url: "/office?panel=hr",
+    },
+    { ttlSeconds: MESSAGE_PUSH_TTL_SECONDS }
+  );
+}

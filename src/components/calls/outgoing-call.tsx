@@ -7,6 +7,7 @@ import { RING_TIMEOUT_SECONDS } from "@/lib/calls/ceiling";
 import { startRingback } from "@/lib/calls/ringtone";
 import { subscribeToCall } from "@/lib/queries/calls";
 import {
+  addToCallAction,
   endCallAction,
   getDirectCallGrantAction,
   markCallMissedAction,
@@ -35,10 +36,17 @@ import { preloadCallClient } from "@/lib/calls/preload";
 /*  calls, because the transition it exists to catch — the callee      */
 /*  answering — is exactly the one that removes the row from any       */
 /*  `status == ringing` query.                                         */
+/*                                                                     */
+/*  A MEETING is a ring with more people waiting (`target.invite`):    */
+/*  they are rung one at a time until somebody picks up — a call needs */
+/*  someone on the other end before anyone can be added to it — and    */
+/*  then everyone still waiting is rung into that call at once.        */
 /* ------------------------------------------------------------------ */
 
+type Person = { uid: string; name: string; photoURL?: string | null };
+
 interface OutgoingCallProps {
-  target: { uid: string; name: string; photoURL?: string | null };
+  target: Person & { invite?: Person[]; officeRoom?: string | null };
   onClose: () => void;
 }
 
@@ -48,14 +56,23 @@ const ENDED: Record<string, string> = {
   ended: "left the call",
 };
 
-export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
+export function OutgoingCall({ target: requested, onClose }: OutgoingCallProps) {
   const { preferences } = usePreferences();
   const { user } = useAuth();
+  /* Who is being rung now. For a meeting, the next person on the list
+     once someone doesn't pick up; otherwise always the one asked for. */
+  const [target, setTarget] = useState<Person>(requested);
+  /* A meeting's people not rung yet. */
+  const [waiting, setWaiting] = useState<Person[]>(requested.invite ?? []);
+  /* What happened to a meeting's people who were first in line and didn't get through. */
+  const [skipped, setSkipped] = useState<string[]>([]);
+  const meeting = (requested.invite?.length ?? 0) > 0;
+  const officeRoom = requested.officeRoom ?? null;
   const [callId, setCallId] = useState<string | null>(null);
   const [status, setStatus] = useState<CallStatus | "placing">("placing");
   /* Who is in the room, live — the bar names them, and a direct call
      can grow past the person who was rung. */
-  const [party, setParty] = useState<string[]>([target.name]);
+  const [party, setParty] = useState<string[]>([requested.name]);
   const [grant, setGrant] = useState<CallGrant | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -63,16 +80,18 @@ export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
      unmount, so its id is mirrored where cleanup can reach it. */
   const callIdRef = useRef<string | null>(null);
   callIdRef.current = callId;
+  const invitedRef = useRef(false);
 
-  /* Placing the call is deliberately not in a callback: it happens once,
-     when this component mounts, and mounting IS the click. */
+  /* Placing the call is deliberately not in a callback: it happens when
+     this component mounts, and mounting IS the click — and again for
+     each next person in a meeting's line. */
   useEffect(() => {
     let cancelled = false;
 
     /* Download the call client while it rings, not after it is answered. */
     preloadCallClient();
 
-    startCallAction({ targetUid: target.uid }).then((result) => {
+    startCallAction({ targetUid: target.uid, officeRoom }).then((result) => {
       if (cancelled) return;
 
       if (result.success) {
@@ -87,7 +106,38 @@ export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
     return () => {
       cancelled = true;
     };
-  }, [target.uid]);
+  }, [target.uid, officeRoom]);
+
+  /* A meeting's first in line didn't pick up: ring the next instead.
+     Status is reset here, in the same update, so this can't fire twice
+     for one missed ring. */
+  useEffect(() => {
+    if (grant || waiting.length === 0) return;
+    if (status !== "declined" && status !== "missed" && !(status === "ended" && error)) return;
+    const [next, ...rest] = waiting;
+    const first = target.name.split(" ")[0];
+    setSkipped((s) => [...s, status === "ended" ? `${first} couldn't be rung` : `${first} didn't pick up`]);
+    setWaiting(rest);
+    setCallId(null);
+    setError(null);
+    setStatus("placing");
+    setParty([next.name]);
+    setTarget(next);
+  }, [status, error, grant, waiting, target.name]);
+
+  /* Somebody picked up: ring everyone else in the meeting into this call. */
+  useEffect(() => {
+    if (status !== "active" || !callId || waiting.length === 0 || invitedRef.current) return;
+    invitedRef.current = true;
+    const list = waiting;
+    setWaiting([]);
+    void Promise.all(list.map((p) => addToCallAction({ callId, targetUid: p.uid }).then((r) => (r.success ? null : `${p.name}: ${r.error}`)))).then(
+      (problems) => {
+        const failed = problems.filter(Boolean);
+        if (failed.length) console.warn("[Call] Could not ring some of the meeting in:", failed);
+      }
+    );
+  }, [status, callId, waiting]);
 
   /* Follow the call to whatever it becomes. */
   useEffect(() => {
@@ -178,6 +228,7 @@ export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
   }
 
   const over = status === "declined" || status === "missed" || status === "ended";
+  const roomName = officeRoom ? `${officeRoom[0].toUpperCase()}${officeRoom.slice(1)}` : null;
 
   return (
     <GlassSurface
@@ -189,10 +240,11 @@ export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
       className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] right-6 z-[60] max-w-[calc(100vw-3rem)] w-[300px] animate-fade-in rounded-2xl border border-line/[0.08] p-5 shadow-overlay"
     >
       <p className="mb-4 text-[12px] text-ink-dim">
+        {meeting && `Meeting${roomName ? ` in ${roomName}` : ""} · `}
         {status === "placing" && "Connecting"}
         {status === "ringing" && "Ringing"}
         {status === "active" && "Joining"}
-        {over && "Call ended"}
+        {over && (meeting ? "Nobody picked up" : "Call ended")}
       </p>
 
       <div className="mb-5 flex items-center gap-3">
@@ -208,6 +260,15 @@ export function OutgoingCall({ target, onClose }: OutgoingCallProps) {
           )}
         </div>
       </div>
+
+      {meeting && !over && waiting.length > 0 && (
+        <p className="-mt-2 mb-4 text-[11px] font-light text-ink-dim">
+          Once {target.name.split(" ")[0]} picks up, {listNames(waiting.map((p) => p.name.split(" ")[0]))} will be rung in.
+        </p>
+      )}
+      {meeting && skipped.length > 0 && (
+        <p className="-mt-2 mb-4 text-[11px] font-light text-ink-dim">{skipped.join(" · ")}.</p>
+      )}
 
       {error && !over && (
         <p className="mb-4 text-[11px] font-light text-orbit-red">{error}</p>

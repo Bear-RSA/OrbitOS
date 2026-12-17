@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { doc, onSnapshot } from "firebase/firestore";
-import { Footprints, Maximize2, MessageSquare, Minus, Paintbrush, Phone, Plus, UserRound } from "lucide-react";
+import { Expand, Footprints, Maximize2, MessageSquare, Minimize, Minus, Paintbrush, Phone, Plus, UserRound } from "lucide-react";
 
 import { getOrCreateDmAction } from "@/app/actions/messages";
 import { saveOfficeAvatarAction, saveOfficeSettingsAction } from "@/app/actions/office";
@@ -14,9 +14,11 @@ import { MemberProfile } from "@/components/members/member-profile";
 import { AppHeader } from "@/components/nav/app-header";
 import { OfficeComputer } from "@/components/office/office-computer";
 import { OfficeCustomiser } from "@/components/office/office-customiser";
+import { HrPanel } from "@/components/office/office-hr";
 import {
   AvatarPanel,
   DOCK,
+  MeetingPanel,
   MinutesPanel,
   NotesPanel,
   Panel,
@@ -90,6 +92,7 @@ export default function OfficePage() {
   const [messageError, setMessageError] = useState<string | null>(null);
   const [panel, setPanel] = useState<ToolPanel | null>(null);
   const [noteRoomId, setNoteRoomId] = useState<string | null>(null);
+  const [meetingRoomId, setMeetingRoomId] = useState<string | null>(null);
   const [seatState, setSeatState] = useState<SeatState>({ selected: null, pending: null, seated: null });
   const [notice, setNotice] = useState<string | null>(null);
   const [computer, setComputer] = useState<Computer | null>(null);
@@ -112,6 +115,17 @@ export default function OfficePage() {
   const [avatarError, setAvatarError] = useState<string | null>(null);
 
   const sceneRef = useRef<OfficeScene | null>(null);
+  const [fullScreen, setFullScreen] = useState(false);
+  useEffect(() => {
+    const sync = () => setFullScreen(Boolean(document.fullscreenElement));
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
+  const toggleFullScreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  }, []);
   const allowed = canOpenPage(user, "teams");
   const isOwner = normaliseRole(user?.role) === "OWNER";
 
@@ -142,6 +156,7 @@ export default function OfficePage() {
           id: c.id,
           participants: callParticipants(c),
           startedMs: c.answeredAt?.toMillis?.() ?? c.createdAt?.toMillis?.() ?? 0,
+          roomId: c.officeRoom ?? null,
         }))
       )
     );
@@ -233,13 +248,17 @@ export default function OfficePage() {
   /* While you are on a call, you're in a meeting room at once — before the call
      service has stamped it — with whoever you rang. */
   const outgoingUid = outgoing?.uid ?? null;
+  const outgoingRoom = outgoing?.officeRoom ?? null;
   const planned = useMemo(() => {
     if (!myCall || !user) return { people, calls };
     return {
       people: people.map((p) => (p.id === user.id ? { ...p, presence: "in-call" as const } : p)),
-      calls: [...calls, { id: "your-call", participants: [user.id, ...(outgoingUid ? [outgoingUid] : [])], startedMs: myCall.startedAt }],
+      calls: [
+        ...calls,
+        { id: "your-call", participants: [user.id, ...(outgoingUid ? [outgoingUid] : [])], startedMs: myCall.startedAt, roomId: outgoingRoom },
+      ],
     };
-  }, [myCall, user, people, calls, outgoingUid]);
+  }, [myCall, user, people, calls, outgoingUid, outgoingRoom]);
   const plan = useMemo(() => planWorld(planned.people, departments, planned.calls), [planned, departments]);
   const counts = useMemo(() => officeCounts(people), [people]);
   const memberById = useMemo(() => new Map((members ?? []).map((m) => [m.id, m])), [members]);
@@ -378,13 +397,19 @@ export default function OfficePage() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // A leave notification opens the office at HR (`/office?panel=hr`).
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("panel") === "hr") openPanel("hr");
+  }, [openPanel]);
+
   const sceneCallbacks = useMemo(
     () => ({
       onSelectPerson: selectPerson,
       onSelectSeat: () => openPanel("seats"),
       onSeatState: setSeatState,
       onNotice: showNotice,
-      onComputer: setComputer,
+      // The HR desk's computer is HR itself; every other computer is someone's desktop.
+      onComputer: (c: Computer) => (c.kind === "hr" ? openPanel("hr") : setComputer(c)),
     }),
     [selectPerson, openPanel, showNotice]
   );
@@ -426,6 +451,32 @@ export default function OfficePage() {
     setNoteRoomId(room.id);
     openPanel("notes");
   };
+  const meetingRoom: MeetingRoom | undefined = plan.rooms.find((r) => r.id === meetingRoomId);
+  const meetingPeople = people
+    .filter((p) => p.id !== user.id)
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }))
+    .map((p) => ({ id: p.id, name: p.name, presence: p.presence, quiet: wantsQuiet(memberById.get(p.id) ?? {}) }));
+  const meetingError = engaged
+    ? "You're already in a call. Hang up first."
+    : meetingRoom && meetingRoom.occupantIds.length > 0
+      ? `A meeting is already running in ${meetingRoom.name}.`
+      : null;
+  const startMeeting = (room: MeetingRoom, ids: string[]) => {
+    const invited = ids
+      .map((id) => memberById.get(id))
+      .filter((m): m is Member => !!m)
+      .map((m) => ({ uid: m.id, name: memberDisplayName(m), photoURL: m.photoURL ?? null }));
+    if (invited.length === 0) return;
+    const [first, ...rest] = invited;
+    callPerson({ ...first, invite: rest, officeRoom: room.id });
+    sceneRef.current?.walkTo(...room.door);
+    setPanel(null);
+  };
+  const goToHr = () => {
+    sceneRef.current?.walkTo(...plan.hr.door);
+    openPanel("hr");
+  };
+
   const chooseChairIn = (roomId: string) => {
     const free = sceneRef.current?.seats().find((s) => s.seat.areaId === roomId && !s.occupiedBy);
     if (!free) {
@@ -599,6 +650,12 @@ export default function OfficePage() {
               setNoteRoomId(room.id);
               openPanel("notes");
             }}
+            onStart={(room) => {
+              setMeetingRoomId(room.id);
+              openPanel("meeting");
+            }}
+            cannotStart={engaged ? "You're already in a call" : null}
+            onHr={goToHr}
             onLounge={() => {
               sceneRef.current?.walkTo(...plan.lounge.door);
               openPanel("break");
@@ -607,6 +664,17 @@ export default function OfficePage() {
             onClose={() => setPanel(null)}
           />
         )}
+        {panel === "meeting" && meetingRoom && (
+          <MeetingPanel
+            key={meetingRoom.id}
+            room={meetingRoom}
+            people={meetingPeople}
+            error={meetingError}
+            onStart={(ids) => startMeeting(meetingRoom, ids)}
+            onClose={() => setPanel(null)}
+          />
+        )}
+        {panel === "hr" && <HrPanel viewerId={user.id} onClose={() => setPanel(null)} />}
         {panel === "minutes" && <MinutesPanel desk={desk} openId={minutesId} onOpen={setMinutesId} onClose={() => setPanel(null)} />}
         {panel === "tasks" && <TasksPanel desk={desk} setDesk={setDesk} onClose={() => setPanel(null)} onFocus={() => openPanel("focus")} />}
         {(panel === "focus" || panel === "break") && <TimerPanel kind={panel} timer={timer} sessions={desk.sessions} onClose={() => setPanel(null)} />}
@@ -689,6 +757,7 @@ export default function OfficePage() {
           { label: "Zoom in", icon: Plus, run: () => sceneRef.current?.zoomBy(1.2) },
           { label: "Zoom out", icon: Minus, run: () => sceneRef.current?.zoomBy(1 / 1.2) },
           { label: "Fit the office", icon: Maximize2, run: () => sceneRef.current?.resetView() },
+          { label: fullScreen ? "Leave full screen" : "Full screen", icon: fullScreen ? Minimize : Expand, run: toggleFullScreen },
         ].map(({ label, icon: Icon, run }) => (
           <button key={label} type="button" onClick={run} aria-label={label} title={label} className="flex h-9 w-9 items-center justify-center rounded-lg transition-colors hover:bg-surface-hover">
             <Icon className="h-4 w-4" />

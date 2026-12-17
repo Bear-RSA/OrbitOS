@@ -79,6 +79,13 @@ export interface OrbitCall {
    */
   joinsEventId?: string | null;
 
+  /**
+   * The virtual office's meeting room the call was started from
+   * ("atlas", "nova"…), so everyone sees it meet there. Null for a call
+   * placed anywhere else.
+   */
+  officeRoom?: string | null;
+
   status: CallStatus;
 
   /**

@@ -7,7 +7,10 @@ import type { Presence } from "@/lib/members/presence";
 import { presenceLabel, presenceTone } from "@/lib/members/presence";
 import type { OfficeTheme } from "@/lib/office/themes";
 import { inkOn } from "@/lib/office/themes";
-import { LOUNGE_LAYOUT, type WorldPlan, type WorldSeat } from "@/lib/office/world-plan";
+import { LOUNGE_LAYOUT, type HrOffice, type WorldPlan, type WorldSeat } from "@/lib/office/world-plan";
+
+/** What every room in a wing has: where it is, which side, front or back. */
+type WingRoomShape = HrOffice;
 
 /* ------------------------------------------------------------------ */
 /*  The 3D office                                                      */
@@ -42,10 +45,11 @@ export interface SceneLook {
   businessName: string;
 }
 
-/** A computer on a desk, and whose it is. */
+/** A computer on a desk, and whose it is. The HR desk's opens HR rather than a desktop. */
 export interface Computer {
   ownerId: string | null;
   label: string;
+  kind?: "hr";
 }
 
 export interface SeatState {
@@ -148,7 +152,7 @@ export function createOfficeScene(
   const scene = new T.Scene();
   const cam = new T.OrthographicCamera(-10, 10, 8, -8, 0.1, 160);
   const sun = new T.DirectionalLight(0xffedd7, 2);
-  sun.position.set(-6, 16, 8);
+  sun.position.set(0, 16, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.normalBias = 0.025;
@@ -220,6 +224,8 @@ export function createOfficeScene(
   let screenOff: T.Material = mat("#333147");
   let roomTags: { el: HTMLDivElement; x: number; z: number }[] = [];
   let officeTags: { el: HTMLDivElement; x: number; z: number; index: number }[] = [];
+  /** Tags whose text never changes, like the HR office's. */
+  let fixedTags: { el: HTMLDivElement; x: number; z: number }[] = [];
 
   function block(x: number, z: number, w: number, d: number) {
     blocks.push([x, z, w / 2 + 0.28, d / 2 + 0.28]);
@@ -263,6 +269,8 @@ export function createOfficeScene(
     roomTags = [];
     officeTags.forEach((t) => t.el.remove());
     officeTags = [];
+    fixedTags.forEach((t) => t.el.remove());
+    fixedTags = [];
   }
 
   function buildOffice(plan: WorldPlan, look: SceneLook) {
@@ -316,11 +324,13 @@ export function createOfficeScene(
       }
     }
 
-    /* Walls: back and left, open to the viewer. */
+    /* Walls: the back, and both sides alike; open to the viewer. */
     b(building, 0, 1.6, back - 0.08, W + 0.4, 3.3, 0.24, th.wallBack);
-    b(building, -halfW - 0.08, 1.6, 0, 0.24, 3.3, D + 0.25, th.wallSide);
     b(building, 0, 3.28, back - 0.08, W + 0.45, 0.09, 0.29, trim);
-    b(building, -halfW - 0.08, 3.28, 0, 0.29, 0.09, D + 0.37, trim);
+    for (const s of [-1, 1]) {
+      b(building, s * (halfW + 0.08), 1.6, 0, 0.24, 3.3, D + 0.25, th.wallSide);
+      b(building, s * (halfW + 0.08), 3.28, 0, 0.29, 0.09, D + 0.37, trim);
+    }
 
     /* The view out: sky, the city's two layers, lit windows. */
     const sky = texture(1024, 400, (c, w, h) => {
@@ -353,7 +363,6 @@ export function createOfficeScene(
     const signX = plan.signX;
     for (let x = signX - 4.77; x - 2.72 >= -halfW - 0.01; x -= 5.71) windows(x, back + 0.07, 5.45, 0);
     for (let x = signX + 4.77; x + 2.72 <= halfW + 0.01; x += 5.71) windows(x, back + 0.07, 5.45, 0);
-    for (let z = back + 3.16; z + 2 <= halfD - 0.2; z += 5.4) windows(-halfW + 0.07, z, 4, pi / 2);
 
     /* The brand sign, between the meeting rooms. */
     b(building, signX, 1.62, back + 0.11, 3.86, 3.28, 0.17, shade(look.accent, 0.55));
@@ -496,9 +505,10 @@ export function createOfficeScene(
       roomTags.push({ el: tag, x, z: z - d / 2 + 0.1 });
     }
 
-    /* Cubicles. */
-    const cubes = plan.cubicles;
-    if (cubes.length) {
+    /* Cubicles: two matching blocks, either side of the lounge. */
+    for (const side of [-1, 1] as const) {
+      const cubes = plan.cubicles.filter((c) => c.side === side);
+      if (!cubes.length) continue;
       const xs = cubes.map((c) => c.x);
       const zs = cubes.map((c) => c.z);
       const minX = Math.min(...xs);
@@ -506,50 +516,88 @@ export function createOfficeScene(
       const minZ = Math.min(...zs);
       const maxZ = Math.max(...zs);
       rug((minX + maxX) / 2, (minZ + maxZ) / 2 + 0.72, maxX - minX + 3.23, maxZ - minZ + 3.3, shade(th.planks[0], 0.82));
-      const lastColumn = Math.max(...cubes.map((c) => c.column));
       for (const c of cubes) {
         const colour = c.rgb ? rgbToHex(c.rgb) : th.partitions[c.column % 4];
         partition(c.x, c.z - 0.72, 3.04, 0.13, 1.63, colour);
-        partition(c.x - 1.54, c.z + 0.08, 0.12, 1.72, 1.46, colour);
-        if (c.column === lastColumn) partition(c.x + 1.54, c.z + 0.08, 0.12, 1.72, 1.46, colour);
+        // Each desk's wall on the wing side; the column by the lounge closes the block on its side too.
+        partition(c.x + c.side * 1.54, c.z + 0.08, 0.12, 1.72, 1.46, colour);
+        if (c.inner) partition(c.x - c.side * 1.54, c.z + 0.08, 0.12, 1.72, 1.46, colour);
         table(c.x, c.z, 2.86, 1.16);
         pc(c.x, c.z - 0.23, `desk-${c.index}`, { ownerId: c.ownerId, label: `Cubicle ${c.index + 1}` });
-        b(building, c.x - 0.97, 0.94, c.z + 0.24, 0.45, 0.04, 0.43, "#ffecc4");
-        mug(c.x + 0.76, 0.91, c.z + 0.02, c.index % 2 ? th.cushion : th.sill);
+        // Papers on the wing side, the mug by the lounge: mirrored with the block.
+        b(building, c.x + c.side * 0.97, 0.94, c.z + 0.24, 0.45, 0.04, 0.43, "#ffecc4");
+        mug(c.x - c.side * 0.76, 0.91, c.z + 0.02, c.index % 2 ? th.cushion : th.sill);
         chair(plan.seats.find((st) => st.id === `desk-${c.index}`)!, colour);
       }
     }
 
-    /* The directors' offices, down the right. */
-    for (const o of plan.offices) {
-      const colour = th.rooms[(o.index + 1) % th.rooms.length];
-      const left = o.x - o.w / 2;
+    /* A room in a wing: the wall onto the floor with a door in its middle, a wall
+       between it and the room behind, low rails along the outside, and a desk whose
+       computer faces the chair behind it, mirrored for the left wing. */
+    const wingRoom = (o: WingRoomShape, colour: string, key: string, computer: Computer) => {
+      const s = o.side;
       const top = o.z - o.d / 2;
+      const innerX = o.x - s * (o.w / 2 - 0.07);
+      const seg = (o.d - 1.7) / 2;
       rug(o.x, o.z, o.w - 0.3, o.d - 0.3, shade(colour, 0.9));
-      // The wall onto the floor, with a door in its middle; walls between offices; a low rail at the edges.
-      const gap = 1.7;
-      const seg = (o.d - gap) / 2;
-      partition(left + 0.07, top + seg / 2, 0.13, seg, 1.1, shade(colour, 0.85));
-      partition(left + 0.07, o.z + o.d / 2 - seg / 2, 0.13, seg, 1.1, shade(colour, 0.85));
-      if (o.index > 0) partition(o.x, top + 0.07, o.w, 0.13, 1.1, shade(colour, 0.85));
-      if (o.index === plan.offices.length - 1) partition(o.x, o.z + o.d / 2 - 0.07, o.w, 0.13, 0.64, shade(colour, 0.95));
-      partition(o.x + o.w / 2 - 0.07, o.z, 0.13, o.d, 0.64, shade(colour, 0.95));
-      // The desk, its computer facing the director, and a visitor's chair across it.
-      table(o.x - 0.1, o.z, 1.05, 2.3);
-      pc(o.x - 0.42, o.z, `office-${o.index}`, { ownerId: o.ownerId, label: `Office ${o.index + 1}` }, pi / 2);
-      mug(o.x - 0.1, 0.91, o.z + 0.75, th.cushion);
-      b(building, o.x - 0.15, 0.94, o.z - 0.75, 0.4, 0.04, 0.32, "#ffecc4");
-      for (const seat of plan.seats.filter((st) => st.areaId === `office-${o.index}`)) chair(seat, colour);
-      plant(o.x + o.w / 2 - 0.6, top + 0.6, 0.85);
-      // A bookcase against the far wall.
-      b(building, o.x + 1.6, 0.7, top + 0.32, 1.6, 1.4, 0.4, shade(th.tableTop, 0.7));
-      for (const y of [0.45, 0.9, 1.3]) b(building, o.x + 1.6, y, top + 0.5, 1.5, 0.05, 0.05, shade(th.tableTop, 0.5));
+      partition(innerX, top + seg / 2, 0.13, seg, 1.1, shade(colour, 0.85));
+      partition(innerX, o.z + o.d / 2 - seg / 2, 0.13, seg, 1.1, shade(colour, 0.85));
+      // The front room has the wall shared with the room behind it, and a low rail along the front.
+      if (o.row > 0) {
+        partition(o.x, top + 0.07, o.w, 0.13, 1.1, shade(colour, 0.85));
+        partition(o.x, o.z + o.d / 2 - 0.07, o.w, 0.13, 0.64, shade(colour, 0.95));
+      }
+      partition(o.x + s * (o.w / 2 - 0.07), o.z, 0.13, o.d, 0.64, shade(colour, 0.95));
+      table(o.x - s * 0.1, o.z, 1.05, 2.3);
+      pc(o.x - s * 0.42, o.z, key, computer, s * (pi / 2));
+      return top;
+    };
+    const wingTag = (o: WingRoomShape, colour: string) => {
       const tag = document.createElement("div");
       tag.className = "pointer-events-none absolute -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium shadow-lg";
       tag.style.background = shade(colour, 0.55);
       tag.style.color = "#fff";
       labelLayer.append(tag);
-      officeTags.push({ el: tag, x: o.x, z: top + 0.3, index: o.index });
+      return { el: tag, x: o.x, z: o.z - o.d / 2 + 0.3 };
+    };
+
+    /* The directors' offices, in the wings. */
+    for (const o of plan.offices) {
+      const s = o.side;
+      const colour = th.rooms[(o.index + 1) % th.rooms.length];
+      const top = wingRoom(o, colour, `office-${o.index}`, { ownerId: o.ownerId, label: `Office ${o.index + 1}` });
+      mug(o.x - s * 0.1, 0.91, o.z + 0.75, th.cushion);
+      b(building, o.x - s * 0.15, 0.94, o.z - 0.75, 0.4, 0.04, 0.32, "#ffecc4");
+      for (const seat of plan.seats.filter((st) => st.areaId === `office-${o.index}`)) chair(seat, colour);
+      plant(o.x + s * (o.w / 2 - 0.6), top + 0.6, 0.85);
+      // A bookcase against the far wall.
+      b(building, o.x + s * 1.6, 0.7, top + 0.32, 1.6, 1.4, 0.4, shade(th.tableTop, 0.7));
+      for (const y of [0.45, 0.9, 1.3]) b(building, o.x + s * 1.6, y, top + 0.5, 1.5, 0.05, 0.05, shade(th.tableTop, 0.5));
+      block(o.x + s * 1.6, top + 0.32, 1.6, 0.4);
+      officeTags.push({ ...wingTag(o, colour), index: o.index });
+    }
+
+    /* The HR office: a desk whose computer opens HR, and the filing. */
+    {
+      const hr = plan.hr;
+      const s = hr.side;
+      const colour = th.rooms[0];
+      const top = wingRoom(hr, colour, "hr", { ownerId: null, label: "HR desk", kind: "hr" });
+      // A tray of forms and a mug on the desk.
+      b(building, hr.x - s * 0.15, 0.94, hr.z - 0.75, 0.42, 0.06, 0.34, "#ffecc4");
+      b(building, hr.x - s * 0.15, 0.98, hr.z - 0.75, 0.38, 0.02, 0.3, "#ffffff");
+      mug(hr.x - s * 0.1, 0.91, hr.z + 0.75, th.sill);
+      for (const seat of plan.seats.filter((st) => st.areaId === "hr")) chair(seat, colour);
+      // Filing cabinets against the back wall, drawers picked out.
+      for (const dx of [1.15, 1.85]) {
+        b(building, hr.x + s * dx, 0.65, top + 0.38, 0.62, 1.3, 0.5, shade(th.frame, 1.25));
+        for (const y of [0.35, 0.75, 1.15]) b(building, hr.x + s * dx, y, top + 0.64, 0.2, 0.05, 0.04, th.trim);
+      }
+      block(hr.x + s * 1.5, top + 0.38, 1.4, 0.5);
+      plant(hr.x + s * (hr.w / 2 - 0.55), hr.z + hr.d / 2 - 0.55, 0.75);
+      const tag = wingTag(hr, colour);
+      tag.el.textContent = "HR office · Leave";
+      fixedTags.push(tag);
     }
 
     /* The lounge. */
@@ -993,13 +1041,15 @@ export function createOfficeScene(
   let w = 1;
   let h = 1;
   /* The page's chrome: the header and title above, the dock below. The office fills what's between. */
-  const CHROME_TOP = 96;
-  const CHROME_BOTTOM = 104;
-  const CHROME_SIDE = 16;
+  const CHROME_TOP = 84;
+  const CHROME_BOTTOM = 92;
+  const CHROME_SIDE = 8;
+  // Straight down the middle aisle, so the mirrored office reads as mirrored.
+  const VIEW = V(0, 19, 28);
   function updateCamera() {
     // Measure the whole office as the camera sees it, centred, then fit it to the space between the chrome.
     const base = V(0, 0.56, 0);
-    cam.position.copy(base).add(V(8, 19, 27));
+    cam.position.copy(base).add(VIEW);
     cam.lookAt(base);
     cam.updateMatrixWorld();
     let minX = Infinity;
@@ -1022,7 +1072,7 @@ export function createOfficeScene(
     const cy = (minY + maxY) / 2;
     const middle = CHROME_TOP + roomH / 2;
     const focus = pan.clone().add(base);
-    cam.position.copy(focus).add(V(8, 19, 27));
+    cam.position.copy(focus).add(VIEW);
     cam.lookAt(focus);
     const left = cx - w / 2 / unit;
     const top = cy + middle / unit;
@@ -1166,7 +1216,7 @@ export function createOfficeScene(
         autoPlaced = false;
         if (seated) standUp();
         if (path.length || pendingSeat) cancelWalk();
-        const v = V(dx, 0, dz).normalize().applyAxisAngle(V(0, 1, 0), 0.288).multiplyScalar(dt * 3.6);
+        const v = V(dx, 0, dz).normalize().applyAxisAngle(V(0, 1, 0), 0).multiplyScalar(dt * 3.6);
         if (free(p.x + v.x, p.z)) p.x += v.x;
         if (free(p.x, p.z + v.z)) p.z += v.z;
         me.g.rotation.y = Math.atan2(v.x, v.z);
@@ -1182,7 +1232,7 @@ export function createOfficeScene(
           travel -= d;
         }
         moving = true;
-        if (!path.length) me.g.rotation.y = 0.3;
+        if (!path.length) me.g.rotation.y = 0;
       } else if (arrive) {
         const fn = arrive;
         arrive = null;
@@ -1210,7 +1260,7 @@ export function createOfficeScene(
       actor.label.style.top = `${((1 - at.y) * h) / 2}px`;
       index++;
     }
-    for (const tag of officeTags) {
+    for (const tag of [...officeTags, ...fixedTags]) {
       const at = V(tag.x, 2.6, tag.z).project(cam);
       tag.el.style.left = `${((at.x + 1) * w) / 2}px`;
       tag.el.style.top = `${((1 - at.y) * h) / 2}px`;
@@ -1265,6 +1315,9 @@ export function createOfficeScene(
       const screen = screens.get(`office-${o.index}`);
       if (screen) screen.material = o.lit ? screenOn : screenOff;
     }
+    // HR is always open.
+    const hrScreen = screens.get("hr");
+    if (hrScreen) hrScreen.material = screenOn;
 
     for (const slot of slots.values()) slot.occupiedBy = null;
     const placedIds = new Set<string>();

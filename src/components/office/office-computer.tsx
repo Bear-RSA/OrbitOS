@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import {
   Briefcase,
   CalendarDays,
+  CalendarOff,
   FolderKanban,
   ListChecks,
   Lock,
@@ -21,6 +22,7 @@ import type { PageKey } from "@/lib/access/pages";
 import type { OfficeDesk } from "@/lib/office/desk";
 import { cn } from "@/lib/utils/classnames";
 
+import { HrDesk } from "./office-hr";
 import { TasksPanel } from "./office-tools";
 
 /* ------------------------------------------------------------------ */
@@ -44,6 +46,7 @@ export interface ComputerApp {
 
 const APPS: (ComputerApp & { icon: typeof Users })[] = [
   { id: "tasks", label: "My tasks", href: null, page: null, icon: ListChecks },
+  { id: "hr", label: "HR · Leave", href: null, page: null, icon: CalendarOff },
   { id: "desk", label: "Sales desk", href: "/desk", page: "desk", icon: Briefcase },
   { id: "projects", label: "Projects", href: "/projects", page: "projects", icon: FolderKanban },
   { id: "calendar", label: "Calendar", href: "/calendar", page: "calendar", icon: CalendarDays },
@@ -164,6 +167,12 @@ export function OfficeComputer({
               <Window title={app.label} onClose={() => setOpen(null)}>
                 {app.href ? (
                   <iframe src={app.href} title={app.label} className="h-full w-full border-0 bg-ground" />
+                ) : app.id === "hr" ? (
+                  <div className="h-full overflow-y-auto bg-ground p-4">
+                    <div className="mx-auto max-w-xl">
+                      <HrDesk viewerId={viewerId} />
+                    </div>
+                  </div>
                 ) : (
                   <div className="h-full overflow-y-auto bg-ground p-4 text-ink">
                     <TasksPanel desk={desk} setDesk={setDesk} onClose={() => setOpen(null)} onFocus={() => setOpen(null)} />

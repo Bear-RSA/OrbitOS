@@ -20,6 +20,8 @@ const uid = z.string().trim().min(1, "Required").max(128, "Not a valid user.");
 
 export const startCallSchema = z.object({
   targetUid: uid,
+  /** The virtual office's meeting room it was started from, so everyone sees it meet there. */
+  officeRoom: z.enum(["atlas", "nova", "orion", "vega"]).nullish(),
 });
 
 export const callIdSchema = z.string().trim().min(1).max(128);

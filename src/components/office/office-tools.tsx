@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Armchair, Coffee, FileText, ListChecks, Map as MapIcon, Smile, Timer, Users, X } from "lucide-react";
+import { Armchair, Briefcase, Coffee, FileText, ListChecks, Map as MapIcon, Phone, Smile, Timer, Users, X } from "lucide-react";
 
 import { getOfficeDeskAction, saveOfficeDeskAction } from "@/app/actions/office";
 import { presenceTone, type Presence } from "@/lib/members/presence";
@@ -27,7 +27,7 @@ import type { PresenceMode, UserPreferences } from "@/types/preferences";
 /*  end.                                                               */
 /* ------------------------------------------------------------------ */
 
-export type ToolPanel = "spaces" | "team" | "tasks" | "focus" | "minutes" | "avatar" | "seats" | "notes" | "break";
+export type ToolPanel = "spaces" | "team" | "tasks" | "focus" | "minutes" | "avatar" | "seats" | "notes" | "break" | "hr" | "meeting";
 
 export const DOCK: { id: ToolPanel; label: string; icon: typeof Users }[] = [
   { id: "spaces", label: "Spaces", icon: MapIcon },
@@ -35,6 +35,7 @@ export const DOCK: { id: ToolPanel; label: string; icon: typeof Users }[] = [
   { id: "tasks", label: "Tasks", icon: ListChecks },
   { id: "focus", label: "Focus", icon: Timer },
   { id: "minutes", label: "Minutes", icon: FileText },
+  { id: "hr", label: "HR", icon: Briefcase },
   { id: "avatar", label: "Avatar", icon: Smile },
   { id: "seats", label: "Seats", icon: Armchair },
 ];
@@ -509,16 +510,24 @@ export function SpacesPanel({
   rooms,
   onGo,
   onNotes,
+  onStart,
+  cannotStart,
   onLounge,
   onDesk,
+  onHr,
   names,
   onClose,
 }: {
   rooms: MeetingRoom[];
   onGo: (room: MeetingRoom) => void;
   onNotes: (room: MeetingRoom) => void;
+  /** Start a meeting in this room: pick who, then ring them. */
+  onStart: (room: MeetingRoom) => void;
+  /** Why no meeting can be started now (you're already in a call), or null. */
+  cannotStart: string | null;
   onLounge: () => void;
   onDesk: (() => void) | null;
+  onHr: () => void;
   names: Map<string, string>;
   onClose: () => void;
 }) {
@@ -544,8 +553,22 @@ export function SpacesPanel({
                 Notes
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => onStart(room)}
+              disabled={!!cannotStart || room.occupantIds.length > 0}
+              title={cannotStart ?? (room.occupantIds.length > 0 ? "A meeting is running here" : undefined)}
+              className={cn(primary, "mt-2 flex h-8 w-full items-center justify-center gap-1.5")}
+            >
+              <Phone className="h-3.5 w-3.5" /> Start meeting here
+            </button>
           </li>
         ))}
+        <li>
+          <button type="button" onClick={onHr} className={cn(control, "flex h-9 w-full items-center justify-center gap-2")}>
+            <Briefcase className="h-3.5 w-3.5" /> HR office · Leave
+          </button>
+        </li>
         <li className="flex gap-2">
           {onDesk && (
             <button type="button" onClick={onDesk} className={cn(control, "flex h-9 flex-1 items-center justify-center gap-2")}>
@@ -557,6 +580,74 @@ export function SpacesPanel({
           </button>
         </li>
       </ul>
+    </Panel>
+  );
+}
+
+/* ---------- starting a meeting ---------- */
+
+/** How many people a meeting can ring in besides you: the rest of a room's chairs. */
+export const MAX_MEETING_INVITES = 9;
+
+export function MeetingPanel({
+  room,
+  people,
+  error,
+  onStart,
+  onClose,
+}: {
+  room: MeetingRoom;
+  /** Everyone but you, in the order to list them. */
+  people: { id: string; name: string; presence: Presence; quiet: boolean }[];
+  /** Why the meeting can't start now, if it can't. */
+  error: string | null;
+  /** Ring the picked people, the first one first. */
+  onStart: (ids: string[]) => void;
+  onClose: () => void;
+}) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (id: string) =>
+    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= MAX_MEETING_INVITES ? p : [...p, id]));
+  const reachable = people.filter((p) => p.presence !== "offline");
+  const away = people.filter((p) => p.presence === "offline");
+  const row = (p: (typeof people)[number], disabled: boolean) => (
+    <li key={p.id}>
+      <label className={cn("flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13px]", disabled ? "text-ink-dim" : "cursor-pointer text-ink hover:bg-surface-hover")}>
+        <input type="checkbox" checked={picked.includes(p.id)} disabled={disabled} onChange={() => toggle(p.id)} className="h-4 w-4 accent-violet-600" />
+        <span className={cn("h-2 w-2 shrink-0 rounded-full", presenceTone(p.presence))} />
+        <span className="min-w-0 flex-1 truncate">{p.name}</span>
+        {p.presence === "in-call" && <span className="text-[11px] text-ink-dim">in a call</span>}
+        {p.quiet && p.presence !== "in-call" && !disabled && <span className="text-[11px] text-ink-dim">do not disturb</span>}
+      </label>
+    </li>
+  );
+  return (
+    <Panel title={`Meeting in ${room.name}`} onClose={onClose}>
+      <p className="mb-3 text-[12px] text-ink-dim">
+        Pick who to invite. The first person you tick is rung first; once someone picks up, everyone else is rung in, and you all meet round the {room.name} table.
+      </p>
+      {reachable.length === 0 ? (
+        <p className="text-[13px] text-ink-muted">Nobody else is in right now.</p>
+      ) : (
+        <ul className="flex max-h-72 flex-col gap-0.5 overflow-y-auto">{reachable.map((p) => row(p, false))}</ul>
+      )}
+      {away.length > 0 && (
+        <details className="mt-2">
+          <summary className="cursor-pointer list-none text-[12px] text-ink-dim hover:text-ink">Not in · {away.length}</summary>
+          <ul className="mt-1 flex flex-col gap-0.5">{away.map((p) => row(p, true))}</ul>
+        </details>
+      )}
+      {picked.length >= MAX_MEETING_INVITES && <p className="mt-2 text-[12px] text-ink-dim">That fills the room&apos;s chairs.</p>}
+      {error && <p className="mt-2 text-[12px] text-orbit-red">{error}</p>}
+      <button
+        type="button"
+        disabled={picked.length === 0 || !!error}
+        onClick={() => onStart(picked)}
+        className={cn(primary, "mt-3 flex h-9 w-full items-center justify-center gap-1.5")}
+      >
+        <Phone className="h-3.5 w-3.5" />
+        {picked.length === 0 ? "Pick someone to invite" : `Start meeting · ${picked.length + 1} people`}
+      </button>
     </Panel>
   );
 }

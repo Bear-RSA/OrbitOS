@@ -369,7 +369,7 @@ export async function startCallAction(input: unknown): Promise<CallActionResult>
     if (!parsed.success) {
       return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid call." };
     }
-    const { targetUid } = parsed.data;
+    const { targetUid, officeRoom } = parsed.data;
 
     const caller = await requireCaller();
     if (!caller.ok) return { success: false, error: caller.error };
@@ -434,6 +434,7 @@ export async function startCallAction(input: unknown): Promise<CallActionResult>
       participants: [caller.uid],
       participantNames: { [caller.uid]: caller.name },
       joinsCallId: null,
+      officeRoom: officeRoom ?? null,
       status: "ringing",
       ringingExpiresAt: AdminTimestamp.fromDate(
         new Date(Date.now() + RING_TIMEOUT_SECONDS * 1000)
