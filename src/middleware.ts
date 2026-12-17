@@ -26,6 +26,9 @@ import { isPublicPath } from "@/lib/auth/public-routes";
  */
 const AUTH_ROUTES = new Set(["/login", "/signup"]);
 
+const LOCAL_FIREBASE =
+  process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === "true";
+
 /**
  * Next.js metadata routes. These are fetched by unauthenticated social and
  * search crawlers that never carry a session cookie, and they have no file
@@ -75,6 +78,12 @@ export function middleware(request: NextRequest) {
   if (isPublicPath(pathname)) {
     return NextResponse.next();
   }
+
+  // Local Firebase only (`npm run emulators`): no sign-in journey. The page
+  // loads and signs itself in behind its loader (lib/firebase/local-sign-in),
+  // and the session cookie follows. Never in a production build, and never
+  // without the emulator flag, which production does not set.
+  if (!hasSession && LOCAL_FIREBASE) return NextResponse.next();
 
   if (!hasSession) {
     const url = resolve(request, "/login");

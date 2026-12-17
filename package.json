@@ -5,10 +5,13 @@
   "scripts": {
     "predev": "node scripts/check-path-case.js",
     "dev": "next dev",
+    "emulators": "node scripts/emulators.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ext .ts,.tsx",
+    "pretest": "node scripts/check-path-case.js",
     "test": "vitest run",
+    "pretest:watch": "node scripts/check-path-case.js",
     "test:watch": "vitest",
     "test:rules": "npm --prefix tests/firestore-rules install --no-audit --no-fund && npm --prefix tests/firestore-rules test"
   },

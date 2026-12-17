@@ -17,5 +17,15 @@ tsc-errors*.txt
 tsc-test*.txt
 .env*
 
+# Local Firebase: the copy of the live data (scripts/clone-firestore.js) and
+# the emulators' saved state. Real customer data, never committed. Service
+# account keys belong outside the repo; these catch one dropped in by mistake.
+.local-firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*service-account*.json
+*-firebase-adminsdk-*.json
+
 # Launch video project from /brag; rendered media, kept out of the repo.
 brag-output/

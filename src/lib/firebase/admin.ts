@@ -15,6 +15,17 @@ function getAdminApp(): App {
     return _app;
   }
 
+  // Local Firebase (`npm run emulators`): the Admin SDK finds the emulators
+  // through FIRESTORE_EMULATOR_HOST and FIREBASE_AUTH_EMULATOR_HOST, and they
+  // take no credential, so none is needed or parsed.
+  if (process.env.FIRESTORE_EMULATOR_HOST && process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+    _app = initializeApp(
+      { projectId: process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "demo-orbitos" },
+      "admin"
+    );
+    return _app;
+  }
+
   _app = initializeApp({
     credential: cert({
       projectId: process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "",

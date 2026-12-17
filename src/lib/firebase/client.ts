@@ -2,14 +2,17 @@ import { initializeApp, getApps } from "firebase/app";
 import {
   browserLocalPersistence,
   browserSessionPersistence,
+  connectAuthEmulator,
   getAuth,
   indexedDBLocalPersistence,
   initializeAuth,
   type Auth,
 } from "firebase/auth";
 import {
+  connectFirestoreEmulator,
   getFirestore,
   initializeFirestore,
+  memoryLocalCache,
   persistentLocalCache,
   persistentMultipleTabManager,
   type Firestore,
@@ -25,6 +28,9 @@ const firebaseConfig = {
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+
+/** Pointed at local Firebase rather than production. See `.env.example`. */
+const LOCAL_FIREBASE = process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === "true";
 
 /**
  * Auth without the popup/redirect resolver.
@@ -65,6 +71,13 @@ function createAuth(): Auth {
 function createDb(): Firestore {
   if (typeof window === "undefined") return getFirestore(app);
   try {
+    /* Local Firebase (`npm run emulators`) gets a memory cache, so a
+       reseeded or reloaded local database is never shadowed by records
+       cached from an earlier run, and long polling, which a slow local
+       machine keeps alive where the streaming channel times out. */
+    if (LOCAL_FIREBASE) {
+      return initializeFirestore(app, { localCache: memoryLocalCache(), experimentalForceLongPolling: true });
+    }
     return initializeFirestore(app, {
       localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
     });
@@ -75,4 +88,22 @@ function createDb(): Firestore {
 
 export const auth = createAuth();
 export const db = createDb();
+
+/**
+ * Local Firebase, for working on a copy of the data (`npm run emulators`).
+ *
+ * Only when NEXT_PUBLIC_FIREBASE_EMULATORS is "true", which production
+ * never sets. Both connects throw if the instance was already used or
+ * connected (a hot reload re-runs this module), and the first connection
+ * is the one that counts, so a repeat is ignored.
+ */
+if (typeof window !== "undefined" && LOCAL_FIREBASE) {
+  try {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  } catch {}
+  try {
+    connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  } catch {}
+}
+
 export default app;

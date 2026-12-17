@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useRef } from "r
 import { User as FirebaseUser } from "firebase/auth";
 import { doc, onSnapshot, Unsubscribe } from "firebase/firestore";
 import { clearSession, onAuthChange, syncSession } from "@/lib/firebase/auth";
+import { LOCAL_SIGN_IN, signInLocally } from "@/lib/firebase/local-sign-in";
 import { isPublicPath } from "@/lib/auth/public-routes";
 import { db } from "@/lib/firebase/client";
 import { User } from "@/types/auth";
@@ -97,6 +98,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           subscribeToProfile(fbUser.uid, thisGeneration);
         })();
+      } else if (LOCAL_SIGN_IN) {
+        // Local Firebase only: sign in by ourselves, and this listener runs
+        // again with the user. If that fails, carry on as signed out.
+        void signInLocally().then((signedIn) => {
+          if (signedIn || thisGeneration !== generation) return;
+          setUser(null);
+          setSessionStatus("pending");
+          setLoading(false);
+        });
       } else {
         const signedOut = () => {
           if (thisGeneration !== generation) return;
