@@ -457,7 +457,13 @@ export function createOfficeScene(
           ctx.fillStyle = "#fff8fd";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.font = "bold 43px Arial";
+          // Shrink to fit: a long room name must not run off the sign.
+          let size = 43;
+          ctx.font = `bold ${size}px Arial`;
+          while (size > 20 && ctx.measureText(text).width > 510) {
+            size -= 2;
+            ctx.font = `bold ${size}px Arial`;
+          }
           ctx.fillText(text, 270, 47);
         }).material
       );
