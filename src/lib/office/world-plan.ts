@@ -190,8 +190,8 @@ const ROOM_PITCH = 10.1;
 const ROOM_INSET = 2.8;
 const CUBICLE_PITCH_X = 3.19;
 const CUBICLE_PITCH_Z = 4.1;
-/** From the wall of the wing to the middle of the outermost desk. */
-const CUBICLE_MARGIN = 2.18;
+/** From the wall of the wing to the middle of the outermost desk: leaves a walkway along the wing. */
+const CUBICLE_MARGIN = 2.9;
 /** Half a cubicle's width, partition to partition. */
 const CUBICLE_HALF = 1.54;
 /** From the back wall to the first row of desks. */
@@ -232,11 +232,10 @@ export const LOUNGE_LAYOUT = {
   sofaB: { x: 2.45, z: 0.25, angle: -Math.PI / 2 },
   coffeeTable: { x: 0, z: 0.25 },
   bar: { x: 0, z: -2.55, w: 3.2, d: 1.0 },
+  // Only by the bar at the back: plants at the front corners stood in the way in.
   plants: [
     [-3.6, -2.75, 1.0],
     [3.6, -2.75, 1.0],
-    [-3.6, 2.85, 0.85],
-    [3.6, 2.85, 0.85],
   ] as [number, number, number][],
 };
 
@@ -289,7 +288,8 @@ export function planWorld(
   const wanted = Math.max(2, Math.min(MAX_ROOMS, Math.max(groups.length, furthestAsked + 1)));
   const roomCount = Math.min(MAX_ROOMS, wanted + (wanted % 2));
   const sideRooms = roomCount / 2;
-  const coreHalfW = 3.1 + ROOM_PITCH * sideRooms;
+  // Room to walk: the aisles down the sides and beside the lounge are kept wide enough to pass in.
+  const coreHalfW = 3.9 + ROOM_PITCH * sideRooms;
   // A wing down each side.
   const halfW = coreHalfW + WING_W;
 
@@ -472,8 +472,9 @@ export function planWorld(
   const plants: [number, number, number][] = [
     [-1.15, back + 0.95, 1.1],
     [1.15, back + 0.95, 1.1],
-    [-coreHalfW + 0.76, back + 7.55, 1.15],
-    [coreHalfW - 0.76, back + 7.55, 1.15],
+    // In the dead corner beside the outer meeting rooms, not where the walkways meet.
+    [-coreHalfW + 0.7, back + 0.9, 1.1],
+    [coreHalfW - 0.7, back + 0.9, 1.1],
     ...LOUNGE_LAYOUT.plants.map(([x, z, s]) => [lounge.x + x, lounge.z + z, s] as [number, number, number]),
   ];
 

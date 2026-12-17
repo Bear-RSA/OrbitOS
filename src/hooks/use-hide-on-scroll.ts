@@ -26,7 +26,10 @@ export function useHideOnScroll(enabled: boolean): boolean {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    if (!enabled) {
+    /* Touch screens keep the bar pinned. A phone's own address bar slides in and
+       out on the same scroll, resizing the page under it, and the two fighting
+       made the bar flash; it is also where the tabs are hardest to reach for. */
+    if (!enabled || window.matchMedia("(pointer: coarse)").matches) {
       setHidden(false);
       return;
     }

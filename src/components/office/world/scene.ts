@@ -517,7 +517,7 @@ export function createOfficeScene(
         mug(x + offset + 0.25, 0.925, z + side, th.sill);
       }
       const tag = document.createElement("div");
-      tag.className = "pointer-events-none absolute hidden -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium shadow-lg";
+      tag.className = "pointer-events-none absolute hidden -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full px-1.5 py-0.5 text-[8px] sm:px-3 sm:py-1 sm:text-[11px] font-medium shadow-lg";
       tag.style.background = shade(colour, 0.55);
       tag.style.color = "#fff";
       labelLayer.append(tag);
@@ -574,7 +574,7 @@ export function createOfficeScene(
     };
     const wingTag = (o: WingRoomShape, colour: string) => {
       const tag = document.createElement("div");
-      tag.className = "pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-medium shadow-lg ring-1 ring-white/25";
+      tag.className = "pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[8px] sm:px-3 sm:py-1 sm:text-[11px] font-medium shadow-lg ring-1 ring-white/25";
       tag.style.background = shade(colour, 0.55);
       tag.style.color = "#fff";
       labelLayer.append(tag);

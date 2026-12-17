@@ -82,7 +82,7 @@ export function AppHeader({ user, hide = DEFAULT_HIDE, actions, variant = "shell
       className={cn(
         /* A fixed radius of half the height, not `rounded-full`: the glass
            engine reads the computed radius in px and 9999px is no shape. */
-        "relative h-14 rounded-[28px] px-2 ring-1 ring-inset ring-line/[0.08]",
+        "relative rounded-[28px] px-2 ring-1 ring-inset ring-line/[0.08] sm:h-14",
         sticky ? "chrome-bar" : "transition-shadow duration-quick ease-spring",
         sticky && scrolled && "shadow-raised",
         sticky ? "sticky top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-40 mb-12 mt-3" : "",
@@ -91,10 +91,13 @@ export function AppHeader({ user, hide = DEFAULT_HIDE, actions, variant = "shell
     >
       {/* Three tracks so the nav sits on the page's centre line rather
           than wherever the two side clusters happen to leave it. */}
-      <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 tracking-tight">
+      {/* On a phone there isn't room for all three in one row: the logo and your
+          controls share the top row and the tabs get the full width beneath, so
+          every tab is in reach rather than squeezed down to one. */}
+      <div className="grid grid-cols-[auto_1fr] grid-rows-[3.5rem_auto] items-center gap-x-4 tracking-tight sm:h-14 sm:grid-cols-[1fr_auto_1fr] sm:grid-rows-1">
         {/* Each grid cell is wrapped so the reveal can fade it without
             touching the transitions its own controls already carry. */}
-        <div data-chrome-part="side" className="justify-self-start">
+        <div data-chrome-part="side" className="col-start-1 row-start-1 justify-self-start">
           <Link
             href="/dashboard"
             aria-label="OrbitOS home"
@@ -123,11 +126,11 @@ export function AppHeader({ user, hide = DEFAULT_HIDE, actions, variant = "shell
           </Link>
         </div>
 
-        <div data-chrome-part="centre" className="min-w-0">
+        <div data-chrome-part="centre" className="col-span-2 row-start-2 min-w-0 pb-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:pb-0">
           <AppNav uid={user.id} orgId={user.orgId} hide={hide} />
         </div>
 
-        <div data-chrome-part="side" className="flex shrink-0 items-center justify-end gap-2">
+        <div data-chrome-part="side" className="col-start-2 row-start-1 flex shrink-0 items-center justify-end gap-2 sm:col-start-3">
           {actions}
           <HelpMenu />
           <SettingsLink />

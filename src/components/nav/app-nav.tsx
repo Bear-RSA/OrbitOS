@@ -203,7 +203,7 @@ export function AppNav({ uid, orgId, className, hide }: AppNavProps) {
                 }}
                 onBlur={leaveTip}
                 className={cn(
-                  "group/nav relative inline-flex h-9 min-w-9 items-center justify-center rounded-full px-4",
+                  "group/nav relative inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2.5 sm:px-4",
                   "transition-[color,background-color,transform] duration-quick ease-spring",
                   "active:scale-[0.96] active:duration-press active:ease-press [-webkit-tap-highlight-color:transparent]",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-base",

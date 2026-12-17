@@ -527,7 +527,7 @@ export default function OfficePage() {
       </div>
 
       {/* Where you are, and who else is. */}
-      <header data-office-chrome="top" className="pointer-events-none absolute left-5 top-24 z-20 sm:left-8">
+      <header data-office-chrome="top" className="pointer-events-none absolute left-5 top-[8.25rem] z-20 sm:left-8 sm:top-24">
         <div className="pointer-events-auto flex items-center gap-3">
           <h1 className="text-3xl font-light tracking-tight text-white drop-shadow">{orgName ? `${orgName} office` : "Office"}</h1>
           {isOwner && !draft && (
@@ -569,7 +569,7 @@ export default function OfficePage() {
       </header>
 
       {/* The panel on the right: customising, someone picked, or a tool. */}
-      <aside className="absolute right-3 top-24 z-20 flex max-h-[calc(100dvh-13rem)] w-[min(340px,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto text-ink sm:right-5">
+      <aside className="absolute right-3 top-[8.25rem] z-20 flex max-h-[calc(100dvh-15rem)] sm:top-24 sm:max-h-[calc(100dvh-13rem)] w-[min(340px,calc(100vw-1.5rem))] flex-col gap-3 overflow-y-auto text-ink sm:right-5">
         {draft && (
           <div className={panelCard}>
             <OfficeCustomiser
@@ -762,7 +762,7 @@ export default function OfficePage() {
       <nav
         data-office-chrome="bottom"
         aria-label="Office tools"
-        className="absolute bottom-5 left-1/2 z-20 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 gap-0.5 overflow-x-auto rounded-2xl bg-surface-card/95 p-1.5 text-ink shadow-raised ring-1 ring-line/[0.08] backdrop-blur"
+        className="absolute bottom-5 left-1/2 z-20 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-surface-card/95 p-1.5 text-ink shadow-raised ring-1 ring-line/[0.08] backdrop-blur"
       >
         {DOCK.map(({ id, label, icon: Icon }) => {
           const active = panel === id || (id === "focus" && panel === "break");

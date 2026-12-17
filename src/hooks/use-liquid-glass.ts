@@ -25,6 +25,9 @@ import { RefObject, useEffect, useState, useSyncExternalStore } from "react";
 const QUERIES = [
   "(prefers-reduced-transparency: reduce)",
   "(prefers-contrast: more)",
+  /* Phones and tablets keep the CSS material: the SVG lens re-samples the page on
+     every scrolled frame, and on a phone's GPU it flickered and flashed. */
+  "(pointer: coarse)",
 ];
 
 function isChromium(): boolean {
@@ -34,8 +37,8 @@ function isChromium(): boolean {
 }
 
 function readSupport(): boolean {
-  const [lessTransparency, moreContrast] = QUERIES.map((q) => window.matchMedia(q).matches);
-  return isChromium() && !lessTransparency && !moreContrast;
+  const [lessTransparency, moreContrast, touch] = QUERIES.map((q) => window.matchMedia(q).matches);
+  return isChromium() && !lessTransparency && !moreContrast && !touch;
 }
 
 function subscribe(onChange: () => void): () => void {
