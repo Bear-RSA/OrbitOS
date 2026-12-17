@@ -848,7 +848,7 @@ dialog.rec .db{padding:20px 24px 48px}
 
 <section class="view" id="v-leads">
   <div class="top"><div><h1>All leads</h1><p>Website revamps, sites that are down, and tenders. Click a row to update it: stage, next date, owner, call notes and messages.</p></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="upLeads" type="button">Upload a leads list</button><button class="btn pri" id="newLead" type="button">Add a lead</button><input type="file" id="liFile" accept=".csv,.tsv,.txt,.xlsx,text/csv" hidden></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="upLeads" type="button">Upload a leads list</button><button class="btn" id="packLeads" type="button" title="100 businesses researched for a website revamp, AI chatbot and lead funnel. Leads already in your list are matched by name, website and email, not added twice.">Add the research pack</button><button class="btn pri" id="newLead" type="button">Add a lead</button><input type="file" id="liFile" accept=".csv,.tsv,.txt,.xlsx,text/csv" hidden></div></div>
   <p class="note" id="liDone" role="status" style="margin:0 0 12px"></p>
   <div class="lviews" id="lViews" role="tablist" aria-label="Saved views"></div>
   <div class="filters">
@@ -2710,6 +2710,12 @@ $('#liFile').addEventListener('change',async e=>{const file=e.target.files[0];if
   if(!map.includes('name')){const i=map.findIndex(x=>!x&&head[map.indexOf(x)]!==undefined);map[i<0?0:i]='name'}
   li={file:file.name,head,data,map};$('#liDone').textContent='';$('#liMsg').textContent='';liRender();$('#liDlg').showModal()}
  catch(x){$('#liDone').textContent='Could not read that file: '+x.message}});
+$('#packLeads').addEventListener('click',async()=>{$('#liDone').textContent='Loading the research pack…';
+ try{const p=await api('/api/desk/research-pack'),keys=['name','site','phone','email','wa','dm','sector','address','pains','research','services'];
+  const rows=(p.leads||[]).map(l=>keys.map(k=>String(l[k]??'')));if(!rows.length){$('#liDone').textContent='The research pack is empty.';return}
+  li={file:p.name||'Research pack',head:keys.map(k=>(LI_FIELDS.find(([x])=>x===k)||[,k])[1]),data:rows,map:keys.slice()};
+  $('#liKind').value='revamp';$('#liDone').textContent='';$('#liMsg').textContent='';liRender();$('#liDlg').showModal()}
+ catch(x){$('#liDone').textContent='Could not load the research pack: '+x.message}});
 function liBuild(){const idx={};li.map.forEach((f,i)=>{if(f&&idx[f]==null)idx[f]=i});const byN=new Map(),byD=new Map(),byE=new Map();
  for(const l of arr()){if(nk(l.name))byN.set(nk(l.name),l);if(dk(l.site))byD.set(dk(l.site),l);for(const m of String(l.email||'').toLowerCase().match(/[^\s;,]+@[^\s;,]+/g)||[])byE.set(m,l)}
  const pick=$('#liKind').value,seen=new Set(),out=[];
