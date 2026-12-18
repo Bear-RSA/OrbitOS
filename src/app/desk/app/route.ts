@@ -9,7 +9,8 @@ import { requireDeskCaller } from "@/lib/desk/access";
 /*  The desk is one self-contained HTML app, brought over from the     */
 /*  standalone MiraiStack desk. It is served from here, not from       */
 /*  public/, because everything in public/ is reachable signed out.    */
-/*  /desk frames it under the OrbitOS header.                          */
+/*  /desk frames it under the OrbitOS header, and so do /accounting   */
+/*  and /hr's payroll, each with ?mode= so only its sections show.     */
 /*                                                                     */
 /*  Its libraries and logo are in public/desk/, which is what its      */
 /*  relative paths (vendor/..., logo.png) resolve to from this URL.    */
@@ -27,7 +28,10 @@ export async function GET(req: Request) {
     return new NextResponse("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 
-  const html = await readFile(FILE, "utf8");
+  // Which tab framed it: the sales desk, Accounting or HR's payroll. Only these three words ever reach the page.
+  const asked = new URL(req.url).searchParams.get("mode");
+  const mode = asked === "accounting" || asked === "hr" ? asked : "sales";
+  const html = (await readFile(FILE, "utf8")).replace("<head>", `<head><script>window.DESK_MODE="${mode}"</script>`);
   return new NextResponse(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",

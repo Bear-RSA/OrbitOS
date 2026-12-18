@@ -40,10 +40,13 @@ const longDate = (s: string) => {
   return new Date(y, m - 1, d).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
 };
 
+/** Money lives under Accounting now; everything else is the sales desk's. */
+const ACCOUNTING_SECTIONS = new Set(["money", "invoices", "receipts", "expenses", "accounts", "goals"]);
+
 function OpenLink({ section, label }: { section: string; label: string }) {
   return (
     <Link
-      href={`/desk#${section}`}
+      href={`${ACCOUNTING_SECTIONS.has(section) ? "/accounting" : "/desk"}#${section}`}
       aria-label={label}
       title={label}
       className={cn(

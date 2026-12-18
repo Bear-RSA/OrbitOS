@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import { OrbitLoader } from "@/components/brand/orbit-loader";
-import { ORBIT_TRAVEL, type OrbitTravel } from "@/components/marketing/orbit-backdrop";
+import { DeskFrame } from "@/components/desk/desk-frame";
 import { AppHeader } from "@/components/nav/app-header";
 import { useAuth } from "@/contexts/auth-context";
 import { isDeskOrg } from "@/lib/desk/access-client";
@@ -26,40 +26,9 @@ import { isDeskOrg } from "@/lib/desk/access-client";
 /*  paints the frame an opaque ground.                                 */
 /* ------------------------------------------------------------------ */
 
-const travel = (detail: OrbitTravel) =>
-  window.dispatchEvent(new CustomEvent<OrbitTravel>(ORBIT_TRAVEL, { detail }));
-
-/** Passes the framed desk's scroll and section on to the orbit backdrop. */
-function followFrame(frame: HTMLIFrameElement) {
-  const win = frame.contentWindow;
-  if (!win) return;
-  const onScroll = () => {
-    const max = win.document.documentElement.scrollHeight - win.innerHeight;
-    travel({ progress: max > 0 ? Math.min(1, Math.max(0, win.scrollY / max)) : 0 });
-  };
-  const onSection = () => {
-    const links = [...win.document.querySelectorAll("nav.side a[data-v]")];
-    const at = links.findIndex((a) => a.getAttribute("href") === win.location.hash);
-    travel({ section: Math.max(0, at) });
-    onScroll();
-  };
-  // The listeners go with the frame's own window when it is unloaded.
-  win.addEventListener("scroll", onScroll, { passive: true });
-  win.addEventListener("hashchange", onSection);
-  onSection();
-}
-
 export default function DeskPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
-  // A link such as /desk#goals (from the dashboard cards) opens that
-  // section: the hash is handed on to the framed desk, which routes on it.
-  const [section, setSection] = useState("");
-  useEffect(() => {
-    const h = window.location.hash;
-    if (/^#[a-z]{1,20}$/.test(h)) setSection(h);
-  }, []);
-
   useEffect(() => {
     if (!loading && !user) router.push("/login?redirect=%2Fdesk");
   }, [loading, user, router]);
@@ -89,12 +58,7 @@ export default function DeskPage() {
     <div className="flex h-[calc(100dvh-2.5rem-env(safe-area-inset-bottom,0px))] flex-col bg-ground text-ink">
       <AppHeader user={user} variant="flush" />
       <main className="mt-3 min-h-0 flex-1 overflow-hidden">
-        <iframe
-          src={`/desk/app${section}`}
-          title="MiraiStack sales desk"
-          className="h-full w-full border-0 bg-transparent"
-          onLoad={(e) => followFrame(e.currentTarget)}
-        />
+        <DeskFrame mode="sales" title="MiraiStack sales desk" />
       </main>
     </div>
   );

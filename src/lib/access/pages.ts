@@ -61,6 +61,8 @@ export function pagesOf(person: Holder): PageKey[] {
 /** Transcripts are reached from Messages, so they open and close with it. */
 const PAGE_PATHS: readonly [string, PageKey][] = [
   ["/desk", "desk"],
+  // Accounting is the desk's money, in a tab of its own, so it opens with the desk.
+  ["/accounting", "desk"],
   ["/projects", "projects"],
   ["/calendar", "calendar"],
   ["/teams", "teams"],

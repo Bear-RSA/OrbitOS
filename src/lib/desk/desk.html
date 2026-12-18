@@ -836,6 +836,7 @@ dialog.rec .db{padding:20px 24px 48px}
 <main>
 <div class="banner" id="banner"></div>
 
+<section class="view" id="v-locked"><div class="empty"><h2>For admins</h2><p>This part of the desk is for the workspace's admins. Ask an Owner if you need it.</p></div></section>
 <section class="view" id="v-overview">
   <div class="top"><div><h1 id="ovTitle">Sales desk</h1><p id="ovSub">Every lead, concept website, tender and proposal in one place, shared by the whole team. All amounts in Rand.</p></div></div>
   <div id="ovBody"></div>
@@ -1291,7 +1292,7 @@ const DIAL_OFF=true;document.body.classList.toggle('nodial',DIAL_OFF);
 let role=localStorage.deskRole||'admin', profile={}, teamInfo=null, payouts=new Map();
 const isEmp=()=>role==='employee';
 const ADMIN_VIEWS=new Set(['invoices','receipts','salaries','tenders','money','expenses','accounts','goals','settings']);
-function takeWho(r){if(!r)return;if(r.role&&r.role!==role){role=r.role;teamInfo=null;teamTried=false}if(r.role)localStorage.deskRole=r.role;if(r.profile)profile=r.profile;document.body.classList.toggle('emp',isEmp());$('#navSet').href=isEmp()?'#profile':'#settings';if(isEmp()&&ADMIN_VIEWS.has(location.hash.slice(1)))location.hash='#overview'}
+function takeWho(r){if(!r)return;if(r.role&&r.role!==role){role=r.role;teamInfo=null;teamTried=false}if(r.role)localStorage.deskRole=r.role;if(r.profile)profile=r.profile;document.body.classList.toggle('emp',isEmp());$('#navSet').href=isEmp()?'#profile':'#settings';if(isEmp()&&ADMIN_VIEWS.has(location.hash.slice(1)))location.hash='#'+(MODE==='sales'?'overview':'locked')}
 const canWrite=true, db=true;
 
 /* ---------- shared data (Vercel API) ---------- */
@@ -1312,10 +1313,30 @@ async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,o
 const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- navigation ---------- */
-const VIEWS=['invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
-function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer')){v='overview';history.replaceState(null,'','#overview')}
+/* One desk, three tabs. The same app and data serve the sales desk (/desk),
+   Accounting (/accounting) and HR's payroll (/hr); the page that frames it says
+   which with window.DESK_MODE, and only that tab's sections show. A link to a
+   section of another tab opens that tab. */
+const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MODE:'sales';
+const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','commission','events','content','dialer'],accounting:['money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
+const SHARED_VIEWS=['settings','profile','history','services','locked'];
+const MODE_HOME={sales:'overview',accounting:'money',hr:'salaries'};
+const MODE_URL={sales:'/desk',accounting:'/accounting',hr:'/hr?tab=payroll'};
+const inMode=v=>MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v);
+const modeOf=v=>Object.keys(MODE_VIEWS).find(m=>MODE_VIEWS[m].includes(v));
+const VIEWS=['locked','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+function route(){const asked=location.hash.slice(1);let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
+ if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+v;return}v=MODE_HOME[MODE]}
+ if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer'))v=MODE==='sales'?'overview':'locked';
+ if(v!==asked)history.replaceState(null,'','#'+v);
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
+/* Only this tab's sections in the menu, and headings with nothing left under them go too. */
+(()=>{const nav=$('nav.side');if(!nav)return;
+ nav.querySelectorAll('a[data-v]').forEach(a=>{if(a.id!=='navSet'&&!inMode(a.dataset.v))a.hidden=true});
+ nav.querySelectorAll('.navh').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('navh')){if(n.matches('a[data-v]')&&!n.hidden&&n.id!=='navSet')any=true;n=n.nextElementSibling}if(!any)h.hidden=true});
+ const name={sales:'Sales desk',accounting:'Accounting',hr:'Payroll'}[MODE];const b=nav.querySelector('.brand b');if(b)b.textContent=name;document.title='MiraiStack '+name.toLowerCase();
+ if(MODE!=='sales'){const f=$('#dialFab');if(f)f.hidden=true}})();
 
 /* ---------- people ---------- */
 function resolveNames(){}
@@ -3329,7 +3350,7 @@ $('#bulkBar').addEventListener('click',e=>{if(e.target.id==='bApply')bulkApply()
 function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
-let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1)||'overview';
+let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1)||MODE_HOME[MODE];
  if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 

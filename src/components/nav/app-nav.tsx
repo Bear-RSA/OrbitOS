@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LayoutGrid, FolderKanban, CalendarDays, Users, Building2, MessageSquare, Ticket, Briefcase, Lock, Settings, LucideIcon } from "lucide-react";
+import { LayoutGrid, FolderKanban, CalendarDays, Users, Building2, MessageSquare, Ticket, Briefcase, Calculator, IdCard, Lock, Settings, LucideIcon } from "lucide-react";
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
 import { useAuth } from "@/contexts/auth-context";
 import { canOpenPage, pageForPath } from "@/lib/access/pages";
 import { isDeskOrg } from "@/lib/desk/access-client";
+import { isHrAdmin } from "@/lib/hr/staff";
+import { normaliseRole } from "@/lib/members/rank";
 import { cn } from "@/lib/utils/classnames";
 
 /* ------------------------------------------------------------------ */
@@ -32,12 +34,18 @@ interface NavItem {
   ownerOnly?: boolean;
   /** Shown only in the workspace that owns the sales desk. */
   deskOnly?: boolean;
+  /** Only for the Owner and Executives, who run the money (the desk's admins). */
+  adminOnly?: boolean;
 }
 
 const ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutGrid },
   /* MiraiStack's own sales desk; no other workspace sees it. */
   { href: "/desk", label: "Sales desk", icon: Briefcase, deskOnly: true },
+  /* The same desk's money and payroll, in tabs of their own. */
+  { href: "/accounting", label: "Accounting", icon: Calculator, deskOnly: true, adminOnly: true },
+  /* Staff records and leave for everyone; payroll inside it for admins. */
+  { href: "/hr", label: "HR", icon: IdCard },
   { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/teams", label: "Teams", icon: Users },
@@ -76,7 +84,10 @@ export function AppNav({ uid, orgId, className, hide }: AppNavProps) {
   const items = ITEMS.filter((item) => {
     const page = pageForPath(item.href);
     return (
-      (!item.deskOnly || isDeskOrg(orgId)) && !hide?.includes(item.href) && (!page || canOpenPage(user, page))
+      (!item.deskOnly || isDeskOrg(orgId)) &&
+      (!item.adminOnly || isHrAdmin(normaliseRole(user?.role))) &&
+      !hide?.includes(item.href) &&
+      (!page || canOpenPage(user, page))
     );
   });
 
