@@ -51,7 +51,26 @@ export type InvoiceCompany = {
   account: string;
   branch: string;
   accType: string;
+  /** The company's own online payment page, https only. `{number}` and `{amount}` are filled in per invoice. */
+  payLink: string;
 };
+
+/** The company's payment page for one invoice, with `{number}` and `{amount}` filled in. */
+export function payLinkFor(co: Pick<InvoiceCompany, "payLink">, number: string, amount: number): string {
+  if (!co.payLink) return "";
+  return co.payLink.replace(/\{number\}/g, encodeURIComponent(number)).replace(/\{amount\}/g, amount.toFixed(2));
+}
+
+/** An https link, or "" for anything else: it is printed on invoices and put in emails. */
+export function cleanPayLink(v: unknown): string {
+  const s = str(v, 400);
+  try {
+    const u = new URL(s.replace(/\{(number|amount)\}/g, "x"));
+    return u.protocol === "https:" && u.hostname.includes(".") ? s : "";
+  } catch {
+    return "";
+  }
+}
 
 export const str = (v: unknown, max = 200) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
 export const num = (v: unknown, min: number, max: number) => {
@@ -108,6 +127,7 @@ export function cleanCompany(raw: unknown): InvoiceCompany {
     account: str(r.account, 40),
     branch: str(r.branch, 20),
     accType: str(r.accType, 40),
+    payLink: cleanPayLink(r.payLink),
   };
 }
 
@@ -153,6 +173,7 @@ export function invoiceHtml(inv: Invoice, co: InvoiceCompany): string {
   const fromLines = [co.address && br(co.address), co.reg && `Reg. no. ${esc(co.reg)}`, co.vat && `VAT no. ${esc(co.vat)}`, co.email && esc(co.email), co.phone && esc(co.phone), co.web && esc(co.web)].filter(Boolean);
   const toLines = [inv.client.contact && `Attention: ${esc(inv.client.contact)}`, inv.client.address && br(inv.client.address), inv.client.vat && `VAT no. ${esc(inv.client.vat)}`, inv.client.email && esc(inv.client.email), inv.client.phone && esc(inv.client.phone)].filter(Boolean);
   const bank = [["Bank", co.bank], ["Account holder", co.holder || co.name], ["Account number", co.account], ["Branch code", co.branch], ["Account type", co.accType], ["Reference", inv.number]].filter(([, v]) => v);
+  const link = payLinkFor(co, inv.number, t.due);
   const rows = inv.lines.map((l) => `<tr><td><b>${esc(l.name)}</b>${l.detail ? `<span>${esc(l.detail)}</span>` : ""}${l.monthly ? `<span>Billed monthly</span>` : ""}</td><td class="n">${esc(String(l.qty))}</td><td class="n">${rand(l.price)}</td><td class="n">${rand(l.qty * l.price)}</td></tr>`).join("");
   const sums = [
     ["Subtotal", rand(t.sub)],
@@ -194,6 +215,7 @@ th.n{padding-left:12px}
 .pay dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
 .pay dt{color:#6b7079}.pay dd{margin:0}
 .pay p{margin:0;font-size:12px;color:#3c4048}
+.pay .online{margin-top:10px}.pay .online a{color:#16181d;font-weight:600;word-break:break-all}
 footer{font-size:11px;color:#8b9099;border-top:1px solid #e4e1d9;padding-top:4mm}
 </style></head><body><div class="pg">
 <header><div class="co"><b>${esc(co.name)}</b>${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
@@ -202,7 +224,7 @@ footer{font-size:11px;color:#8b9099;border-top:1px solid #e4e1d9;padding-top:4mm
 ${kindLine ? `<p class="kind">${esc(kindLine)}</p>` : ""}
 <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table>
 <div class="sum">${sums.map(([a, b]) => `<div><span>${esc(a)}</span><span>${b}</span></div>`).join("")}<div class="due"><span>Amount due</span><span>${rand(t.due)}</span></div></div>
-<div class="pay"><div><h2>How to pay</h2>${bank.length ? `<dl>${bank.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : `<p>Banking details to follow.</p>`}</div>
+<div class="pay"><div><h2>How to pay</h2>${bank.length ? `<dl>${bank.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : `<p>Banking details to follow.</p>`}${link ? `<p class="online">Or pay online: <a href="${esc(link)}">${esc(link)}</a></p>` : ""}</div>
 <div>${inv.notes ? `<h2>Notes</h2><p>${br(inv.notes)}</p>` : ""}</div></div>
 <footer>Please use the invoice number as your payment reference. Thank you for your business.</footer>
 </div></body></html>`;

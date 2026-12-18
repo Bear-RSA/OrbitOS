@@ -1,9 +1,8 @@
-import nodemailer from "nodemailer";
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
-import { readDeskMail, readDeskWho } from "@/lib/desk/people";
+import { explainMailError, openMailbox } from "@/lib/desk/mailer";
+import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
-import { unseal } from "@/lib/desk/seal";
 import { mutateDesk, readDeskLead } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
@@ -24,37 +23,17 @@ const OPT_OUT = 'If you would rather not hear from us, reply "unsubscribe" and w
 
 export const maxDuration = 30;
 
-function explain(err: unknown): string {
-  const m = String((err as Error)?.message || err || "");
-  if (/535|auth|credentials|Invalid login/i.test(m))
-    return "Zoho refused the login. Use an app password from your Zoho account (accounts.zoho.com, Security, App passwords) and check the mail server under My profile.";
-  if (/ENOTFOUND|ECONNREFUSED|ETIMEDOUT|timeout/i.test(m))
-    return "Could not reach the Zoho mail server. Check the server choice under My profile.";
-  if (/550|553|relay|not allowed/i.test(m))
-    return "Zoho would not send from that address. The sender must be your own Zoho mailbox.";
-  return `Zoho could not send the email: ${m.slice(0, 160)}`;
-}
-
 export async function POST(req: Request) {
   return withDeskCaller(async (caller) => {
     const b = await readJson(req);
-    const mail = await readDeskMail(caller.orgId, caller.uid);
-    const pass = unseal(mail?.pass);
-    if (!mail || !pass) return deskJson({ error: "Connect your Zoho mailbox under My profile first" }, 400);
-
-    const transport = nodemailer.createTransport({
-      host: mail.host || "smtppro.zoho.com",
-      port: 465,
-      secure: true,
-      auth: { user: mail.user, pass },
-      connectionTimeout: 12_000,
-      greetingTimeout: 12_000,
-    });
+    const mailbox = await openMailbox(caller.orgId, caller.uid);
+    if (!mailbox) return deskJson({ error: "Connect your Zoho mailbox under My profile first" }, 400);
+    const { transport, user } = mailbox;
 
     try {
       if (b.test) {
         await transport.verify();
-        return deskJson({ ok: true, message: `Connected to Zoho as ${mail.user}` });
+        return deskJson({ ok: true, message: `Connected to Zoho as ${user}` });
       }
 
       const to = String(b.to || "").split(/[,;\s]+/).filter(Boolean);
@@ -88,7 +67,7 @@ export async function POST(req: Request) {
       }
 
       const info = await transport.sendMail({
-        from: { name: `${caller.name} | MiraiStack`, address: mail.user },
+        from: { name: `${caller.name} | MiraiStack`, address: user },
         to,
         subject,
         text,
@@ -115,10 +94,10 @@ export async function POST(req: Request) {
           console.error("[Desk] Sent an email but could not log it:", err);
         }
       }
-      return deskJson({ ok: true, message: `Sent from ${mail.user}`, logged });
+      return deskJson({ ok: true, message: `Sent from ${user}`, logged });
     } catch (err) {
       console.error("[Desk] Zoho mail failed:", (err as Error)?.message);
-      return deskJson({ error: explain(err) }, 502);
+      return deskJson({ error: explainMailError(err) }, 502);
     } finally {
       transport.close();
     }

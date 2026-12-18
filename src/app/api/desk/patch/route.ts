@@ -11,6 +11,10 @@ export async function POST(req: Request) {
     const body = await readJson(req);
     try {
       const ops = validateOps(body.ops);
+      // Reminder settings name whose mailbox the morning run sends from: /api/desk/reminders only.
+      if (ops.some((op) => op.col === "settings" && op.id === "reminders")) {
+        return deskJson({ error: "Change payment reminders under Invoice settings" }, 400);
+      }
       const who = await readDeskWho(caller.orgId, caller.uid);
       await mutateDesk(caller.orgId, ops, caller.name, who);
       return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role });

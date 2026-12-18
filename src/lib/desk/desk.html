@@ -752,6 +752,9 @@ dialog.rec .db{padding:20px 24px 48px}
 .cltl{max-height:560px;overflow:auto}
 .clsu{display:grid;gap:14px}.clsu .chk span{display:grid;gap:2px}.clsu .chk small{color:var(--ink2)}
 #setupDlg{width:min(640px,calc(100vw - 32px))}
+.remcard{display:grid;gap:8px}.remi{display:grid;gap:3px;min-width:0}.remi details{margin-top:4px}.remi summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+.remsub{margin:8px 0 0;font-weight:600;font-size:13px}.remtx{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.5;margin:6px 0 0;padding:12px;border:1px solid var(--line);border-radius:10px;max-width:640px}
+.remnone{margin:0 0 18px}
 .rcard h3 .note{font-size:12px;font-variant-numeric:tabular-nums}
 .rcard .fubar{display:grid;gap:8px;padding:0;background:none;border:0;box-shadow:none;margin:0}
 .rcard .fubar .note{margin:0;font-size:13px}
@@ -962,6 +965,7 @@ dialog.rec .db{padding:20px 24px 48px}
     <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" type="button" id="invSetBtn">Invoice settings</button><button class="btn pri" type="button" id="invNew">New invoice</button></div></div>
   <div class="figs" id="invFigs"></div>
   <div id="invReady"></div>
+  <div id="invRem"></div>
   <div class="lviews" id="invTabs" role="tablist" aria-label="Invoices by status"></div>
   <div id="invBody"></div>
 </section>
@@ -1312,6 +1316,7 @@ let me='', key='orbitos'; // signed in through OrbitOS; the session cookie goes 
 /* Calling is locked for now, as on the standalone desk. Bringing the dialer back also needs an /api/desk/call route. */
 const DIAL_OFF=true;document.body.classList.toggle('nodial',DIAL_OFF);
 /* The role only decides what is drawn; the server withholds the rest (lib/desk/roles). Remembered so the menu does not flicker on load. */
+const REM_DEFAULT={on:true,before:2,after:[3,7,14],auto:false,from:null};let remPol={...REM_DEFAULT};
 let role=localStorage.deskRole||'admin', profile={}, teamInfo=null, payouts=new Map();
 const isEmp=()=>role==='employee';
 const ADMIN_VIEWS=new Set(['invoices','receipts','salaries','tenders','money','expenses','accounts','goals','settings']);
@@ -1328,7 +1333,7 @@ async function api(path,body){
 function applyState(s){
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
- money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
+ money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
@@ -3434,6 +3439,7 @@ function renderInvoices(){const el=$('#invBody');if(!el)return;if(!leadsReady){e
  el.innerHTML=L.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Number</th><th>Client</th><th>Type</th><th>Issued</th><th>Due</th><th class="num">Amount due</th><th>Status</th></tr></thead><tbody>${L.map(v=>{const s=st(v);return `<tr data-inv="${esc(v.id)}" tabindex="0"><td><b>${esc(v.number)}</b>${v.repeat==='monthly'?'<br><span class="note">Repeats monthly</span>':''}</td><td><div class="lid">${av(v.client?.name)}<div><b>${esc(v.client?.name||'No client yet')}</b><span class="note">${esc(v.client?.email||'')}</span></div></div></td><td>${esc(INV_KIND[v.kind]||'')}</td><td>${esc(fmtD(v.issued))}</td><td>${s==='Paid'?`<span class="due none">Paid ${esc(fmtD(v.paidAt))}</span>`:s==='Void'?'<span class="due none">Void</span>':dueTag(v.due)}</td><td class="num">${esc(rc(invTot(v).due))}</td><td><span class="pill ${INV_PILL[s]}">${s}</span></td></tr>`}).join('')}</tbody></table></div>`
   :`<div class="empty"><h2>${V.length?'Nothing here':'No invoices yet'}</h2><p>${V.length?'Pick another tab.':'Start one with New invoice, or from a lead under Ready to invoice.'}</p></div>`;
  $('#nInv').textContent=late.length||'';
+ loadRem();
 }
 
 /* ---- the editor ---- */
@@ -3442,7 +3448,7 @@ function openInv(data){invEd=JSON.parse(JSON.stringify(data));invEd.lines=(invEd
 function invLeadOpts(sel){return `<option value="">Someone else (type the details)</option>`+arr().filter(l=>l.kind!=='tender').sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<option value="${esc(l.id)}" ${l.id===sel?'selected':''}>${esc(l.name)}</option>`).join('')}
 function drawInv(){const v=invEd,ro=v.status==='Paid'||v.status==='Void',c=v.client||{},on=new Set(v.lines.map(x=>x.k));
  $('#invTitle').textContent=v.id?`${v.number}`:'New invoice';
- $('#invSub').innerHTML=`<span class="pill ${INV_PILL[invState(v)]}">${invState(v)}</span>${v.lead&&leads.get(v.lead)?` <button class="link" type="button" data-open="${esc(v.lead)}">${esc(leads.get(v.lead).name)}</button>`:''}`;
+ $('#invSub').innerHTML=`<span class="pill ${INV_PILL[invState(v)]}">${invState(v)}</span>${v.lead&&leads.get(v.lead)?` <button class="link" type="button" data-open="${esc(v.lead)}">${esc(leads.get(v.lead).name)}</button>`:''}${remSent(v)}`;
  const F2=(lab,k,val,o={})=>`<label class="f">${esc(lab)}${o.ta?`<textarea data-iv="${k}" ${ro?'disabled':''}>${esc(val)}</textarea>`:`<input data-iv="${k}" type="${o.type||'text'}" value="${esc(val)}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${ro?'disabled':''}>`}</label>`;
  const cat=invCatalogue().map(([g,items])=>items.length?`<details class="rsec" ${g==='Website packages'||items.some(x=>on.has(x.k))?'open':''}><summary><span>${esc(g)}</span></summary><div class="invcat">${items.map(x=>`<label class="chk"><input type="checkbox" data-ick="${esc(x.k)}" ${on.has(x.k)?'checked':''} ${ro?'disabled':''}><span>${esc(x.name)}<small>${x.price?esc(R(x.price))+(x.monthly?' a month':''):'On quote'}</small></span></label>`).join('')}</div></details>`:'').join('');
  const rows=v.lines.map((x,i)=>`<tr><td><input data-il="${i}" data-f="name" value="${esc(x.name)}" aria-label="Item" ${ro?'disabled':''}><input data-il="${i}" data-f="detail" value="${esc(x.detail||'')}" placeholder="Detail (optional)" aria-label="Detail" class="sub" ${ro?'disabled':''}></td><td><input data-il="${i}" data-f="qty" type="number" min="0" step="1" value="${esc(x.qty)}" aria-label="Quantity" ${ro?'disabled':''}></td><td><input data-il="${i}" data-f="price" type="number" step="0.01" value="${esc(x.price)}" aria-label="Unit price in rand" ${ro?'disabled':''}></td><td class="num">${esc(rc((+x.qty||0)*(+x.price||0)))}${x.monthly?'<br><span class="note">a month</span>':''}</td><td>${ro?'':`<button class="btn sm" type="button" data-ilx="${i}" aria-label="Remove ${esc(x.name)}">Remove</button>`}</td></tr>`).join('');
@@ -3495,7 +3501,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
   try{const co=invCo(),snap={...invEd,co};invEd=snap;const j=await invPdfData();const tt=invTot(snap),first=String(snap.client.contact||'').split(' ')[0];
    const bank=[co.bank&&'Bank: '+co.bank,'Account holder: '+(co.holder||co.name),co.account&&'Account number: '+co.account,co.branch&&'Branch code: '+co.branch,'Reference: '+snap.number].filter(Boolean).join('\n');
    const title=co.vat?'Tax invoice':'Invoice';
-   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
+   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}${payLinkOf(co,snap)?'\n\nOr pay online: '+payLinkOf(co,snap):''}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
    await invSaveNow({status:'Sent',sentAt:new Date().toISOString(),sentTo:to,co});drawInv();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='invPaid'){const on=$('#invPaidOn').value||today();t.disabled=true;
   try{const v=invEd,tt=invTot(v),only=v.lines.every(x=>x.monthly);
@@ -3515,10 +3521,43 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-inv]')){const v=invoices.get(e.target.dataset.inv);if(v)openInv(v)}});
 $('#invNew').addEventListener('click',()=>openInv(blankInv()));
 /* Invoice settings: whose name is on it and where to pay. Admin-only, like all settings. */
-const INV_FIELDS=[['name','Business name'],['address','Business address',1],['reg','Company registration number'],['vat','VAT number (leave empty if not VAT registered)'],['email','Email for accounts'],['phone','Phone'],['web','Website'],['bank','Bank'],['holder','Account holder'],['account','Account number'],['branch','Branch code'],['accType','Account type'],['prefix','Invoice number starts with'],['days','Days to pay'],['notes','Default note on every invoice',1]];
-$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}>`}</label>`).join('')}</div>`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
-$('#invSetSave').addEventListener('click',async()=>{const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});try{await send([{col:'settings',id:'invoicing',set}]);$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
+const INV_FIELDS=[['name','Business name'],['address','Business address',1],['reg','Company registration number'],['vat','VAT number (leave empty if not VAT registered)'],['email','Email for accounts'],['phone','Phone'],['web','Website'],['bank','Bank'],['holder','Account holder'],['account','Account number'],['branch','Branch code'],['accType','Account type'],['payLink','Online payment link (optional, https). Put {number} and {amount} in it to fill in the invoice number and amount',2],['prefix','Invoice number starts with'],['days','Days to pay'],['notes','Default note on every invoice',1]];
+$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
+$('#invSetSave').addEventListener('click',async()=>{$('#invSetMsg').textContent='';const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});if(set.payLink&&!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(set.payLink)){$('#invSetMsg').textContent='The online payment link must start with https:// and be a full web address.';return}try{await send([{col:'settings',id:'invoicing',set}]);await saveRemPol();$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
 $('#invSetClose').addEventListener('click',()=>$('#invSetDlg').close());
+
+/* ---- payment links and reminders ---- */
+/* The company's own payment page goes on every invoice and in the emails, with {number} and {amount}
+   filled in (lib/desk/invoice). Reminders for sent, unpaid invoices are worked out on the server
+   (lib/desk/reminders): they wait here for someone to press Send, or go out each morning from the
+   mailbox of the admin who turned automatic sending on. */
+function payLinkOf(co,v){const l=String(co?.payLink||'');if(!/^https:\/\//i.test(l))return '';return l.replace(/\{number\}/g,encodeURIComponent(v.number||'')).replace(/\{amount\}/g,invTot(v).due.toFixed(2))}
+const remLabel=r=>r.step==='before'?`due in ${-r.days} day${r.days===-1?'':'s'}`:`${r.days} day${r.days===1?'':'s'} overdue${r.last?', final reminder':r.nth>1?', reminder '+r.nth:''}`;
+function remSent(v){const R=Array.isArray(v.reminders)?v.reminders:[];if(!R.length)return '';const last=R[R.length-1];return ` <span class="note">${R.length} reminder${R.length===1?'':'s'} sent, the last on ${esc(fmtD(String(last.t||'').slice(0,10)))}</span>`}
+let rem={due:[],key:'',err:'',msg:''};
+function remKey(){return today()+JSON.stringify(remPol)+[...invoices.values()].map(v=>[v.id,v.status,v.due,v.sentTo,(v.reminders||[]).length].join(':')).join('|')}
+async function loadRem(force){if(isEmp()||!$('#invRem'))return;const k=remKey();if(!force&&k===rem.key){drawRem();return}rem.key=k;
+ try{const r=await api('/api/desk/reminders');rem.due=r.due||[];rem.err=''}catch(e){rem.err=e.message}drawRem()}
+function drawRem(){const el=$('#invRem');if(!el)return;const P=remPol,D=rem.due;
+ if(P.on===false){el.innerHTML='';return}
+ const how=P.auto&&P.from?`They go out automatically at 9:00 each morning from ${esc(P.from.name)} (${esc(P.from.email)}).`:'They go out when you press Send, from your own mailbox. Automatic sending is under Invoice settings.';
+ const msg=rem.msg?`<p class="note" role="status">${esc(rem.msg)}</p>`:'';
+ if(rem.err){el.innerHTML=`<p class="note">Payment reminders: ${esc(rem.err)}</p>`;return}
+ el.innerHTML=D.length?`<div class="card invready remcard"><h3>Payment reminders due <span class="note">${D.length}</span></h3><p class="note" style="margin:0">${how}</p>${D.map(r=>`<div class="item"><div class="remi"><div><b>${esc(r.client||'Client')}</b> <span class="note">${esc(r.number)}</span></div><small class="note">${esc(remLabel(r))} · ${esc(rc(r.amount))} · to ${esc(r.to.join(', '))}</small><details><summary>Read the email</summary><p class="remsub">${esc(r.subject)}</p><pre class="remtx">${esc(r.text)}</pre></details></div><button class="btn sm pri" type="button" data-remsend="${esc(r.id)}">Send</button></div>`).join('')}${D.length>1?`<div><button class="btn sm" type="button" data-remall>Send all ${D.length}</button></div>`:''}${msg}</div>`
+  :`<p class="note remnone">No payment reminders due today. ${how}</p>${msg}`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-remsend],[data-remall]');if(!b)return;
+ const ids=b.dataset.remsend?[b.dataset.remsend]:rem.due.map(r=>r.id);b.disabled=true;b.textContent='Sending…';
+ try{const r=await api('/api/desk/reminders',{send:ids});rem.msg=[r.sent.length?`Sent ${r.sent.length} reminder${r.sent.length===1?'':'s'}.`:'',...r.failed.map(f=>`${f.number} was not sent: ${f.error}`)].filter(Boolean).join(' ');takeWho(r);applyState(r.state)}
+ catch(x){rem.msg='Not sent: '+x.message;b.disabled=false;b.textContent='Send';drawRem()}});
+function remSettings(){const P=remPol,can=!!profile.mail?.ready;
+ return `<section class="rcard clsu" style="margin-top:16px"><h3>Payment reminders</h3>
+ <label class="chk"><input type="checkbox" id="rm_on" ${P.on!==false?'checked':''}> <span><b>Remind clients about sent invoices that are not paid</b><small>Each reminder is a short, polite email with the amount, your banking details and your payment link.</small></span></label>
+ <div class="grid2"><label class="f">Days before the due date (0 for none)<input id="rm_before" type="number" min="0" max="30" value="${esc(P.before??2)}"></label><label class="f">Days after the due date<input id="rm_after" value="${esc((P.after||[]).join(', '))}" placeholder="3, 7, 14"></label></div>
+ <label class="chk"><input type="checkbox" id="rm_auto" ${P.auto?'checked':''} ${can||P.auto?'':'disabled'}> <span><b>Send them automatically at 9:00 each morning</b><small>${P.auto&&P.from?`From ${esc(P.from.name)}'s mailbox (${esc(P.from.email)}). To send from yours instead, untick, save, then tick it again.`:can?'From your own Zoho mailbox. Until this is on, they wait in Invoices for someone to press Send.':'Connect your Zoho mailbox under My profile first: they go out from it.'}</small></span></label></section>`}
+async function saveRemPol(){const on=$('#rm_on');if(!on)return;const after=[...new Set($('#rm_after').value.split(/[,;\s]+/).map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=120))].sort((a,b)=>a-b).slice(0,6);
+ const pol={on:on.checked,before:Math.max(0,Math.min(30,Math.round(+$('#rm_before').value||0))),after,auto:$('#rm_auto').checked};const cur=remPol;
+ if(pol.on===(cur.on!==false)&&pol.before===(cur.before??2)&&JSON.stringify(pol.after)===JSON.stringify(cur.after||[])&&pol.auto===!!cur.auto)return;
+ const r=await api('/api/desk/reminders',{policy:pol});takeWho(r);applyState(r.state);rem.key=''}
 
 /* ---------- clients ---------- */
 /* Every won deal is a client. #clients lists them; #clients/<lead id> is one client's page: the
