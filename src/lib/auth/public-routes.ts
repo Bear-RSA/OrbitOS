@@ -46,8 +46,19 @@ export const PUBLIC_ROUTES = new Set([
  * only leads the desk generated a site for (`app/s/[id]/route`). Its
  * `/respond` is the same page's Accept, Feedback and Book a callback
  * buttons; it only ever changes that one lead (`app/s/[id]/respond/route`).
+ *
+ * `/portal/<token>` is a client's private portal, shared from the desk.
+ * They have no account; the 43-character random token is the key, checked
+ * server-side against a hash (`lib/desk/portal-store`). `/invoice/<id>`
+ * under it shows one of that client's own invoices. Only the token's shape
+ * is public: a wrong, expired or switched-off token gets a dead-end page.
  */
-export const PUBLIC_PREFIXES = [/^\/rsvp\//, /^\/call\/r_[0-9a-f]{24}$/, /^\/s\/[\w-]{1,80}(\/respond)?$/];
+export const PUBLIC_PREFIXES = [
+  /^\/rsvp\//,
+  /^\/call\/r_[0-9a-f]{24}$/,
+  /^\/s\/[\w-]{1,80}(\/respond)?$/,
+  /^\/portal\/[\w-]{43}(\/invoice\/[\w-]{1,80})?$/,
+];
 
 /** True for any path the route gate lets through without a session. */
 export function isPublicPath(pathname: string): boolean {

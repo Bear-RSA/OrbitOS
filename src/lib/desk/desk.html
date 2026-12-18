@@ -794,6 +794,24 @@ dialog.rec .db{padding:20px 24px 48px}
 .rlinks b{font-size:13px;font-weight:500}
 .rlinks span{font-size:12px;color:rgb(var(--o-blue));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+.wasetup{display:grid;gap:12px;margin-bottom:16px}.wasteps{margin:0;padding-left:20px;display:grid;gap:8px}.wasteps code,.waenv code,.wanew code{font-size:12.5px;background:var(--panel);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.waenv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:8px 0 0}.waenv dt{white-space:nowrap}.waenv dd{margin:0;color:var(--ink2);font-size:13px;overflow-wrap:anywhere}details.wasetup summary{cursor:pointer}details.wasetup[open] summary{margin-bottom:4px}
+.wanew{display:grid;gap:10px;margin-bottom:16px}.wanewrow{display:flex;gap:8px;flex-wrap:wrap}.wanewrow select{flex:1 1 260px;min-width:0}
+.wa{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgb(var(--o-card));height:max(480px,calc(100vh - 230px))}
+.walist{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}.walist input{margin:10px}
+.wachats{overflow:auto;flex:1}.wachat{display:flex;gap:10px;align-items:center;padding:10px 12px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}.wachat:hover{background:rgb(var(--o-hover)/.5)}.wachat.on{background:rgb(var(--o-hover))}
+.wct{flex:1;min-width:0;display:grid}.wct b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wct small{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.wcm{display:grid;justify-items:end;gap:3px}.wcm small{color:var(--ink2);font-size:11.5px;white-space:nowrap}.waun{background:var(--ok);color:rgb(var(--o-card));border-radius:99px;font-size:11px;font-weight:600;min-width:20px;padding:1px 6px;text-align:center}
+.wathread{display:flex;flex-direction:column;min-height:0;min-width:0}.wahd{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.wahdt{flex:1;min-width:140px;display:grid}.walink select{max-width:220px}
+.wamsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+.wam{max-width:min(78%,560px);padding:8px 11px;border-radius:12px;background:rgb(var(--o-card));border:1px solid var(--line);align-self:flex-start;display:grid;gap:2px}.wam p{margin:0;overflow-wrap:anywhere}.wam small{font-size:11px;color:var(--ink2)}
+.wam.out{align-self:flex-end;background:var(--okBg);border-color:transparent}.wam.fail{border-color:var(--bad)}
+.waday{text-align:center;margin:8px 0}.waday span{font-size:11.5px;color:var(--ink2);background:rgb(var(--o-card));padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+.wafoot{border-top:1px solid var(--line);padding:10px 14px;display:grid;gap:6px}.wasend{display:flex;gap:8px;align-items:flex-end}.wasend textarea{flex:1;resize:vertical;min-height:42px;max-height:200px}
+.waclosed{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.waempty{display:grid;place-items:center;flex:1}.waback{display:none}
+.ptlbody{display:grid;gap:10px}.ptlurl{display:flex;gap:6px}.ptlurl input{flex:1;min-width:0;font-size:12.5px}.ptlacts{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:800px){.waenv{grid-template-columns:minmax(0,1fr);gap:2px}.waenv dd{margin-bottom:8px}.wa{grid-template-columns:1fr;height:auto;min-height:480px}.wa.has .walist{display:none}.wa:not(.has) .wathread{display:none}.waback{display:inline-block;margin:10px 14px 0}.wamsgs{max-height:60vh}}
+
 @media(max-width:1100px){.rgrid{grid-template-columns:minmax(0,1fr)}.rrail{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}.rhi{grid-template-columns:repeat(2,minmax(0,1fr))}.rhi>div:nth-child(3){border-left:0}.rhi>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:720px){dialog.rec .dh,dialog.rec .db{padding-inline:16px}.dright{width:100%;justify-content:flex-start}.dacts{justify-content:flex-start}#v-leads .filters{flex-wrap:wrap}#v-leads .filters select{flex:1 1 140px}table.crm thead th{position:static}.pager .pg{display:none}.spath li{flex:none}.spath button{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.lviews button,.spath button,.rsec>summary::before,table.crm tbody tr,.rlinks a{transition:none}}
@@ -852,6 +870,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <a href="#tenders" data-v="tenders" data-admin>Tenders <small id="nTenders"></small></a>
   <a href="#proposals" data-v="proposals">Proposals <small id="nProps"></small></a>
   <a href="#clients" data-v="clients">Clients <small id="nClients"></small></a>
+  <a href="#whatsapp" data-v="whatsapp">WhatsApp <small id="nWa"></small></a>
   <a href="#commission" data-v="commission">Commission</a>
   <span class="navh" data-admin>Accounting</span>
   <a href="#reports" data-v="reports" data-admin>Reports</a>
@@ -905,6 +924,11 @@ dialog.rec .db{padding:20px 24px 48px}
 <section class="view" id="v-reports">
   <div class="top"><div><h1>Reports</h1><p>How the business is doing: cash for the next 90 days, sales by rep, how fast clients pay and what the team costs. Worked out from your invoices, money calendar, pipeline and payroll each time you open it.</p></div><button class="btn" type="button" id="rpRefresh">Refresh</button></div>
   <div id="rpBody"></div><div id="rpTip" class="rptip" role="tooltip" hidden></div>
+</section>
+
+<section class="view" id="v-whatsapp">
+  <div class="top"><div><h1>WhatsApp</h1><p>The business WhatsApp number, shared by the team. Each conversation is linked to its lead by number, and replies go out from the business number.</p></div><button class="btn" type="button" id="waNew">New conversation</button></div>
+  <div id="waBody"></div>
 </section>
 
 <section class="view" id="v-clients">
@@ -1374,18 +1398,19 @@ const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,
    which with window.DESK_MODE, and only that tab's sections show. A link to a
    section of another tab opens that tab. */
 const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MODE:'sales';
-const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','commission','events','content','dialer'],accounting:['reports','money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
+const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','whatsapp','commission','events','content','dialer'],accounting:['reports','money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
 const SHARED_VIEWS=['settings','profile','history','services','locked'];
 const MODE_HOME={sales:'overview',accounting:'money',hr:'salaries'};
 const MODE_URL={sales:'/desk',accounting:'/accounting',hr:'/hr?tab=payroll'};
 const inMode=v=>MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v);
 const modeOf=v=>Object.keys(MODE_VIEWS).find(m=>MODE_VIEWS[m].includes(v));
-const VIEWS=['locked','reports','clients','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+const VIEWS=['locked','reports','clients','whatsapp','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
 function route(){const full=location.hash.slice(1),[asked,sub]=full.split('/');let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
- if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+(v==='clients'?full:v);return}v=MODE_HOME[MODE]}
+ if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+(v==='clients'||v==='whatsapp'?full:v);return}v=MODE_HOME[MODE]}
  if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer'))v=MODE==='sales'?'overview':'locked';
  if(v!==asked)history.replaceState(null,'','#'+v);
  if(v==='reports'&&rpt.data)loadReports();
+ if(v==='whatsapp'){const s=v===asked&&sub?sub.replace(/\D/g,'').slice(0,15):'';if(s!==wa.sel){wa.sel=s;wa.thread=null;wa.msg='';if(s&&wa.chats)loadThread(s).then(()=>{waCount();if(waView())drawWa()})}waPoll(true)}else waPoll(false);
  if(v==='clients'){const was=clientSel;clientSel=v===asked&&sub?decodeURIComponent(sub):'';workAsked='';if(was!==clientSel)scrollTo({top:0})}
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
@@ -3409,7 +3434,7 @@ function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1).split('/')[0]||MODE_HOME[MODE];
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='reports')renderReports();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='whatsapp')renderWhatsapp();if(v==='reports')renderReports();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 
@@ -3742,7 +3767,7 @@ function renderClient(l){const id=l.id,T=l.kind==='tender',adm=!isEmp(),qs=quote
  const note=clNote;clNote='';
  $('#clPage').innerHTML=`<a class="link clback" href="#clients">All clients</a>${note?`<p class="note clnote" role="status">${esc(note)}</p>`:''}
  <div class="top"><div class="clhd">${av(l.name,'lg')}<div><h1>${esc(l.name)}</h1><p>${[kindLabel[l.kind],l.sector||l.line].filter(Boolean).map(esc).join(', ')} ${stagePill(l.stage)}${l.wonAt?` <span class="note">won ${esc(fmtD(dayOf(l.wonAt)))}</span>`:''}</p></div></div>
-  <div class="dacts">${contactLinks(l)}<button class="btn sm" type="button" data-open="${esc(id)}">Open the lead record</button></div></div>
+  <div class="dacts">${contactLinks(l)}${(wa.chats||[]).some(c=>c.lead===id)?`<a class="btn sm" href="#whatsapp/${esc((wa.chats||[]).find(c=>c.lead===id).waId)}">WhatsApp chat</a>`:''}<button class="btn sm" type="button" data-open="${esc(id)}">Open the lead record</button></div></div>
  <div class="figs">${figs.map(([b,s,cl])=>`<div class="fig"><b class="${cl||''}">${b}</b><span>${esc(s)}</span></div>`).join('')}</div>
  <div class="rgrid"><div class="rmain">
   ${!isClient(l)?`<div class="card"><p class="note" style="margin:0">Not won yet: this is still a lead, at ${esc(l.stage||'Not contacted')}. It joins your clients when the deal is won.</p></div>`:''}
@@ -3751,11 +3776,121 @@ function renderClient(l){const id=l.id,T=l.kind==='tender',adm=!isEmp(),qs=quote
   ${invs}
   <section class="rcard"><h3>Proposals <span class="note">${P.length}</span></h3>${P.length?`<div>${P.map(p=>`<div class="item"><div><button class="link" type="button" data-clprop="${esc(p.id)}">${esc(p.client||l.name)}</button><small class="note"> ${esc(fmtD(dayOf(p.sentAt||p.updatedAt)))} · ${esc(R(p.once))} + ${esc(R(p.monthly))} a month</small></div><span class="pill ${p.status==='Accepted'?'ok':p.status==='Sent'?'blue':''}">${esc(p.status||'Draft')}</span></div>`).join('')}</div>`:'<p class="note" style="margin:0">None saved.</p>'}${T?'':`<div><button class="btn sm" type="button" data-prop="${esc(id)}">Make a proposal</button></div>`}</section>
  </div><aside class="rrail">
+  ${adm&&!T?`<section class="rcard" id="clPortal"><h3>Client portal</h3><div class="ptlbody">${portalCard(l)}</div></section>`:''}
   <section class="rcard"><h3>Contact</h3>${facts.length?`<dl class="cldl">${facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:'<p class="note" style="margin:0">No contact details yet. Add them on the lead record.</p>'}</section>
   <section class="rcard"><h3>Timeline <span class="note">${tl.length}</span></h3><div class="log cltl">${tl.map(x=>`<div class="le">${av(x.by?nm(x.by):l.name,'xs')}<div><p>${esc(x.text)}</p><small>${esc(x.by?nm(x.by):'')}${x.by?', ':''}${esc(whenTxt(x.t))}</small></div></div>`).join('')||'<p class="note">Nothing yet.</p>'}</div></section>
  </aside></div>`;
  resolveNames([l.owner,...tl.map(x=>x.by)]);
 }
+
+/* ---------- WhatsApp inbox (app/api/desk/whatsapp, lib/desk/whatsapp) ----------
+   The business number, shared by the team. Messages arrive through Meta's webhook; the
+   page asks for them every 15 seconds while the inbox is open. WhatsApp lets a business
+   write freely for 24 hours after the customer's last message; after that only the
+   approved template may be sent. */
+const wa={chats:null,setup:null,sel:'',thread:null,busy:false,err:'',q:'',newOpen:false,msg:'',timer:0,sending:false};
+const waView=()=>location.hash.slice(1).split('/')[0]==='whatsapp';
+const waFmt=n=>{const d=String(n||'');return d.startsWith('27')&&d.length===11?'+27 '+d.slice(2,4)+' '+d.slice(4,7)+' '+d.slice(7):'+'+d};
+const waTime=t=>{const d=new Date(t),now=new Date();return d.toDateString()===now.toDateString()?d.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('en-ZA',{day:'numeric',month:'short'})};
+const waDay=t=>new Date(t).toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'});
+const waName=c=>{const l=c.lead&&leads.get(c.lead);return l?l.name:(c.name||waFmt(c.waId))};
+function waCount(){const n=(wa.chats||[]).reduce((s,c)=>s+(c.unread||0),0);const b=$('#nWa');if(b)b.textContent=n||''}
+async function loadWa(){if(wa.busy)return;wa.busy=true;
+ try{const r=await api('/api/desk/whatsapp');wa.setup=r.setup;wa.chats=r.chats||[];wa.err='';if(wa.sel)await loadThread(wa.sel)}
+ catch(x){wa.err=x.message;if(!wa.chats)wa.chats=[]}
+ finally{wa.busy=false}
+ waCount();if(waView())drawWa()}
+async function loadThread(id){try{const r=await api('/api/desk/whatsapp?chat='+encodeURIComponent(id));if(wa.sel!==id)return;wa.thread=r;const c=(wa.chats||[]).find(x=>x.waId===id);if(c){c.unread=0;c.open=r.open}}
+ catch(x){if(wa.sel===id)wa.thread={error:x.message}}}
+function waPoll(on){clearInterval(wa.timer);wa.timer=0;if(on)wa.timer=setInterval(()=>{if(!document.hidden&&waView())loadWa()},15000)}
+function renderWhatsapp(){if(!wa.chats){$('#waBody').innerHTML='<p class="note">Loading WhatsApp…</p>';loadWa();return}drawWa()}
+function waSetupCard(s,fold){
+ if(isEmp())return `<div class="card wasetup"><p style="margin:0"><b>WhatsApp is not connected yet.</b> An Owner connects the business number; then client messages land here for the team.</p></div>`;
+ const hook=location.origin+'/api/whatsapp/webhook',miss=new Set(s.missing||[]);
+ const env=[['WHATSAPP_TOKEN','the permanent access token of a System User (Business settings, Users, System users), with whatsapp_business_messaging and whatsapp_business_management'],['WHATSAPP_PHONE_NUMBER_ID','the Phone number ID under WhatsApp, API Setup (not the phone number itself)'],['WHATSAPP_VERIFY_TOKEN','any long random text you make up; type the same text into Meta in step 5'],['WHATSAPP_APP_SECRET','the App secret under App settings, Basic'],['WHATSAPP_TEMPLATE','optional: the name of your approved opening template (now '+(s.template||'hello_world')+')']];
+ const head=`<h2 style="margin:0 0 4px">Connect the business WhatsApp number</h2>`;
+ return `<${fold?'details':'div'} class="card wasetup">${fold?`<summary><b>WhatsApp is not fully connected.</b> <span class="note">How to set it up</span></summary>`:''}<div>${fold?'':head}<p class="note" style="margin:0">${s.sending?'Sending works. Receiving still needs the webhook.':'Placeholders for now: nothing is sent or received until the Meta details below are added.'} You need a Meta Business account and a phone number that is not on the WhatsApp app (or move it over).</p></div>
+ <ol class="wasteps">
+  <li>At <b>developers.facebook.com</b>, make an app of type <b>Business</b>, add the <b>WhatsApp</b> product, and link it to your Meta Business account.</li>
+  <li>Under WhatsApp, <b>API Setup</b>, add the business phone number and verify it with the code Meta sends.</li>
+  <li>Make a permanent token: Business settings, System users, add one as Admin, give it the app, and generate a token with the two WhatsApp permissions.</li>
+  <li>In Vercel, Settings, Environment Variables, add these, then redeploy:<dl class="waenv">${env.map(([k,d])=>`<dt><code>${k}</code>${miss.has(k)?' <span class="pill warn">missing</span>':k==='WHATSAPP_TEMPLATE'?'':' <span class="pill ok">set</span>'}</dt><dd>${esc(d)}</dd>`).join('')}</dl></li>
+  <li>Under WhatsApp, <b>Configuration</b>, set the callback URL to <code>${esc(hook)}</code> and the verify token to your <code>WHATSAPP_VERIFY_TOKEN</code>, then subscribe to <b>messages</b>.</li>
+  <li>In WhatsApp Manager, <b>Message templates</b>, get an opening template approved, for example: "Hi, this is MiraiStack. Reply to this message to chat with us about your website." Put its name in <code>WHATSAPP_TEMPLATE</code>. Meta's sample <code>hello_world</code> works for test numbers meanwhile.</li>
+ </ol></${fold?'details':'div'}>`}
+function waNewCard(){const s=wa.setup||{},L=arr().filter(l=>l.kind!=='tender'&&waNum(l.wa||String(l.phone||'').split(/[,;/]/)[0])).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ return `<div class="card wanew"><div><b>Start a conversation</b><p class="note" style="margin:2px 0 0">WhatsApp only allows your approved template (<code>${esc(s.template||'hello_world')}</code>) as the first message. When they reply, you can write freely for 24 hours.</p></div>
+ <div class="wanewrow"><select id="waNewLead" aria-label="Lead to message"><option value="">Pick a lead with a mobile number</option>${L.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} (${esc(waFmt(waNum(l.wa||String(l.phone||'').split(/[,;/]/)[0])))})</option>`).join('')}</select>
+ <button class="btn pri" type="button" id="waNewGo" ${s.sending?'':'disabled'}>Send the template</button><button class="btn" type="button" id="waNewX">Cancel</button></div>
+ ${s.sending?'':'<p class="note" style="margin:0">Sending is off until WhatsApp is connected.</p>'}<p class="note" id="waNewMsg" role="status" style="margin:0"></p></div>`}
+function waBubble(m){const st=m.dir==='out'?({sent:'Sent',delivered:'Delivered',read:'Read',failed:'Not delivered'}[m.status]||''):'';
+ return `<div class="wam ${m.dir}${m.status==='failed'?' fail':''}"><p>${esc(m.text).replace(/\n/g,'<br>')}</p><small>${m.dir==='out'&&m.by?esc(nm(m.by))+' · ':''}${new Date(m.at).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'})}${st?' · '+st:''}</small>${m.error?`<small class="amt-out">${esc(m.error)}</small>`:''}${m.media?'<small class="note">Open WhatsApp on the phone to see the file.</small>':''}</div>`}
+function waThread(c){const t=wa.thread,s=wa.setup||{};
+ if(!c)return `<div class="waempty"><p class="note">Pick a conversation.</p></div>`;
+ const l=c.lead&&leads.get(c.lead),opts=arr().filter(x=>x.kind!=='tender').sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ const head=`<div class="wahd">${av(waName(c))}<div class="wahdt"><b>${esc(waName(c))}</b><small class="note">${esc(waFmt(c.waId))}${c.name&&l&&c.name!==l.name?' · '+esc(c.name)+' on WhatsApp':''}</small></div>
+  <label class="walink"><span class="sr">Linked lead</span><select data-walink="${esc(c.waId)}"><option value="">Not linked to a lead</option>${opts.map(x=>`<option value="${esc(x.id)}" ${x.id===c.lead?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  ${l?`<button class="btn sm" type="button" data-open="${esc(l.id)}">Lead</button>${isClient(l)?`<a class="btn sm" href="#clients/${esc(l.id)}">Client page</a>`:''}`:''}</div>`;
+ let body;
+ if(!t||t.chat?.waId!==c.waId&&!t.error)body='<p class="note" style="padding:16px">Loading…</p>';
+ else if(t.error)body=`<p class="note" style="padding:16px">${esc(t.error)}</p>`;
+ else{let day='';body=(t.messages||[]).map(m=>{const d=waDay(m.at),sep=d!==day?`<div class="waday"><span>${esc(d)}</span></div>`:'';day=d;return sep+waBubble(m)}).join('')||'<p class="note" style="padding:16px">No messages yet.</p>'}
+ const open=t&&!t.error&&t.chat?.waId===c.waId?t.open:c.open;
+ const foot=!s.sending?`<p class="note" style="margin:0">Replies are off until WhatsApp is connected. Answer from the phone meanwhile.</p>`
+  :open?`<form class="wasend" id="waSend"><label class="sr" for="waText">Message</label><textarea id="waText" rows="2" maxlength="4096" placeholder="Write a reply. Enter sends, Shift+Enter for a new line."></textarea><button class="btn pri" type="submit" ${wa.sending?'disabled':''}>Send</button></form>`
+  :`<div class="waclosed"><p class="note" style="margin:0">${c.lastInAt?'Their last message was more than 24 hours ago':'They have not written yet'}, so WhatsApp only allows your approved template. When they reply, you can write freely again.</p><button class="btn" type="button" data-watpl="${esc(c.waId)}">Send the template</button></div>`;
+ return head+`<div class="wamsgs" id="waMsgs">${body}</div><div class="wafoot">${foot}<p class="note" id="waMsg" role="status" style="margin:0">${esc(wa.msg)}</p></div>`}
+function drawWa(){const el=$('#waBody');if(!el)return;const s=wa.setup||{},C=wa.chats||[];
+ const keepText=$('#waText')?.value||'',hadFocus=document.activeElement?.id==='waText',scrollEnd=(()=>{const m=$('#waMsgs');return !m||m.scrollHeight-m.scrollTop-m.clientHeight<40})();
+ const top=(!s.sending||!s.receiving?waSetupCard(s,C.length>0):'')+(wa.newOpen?waNewCard():'')+(wa.err?`<p class="note amt-out">${esc(wa.err)}</p>`:'');
+ if(!C.length){el.innerHTML=top+(s.sending||s.receiving?`<div class="empty"><h2>No conversations yet</h2><p>When someone messages the business number, it appears here, linked to their lead when the number matches. To message a lead first, use New conversation.</p></div>`:'');return}
+ const q=wa.q.toLowerCase(),list=C.filter(c=>!q||(waName(c)+' '+c.waId+' '+c.lastText).toLowerCase().includes(q));
+ const sel=C.find(c=>c.waId===wa.sel);
+ el.innerHTML=top+`<div class="wa${sel?' has':''}"><div class="walist"><input type="search" id="waQ" placeholder="Search conversations" aria-label="Search conversations" value="${esc(wa.q)}"><div class="wachats" role="list">${list.map(c=>`<a role="listitem" class="wachat${c.waId===wa.sel?' on':''}" href="#whatsapp/${esc(c.waId)}">${av(waName(c),'sm')}<span class="wct"><b>${esc(waName(c))}</b><small>${c.lastDir==='out'?'You: ':''}${esc(c.lastText||'')}</small></span><span class="wcm"><small>${c.lastAt?esc(waTime(c.lastAt)):''}</small>${c.unread?`<span class="waun" aria-label="${c.unread} unread">${c.unread}</span>`:''}</span></a>`).join('')||'<p class="note" style="padding:12px">No conversations match.</p>'}</div></div>
+ <div class="wathread">${sel?`<a class="link waback" href="#whatsapp">All conversations</a>`:''}${waThread(sel)}</div></div>`;
+ const m=$('#waMsgs');if(m&&scrollEnd)m.scrollTop=m.scrollHeight;
+ const ta=$('#waText');if(ta){ta.value=keepText;if(hadFocus){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}}
+async function waSendText(){const ta=$('#waText'),text=(ta?.value||'').trim();if(!text||wa.sending)return;wa.sending=true;wa.msg='Sending…';drawWa();
+ try{await api('/api/desk/whatsapp',{action:'send',chat:wa.sel,text});$('#waText').value='';wa.msg=''}catch(x){wa.msg=x.message}
+ wa.sending=false;await loadWa()}
+document.addEventListener('submit',e=>{if(e.target.id==='waSend'){e.preventDefault();waSendText()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='waText'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();waSendText()}});
+document.addEventListener('input',e=>{if(e.target.id==='waQ'){wa.q=e.target.value;const pos=e.target.selectionStart;drawWa();const q=$('#waQ');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('change',async e=>{const s=e.target.closest('[data-walink]');if(!s)return;const id=s.dataset.walink,lead=s.value||null;
+ try{await api('/api/desk/whatsapp',{action:'link',chat:id,lead});const c=(wa.chats||[]).find(x=>x.waId===id);if(c)c.lead=lead;wa.msg=lead?'Linked to '+(leads.get(lead)?.name||'the lead')+'.':'Unlinked.'}catch(x){wa.msg=x.message}drawWa()});
+document.addEventListener('click',async e=>{
+ if(e.target.id==='waNew'){wa.newOpen=!wa.newOpen;drawWa();return}
+ if(e.target.id==='waNewX'){wa.newOpen=false;drawWa();return}
+ if(e.target.id==='waNewGo'){const lead=$('#waNewLead').value,msg=$('#waNewMsg');if(!lead){msg.textContent='Pick a lead first.';return}e.target.disabled=true;msg.textContent='Sending…';
+  try{const r=await api('/api/desk/whatsapp',{action:'template',lead});wa.newOpen=false;wa.msg='Template sent. Their reply will show here.';location.hash='whatsapp/'+r.chat;await loadWa()}catch(x){msg.textContent=x.message;e.target.disabled=false}return}
+ const tp=e.target.closest('[data-watpl]');if(tp){tp.disabled=true;wa.msg='Sending the template…';drawWa();
+  try{await api('/api/desk/whatsapp',{action:'template',chat:tp.dataset.watpl});wa.msg='Template sent.'}catch(x){wa.msg=x.message}await loadWa();return}
+});
+
+/* ---------- client portal (app/api/desk/portal, lib/desk/portal) ----------
+   One private link per client: their invoices, proposals and project progress, with
+   Accept and Message us. Owners and executives only, as the portal shows invoices. */
+const ptl={};
+function portalCard(l){const id=l.id,p=l.portal&&typeof l.portal==='object'?l.portal:null,live=p&&String(p.until||'')>=today(),c=ptl[id]||{};
+ const ph=waNum(l.wa||String(l.phone||'').split(/[,;/]/)[0]),em=clientOf(l).email,first=(clientOf(l).contact||'').split(' ')[0];
+ if(!live)return `<p class="note" style="margin:0">One private page for ${esc(l.name)}: their invoices and how to pay, proposals they can accept, project progress, and a way to message you. No account or password needed.</p>
+  <div><button class="btn sm pri" type="button" data-portal="make" data-id="${esc(id)}">Make the link</button></div>${p?'<p class="note" style="margin:0">The last link has run out.</p>':''}${c.err?`<p class="note amt-out" style="margin:0">${esc(c.err)}</p>`:''}`;
+ const url=c.link?.url||'',text=`Hi${first?' '+first:''}, here is your private page with your invoices, proposals and project progress: ${url}`;
+ return `<p class="note" style="margin:0">Shared ${esc(fmtD(dayOf(p.at)))}${p.by?' by '+esc(nm(p.by)):''}. Works until ${esc(fmtD(p.until))}.${c.link?.seenAt?' Last opened '+esc(whenTxt(new Date(c.link.seenAt).toISOString()))+'.':''}</p>
+  ${url?`<div class="ptlurl"><input readonly value="${esc(url)}" aria-label="Portal link" id="ptlIn-${esc(id)}"><button class="btn sm" type="button" data-portal="copy" data-id="${esc(id)}">${c.copied?'Copied':'Copy'}</button></div>
+  <div class="ptlacts">${ph?`<a class="btn sm" href="https://wa.me/${ph}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send on WhatsApp</a>`:''}${/@/.test(em)?`<a class="btn sm" href="mailto:${esc(em)}?subject=${encodeURIComponent('Your private page')}&body=${encodeURIComponent(text)}">Email it</a>`:''}<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">Open it</a></div>`
+  :`<div><button class="btn sm" type="button" data-portal="show" data-id="${esc(id)}" ${c.loading?'disabled':''}>${c.loading?'Loading…':'Show the link'}</button></div>`}
+  <div class="ptlacts"><button class="btn sm" type="button" data-portal="make" data-id="${esc(id)}">Make a new link</button><button class="btn sm" type="button" data-portal="off" data-id="${esc(id)}">Switch off</button></div>
+  ${c.err?`<p class="note amt-out" style="margin:0">${esc(c.err)}</p>`:''}`}
+function drawPortal(id){const box=$('#clPortal .ptlbody');const l=leads.get(id);if(box&&l)box.innerHTML=portalCard(l)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-portal]');if(!b)return;const id=b.dataset.id,act=b.dataset.portal,c=ptl[id]||(ptl[id]={});
+ if(act==='copy'){const inp=document.getElementById('ptlIn-'+id);try{await navigator.clipboard.writeText(inp.value)}catch(x){inp.select();document.execCommand('copy')}c.copied=true;drawPortal(id);setTimeout(()=>{c.copied=false;drawPortal(id)},1800);return}
+ if(act==='show'){c.loading=true;c.err='';drawPortal(id);try{const r=await api('/api/desk/portal?lead='+encodeURIComponent(id));c.link=r.link;if(!r.link)c.err='No working link: make a new one.'}catch(x){c.err=x.message}c.loading=false;drawPortal(id);return}
+ if(act==='make'&&leads.get(id)?.portal&&!confirm('Make a new link? The link you shared before stops working.'))return;
+ if(act==='off'&&!confirm('Switch the portal off? The link stops working straight away.'))return;
+ b.disabled=true;c.err='';
+ try{const r=await api('/api/desk/portal',{lead:id,action:act});takeWho(r);c.link=r.link;applyState(r.state);clNote=act==='make'?'Portal link ready: copy it or send it to the client.':'Portal switched off.';renderClients()}
+ catch(x){c.err=x.message;b.disabled=false;drawPortal(id)}});
 
 /* ---- setting up a won client ---- */
 function defaultTasks(l){const c=clientOf(l),who=c.contact||l.contact;
@@ -3787,6 +3922,7 @@ async function runSetup(){const l=leads.get(suId);if(!l)return;const b=$('#setup
   if(done.length){clNote=`Set up ${andList(done)}.`;location.hash='clients/'+suId;renderClients()}
  }catch(x){msg(x.message);b.disabled=false}}
 $('#setupGo').addEventListener('click',runSetup);
+if(MODE==='sales')setTimeout(()=>{if(!wa.chats)loadWa()},2500);
 $('#setupClose').addEventListener('click',()=>$('#setupDlg').close());
 ['clQ','clStage','clMine'].forEach(k=>$('#'+k).addEventListener(k==='clQ'?'input':'change',e=>{if(k==='clQ')clQ=e.target.value.trim();else if(k==='clStage')clStage=e.target.value;else clMine=e.target.checked;renderClients()}));
 document.addEventListener('click',e=>{

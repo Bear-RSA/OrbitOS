@@ -1,11 +1,12 @@
 import { createProjectAction } from "@/app/actions/projects";
 import { adminDb } from "@/lib/firebase/admin";
-import { parseClientSetup, parseWorkIds, summariseWork, type WorkTask } from "@/lib/desk/client-work";
+import { parseClientSetup, parseWorkIds } from "@/lib/desk/client-work";
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DeskOpError } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead, viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskLead, readDeskState } from "@/lib/desk/store";
+import { readWork } from "@/lib/desk/work-store";
 import { createTask } from "@/lib/tasks/core";
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
@@ -30,30 +31,8 @@ export async function GET(req: Request) {
     const ids = parseWorkIds(new URL(req.url).searchParams.get("ids"));
     if (!ids.length) return deskJson({ projects: {} });
     try {
-      const snaps = await adminDb.getAll(...ids.map((id) => adminDb.collection("projects").doc(id)));
-      const found = snaps.filter((s) => s.exists && s.data()?.orgId === caller.orgId);
-
-      const tasksOf = new Map<string, WorkTask[]>(found.map((s) => [s.id, []]));
-      const keys = [...tasksOf.keys()];
-      for (let i = 0; i < keys.length; i += 30) {
-        const chunk = keys.slice(i, i + 30);
-        const ts = await adminDb.collection("tasks").where("projectId", "in", chunk).get();
-        for (const t of ts.docs) {
-          const d = t.data();
-          if (d.orgId !== caller.orgId) continue;
-          tasksOf.get(d.projectId)?.push({
-            title: d.title,
-            status: d.status,
-            dueDateKey: d.dueDateKey ?? null,
-            at: typeof d.createdAt?.toMillis === "function" ? d.createdAt.toMillis() : 0,
-          });
-        }
-      }
-
       const today = toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
-      const projects = Object.fromEntries(
-        found.map((s) => [s.id, summariseWork({ id: s.id, ...s.data() }, tasksOf.get(s.id) ?? [], today)])
-      );
+      const projects = await readWork(caller.orgId, ids, today);
       return deskJson({ projects });
     } catch (err) {
       console.error("[Desk] Could not read client projects:", err);
