@@ -752,6 +752,28 @@ dialog.rec .db{padding:20px 24px 48px}
 .cltl{max-height:560px;overflow:auto}
 .clsu{display:grid;gap:14px}.clsu .chk span{display:grid;gap:2px}.clsu .chk small{color:var(--ink2)}
 #setupDlg{width:min(640px,calc(100vw - 32px))}
+#v-reports{position:relative;--viz:light-dark(#0b5fcc,#338ced)}
+.rpsec{margin-bottom:44px}.rpsec>h2{font-size:20px;margin:0 0 14px;font-weight:500}.rpsec .card{margin-bottom:16px}.rpsec h3{margin:0 0 4px;font-size:15px}
+.rp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:16px}.rp2 .card{margin:0}
+#rpBody.stale{opacity:.55;transition:opacity .2s}
+.cchart{position:relative}.cchart svg{width:100%;height:auto;display:block;overflow:visible}
+.cg{stroke:var(--line);stroke-width:1}.cg.z{stroke:var(--ink2);stroke-opacity:.6}
+.ct{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+.cl{fill:none;stroke:var(--viz);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ca{fill:var(--viz);fill-opacity:.1;stroke:none}
+.cd{fill:var(--viz);stroke:rgb(var(--o-card));stroke-width:2}.cd.neg{fill:var(--bad)}
+.cv{fill:rgb(var(--o-ink));font-size:12px;font-weight:600;paint-order:stroke;stroke:rgb(var(--o-card));stroke-width:4px;stroke-linejoin:round}.cx{stroke:var(--ink2);stroke-width:1}
+.chit{cursor:crosshair;outline:none}.chit:focus-visible{stroke:var(--viz);stroke-width:2}
+.ctip,.rptip{position:absolute;z-index:5;pointer-events:none;background:rgb(var(--o-raised));border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:var(--o-shadow-raised);max-width:300px}
+.ctip b,.rptip b{display:block;font-size:15px;font-variant-numeric:tabular-nums;color:rgb(var(--o-ink-strong))}.ctip div,.rptip div{color:var(--ink2)}
+.hbars{display:grid;gap:10px;margin-top:12px}
+.hbar{display:grid;grid-template-columns:minmax(110px,36%) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;border-radius:6px;outline:none;padding:2px 0}
+.hbar:hover .ht i,.hbar:focus-visible .ht i{filter:brightness(1.18)}.hbar:focus-visible{outline:2px solid var(--viz);outline-offset:3px}
+.hl{display:grid;min-width:0}.hl small{color:var(--ink2);font-size:12px}
+.ht{height:16px;display:block}.ht i{display:block;height:100%;background:var(--viz);border-radius:0 4px 4px 0}
+.hv{font-variant-numeric:tabular-nums;font-weight:600;min-width:56px;text-align:right}
+.meter{display:flex;gap:10px;align-items:center;min-width:150px;outline:none}.meter>span:last-child{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.mt{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--viz) 18%,transparent);overflow:hidden;display:block}.mt i{display:block;height:100%;background:var(--viz);border-radius:99px}
+.rptable{margin-top:12px}.rptable summary{cursor:pointer;color:var(--ink2);font-size:13px}
 .remcard{display:grid;gap:8px}.remi{display:grid;gap:3px;min-width:0}.remi details{margin-top:4px}.remi summary{cursor:pointer;font-size:13px;color:var(--ink2)}
 .remsub{margin:8px 0 0;font-weight:600;font-size:13px}.remtx{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.5;margin:6px 0 0;padding:12px;border:1px solid var(--line);border-radius:10px;max-width:640px}
 .remnone{margin:0 0 18px}
@@ -832,6 +854,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <a href="#clients" data-v="clients">Clients <small id="nClients"></small></a>
   <a href="#commission" data-v="commission">Commission</a>
   <span class="navh" data-admin>Accounting</span>
+  <a href="#reports" data-v="reports" data-admin>Reports</a>
   <a href="#money" data-v="money" data-admin>Money calendar <small id="nMoney"></small></a>
   <a href="#invoices" data-v="invoices" data-admin>Invoices <small id="nInv"></small></a>
   <a href="#receipts" data-v="receipts" data-admin>Receipts <small id="nRct"></small></a>
@@ -877,6 +900,11 @@ dialog.rec .db{padding:20px 24px 48px}
   </div>
   <div id="bulkBar"></div>
   <div id="leadsBody"></div>
+</section>
+
+<section class="view" id="v-reports">
+  <div class="top"><div><h1>Reports</h1><p>How the business is doing: cash for the next 90 days, sales by rep, how fast clients pay and what the team costs. Worked out from your invoices, money calendar, pipeline and payroll each time you open it.</p></div><button class="btn" type="button" id="rpRefresh">Refresh</button></div>
+  <div id="rpBody"></div><div id="rpTip" class="rptip" role="tooltip" hidden></div>
 </section>
 
 <section class="view" id="v-clients">
@@ -1319,7 +1347,7 @@ const DIAL_OFF=true;document.body.classList.toggle('nodial',DIAL_OFF);
 const REM_DEFAULT={on:true,before:2,after:[3,7,14],auto:false,from:null};let remPol={...REM_DEFAULT};
 let role=localStorage.deskRole||'admin', profile={}, teamInfo=null, payouts=new Map();
 const isEmp=()=>role==='employee';
-const ADMIN_VIEWS=new Set(['invoices','receipts','salaries','tenders','money','expenses','accounts','goals','settings']);
+const ADMIN_VIEWS=new Set(['reports','invoices','receipts','salaries','tenders','money','expenses','accounts','goals','settings']);
 function takeWho(r){if(!r)return;if(r.role&&r.role!==role){role=r.role;teamInfo=null;teamTried=false}if(r.role)localStorage.deskRole=r.role;if(r.profile)profile=r.profile;document.body.classList.toggle('emp',isEmp());$('#navSet').href=isEmp()?'#profile':'#settings';if(isEmp()&&ADMIN_VIEWS.has(location.hash.slice(1)))location.hash='#'+(MODE==='sales'?'overview':'locked')}
 const canWrite=true, db=true;
 
@@ -1346,17 +1374,18 @@ const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,
    which with window.DESK_MODE, and only that tab's sections show. A link to a
    section of another tab opens that tab. */
 const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MODE:'sales';
-const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','commission','events','content','dialer'],accounting:['money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
+const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','commission','events','content','dialer'],accounting:['reports','money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
 const SHARED_VIEWS=['settings','profile','history','services','locked'];
 const MODE_HOME={sales:'overview',accounting:'money',hr:'salaries'};
 const MODE_URL={sales:'/desk',accounting:'/accounting',hr:'/hr?tab=payroll'};
 const inMode=v=>MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v);
 const modeOf=v=>Object.keys(MODE_VIEWS).find(m=>MODE_VIEWS[m].includes(v));
-const VIEWS=['locked','clients','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+const VIEWS=['locked','reports','clients','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
 function route(){const full=location.hash.slice(1),[asked,sub]=full.split('/');let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
  if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+(v==='clients'?full:v);return}v=MODE_HOME[MODE]}
  if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer'))v=MODE==='sales'?'overview':'locked';
  if(v!==asked)history.replaceState(null,'','#'+v);
+ if(v==='reports'&&rpt.data)loadReports();
  if(v==='clients'){const was=clientSel;clientSel=v===asked&&sub?decodeURIComponent(sub):'';workAsked='';if(was!==clientSel)scrollTo({top:0})}
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
@@ -3380,7 +3409,7 @@ function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1).split('/')[0]||MODE_HOME[MODE];
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='reports')renderReports();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 
@@ -3525,6 +3554,86 @@ const INV_FIELDS=[['name','Business name'],['address','Business address',1],['re
 $('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
 $('#invSetSave').addEventListener('click',async()=>{$('#invSetMsg').textContent='';const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});if(set.payLink&&!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(set.payLink)){$('#invSetMsg').textContent='The online payment link must start with https:// and be a full web address.';return}try{await send([{col:'settings',id:'invoicing',set}]);await saveRemPol();$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
 $('#invSetClose').addEventListener('click',()=>$('#invSetDlg').close());
+
+/* ---------- reports ---------- */
+/* The owner's reports, worked out on the server from the same records (lib/desk/reports): the bank
+   balance over the next 90 days, sales by rep, how long clients take to pay, and payroll against
+   the money coming in. Reloaded each time the section opens; the last figures stay up meanwhile. */
+let rpt={data:null,err:'',busy:false};
+async function loadReports(){if(isEmp()||rpt.busy)return;rpt.busy=true;$('#rpBody')?.classList.add('stale');
+ try{rpt.data=await api('/api/desk/reports');rpt.err=''}catch(e){rpt.err=e.message}
+ rpt.busy=false;$('#rpBody')?.classList.remove('stale');if(location.hash.startsWith('#reports'))renderReports()}
+const Rk=n=>{const a=Math.abs(n),s=n<0?'-R':'R';return a>=1e6?s+(a/1e6).toFixed(a>=1e7?0:1).replace(/\.0$/,'')+'M':a>=1e4?s+Math.round(a/1e3)+'K':s+Math.round(a).toLocaleString('en-ZA').replace(/\s/g,' ')};
+const pct=x=>x==null?'None yet':Math.round(x*100)+'%';
+const Rs=n=>n<0?'-'+R(-n):R(n),rcs=n=>n<0?'-'+rc(-n):rc(n);
+const tile=(b,s,cls='')=>`<div class="fig"><b class="${cls}">${b}</b><span>${s}</span></div>`;
+function tipAttr(lines){return ` data-tip="${esc(JSON.stringify(lines))}" tabindex="0"`}
+/* One horizontal bar per row, on one baseline, value at the tip. */
+function hbars(rows,{max}={}){const m=max??Math.max(1,...rows.map(r=>r.v));
+ return `<div class="hbars">${rows.map(r=>`<div class="hbar"${tipAttr(r.tip||[r.label,r.text])}><span class="hl">${esc(r.label)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><span class="ht"><i style="width:${Math.max(r.v>0?1.5:0,r.v/m*100)}%"></i></span><span class="hv">${esc(r.text)}</span></div>`).join('')}</div>`}
+function cashChart(c,t){const pts=c.daily.map(p=>({d:p.d,v:p.balance,i:p.moneyIn,o:p.moneyOut}));
+ const W=760,H=240,pl=58,pr=70,pt=18,pb=30,vs=pts.map(p=>p.v);let lo=Math.min(0,...vs),hi=Math.max(0,...vs);if(hi===lo)hi=lo+1000;
+ const raw=(hi-lo)/4,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(k=>k*mag).find(s=>s>=raw);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(Math.min(...vs)<0&&Math.min(...vs)-lo<step*.45)lo-=step;
+ const last=pts.length-1,x=i=>pl+i*(W-pl-pr)/last,y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ const ticks=[];for(let v=lo;v<=hi+1e-6;v+=step)ticks.push(v);
+ const line=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+ const area=`${line}L${x(last).toFixed(1)},${y(0).toFixed(1)}L${x(0).toFixed(1)},${y(0).toFixed(1)}Z`;
+ const li=vs.indexOf(Math.min(...vs));
+ /* "Today", then the first of each month, kept clear of each other. */
+ const xl=[[0,'Today'],...pts.map((p,i)=>[i,p.d.endsWith('-01')?new Date(p.d+'T00:00').toLocaleDateString('en-ZA',{month:'short'}):'']).filter(([i,l])=>l&&i>=8&&i<=last-4)];
+ return `<div class="cchart" data-pts="${esc(JSON.stringify(pts))}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Expected bank balance each day for the next ${last} days, from ${esc(Rk(c.opening))} today to ${esc(Rk(pts[last].v))}. Lowest ${esc(Rk(vs[li]))} on ${esc(fmtD(pts[li].d))}.">
+  ${ticks.map(v=>`<line class="cg${v===0?' z':''}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ct" x="${pl-8}" y="${y(v)+4}" text-anchor="end">${esc(Rk(v))}</text>`).join('')}
+  ${xl.map(([i,l])=>`<text class="ct" x="${x(i)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}">${esc(l)}</text>`).join('')}
+  <path class="ca" d="${area}"/><path class="cl" d="${line}"/>
+  <circle class="cd" cx="${x(last)}" cy="${y(pts[last].v)}" r="4.5"/><text class="cv" x="${x(last)+10}" y="${y(pts[last].v)+4}">${esc(Rk(pts[last].v))}</text>
+  ${li!==last&&li!==0?`<circle class="cd${vs[li]<0?' neg':''}" cx="${x(li)}" cy="${y(vs[li])}" r="4.5"/><text class="cv" x="${x(li)}" y="${y(vs[li])+(y(vs[li])>H-pb-24?-12:20)}" text-anchor="middle">Lowest ${esc(Rk(vs[li]))}</text>`:''}
+  <line class="cx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" visibility="hidden"/>
+  <rect class="chit" x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="transparent" tabindex="0" aria-label="Move along the chart for each day's balance; the arrow keys step a day, Page Up and Page Down a week"/>
+ </svg><div class="ctip" hidden></div></div>`}
+function renderReports(){const el=$('#rpBody');if(!el)return;
+ if(!rpt.data){el.innerHTML=rpt.err?`<p class="note">Could not load the reports: ${esc(rpt.err)}</p>`:'<p class="note">Working out the figures…</p>';if(!rpt.busy&&!rpt.err)loadReports();return}
+ const D=rpt.data,c=D.cash,s=D.sales,p=D.paid,P=D.payroll,t=D.today;
+ const neg=c.lowest.balance<0;
+ const cash=`<section class="rpsec"><h2>Cash over the next 90 days</h2>
+  <div class="figs">${tile(Rs(c.opening),c.balanceAsOf?`in the bank today, from the balance entered on ${esc(fmtD(c.balanceAsOf))}`:'in the bank today: enter your balance on the money calendar')}${c.horizons.map(h=>tile(Rs(h.closing),`in ${h.days} days: ${esc(Rk(h.moneyIn))} in, ${esc(Rk(h.moneyOut))} out`,h.closing<0?'amt-out':'')).join('')}${tile(Rs(c.lowest.balance),`${neg?'<span class="pill bad">Below zero</span> ':''}lowest point, ${esc(fmtD(c.lowest.date))}`,neg?'amt-out':'')}</div>
+  <div class="card">${cashChart(c,t)}<p class="note" style="margin:8px 0 0">From the money calendar (salaries, debit orders, income) and invoices sent but not yet due, on their due date. ${c.overdue.count?`<b>${esc(R(c.overdue.amount))} in ${c.overdue.count} overdue invoice${c.overdue.count===1?' is':'s are'} not counted</b>: chase ${c.overdue.count===1?'it':'them'} under Invoices. `:''}Entries marked planned only are left out.</p>
+  <details class="rptable"><summary>Show the weeks as a table</summary><div class="scroll"><table class="stack crm"><thead><tr><th>Week</th><th class="num">Money in</th><th class="num">Of which invoices</th><th class="num">Money out</th><th class="num">Balance at the end</th></tr></thead><tbody>${c.weeks.map(w=>`<tr><td data-l="Week">${esc(fmtD(w.start))} to ${esc(fmtD(w.end))}</td><td data-l="Money in" class="num">${esc(rc(w.moneyIn))}</td><td data-l="Of which invoices" class="num">${esc(rc(w.fromInvoices))}</td><td data-l="Money out" class="num">${esc(rc(w.moneyOut))}</td><td data-l="Balance" class="num ${w.closing<0?'amt-out':''}">${esc(rcs(w.closing))}</td></tr>`).join('')}</tbody></table></div></details></div></section>`;
+ const T=s.total,maxV=Math.max(1,...s.reps.map(r=>r.weighted+r.wonValue));
+ const sales=`<section class="rpsec"><h2>Sales by rep</h2>
+  <div class="figs">${tile(pct(T.winRate),`win rate: ${T.won} won of ${T.won+T.lost} deals closed`)}${tile(R(T.weighted),`pipeline weighted by stage, from ${esc(Rk(T.pipeline))} quoted`)}${tile(R(s.wonRecent.value),`won in the last ${s.wonRecent.days} days, ${s.wonRecent.count} deal${s.wonRecent.count===1?'':'s'}`)}${tile(T.avgDaysToWin==null?'None yet':T.avgDaysToWin+' days','from first contact to won, on average')}</div>
+  <div class="rp2"><div class="card"><h3>Win rate</h3><p class="note">Won out of the deals each person closed, won or lost.</p>${hbars(s.reps.filter(r=>r.won+r.lost).map(r=>({label:r.owner===me?r.owner+' (you)':r.owner,sub:`${r.won} won, ${r.lost} lost`,v:r.winRate*100,text:pct(r.winRate),tip:[r.owner,`${pct(r.winRate)} win rate`,`${r.won} won, ${r.lost} lost`]})),{max:100})||'<p class="note">Nobody has closed a deal yet.</p>'}</div>
+  <div class="card"><h3>From lead to won</h3><p class="note">Every website lead, and how far each got.</p>${hbars(s.funnel.map((f,i,a)=>({label:f.step,sub:i?`${a[i-1].count?Math.round(f.count/a[i-1].count*100):0}% of ${a[i-1].step.toLowerCase()}`:'',v:f.count,text:String(f.count),tip:[f.step,`${f.count} lead${f.count===1?'':'s'}`,i?`${a[i-1].count?Math.round(f.count/a[i-1].count*100):0}% of ${a[i-1].step.toLowerCase()}`:'']})))}</div></div>
+  <div class="card"><div class="scroll"><table class="stack crm"><thead><tr><th>Rep</th><th class="num">Leads</th><th class="num">Open</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Win rate</th><th class="num">Pipeline</th><th class="num">Weighted</th><th class="num">Won value</th><th class="num">Days to win</th></tr></thead><tbody>${s.reps.map(r=>`<tr><td data-l="Rep"><span class="own">${av(nm(r.owner==='Unassigned'?'':r.owner),'sm')}${esc(r.owner===me?r.owner+' (you)':r.owner)}</span></td><td data-l="Leads" class="num">${r.leads}</td><td data-l="Open" class="num">${r.open}</td><td data-l="Won" class="num">${r.won}</td><td data-l="Lost" class="num">${r.lost}</td><td data-l="Win rate" class="num">${pct(r.winRate)}</td><td data-l="Pipeline" class="num">${esc(R(r.pipeline))}</td><td data-l="Weighted" class="num">${esc(R(r.weighted))}</td><td data-l="Won value" class="num">${esc(R(r.wonValue))}${r.wonMonthly?`<br><span class="note">+ ${esc(R(r.wonMonthly))} a month</span>`:''}</td><td data-l="Days to win" class="num">${r.avgDaysToWin??''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin:8px 0 0">Weighted pipeline counts each open deal's build price by how often deals at its stage are won: ${Object.entries({'New':2,'Contacted':5,'Replied':15,'Call booked':25,'Scope agreed':40,'Quote accepted':80}).map(([k,v])=>k+' '+v+'%').join(', ')}. Tenders are not included.</p></div></section>`;
+ const maxA=Math.max(1,...p.aged.map(a=>a.amount));
+ const paid=`<section class="rpsec"><h2>Getting paid</h2>
+  <div class="figs">${tile(p.avgDays==null?'None yet':p.avgDays+' days',p.paidCount?`from invoice to payment on average (middle invoice ${p.medianDays} days), ${p.paidCount} paid this year`:'from invoice to payment, once invoices are paid')}${tile(pct(p.onTime),'paid on or before the due date')}${tile(R(p.outstanding),'owed by clients now',p.aged.slice(1).some(a=>a.amount)?'amt-out':'')}${tile(R(p.monthlyRecurring),'billed every month: hosting and retainers')}</div>
+  <div class="rp2"><div class="card"><h3>What is owed, by how late</h3>${p.outstanding?hbars(p.aged.map(a=>({label:a.band,sub:a.count?`${a.count} invoice${a.count===1?'':'s'}`:'',v:a.amount,text:Rk(a.amount),tip:[a.band,rc(a.amount),`${a.count} invoice${a.count===1?'':'s'}`]})),{max:maxA}):'<p class="note">Nothing is owed.</p>'}</div>
+  <div class="card"><h3>Slowest to pay</h3>${p.slowest.length?`<div>${p.slowest.map(x=>`<div class="item"><span>${esc(x.client)}</span><small class="note">${x.avgDays} days on average, ${x.count} invoice${x.count===1?'':'s'}</small></div>`).join('')}</div>`:'<p class="note">Shows once invoices are paid.</p>'}</div></div></section>`;
+ const done=P.filter(m=>m.month<t.slice(0,7)&&m.share!=null).slice(-3),avgShare=done.length?done.reduce((a,m)=>a+m.payroll,0)/Math.max(1,done.reduce((a,m)=>a+m.moneyIn,0)):null;
+ const ml=ym=>new Date(ym+'-01T00:00').toLocaleDateString('en-ZA',{month:'long',year:'numeric'});
+ const pay=`<section class="rpsec"><h2>Payroll against money in</h2>
+  <div class="figs">${tile(pct(avgShare),done.length?`of money in went on payroll over the last ${done.length} full month${done.length===1?'':'s'}`:'of money in goes on payroll, once a full month has passed')}${(()=>{const m=P.filter(x=>x.month<t.slice(0,7)).pop();return m?tile(R(m.payroll),`payroll in ${esc(ml(m.month))}${m.fromPayslips?', from the payslips':', from the money calendar'}`):''})()}</div>
+  <div class="card"><div class="scroll"><table class="stack crm"><thead><tr><th>Month</th><th class="num">Money in</th><th class="num">Payroll</th><th>Payroll share</th><th class="num">Other costs</th></tr></thead><tbody>${P.map(m=>`<tr><td data-l="Month">${esc(ml(m.month))}${m.month===t.slice(0,7)?' <span class="note">so far</span>':''}</td><td data-l="Money in" class="num">${esc(R(m.moneyIn))}</td><td data-l="Payroll" class="num">${esc(R(m.payroll))}${m.payroll&&!m.fromPayslips?'<br><span class="note">from the money calendar</span>':''}</td><td data-l="Payroll share"><div class="meter"${tipAttr([ml(m.month),m.share==null?'Nothing came in':pct(m.share)+' of money in'])}><span class="mt"><i style="width:${Math.min(100,(m.share||0)*100)}%"></i></span><span>${m.share==null?'':pct(m.share)}</span></div></td><td data-l="Other costs" class="num">${esc(R(m.otherCosts))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin:8px 0 0">Payroll is what the team cost the business: from the payslips made for a month, otherwise from the salaries on the money calendar. Money in is what reached the money calendar, including paid invoices.</p></div></section>`;
+ el.innerHTML=cash+sales+paid+pay;
+}
+/* The chart's crosshair, and the tooltip every bar and meter carries. */
+function showTip(tip,lines,x,y,box){tip.replaceChildren(...lines.filter(Boolean).map((l,i)=>{const d=document.createElement(i===0?'b':'div');d.textContent=l;return d}));tip.hidden=false;
+ const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(4,Math.min(box.width-w-4,x-w/2))+'px';tip.style.top=Math.max(4,y-h-12)+'px'}
+function chartAt(wrap,clientX,key){const svg=wrap.querySelector('svg'),pts=JSON.parse(wrap.dataset.pts),r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sx=r.width/vb.width;
+ const pl=58,pr=70,inner=vb.width-pl-pr;let i=key!=null?key:Math.round(((clientX-r.left)/sx-pl)/inner*(pts.length-1));i=Math.max(0,Math.min(pts.length-1,i));wrap.dataset.at=i;
+ const xv=pl+i*inner/(pts.length-1),cx=wrap.querySelector('.cx');cx.setAttribute('x1',xv);cx.setAttribute('x2',xv);cx.setAttribute('visibility','visible');
+ const p=pts[i];
+ showTip(wrap.querySelector('.ctip'),[rcs(p.v),i===0?'In the bank today':'End of '+fmtD(p.d),p.i||p.o?[p.i?rc(p.i)+' in':'',p.o?rc(p.o)+' out':''].filter(Boolean).join(', '):(i?'Nothing in or out':'')],xv*sx,0,{width:r.width})}
+document.addEventListener('pointermove',e=>{const h=e.target.closest?.('.chit');if(h){chartAt(h.closest('.cchart'),e.clientX);return}
+ const b=e.target.closest?.('[data-tip]');const tip=$('#rpTip');if(!tip)return;if(!b){tip.hidden=true;return}const r=b.getBoundingClientRect(),host=$('#v-reports').getBoundingClientRect();
+ showTip(tip,JSON.parse(b.dataset.tip),r.left-host.left+Math.min(r.width/2,e.clientX-r.left),r.top-host.top,{width:host.width})});
+document.addEventListener('pointerout',e=>{const h=e.target.closest?.('.chit');if(h&&!h.contains(e.relatedTarget)){const w=h.closest('.cchart');w.querySelector('.ctip').hidden=true;w.querySelector('.cx').setAttribute('visibility','hidden')}});
+document.addEventListener('focusin',e=>{const h=e.target.closest?.('.chit');if(h){chartAt(h.closest('.cchart'),0,+(h.closest('.cchart').dataset.at||0));return}const b=e.target.closest?.('#v-reports [data-tip]');const tip=$('#rpTip');if(b&&tip){const r=b.getBoundingClientRect(),host=$('#v-reports').getBoundingClientRect();showTip(tip,JSON.parse(b.dataset.tip),r.left-host.left+r.width/2,r.top-host.top,{width:host.width})}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('#v-reports [data-tip]')){const tip=$('#rpTip');if(tip)tip.hidden=true}if(e.target.closest?.('.chit')){const w=e.target.closest('.cchart');w.querySelector('.ctip').hidden=true;w.querySelector('.cx').setAttribute('visibility','hidden')}});
+document.addEventListener('keydown',e=>{const h=e.target.closest?.('.chit');const by={ArrowLeft:-1,ArrowRight:1,PageUp:-7,PageDown:7}[e.key];if(!h||!by)return;e.preventDefault();const w=h.closest('.cchart'),n=JSON.parse(w.dataset.pts).length;chartAt(w,0,Math.max(0,Math.min(n-1,(+(w.dataset.at||0))+by)))});
+$('#rpRefresh').addEventListener('click',()=>loadReports());
 
 /* ---- payment links and reminders ---- */
 /* The company's own payment page goes on every invoice and in the emails, with {number} and {amount}
