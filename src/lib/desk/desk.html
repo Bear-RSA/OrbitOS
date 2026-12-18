@@ -822,6 +822,8 @@ dialog.rec .db{padding:20px 24px 48px}
   <span class="navh" data-admin>Accounting</span>
   <a href="#money" data-v="money" data-admin>Money calendar <small id="nMoney"></small></a>
   <a href="#invoices" data-v="invoices" data-admin>Invoices <small id="nInv"></small></a>
+  <a href="#receipts" data-v="receipts" data-admin>Receipts <small id="nRct"></small></a>
+  <a href="#salaries" data-v="salaries" data-admin>Salaries <small id="nSal"></small></a>
   <a href="#expenses" data-v="expenses" data-admin>Debit orders <small id="nExp"></small></a>
   <a href="#accounts" data-v="accounts" data-admin>Accounts</a>
   <a href="#goals" data-v="goals" data-admin>Finance goals <small id="nGoals"></small></a>
@@ -942,6 +944,20 @@ dialog.rec .db{padding:20px 24px 48px}
   <div id="invReady"></div>
   <div class="lviews" id="invTabs" role="tablist" aria-label="Invoices by status"></div>
   <div id="invBody"></div>
+</section>
+<section class="view" id="v-receipts">
+  <div class="top"><div><h1>Receipts</h1><p>Proof of payment for your clients. Make one from a paid invoice, or on its own for money received without one, then download the PDF or email it from your own mailbox. Receipts made on their own go on the money calendar.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="rcNew">New receipt</button></div></div>
+  <div class="figs" id="rcFigs"></div>
+  <div id="rcReady"></div>
+  <div id="rcBody"></div>
+</section>
+<section class="view" id="v-salaries">
+  <div class="top"><div><h1>Salaries</h1><p>Your team's pay. Each person's monthly cost shows on the money calendar on pay day. Each month, make the payslips, check them, then download or email them and mark them paid. Enter PAYE from SARS's tables or your accountant; UIF is worked out for you.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn pri" type="button" id="slAdd">Add an employee</button></div></div>
+  <div class="figs" id="slFigs"></div>
+  <div class="card" style="margin-bottom:22px"><h3>Team on the payroll</h3><div id="slStaff"></div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">Payslips</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="f" style="margin:0"><span class="sr">Month</span><input type="month" id="slMonth" aria-label="Month"></label><button class="btn sm pri" type="button" id="slRun">Make this month's payslips</button></div></div><p class="note" id="slMsg" role="status" style="margin:8px 0 0"></p><div id="slRuns" style="margin-top:12px"></div></div>
 </section>
 <section class="view" id="v-expenses">
   <div class="top"><div><h1>Debit orders and subscriptions</h1><p>Every cost that repeats: rent, software, hosting, phone, insurance and debit orders. Each one shows on the money calendar in red on the day it goes off.</p></div>
@@ -1227,6 +1243,14 @@ dialog.rec .db{padding:20px 24px 48px}
   <div class="dh"><div class="did"><div><h2 id="invTitle"></h2><div id="invSub" class="note"></div></div></div><div class="dright"><div id="invActs" class="dacts"></div><button class="btn sm" type="button" id="invClose">Close</button></div></div>
   <div class="db"><p class="note" id="invMsg" role="status" style="margin:0"></p><div id="invBodyEd"></div></div>
 </dialog>
+<dialog id="papDlg" class="rec" aria-labelledby="papTitle">
+  <div class="dh"><div class="did"><div><h2 id="papTitle"></h2><div id="papSub" class="note"></div></div></div><div class="dright"><div id="papActs" class="dacts"></div><button class="btn sm" type="button" id="papClose">Close</button></div></div>
+  <div class="db"><p class="note" id="papMsg" role="status" style="margin:0"></p><div id="papBody"></div></div>
+</dialog>
+<dialog id="stfDlg" aria-labelledby="stfTitle">
+  <div class="dh"><div><h2 id="stfTitle">Employee</h2></div><div class="dright"><button class="btn sm pri" type="button" id="stfSave">Save</button><button class="btn sm" type="button" id="stfClose">Close</button></div></div>
+  <div class="db"><div id="stfBody"></div><p class="note" id="stfMsg" role="status"></p></div>
+</dialog>
 <dialog id="invSetDlg" aria-labelledby="invSetTitle">
   <div class="dh"><div><h2 id="invSetTitle">Invoice settings</h2></div><div class="dright"><button class="btn sm pri" type="button" id="invSetSave">Save</button><button class="btn sm" type="button" id="invSetClose">Close</button></div></div>
   <div class="db"><div id="invSetBody"></div><p class="note" id="invSetMsg" role="status"></p></div>
@@ -1266,7 +1290,7 @@ const DIAL_OFF=true;document.body.classList.toggle('nodial',DIAL_OFF);
 /* The role only decides what is drawn; the server withholds the rest (lib/desk/roles). Remembered so the menu does not flicker on load. */
 let role=localStorage.deskRole||'admin', profile={}, teamInfo=null, payouts=new Map();
 const isEmp=()=>role==='employee';
-const ADMIN_VIEWS=new Set(['invoices','tenders','money','expenses','accounts','goals','settings']);
+const ADMIN_VIEWS=new Set(['invoices','receipts','salaries','tenders','money','expenses','accounts','goals','settings']);
 function takeWho(r){if(!r)return;if(r.role&&r.role!==role){role=r.role;teamInfo=null;teamTried=false}if(r.role)localStorage.deskRole=r.role;if(r.profile)profile=r.profile;document.body.classList.toggle('emp',isEmp());$('#navSet').href=isEmp()?'#profile':'#settings';if(isEmp()&&ADMIN_VIEWS.has(location.hash.slice(1)))location.hash='#overview'}
 const canWrite=true, db=true;
 
@@ -1280,7 +1304,7 @@ async function api(path,body){
 function applyState(s){
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
- money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
+ money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
@@ -1288,7 +1312,7 @@ async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,o
 const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- navigation ---------- */
-const VIEWS=['invoices','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+const VIEWS=['invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
 function route(){let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer')){v='overview';history.replaceState(null,'','#overview')}
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
@@ -3306,7 +3330,7 @@ function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1)||'overview';
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 
@@ -3393,7 +3417,7 @@ function drawInv(){const v=invEd,ro=v.status==='Paid'||v.status==='Void',c=v.cli
   ${F2('Notes for the client (optional)','notes',v.notes,{ta:1})}
  </div><div class="invside"><div class="invpv" id="invPv"><iframe title="Invoice preview" sandbox="" id="invFrame"></iframe></div><p class="note" id="invProb" role="status"></p></div></div>`;
  const paid=v.status==='Paid';
- $('#invActs').innerHTML=`${!ro?`<button class="btn sm" type="button" id="invSave">Save</button>`:''}<button class="btn sm" type="button" id="invPdf">Download PDF</button>${!ro?`<button class="btn sm pri" type="button" id="invSend">Email to client</button>`:''}${v.id&&!paid&&v.status!=='Void'?`<span class="invpaid"><input type="date" id="invPaidOn" value="${today()}" aria-label="Paid on"><button class="btn sm" type="button" id="invPaid">Mark as paid</button></span>`:''}${v.id&&!paid&&v.status!=='Void'?`<button class="btn sm" type="button" id="invVoid" style="color:var(--bad)">Void</button>`:''}`;
+ $('#invActs').innerHTML=`${!ro?`<button class="btn sm" type="button" id="invSave">Save</button>`:''}<button class="btn sm" type="button" id="invPdf">Download PDF</button>${!ro?`<button class="btn sm pri" type="button" id="invSend">Email to client</button>`:''}${v.id&&!paid&&v.status!=='Void'?`<span class="invpaid"><input type="date" id="invPaidOn" value="${today()}" aria-label="Paid on"><button class="btn sm" type="button" id="invPaid">Mark as paid</button></span>`:''}${paid&&v.id?`<button class="btn sm" type="button" data-rcinv="${esc(v.id)}">${rcFor(v.id)?'Open the receipt':'Make the receipt'}</button>`:''}${v.id&&!paid&&v.status!=='Void'?`<button class="btn sm" type="button" id="invVoid" style="color:var(--bad)">Void</button>`:''}`;
  $('#invMsg').textContent='';
  invFit.disconnect();const pv=$('#invPv');if(pv)invFit.observe(pv);invPreview(0);
 }
@@ -3433,7 +3457,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
    const mid=newId('m');await send([{col:'money',id:mid,set:{type:'in',title:`${v.client?.name||'Client'}, ${v.number}`,category:v.kind==='deposit'?'Deposit':only?'Hosting fees':'Website project',amount:Math.round(tt.due*100)/100,date:on,repeat:'none',end:null,how:'EFT',who:null,planned:false,notes:'Invoice '+v.number+' paid',paid:[on]}}]);
    await invSaveNow({status:'Paid',paidAt:on,money:mid,co:invCoOf(v)});
    const l=v.lead&&leads.get(v.lead);if(l&&v.kind==='deposit'&&l.stage==='Quote accepted')await save(l.id,stagePatch(l,'Deposit paid (won)'));
-   drawInv();msg('Marked as paid and added to the money calendar.')}catch(x){msg(x.message);t.disabled=false}return}
+   drawInv();msg('Marked as paid and added to the money calendar. Make the receipt for the client from here when you are ready.')}catch(x){msg(x.message);t.disabled=false}return}
  if(t.id==='invVoid'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to void it';return}try{await invSaveNow({status:'Void'});drawInv();msg('Voided. It stays on file with its number.')}catch(x){msg(x.message)}return}
 });
 $('#invDlg').addEventListener('close',()=>{invEd=null;invSeq++});
@@ -3450,6 +3474,181 @@ const INV_FIELDS=[['name','Business name'],['address','Business address',1],['re
 $('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}>`}</label>`).join('')}</div>`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
 $('#invSetSave').addEventListener('click',async()=>{const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});try{await send([{col:'settings',id:'invoicing',set}]);$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
 $('#invSetClose').addEventListener('click',()=>$('#invSetDlg').close());
+
+/* ---------- receipts and salaries ---------- */
+/* Receipts: proof of payment for a client, from a paid invoice or on their own. Salaries:
+   the team on the payroll, each person's monthly cost on the money calendar, and each
+   month's payslips. Both are drawn by lib/desk/receipt and lib/desk/payslip through
+   /api/desk/paper, the same templates as the PDFs, with the invoice settings' company. */
+const receipts=new Map(),staff=new Map(),slips=new Map();
+const UIF_CEIL=17712,UIF_RATE=.01,PAY_METHODS=['EFT','Card','Cash','PayFast','Other'];
+const r2=n=>Math.round((+n||0)*100)/100;
+function nextNo(map,prefix){let n=0;for(const v of map.values()){const s=String(v.number||'');if(s.startsWith(prefix)){const m=s.slice(prefix.length).match(/^\d+/);if(m)n=Math.max(n,+m[0])}}return prefix+String(n+1).padStart(4,'0')}
+const monthLabel=ym=>{if(!/^\d{4}-\d\d$/.test(ym||''))return ym||'';const [y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-ZA',{month:'long',year:'numeric'})};
+const sumL=l=>(l||[]).reduce((s,x)=>s+(+x.amount||0),0);
+/* Mirrors payslipTotals in lib/desk/payslip, so the lists agree with the PDF. */
+function payTot(p){const earnings=(+p.gross||0)+sumL(p.additions),base=Math.min(earnings,UIF_CEIL),ue=p.uif===false?0:base*UIF_RATE,deducted=(+p.paye||0)+ue+sumL(p.deductions);
+ return {earnings:r2(earnings),uifEmployee:r2(ue),uifEmployer:r2(ue),deducted:r2(deducted),net:r2(earnings-deducted),cost:r2(earnings+ue)}}
+const staffOn=(s,ym)=>{const from=ym+'-01',to=ym+'-31';return (!s.start||s.start<=to)&&(!s.end||s.end>=from)};
+const payDayIn=(s,ym)=>{const [y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return ym+'-'+pad(Math.min(Math.max(1,+s.payDay||25),last))};
+/* The first pay day on or after they start (this month if they started earlier), in a month long
+   enough to hold it: the money calendar repeats an entry on its first date's day of the month. */
+function firstPay(s){const day=Math.min(31,Math.max(1,+s.payDay||25)),from=s.start||today();let [y,m]=from.slice(0,7).split('-').map(Number);
+ for(let k=0;k<14;k++){const last=new Date(y,m,0).getDate(),d=`${y}-${pad(m)}-${pad(day)}`;if(day<=last&&(k>0||d>=from.slice(0,10)||!s.start))return d;m++;if(m>12){m=1;y++}}return payDayIn(s,today().slice(0,7))}
+const rcFor=invId=>[...receipts.values()].find(r=>r.invoice===invId);
+async function paperPdf(kind,doc){return api('/api/desk/paper',{kind,doc,company:invCo(),format:'pdf'})}
+function downloadPdf(j){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(j.pdf),c=>c.charCodeAt(0))],{type:'application/pdf'}));a.download=j.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* ---- the receipts list ---- */
+function receiptForInv(v){const tt=invTot(v);return {number:nextNo(receipts,'RCT-'),date:v.paidAt||today(),client:{name:v.client?.name||'',contact:v.client?.contact||'',email:v.client?.email||'',phone:v.client?.phone||'',address:v.client?.address||''},amount:r2(tt.due),method:'EFT',reference:v.number,forText:(v.lines||[]).map(l=>l.name).filter(Boolean).join(', ').slice(0,280),invoiceNumber:v.number,invoice:v.id,lead:v.lead||'',notes:'',status:'Draft'}}
+function blankReceipt(){return {number:nextNo(receipts,'RCT-'),date:today(),client:{name:'',contact:'',email:'',phone:'',address:''},amount:0,method:'EFT',reference:'',forText:'',invoiceNumber:'',invoice:'',lead:'',notes:'',status:'Draft',toMoney:true}}
+function renderReceipts(){const el=$('#rcBody');if(!el)return;if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
+ const V=[...receipts.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.number).localeCompare(String(a.number)));
+ const ym=today().slice(0,7),y=ym.slice(0,4),inM=V.filter(r=>String(r.date||'').startsWith(ym)),inY=V.filter(r=>String(r.date||'').startsWith(y));
+ $('#rcFigs').innerHTML=`<div class="fig"><b>${R(inM.reduce((s,r)=>s+(+r.amount||0),0))}</b><span>received this month, ${inM.length} receipt${inM.length===1?'':'s'}</span></div><div class="fig"><b>${R(inY.reduce((s,r)=>s+(+r.amount||0),0))}</b><span>receipted in ${y}</span></div><div class="fig"><b>${V.filter(r=>r.status!=='Sent').length}</b><span>not sent yet</span></div>`;
+ const owed=[...invoices.values()].filter(v=>v.status==='Paid'&&!rcFor(v.id)).sort((a,b)=>String(b.paidAt||'').localeCompare(String(a.paidAt||'')));
+ $('#rcReady').innerHTML=owed.length?`<div class="card invready"><h3>Paid invoices without a receipt <span class="note">${owed.length}</span></h3>${owed.slice(0,12).map(v=>`<div class="item"><div><b>${esc(v.client?.name||'')}</b><small>${esc(v.number)}, paid ${esc(fmtD(v.paidAt))}: ${esc(rc(invTot(v).due))}</small></div><button class="btn sm pri" type="button" data-rcinv="${esc(v.id)}">Make the receipt</button></div>`).join('')}</div>`:'';
+ el.innerHTML=V.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Number</th><th>Received from</th><th>Date</th><th>Paid by</th><th>For</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${V.map(r=>`<tr data-rct="${esc(r.id)}" tabindex="0"><td><b>${esc(r.number)}</b></td><td><div class="lid">${av(r.client?.name)}<div><b>${esc(r.client?.name||'')}</b><span class="note">${esc(r.client?.email||'')}</span></div></div></td><td>${esc(fmtD(r.date))}</td><td>${esc(r.method||'')}</td><td>${esc(r.invoiceNumber?'Invoice '+r.invoiceNumber:(r.forText||''))}</td><td class="num">${esc(rc(+r.amount||0))}</td><td><span class="pill ${r.status==='Sent'?'ok':'warn'}">${r.status==='Sent'?'Sent':'Not sent'}</span></td></tr>`).join('')}</tbody></table></div>`
+  :`<div class="empty"><h2>No receipts yet</h2><p>Make one from a paid invoice above, or with New receipt for money received without an invoice.</p></div>`;
+ $('#nRct').textContent=owed.length||'';
+}
+
+/* ---- the salaries page ---- */
+let slMonth='';
+function renderSalaries(){const el=$('#slStaff');if(!el)return;if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
+ const ym=slMonth||today().slice(0,7);slMonth=ym;const mi=$('#slMonth');if(mi&&mi.value!==ym)mi.value=ym;
+ const S=[...staff.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name))),on=S.filter(s=>staffOn(s,ym));
+ const P=[...slips.values()].filter(p=>p.period===ym).sort((a,b)=>String(a.employee?.name).localeCompare(String(b.employee?.name)));
+ const basis=on.map(s=>P.find(p=>p.staff===s.id)||s),T=basis.map(payTot);
+ const cost=T.reduce((s,t)=>s+t.cost,0),net=T.reduce((s,t)=>s+t.net,0),sars=basis.reduce((s,p,i)=>s+(+p.paye||0)+T[i].uifEmployee+T[i].uifEmployer,0);
+ $('#slFigs').innerHTML=`<div class="fig"><b>${R(cost)}</b><span>payroll cost for ${esc(monthLabel(ym))}, ${on.length} ${on.length===1?'person':'people'}</span></div><div class="fig"><b>${R(net)}</b><span>net pay to the team</span></div><div class="fig"><b>${R(sars)}</b><span>PAYE and UIF to SARS, due by the 7th of the next month</span></div><div class="fig"><b>${P.filter(p=>p.status==='Paid').length}/${on.length}</b><span>paid this month</span></div>`;
+ el.innerHTML=S.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Name</th><th>Position</th><th>Pay day</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Cost to company</th><th>Status</th></tr></thead><tbody>${S.map(s=>{const t=payTot(s),left=s.end&&s.end<today();return `<tr data-stf="${esc(s.id)}" tabindex="0"><td><div class="lid">${av(s.name)}<div><b>${esc(s.name)}</b><span class="note">${esc(s.email||'')}</span></div></div></td><td>${esc(s.role||'')}</td><td>${esc(String(+s.payDay||25))}</td><td class="num">${esc(rc(t.earnings))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${left?'':'ok'}">${left?'Left '+esc(fmtD(s.end)):'On payroll'}</span></td></tr>`}).join('')}</tbody></table></div>`
+  :`<div class="empty"><h2>Nobody on the payroll yet</h2><p>Add each employee with Add an employee: their salary, pay day, PAYE and any allowances or deductions.</p></div>`;
+ const missing=on.filter(s=>!P.some(p=>p.staff===s.id));
+ $('#slRun').hidden=!missing.length;$('#slRun').textContent=P.length?`Make the ${missing.length} missing payslip${missing.length===1?'':'s'}`:`Make the payslips for ${monthLabel(ym)}`;
+ $('#slRuns').innerHTML=P.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Payslip</th><th>Employee</th><th>Paid on</th><th class="num">Net pay</th><th class="num">Cost</th><th>Status</th></tr></thead><tbody>${P.map(p=>{const t=payTot(p);return `<tr data-slip="${esc(p.id)}" tabindex="0"><td><b>${esc(p.number)}</b></td><td>${esc(p.employee?.name||'')}</td><td>${esc(fmtD(p.payDate))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${p.status==='Paid'?'ok':p.status==='Sent'?'blue':'warn'}">${esc(p.status||'Draft')}</span></td></tr>`}).join('')}</tbody></table></div>`
+  :`<p class="note" style="margin:0">${on.length?'No payslips for '+esc(monthLabel(ym))+' yet.':'Nobody is on the payroll in '+esc(monthLabel(ym))+'.'}</p>`;
+ $('#nSal').textContent='';
+}
+$('#slMonth').addEventListener('change',e=>{slMonth=e.target.value||today().slice(0,7);$('#slMsg').textContent='';renderSalaries()});
+/* Each month's payslips, from each person's details as they stand: change a slip before it is paid. */
+$('#slRun').addEventListener('click',async e=>{const ym=slMonth||today().slice(0,7),b=e.currentTarget;
+ const have=new Set([...slips.values()].filter(p=>p.period===ym).map(p=>p.staff)),todo=[...staff.values()].filter(s=>staffOn(s,ym)&&!have.has(s.id));if(!todo.length)return;
+ const ops=[],taken=new Map(slips);
+ for(const s of todo){const number=nextNo(taken,'PS-'),id=newId('ps');const doc={number,period:ym,payDate:payDayIn(s,ym),staff:s.id,title:`${s.name}, ${monthLabel(ym)}`,employee:{name:s.name||'',role:s.role||'',empNo:s.empNo||'',taxNo:s.taxNo||'',email:s.email||'',bank:s.bank||'',account:s.account||''},gross:+s.gross||0,additions:s.additions||[],paye:+s.paye||0,uif:s.uif!==false,deductions:s.deductions||[],notes:'',status:'Draft'};taken.set(id,doc);ops.push({col:'payslips',id,set:doc})}
+ b.disabled=true;try{await send(ops);$('#slMsg').textContent=`Made ${ops.length} payslip${ops.length===1?'':'s'} for ${monthLabel(ym)}. Open each to check it, then download or email it.`}catch(x){$('#slMsg').textContent='Could not make them: '+x.message}b.disabled=false});
+
+/* ---- an employee ---- */
+let stfEd=null;
+const STF_FIELDS=[['name','Full name'],['role','Position'],['email','Email (for payslips)','email'],['phone','Phone'],['empNo','Employee number'],['taxNo','Income tax number'],['bank','Bank'],['account','Account number'],['gross','Monthly salary before deductions (R)','number'],['paye','PAYE each month (R)','number'],['payDay','Pay day of the month','number'],['start','Started on','date'],['end','Left on (leave empty while employed)','date']];
+function lineRows(key,list,ro){return `<div class="scroll"><table class="invlines"><tbody>${(list||[]).map((x,i)=>`<tr><td><input data-pl="${key}:${i}:name" value="${esc(x.name||'')}" placeholder="What it is" aria-label="What it is" ${ro?'disabled':''}></td><td><input data-pl="${key}:${i}:amount" type="number" step="0.01" min="0" value="${esc(x.amount??'')}" aria-label="Amount in rand" ${ro?'disabled':''}></td><td>${ro?'':`<button class="btn sm" type="button" data-plx="${key}:${i}">Remove</button>`}</td></tr>`).join('')||`<tr><td colspan="3"><p class="note" style="margin:4px 0">None.</p></td></tr>`}</tbody></table></div>${ro?'':`<div><button class="btn sm" type="button" data-pla="${key}">Add a line</button></div>`}`}
+function editLine(o,t){const [key,i,f]=(t.dataset.pl||'').split(':');if(!key||!o[key]?.[+i])return false;o[key][+i][f]=f==='amount'?+t.value:t.value;return true}
+function openStaff(s){stfEd=JSON.parse(JSON.stringify(s||{payDay:25,uif:true,additions:[],deductions:[],start:today()}));drawStaff();$('#stfMsg').textContent='';if(!$('#stfDlg').open)$('#stfDlg').showModal()}
+function drawStaff(){const s=stfEd,t=payTot(s);$('#stfTitle').textContent=s.id?s.name:'Add an employee';
+ $('#stfBody').innerHTML=`<div class="grid2">${STF_FIELDS.map(([k,lab,type])=>`<label class="f">${esc(lab)}<input data-sf="${k}" type="${type||'text'}" value="${esc(s[k]??'')}" ${k==='payDay'?'min="1" max="31"':''} ${type==='number'&&k!=='payDay'?'step="0.01" min="0"':''}></label>`).join('')}</div>
+  <label class="chk"><input type="checkbox" data-sf="uif" ${s.uif!==false?'checked':''}> Deduct UIF: 1% from them and 1% from the business, on pay up to R17,712 a month</label>
+  <section class="rcard"><h3>Added every month</h3><p class="note" style="margin:0">Allowances, commission and the like.</p>${lineRows('additions',s.additions)}</section>
+  <section class="rcard"><h3>Taken off every month</h3><p class="note" style="margin:0">Medical aid, pension, loans. PAYE and UIF are above.</p>${lineRows('deductions',s.deductions)}</section>
+  <dl class="invsum"><div><dt>Earnings</dt><dd>${esc(rc(t.earnings))}</dd></div><div><dt>Deductions</dt><dd>${esc(rc(t.deducted))}</dd></div><div><dt>Cost to the business</dt><dd>${esc(rc(t.cost))}</dd></div><div class="due"><dt>Net pay</dt><dd>${esc(rc(t.net))}</dd></div></dl>
+  ${s.id?`<p><button class="btn sm" type="button" id="stfDel" style="color:var(--bad)">Remove from the payroll</button></p>`:''}`}
+/* Typing changes the figures in place; nothing redraws, so focus stays where it is. */
+function stfSums(){const t=payTot(stfEd),dd=$$('#stfBody .invsum dd');[t.earnings,t.deducted,t.cost,t.net].forEach((n,i)=>{if(dd[i])dd[i].textContent=rc(n)})}
+$('#stfDlg').addEventListener('input',e=>{const t=e.target;if(!stfEd)return;if(t.dataset.sf&&t.type!=='checkbox'){stfEd[t.dataset.sf]=t.type==='number'?(t.value===''?'':+t.value):t.value;stfSums();return}if(t.dataset.pl&&editLine(stfEd,t))stfSums()});
+$('#stfDlg').addEventListener('change',e=>{const t=e.target;if(!stfEd)return;if(t.dataset.sf==='uif'){stfEd.uif=t.checked;stfSums()}});
+$('#stfDlg').addEventListener('click',async e=>{const t=e.target;if(!stfEd)return;
+ if(t.dataset.pla){(stfEd[t.dataset.pla]||=[]).push({name:'',amount:0});drawStaff();return}
+ if(t.dataset.plx){const [k,i]=t.dataset.plx.split(':');stfEd[k].splice(+i,1);drawStaff();return}
+ if(t.id==='stfDel'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to remove them';return}
+  try{const ops=[{col:'salaries',id:stfEd.id,del:true}];if(stfEd.money&&money.has(stfEd.money))ops.push({col:'money',id:stfEd.money,del:true});await send(ops);$('#stfDlg').close()}catch(x){$('#stfMsg').textContent=x.message}}});
+$('#stfClose').addEventListener('click',()=>$('#stfDlg').close());
+$('#stfDlg').addEventListener('close',()=>{stfEd=null});
+/* Saving keeps their pay on the money calendar: one monthly payment on pay day, of what they cost the business. */
+$('#stfSave').addEventListener('click',async()=>{const s=stfEd;if(!s)return;const msg=m=>{$('#stfMsg').textContent=m};
+ if(!String(s.name||'').trim()){msg('Add their name first.');return}if(!(+s.gross>0)){msg('Add their monthly salary.');return}
+ const id=s.id||newId('st'),t=payTot(s),mid=s.money&&money.has(s.money)?s.money:newId('m');
+ const was=money.get(mid);
+ const mset={type:'out',title:`Salary: ${s.name}`,category:'Salaries and wages',amount:t.cost,date:firstPay(s),repeat:'monthly',end:s.end||null,how:'EFT',who:null,planned:false,notes:'From Salaries: net pay plus PAYE, UIF and deductions'};
+ const {id:_i,...data}=s;
+ try{await send([{col:'salaries',id,set:{...data,name:String(s.name).trim(),gross:+s.gross||0,paye:+s.paye||0,payDay:Math.min(31,Math.max(1,+s.payDay||25)),uif:s.uif!==false,additions:(s.additions||[]).filter(x=>x.name&&+x.amount>0),deductions:(s.deductions||[]).filter(x=>x.name&&+x.amount>0),money:mid}},{col:'money',id:mid,set:was?mset:{...mset,paid:[]}}]);$('#stfDlg').close()}catch(x){msg('Could not save: '+x.message)}});
+$('#slAdd').addEventListener('click',()=>openStaff(null));
+
+/* ---- the payslip and receipt editor ---- */
+let papEd=null,papKind='',papTimer=0,papSeq=0;
+function openPaper(kind,doc){papKind=kind;papEd=JSON.parse(JSON.stringify(doc));drawPaper();$('#papMsg').textContent='';const d=$('#papDlg');if(!d.open)d.showModal();papPreview(0)}
+function drawPaper(){const v=papEd,isP=papKind==='payslip',ro=v.status==='Paid'&&isP;
+ const F=(lab,k,val,o={})=>`<label class="f">${esc(lab)}${o.ta?`<textarea data-pv="${k}" ${ro?'disabled':''}>${esc(val??'')}</textarea>`:`<input data-pv="${k}" type="${o.type||'text'}" value="${esc(val??'')}" ${o.type==='number'?'step="0.01" min="0"':''} ${ro?'disabled':''}>`}</label>`;
+ $('#papTitle').textContent=isP?`Payslip ${v.number}`:(v.id?`Receipt ${v.number}`:'New receipt');
+ $('#papSub').innerHTML=isP?`${esc(v.employee?.name||'')} · ${esc(monthLabel(v.period))} <span class="pill ${v.status==='Paid'?'ok':v.status==='Sent'?'blue':'warn'}">${esc(v.status||'Draft')}</span>`:`<span class="pill ${v.status==='Sent'?'ok':'warn'}">${v.status==='Sent'?'Sent':'Not sent'}</span>${v.invoiceNumber?' for invoice '+esc(v.invoiceNumber):''}`;
+ let form;
+ if(isP){const t=payTot(v);form=`${ro?'<p class="note">This payslip is marked paid, so it can no longer be changed.</p>':''}
+  <section class="rcard"><h3>${esc(v.employee?.name||'')}</h3><div class="grid2">${F('Payslip number','number',v.number)}${F('Paid on','payDate',v.payDate,{type:'date'})}${F('Basic salary (R)','gross',v.gross,{type:'number'})}${F('PAYE (R)','paye',v.paye,{type:'number'})}</div>
+   <label class="chk"><input type="checkbox" data-pv="uif" ${v.uif!==false?'checked':''} ${ro?'disabled':''}> Deduct UIF (1%, on pay up to R17,712)</label></section>
+  <section class="rcard"><h3>Added this month</h3><p class="note" style="margin:0">Overtime, commission, bonus, allowances.</p>${lineRows('additions',v.additions,ro)}</section>
+  <section class="rcard"><h3>Taken off this month</h3>${lineRows('deductions',v.deductions,ro)}</section>
+  <dl class="invsum"><div><dt>Earnings</dt><dd>${esc(rc(t.earnings))}</dd></div><div><dt>Deductions</dt><dd>${esc(rc(t.deducted))}</dd></div><div><dt>Employer UIF</dt><dd>${esc(rc(t.uifEmployer))}</dd></div><div class="due"><dt>Net pay</dt><dd>${esc(rc(t.net))}</dd></div></dl>
+  ${F('Note on the payslip (optional)','notes',v.notes,{ta:1})}`}
+ else{const c=v.client||{};form=`<section class="rcard"><h3>Received from</h3>${v.invoice?'':`<label class="f">Which client?<select data-pv="lead">${invLeadOpts(v.lead)}</select></label>`}
+   <div class="grid2">${F('Client or business name','c.name',c.name)}${F('Contact person','c.contact',c.contact)}${F('Email','c.email',c.email,{type:'email'})}${F('Phone','c.phone',c.phone)}</div>${F('Address','c.address',c.address,{ta:1})}</section>
+  <section class="rcard"><h3>Payment</h3><div class="grid2">${F('Receipt number','number',v.number)}${F('Date received','date',v.date,{type:'date'})}${F('Amount received (R)','amount',v.amount,{type:'number'})}<label class="f">Paid by<select data-pv="method">${PAY_METHODS.map(m=>`<option ${v.method===m?'selected':''}>${m}</option>`).join('')}</select></label>${F('Their payment reference','reference',v.reference)}${F('For invoice number','invoiceNumber',v.invoiceNumber)}</div>${F('What it was for','forText',v.forText)}
+   ${!v.id&&!v.invoice?`<label class="chk"><input type="checkbox" data-pv="toMoney" ${v.toMoney!==false?'checked':''}> Add it to the money calendar as money received</label>`:''}</section>
+  ${F('Note on the receipt (optional)','notes',v.notes,{ta:1})}`}
+ $('#papBody').innerHTML=`<div class="invgrid"><div class="invform">${form}</div><div class="invside"><div class="invpv" id="papPv"><iframe title="Preview" sandbox="" id="papFrame"></iframe></div><p class="note" id="papProb" role="status"></p></div></div>`;
+ const email=isP?v.employee?.email:v.client?.email;
+ $('#papActs').innerHTML=`${ro?'':'<button class="btn sm" type="button" id="papSave">Save</button>'}<button class="btn sm" type="button" id="papPdf">Download PDF</button><button class="btn sm pri" type="button" id="papSend" ${email?'':'title="Add an email address first"'}>Email to ${isP?'employee':'client'}</button>${isP&&v.id&&v.status!=='Paid'?'<button class="btn sm" type="button" id="papPaid">Mark as paid</button>':''}${v.id?'<button class="btn sm" type="button" id="papDel" style="color:var(--bad)">Delete</button>':''}`;
+ invFit.observe($('#papPv'));papPreview(0)}
+function papPreview(wait=350){clearTimeout(papTimer);papTimer=setTimeout(async()=>{const seq=++papSeq;try{const j=await api('/api/desk/paper',{kind:papKind,doc:papEd,company:invCo(),format:'html'});if(seq!==papSeq||!papEd)return;const f=$('#papFrame');if(f)f.srcdoc=j.html;$('#papProb').textContent=j.problems?.length?'Before it can go out: '+j.problems.join('; ')+'.':''}catch(x){const p=$('#papProb');if(p)p.textContent='Preview unavailable: '+x.message}},wait)}
+function papSums(){if(papKind!=='payslip')return;const t=payTot(papEd),dd=$$('#papBody .invsum dd');[t.earnings,t.deducted,t.uifEmployer,t.net].forEach((n,i)=>{if(dd[i])dd[i].textContent=rc(n)})}
+$('#papDlg').addEventListener('input',e=>{const t=e.target;if(!papEd)return;
+ if(t.dataset.pl){if(editLine(papEd,t)){papSums();papPreview()}return}
+ const k=t.dataset.pv;if(!k||t.type==='checkbox'||t.tagName==='SELECT')return;const val=t.type==='number'?+t.value:t.value;
+ if(k.startsWith('c.'))papEd.client={...(papEd.client||{}),[k.slice(2)]:val};else papEd[k]=val;papSums();papPreview()});
+$('#papDlg').addEventListener('change',e=>{const t=e.target;if(!papEd)return;const k=t.dataset.pv;
+ if(k==='uif'){papEd.uif=t.checked;drawPaper();return}
+ if(k==='toMoney'){papEd.toMoney=t.checked;return}
+ if(k==='method'){papEd.method=t.value;papPreview(0);return}
+ if(k==='lead'){papEd.lead=t.value;const l=leads.get(t.value);if(l){const c=clientOf(l);papEd.client={name:c.name,contact:c.contact,email:c.email,phone:c.phone,address:c.address}}drawPaper()}});
+async function papSaveNow(extra={}){const v=papEd,isP=papKind==='payslip',col=isP?'payslips':'receipts',map=isP?slips:receipts;
+ if(!isP&&!v.client?.name)throw new Error('Add who paid first');if(!isP&&!(+v.amount>0))throw new Error('Add the amount received');
+ const dup=[...map.values()].find(x=>x.number===v.number&&x.id!==v.id);if(dup)throw new Error(`Number ${v.number} is already used`);
+ const id=v.id||newId(isP?'ps':'rc'),{id:_i,toMoney,...data}=v,ops=[];
+ if(!isP){data.title=`Receipt ${v.number}, ${v.client?.name||''}`;data.amount=r2(v.amount);
+  // Money received with no invoice behind it is not on the calendar yet; an invoice marked paid already put it there.
+  if(!v.id&&!v.invoice&&toMoney!==false){const mid=newId('m');data.money=mid;ops.push({col:'money',id:mid,set:{type:'in',title:`${v.client.name}, ${v.number}`,category:'Other income',amount:r2(v.amount),date:v.date||today(),repeat:'none',end:null,how:v.method==='Cash'?'Cash':v.method==='Card'?'Card':'EFT',who:null,planned:false,notes:'Receipt '+v.number,paid:[v.date||today()]}})}}
+ else data.title=`${v.employee?.name||''}, ${monthLabel(v.period)}`;
+ ops.unshift({col,id,set:{...data,...extra,by:v.by||me}});await send(ops);papEd={...(map.get(id)||{...data,...extra}),id};return id}
+$('#papDlg').addEventListener('click',async e=>{const t=e.target,isP=papKind==='payslip';const msg=s=>{$('#papMsg').textContent=s};if(!papEd)return;
+ if(t.id==='papClose'){$('#papDlg').close();return}
+ if(t.dataset.pla){(papEd[t.dataset.pla]||=[]).push({name:'',amount:0});drawPaper();return}
+ if(t.dataset.plx){const [k,i]=t.dataset.plx.split(':');papEd[k].splice(+i,1);drawPaper();return}
+ if(t.id==='papSave'){t.disabled=true;try{await papSaveNow();drawPaper();msg('Saved.')}catch(x){msg(x.message)}t.disabled=false;return}
+ if(t.id==='papPdf'){t.disabled=true;msg('Making the PDF…');try{downloadPdf(await paperPdf(papKind,papEd));msg('Downloaded.')}catch(x){msg(x.message)}t.disabled=false;return}
+ if(t.id==='papSend'){const to=String((isP?(staff.get(papEd.staff)?.email||papEd.employee?.email):papEd.client?.email)||'').trim();if(!/@/.test(to)){msg(`Add the ${isP?'employee\'s':'client\'s'} email address first${isP?' (on their details under Salaries)':''}.`);return}
+  if(!profile.mail?.ready){msg('Connect your Zoho mailbox under My profile to email from the desk. Download PDF works without it.');return}
+  t.disabled=true;msg('Making the PDF and sending…');
+  try{const co=invCo(),j=await paperPdf(papKind,papEd);if(isP&&papEd.status!=='Paid')await papSaveNow();
+   const first=String(isP?papEd.employee?.name:papEd.client?.contact||'').split(' ')[0];
+   const subject=isP?`Your payslip for ${monthLabel(papEd.period)}`:`Receipt ${papEd.number} from ${co.name}`;
+   const text=isP?`Hi ${first||'there'},\n\nYour payslip for ${monthLabel(papEd.period)} is attached. Net pay: ${rc(payTot(papEd).net)}.\n\nRegards,\n${me}\n${co.name}`:`Hi ${first||'there'},\n\nThank you for your payment of ${rc(+papEd.amount||0)}${papEd.invoiceNumber?' for invoice '+papEd.invoiceNumber:''}. Your receipt is attached.\n\nRegards,\n${me}\n${co.name}`;
+   await api('/api/desk/mail',{to,subject,text,lead:!isP&&papEd.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
+   await papSaveNow(isP&&papEd.status==='Paid'?{sentAt:new Date().toISOString(),sentTo:to}:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to});drawPaper();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
+ /* Paid: ticks this month's salary on the money calendar, so the forecast stops counting it as still to go. */
+ if(t.id==='papPaid'){t.disabled=true;try{const s=staff.get(papEd.staff),en=s?.money&&money.get(s.money),ops=[];
+   if(en){const [y,m]=papEd.period.split('-').map(Number),occ=occurrences(en,papEd.period+'-01',iso(new Date(y,m,0)))[0];if(occ){const list=new Set(en.paid||[]);list.add(occ);ops.push({col:'money',id:en.id,set:{paid:[...list].sort().slice(-400)}})}}
+   if(ops.length)await send(ops);await papSaveNow({status:'Paid',paidAt:papEd.payDate||today()});drawPaper();msg(en?'Marked as paid, and ticked on the money calendar.':'Marked as paid.')}catch(x){msg(x.message);t.disabled=false}return}
+ if(t.id==='papDel'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to delete';return}
+  try{const ops=[{col:isP?'payslips':'receipts',id:papEd.id,del:true}];if(!isP&&papEd.money&&money.has(papEd.money))ops.push({col:'money',id:papEd.money,del:true});await send(ops);$('#papDlg').close()}catch(x){msg(x.message)}}});
+$('#papDlg').addEventListener('close',()=>{papEd=null;papSeq++});
+document.addEventListener('click',e=>{
+ const r=e.target.closest('tr[data-rct]');if(r){const v=receipts.get(r.dataset.rct);if(v)openPaper('receipt',v);return}
+ const p=e.target.closest('tr[data-slip]');if(p){const v=slips.get(p.dataset.slip);if(v)openPaper('payslip',v);return}
+ const s=e.target.closest('tr[data-stf]');if(s){const v=staff.get(s.dataset.stf);if(v)openStaff(v);return}
+ const ri=e.target.closest('[data-rcinv]');if(ri){const v=invoices.get(ri.dataset.rcinv);if(v){if($('#invDlg').open)$('#invDlg').close();const has=rcFor(v.id);openPaper('receipt',has||receiptForInv(v))}return}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+ if(t.matches('tr[data-rct]')){const v=receipts.get(t.dataset.rct);if(v)openPaper('receipt',v)}
+ else if(t.matches('tr[data-slip]')){const v=slips.get(t.dataset.slip);if(v)openPaper('payslip',v)}
+ else if(t.matches('tr[data-stf]')){const v=staff.get(t.dataset.stf);if(v)openStaff(v)}});
+$('#rcNew').addEventListener('click',()=>openPaper('receipt',blankReceipt()));
 
 /* ---------- boot ---------- */
 initProp();renderPaper();route();

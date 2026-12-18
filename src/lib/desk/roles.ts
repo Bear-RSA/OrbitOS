@@ -26,7 +26,7 @@ export interface DeskWho {
   user: string | null;
 }
 
-const MONEY_COLS = new Set(["money", "goals", "settings", "payouts", "invoices"]);
+const MONEY_COLS = new Set(["money", "goals", "settings", "payouts", "invoices", "salaries", "payslips", "receipts"]);
 const EMPLOYEE_WRITES = new Set(["leads", "proposals", "events", "content"]);
 
 export const isDeskAdmin = (who: DeskWho) => who.role === "admin";
@@ -82,6 +82,9 @@ const deny = (message: string) => new DeskOpError(message, 403);
 const REFUSED: Record<string, string> = {
   payouts: "commission payouts",
   invoices: "invoices",
+  salaries: "salaries",
+  payslips: "payslips",
+  receipts: "receipts",
   settings: "settings",
   services: "the services list",
   docs: "company documents",

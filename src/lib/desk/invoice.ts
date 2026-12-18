@@ -53,12 +53,12 @@ export type InvoiceCompany = {
   accType: string;
 };
 
-const str = (v: unknown, max = 200) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
-const num = (v: unknown, min: number, max: number) => {
+export const str = (v: unknown, max = 200) => String(v ?? "").replace(/\r/g, "").trim().slice(0, max);
+export const num = (v: unknown, min: number, max: number) => {
   const n = Number(v);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
 };
-const date = (v: unknown) => (/^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : "");
+export const date = (v: unknown) => (/^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : "");
 
 export function cleanInvoice(raw: unknown): Invoice {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
@@ -131,12 +131,12 @@ export function invoiceTotals(inv: Invoice, co: InvoiceCompany) {
   return { sub: r2(sub), vat: r2(vat), total: r2(total), share: r2(share), due: r2(due), monthly: inv.lines.some((l) => l.monthly) };
 }
 
-const esc = (s: unknown) =>
+export const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const br = (s: string) => esc(s).replace(/\n/g, "<br>");
+export const br = (s: string) => esc(s).replace(/\n/g, "<br>");
 export const rand = (n: number) =>
   (n < 0 ? "-R" : "R") + Math.abs(n).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\s/g, " ");
-const longDate = (d: string) => {
+export const longDate = (d: string) => {
   if (!d) return "";
   const [y, m, day] = d.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
