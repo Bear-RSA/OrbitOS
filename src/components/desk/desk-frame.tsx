@@ -28,7 +28,7 @@ function followFrame(frame: HTMLIFrameElement) {
   };
   const onSection = () => {
     const links = [...win.document.querySelectorAll("nav.side a[data-v]")];
-    const at = links.findIndex((a) => a.getAttribute("href") === win.location.hash);
+    const at = links.findIndex((a) => a.getAttribute("href") === win.location.hash.split("/")[0]);
     travel({ section: Math.max(0, at) });
     onScroll();
   };
@@ -42,7 +42,8 @@ export function DeskFrame({ mode, title }: { mode: DeskMode; title: string }) {
   const [section, setSection] = useState("");
   useEffect(() => {
     const h = window.location.hash;
-    if (/^#[a-z]{1,20}$/.test(h)) setSection(h);
+    // A section, or one record in it: #clients/lead-abc opens that client's page.
+    if (/^#[a-z]{1,20}(\/[\w-]{1,80})?$/.test(h)) setSection(h);
   }, []);
   return (
     <iframe

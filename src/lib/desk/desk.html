@@ -744,6 +744,14 @@ dialog.rec .db{padding:20px 24px 48px}
 /* Rail cards */
 .rcard{background:rgb(var(--o-card));border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--o-shadow-card);display:grid;gap:12px;min-width:0}
 .rcard h3{display:flex;gap:8px;align-items:baseline;margin:0;font-size:14px}
+.clhd{display:flex;gap:14px;align-items:center;min-width:0}.clhd h1{margin:0}.clhd p{margin:4px 0 0}
+.clback{display:inline-block;margin-bottom:12px}.clnote{margin:0 0 12px}
+.clprog{display:grid;gap:4px;min-width:130px}.clprog .prog{width:100%;height:6px}
+.clsetup{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cldl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}.cldl dt{color:var(--ink2)}.cldl dd{margin:0;overflow-wrap:anywhere}
+.cltl{max-height:560px;overflow:auto}
+.clsu{display:grid;gap:14px}.clsu .chk span{display:grid;gap:2px}.clsu .chk small{color:var(--ink2)}
+#setupDlg{width:min(640px,calc(100vw - 32px))}
 .rcard h3 .note{font-size:12px;font-variant-numeric:tabular-nums}
 .rcard .fubar{display:grid;gap:8px;padding:0;background:none;border:0;box-shadow:none;margin:0}
 .rcard .fubar .note{margin:0;font-size:13px}
@@ -818,6 +826,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <a href="#sites" data-v="sites">Concept websites <small id="nSites"></small></a>
   <a href="#tenders" data-v="tenders" data-admin>Tenders <small id="nTenders"></small></a>
   <a href="#proposals" data-v="proposals">Proposals <small id="nProps"></small></a>
+  <a href="#clients" data-v="clients">Clients <small id="nClients"></small></a>
   <a href="#commission" data-v="commission">Commission</a>
   <span class="navh" data-admin>Accounting</span>
   <a href="#money" data-v="money" data-admin>Money calendar <small id="nMoney"></small></a>
@@ -865,6 +874,16 @@ dialog.rec .db{padding:20px 24px 48px}
   </div>
   <div id="bulkBar"></div>
   <div id="leadsBody"></div>
+</section>
+
+<section class="view" id="v-clients">
+  <div id="clListWrap">
+  <div class="top"><div><h1>Clients</h1><p>Every deal you have won. Open one for its project, invoices, proposals and everything that has happened with them.</p></div></div>
+  <div class="figs" id="clFigs"></div>
+  <div class="filters"><input type="search" id="clQ" placeholder="Search clients" aria-label="Search clients"><select id="clStage" aria-label="Stage"><option value="">Any stage</option></select><label class="chk"><input type="checkbox" id="clMine"> Only mine</label><span class="count" id="clCount"></span></div>
+  <div id="clList"></div>
+  </div>
+  <div id="clPage" hidden></div>
 </section>
 
 <section class="view" id="v-sites">
@@ -1252,6 +1271,10 @@ dialog.rec .db{padding:20px 24px 48px}
   <div class="dh"><div><h2 id="stfTitle">Employee</h2></div><div class="dright"><button class="btn sm pri" type="button" id="stfSave">Save</button><button class="btn sm" type="button" id="stfClose">Close</button></div></div>
   <div class="db"><div id="stfBody"></div><p class="note" id="stfMsg" role="status"></p></div>
 </dialog>
+<dialog id="setupDlg" aria-labelledby="setupTitle">
+  <div class="dh"><div><h2 id="setupTitle">Set up the client</h2><div class="note" id="setupSub"></div></div><div class="dright"><button class="btn sm pri" type="button" id="setupGo">Set it up</button><button class="btn sm" type="button" id="setupClose">Not now</button></div></div>
+  <div class="db"><div id="setupBody" class="clsu"></div><p class="note" id="setupMsg" role="status"></p></div>
+</dialog>
 <dialog id="invSetDlg" aria-labelledby="invSetTitle">
   <div class="dh"><div><h2 id="invSetTitle">Invoice settings</h2></div><div class="dright"><button class="btn sm pri" type="button" id="invSetSave">Save</button><button class="btn sm" type="button" id="invSetClose">Close</button></div></div>
   <div class="db"><div id="invSetBody"></div><p class="note" id="invSetMsg" role="status"></p></div>
@@ -1318,17 +1341,18 @@ const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,
    which with window.DESK_MODE, and only that tab's sections show. A link to a
    section of another tab opens that tab. */
 const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MODE:'sales';
-const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','commission','events','content','dialer'],accounting:['money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
+const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','commission','events','content','dialer'],accounting:['money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
 const SHARED_VIEWS=['settings','profile','history','services','locked'];
 const MODE_HOME={sales:'overview',accounting:'money',hr:'salaries'};
 const MODE_URL={sales:'/desk',accounting:'/accounting',hr:'/hr?tab=payroll'};
 const inMode=v=>MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v);
 const modeOf=v=>Object.keys(MODE_VIEWS).find(m=>MODE_VIEWS[m].includes(v));
-const VIEWS=['locked','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
-function route(){const asked=location.hash.slice(1);let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
- if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+v;return}v=MODE_HOME[MODE]}
+const VIEWS=['locked','clients','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+function route(){const full=location.hash.slice(1),[asked,sub]=full.split('/');let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
+ if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+(v==='clients'?full:v);return}v=MODE_HOME[MODE]}
  if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer'))v=MODE==='sales'?'overview':'locked';
  if(v!==asked)history.replaceState(null,'','#'+v);
+ if(v==='clients'){const was=clientSel;clientSel=v===asked&&sub?decodeURIComponent(sub):'';workAsked='';if(was!==clientSel)scrollTo({top:0})}
  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const SETV=['settings','profile','history','services'];$$('nav.side a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(a.id==='navSet'&&SETV.includes(v))));$$('.stnav a').forEach(a=>a.classList.toggle('on',a.dataset.st===v));$('#dialFab').classList.toggle('on',v==='dialer');render();}
 addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPaint()}catch(e){}});
 /* Only this tab's sections in the menu, and headings with nothing left under them go too. */
@@ -1463,7 +1487,7 @@ function openLead(id){
  $('#dSub').innerHTML=[kindLabel[l.kind],l.sector||l.line,l.wave].filter(Boolean).map(esc).join(', ')+' '+stagePill(l.stage);
  const avEl=$('#dAv');avEl.outerHTML=av(l.name,'lg').replace('<span class="av','<span id="dAv" class="av');
  const ro=canWrite===false;
- $('#dActs').innerHTML=contactLinks(l)+(!T&&!isEmp()?`<button class="btn sm" type="button" data-invlead="${esc(l.id)}">Make an invoice</button>`:'')+(!T?`<button class="btn sm" type="button" data-prop="${esc(l.id)}">Make a proposal</button>`:'');
+ $('#dActs').innerHTML=contactLinks(l)+(WON.has(l.stage)?`<button class="btn sm" type="button" data-client="${esc(l.id)}">Client page</button>`:'')+(!T&&!isEmp()?`<button class="btn sm" type="button" data-invlead="${esc(l.id)}">Make an invoice</button>`:'')+(!T?`<button class="btn sm" type="button" data-prop="${esc(l.id)}">Make a proposal</button>`:'');
  const links=[['Current site',safeUrl(l.site)],['Concept site',safeUrl(l.concept)],['Review tab',safeUrl(l.review)]].filter(x=>x[1]);
  const facts=[[T?'Closes':'Next action',isOpenLead(l)?dueTag(T?l.closes:l.next):'<span class="due none">Closed</span>'],[T?'Priority':'Build price',T?esc(l.priority||'Not set'):(l.price?esc(R(l.price)):'<span class="due none">Not quoted</span>')],['Owner',l.owner?`<span class="own">${av(nm(l.owner),'sm')}${esc(nm(l.owner))}</span>`:'<span class="due none">Unassigned</span>'],[T?'Response':'Client responded',esc(l.resp||(T?'Waiting':'No response yet'))]];
  const log=Array.isArray(l.log)?l.log.length:0;
@@ -1498,8 +1522,8 @@ function renderLog(l){const list=Array.isArray(l.log)?l.log:(l.log?[{t:'',text:S
  resolveNames(list.map(x=>x.by));}
 const FIELD={e_resp:'resp',e_stage:'stage',e_next:'next',e_owner:'owner',e_priority:'priority',e_price:'price',e_contact:'contact',e_ref:'ref',e_dm:'dm',e_sector:'sector',e_phone:'phone',e_email:'email',e_wa:'wa',e_pkg:'pkg',e_location:'location',e_address:'address',e_budget:'budget',e_site:'site',e_need:'need',e_submit:'submit',e_barriers:'barriers',e_pains:'pains',e_research:'research'};
 const queue={};
-async function save(id,patch,extra){const k=id;queue[k]=(queue[k]||Promise.resolve()).then(async()=>{
- try{await send([{col:'leads',id,set:patch,...(extra||{})}])}
+async function save(id,patch,extra){const k=id,was=leads.get(id)?.stage;queue[k]=(queue[k]||Promise.resolve()).then(async()=>{
+ try{await send([{col:'leads',id,set:patch,...(extra||{})}]);if(patch?.stage&&WON.has(patch.stage)&&!WON.has(was))openSetup(id,true)}
  catch(e){banner('Could not save: '+e.message)}});return queue[k]}
 $('#dBody').addEventListener('change',e=>{const f=FIELD[e.target.id];if(!f||!openId)return;let v=e.target.value;
  const l=leads.get(openId);if(f==='next'&&l.kind==='tender'){save(openId,{closes:v});return}
@@ -3347,11 +3371,11 @@ $('#leadsBody').addEventListener('keydown',e=>{if(e.target.closest('.bsel'))e.st
 $('#bulkBar').addEventListener('click',e=>{if(e.target.id==='bApply')bulkApply();if(e.target.id==='bCsv')bulkCsv();if(e.target.id==='bClear'){bSel.clear();renderLeads()}});
 
 /* ---------- render all ---------- */
-function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
+function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nClients').textContent=arr().filter(l=>WON.has(l.stage)).length||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
-let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1)||MODE_HOME[MODE];
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1).split('/')[0]||MODE_HOME[MODE];
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 
@@ -3495,6 +3519,134 @@ const INV_FIELDS=[['name','Business name'],['address','Business address',1],['re
 $('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}>`}</label>`).join('')}</div>`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
 $('#invSetSave').addEventListener('click',async()=>{const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});try{await send([{col:'settings',id:'invoicing',set}]);$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
 $('#invSetClose').addEventListener('click',()=>$('#invSetDlg').close());
+
+/* ---------- clients ---------- */
+/* Every won deal is a client. #clients lists them; #clients/<lead id> is one client's page: the
+   project's progress (from Projects, through /api/desk/work), invoices and what is owed (admins),
+   proposals, and one timeline of everything that happened. Winning a deal offers to set up the
+   work in one go: the project with its tasks, and the invoices still to make, saved as drafts. */
+let clientSel='',clQ='',clStage='',clMine=false,work={},workAsked='',workPending=false,workOff=false,workErr=false,suId='',clNote='';
+const isClient=l=>WON.has(l.stage);
+const clients=()=>arr().filter(isClient).sort((a,b)=>String(b.wonAt||'').localeCompare(String(a.wonAt||''))||String(a.name).localeCompare(String(b.name)));
+const lineAmt=x=>(+x.qty||1)*(+x.price||0);
+function quoteSplit(l){const q=l.kind==='tender'?[]:quoteLines(l);return {lines:q,once:q.filter(x=>!x.monthly).reduce((s,x)=>s+lineAmt(x),0),monthly:q.filter(x=>x.monthly).reduce((s,x)=>s+lineAmt(x),0)}}
+function clMoney(id){const V=leadInvs(id),due=v=>invTot(v).due,st=invState;
+ return {V,paid:V.filter(v=>st(v)==='Paid').reduce((s,v)=>s+due(v),0),owed:V.filter(v=>['Sent','Overdue'].includes(st(v))).reduce((s,v)=>s+due(v),0),late:V.filter(v=>st(v)==='Overdue').length}}
+const dayOf=t=>String(t||'').slice(0,10);
+async function loadWork(){const ids=[...new Set(arr().filter(l=>l.project).map(l=>l.project))].sort().join(',');
+ if(!ids||ids===workAsked)return;workAsked=ids;workPending=true;
+ try{const r=await api('/api/desk/work?ids='+encodeURIComponent(ids));work=r.projects||{};workOff=!!r.noProjects;workErr=false}catch(e){workErr=true;banner('Could not load the projects: '+e.message)}
+ workPending=false;if(location.hash.startsWith('#clients'))renderClients()}
+function workCell(l){if(!l.project)return '<span class="due none">Not set up</span>';const w=work[l.project];
+ if(!w)return `<span class="note">${workPending?'Loading…':workOff||workErr?'In Projects':'Project removed'}</span>`;
+ const pc=w.total?Math.round(w.done/w.total*100):0;
+ return `<div class="clprog"><span class="prog"><i style="width:${pc}%"></i></span><small>${w.done} of ${w.total} done${w.late?`, <b class="amt-out">${w.late} late</b>`:''}</small></div>`}
+
+function renderClients(){const el=$('#clList'),pg=$('#clPage');if(!el||!pg)return;if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
+ loadWork();
+ if(clientSel){$('#clListWrap').hidden=true;pg.hidden=false;const l=leads.get(clientSel);
+  if(l)renderClient(l);else pg.innerHTML=`<a class="link clback" href="#clients">All clients</a><div class="empty"><h2>Not on your desk</h2><p>This client was removed, or belongs to someone else.</p></div>`;return}
+ $('#clListWrap').hidden=false;pg.hidden=true;pg.innerHTML='';
+ const C=clients(),adm=!isEmp(),q=clQ.toLowerCase();
+ const building=C.filter(l=>['Deposit paid (won)','Building'].includes(l.stage)),live=C.filter(l=>['Live','Won'].includes(l.stage));
+ const mrr=C.reduce((s,l)=>s+quoteSplit(l).monthly,0);
+ const owed=adm?C.reduce((s,l)=>s+clMoney(l.id).owed,0):0;
+ $('#clFigs').innerHTML=`<div class="fig"><b>${C.length}</b><span>clients</span></div><div class="fig"><b>${building.length}</b><span>work under way</span></div><div class="fig"><b>${live.length}</b><span>live or delivered</span></div><div class="fig"><b>${R(mrr)}</b><span>a month, hosting and retainers quoted</span></div>${adm?`<div class="fig"><b class="${owed?'amt-out':''}">${R(owed)}</b><span>owed by clients now</span></div>`:''}`;
+ const stg=$('#clStage');if(stg.options.length<2)['Deposit paid (won)','Building','Live','Won'].forEach(s=>stg.add(new Option(s==='Won'?'Won (tenders)':s,s)));
+ const L=C.filter(l=>(!clStage||l.stage===clStage)&&(!clMine||l.owner===me)&&(!q||[l.name,l.dm,l.contact,l.email,l.phone,l.sector].some(x=>String(x||'').toLowerCase().includes(q))));
+ $('#clCount').textContent=`${L.length} of ${C.length}`;
+ el.innerHTML=C.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Client</th><th>Stage</th><th>Owner</th><th>Won on</th><th>Project</th><th class="num">Per month</th>${adm?'<th class="num">Owed</th>':''}</tr></thead><tbody>${L.map(l=>{const qs=quoteSplit(l),m=adm?clMoney(l.id):null;
+  return `<tr data-client="${esc(l.id)}" tabindex="0"><td data-l="Client"><div class="lid">${av(l.name)}<div><b>${esc(l.name)}</b><span class="note">${esc(clientOf(l).contact||l.contact||l.sector||'')}</span></div></div></td><td data-l="Stage">${stagePill(l.stage)}</td><td data-l="Owner">${l.owner?`<span class="own">${av(nm(l.owner),'sm')}${esc(nm(l.owner))}</span>`:'<span class="due none">Unassigned</span>'}</td><td data-l="Won on">${l.wonAt?esc(fmtD(dayOf(l.wonAt))):''}</td><td data-l="Project">${workCell(l)}</td><td data-l="Per month" class="num">${qs.monthly?R(qs.monthly):''}</td>${adm?`<td data-l="Owed" class="num">${m.owed?`<b class="${m.late?'amt-out':''}">${R(m.owed)}</b>`:''}</td>`:''}</tr>`}).join('')||`<tr><td colspan="${adm?7:6}"><p class="note" style="margin:8px 0">No clients match. Clear the search or pick another stage.</p></td></tr>`}</tbody></table></div>`
+  :`<div class="empty"><h2>No clients yet</h2><p>A lead becomes a client when the deal is won: when the deposit is paid, or a tender is won. Move one along the pipeline and it shows here, with its project and invoices.</p></div>`;
+ resolveNames(L.map(l=>l.owner));
+}
+
+function clTimeline(l){const ev=[],add=(t,text,by)=>{if(t)ev.push({t:String(t),text,by})};
+ (Array.isArray(l.log)?l.log:[]).forEach(x=>add(x.t,x.text,x.by));
+ add(l.contactedAt,'First contacted');add(l.wonAt,'Deal won');
+ for(const p of props.values())if(p.lead===l.id)add(p.sentAt,`Proposal sent: ${R(p.once)} once-off, ${R(p.monthly)} a month`,p.by);
+ if(!isEmp())for(const v of leadInvs(l.id)){add(v.issued,`Invoice ${v.number} made (${INV_KIND[v.kind]||'invoice'}, ${rc(invTot(v).due)})`,v.by);add(v.sentAt,`Invoice ${v.number} sent to ${v.sentTo||'the client'}`);add(v.paidAt,`Invoice ${v.number} paid`)}
+ return ev.sort((a,b)=>b.t.localeCompare(a.t)).slice(0,80)}
+const whenTxt=t=>t.length<=10?fmtD(t):new Date(t).toLocaleString('en-ZA',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+function setupNeeds(l){const out=[];if(!l.project||(!workPending&&!workOff&&!workErr&&workAsked&&!work[l.project]))out.push('project');
+ if(!isEmp()&&l.kind!=='tender'){const has=leadInvs(l.id),q=quoteSplit(l);
+  if(!has.some(v=>v.kind==='deposit'||v.kind==='full'))out.push('deposit');else if(!has.some(v=>v.kind==='balance'||v.kind==='full'))out.push('balance');
+  if(q.monthly>0&&!has.some(v=>v.repeat==='monthly'))out.push('monthly')}
+ return out}
+const NEED_TXT={project:'a project with its tasks',deposit:'the deposit invoice',balance:'the balance invoice',monthly:'the monthly invoice'};
+const cap=x=>x?x[0].toUpperCase()+x.slice(1):x;
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function renderClient(l){const id=l.id,T=l.kind==='tender',adm=!isEmp(),qs=quoteSplit(l),m=adm?clMoney(id):null,w=l.project&&work[l.project],c=clientOf(l);
+ const P=[...props.values()].filter(p=>p.lead===id).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+ const needs=isClient(l)?setupNeeds(l):[];const pc=w&&w.total?Math.round(w.done/w.total*100):0,t=today();
+ const figs=[[R(T?(+l.budget||0):qs.once),T?'tender value':'build, once-off'],...(T?[]:[[R(qs.monthly),'a month']]),...(adm?[[R(m.paid),'paid to date'],[R(m.owed),m.late?`owed, ${m.late} overdue`:'owed now',m.owed?'amt-out':'']]:[]),...(w?[[pc+'%',`of the project done (${w.done} of ${w.total} tasks)`]]:[])];
+ const proj=!l.project||needs.includes('project')
+  ?`<p class="note" style="margin:0">${l.project?'The project was removed from Projects.':'No project yet.'} Set one up and the team's tasks for this client live in Projects, with progress shown here.</p><div><button class="btn sm pri" type="button" data-setup="${esc(id)}">Set up the project</button></div>`
+  :!w?`<p class="note" style="margin:0">${workOff||workErr?'This client has a project in Projects; your access does not include Projects.':'Loading the project…'}</p>`
+  :`<div><b>${esc(w.name)}</b>${w.archived?' <span class="pill">archived</span>':''}</div><span class="prog" style="width:100%"><i style="width:${pc}%"></i></span>
+   ${w.next.length?`<div>${w.next.map(x=>`<div class="item"><span>${esc(x.title)}${x.doing?' <span class="pill blue">in progress</span>':''}</span><small class="note">${x.due?(x.due<t?`<b class="amt-out">Late, was due ${esc(fmtD(x.due))}</b>`:'Due '+esc(fmtD(x.due))):'No date'}</small></div>`).join('')}</div>`:`<p class="note" style="margin:0">${w.total?'Every task is done.':'No tasks yet.'}</p>`}
+   <div><a class="btn sm" href="/projects/${encodeURIComponent(l.project)}" target="_top">Open the project</a></div>`;
+ const invs=adm?`<section class="rcard"><h3>Invoices <span class="note">${m.V.length}</span></h3>${m.V.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Number</th><th>Type</th><th>Issued</th><th>Due</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${m.V.slice().sort((a,b)=>String(b.issued||'').localeCompare(String(a.issued||''))).map(v=>{const s=invState(v);return `<tr data-inv="${esc(v.id)}" tabindex="0"><td data-l="Number"><b>${esc(v.number)}</b>${v.repeat==='monthly'?'<br><span class="note">Repeats monthly</span>':''}</td><td data-l="Type">${esc(INV_KIND[v.kind]||'')}</td><td data-l="Issued">${esc(fmtD(v.issued))}</td><td data-l="Due">${s==='Paid'?'Paid '+esc(fmtD(v.paidAt)):esc(fmtD(v.due))}</td><td data-l="Amount" class="num">${esc(rc(invTot(v).due))}</td><td data-l="Status"><span class="pill ${INV_PILL[s]}">${s}</span></td></tr>`}).join('')}</tbody></table></div>`:'<p class="note" style="margin:0">No invoices yet.</p>'}${T?'':`<div><button class="btn sm" type="button" data-invlead="${esc(id)}">Make an invoice</button></div>`}</section>`:'';
+ const tl=clTimeline(l);
+ const facts=[['Contact person',c.contact||l.contact],['Phone',l.phone],['Email',l.email],['WhatsApp',l.wa],[T?'Location':'Address',T?l.location:l.address],['Website',l.site],['Owner',l.owner?nm(l.owner):'Unassigned']].filter(x=>x[1]);
+ const note=clNote;clNote='';
+ $('#clPage').innerHTML=`<a class="link clback" href="#clients">All clients</a>${note?`<p class="note clnote" role="status">${esc(note)}</p>`:''}
+ <div class="top"><div class="clhd">${av(l.name,'lg')}<div><h1>${esc(l.name)}</h1><p>${[kindLabel[l.kind],l.sector||l.line].filter(Boolean).map(esc).join(', ')} ${stagePill(l.stage)}${l.wonAt?` <span class="note">won ${esc(fmtD(dayOf(l.wonAt)))}</span>`:''}</p></div></div>
+  <div class="dacts">${contactLinks(l)}<button class="btn sm" type="button" data-open="${esc(id)}">Open the lead record</button></div></div>
+ <div class="figs">${figs.map(([b,s,cl])=>`<div class="fig"><b class="${cl||''}">${b}</b><span>${esc(s)}</span></div>`).join('')}</div>
+ <div class="rgrid"><div class="rmain">
+  ${!isClient(l)?`<div class="card"><p class="note" style="margin:0">Not won yet: this is still a lead, at ${esc(l.stage||'Not contacted')}. It joins your clients when the deal is won.</p></div>`:''}
+  ${needs.length?`<div class="card clsetup"><div><b>Still to set up</b><p class="note" style="margin:4px 0 0">${esc(cap(andList(needs.map(n=>NEED_TXT[n]))))}.</p></div><button class="btn sm pri" type="button" data-setup="${esc(id)}">Set up</button></div>`:''}
+  <section class="rcard"><h3>Project${w?` <span class="note">${w.done} of ${w.total} done</span>`:''}</h3>${proj}</section>
+  ${invs}
+  <section class="rcard"><h3>Proposals <span class="note">${P.length}</span></h3>${P.length?`<div>${P.map(p=>`<div class="item"><div><button class="link" type="button" data-clprop="${esc(p.id)}">${esc(p.client||l.name)}</button><small class="note"> ${esc(fmtD(dayOf(p.sentAt||p.updatedAt)))} · ${esc(R(p.once))} + ${esc(R(p.monthly))} a month</small></div><span class="pill ${p.status==='Accepted'?'ok':p.status==='Sent'?'blue':''}">${esc(p.status||'Draft')}</span></div>`).join('')}</div>`:'<p class="note" style="margin:0">None saved.</p>'}${T?'':`<div><button class="btn sm" type="button" data-prop="${esc(id)}">Make a proposal</button></div>`}</section>
+ </div><aside class="rrail">
+  <section class="rcard"><h3>Contact</h3>${facts.length?`<dl class="cldl">${facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:'<p class="note" style="margin:0">No contact details yet. Add them on the lead record.</p>'}</section>
+  <section class="rcard"><h3>Timeline <span class="note">${tl.length}</span></h3><div class="log cltl">${tl.map(x=>`<div class="le">${av(x.by?nm(x.by):l.name,'xs')}<div><p>${esc(x.text)}</p><small>${esc(x.by?nm(x.by):'')}${x.by?', ':''}${esc(whenTxt(x.t))}</small></div></div>`).join('')||'<p class="note">Nothing yet.</p>'}</div></section>
+ </aside></div>`;
+ resolveNames([l.owner,...tl.map(x=>x.by)]);
+}
+
+/* ---- setting up a won client ---- */
+function defaultTasks(l){const c=clientOf(l),who=c.contact||l.contact;
+ if(l.kind==='tender')return ['Kick-off meeting'+(who?' with '+who:''),'Confirm the scope and what is delivered','Plan the work and the dates','Deliver','Sign-off from the client','Send the final invoice'];
+ const q=quoteSplit(l),build=q.lines.filter(x=>!x.monthly).map(x=>'Build: '+x.name);
+ return ['Kick-off call'+(who?' with '+who:''),'Collect the logo, photos and wording',...build,'Client review and changes','Go live',...(q.monthly?['Set up hosting, SSL and backups']:[]),'Send the balance invoice'].slice(0,30)}
+function invNumbers(n){const p=invCo().prefix||'INV-',first=+(invNext().slice(p.length).match(/^\d+/)||[1])[0];return Array.from({length:n},(_,i)=>p+String(first+i).padStart(4,'0'))}
+function setupInvoice(l,need){if(need==='monthly'){const lines=quoteLines(l).filter(x=>x.monthly);return blankInv({lead:l.id,kind:'full',client:clientOf(l),lines,repeat:'monthly'})}return invForLead(l.id,need)}
+function openSetup(id,won){const l=leads.get(id);if(!l)return;const needs=setupNeeds(l);if(won&&!needs.length)return;suId=id;
+ const proj=needs.includes('project'),inv=needs.filter(n=>n!=='project');
+ $('#setupTitle').textContent=won?`Won: ${l.name}`:`Set up ${l.name}`;
+ $('#setupSub').textContent=won?'Set up the work in one go. Change anything first, or do it later from the client page.':'Everything still to set up for this client.';
+ $('#setupBody').innerHTML=`${proj?`<section class="rcard"><label class="chk"><input type="checkbox" id="suProj" ${workOff?'disabled':'checked'}> <span><b>Make a project in Projects</b><small>${workOff?'Your access does not include Projects: ask an Owner.':'The team works the tasks there; progress shows on the client page.'}</small></span></label>
+  <label class="f">Project name<input id="suName" value="${esc(l.kind==='tender'?l.name:l.name+' website')}" maxlength="120"></label>
+  <label class="f">Tasks, one per line<textarea id="suTasks" rows="9">${esc(defaultTasks(l).join('\n'))}</textarea></label>
+  <p class="note" style="margin:0">The first task is due in two days. Give the others dates and people in Projects.</p></section>`:''}
+  ${inv.length?`<section class="rcard"><h3>Invoices</h3><p class="note" style="margin:0">Saved as drafts for you to check and send from Accounting.</p>${inv.map(n=>{const v=setupInvoice(l,n),a=invTot(v).due;return `<label class="chk"><input type="checkbox" data-suinv="${n}" ${v.lines.length?'checked':'disabled'}> <span><b>${n==='deposit'?`Deposit invoice, ${v.pct||50}%`:n==='balance'?'Balance invoice, for when it goes live':'Monthly invoice, repeating every month'}</b><small>${v.lines.length?esc(rc(a))+(n==='monthly'?' a month':''):'Nothing quoted yet: add prices on a proposal or the lead first'}</small></span></label>`}).join('')}</section>`:''}
+  ${!proj&&!inv.length?'<p class="note">Everything is set up for this client.</p>':''}`;
+ $('#setupMsg').textContent='';$('#setupGo').disabled=!proj&&!inv.length;$('#setupDlg').showModal()}
+async function runSetup(){const l=leads.get(suId);if(!l)return;const b=$('#setupGo'),msg=s=>{$('#setupMsg').textContent=s};b.disabled=true;msg('Setting up…');const done=[];
+ try{
+  if($('#suProj')?.checked){const tasks=$('#suTasks').value.split('\n').map(s=>s.trim()).filter(Boolean).map((title,i)=>({title,due:i===0?addDays(today(),2):null}));
+   const r=await api('/api/desk/work',{lead:l.id,name:$('#suName').value,tasks});takeWho(r);applyState(r.state);workAsked='';done.push(`the project with ${r.added} task${r.added===1?'':'s'}`)}
+  const kinds=$$('[data-suinv]').filter(x=>x.checked).map(x=>x.dataset.suinv);
+  if(kinds.length){const nums=invNumbers(kinds.length),L=leads.get(suId);
+   await send(kinds.map((n,i)=>{const v={...setupInvoice(L,n),number:nums[i]};return {col:'invoices',id:newId('inv'),set:{...v,lines:v.lines.map(({k,name,detail,qty,price,monthly})=>({k,name,detail:detail||'',qty:+qty||0,price:+price||0,monthly:!!monthly})),amount:Math.round(invTot(v).due*100)/100,by:me}}}));
+   done.push(kinds.length===1?'1 draft invoice':kinds.length+' draft invoices')}
+  $('#setupDlg').close();banner('');
+  if(done.length){clNote=`Set up ${andList(done)}.`;location.hash='clients/'+suId;renderClients()}
+ }catch(x){msg(x.message);b.disabled=false}}
+$('#setupGo').addEventListener('click',runSetup);
+$('#setupClose').addEventListener('click',()=>$('#setupDlg').close());
+['clQ','clStage','clMine'].forEach(k=>$('#'+k).addEventListener(k==='clQ'?'input':'change',e=>{if(k==='clQ')clQ=e.target.value.trim();else if(k==='clStage')clStage=e.target.value;else clMine=e.target.checked;renderClients()}));
+document.addEventListener('click',e=>{
+ const r=e.target.closest('tr[data-client],[data-client]');if(r&&!e.target.closest('a,button:not([data-client]),input')){if($('#dlg').open)$('#dlg').close();location.hash='clients/'+r.dataset.client;return}
+ const s=e.target.closest('[data-setup]');if(s){openSetup(s.dataset.setup,false);return}
+ const p=e.target.closest('[data-clprop]');if(p){const id=p.dataset.clprop;location.hash='proposals';setTimeout(()=>$(`#plist [data-pedit="${CSS.escape(id)}"]`)?.click(),60);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-client]'))location.hash='clients/'+e.target.dataset.client});
 
 /* ---------- receipts and salaries ---------- */
 /* Receipts: proof of payment for a client, from a paid invoice or on their own. Salaries:

@@ -16,4 +16,7 @@ export interface Project {
   archived?: boolean;
   archivedAt?: Timestamp;
   archivedBy?: string;
+  /* Set when the sales desk made this project for a won client: the lead's
+     id there and the client's name. See lib/desk/client-work. */
+  client?: { lead: string; name: string };
 }
