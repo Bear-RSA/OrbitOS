@@ -3,7 +3,9 @@
 import { BASIC_ACCESS, describeAccess, PAGE_KEYS, parseAccessGrant, type AccessGrant } from "@/lib/access/pages";
 import { clearAccess, writeAccess } from "@/lib/access/store";
 import { hasDesk } from "@/lib/desk/access-client";
-import { adminDb } from "@/lib/firebase/admin";
+import { adminAuth, adminDb } from "@/lib/firebase/admin";
+import { repointToOurHandler } from "@/lib/auth/reset-link";
+import { sendLoginCreatedEmail } from "@/lib/email/sendLoginCreatedEmail";
 import type { MemberInvite } from "@/types/member";
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { getAppUrl } from "@/lib/utils/getAppUrl";
@@ -413,7 +415,7 @@ export async function redeemInviteAction(payload: RedeemPayload): Promise<{ succ
  * everyone in Internal Management, who sent the invite. Never throws; the
  * person is already in, and none of this is a reason to undo that.
  */
-async function announceArrival(orgId: string, uid: string): Promise<void> {
+async function announceArrival(orgId: string, uid: string, how = "Their invite was accepted."): Promise<void> {
   try {
     const userSnap = await adminDb.collection("users").doc(uid).get();
     const name: string = userSnap.data()?.name?.trim() || userSnap.data()?.email || "Someone new";
@@ -431,7 +433,7 @@ async function announceArrival(orgId: string, uid: string): Promise<void> {
       recipients,
       {
         title: `${name} joined the workspace`,
-        body: "Their invite was accepted. They're on Teams now.",
+        body: `${how} They're on Teams now.`,
         tag: `orbit-joined-${uid}`,
         url: "/teams",
       },
@@ -439,6 +441,104 @@ async function announceArrival(orgId: string, uid: string): Promise<void> {
     );
   } catch (err) {
     console.error("[RedeemInvite] Could not announce the arrival:", err);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Create a login, for Admin Tools                                    */
+/*                                                                     */
+/*  For an employee who won't sign up from an invite themselves: the   */
+/*  admin makes their login straight into the workspace, with the      */
+/*  access chosen, and OrbitOS emails them a link to choose their own  */
+/*  password. Nobody, the admin included, ever sees or sets a password. */
+/*  Same gate and seat count as an invite. An address that already has */
+/*  an OrbitOS login is refused (one workspace per account; the person */
+/*  can join with an invite instead), without saying where it is.      */
+/* ------------------------------------------------------------------ */
+
+const EMAIL = /^[^\s@<>,;"']+@[^\s@<>,;"']+\.[a-z]{2,}$/i;
+
+interface CreateLoginResult {
+  success: boolean;
+  email?: string;
+  emailSent?: boolean;
+  /** The set-your-password link, to pass on by hand when the email didn't send. Works for an hour. */
+  setupLink?: string;
+  error?: string;
+}
+
+export async function createLoginAction(payload: { name: string; email: string; access: AccessGrant }): Promise<CreateLoginResult> {
+  let createdUid: string | null = null;
+  try {
+    const caller = await requireInviter();
+    if (!caller.ok) return { success: false, error: caller.error };
+    const orgId = caller.orgId;
+
+    const email = String(payload?.email ?? "").toLowerCase().trim();
+    const name = String(payload?.name ?? "").replace(/\s+/g, " ").trim();
+    if (!EMAIL.test(email) || email.length > 200) return { success: false, error: "Check the email address." };
+    if (name.length < 2 || name.length > 80) return { success: false, error: "Add their full name." };
+    const access = parseAccessGrant(payload?.access, hasDesk(orgId));
+    if (!access) return { success: false, error: "Choose their access first." };
+
+    const quota = await validateTierQuota(orgId, "members");
+    if (!quota.allowed) return { success: false, error: quota.error || "Member seat limit reached." };
+
+    try {
+      const existing = await adminAuth.getUserByEmail(email);
+      const theirOrg = (await adminDb.collection("users").doc(existing.uid).get()).data()?.orgId;
+      return {
+        success: false,
+        error:
+          theirOrg === orgId
+            ? `${email} is already in this workspace.`
+            : `${email} already has an OrbitOS login. Send them an invite instead, and they join with the login they have.`,
+      };
+    } catch (err) {
+      if ((err as { code?: string })?.code !== "auth/user-not-found") throw err;
+    }
+
+    const user = await adminAuth.createUser({ email, displayName: name, emailVerified: false });
+    createdUid = user.uid;
+
+    const batch = adminDb.batch();
+    batch.set(adminDb.collection("users").doc(user.uid), {
+      id: user.uid,
+      email,
+      name,
+      orgId,
+      role: "MEMBER",
+      createdAt: AdminTimestamp.now(),
+      createdBy: caller.uid,
+    });
+    writeAccess(batch, orgId, user.uid, access);
+    // A waiting invite to the same address is done with: they're in.
+    const waiting = await adminDb.collection(INVITES).where("orgId", "==", orgId).where("email", "==", email).where("status", "==", "pending").get();
+    for (const d of waiting.docs) batch.update(d.ref, { status: "accepted", acceptedBy: user.uid, acceptedAt: AdminTimestamp.now() });
+    await batch.commit();
+    createdUid = null; // in the workspace now: no undoing from here
+
+    const setupLink = repointToOurHandler(await adminAuth.generatePasswordResetLink(email));
+    const { workspaceName, inviterName } = await loadInviteNames(orgId, caller.uid);
+    const sent = setupLink
+      ? await sendLoginCreatedEmail({ email, name, workspaceName, creatorName: inviterName, setupLink, loginUrl: `${getAppUrl()}/login` })
+      : { success: false, error: "No set-password link" };
+    if (!sent.success) console.error("[CreateLogin] The set-password email didn't send:", sent.error);
+
+    await logActivity({
+      eventType: "INVITE_DISPATCHED",
+      orgId,
+      projectId: null,
+      actor: { uid: caller.uid, name: inviterName },
+      metadata: { emailSent: sent.success, loginCreated: true },
+    });
+    await announceArrival(orgId, user.uid, "Their login was made in Admin Tools.");
+
+    return { success: true, email, emailSent: sent.success, ...(setupLink ? { setupLink } : {}) };
+  } catch (error) {
+    console.error("[CreateLogin] Could not create the login:", error);
+    if (createdUid) await adminAuth.deleteUser(createdUid).catch(() => undefined);
+    return { success: false, error: "Couldn't create the login. Try again." };
   }
 }
 

@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, Copy, Mail, RotateCw, Send, X } from "lucide-react";
+import { Check, Copy, Mail, RotateCw, Send, UserPlus, X } from "lucide-react";
 
 import {
   createInviteAction,
+  createLoginAction,
   listPendingInvitesAction,
   resendInviteAction,
   revokeInviteAction,
@@ -54,6 +55,11 @@ export function InvitesSection({
 }) {
   const [invites, setInvites] = useState<PendingInvite[] | null>(null);
   const [email, setEmail] = useState("");
+  // "invite": they sign up from a link. "login": the admin makes their login now.
+  const [mode, setMode] = useState<"invite" | "login">("invite");
+  const [name, setName] = useState("");
+  // The set-your-password link of a login whose email didn't send, to copy and pass on.
+  const [setupLink, setSetupLink] = useState<string | null>(null);
   const [access, setAccess] = useState<AccessGrant | null>(null);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -89,12 +95,42 @@ export function InvitesSection({
     void load();
   }, [load]);
 
+  const createLogin = async () => {
+    const address = email.trim();
+    if (!address || !access || name.trim().length < 2) return;
+    setSending(true);
+    setNotice(null);
+    setSetupLink(null);
+    const result = await createLoginAction({ name: name.trim(), email: address, access });
+    setSending(false);
+    if (!result.success) {
+      setNotice(failed(result.error ?? "Couldn't create the login. Try again."));
+      return;
+    }
+    setEmail("");
+    setName("");
+    setAccess(null);
+    if (result.emailSent) {
+      setNotice({ tone: "green", text: `Login created for ${result.email}. They've been emailed a link to choose their password.` });
+    } else {
+      setSetupLink(result.setupLink ?? null);
+      setNotice({
+        tone: "amber",
+        text: result.setupLink
+          ? `Login created for ${result.email}, but the email didn't send. Copy their set-password link below and send it to them yourself. It works for an hour; after that they can use "Forgot password" on the sign-in page.`
+          : `Login created for ${result.email}, but the email didn't send. Ask them to open the sign-in page, choose "Forgot password" and enter their email.`,
+      });
+    }
+  };
+
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "login") return createLogin();
     const address = email.trim();
     if (!address || !access) return;
     setSending(true);
     setNotice(null);
+    setSetupLink(null);
     const result = await createInviteAction({ email: address, access });
     setSending(false);
     if (!result.success) {
@@ -170,6 +206,54 @@ export function InvitesSection({
       </p>
 
       <form onSubmit={send} className="flex flex-col gap-5 sm:max-w-xl">
+        <div role="radiogroup" aria-label="How they join" className="flex flex-wrap gap-2">
+          {([
+            ["invite", "Send an invite", "They sign up from a link in their email."],
+            ["login", "Create their login", "You make the login now; they get an email to choose their password."],
+          ] as const).map(([key, label, hint]) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={mode === key}
+              title={hint}
+              onClick={() => {
+                setMode(key);
+                setNotice(null);
+                setSetupLink(null);
+              }}
+              disabled={sending}
+              className={cn(
+                "rounded-full px-4 py-2 text-[13px] ring-1 ring-inset transition-colors duration-quick",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                mode === key
+                  ? "bg-[rgb(var(--tint)/0.2)] text-[rgb(var(--tint))] ring-[rgb(var(--tint)/0.5)]"
+                  : "text-ink-muted ring-line/[0.12] hover:bg-surface-hover hover:text-ink"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="-mt-2 text-[12px] text-ink-dim">
+          {mode === "login"
+            ? "For someone who won't sign up themselves. Their login is in the workspace straight away, and they get an email to choose their own password. You never see or set it."
+            : "They sign up from the link with the address it was sent to."}
+        </p>
+        {mode === "login" && (
+          <div className="flex flex-col gap-2.5">
+            <Label htmlFor="admin-login-name">Full name</Label>
+            <Input
+              id="admin-login-name"
+              required
+              autoComplete="off"
+              placeholder="Their full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={sending}
+            />
+          </div>
+        )}
         <div className="flex flex-col gap-2.5">
           <Label htmlFor="admin-invite-email">Email address</Label>
           <div className="relative">
@@ -191,15 +275,40 @@ export function InvitesSection({
           </div>
         </div>
         <AccessPicker value={access} onChange={setAccess} salesDesk={salesDesk} disabled={sending} />
-        <Button type="submit" className="self-start" isLoading={sending} disabled={sending || !email.trim() || !access}>
-          {!sending && <Send className="h-3.5 w-3.5" aria-hidden />}
-          {sending ? "Sending…" : "Send invite"}
-        </Button>
+        {mode === "login" ? (
+          <Button type="submit" className="self-start" isLoading={sending} disabled={sending || !email.trim() || name.trim().length < 2 || !access}>
+            {!sending && <UserPlus className="h-3.5 w-3.5" aria-hidden />}
+            {sending ? "Creating…" : "Create login"}
+          </Button>
+        ) : (
+          <Button type="submit" className="self-start" isLoading={sending} disabled={sending || !email.trim() || !access}>
+            {!sending && <Send className="h-3.5 w-3.5" aria-hidden />}
+            {sending ? "Sending…" : "Send invite"}
+          </Button>
+        )}
       </form>
 
       {notice && (
         <DialogNotice tone={notice.tone}>
           <span role={notice.tone === "red" ? undefined : "status"}>{notice.text}</span>
+          {setupLink && (
+            <Button
+              variant="ghost"
+              className="mt-2"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(setupLink);
+                  setCopied("setup");
+                  setTimeout(() => setCopied((c) => (c === "setup" ? null : c)), 2000);
+                } catch {
+                  setNotice({ tone: "amber", text: `Couldn't copy. Your browser blocked the clipboard. The link: ${setupLink}` });
+                }
+              }}
+            >
+              {copied === "setup" ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+              {copied === "setup" ? "Copied" : "Copy set-password link"}
+            </Button>
+          )}
         </DialogNotice>
       )}
 

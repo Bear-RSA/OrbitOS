@@ -29,13 +29,15 @@ export async function GET(_req: Request, { params }: { params: Promise<{ token: 
   try {
     const open = await openPortal(token);
     if (!open || !DESK_ID.test(id)) return html(portalGone(), 404);
-    const { view, invoices, company, look } = await readPortal(open.orgId, open.lead);
+    const { view, invoices, company, look, accounts } = await readPortal(open.orgId, open.lead);
     const listed = view.invoices.find((x) => x.id === id);
     const raw = invoices.find((x) => x.id === id);
     if (!listed || !raw) return html(portalGone(), 404);
     const co = cleanCompany(raw.co && typeof raw.co === "object" ? raw.co : company, look);
     // The same Pay online link the portal lists: the invoice's own signed one while payments are online.
     if (listed.payLink) co.payLink = listed.payLink;
+    // Questions about an invoice go to the accounts address as it stands now.
+    if (accounts) co.email = accounts;
     return html(invoiceHtml(cleanInvoice(raw), co));
   } catch (err) {
     console.error("[Portal] Could not show an invoice:", err);

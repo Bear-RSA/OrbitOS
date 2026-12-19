@@ -15,7 +15,6 @@
 /* ------------------------------------------------------------------ */
 
 import { cleanBrand, footerFor, paperTheme, type PaperLook, type PaperTheme } from "./paper-look";
-import { MIRAISTACK_ACCOUNTS_EMAIL } from "./brand";
 
 export const VAT_RATE = 0.15;
 
@@ -130,8 +129,7 @@ export function cleanCompany(raw: unknown, look?: PaperLook): InvoiceCompany {
     address: str(r.address, 400),
     reg: str(r.reg, 60),
     vat: str(r.vat, 40),
-    // MiraiStack's papers are about money, so they carry its accounts address.
-    email: look?.home ? MIRAISTACK_ACCOUNTS_EMAIL : str(r.email, 200),
+    email: str(r.email, 200),
     phone: str(r.phone, 60),
     web: str(r.web, 120),
     bank: str(r.bank, 80),

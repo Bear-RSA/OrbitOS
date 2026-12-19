@@ -22,6 +22,7 @@ vi.mock("./store", () => ({
     ],
   })),
   readSenderCompany: vi.fn(async () => "Fallback Co"),
+  readBusinessEmails: vi.fn(async () => ({ accounts: "accounts@studio.example", outreach: "" })),
 }));
 vi.mock("@/lib/utils/dates", () => ({ toDateKeyInZone: () => "2026-12-16" }));
 
@@ -43,7 +44,7 @@ describe("sending payment reminders", () => {
       ["INV-0002", "late-3"],
     ]);
     expect(sendMail).toHaveBeenCalledTimes(2);
-    expect(sendMail.mock.calls[0][0]).toMatchObject({ from: { name: "Lu | MiraiStack", address: "lu@miraistack.example" }, to: ["a@client.example"] });
+    expect(sendMail.mock.calls[0][0]).toMatchObject({ from: { name: "Lu | MiraiStack", address: "lu@miraistack.example" }, to: ["a@client.example"], replyTo: "accounts@studio.example" });
     const [, ops] = mutateDesk.mock.calls[0];
     expect(ops[0]).toMatchObject({ col: "invoices", id: "inv-1", push: { field: "reminders", item: { step: "late-3", auto: true } } });
     expect(ops[1]).toMatchObject({ col: "leads", id: "lead-a" });

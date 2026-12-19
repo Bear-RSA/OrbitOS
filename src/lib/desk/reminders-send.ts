@@ -2,9 +2,9 @@ import { explainMailError, openMailbox } from "./mailer";
 import { readDeskWho } from "./people";
 import { cleanReminderPolicy, reminderMessage, remindersDue, type DueReminder, type ReminderPolicy } from "./reminders";
 import { isDeskAdmin } from "./roles";
-import { mutateDesk, readDeskCollections, readSenderCompany } from "./store";
+import { mutateDesk, readBusinessEmails, readDeskCollections, readSenderCompany } from "./store";
 import { cleanCompany } from "./invoice";
-import { accountsEmailFor } from "./brand";
+
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { activeInvoiceProvider } from "@/lib/payments/config";
 import { invoicePayUrl } from "@/lib/payments/invoice-pay";
@@ -66,7 +66,7 @@ export async function sendReminders(opts: {
 
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const workspace = await readSenderCompany(orgId);
-  const accounts = accountsEmailFor(orgId);
+  const { accounts } = await readBusinessEmails(orgId);
   try {
     for (const r of due) {
       const inv = book.invoices.find((i) => i.id === r.id)!;

@@ -11,7 +11,7 @@ import { readDeskCollections, readDeskLead } from "./store";
 import { readWork } from "./work-store";
 import { pipelineFromSettings, type Pipeline } from "./pipeline";
 import { isDeskOrg } from "./access-client";
-import { accountsEmailFor } from "./brand";
+import { businessEmailsOf } from "./business-emails";
 
 /* ------------------------------------------------------------------ */
 /*  Client portal links (lib/desk/portal says what they show)          */
@@ -94,17 +94,17 @@ export async function openPortal(token: string): Promise<{ orgId: string; lead: 
 export const portalToday = () => toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
 
 /** Everything the portal shows for the client. */
-export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline; look: PaperLook }> {
+export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline; look: PaperLook; accounts: string }> {
   const today = portalToday();
   const { proposals, invoices, settings } = await readDeskCollections(orgId, ["proposals", "invoices", "settings"]);
   const invoicing = settings.find((s) => s.id === "invoicing") ?? {};
-  // The portal is about invoices and payments: MiraiStack's shows its accounts address.
-  const accounts = accountsEmailFor(orgId);
+  // The portal is about invoices and payments: it shows the workspace's accounts address.
+  const { accounts } = businessEmailsOf(settings, isDeskOrg(orgId));
   const company = accounts ? { ...invoicing, email: accounts } : invoicing;
   const pipe = pipelineFromSettings(settings, isDeskOrg(orgId));
   const projectId = typeof lead.project === "string" && DESK_ID.test(lead.project) ? lead.project : "";
   const work = projectId ? ((await readWork(orgId, [projectId], today))[projectId] ?? null) : null;
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const payUrl = online ? (invoiceId: string) => invoicePayUrl(orgId, invoiceId) : undefined;
-  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe, look: paperLookFrom(settings, isDeskOrg(orgId)) };
+  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe, look: paperLookFrom(settings, isDeskOrg(orgId)), accounts };
 }

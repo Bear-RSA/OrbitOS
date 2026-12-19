@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { adminAuth } from "@/lib/firebase/admin";
 import { claimResetSend } from "@/lib/auth/reset-throttle";
 import { sendPasswordResetEmail } from "@/lib/email/sendPasswordResetEmail";
-import { getAppUrl } from "@/lib/utils/getAppUrl";
+import { repointToOurHandler } from "@/lib/auth/reset-link";
 import { passwordResetRequestSchema } from "@/lib/validations/auth";
 
 /* ------------------------------------------------------------------ */
@@ -54,27 +54,6 @@ async function callerIp(): Promise<string | null> {
       if (first) return first;
     }
     return store.get("x-real-ip");
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Rewrites Firebase's link to point at our own handler.
- *
- * Returns null if the link arrives without an `oobCode`, which would mean
- * Firebase changed the shape of what it generates. Sending a reset mail
- * whose link cannot reset anything is worse than sending none.
- */
-function repointToOurHandler(firebaseLink: string): string | null {
-  try {
-    const oobCode = new URL(firebaseLink).searchParams.get("oobCode");
-    if (!oobCode) return null;
-
-    const target = new URL("/reset-password", getAppUrl());
-    target.searchParams.set("mode", "resetPassword");
-    target.searchParams.set("oobCode", oobCode);
-    return target.toString();
   } catch {
     return null;
   }

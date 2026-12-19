@@ -1,3 +1,4 @@
+import { cleanBusinessEmails } from "@/lib/desk/business-emails";
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DeskOpError, validateOps } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
@@ -39,6 +40,15 @@ export async function POST(req: Request) {
         if (op.del) continue;
         if (op.push || !op.set) return deskJson({ error: "Save the branding from Settings, Branding" }, 400);
         op.set = { name: "Branding", ...cleanBrand(op.set) };
+      }
+      // The accounts and outreach addresses, saved whole and only when both read as email addresses.
+      for (const op of ops) {
+        if (op.col !== "settings" || op.id !== "emails") continue;
+        if (op.del) continue;
+        if (op.push || !op.set) return deskJson({ error: "Save the addresses from Settings, Business emails" }, 400);
+        const e = cleanBusinessEmails(op.set);
+        if ("error" in e) return deskJson({ error: e.error }, 400);
+        op.set = { name: "Business emails", ...e };
       }
       // The plan's payroll: none on Free, and a headcount on the others.
       if (ops.some((op) => op.col === "salaries" || op.col === "payslips")) {

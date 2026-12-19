@@ -3,9 +3,7 @@ import { DESK_ID } from "@/lib/desk/ops";
 import { explainMailError, openMailbox } from "@/lib/desk/mailer";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
-import { mutateDesk, readDeskLead, readSenderCompany } from "@/lib/desk/store";
-import { accountsEmailFor, MIRAISTACK_OUTREACH_EMAIL } from "@/lib/desk/brand";
-import { isDeskOrg } from "@/lib/desk/access";
+import { mutateDesk, readBusinessEmails, readDeskLead, readSenderCompany } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
 /*  Email from a member's own Zoho mailbox                             */
@@ -68,11 +66,11 @@ export async function POST(req: Request) {
         if (!lead || !canSeeLead(lead, who)) return deskJson({ error: "Lead not found" }, 404);
       }
 
-      const company = await readSenderCompany(caller.orgId);
-      // MiraiStack's replies go to accounts@ for invoices, receipts and payslips
-      // (`money`), and to outreach@ for everything else the desk sends: leads,
-      // follow-ups and proposals.
-      const replyTo = !isDeskOrg(caller.orgId) ? "" : b.money === true ? accountsEmailFor(caller.orgId) : MIRAISTACK_OUTREACH_EMAIL;
+      const [company, emails] = await Promise.all([readSenderCompany(caller.orgId), readBusinessEmails(caller.orgId)]);
+      // Replies go to the business addresses under Settings, Business emails:
+      // accounts for invoices, receipts and payslips (`money`), outreach for
+      // everything else the desk sends (leads, follow-ups, proposals).
+      const replyTo = b.money === true ? emails.accounts : emails.outreach;
       const info = await transport.sendMail({
         from: { name: company ? `${caller.name} | ${company}` : caller.name, address: user },
         to,

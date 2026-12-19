@@ -1,7 +1,8 @@
 import { cleanCompany, cleanInvoice, invoiceTotals, type InvoiceCompany } from "@/lib/desk/invoice";
 import { mutateDesk, readDeskCollections, readDeskItem } from "@/lib/desk/store";
 import { getAppUrl } from "@/lib/utils/getAppUrl";
-import { accountsEmailFor } from "@/lib/desk/brand";
+import { businessEmailsOf } from "@/lib/desk/business-emails";
+import { isDeskOrg } from "@/lib/desk/access-client";
 import { payToken } from "./pay-token";
 import type { DeskWho } from "@/lib/desk/roles";
 import type { InvoicePayProvider } from "./config";
@@ -54,7 +55,8 @@ export async function readPayableInvoice(orgId: string, invoiceId: string): Prom
   const settingsCompany = cols.settings.find((s) => s.id === "invoicing") ?? {};
   const inv = cleanInvoice(raw);
   const company = companyOf(raw, settingsCompany);
-  const accounts = accountsEmailFor(orgId);
+  // The pay page is about money: it shows the workspace's accounts address.
+  const { accounts } = businessEmailsOf(cols.settings, isDeskOrg(orgId));
   if (accounts) company.email = accounts;
   const amount = invoiceTotals(inv, company).due;
   const state = raw.status === "Paid" ? "paid" : raw.status === "Sent" && amount > 0 ? "payable" : "closed";

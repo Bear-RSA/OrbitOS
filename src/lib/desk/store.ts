@@ -1,5 +1,6 @@
 import { paperLook, type PaperLook } from "./paper-look";
 import { isDeskOrg } from "./access-client";
+import { businessEmailsFrom, type BusinessEmails } from "./business-emails";
 import { adminDb } from "@/lib/firebase/admin";
 import { applyRules, applyTxnSet, cleanImport, cleanTxn, type BankBook, type BankChange, type BankImport, type BankTxn } from "./bank";
 import { applyOps, DESK_ID, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
@@ -234,6 +235,12 @@ export async function changeBank(orgId: string, body: BankChange, by: string): P
  * The name a workspace's mail goes out under ("Thandi | <this>"): MiraiStack
  * for the home desk, otherwise the workspace's own name, or "" when it has none.
  */
+/** The workspace's accounts and outreach addresses in force (lib/desk/business-emails). */
+export async function readBusinessEmails(orgId: string): Promise<BusinessEmails> {
+  const [emails, invoicing] = await Promise.all([readDeskItem(orgId, "settings", "emails"), readDeskItem(orgId, "settings", "invoicing")]);
+  return businessEmailsFrom(emails, invoicing, isDeskOrg(orgId));
+}
+
 export async function readSenderCompany(orgId: string): Promise<string> {
   if (isDeskOrg(orgId)) return "MiraiStack";
   const snap = await adminDb.collection("organizations").doc(orgId).get();

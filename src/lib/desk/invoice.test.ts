@@ -69,14 +69,6 @@ describe("invoiceHtml", () => {
     expect(named).not.toContain("#00f7ff");
   });
 
-  it("puts MiraiStack's accounts address on its own papers, and leaves everyone else's alone", () => {
-    expect(cleanCompany({ name: "MiraiStack", email: "info@miraistack.co.za" }, paperLook(null, null, true)).email).toBe("accounts@miraistack.co.za");
-    expect(cleanCompany({ name: "Fitsocial", email: "hello@fitsocial.example" }, paperLook(null, null, false)).email).toBe("hello@fitsocial.example");
-    expect(cleanCompany({ email: "hello@fitsocial.example" }).email).toBe("hello@fitsocial.example");
-    const html = invoiceHtml(inv(), cleanCompany({ ...co, name: "MiraiStack" }, paperLook(null, null, true)));
-    expect(html).toContain("accounts@miraistack.co.za");
-  });
-
   it("has no company name of its own when none is set", () => {
     expect(cleanCompany({}).name).toBe("");
   });
