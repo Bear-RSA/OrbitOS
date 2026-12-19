@@ -367,6 +367,19 @@ export async function resolveRecordingLimit(orgId: string): Promise<number> {
 }
 
 /**
+ * Video person-minutes this organization's plan includes a month, add-ons
+ * counted. -1 when the tier does not narrow it (enforcement off, or
+ * MiraiStack's own workspace); the hard ceiling in `lib/calls/video-usage`
+ * governs regardless, because every minute is billed by Daily.
+ */
+export async function resolveVideoLimit(orgId: string): Promise<number> {
+  if (!GUARDRAILS_ENABLED) return -1;
+  if (!orgId || isDeskOrg(orgId)) return -1;
+
+  return (await resolveOrgLimits(orgId)).maxVideoMinutesPerMonth;
+}
+
+/**
  * Pictures this organization's plan may paste or attach into chat in a
  * month.
  *

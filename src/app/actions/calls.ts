@@ -257,6 +257,7 @@ export async function joinScheduledCallAction(input: unknown): Promise<Scheduled
     }
 
     const grant = await grantFor({
+      orgId: caller.orgId,
       roomId,
       identity: caller.uid,
       displayName: caller.name,
@@ -320,6 +321,7 @@ export async function walkInToScheduledCallAction(
     if (!decision.allowed) return refusedJoin(decision, found.data);
 
     const grant = await grantFor({
+      orgId: orgId,
       roomId,
       /* Prefixed so a walk-in can never collide with a uid or a guest
          id, and random so two people typing the same name are still two
@@ -660,6 +662,7 @@ export async function answerCallAction(callId: string): Promise<AnswerResult> {
       if (refusal) return { success: false, error: refusal };
 
       const grant = await grantFor({
+        orgId: caller.orgId,
         roomId: found.data.roomId as string,
         identity: caller.uid,
         displayName: caller.name,
@@ -683,6 +686,7 @@ export async function answerCallAction(callId: string): Promise<AnswerResult> {
     }
 
     const grant = await grantFor({
+      orgId: caller.orgId,
       roomId: found.data.roomId as string,
       identity: caller.uid,
       displayName: caller.name,
@@ -897,6 +901,7 @@ export async function getDirectCallGrantAction(callId: string): Promise<GrantRes
     }
 
     const grant = await grantFor({
+      orgId: caller.orgId,
       roomId: found.data.roomId as string,
       identity: caller.uid,
       displayName: caller.name,
@@ -1176,6 +1181,7 @@ export async function startGroupCallAction(input: unknown): Promise<GrantResult>
     if (!roomId) return { success: false, error: "Could not open that call." };
 
     const grant = await grantFor({
+      orgId: caller.orgId,
       roomId,
       identity: caller.uid,
       displayName: caller.name,
@@ -1289,6 +1295,7 @@ export async function getProofCallGrantAction(
        account — without it both tiles read the same and there is no way
        to tell which is which. */
     const grant = await grantFor({
+      orgId: caller.orgId,
       roomId: proofRoomIdFor(caller.orgId),
       identity: `${caller.uid}:${Math.random().toString(36).slice(2, 8)}`,
       displayName: rawDisplayName || caller.name,

@@ -3,6 +3,8 @@ import { getCallProvider, assertServerOnly } from "./provider";
 import { capParticipants, capRoomExpiry, capTokenSeconds } from "./ceiling";
 import { signChatTicket } from "./chat-ticket";
 import type { CallGrant } from "@/types/call";
+import { after } from "next/server";
+import { maybeRunVideoMeter, recordCallRoom, videoJoinCheck } from "./video-meter";
 
 /* ------------------------------------------------------------------ */
 /*  Room passes                                                        */
@@ -20,6 +22,8 @@ import type { CallGrant } from "@/types/call";
 /* ------------------------------------------------------------------ */
 
 export interface GrantRequest {
+  /** The workspace whose video minutes this call uses (lib/calls/video-meter). */
+  orgId: string;
   roomId: string;
   identity: string;
   displayName: string;
@@ -56,7 +60,16 @@ export interface GrantRequest {
 export async function grantFor(request: GrantRequest): Promise<CallGrant> {
   assertServerOnly("grantFor");
 
-  const provider = await getCallProvider();
+  /* The workspace's video minutes: refused once the month is spent, and
+     cut short when fewer are left than the call lasts. Checked before
+     anything is created, and the room is noted as the workspace's so the
+     meter can count it. */
+  const [provider, video] = await Promise.all([
+    getCallProvider(),
+    videoJoinCheck(request.orgId, request.minutes),
+    recordCallRoom(request.roomId, request.orgId),
+  ]);
+  if (!video.allowed) throw new Error(video.error);
 
   const displayName = participantName(request.displayName, !request.isMember);
   const ttlSeconds = capTokenSeconds(request.minutes * 60);
@@ -85,10 +98,17 @@ export async function grantFor(request: GrantRequest): Promise<CallGrant> {
          it is where they see the name they typed before others do. */
       skipPrejoin: request.isMember,
       mustKnock: request.mustKnock === true && !request.isMember,
+      ...(video.maxMinutes ? { ejectAfterSeconds: video.maxMinutes * 60 } : {}),
     }),
   ]);
 
   const expiresAt = Date.now() + ttlSeconds * 1000;
+
+  /* Bring the workspaces' video minutes up to date once the pass is on its
+     way: after the reply, so nobody waits on it. */
+  after(() =>
+    maybeRunVideoMeter().catch((err) => console.error("[VideoMeter] Run after a join failed:", (err as Error)?.message))
+  );
 
   return {
     ...(request.guestChat && !request.isMember

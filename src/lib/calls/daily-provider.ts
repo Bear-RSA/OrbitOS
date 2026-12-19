@@ -1,3 +1,4 @@
+import type { MeetingSession } from "./video-usage";
 import {
   assertServerOnly,
   type CallProvider,
@@ -299,6 +300,42 @@ export const dailyProvider: CallProvider = {
       .sort((a, b) => b.startedAt - a.startedAt);
   },
 
+  async listMeetings(sinceUnix: number): Promise<MeetingSession[]> {
+    assertServerOnly("daily-provider.listMeetings");
+    type Raw = {
+      id: string;
+      room: string;
+      ongoing?: boolean;
+      participants?: { join_time?: number; duration?: number | null }[];
+    };
+    const out: MeetingSession[] = [];
+    let after = "";
+    /* 100 a page; 30 pages is far more sessions than a few hours hold. */
+    for (let page = 0; page < 30; page++) {
+      const q = `/meetings?timeframe_start=${Math.floor(sinceUnix)}&limit=100${after ? `&starting_after=${encodeURIComponent(after)}` : ""}`;
+      const result = await request<{ data?: Raw[] }>(q, { method: "GET" });
+      if (!result.ok) {
+        console.error(`[DailyProvider] Meeting list failed (${result.status}): ${result.detail}`);
+        throw providerFailure(result.status, "meeting list");
+      }
+      const rows = result.data.data ?? [];
+      for (const m of rows) {
+        out.push({
+          id: m.id,
+          room: m.room,
+          ongoing: m.ongoing === true,
+          participants: (m.participants ?? []).map((p) => ({
+            joinTime: Number(p.join_time) || 0,
+            durationSeconds: typeof p.duration === "number" ? p.duration : null,
+          })),
+        });
+      }
+      if (rows.length < 100) break;
+      after = rows[rows.length - 1].id;
+    }
+    return out;
+  },
+
   async recordingLink(recordingId: string): Promise<{ url: string; expiresAt: number }> {
     const result = await request<{ download_link: string; expires: number }>(
       `/recordings/${encodeURIComponent(recordingId)}/access-link?valid_for_secs=3600`,
@@ -340,6 +377,12 @@ export const dailyProvider: CallProvider = {
              Needs the room's `enable_knocking`, and the prejoin screen,
              which is where Daily shows the wait. */
           ...(options.mustKnock ? { knocking: true } : {}),
+          /* The workspace's video minutes run out during this call: the
+             pass ends the session then. Set only when needed, because a
+             token's eject rule replaces the room's eject_at_room_exp. */
+          ...(options.ejectAfterSeconds && options.ejectAfterSeconds > 0
+            ? { eject_after_elapsed: Math.max(60, Math.floor(options.ejectAfterSeconds)), eject_at_token_exp: true }
+            : {}),
           exp: unix(new Date(Date.now() + options.ttlSeconds * 1000)),
           ...(options.canPublish ? {} : { permissions: { canSend: [] } }),
         },

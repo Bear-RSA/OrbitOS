@@ -165,6 +165,16 @@ export interface TierLimits {
   maxRecordingMinutesPerMonth: number;
 
   /**
+   * Video person-minutes one organization may use in a calendar month:
+   * every minute each person (member or guest) spends in a call. Daily
+   * bills exactly this (about $0.004 a person-minute), so it is metered
+   * from Daily's own session records (lib/calls/video-usage) and joining
+   * is refused once it is spent. The hard ceiling there applies on top:
+   * -1 means "the tier does not narrow it".
+   */
+  maxVideoMinutesPerMonth: number;
+
+  /**
    * Pictures one organization may paste or attach into chat in a
    * calendar month.
    *
@@ -334,6 +344,8 @@ export interface PlanAddOns {
   vaultGb?: number;
   /** Extra WhatsApp numbers (also how Starter gets the inbox). */
   whatsappNumbers?: number;
+  /** Extra video person-minutes a month (sold in 5,000s). */
+  videoMinutes?: number;
 }
 
 /** Days a new workspace spends on Growth before it falls back to Free. */
@@ -365,6 +377,7 @@ export function limitsWithAddOns(limits: TierLimits, addOns: PlanAddOns | null |
     maxPayrollEmployees: plus(limits.maxPayrollEmployees, count(a.payrollEmployees)),
     maxRecapsPerMonth: plus(limits.maxRecapsPerMonth, count(a.recaps)),
     maxRecordingMinutesPerMonth: plus(limits.maxRecordingMinutesPerMonth, count(a.recordingMinutes)),
+    maxVideoMinutesPerMonth: plus(limits.maxVideoMinutesPerMonth, count(a.videoMinutes)),
     maxVaultStorageMb: plus(limits.maxVaultStorageMb, count(a.vaultGb) * 1024),
     maxWhatsAppNumbers: plus(limits.maxWhatsAppNumbers, count(a.whatsappNumbers)),
   };
@@ -402,7 +415,7 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
     id: "exploration",
     name: "Free",
     description: "For one or two people trying OrbitOS.",
-    limits: { maxOwners: 1, maxMembers: 2, maxProjects: 3, maxLiveStreams: 1, maxTaskRemindersPerDay: 10, maxMonthlyReportRecipients: 0, maxGuestsPerEngagement: 0, maxCallParticipants: 2, maxCallGuests: 0, maxVaultStorageMb: 100, maxVaultDocuments: 25, maxTranscriptsPerMonth: 0, maxRecapsPerMonth: 0, maxRecordingMinutesPerMonth: 0, maxChatImagesPerMonth: 100, maxDepartments: 0, maxManagers: 0, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 0, maxPayrollEmployees: 0, maxWhatsAppNumbers: 0 },
+    limits: { maxOwners: 1, maxMembers: 2, maxProjects: 3, maxLiveStreams: 1, maxTaskRemindersPerDay: 10, maxMonthlyReportRecipients: 0, maxGuestsPerEngagement: 0, maxCallParticipants: 2, maxCallGuests: 0, maxVaultStorageMb: 100, maxVaultDocuments: 25, maxTranscriptsPerMonth: 0, maxRecapsPerMonth: 0, maxRecordingMinutesPerMonth: 0, maxVideoMinutesPerMonth: 500, maxChatImagesPerMonth: 100, maxDepartments: 0, maxManagers: 0, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 0, maxPayrollEmployees: 0, maxWhatsAppNumbers: 0 },
     priceZAR: 0,
     annualPriceZAR: 0,
     fromPriceZAR: 0,
@@ -412,7 +425,7 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
     id: "foundational",
     name: "Starter",
     description: "For small teams invoicing, paying and getting paid.",
-    limits: { maxOwners: 1, maxMembers: 5, maxProjects: 10, maxLiveStreams: 2, maxTaskRemindersPerDay: 30, maxMonthlyReportRecipients: 1, maxGuestsPerEngagement: 3, maxCallParticipants: 4, maxCallGuests: 2, maxVaultStorageMb: 1024, maxVaultDocuments: 200, maxTranscriptsPerMonth: 20, maxRecapsPerMonth: 20, maxRecordingMinutesPerMonth: 120, maxChatImagesPerMonth: 1000, maxDepartments: 0, maxManagers: -1, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 2, maxPayrollEmployees: 5, maxWhatsAppNumbers: 0 },
+    limits: { maxOwners: 1, maxMembers: 5, maxProjects: 10, maxLiveStreams: 2, maxTaskRemindersPerDay: 30, maxMonthlyReportRecipients: 1, maxGuestsPerEngagement: 3, maxCallParticipants: 4, maxCallGuests: 2, maxVaultStorageMb: 1024, maxVaultDocuments: 200, maxTranscriptsPerMonth: 20, maxRecapsPerMonth: 20, maxRecordingMinutesPerMonth: 120, maxVideoMinutesPerMonth: 2000, maxChatImagesPerMonth: 1000, maxDepartments: 0, maxManagers: -1, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 2, maxPayrollEmployees: 5, maxWhatsAppNumbers: 0 },
     priceZAR: 539,
     annualPriceZAR: 5390,
     fromPriceZAR: 0,
@@ -423,7 +436,7 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
     id: "studio_core",
     name: "Growth",
     description: "For growing teams running sales, payroll and delivery.",
-    limits: { maxOwners: 3, maxMembers: 15, maxProjects: 50, maxLiveStreams: 4, maxTaskRemindersPerDay: 75, maxMonthlyReportRecipients: 3, maxGuestsPerEngagement: 10, maxCallParticipants: 10, maxCallGuests: 5, maxVaultStorageMb: 5120, maxVaultDocuments: 1000, maxTranscriptsPerMonth: 100, maxRecapsPerMonth: 100, maxRecordingMinutesPerMonth: 600, maxChatImagesPerMonth: 3000, maxDepartments: 10, maxManagers: -1, maxExecutives: 3, maxInternalManagement: 2, maxApiTokens: 5, maxPayrollEmployees: 15, maxWhatsAppNumbers: 1 },
+    limits: { maxOwners: 3, maxMembers: 15, maxProjects: 50, maxLiveStreams: 4, maxTaskRemindersPerDay: 75, maxMonthlyReportRecipients: 3, maxGuestsPerEngagement: 10, maxCallParticipants: 10, maxCallGuests: 5, maxVaultStorageMb: 5120, maxVaultDocuments: 1000, maxTranscriptsPerMonth: 100, maxRecapsPerMonth: 100, maxRecordingMinutesPerMonth: 600, maxVideoMinutesPerMonth: 5000, maxChatImagesPerMonth: 3000, maxDepartments: 10, maxManagers: -1, maxExecutives: 3, maxInternalManagement: 2, maxApiTokens: 5, maxPayrollEmployees: 15, maxWhatsAppNumbers: 1 },
     priceZAR: 1439,
     annualPriceZAR: 14390,
     fromPriceZAR: 0,
@@ -434,7 +447,7 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
     id: "business",
     name: "Business",
     description: "For established companies of up to 45 people.",
-    limits: { maxOwners: 5, maxMembers: 40, maxProjects: -1, maxLiveStreams: 6, maxTaskRemindersPerDay: 150, maxMonthlyReportRecipients: 5, maxGuestsPerEngagement: 20, maxCallParticipants: 12, maxCallGuests: 10, maxVaultStorageMb: 20480, maxVaultDocuments: 2000, maxTranscriptsPerMonth: 300, maxRecapsPerMonth: 300, maxRecordingMinutesPerMonth: 1000, maxChatImagesPerMonth: 3000, maxDepartments: 50, maxManagers: -1, maxExecutives: 5, maxInternalManagement: 2, maxApiTokens: 10, maxPayrollEmployees: 50, maxWhatsAppNumbers: 3 },
+    limits: { maxOwners: 5, maxMembers: 40, maxProjects: -1, maxLiveStreams: 6, maxTaskRemindersPerDay: 150, maxMonthlyReportRecipients: 5, maxGuestsPerEngagement: 20, maxCallParticipants: 12, maxCallGuests: 10, maxVaultStorageMb: 20480, maxVaultDocuments: 2000, maxTranscriptsPerMonth: 300, maxRecapsPerMonth: 300, maxRecordingMinutesPerMonth: 1000, maxVideoMinutesPerMonth: 15000, maxChatImagesPerMonth: 3000, maxDepartments: 50, maxManagers: -1, maxExecutives: 5, maxInternalManagement: 2, maxApiTokens: 10, maxPayrollEmployees: 50, maxWhatsAppNumbers: 3 },
     priceZAR: 3599,
     annualPriceZAR: 35990,
     fromPriceZAR: 0,
@@ -446,7 +459,7 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
     description: "For larger companies, with limits and price set by agreement.",
     // -1 here means "set by the agreement, up to the hard ceilings", not
     // unlimited: every ceiling in lib/*/ceiling still applies on top.
-    limits: { maxOwners: 5, maxMembers: -1, maxProjects: -1, maxLiveStreams: -1, maxTaskRemindersPerDay: -1, maxMonthlyReportRecipients: -1, maxGuestsPerEngagement: -1, maxCallParticipants: -1, maxCallGuests: -1, maxVaultStorageMb: -1, maxVaultDocuments: -1, maxTranscriptsPerMonth: -1, maxRecapsPerMonth: -1, maxRecordingMinutesPerMonth: -1, maxChatImagesPerMonth: -1, maxDepartments: -1, maxManagers: -1, maxExecutives: -1, maxInternalManagement: 3, maxApiTokens: -1, maxPayrollEmployees: -1, maxWhatsAppNumbers: -1 },
+    limits: { maxOwners: 5, maxMembers: -1, maxProjects: -1, maxLiveStreams: -1, maxTaskRemindersPerDay: -1, maxMonthlyReportRecipients: -1, maxGuestsPerEngagement: -1, maxCallParticipants: -1, maxCallGuests: -1, maxVaultStorageMb: -1, maxVaultDocuments: -1, maxTranscriptsPerMonth: -1, maxRecapsPerMonth: -1, maxRecordingMinutesPerMonth: -1, maxVideoMinutesPerMonth: -1, maxChatImagesPerMonth: -1, maxDepartments: -1, maxManagers: -1, maxExecutives: -1, maxInternalManagement: 3, maxApiTokens: -1, maxPayrollEmployees: -1, maxWhatsAppNumbers: -1 },
     priceZAR: 0,
     annualPriceZAR: 0,
     fromPriceZAR: 7200,

@@ -861,10 +861,13 @@ service cloud.firestore {
          server-owned fields. Each one IS a quota — an owner who could
          edit them from the client would grant themselves unlimited
          Cloudinary storage, an unlimited monthly transcript allowance,
-         or an unlimited month of pasted screenshots, by writing a zero. */
+         or an unlimited month of pasted screenshots, by writing a zero.
+         `recordingUsage` and `videoUsage` likewise: recording minutes and
+         call person-minutes are billed by Daily. */
       allow update: if isOwner(orgId)
         && !editedKeys().hasAny([
-             'subscription', 'ownerId', 'vaultUsage', 'transcriptUsage', 'chatImageUsage'
+             'subscription', 'ownerId', 'vaultUsage', 'transcriptUsage', 'chatImageUsage',
+             'recordingUsage', 'videoUsage'
            ]);
 
       /* ---- The virtual office: where everyone is standing ---- */

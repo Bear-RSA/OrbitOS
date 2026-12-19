@@ -25,7 +25,9 @@ const ROOT = path.join(__dirname, "..");
 const admin = require(path.join(ROOT, "node_modules", "firebase-admin"));
 
 const TIERS = ["exploration", "foundational", "studio_core", "business", "total_visibility"];
-const ADDONS = ["users", "payrollEmployees", "recaps", "recordingMinutes", "vaultGb", "whatsappNumbers"];
+const ADDONS = ["users", "payrollEmployees", "recaps", "recordingMinutes", "videoMinutes", "vaultGb", "whatsappNumbers"];
+/* Most add-ons are counted in ones; video minutes in minutes (a pack is 5,000). */
+const ADDON_MAX = { videoMinutes: 100000 };
 
 const args = process.argv.slice(2);
 const arg = (name) => (args.find((a) => a.startsWith(`--${name}=`)) || "").slice(name.length + 3);
@@ -50,7 +52,7 @@ if (ADDON_ARG && ADDON_ARG !== "none") {
   for (const pair of ADDON_ARG.split(",")) {
     const [k, v] = pair.split(":");
     const n = Number(v);
-    if (!ADDONS.includes(k) || !Number.isInteger(n) || n < 0 || n > 1000) fail(`Bad add-on "${pair}". Use name:count with names ${ADDONS.join(", ")}`);
+    if (!ADDONS.includes(k) || !Number.isInteger(n) || n < 0 || n > (ADDON_MAX[k] || 1000)) fail(`Bad add-on "${pair}". Use name:count with names ${ADDONS.join(", ")}`);
     if (n > 0) addOns[k] = n;
   }
 }

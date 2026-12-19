@@ -190,6 +190,12 @@ await t("a new workspace cannot start on Business", genesis("founder3", "new3", 
 await t("a trial cannot run for a year", genesis("founder4", "new4", { tier: "studio_core", status: "trialing", trialEndsAt: Date.now() + 365 * DAY, updatedAt: serverTimestamp() }), false);
 await t("a new workspace cannot give itself add-ons", genesis("founder5", "new5", { tier: "exploration", status: "active", updatedAt: serverTimestamp(), addOns: { users: 50 } }), false);
 
+/* Usage counters are quotas: an owner cannot zero them from the browser. */
+await t("owner may rename the workspace", updateDoc(doc(as("owner"), "organizations", ORG), { name: "Renamed" }), true);
+await t("owner cannot reset video minutes", updateDoc(doc(as("owner"), "organizations", ORG), { videoUsage: { periodKey: "2026-12", seconds: 0 } }), false);
+await t("owner cannot reset recording minutes", updateDoc(doc(as("owner"), "organizations", ORG), { recordingUsage: { periodKey: "2026-12", minutes: 0 } }), false);
+await t("nobody reads the room map", getDoc(doc(as("owner"), "callRooms", "room1")), false);
+
 console.log(`pass ${pass} fail ${fail}`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

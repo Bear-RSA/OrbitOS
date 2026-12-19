@@ -361,6 +361,7 @@ export async function joinScheduledCallAsGuestAction(
     const guests = (event.guests as string[]) ?? [];
 
     const grant = await grantFor({
+      orgId: subject.orgId,
       roomId: event.roomId as string,
       identity: subject.id,
       displayName: name || subject.name,

@@ -1,3 +1,4 @@
+import type { MeetingSession } from "./video-usage";
 import type { CallProviderId } from "@/types/call";
 
 /* ------------------------------------------------------------------ */
@@ -86,6 +87,12 @@ export interface MintTokenOptions {
   skipPrejoin?: boolean;
   /** Wait in the room's lobby to be admitted. See `CreateRoomOptions.lobby`. */
   mustKnock?: boolean;
+  /**
+   * End this person's session this many seconds after they join: set only
+   * when the workspace has fewer video minutes left than the call lasts
+   * (lib/calls/video-usage). It overrides the room's own end for this pass.
+   */
+  ejectAfterSeconds?: number;
 }
 
 export interface CallProvider {
@@ -115,6 +122,12 @@ export interface CallProvider {
   listRecordings(room: string): Promise<ProviderRecording[]>;
   /** A short-lived download address for one recording. */
   recordingLink(recordingId: string): Promise<{ url: string; expiresAt: number }>;
+  /**
+   * Call sessions that started at or after `sinceUnix` (seconds), or are
+   * still running, with each participant's time: what the provider bills,
+   * and what the video meter counts against each workspace's month.
+   */
+  listMeetings(sinceUnix: number): Promise<MeetingSession[]>;
 }
 
 export interface ProviderRecording {
