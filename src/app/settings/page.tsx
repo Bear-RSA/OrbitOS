@@ -7,6 +7,7 @@ import {
   Bot,
   Building2,
   CalendarClock,
+  Plug,
   Shield,
   SlidersHorizontal,
   KeyRound,
@@ -24,6 +25,7 @@ import { CalendarSection } from "@/components/settings/calendar-section";
 import { SecuritySection } from "@/components/settings/security-section";
 import { AiAccessSection } from "@/components/settings/ai-access-section";
 import { WorkspaceSection } from "@/components/settings/workspace-section";
+import { IntegrationsSection } from "@/components/settings/integrations-section";
 import { AppHeader } from "@/components/nav/app-header";
 import { cn } from "@/lib/utils/classnames";
 
@@ -37,7 +39,7 @@ import { cn } from "@/lib/utils/classnames";
 /*  Management.                                                        */
 /* ------------------------------------------------------------------ */
 
-type TabId = "general" | "notifications" | "calendar" | "ai" | "security" | "workspace" | "admin";
+type TabId = "general" | "notifications" | "calendar" | "ai" | "security" | "workspace" | "integrations" | "admin";
 
 const TABS: {
   id: TabId;
@@ -84,6 +86,13 @@ const TABS: {
     icon: Building2,
     ownerOnly: true,
     blurb: "Organization identity and team composition.",
+  },
+  {
+    id: "integrations",
+    label: "Integrations",
+    icon: Plug,
+    ownerOnly: true,
+    blurb: "Services your workspace connects with its own keys, such as Stitch for paying salaries.",
   },
   {
     id: "admin",
@@ -160,9 +169,11 @@ function SettingsView() {
   // while the page is open — is moved somewhere they can actually see.
   useEffect(() => {
     const tab = TABS.find((t) => t.id === activeTab);
-    if (tab?.ownerOnly && !isOwner) setActiveTab("general");
+    // Only once the profile has loaded: before that nobody is the owner yet,
+    // and a `?tab=integrations` link would be bounced before we knew.
+    if (tab?.ownerOnly && user && !isOwner) setActiveTab("general");
     if (tab?.internalOnly && isInternalManagement === false) setActiveTab("general");
-  }, [activeTab, isOwner, isInternalManagement]);
+  }, [activeTab, user, isOwner, isInternalManagement]);
 
   if (loading) return <SettingsLoader />;
 
@@ -233,6 +244,7 @@ function SettingsView() {
             {activeTab === "ai" && <AiAccessSection isOwner={isOwner} />}
             {activeTab === "security" && <SecuritySection />}
             {activeTab === "workspace" && isOwner && <WorkspaceSection user={user} />}
+            {activeTab === "integrations" && isOwner && <IntegrationsSection />}
             {activeTab === "admin" && isInternalManagement && <AdminToolsDoor />}
           </ScrollReveal>
         </div>

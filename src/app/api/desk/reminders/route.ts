@@ -5,6 +5,8 @@ import { readDeskWho } from "@/lib/desk/people";
 import { cleanReminderPolicy, reminderMessage } from "@/lib/desk/reminders";
 import { readReminders, sendReminders } from "@/lib/desk/reminders-send";
 import { viewFor } from "@/lib/desk/roles";
+import { activeInvoiceProvider } from "@/lib/payments/config";
+import { invoicePayUrl } from "@/lib/payments/invoice-pay";
 import { mutateDesk, readDeskState } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
@@ -27,9 +29,10 @@ export async function GET() {
   return withDeskAdmin(REFUSAL, async (caller) => {
     try {
       const book = await readReminders(caller.orgId);
+      const online = await activeInvoiceProvider(caller.orgId).catch(() => null);
       const due = book.due.map((r) => {
         const inv = book.invoices.find((i) => i.id === r.id)!;
-        return { ...r, ...reminderMessage(r, inv, book.company, caller.name) };
+        return { ...r, ...reminderMessage(r, inv, book.company, caller.name, online ? invoicePayUrl(caller.orgId, r.id) : undefined) };
       });
       return deskJson({ due, policy: book.policy, today: book.today });
     } catch (err) {

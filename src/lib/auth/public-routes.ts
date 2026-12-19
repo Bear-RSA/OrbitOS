@@ -52,12 +52,18 @@ export const PUBLIC_ROUTES = new Set([
  * server-side against a hash (`lib/desk/portal-store`). `/invoice/<id>`
  * under it shows one of that client's own invoices. Only the token's shape
  * is public: a wrong, expired or switched-off token gets a dead-end page.
+ *
+ * `/pay/<org>.<invoice>.<signature>` is an invoice's Pay online link, for a
+ * client with no account. The HMAC signature is the key, checked in
+ * `lib/payments/invoice-pay`; the page only ever asks for what that one
+ * invoice says is due (`app/pay/[token]/route`).
  */
 export const PUBLIC_PREFIXES = [
   /^\/rsvp\//,
   /^\/call\/r_[0-9a-f]{24}$/,
   /^\/s\/[\w-]{1,80}(\/respond)?$/,
   /^\/portal\/[\w-]{43}(\/invoice\/[\w-]{1,80})?$/,
+  /^\/pay\/[\w-]{1,128}\.[\w-]{1,80}\.[\w-]{22}$/,
 ];
 
 /** True for any path the route gate lets through without a session. */

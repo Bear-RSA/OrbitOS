@@ -15,6 +15,10 @@ export async function POST(req: Request) {
       if (ops.some((op) => op.col === "settings" && op.id === "reminders")) {
         return deskJson({ error: "Change payment reminders under Invoice settings" }, 400);
       }
+      // A salary payout is recorded by /api/desk/payroll from Stitch's answer, never by a page.
+      if (ops.some((op) => op.col === "payslips" && op.set && typeof op.set === "object" && "payout" in op.set)) {
+        return deskJson({ error: "Payouts are recorded by Pay now" }, 400);
+      }
       const who = await readDeskWho(caller.orgId, caller.uid);
       await mutateDesk(caller.orgId, ops, caller.name, who);
       return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role });

@@ -161,7 +161,9 @@ export function reminderMessage(
   r: Pick<DueReminder, "number" | "step" | "days" | "nth" | "last" | "amount" | "due">,
   inv: Record<string, unknown>,
   company: unknown,
-  senderName: string
+  senderName: string,
+  /** The invoice's own Pay online link, while the workspace takes payments online. */
+  payUrl?: string
 ): { subject: string; text: string } {
   const clean = cleanInvoice(inv);
   const co = cleanCompany(inv.co && typeof inv.co === "object" ? inv.co : company);
@@ -193,7 +195,7 @@ export function reminderMessage(
     co.branch && `Branch code: ${co.branch}`,
     `Reference: ${r.number}`,
   ].filter(Boolean);
-  const link = payLinkFor(co, r.number, r.amount);
+  const link = payUrl || payLinkFor(co, r.number, r.amount);
 
   const text = [
     `Hi ${first},`,

@@ -71,6 +71,12 @@ export async function readDeskCollections(orgId: string, cols: string[]): Promis
   return out;
 }
 
+/** One record of any collection, or null. */
+export async function readDeskItem(orgId: string, col: string, id: string): Promise<DeskDoc | null> {
+  const snap = await items(orgId).doc(docKey(col, id)).get();
+  return snap.exists ? parse<DeskDoc | null>(snap.data()?.json, null) : null;
+}
+
 /** One lead, for the public concept website. */
 export async function readDeskLead(orgId: string, id: string): Promise<DeskDoc | null> {
   const snap = await items(orgId).doc(docKey("leads", id)).get();

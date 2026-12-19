@@ -2,6 +2,8 @@ import { adminDb } from "@/lib/firebase/admin";
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 import { deskOrgId } from "./access-client";
+import { activeInvoiceProvider } from "@/lib/payments/config";
+import { invoicePayUrl } from "@/lib/payments/invoice-pay";
 import { DESK_ID, type DeskDoc } from "./ops";
 import { newPortalToken, PORTAL_DAYS, PORTAL_TOKEN, portalKey, portalView, type PortalView } from "./portal";
 import { seal, unseal } from "./seal";
@@ -96,5 +98,7 @@ export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: 
   const company = settings.find((s) => s.id === "invoicing") ?? {};
   const projectId = typeof lead.project === "string" && DESK_ID.test(lead.project) ? lead.project : "";
   const work = projectId ? ((await readWork(orgId, [projectId], today))[projectId] ?? null) : null;
-  return { view: portalView({ lead, proposals, invoices, company, work, today }), invoices, company };
+  const online = await activeInvoiceProvider(orgId).catch(() => null);
+  const payUrl = online ? (invoiceId: string) => invoicePayUrl(orgId, invoiceId) : undefined;
+  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl }), invoices, company };
 }

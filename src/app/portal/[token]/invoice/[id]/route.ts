@@ -30,10 +30,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ token: 
     const open = await openPortal(token);
     if (!open || !DESK_ID.test(id)) return html(portalGone(), 404);
     const { view, invoices, company } = await readPortal(open.orgId, open.lead);
-    const listed = view.invoices.some((x) => x.id === id);
+    const listed = view.invoices.find((x) => x.id === id);
     const raw = invoices.find((x) => x.id === id);
     if (!listed || !raw) return html(portalGone(), 404);
     const co = cleanCompany(raw.co && typeof raw.co === "object" ? raw.co : company);
+    // The same Pay online link the portal lists: the invoice's own signed one while payments are online.
+    if (listed.payLink) co.payLink = listed.payLink;
     return html(invoiceHtml(cleanInvoice(raw), co));
   } catch (err) {
     console.error("[Portal] Could not show an invoice:", err);

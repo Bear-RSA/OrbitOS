@@ -5,6 +5,8 @@ import { isDeskAdmin } from "./roles";
 import { mutateDesk, readDeskCollections } from "./store";
 import { cleanCompany } from "./invoice";
 import { toDateKeyInZone } from "@/lib/utils/dates";
+import { activeInvoiceProvider } from "@/lib/payments/config";
+import { invoicePayUrl } from "@/lib/payments/invoice-pay";
 import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 
 /* ------------------------------------------------------------------ */
@@ -61,11 +63,12 @@ export async function sendReminders(opts: {
   const mailbox = await openMailbox(orgId, sender.uid);
   if (!mailbox) throw new Error(`${sender.name || "The sender"} has not connected a Zoho mailbox under My profile.`);
 
+  const online = await activeInvoiceProvider(orgId).catch(() => null);
   try {
     for (const r of due) {
       const inv = book.invoices.find((i) => i.id === r.id)!;
       const co = cleanCompany(inv.co && typeof inv.co === "object" ? inv.co : book.company);
-      const msg = reminderMessage(r, inv, book.company, sender.name);
+      const msg = reminderMessage(r, inv, book.company, sender.name, online ? invoicePayUrl(orgId, r.id) : undefined);
       let messageId = "";
       try {
         const info = await mailbox.transport.sendMail({

@@ -94,6 +94,8 @@ export function portalView(o: {
   company: unknown;
   work: WorkSummary;
   today: string;
+  /** The invoice's own Pay online link, while the workspace takes payments online (lib/payments/invoice-pay). */
+  payUrl?: (invoiceId: string) => string;
 }): PortalView {
   const { lead, today } = o;
   const id = String(lead.id);
@@ -115,7 +117,7 @@ export function portalView(o: {
         state: paid ? "Paid" : inv.due && inv.due < today ? "Overdue" : "Due",
         paidAt: paid ? dayOf(v.paidAt) : "",
         monthly: v.repeat === "monthly",
-        payLink: paid ? "" : payLinkFor(vco, inv.number, t.due),
+        payLink: paid ? "" : o.payUrl ? o.payUrl(String(v.id)) : payLinkFor(vco, inv.number, t.due),
       } as PortalInvoice;
     })
     .sort((a, b) => b.issued.localeCompare(a.issued) || b.number.localeCompare(a.number));

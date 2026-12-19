@@ -3578,10 +3578,10 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
  if(t.id==='invSend'){const to=String(invEd.client?.email||'').trim();if(!/@/.test(to)){msg('Add the client\'s email address first.');return}
   if(!profile.mail?.ready){msg('Connect your Zoho mailbox under My profile to email invoices. Download PDF works without it.');return}
   t.disabled=true;msg('Making the PDF and sending…');
-  try{const co=invCo(),snap={...invEd,co};invEd=snap;const j=await invPdfData();const tt=invTot(snap),first=String(snap.client.contact||'').split(' ')[0];
+  try{if(!invEd.id)await invSaveNow();const co=invCo(),snap={...invEd,co};invEd=snap;const j=await invPdfData();const pay=j.payUrl||payLinkOf(co,snap);const tt=invTot(snap),first=String(snap.client.contact||'').split(' ')[0];
    const bank=[co.bank&&'Bank: '+co.bank,'Account holder: '+(co.holder||co.name),co.account&&'Account number: '+co.account,co.branch&&'Branch code: '+co.branch,'Reference: '+snap.number].filter(Boolean).join('\n');
    const title=co.vat?'Tax invoice':'Invoice';
-   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}${payLinkOf(co,snap)?'\n\nOr pay online: '+payLinkOf(co,snap):''}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
+   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}${pay?'\n\nOr pay online: '+pay:''}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
    await invSaveNow({status:'Sent',sentAt:new Date().toISOString(),sentTo:to,co});drawInv();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='invPaid'){const on=$('#invPaidOn').value||today();t.disabled=true;
   try{const v=invEd,tt=invTot(v),only=v.lines.every(x=>x.monthly);
@@ -3998,37 +3998,85 @@ function renderReceipts(){const el=$('#rcBody');if(!el)return;if(!leadsReady){el
 
 /* ---- the salaries page ---- */
 let slMonth='';
-function renderSalaries(){const el=$('#slStaff');if(!el)return;if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
+function renderSalaries(){const el=$('#slStaff');if(!el)return;if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}askPayStitch();
  const ym=slMonth||today().slice(0,7);slMonth=ym;const mi=$('#slMonth');if(mi&&mi.value!==ym)mi.value=ym;
  const S=[...staff.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name))),on=S.filter(s=>staffOn(s,ym));
  const P=[...slips.values()].filter(p=>p.period===ym).sort((a,b)=>String(a.employee?.name).localeCompare(String(b.employee?.name)));
  const basis=on.map(s=>P.find(p=>p.staff===s.id)||s),T=basis.map(payTot);
  const cost=T.reduce((s,t)=>s+t.cost,0),net=T.reduce((s,t)=>s+t.net,0),sars=basis.reduce((s,p,i)=>s+(+p.paye||0)+T[i].uifEmployee+T[i].uifEmployer,0);
  $('#slFigs').innerHTML=`<div class="fig"><b>${R(cost)}</b><span>payroll cost for ${esc(monthLabel(ym))}, ${on.length} ${on.length===1?'person':'people'}</span></div><div class="fig"><b>${R(net)}</b><span>net pay to the team</span></div><div class="fig"><b>${R(sars)}</b><span>PAYE and UIF to SARS, due by the 7th of the next month</span></div><div class="fig"><b>${P.filter(p=>p.status==='Paid').length}/${on.length}</b><span>paid this month</span></div>`;
- el.innerHTML=S.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Name</th><th>Position</th><th>Pay day</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Cost to company</th><th>Status</th></tr></thead><tbody>${S.map(s=>{const t=payTot(s),left=s.end&&s.end<today();return `<tr data-stf="${esc(s.id)}" tabindex="0"><td><div class="lid">${av(s.name)}<div><b>${esc(s.name)}</b><span class="note">${esc(s.email||'')}</span></div></div></td><td>${esc(s.role||'')}</td><td>${esc(String(+s.payDay||25))}</td><td class="num">${esc(rc(t.earnings))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${left?'':'ok'}">${left?'Left '+esc(fmtD(s.end)):'On payroll'}</span></td></tr>`}).join('')}</tbody></table></div>`
+ el.innerHTML=S.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Name</th><th>Position</th><th>Pay day</th><th class="num">Gross</th><th class="num">Net</th><th class="num">Cost to company</th><th>Status</th><th>Pay ${esc(monthLabel(ym))}</th></tr></thead><tbody>${S.map(s=>{const t=payTot(s),left=s.end&&s.end<today(),slip=P.find(p=>p.staff===s.id);return `<tr data-stf="${esc(s.id)}" tabindex="0"><td><div class="lid">${av(s.name)}<div><b>${esc(s.name)}</b><span class="note">${esc(s.email||'')}</span></div></div></td><td>${esc(s.role||'')}</td><td>${esc(String(+s.payDay||25))}</td><td class="num">${esc(rc(t.earnings))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${left?'':'ok'}">${left?'Left '+esc(fmtD(s.end)):'On payroll'}</span></td><td data-l="Pay ${esc(monthLabel(ym))}">${payCell(s,slip,ym)}</td></tr>`}).join('')}</tbody></table></div>`
   :`<div class="empty"><h2>Nobody on the payroll yet</h2><p>Add each employee with Add an employee: their salary, pay day, PAYE and any allowances or deductions.</p></div>`;
  const missing=on.filter(s=>!P.some(p=>p.staff===s.id));
  $('#slRun').hidden=!missing.length;$('#slRun').textContent=P.length?`Make the ${missing.length} missing payslip${missing.length===1?'':'s'}`:`Make the payslips for ${monthLabel(ym)}`;
- $('#slRuns').innerHTML=P.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Payslip</th><th>Employee</th><th>Paid on</th><th class="num">Net pay</th><th class="num">Cost</th><th>Status</th></tr></thead><tbody>${P.map(p=>{const t=payTot(p);return `<tr data-slip="${esc(p.id)}" tabindex="0"><td><b>${esc(p.number)}</b></td><td>${esc(p.employee?.name||'')}</td><td>${esc(fmtD(p.payDate))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${p.status==='Paid'?'ok':p.status==='Sent'?'blue':'warn'}">${esc(p.status||'Draft')}</span></td></tr>`}).join('')}</tbody></table></div>`
+ $('#slRuns').innerHTML=P.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Payslip</th><th>Employee</th><th>Paid on</th><th class="num">Net pay</th><th class="num">Cost</th><th>Status</th></tr></thead><tbody>${P.map(p=>{const t=payTot(p);return `<tr data-slip="${esc(p.id)}" tabindex="0"><td><b>${esc(p.number)}</b></td><td>${esc(p.employee?.name||'')}</td><td>${esc(fmtD(p.payDate))}</td><td class="num">${esc(rc(t.net))}</td><td class="num">${esc(rc(t.cost))}</td><td><span class="pill ${p.status==='Paid'?'ok':p.status==='Sent'?'blue':'warn'}">${esc(p.status||'Draft')}</span>${p.status!=='Paid'&&p.payout&&PO_PILL[p.payout.state]?` <span class="pill ${PO_PILL[p.payout.state]}">${p.payout.state==='pending'?'Stitch: on its way':p.payout.state==='unknown'?'Stitch: no answer':'Stitch: failed'}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>`
   :`<p class="note" style="margin:0">${on.length?'No payslips for '+esc(monthLabel(ym))+' yet.':'Nobody is on the payroll in '+esc(monthLabel(ym))+'.'}</p>`;
- $('#nSal').textContent='';
+ $('#nSal').textContent='';payAutoCheck(P);
 }
 $('#slMonth').addEventListener('change',e=>{slMonth=e.target.value||today().slice(0,7);$('#slMsg').textContent='';renderSalaries()});
+/* One person's payslip for a month, from their details as they stand. */
+function slipDoc(s,ym,taken){const number=nextNo(taken,'PS-'),id=newId('ps');const doc={number,period:ym,payDate:payDayIn(s,ym),staff:s.id,title:`${s.name}, ${monthLabel(ym)}`,employee:{name:s.name||'',role:s.role||'',empNo:s.empNo||'',taxNo:s.taxNo||'',email:s.email||'',bank:s.bank||'',account:s.account||''},gross:+s.gross||0,additions:s.additions||[],paye:+s.paye||0,uif:s.uif!==false,deductions:s.deductions||[],notes:'',status:'Draft'};taken.set(id,doc);return {id,doc}}
+/* Ticks a month's salary on the money calendar, so the forecast stops counting it as still to go. */
+function salaryTick(s,ym){const en=s?.money&&money.get(s.money);if(!en)return null;const [y,m]=ym.split('-').map(Number),occ=occurrences(en,ym+'-01',iso(new Date(y,m,0)))[0];if(!occ||(en.paid||[]).includes(occ))return null;const list=new Set(en.paid||[]);list.add(occ);return {col:'money',id:en.id,set:{paid:[...list].sort().slice(-400)}}}
+/* Pay now, on each person's row. With Stitch connected (Settings, Integrations, in OrbitOS) it sends the
+   payslip's net pay to their bank through /api/desk/payroll, and the payslip is marked paid when Stitch says
+   it landed. Without it, it records a payment made from the bank: makes the month's payslip if there is none,
+   marks it paid and ticks the calendar. */
+let payStitch=null,payAsked=false;const payChecked=new Map();
+function askPayStitch(){if(payAsked)return;payAsked=true;api('/api/desk/payroll').then(j=>{payStitch=!!j.stitch;if(location.hash==='#salaries')renderSalaries()}).catch(()=>{payStitch=false})}
+const PO_PILL={pending:'blue',unknown:'warn',failed:'bad'};
+function payCell(s,slip,ym){const po=slip?.payout;
+ if(slip?.status==='Paid')return `<span class="pill ok"${po?.state==='paid'?' title="Paid through Stitch into '+esc(po.to||'')+'"':''}>Paid${slip.paidAt?' '+esc(fmtD(slip.paidAt)):''}${po?.state==='paid'?' via Stitch':''}</span>`;
+ if(!staffOn(s,ym))return '<span class="note">Not on the payroll this month</span>';
+ const net=payTot(slip||s).net,bank=[s.bank,s.account].filter(Boolean).join(' ');
+ const pill=po&&PO_PILL[po.state]?`<span class="pill ${PO_PILL[po.state]}" title="${esc([po.status,po.reason,po.to].filter(Boolean).join(' · '))}">${po.state==='pending'?'On its way':po.state==='unknown'?'No answer from Stitch':'Payout failed'}</span> `:'';
+ if(po?.state==='pending')return pill+`<button class="btn sm" type="button" data-paycheck="${esc(slip.id)}">Check</button>`;
+ const viaStitch=payStitch===true,label=po&&po.state!=='pending'?'Try again':'Pay now';
+ const tip=viaStitch?`Send ${rc(net)} through Stitch to ${bank||'their bank account'}`:bank?`Pay ${rc(net)} into ${bank}, then record it here`:`Record ${rc(net)} as paid`;
+ return pill+`<button class="btn sm pri" type="button" data-paynow="${esc(s.id)}" data-net="${esc(rc(net))}" data-label="${label}" title="${esc(tip)}">${label}</button>`}
+async function payNow(b){const s=staff.get(b.dataset.paynow),ym=slMonth||today().slice(0,7);if(!s)return;const viaStitch=payStitch===true;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent=viaStitch?`Confirm: send ${b.dataset.net}`:`Confirm: pay ${b.dataset.net}`;setTimeout(()=>{if(b.isConnected&&b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.label||'Pay now'}},6000);return}
+ b.disabled=true;b.textContent=viaStitch?'Sending…':'Paying…';const msg=t=>{$('#slMsg').textContent=t};
+ try{let slip=[...slips.values()].find(p=>p.period===ym&&p.staff===s.id);
+  if(viaStitch){
+   if(!slip){const {id,doc}=slipDoc(s,ym,new Map(slips));await send([{col:'payslips',id,set:{...doc,by:me}}]);slip={...doc,id}}
+   const r=await api('/api/desk/payroll',{action:'pay',slip:slip.id});takeWho(r);applyState(r.state);
+   if(r.error){msg(`${s.name}: ${r.error}`);return}
+   await payLanded(s,ym,r.payout,slip.number);return}
+  const ops=[],paid={status:'Paid',paidAt:today()};
+  if(slip)ops.push({col:'payslips',id:slip.id,set:{...paid}});else{const {id,doc}=slipDoc(s,ym,new Map(slips));ops.push({col:'payslips',id,set:{...doc,...paid,by:me}});slip=doc}
+  const tick=salaryTick(s,ym);if(tick)ops.push(tick);await send(ops);
+  msg(`${s.name} paid ${b.dataset.net} for ${monthLabel(ym)}: payslip ${slip.number} is marked paid${tick?' and the salary is ticked on the money calendar':''}. Open the payslip to download or email it.`)}
+ catch(x){msg((viaStitch?'Could not send it: ':'Could not mark it paid: ')+x.message);if(b.isConnected){b.disabled=false;delete b.dataset.sure;b.textContent=b.dataset.label||'Pay now'}}}
+/* What Stitch said about a payout, and the calendar tick once the money is in their account. */
+async function payLanded(s,ym,po,number){const msg=t=>{$('#slMsg').textContent=t};if(!po)return;
+ if(po.state==='paid'){const tick=salaryTick(s,ym);if(tick)await send([tick]);msg(`${s.name} has been paid ${rc(po.amount)} for ${monthLabel(ym)} through Stitch, into ${po.to}. Payslip ${number} is marked paid${tick?' and the salary is ticked on the money calendar':''}.`);return}
+ if(po.state==='pending'){msg(`Sent to Stitch: ${rc(po.amount)} is on its way to ${s.name} (${po.to}). Payslip ${number} is marked paid when it lands; this page checks when you open it, or press Check.`);return}
+ msg(`${s.name}: the payout did not go${po.reason?': '+po.reason:''}.`)}
+async function payCheck(id,quiet){const slip=slips.get(id);if(!slip?.payout?.id)return;payChecked.set(id,Date.now());
+ try{const r=await api('/api/desk/payroll',{action:'check',slip:id});takeWho(r);applyState(r.state);
+  const s=staff.get(slip.staff);if(s&&(!quiet||r.payout?.state!=='pending'))await payLanded(s,slip.period,r.payout,slip.number)}
+ catch(x){if(!quiet)$('#slMsg').textContent='Could not check the payout: '+x.message;if(location.hash==='#salaries')renderSalaries()}}
+/* Payouts still on their way are checked when Salaries opens, at most once a minute each. */
+function payAutoCheck(P){if(payStitch!==true)return;for(const p of P)if(p.payout?.state==='pending'&&p.payout.id&&Date.now()-(payChecked.get(p.id)||0)>60e3)payCheck(p.id,true)}
+
 /* Each month's payslips, from each person's details as they stand: change a slip before it is paid. */
 $('#slRun').addEventListener('click',async e=>{const ym=slMonth||today().slice(0,7),b=e.currentTarget;
  const have=new Set([...slips.values()].filter(p=>p.period===ym).map(p=>p.staff)),todo=[...staff.values()].filter(s=>staffOn(s,ym)&&!have.has(s.id));if(!todo.length)return;
  const ops=[],taken=new Map(slips);
- for(const s of todo){const number=nextNo(taken,'PS-'),id=newId('ps');const doc={number,period:ym,payDate:payDayIn(s,ym),staff:s.id,title:`${s.name}, ${monthLabel(ym)}`,employee:{name:s.name||'',role:s.role||'',empNo:s.empNo||'',taxNo:s.taxNo||'',email:s.email||'',bank:s.bank||'',account:s.account||''},gross:+s.gross||0,additions:s.additions||[],paye:+s.paye||0,uif:s.uif!==false,deductions:s.deductions||[],notes:'',status:'Draft'};taken.set(id,doc);ops.push({col:'payslips',id,set:doc})}
+ for(const s of todo){const {id,doc}=slipDoc(s,ym,taken);ops.push({col:'payslips',id,set:doc})}
  b.disabled=true;try{await send(ops);$('#slMsg').textContent=`Made ${ops.length} payslip${ops.length===1?'':'s'} for ${monthLabel(ym)}. Open each to check it, then download or email it.`}catch(x){$('#slMsg').textContent='Could not make them: '+x.message}b.disabled=false});
 
 /* ---- an employee ---- */
 let stfEd=null;
-const STF_FIELDS=[['name','Full name'],['role','Position'],['email','Email (for payslips)','email'],['phone','Phone'],['empNo','Employee number'],['taxNo','Income tax number'],['bank','Bank'],['account','Account number'],['gross','Monthly salary before deductions (R)','number'],['paye','PAYE each month (R)','number'],['payDay','Pay day of the month','number'],['start','Started on','date'],['end','Left on (leave empty while employed)','date']];
+/* The banks Stitch pays into (lib/payouts/stitch STITCH_BANKS): typed the same way, a salary can be paid through it. */
+const BANK_NAMES=['Absa','African Bank','Capitec','Capitec Business','Discovery Bank','FNB','Investec','Nedbank','Standard Bank','TymeBank','Bank Zero','Bidvest Bank','Sasfin Bank','Grindrod Bank','Access Bank','Postbank','HSBC South Africa'];
+const STF_FIELDS=[['name','Full name'],['role','Position'],['email','Email (for payslips)','email'],['phone','Phone'],['empNo','Employee number'],['taxNo','Income tax number'],['bank','Bank','bank'],['account','Account number'],['accountType','Account type','acct'],['gross','Monthly salary before deductions (R)','number'],['paye','PAYE each month (R)','number'],['payDay','Pay day of the month','number'],['start','Started on','date'],['end','Left on (leave empty while employed)','date']];
 function lineRows(key,list,ro){return `<div class="scroll"><table class="invlines"><tbody>${(list||[]).map((x,i)=>`<tr><td><input data-pl="${key}:${i}:name" value="${esc(x.name||'')}" placeholder="What it is" aria-label="What it is" ${ro?'disabled':''}></td><td><input data-pl="${key}:${i}:amount" type="number" step="0.01" min="0" value="${esc(x.amount??'')}" aria-label="Amount in rand" ${ro?'disabled':''}></td><td>${ro?'':`<button class="btn sm" type="button" data-plx="${key}:${i}">Remove</button>`}</td></tr>`).join('')||`<tr><td colspan="3"><p class="note" style="margin:4px 0">None.</p></td></tr>`}</tbody></table></div>${ro?'':`<div><button class="btn sm" type="button" data-pla="${key}">Add a line</button></div>`}`}
 function editLine(o,t){const [key,i,f]=(t.dataset.pl||'').split(':');if(!key||!o[key]?.[+i])return false;o[key][+i][f]=f==='amount'?+t.value:t.value;return true}
 function openStaff(s){stfEd=JSON.parse(JSON.stringify(s||{payDay:25,uif:true,additions:[],deductions:[],start:today()}));drawStaff();$('#stfMsg').textContent='';if(!$('#stfDlg').open)$('#stfDlg').showModal()}
 function drawStaff(){const s=stfEd,t=payTot(s);$('#stfTitle').textContent=s.id?s.name:'Add an employee';
- $('#stfBody').innerHTML=`<div class="grid2">${STF_FIELDS.map(([k,lab,type])=>`<label class="f">${esc(lab)}<input data-sf="${k}" type="${type||'text'}" value="${esc(s[k]??'')}" ${k==='payDay'?'min="1" max="31"':''} ${type==='number'&&k!=='payDay'?'step="0.01" min="0"':''}></label>`).join('')}</div>
+ $('#stfBody').innerHTML=`<datalist id="bankList">${BANK_NAMES.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="grid2">${STF_FIELDS.map(([k,lab,type])=>type==='acct'?`<label class="f">${esc(lab)}<select data-sf="accountType"><option value="current">Cheque or current</option><option value="savings" ${s.accountType==='savings'?'selected':''}>Savings</option></select></label>`:`<label class="f">${esc(lab)}<input data-sf="${k}" type="${type==='bank'?'text':type||'text'}" ${type==='bank'?'list="bankList" autocomplete="off"':''} value="${esc(s[k]??'')}" ${k==='payDay'?'min="1" max="31"':''} ${type==='number'&&k!=='payDay'?'step="0.01" min="0"':''}></label>`).join('')}</div>
   <label class="chk"><input type="checkbox" data-sf="uif" ${s.uif!==false?'checked':''}> Deduct UIF: 1% from them and 1% from the business, on pay up to R17,712 a month</label>
   <section class="rcard"><h3>Added every month</h3><p class="note" style="margin:0">Allowances, commission and the like.</p>${lineRows('additions',s.additions)}</section>
   <section class="rcard"><h3>Taken off every month</h3><p class="note" style="margin:0">Medical aid, pension, loans. PAYE and UIF are above.</p>${lineRows('deductions',s.deductions)}</section>
@@ -4058,12 +4106,12 @@ $('#slAdd').addEventListener('click',()=>openStaff(null));
 /* ---- the payslip and receipt editor ---- */
 let papEd=null,papKind='',papTimer=0,papSeq=0;
 function openPaper(kind,doc){papKind=kind;papEd=JSON.parse(JSON.stringify(doc));drawPaper();$('#papMsg').textContent='';const d=$('#papDlg');if(!d.open)d.showModal();papPreview(0)}
-function drawPaper(){const v=papEd,isP=papKind==='payslip',ro=v.status==='Paid'&&isP;
+function drawPaper(){const v=papEd,isP=papKind==='payslip',ro=isP&&(v.status==='Paid'||(v.payout&&v.payout.state!=='failed'));
  const F=(lab,k,val,o={})=>`<label class="f">${esc(lab)}${o.ta?`<textarea data-pv="${k}" ${ro?'disabled':''}>${esc(val??'')}</textarea>`:`<input data-pv="${k}" type="${o.type||'text'}" value="${esc(val??'')}" ${o.type==='number'?'step="0.01" min="0"':''} ${ro?'disabled':''}>`}</label>`;
  $('#papTitle').textContent=isP?`Payslip ${v.number}`:(v.id?`Receipt ${v.number}`:'New receipt');
  $('#papSub').innerHTML=isP?`${esc(v.employee?.name||'')} · ${esc(monthLabel(v.period))} <span class="pill ${v.status==='Paid'?'ok':v.status==='Sent'?'blue':'warn'}">${esc(v.status||'Draft')}</span>`:`<span class="pill ${v.status==='Sent'?'ok':'warn'}">${v.status==='Sent'?'Sent':'Not sent'}</span>${v.invoiceNumber?' for invoice '+esc(v.invoiceNumber):''}`;
  let form;
- if(isP){const t=payTot(v);form=`${ro?'<p class="note">This payslip is marked paid, so it can no longer be changed.</p>':''}
+ if(isP){const t=payTot(v);form=`${ro?`<p class="note">${v.status==='Paid'?'This payslip is marked paid, so it can no longer be changed.':'This salary has been sent to Stitch, so the payslip can no longer be changed.'}</p>`:''}
   <section class="rcard"><h3>${esc(v.employee?.name||'')}</h3><div class="grid2">${F('Payslip number','number',v.number)}${F('Paid on','payDate',v.payDate,{type:'date'})}${F('Basic salary (R)','gross',v.gross,{type:'number'})}${F('PAYE (R)','paye',v.paye,{type:'number'})}</div>
    <label class="chk"><input type="checkbox" data-pv="uif" ${v.uif!==false?'checked':''} ${ro?'disabled':''}> Deduct UIF (1%, on pay up to R17,712)</label></section>
   <section class="rcard"><h3>Added this month</h3><p class="note" style="margin:0">Overtime, commission, bonus, allowances.</p>${lineRows('additions',v.additions,ro)}</section>
@@ -4093,7 +4141,7 @@ $('#papDlg').addEventListener('change',e=>{const t=e.target;if(!papEd)return;con
 async function papSaveNow(extra={}){const v=papEd,isP=papKind==='payslip',col=isP?'payslips':'receipts',map=isP?slips:receipts;
  if(!isP&&!v.client?.name)throw new Error('Add who paid first');if(!isP&&!(+v.amount>0))throw new Error('Add the amount received');
  const dup=[...map.values()].find(x=>x.number===v.number&&x.id!==v.id);if(dup)throw new Error(`Number ${v.number} is already used`);
- const id=v.id||newId(isP?'ps':'rc'),{id:_i,toMoney,...data}=v,ops=[];
+ const id=v.id||newId(isP?'ps':'rc'),{id:_i,toMoney,payout:_po,...data}=v,ops=[];
  if(!isP){data.title=`Receipt ${v.number}, ${v.client?.name||''}`;data.amount=r2(v.amount);
   // Money received with no invoice behind it is not on the calendar yet; an invoice marked paid already put it there.
   if(!v.id&&!v.invoice&&toMoney!==false){const mid=newId('m');data.money=mid;ops.push({col:'money',id:mid,set:{type:'in',title:`${v.client.name}, ${v.number}`,category:'Other income',amount:r2(v.amount),date:v.date||today(),repeat:'none',end:null,how:v.method==='Cash'?'Cash':v.method==='Card'?'Card':'EFT',who:null,planned:false,notes:'Receipt '+v.number,paid:[v.date||today()]}})}}
@@ -4115,13 +4163,15 @@ $('#papDlg').addEventListener('click',async e=>{const t=e.target,isP=papKind==='
    await api('/api/desk/mail',{to,subject,text,lead:!isP&&papEd.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
    await papSaveNow(isP&&papEd.status==='Paid'?{sentAt:new Date().toISOString(),sentTo:to}:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to});drawPaper();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
  /* Paid: ticks this month's salary on the money calendar, so the forecast stops counting it as still to go. */
- if(t.id==='papPaid'){t.disabled=true;try{const s=staff.get(papEd.staff),en=s?.money&&money.get(s.money),ops=[];
-   if(en){const [y,m]=papEd.period.split('-').map(Number),occ=occurrences(en,papEd.period+'-01',iso(new Date(y,m,0)))[0];if(occ){const list=new Set(en.paid||[]);list.add(occ);ops.push({col:'money',id:en.id,set:{paid:[...list].sort().slice(-400)}})}}
-   if(ops.length)await send(ops);await papSaveNow({status:'Paid',paidAt:papEd.payDate||today()});drawPaper();msg(en?'Marked as paid, and ticked on the money calendar.':'Marked as paid.')}catch(x){msg(x.message);t.disabled=false}return}
+ if(t.id==='papPaid'){t.disabled=true;try{const tick=salaryTick(staff.get(papEd.staff),papEd.period);
+   if(tick)await send([tick]);await papSaveNow({status:'Paid',paidAt:papEd.payDate||today()});drawPaper();msg(tick?'Marked as paid, and ticked on the money calendar.':'Marked as paid.')}catch(x){msg(x.message);t.disabled=false}return}
+ if(t.id==='papDel'&&isP&&papEd.payout&&papEd.payout.state!=='failed'){msg('This salary has gone to Stitch, so its payslip is kept as the record.');return}
  if(t.id==='papDel'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to delete';return}
   try{const ops=[{col:isP?'payslips':'receipts',id:papEd.id,del:true}];if(!isP&&papEd.money&&money.has(papEd.money))ops.push({col:'money',id:papEd.money,del:true});await send(ops);$('#papDlg').close()}catch(x){msg(x.message)}}});
 $('#papDlg').addEventListener('close',()=>{papEd=null;papSeq++});
 document.addEventListener('click',e=>{
+ const pn=e.target.closest('[data-paynow]');if(pn){if(!pn.disabled)payNow(pn);return}
+ const pc=e.target.closest('[data-paycheck]');if(pc){if(!pc.disabled){pc.disabled=true;pc.textContent='Checking…';payCheck(pc.dataset.paycheck,false)}return}
  const r=e.target.closest('tr[data-rct]');if(r){const v=receipts.get(r.dataset.rct);if(v)openPaper('receipt',v);return}
  const p=e.target.closest('tr[data-slip]');if(p){const v=slips.get(p.dataset.slip);if(v)openPaper('payslip',v);return}
  const s=e.target.closest('tr[data-stf]');if(s){const v=staff.get(s.dataset.stf);if(v)openStaff(v);return}
