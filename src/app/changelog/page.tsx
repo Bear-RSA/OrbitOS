@@ -24,6 +24,18 @@ export default function ChangelogPage() {
       version: "v6.0",
       entries: [
         {
+          title: "New Plans and Prices",
+          desc: "Standard is now Starter at R539 a month, with 10 projects, online invoice payments and payroll for 5. Pro is now Growth at R1,439, with 50 projects, payroll for 15 and Stitch salary payouts. There's a new Business plan at R3,599 for up to 45 people, Enterprise for larger companies, and a Partner plan for agencies. Paying yearly gets two months free. If you're already subscribed, your price stays the same for now."
+        },
+        {
+          title: "Getting Paid Online",
+          desc: "Choose PayFast or Yoco in Settings, Integrations, and every invoice, reminder and client portal carries a Pay online link. When the client pays, the invoice is marked paid and the money is recorded in Accounting by itself."
+        },
+        {
+          title: "Pay Salaries From Payroll",
+          desc: "Each employee on Payroll has a Pay button. Connect Stitch in Settings and it sends the salary to the employee's bank account and tracks it until it lands."
+        },
+        {
           title: "Ticket Subjects",
           desc: "Pick a subject from a list and your ticket goes to the right department by itself: Finance, Research & Innovation or Engineering. It starts with that department's lead, and the details box is yours to explain the rest."
         },

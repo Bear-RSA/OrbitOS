@@ -427,7 +427,7 @@ function Admin() {
 }
 
 function Plans({ a }: { a: string }) {
-  const tiers: [string, string][] = [["Free", "R0"], ["Standard", "R299"], ["Pro", "R699"]];
+  const tiers: [string, string][] = [["Free", "R0"], ["Starter", "R539"], ["Growth", "R1,439"]];
   return (
     <g>
       {tiers.map(([name, price], i) => {

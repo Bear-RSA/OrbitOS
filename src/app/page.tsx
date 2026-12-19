@@ -59,7 +59,7 @@ export default function LandingPage() {
           <p className="text-[13px] text-ink-dim font-light mb-20">
             Free for teams of three. Paid plans from{' '}
             <Link href="/pricing" className="text-ink-muted hover:text-ink underline underline-offset-4 decoration-white/20 transition-colors">
-              R299/month
+              R539/month
             </Link>
             , billed in rand.
           </p>

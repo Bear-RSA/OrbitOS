@@ -277,7 +277,7 @@ export default function TranscriptsPage() {
           </form>
         ) : (
           <p className="mb-6 max-w-xl text-[12px] text-ink-dim">
-            Searching transcripts comes with Standard and Pro. You can still open and download each one below.
+            Searching transcripts comes with Starter, Growth and Business. You can still open and download each one below.
           </p>
         ))}
 

@@ -17,10 +17,12 @@ import {
   Shield,
   Rocket,
   Eye,
+  Building2,
 } from "lucide-react";
 import { cn } from "@/lib/utils/classnames";
 import {
   TIER_DEFINITIONS,
+  formatRand,
   type SubscriptionTier,
   type OrgSubscription,
 } from "@/types/subscription";
@@ -39,6 +41,7 @@ const TIER_ICONS: Record<SubscriptionTier, React.ElementType> = {
   exploration: Eye,
   foundational: Shield,
   studio_core: Rocket,
+  business: Building2,
   total_visibility: Crown,
 };
 
@@ -46,6 +49,7 @@ const TIER_ACCENTS: Record<SubscriptionTier, string> = {
   exploration: themeColor.inkDim,
   foundational: themeColor.violet,
   studio_core: themeColor.teal,
+  business: themeColor.blue,
   total_visibility: themeColor.gold,
 };
 
@@ -209,7 +213,7 @@ export function BillingPanel() {
                 <div>
                   <h4 className="text-xl font-light text-ink tracking-tight">{tierDef.name}</h4>
                   <p className="text-[12px] text-ink-dim font-mono mt-1">
-                    {tierDef.contactSales ? "CUSTOM" : tierDef.priceZAR === 0 ? "FREE" : `R${tierDef.priceZAR}/mo`}
+                    {tierDef.contactSales ? "ENTERPRISE" : tierDef.priceZAR === 0 ? "FREE" : `${formatRand(tierDef.priceZAR)}/mo`}
                     <span className="text-ink-dim ml-3">•</span>
                     <span
                       className="ml-3 uppercase tracking-widest text-[11px]"
@@ -330,7 +334,7 @@ export function BillingPanel() {
                   <div className="flex items-center justify-between pt-6 border-t border-line/[0.04]">
                     <div>
                       <span className="text-xl font-light text-ink tracking-tight">
-                        {def.contactSales ? "Custom" : def.priceZAR === 0 ? "Free" : `R${def.priceZAR}`}
+                        {def.contactSales ? (def.fromPriceZAR ? `From ${formatRand(def.fromPriceZAR)}` : "Agreed") : def.priceZAR === 0 ? "Free" : formatRand(def.priceZAR)}
                       </span>
                       {!def.contactSales && def.priceZAR > 0 && (
                         <span className="text-[11px] font-mono text-ink-dim ml-1.5">/mo</span>
@@ -378,7 +382,7 @@ export function BillingPanel() {
                         </button>
                       )
                     ) : (
-                      /* Paid tiers (Standard, Pro) — Payfast POST form */
+                      /* Paid tiers (Starter, Growth, Business) — Payfast POST form */
                       <form method="POST" action={payfastBaseUrl}>
                         {Object.entries(buildPayfastFields(def.id)).map(([key, value]) => (
                           <input key={key} type="hidden" name={key} value={value} />

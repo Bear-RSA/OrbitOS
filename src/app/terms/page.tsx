@@ -62,12 +62,13 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl mb-6">5. Subscription Plans and Billing</h2>
-              <p className="mb-4">We offer tiered monthly subscriptions enforced by server-side quota limits:</p>
+              <p className="mb-4">We offer tiered monthly subscriptions enforced by server-side quota limits. Prices exclude VAT, and yearly billing is ten months&apos; price for twelve:</p>
               <ul className="list-disc list-inside space-y-2 mb-4">
                 <li>Free: R0/month</li>
-                <li>Standard: R299/month</li>
-                <li>Pro: R699/month</li>
-                <li>Custom: priced per written agreement</li>
+                <li>Starter: R539/month</li>
+                <li>Growth: R1,439/month</li>
+                <li>Business: R3,599/month</li>
+                <li>Enterprise: priced per written agreement</li>
               </ul>
               <p>Payments are processed securely via Payfast.</p>
             </section>

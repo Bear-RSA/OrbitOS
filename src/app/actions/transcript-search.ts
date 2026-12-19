@@ -145,7 +145,7 @@ export async function searchTranscriptsAction(
     if (!caller.ok) return { success: false, error: caller.error };
 
     if (!(await searchIncluded(caller.orgId))) {
-      return { success: false, error: "Transcript search comes with Standard and Pro." };
+      return { success: false, error: "Transcript search comes with Starter, Growth and Business." };
     }
 
     const admission = guard.admit(caller.uid);

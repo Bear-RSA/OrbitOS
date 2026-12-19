@@ -12,6 +12,7 @@ export type SubscriptionTier =
   | "exploration"
   | "foundational"
   | "studio_core"
+  | "business"
   | "total_visibility";
 
 /**
@@ -253,11 +254,28 @@ export interface TierDefinition {
    * Monthly price in ZAR (0 = free, or priced per agreement when
    * `contactSales` is set).
    *
-   * The Payfast webhook refuses any payment below this, so raising it
-   * would also stop renewals from customers still on the old price.
-   * Grandfathering a price rise means accepting the old amount there too.
+   * The Payfast webhook refuses any payment below this for a new
+   * subscription. A renewal from a workspace already on the plan may pay
+   * one of `legacyPricesZAR` instead: that is how a price rise is
+   * grandfathered (see `paymentCoversTier`).
    */
   priceZAR: number;
+  /**
+   * The yearly price in ZAR: ten months for twelve. 0 when there is no
+   * yearly price (Free, and plans priced by agreement).
+   */
+  annualPriceZAR: number;
+  /**
+   * For a plan priced by agreement, the lowest monthly price to show
+   * ("from R…"). 0 when not shown.
+   */
+  fromPriceZAR: number;
+  /**
+   * Earlier monthly prices still accepted when a workspace already on
+   * this plan renews. The December 2026 rise kept R299 and R699 for
+   * existing subscribers.
+   */
+  legacyPricesZAR?: number[];
   /**
    * Sold through a sales conversation rather than self-serve checkout.
    * Never activated by a Payfast payment: the tier is set on the
@@ -291,38 +309,81 @@ export const TIER_DEFINITIONS: Record<SubscriptionTier, TierDefinition> = {
   exploration: {
     id: "exploration",
     name: "Free",
-    description: "For solo operators trying OrbitOS.",
+    description: "For one or two people trying OrbitOS.",
     limits: { maxOwners: 1, maxMembers: 2, maxProjects: 3, maxLiveStreams: 1, maxTaskRemindersPerDay: 10, maxMonthlyReportRecipients: 0, maxGuestsPerEngagement: 0, maxCallParticipants: 2, maxCallGuests: 0, maxVaultStorageMb: 100, maxVaultDocuments: 25, maxTranscriptsPerMonth: 0, maxRecapsPerMonth: 0, maxRecordingMinutesPerMonth: 0, maxChatImagesPerMonth: 100, maxDepartments: 0, maxManagers: 0, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 0 },
     priceZAR: 0,
+    annualPriceZAR: 0,
+    fromPriceZAR: 0,
     contactSales: false,
   },
   foundational: {
     id: "foundational",
-    name: "Standard",
-    description: "For small teams building structure.",
-    limits: { maxOwners: 1, maxMembers: 5, maxProjects: 5, maxLiveStreams: 2, maxTaskRemindersPerDay: 30, maxMonthlyReportRecipients: 1, maxGuestsPerEngagement: 3, maxCallParticipants: 4, maxCallGuests: 0, maxVaultStorageMb: 1024, maxVaultDocuments: 200, maxTranscriptsPerMonth: 20, maxRecapsPerMonth: 20, maxRecordingMinutesPerMonth: 120, maxChatImagesPerMonth: 1000, maxDepartments: 0, maxManagers: -1, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 2 },
-    priceZAR: 299,
+    name: "Starter",
+    description: "For small teams invoicing, paying and getting paid.",
+    limits: { maxOwners: 1, maxMembers: 5, maxProjects: 10, maxLiveStreams: 2, maxTaskRemindersPerDay: 30, maxMonthlyReportRecipients: 1, maxGuestsPerEngagement: 3, maxCallParticipants: 4, maxCallGuests: 2, maxVaultStorageMb: 1024, maxVaultDocuments: 200, maxTranscriptsPerMonth: 20, maxRecapsPerMonth: 20, maxRecordingMinutesPerMonth: 120, maxChatImagesPerMonth: 1000, maxDepartments: 0, maxManagers: -1, maxExecutives: 0, maxInternalManagement: 1, maxApiTokens: 2 },
+    priceZAR: 539,
+    annualPriceZAR: 5390,
+    fromPriceZAR: 0,
+    legacyPricesZAR: [299],
     contactSales: false,
   },
   studio_core: {
     id: "studio_core",
-    name: "Pro",
-    description: "For studios running client delivery.",
-    limits: { maxOwners: 3, maxMembers: 15, maxProjects: 25, maxLiveStreams: 4, maxTaskRemindersPerDay: 75, maxMonthlyReportRecipients: 3, maxGuestsPerEngagement: 10, maxCallParticipants: 10, maxCallGuests: 5, maxVaultStorageMb: 5120, maxVaultDocuments: 1000, maxTranscriptsPerMonth: 100, maxRecapsPerMonth: 100, maxRecordingMinutesPerMonth: 600, maxChatImagesPerMonth: 3000, maxDepartments: 10, maxManagers: -1, maxExecutives: 3, maxInternalManagement: 2, maxApiTokens: 5 },
-    priceZAR: 699,
+    name: "Growth",
+    description: "For growing teams running sales, payroll and delivery.",
+    limits: { maxOwners: 3, maxMembers: 15, maxProjects: 50, maxLiveStreams: 4, maxTaskRemindersPerDay: 75, maxMonthlyReportRecipients: 3, maxGuestsPerEngagement: 10, maxCallParticipants: 10, maxCallGuests: 5, maxVaultStorageMb: 5120, maxVaultDocuments: 1000, maxTranscriptsPerMonth: 100, maxRecapsPerMonth: 100, maxRecordingMinutesPerMonth: 600, maxChatImagesPerMonth: 3000, maxDepartments: 10, maxManagers: -1, maxExecutives: 3, maxInternalManagement: 2, maxApiTokens: 5 },
+    priceZAR: 1439,
+    annualPriceZAR: 14390,
+    fromPriceZAR: 0,
+    legacyPricesZAR: [699],
+    contactSales: false,
+  },
+  business: {
+    id: "business",
+    name: "Business",
+    description: "For established companies of up to 45 people.",
+    limits: { maxOwners: 5, maxMembers: 40, maxProjects: -1, maxLiveStreams: 6, maxTaskRemindersPerDay: 150, maxMonthlyReportRecipients: 5, maxGuestsPerEngagement: 20, maxCallParticipants: 12, maxCallGuests: 10, maxVaultStorageMb: 20480, maxVaultDocuments: 2000, maxTranscriptsPerMonth: 300, maxRecapsPerMonth: 300, maxRecordingMinutesPerMonth: 1000, maxChatImagesPerMonth: 3000, maxDepartments: 50, maxManagers: -1, maxExecutives: 5, maxInternalManagement: 2, maxApiTokens: 10 },
+    priceZAR: 3599,
+    annualPriceZAR: 35990,
+    fromPriceZAR: 0,
     contactSales: false,
   },
   total_visibility: {
     id: "total_visibility",
-    name: "Custom",
-    description: "For studios of 16 or more, priced with our team.",
+    name: "Enterprise",
+    description: "For larger companies, with limits and price set by agreement.",
     // -1 here means "set by the agreement, up to the hard ceilings", not
     // unlimited: every ceiling in lib/*/ceiling still applies on top.
     limits: { maxOwners: 5, maxMembers: -1, maxProjects: -1, maxLiveStreams: -1, maxTaskRemindersPerDay: -1, maxMonthlyReportRecipients: -1, maxGuestsPerEngagement: -1, maxCallParticipants: -1, maxCallGuests: -1, maxVaultStorageMb: -1, maxVaultDocuments: -1, maxTranscriptsPerMonth: -1, maxRecapsPerMonth: -1, maxRecordingMinutesPerMonth: -1, maxChatImagesPerMonth: -1, maxDepartments: -1, maxManagers: -1, maxExecutives: -1, maxInternalManagement: 3, maxApiTokens: -1 },
     priceZAR: 0,
+    annualPriceZAR: 0,
+    fromPriceZAR: 7200,
     contactSales: true,
   },
 };
+
+/** "R1,439": a whole-rand price as the pricing page and billing show it. */
+export function formatRand(amount: number): string {
+  return "R" + Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/**
+ * Whether a Payfast payment pays for a self-serve plan. A new
+ * subscription must pay the current price. A renewal from a workspace
+ * already on the plan may pay an earlier price it signed up at, so a
+ * price rise never stops an existing subscriber's renewals.
+ */
+export function paymentCoversTier(
+  def: TierDefinition | null,
+  amountPaid: number,
+  currentTier: string | undefined,
+): boolean {
+  if (!def || def.contactSales || def.priceZAR <= 0) return false;
+  if (!Number.isFinite(amountPaid)) return false;
+  if (amountPaid >= def.priceZAR) return true;
+  if (currentTier !== def.id) return false;
+  return (def.legacyPricesZAR || []).some((p) => p > 0 && amountPaid >= p);
+}
 
 /**
  * Default subscription state for newly created organizations.

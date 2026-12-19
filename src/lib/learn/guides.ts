@@ -772,11 +772,11 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         title: "What each plan gives you",
-        intro: "Prices are per month, excluding VAT. The Custom plan is for 16 or more people, with limits set by agreement.",
+        intro: "Prices are per month, excluding VAT. Business is R3,599 for up to 45 people. Enterprise is for 46 or more, with limits set by agreement. Paying yearly gets two months free.",
         points: [
           { label: "Free, R0", body: "2 members, 3 projects, 2 people per call, 100 MB of Vault storage." },
-          { label: "Standard, R299", body: "5 members, 5 projects, 4 people per call, 3 meeting guests, 20 transcripts a month, 1 GB of Vault storage." },
-          { label: "Pro, R699", body: "15 members, 25 projects, 10 people per call, 5 call guests, 100 transcripts a month, 5 GB of Vault storage, departments and Executives." },
+          { label: "Starter, R539", body: "5 members, 10 projects, online invoice payments, payroll for 5, 4 people per call, 2 call guests, 3 meeting guests, 20 transcripts a month, 1 GB of Vault storage." },
+          { label: "Growth, R1,439", body: "15 members, 50 projects, payroll for 15 with Stitch payouts, 10 people per call, 5 call guests, 100 transcripts a month, 5 GB of Vault storage, departments and Executives." },
         ],
       },
       {

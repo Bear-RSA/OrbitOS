@@ -33,13 +33,13 @@ export default function ContactSalesPage() {
           Email us with your workspace name and the plan you want.
         </p>
         <p className="text-[11px] text-ink-dim leading-relaxed max-w-sm mx-auto mb-4">
-          The Custom plan is for studios of 16 or more. Tell us your team size
+          The Enterprise plan is for companies of 46 or more, and the Partner plan is for agencies running Orbit for their clients. Tell us your team size
           and how you work, and we&apos;ll quote limits and a price that fit.
         </p>
         {!SELF_SERVE_CHECKOUT && (
           <p className="text-[11px] text-ink-dim leading-relaxed max-w-sm mx-auto mb-4">
             We&apos;re choosing the best payment gateway for South African
-            studios. Until it&apos;s connected, Standard and Pro are set up
+            studios. Until it&apos;s connected, Starter, Growth and Business are set up
             through us too, and we invoice you directly.
           </p>
         )}
