@@ -117,6 +117,10 @@ export default function OfficePage() {
   const [avatarError, setAvatarError] = useState<string | null>(null);
 
   const sceneRef = useRef<OfficeScene | null>(null);
+  // The computer covers the whole office: stop drawing it meanwhile.
+  useEffect(() => {
+    sceneRef.current?.setPaused(computer !== null);
+  }, [computer]);
   const [spots, setSpots] = useState<Map<string, OfficeSpot>>(() => new Map());
   const [fullScreen, setFullScreen] = useState(false);
   useEffect(() => {

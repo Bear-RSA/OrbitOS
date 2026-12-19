@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "cpt1"
+  ],
   "crons": [
     {
       "path": "/api/reminders/tasks",

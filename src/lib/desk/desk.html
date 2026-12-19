@@ -795,6 +795,7 @@ dialog.rec .db{padding:20px 24px 48px}
 .rlinks span{font-size:12px;color:rgb(var(--o-blue));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .wasetup{display:grid;gap:12px;margin-bottom:16px}.wasteps{margin:0;padding-left:20px;display:grid;gap:8px}.wasteps code,.waenv code,.wanew code{font-size:12.5px;background:var(--panel);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.tstale{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:3px solid var(--warn);margin-bottom:14px}.stalenote{display:flex;gap:8px;align-items:baseline;margin:8px 0 0}
 .waenv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:8px 0 0}.waenv dt{white-space:nowrap}.waenv dd{margin:0;color:var(--ink2);font-size:13px;overflow-wrap:anywhere}details.wasetup summary{cursor:pointer}details.wasetup[open] summary{margin-bottom:4px}
 .wanew{display:grid;gap:10px;margin-bottom:16px}.wanewrow{display:flex;gap:8px;flex-wrap:wrap}.wanewrow select{flex:1 1 260px;min-width:0}
 .wa{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgb(var(--o-card));height:max(480px,calc(100vh - 230px))}
@@ -949,10 +950,11 @@ dialog.rec .db{padding:20px 24px 48px}
 <section class="view" id="v-tenders">
   <div class="top"><div><h1>Tenders and projects</h1><p>Public tenders, RFQs and freelance projects for Web &amp; Digital and Automations, soonest closing first. Upload a tender document and it is checked against the documents we have on hand.</p></div><div><button class="btn pri" id="tUp" type="button">Upload a tender document</button><input type="file" id="tdFile" accept=".pdf,.txt,.docx,.csv,.xlsx,application/pdf" hidden></div></div>
   <p class="note" id="tdMsg" role="status" style="margin:0 0 12px"></p>
+  <div id="tStale"></div>
   <div class="filters">
     <input type="search" id="tq" placeholder="Search organisation, need, reference" aria-label="Search tenders">
     <select id="tLine" aria-label="Service line"><option value="">Both service lines</option><option>Web &amp; Digital</option><option>Automations</option></select>
-    <select id="tWhen" aria-label="Closing"><option value="open">Not closed yet</option><option value="">Include closed</option></select>
+    <select id="tWhen" aria-label="Closing"><option value="open">Not closed yet</option><option value="stale">Outdated only</option><option value="">Include closed</option></select>
     <span class="count" id="tCount"></span>
   </div>
   <div id="tendersBody"></div>
@@ -1353,6 +1355,15 @@ const safeUrl=u=>(/^https:\/\//.test(u||'')||String(u||'').startsWith(location.o
 const STAGES=['Not contacted','Contacted','Replied','Call booked','Scope confirmed','Quote accepted','Deposit paid (won)','Building','Live','Not now (revisit)','Lost / opted out'];
 const TSTAGES=['Not started','Reviewing','Preparing bid','Submitted','Won','Lost','Not bidding'];
 const WON=new Set(['Deposit paid (won)','Building','Live','Won']), DEAD=new Set(['Lost / opted out','Not now (revisit)','Lost','Not bidding']);
+/* An outdated tender: still open on the desk after its closing date.
+   'missed'  never submitted, and the deadline has passed: it can no longer be bid on.
+   'waiting' submitted, closed over 30 days ago, and still no outcome: chase it or close it.
+   Worked out from the dates every time, so it is right on any day without anyone ticking it. */
+const PRE_BID=new Set(['','Not started','Reviewing','Preparing bid']);
+function tStale(l){if(l.kind!=='tender'||DEAD.has(l.stage)||WON.has(l.stage)||!/^\d{4}-\d\d-\d\d/.test(l.closes||''))return '';const t=today();if(l.closes>=t)return '';
+ if(PRE_BID.has(l.stage||''))return 'missed';if(l.stage==='Submitted'&&l.closes<addDays(t,-30)&&(!l.resp||l.resp==='Waiting'||l.resp==='No response yet'))return 'waiting';return ''}
+const STALE_PILL={missed:'Closed, not bid',waiting:'No outcome after 30 days'};
+const stalePill=l=>{const s=tStale(l);return s?`<span class="pill ${s==='missed'?'bad':'warn'}" title="Outdated: closed ${esc(fmtD(l.closes))}">${STALE_PILL[s]}</span>`:''};
 const PRICE={
  packages:[{id:'starter',name:'Starter',price:1499,days:'5-7 business days',features:['Up to 3 pages','Mobile-responsive','Contact form','Google Maps','Social media links','SSL certificate','2 months free maintenance']},
   {id:'business',name:'Business',price:1999,days:'7-10 business days',features:['Up to 5 pages','Blog or news section','Image gallery','Testimonials','Advanced SEO','Google Business Profile','Basic analytics','3 months free maintenance']},
@@ -1523,12 +1534,27 @@ function renderSites(){
 function renderTenders(){
  const el=$('#tendersBody');if(!leadsReady){el.innerHTML='<p class="note">Loading…</p>';return}
  const q=$('#tq').value.trim().toLowerCase(),ln=$('#tLine').value,w=$('#tWhen').value,t=today();
- const T=arr().filter(l=>l.kind==='tender'&&(!ln||l.line===ln)&&(!w||!/^\d{4}/.test(l.closes)||l.closes>=t)&&(!q||[l.name,l.need,l.ref,l.location].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(a.closes).localeCompare(String(b.closes)));
+ const T=arr().filter(l=>l.kind==='tender'&&(!ln||l.line===ln)&&(w==='stale'?!!tStale(l):w!=='open'||!/^\d{4}/.test(l.closes)||l.closes>=t)&&(!q||[l.name,l.need,l.ref,l.location].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(a.closes).localeCompare(String(b.closes)));
  $('#tCount').textContent=`${T.length} shown`;
  if(!leads.size){el.innerHTML=emptyState();bindEmpty();return}
- el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Closes</th><th>Organisation</th><th>What they need</th><th>Priority</th><th>Documents</th><th>Status</th><th>Owner</th></tr></thead><tbody>${T.map(l=>`<tr data-open="${esc(l.id)}" tabindex="0"><td>${esc(fmtD(l.closes))}</td><td><b>${esc(l.name)}</b><br><span class="note">${esc(l.line)} · ${esc(l.location)}</span></td><td>${esc((l.need||'').slice(0,140))}${(l.need||'').length>140?'…':''}</td><td><span class="pill ${l.priority==='A'?'blue':''}">${esc(l.priority)}</span></td><td>${docCell(l)}</td><td>${stagePill(l.stage)}</td><td>${esc(nm(l.owner))}</td></tr>`).join('')}</tbody></table></div>`;
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Closes</th><th>Organisation</th><th>What they need</th><th>Priority</th><th>Documents</th><th>Status</th><th>Owner</th></tr></thead><tbody>${T.map(l=>`<tr data-open="${esc(l.id)}" tabindex="0"><td>${esc(fmtD(l.closes))}</td><td><b>${esc(l.name)}</b><br><span class="note">${esc(l.line)} · ${esc(l.location)}</span></td><td>${esc((l.need||'').slice(0,140))}${(l.need||'').length>140?'…':''}</td><td><span class="pill ${l.priority==='A'?'blue':''}">${esc(l.priority)}</span></td><td>${docCell(l)}</td><td>${stagePill(l.stage)} ${stalePill(l)}</td><td>${esc(nm(l.owner))}</td></tr>`).join('')}</tbody></table></div>`;
+ drawStale();
  resolveNames(T.map(l=>l.owner));
 }
+/* The outdated tenders (tStale), counted above the list, with a way to show and tidy them. */
+function drawStale(){const el=$('#tStale');if(!el)return;const S=arr().filter(l=>tStale(l)),m=S.filter(l=>tStale(l)==='missed').length,wt=S.length-m;
+ if(!S.length){el.innerHTML='';return}
+ const showing=$('#tWhen').value==='stale';
+ el.innerHTML=`<div class="card tstale" role="status"><div><b>${S.length} outdated tender${S.length>1?'s':''}</b><p class="note" style="margin:2px 0 0">${[m?`${m} closed without a bid`:'',wt?`${wt} submitted over 30 days ago with no outcome yet`:''].filter(Boolean).join(' · ')}. Each is flagged in the list and on the board until it is closed.</p></div>
+ <div class="dacts" style="margin:0">${showing?'<button class="btn sm" type="button" data-tstale="all">Show the open ones</button>':'<button class="btn sm pri" type="button" data-tstale="show">Show them</button>'}${m&&!isEmp()?`<button class="btn sm" type="button" data-tstale="close">Mark the ${m} missed as Not bidding</button>`:''}</div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tstale]');if(!b)return;const k=b.dataset.tstale;
+ if(k==='show'||k==='all'){$('#tWhen').value=k==='show'?'stale':'open';renderTenders();return}
+ if(k!=='close')return;
+ if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Press again to close them';return}
+ const M=arr().filter(l=>tStale(l)==='missed'),msg=$('#tdMsg');if(!M.length)return;b.disabled=true;msg.textContent='Closing…';
+ const ops=M.flatMap(l=>[{col:'leads',id:l.id,set:{stage:'Not bidding'}},{col:'leads',id:l.id,push:{field:'log',item:{text:`Closed as Not bidding: the closing date (${fmtD(l.closes)}) passed before a bid went in.`}}}]);
+ try{for(let i=0;i<ops.length;i+=50)await send(ops.slice(i,i+50));msg.textContent=`${M.length} missed tender${M.length>1?'s':''} marked Not bidding. Each one's history says why.`}
+ catch(x){msg.textContent=x.message;b.disabled=false}});
 
 /* ---------- lead drawer ---------- */
 const F=(lab,id,val,opt={})=>`<label class="f">${esc(lab)}${opt.ta?`<textarea id="${id}" ${opt.ro?'readonly':''}>${esc(val)}</textarea>`:opt.sel?`<select id="${id}">${opt.sel.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input id="${id}" type="${opt.type||'text'}" value="${esc(val)}"${opt.ph?` placeholder="${esc(opt.ph)}"`:''} ${opt.ro?'readonly':''}>`}</label>`;
@@ -1552,7 +1578,7 @@ function openLead(id){
  const log=Array.isArray(l.log)?l.log.length:0;
  $('#dBody').innerHTML=`<div class="rgrid">${ro?'<p class="note rnote">View only: ask the owner for Contributor access to make changes.</p>':''}
  <div class="rmain">
- ${stagePath(l,T,ro)}
+ ${stagePath(l,T,ro)}${T&&tStale(l)?`<p class="note stalenote">${stalePill(l)} ${tStale(l)==='missed'?`The closing date, ${esc(fmtD(l.closes))}, has passed and no bid went in. If it is not reopened, set it to Not bidding.`:`Submitted, and it closed on ${esc(fmtD(l.closes))}. Chase the outcome, or record Won or Lost.`}</p>`:''}
  <dl class="rhi">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${rsec('key','Key details',`<div class="grid2">${F('Stage','e_stage',l.stage,{sel:T?TSTAGES:STAGES})}${F(T?'Closes':'Next action date','e_next',T?l.closes:l.next,{type:'date'})}
   <label class="f">Owner<select id="e_owner"><option value="">Unassigned</option>${(isEmp()?[me]:[...new Set([...allPeople(),l.owner].filter(Boolean))]).map(n=>`<option value="${esc(n)}" ${l.owner===n?'selected':''}>${esc(n===me?n+' (me)':n)}</option>`).join('')}</select></label>
@@ -2213,7 +2239,7 @@ function pipeFigs(){const L=arr(),W=L.filter(l=>l.kind!=='tender'),T=L.filter(l=
 function pipeCard(l){const T=l.kind==='tender',t=today(),late=l.next&&l.next<t&&!DEAD.has(l.stage)&&!WON.has(l.stage);
  return `<article class="pcard" draggable="true" data-pid="${esc(l.id)}"><button class="link" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button>
   <small>${esc(T?(l.line||'Tender'):(l.sector||kindLabel[l.kind]||''))}${!T&&l.price?' · '+R(l.price):''}${T&&l.closes?' · closes '+esc(fmtD(l.closes)):''}</small>
-  <div class="prow">${respPill(l.resp,T)}${l.owner?`<span class="pill">${esc(nm(l.owner))}</span>`:''}</div>
+  <div class="prow">${respPill(l.resp,T)}${T?stalePill(l):''}${l.owner?`<span class="pill">${esc(nm(l.owner))}</span>`:''}</div>
   ${l.next&&!DEAD.has(l.stage)?`<small class="${late?'amt-out':''}">${late?'Follow-up late: ':'Next: '}${esc(fmtD(l.next))}${l.fuCount?' · '+l.fuCount+' done':''}</small>`:''}</article>`}
 function renderBoard(){const L=arr().filter(l=>pKind==='web'?l.kind!=='tender':l.kind==='tender'),S=pKind==='web'?STAGES:TSTAGES,q=$('#pq').value.trim().toLowerCase(),o=$('#pOwner').value;
  const F=L.filter(l=>(!q||[l.name,l.sector,l.line,l.need].join(' ').toLowerCase().includes(q))&&(!o||(o==='me'?l.owner===me:o==='none'?!l.owner:l.owner===o)));

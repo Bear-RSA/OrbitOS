@@ -55,6 +55,15 @@ describe("invoiceHtml", () => {
     expect(html).toContain("default-src 'none'");
   });
 
+  it("carries the MiraiStack logo and colours only on MiraiStack's own invoices", () => {
+    const ours = invoiceHtml(inv(), { ...co, name: "MiraiStack" });
+    expect(ours).toContain('<img class="logo" src="data:image/jpeg;base64,');
+    expect(ours).toContain("img-src data:");
+    expect(ours).toContain("#00f7ff");
+    expect(invoiceHtml(inv(), co)).not.toContain('class="logo"');
+    expect(invoiceHtml(inv(), co)).toContain("<b>Studio</b>");
+  });
+
   it("is a tax invoice only for a VAT-registered company", () => {
     expect(invoiceHtml(inv(), co)).not.toContain("Tax invoice");
     expect(invoiceHtml(inv(), { ...co, vat: "4000000000" })).toContain("Tax invoice");

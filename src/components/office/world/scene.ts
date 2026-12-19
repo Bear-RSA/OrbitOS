@@ -89,6 +89,8 @@ export interface OfficeScene {
   setSpots: (spots: Map<string, OfficeSpot>) => void;
   /** Play an emote on your figure, and share it. */
   emote: (id: EmoteId) => void;
+  /** Stop drawing while something covers the whole office (the computer), and start again after. */
+  setPaused: (paused: boolean) => void;
   dispose: () => void;
 }
 
@@ -1499,9 +1501,15 @@ export function createOfficeScene(
   let last = 0;
   let raf = 0;
   let disposed = false;
+  let paused = false;
   function frame(t: number) {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
+    // Covered by the computer: no drawing, so the windows on it get the machine to themselves.
+    if (paused) {
+      last = t;
+      return;
+    }
     if (t - last < 32) return;
     const elapsed = (t - last) / 1000;
     const dt = Math.min(0.1, elapsed);
@@ -1749,6 +1757,9 @@ export function createOfficeScene(
       pan.set(x, 0, z);
       zoom = close;
       updateCamera();
+    },
+    setPaused(on) {
+      paused = on;
     },
     seats: () => [...slots.values()].map((slot) => ({ seat: slot.seat, occupiedBy: slot.occupiedBy })),
     setSpots(next) {

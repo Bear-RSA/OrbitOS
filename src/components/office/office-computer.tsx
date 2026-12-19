@@ -140,6 +140,21 @@ export function OfficeComputer({
 
   const apps = APPS.filter((a) => !a.page || canOpen(a.page));
   const app = apps.find((a) => a.id === open) ?? null;
+  /* Each page window loads a whole OrbitOS page, which takes a moment. Once opened it
+     stays loaded, out of sight, so opening it again is instant; locking or leaving the
+     computer lets them all go. */
+  const [kept, setKept] = useState<string[]>([]);
+  const [loaded, setLoaded] = useState<string[]>([]);
+  useEffect(() => {
+    if (app?.href && !kept.includes(app.id)) setKept((k) => [...k, app.id]);
+  }, [app, kept]);
+  useEffect(() => {
+    if (!signedIn) {
+      setKept([]);
+      setLoaded([]);
+    }
+  }, [signedIn]);
+  const pages = apps.filter((a) => a.href && (kept.includes(a.id) || a.id === open));
   const time = clock.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const date = clock.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
   const wallpaper = `radial-gradient(ellipse at 30% 20%, ${accent}cc, #141826 55%, #07080d)`;
@@ -235,7 +250,30 @@ export function OfficeComputer({
               ))}
             </div>
 
-            {app && (
+            {pages.map((p) => (
+              <Window
+                key={p.id}
+                title={p.label}
+                hidden={p.id !== open}
+                onClose={() => setOpen(null)}
+              >
+                <div className="relative h-full w-full bg-ground">
+                  {!loaded.includes(p.id) && (
+                    <p className="absolute inset-0 flex items-center justify-center gap-2 text-[13px] text-ink-muted">
+                      <Loader2 className="h-4 w-4 animate-spin" /> Opening {p.label}…
+                    </p>
+                  )}
+                  <iframe
+                    src={p.href!}
+                    title={p.label}
+                    onLoad={() => setLoaded((l) => (l.includes(p.id) ? l : [...l, p.id]))}
+                    className="relative h-full w-full border-0"
+                  />
+                </div>
+              </Window>
+            ))}
+
+            {app && !app.href && (
               <Window
                 title={app.id === "arcade" && game ? `Arcade · ${GAMES.find((g) => g.id === game)?.label}` : app.label}
                 onBack={app.id === "arcade" && game ? () => setGame(null) : undefined}
@@ -246,8 +284,6 @@ export function OfficeComputer({
               >
                 {app.id === "arcade" ? (
                   <Arcade game={game} onPick={setGame} />
-                ) : app.href ? (
-                  <iframe src={app.href} title={app.label} className="h-full w-full border-0 bg-ground" />
                 ) : app.id === "hr" ? (
                   <div className="h-full overflow-y-auto bg-ground p-4">
                     <div className="mx-auto max-w-xl">
@@ -291,9 +327,28 @@ export function OfficeComputer({
   );
 }
 
-function Window({ title, onClose, onBack, children }: { title: string; onClose: () => void; onBack?: () => void; children: ReactNode }) {
+function Window({
+  title,
+  onClose,
+  onBack,
+  hidden = false,
+  children,
+}: {
+  title: string;
+  onClose: () => void;
+  onBack?: () => void;
+  /** Kept loaded but out of sight. */
+  hidden?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className="absolute inset-x-2 bottom-12 top-14 z-10 flex flex-col overflow-hidden rounded-xl bg-surface-card shadow-2xl ring-1 ring-white/15 sm:inset-x-6">
+    <div
+      hidden={hidden}
+      className={cn(
+        "absolute inset-x-2 bottom-12 top-14 z-10 flex flex-col overflow-hidden rounded-xl bg-surface-card shadow-2xl ring-1 ring-white/15 sm:inset-x-6",
+        hidden && "!hidden"
+      )}
+    >
       <div className="flex h-9 shrink-0 items-center justify-between bg-[#1c1d26] px-3 text-white">
         <span className="flex items-center gap-2 text-[12px] font-medium">
           {onBack && (
