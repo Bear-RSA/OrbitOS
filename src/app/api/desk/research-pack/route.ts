@@ -1,4 +1,4 @@
-import { deskJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, withHomeDesk } from "@/lib/desk/http";
 import pack from "@/lib/desk/research-pack.json";
 
 /* ------------------------------------------------------------------ */
@@ -8,5 +8,5 @@ import pack from "@/lib/desk/research-pack.json";
 /* ------------------------------------------------------------------ */
 
 export async function GET() {
-  return withDeskCaller(async () => deskJson(pack));
+  return withHomeDesk(async () => deskJson(pack));
 }

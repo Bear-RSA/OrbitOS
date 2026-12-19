@@ -1,5 +1,5 @@
 import { aiReady, makeImage, writeCopy } from "@/lib/desk/ai";
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withHomeDesk } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
@@ -17,7 +17,7 @@ import { readDeskLead } from "@/lib/desk/store";
 export const maxDuration = 60;
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withHomeDesk(async (caller) => {
     if (!aiReady()) return deskJson({ error: "AI is not connected yet: add OPENROUTER_API_KEY on Vercel." }, 503);
     const b = await readJson(req);
     const id = String(b.lead || "");

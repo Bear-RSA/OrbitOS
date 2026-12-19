@@ -7,7 +7,7 @@ import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { DeskFrame } from "@/components/desk/desk-frame";
 import { AppHeader } from "@/components/nav/app-header";
 import { useAuth } from "@/contexts/auth-context";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 
 /* ------------------------------------------------------------------ */
 /*  /accounting — the business's money                                 */
@@ -34,7 +34,7 @@ export default function AccountingPage() {
     );
   }
 
-  if (!isDeskOrg(user.orgId)) {
+  if (!hasDesk(user.orgId)) {
     return (
       <div className="flex min-h-[100dvh] flex-col bg-ground text-ink">
         <AppHeader user={user} variant="flush" />

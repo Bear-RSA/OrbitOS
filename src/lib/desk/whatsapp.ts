@@ -10,8 +10,12 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 /*    out  the desk posts to graph.facebook.com/<v>/<number id>/       */
 /*         messages with the access token (app/api/desk/whatsapp).     */
 /*                                                                     */
-/*  Nothing works until the WHATSAPP_* values are set (.env.example    */
-/*  lists them). Until then the inbox shows how to set it up.          */
+/*  Each workspace connects its own Meta app and numbers under         */
+/*  Settings, Integrations (lib/desk/whatsapp-config); its webhook is  */
+/*  /api/whatsapp/webhook/<orgId>. MiraiStack's own workspace may      */
+/*  still run on the server's WHATSAPP_* values (.env.example), at the */
+/*  original /api/whatsapp/webhook. Until one is set, the inbox shows  */
+/*  how to set it up.                                                  */
 /*                                                                     */
 /*  WhatsApp's own rule: a business may write freely only within 24    */
 /*  hours of the customer's last message. Outside that window only a   */
@@ -26,6 +30,7 @@ export const WA_TEXT_MAX = 4096;
 
 export interface WaConfig {
   token: string;
+  /** The number messages go out from when a chat has no `via` of its own: the first connected number. */
   phoneId: string;
   verify: string;
   secret: string;
@@ -57,9 +62,22 @@ export function readWaConfig(env: Env = process.env): WaConfig {
   };
 }
 
-/** What is set up: sending needs the token and number id; receiving needs the verify token and app secret. */
-export function waSetup(cfg: WaConfig) {
-  const missing = (Object.keys(ENV_NAMES) as Array<keyof typeof ENV_NAMES>).filter((k) => !cfg[k]).map((k) => ENV_NAMES[k]);
+/** The same things in plain words, for a workspace that connects WhatsApp under Settings (its verify token is made for it). */
+const PLAIN_NAMES = {
+  token: "access token",
+  secret: "app secret",
+  phoneId: "phone number",
+} as const;
+
+/**
+ * What is set up: sending needs the token and number id; receiving needs the verify token and app secret.
+ * `missing` names the server's env values, or with `plainWords` the Settings fields still to fill.
+ */
+export function waSetup(cfg: WaConfig, plainWords = false) {
+  const names: Record<string, string> = plainWords ? PLAIN_NAMES : ENV_NAMES;
+  const missing = Object.keys(names)
+    .filter((k) => !cfg[k as keyof WaConfig])
+    .map((k) => names[k]);
   return {
     sending: Boolean(cfg.token && cfg.phoneId),
     receiving: Boolean(cfg.verify && cfg.secret && cfg.phoneId),
@@ -86,6 +104,13 @@ export function checkSignature(raw: string, header: string | null | undefined, s
   const want = createHmac("sha256", secret).update(raw, "utf8").digest();
   const got = Buffer.from(header.slice(7), "hex");
   return got.length === want.length && timingSafeEqual(got, want);
+}
+
+/** Compares two tokens (a webhook's verify token) without leaking how much of them matched. */
+export function sameToken(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  const h = (x: string) => createHash("sha256").update(x).digest();
+  return timingSafeEqual(h(a), h(b));
 }
 
 /** A message's Firestore id: Meta's ids can hold "/" and "=", so they are hashed. */
@@ -116,6 +141,8 @@ export interface WaInbound {
   type: string;
   text: string;
   media: WaMedia | null;
+  /** The phone number id (ours) it came in on, so the reply goes out from the same number. */
+  via: string;
 }
 
 export interface WaStatus {
@@ -172,10 +199,15 @@ export function describeMessage(m: Obj): { text: string; media: WaMedia | null }
 const STATUSES = new Set(["sent", "delivered", "read", "failed"]);
 
 /**
- * The messages and receipts in one webhook delivery. Changes for another
- * phone number than ours (`phoneId`) are left out.
+ * The messages and receipts in one webhook delivery. Changes for a phone
+ * number that is not ours (`phoneIds`: one id, or the workspace's list of
+ * them) are left out. An empty id or list leaves nothing out.
  */
-export function parseWebhook(body: unknown, phoneId: string): { messages: WaInbound[]; statuses: WaStatus[] } {
+export function parseWebhook(
+  body: unknown,
+  phoneIds: string | Iterable<string>
+): { messages: WaInbound[]; statuses: WaStatus[] } {
+  const ours = new Set(typeof phoneIds === "string" ? (phoneIds ? [phoneIds] : []) : [...phoneIds].filter(Boolean));
   const messages: WaInbound[] = [];
   const statuses: WaStatus[] = [];
   const b = obj(body);
@@ -184,7 +216,8 @@ export function parseWebhook(body: unknown, phoneId: string): { messages: WaInbo
     for (const change of list(entry.changes)) {
       if (change.field !== "messages") continue;
       const v = obj(change.value);
-      if (phoneId && s(obj(v.metadata).phone_number_id, 40) !== phoneId) continue;
+      const via = s(obj(v.metadata).phone_number_id, 40);
+      if (ours.size && !ours.has(via)) continue;
       const names = new Map(list(v.contacts).map((c) => [s(c.wa_id, 20), s(obj(c.profile).name, 80)]));
       for (const m of list(v.messages)) {
         const waId = waNumber(m.from);
@@ -198,6 +231,7 @@ export function parseWebhook(body: unknown, phoneId: string): { messages: WaInbo
           at: Number.isFinite(at) && at > 0 ? at : Date.now(),
           type: s(m.type, 30),
           ...describeMessage(m),
+          via,
         });
       }
       for (const st of list(v.statuses)) {
@@ -247,10 +281,10 @@ export function explainGraphError(status: number, body: unknown): string {
   const e = obj(obj(body).error);
   const code = Number(e.code);
   const detail = s(obj(e.error_data).details, 300) || s(e.message, 300);
-  if (code === 190 || status === 401) return "The WhatsApp access token has expired or is wrong. Make a new permanent token in Meta Business and update WHATSAPP_TOKEN.";
+  if (code === 190 || status === 401) return "The WhatsApp access token has expired or is wrong. Make a new permanent token in Meta Business and save it under Settings, Integrations, WhatsApp Business.";
   if (code === 131047) return "More than 24 hours since their last message: WhatsApp only allows a template now.";
   if (code === 131026) return "WhatsApp could not deliver to this number. It may not be on WhatsApp.";
-  if (code === 132001) return "Meta has no approved template by that name and language. Check WHATSAPP_TEMPLATE and WHATSAPP_TEMPLATE_LANG.";
+  if (code === 132001) return "Meta has no approved template by that name and language. Check the opening template's name and language under Settings, Integrations, WhatsApp Business.";
   if (code === 131030) return "While the app is in test mode, Meta only sends to numbers added to its allowed list.";
   if (code === 4 || code === 80007 || code === 130429) return "WhatsApp is limiting how fast we send. Try again in a minute.";
   return detail ? `WhatsApp refused it: ${detail}` : `WhatsApp refused it (${status}).`;

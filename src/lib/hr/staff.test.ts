@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { directoryView, EMPTY_STAFF_RECORD, isHrAdmin, mergeStaffEdit, parseStaffRecord, staffRecordOf } from "./staff";
+import { directoryView, EMPTY_STAFF_RECORD, isHrAdmin, mergeStaffEdit, parseStaffIdentity, parseStaffRecord, staffRecordOf } from "./staff";
 
 const record = {
   ...EMPTY_STAFF_RECORD,
@@ -51,5 +51,25 @@ describe("staff records", () => {
     expect(isHrAdmin("OWNER")).toBe(true);
     expect(isHrAdmin("EXECUTIVE")).toBe(true);
     expect(isHrAdmin("MANAGER")).toBe(false);
+  });
+});
+
+describe("parseStaffIdentity", () => {
+  it("tidies a person HR adds", () => {
+    expect(parseStaffIdentity({ name: "  Thandi   Mokoena ", email: " Thandi@Example.TEST ", departmentId: "local-ops" })).toEqual({
+      ok: true,
+      identity: { name: "Thandi Mokoena", email: "thandi@example.test", departmentId: "local-ops" },
+    });
+  });
+
+  it("needs a name, and an email only if given", () => {
+    expect(parseStaffIdentity({ name: "J" })).toMatchObject({ ok: false });
+    expect(parseStaffIdentity({ name: "Jo Bloggs" })).toEqual({ ok: true, identity: { name: "Jo Bloggs", email: "", departmentId: null } });
+    expect(parseStaffIdentity({ name: "Jo Bloggs", email: "not-an-email" })).toMatchObject({ ok: false });
+    expect(parseStaffIdentity({ name: "x".repeat(81) })).toMatchObject({ ok: false });
+  });
+
+  it("drops a department id that isn't one", () => {
+    expect(parseStaffIdentity({ name: "Jo Bloggs", departmentId: "../../users" })).toMatchObject({ ok: true, identity: { departmentId: null } });
   });
 });

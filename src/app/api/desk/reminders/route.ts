@@ -8,6 +8,7 @@ import { viewFor } from "@/lib/desk/roles";
 import { activeInvoiceProvider } from "@/lib/payments/config";
 import { invoicePayUrl } from "@/lib/payments/invoice-pay";
 import { mutateDesk, readDeskState } from "@/lib/desk/store";
+import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /* ------------------------------------------------------------------ */
 /*  Payment reminders (lib/desk/reminders)                             */
@@ -67,6 +68,9 @@ export async function POST(req: Request) {
         return answer({ policy });
       }
 
+      if (!planAllows(await resolveOrgPlan(caller.orgId), "reminders")) {
+        return deskJson({ error: "Payment reminders come with Starter, Growth and Business." }, 403);
+      }
       const ids = Array.isArray(b.send) ? b.send.filter((x): x is string => typeof x === "string").slice(0, 100) : [];
       if (!ids.length) return deskJson({ error: "Pick the reminders to send" }, 400);
       const run = await sendReminders({ orgId: caller.orgId, sender: { uid: caller.uid, name: caller.name }, ids, auto: false });

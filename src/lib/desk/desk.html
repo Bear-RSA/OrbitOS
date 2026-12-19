@@ -311,6 +311,14 @@ nav.side a{min-height:40px;padding:9px 12px}
 .stin{border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0}
 .stin.num{max-width:130px;text-align:right}
 select.stin{min-width:176px}
+.pptpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 16px}
+.pptpl button{text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card,var(--bg));color:var(--ink);padding:12px 14px;font:inherit;cursor:pointer;min-height:44px}
+.pptpl button:hover{border-color:var(--ink2)}.pptpl button[aria-pressed="true"]{border-color:var(--acc,var(--ok));box-shadow:0 0 0 1px var(--acc,var(--ok)) inset}
+.pptpl b{display:block;margin-bottom:2px}.pptpl small{color:var(--ink2);display:block;line-height:1.35}
+.pprow{display:grid;grid-template-columns:auto minmax(140px,1fr) minmax(170px,1fr) 64px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pprow:last-child{border-bottom:0}.ppmv{display:flex;gap:4px}.ppmv button{min-width:36px}
+.pprow .note{margin:0;white-space:nowrap;text-align:right}
+@media (max-width:700px){.pprow{grid-template-columns:auto 1fr;}.pprow select,.pprow .note,.pprow [data-ppdel]{grid-column:2}}
 .stsec{margin:0 0 40px}
 .stsec>h2{margin:0 0 6px}
 .limap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -861,7 +869,7 @@ dialog.rec .db{padding:20px 24px 48px}
 <body>
 <div class="app">
 <nav class="side" aria-label="Sections">
-  <div class="brand"><b>Sales desk</b><small>MiraiStack</small></div>
+  <div class="brand"><b>Sales desk</b><small id="wsName">MiraiStack</small></div>
   <a href="#overview" data-v="overview">Overview</a>
   <span class="navh">Sales</span>
   <a href="#today" data-v="today">Today <small id="nToday"></small></a>
@@ -891,6 +899,7 @@ dialog.rec .db{padding:20px 24px 48px}
 <main>
 <div class="banner" id="banner"></div>
 
+<section class="view" id="v-plan"><div class="empty"><h2 id="planT">Not on your plan</h2><p id="planP"></p><p><a class="btn pri" href="/pricing" target="_top">See the plans</a></p></div></section>
 <section class="view" id="v-locked"><div class="empty"><h2>For admins</h2><p>This part of the desk is for the workspace's admins. Ask an Owner if you need it.</p></div></section>
 <section class="view" id="v-overview">
   <div class="top"><div><h1 id="ovTitle">Sales desk</h1><p id="ovSub">Every lead, concept website, tender and proposal in one place, shared by the whole team. All amounts in Rand.</p></div></div>
@@ -1107,10 +1116,11 @@ dialog.rec .db{padding:20px 24px 48px}
   <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
   <div class="top"><div><h1>Settings</h1><p>Our prices, our services and the documents we keep on file. Proposals use these prices, and every tender is checked against the documents list so you can see what is missing before you bid.</p></div></div>
   <div class="stsec"><h2>Team and access</h2><p class="note" style="margin:0 0 12px">Admins see everything. Employees see their own leads, unassigned leads, their proposals, their commission and their own stats, never the company money, accounts or goals. People join and leave in OrbitOS. Until you choose here, Owners and Executives are admins and everyone else is an employee.</p><div id="stTeam"></div></div>
+  <div class="stsec" id="stPipeSec"><h2>Pipeline</h2><p class="note" style="margin:0 0 12px">The stages your leads move through. Start from your industry's template, then rename, add, remove or reorder stages. Each stage says what it means, so Orbit still moves leads by itself: to the contacted stage when the first message goes out, to the won stage when the deposit is paid. Saved for the whole team.</p><div id="stPipe"></div></div>
   <div class="stsec"><h2>Phone line</h2><div id="stPhone"></div></div>
-  <div class="stsec"><h2>Pricing</h2><p class="note" style="margin:0 0 12px">Change a price and it is used in every new proposal straight away. Saved for the whole team.</p><div id="stPrice"></div></div>
-  <div class="stsec"><h2>Services</h2><div id="stSvc"></div></div>
-  <div class="stsec"><h2>Documents on hand</h2><p class="note" style="margin:0 0 12px">Mark what you have, when it expires and where it is kept. Nothing is assumed: a document counts as ready only once someone marks it On hand.</p><div class="figs" id="stFigs"></div><div id="stTodo"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px"><label class="btn pri" for="dcFiles">Upload documents</label><input type="file" id="dcFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,application/pdf,image/*" hidden><button class="btn" type="button" id="dcAdd">Add a document by hand</button></div>
+  <div class="stsec stHome"><h2>Pricing</h2><p class="note" style="margin:0 0 12px">Change a price and it is used in every new proposal straight away. Saved for the whole team.</p><div id="stPrice"></div></div>
+  <div class="stsec stHome"><h2>Services</h2><div id="stSvc"></div></div>
+  <div class="stsec stHome"><h2>Documents on hand</h2><p class="note" style="margin:0 0 12px">Mark what you have, when it expires and where it is kept. Nothing is assumed: a document counts as ready only once someone marks it On hand.</p><div class="figs" id="stFigs"></div><div id="stTodo"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px"><label class="btn pri" for="dcFiles">Upload documents</label><input type="file" id="dcFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt,application/pdf,image/*" hidden><button class="btn" type="button" id="dcAdd">Add a document by hand</button></div>
   <p class="note" style="margin:0 0 8px">Upload the CSD report, tax PIN, B-BBEE affidavit, CIPC papers and the rest, several at once. Each file is recognised from its name and contents, marked On hand, its expiry date is read where it is printed, and it is stored so anyone in the team can open it. Every tender is re-checked straight away.</p>
   <div id="dcUpMsg" role="status" style="margin:0 0 16px"></div><div id="stDocs"></div></div>
 </section>
@@ -1352,9 +1362,31 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const fmtD=s=>{if(!s||!/^\d{4}-\d\d-\d\d/.test(s))return s||'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
 const safeUrl=u=>(/^https:\/\//.test(u||'')||String(u||'').startsWith(location.origin+'/'))?u:(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u||'')?'https://'+u:'');
 
-const STAGES=['Not contacted','Contacted','Replied','Call booked','Scope confirmed','Quote accepted','Deposit paid (won)','Building','Live','Not now (revisit)','Lost / opted out'];
+/* The workspace's pipeline: its own stages, each with a role Orbit understands (src/lib/desk/pipeline.ts).
+   Automations move leads by role (ST.contacted, ST.won…), so any industry template or custom pipeline works.
+   STAGES, WON and DEAD are refilled in place whenever Settings, Pipeline changes. */
+const STAGES=[];
 const TSTAGES=['Not started','Reviewing','Preparing bid','Submitted','Won','Lost','Not bidding'];
-const WON=new Set(['Deposit paid (won)','Building','Live','Won']), DEAD=new Set(['Lost / opted out','Not now (revisit)','Lost','Not bidding']);
+const WON=new Set(), DEAD=new Set();
+const ROLE_RANK={new:0,contacted:1,replied:2,meeting:3,qualified:4,open:4,accepted:5,won:6,delivering:7,done:8,paused:-1,lost:-1};
+const WON_R=new Set(['won','delivering','done']),DEAD_R=new Set(['paused','lost']);
+/* Stage names from before pipelines, and tender outcomes, so older leads still read right. */
+const LEGACY_ROLE={'Not contacted':'new','Contacted':'contacted','Replied':'replied','Call booked':'meeting','Scope confirmed':'qualified','Quote accepted':'accepted','Deposit paid (won)':'won','Building':'delivering','Live':'done','Not now (revisit)':'paused','Lost / opted out':'lost','Won':'won','Lost':'lost','Not bidding':'paused'};
+const ROLE_ODDS={new:0.02,contacted:0.05,replied:0.15,meeting:0.25,open:0.3,qualified:0.4,accepted:0.8};
+const ST={};let PIPE=null,PROLE=new Map(),pipeSig='';
+const roleOf=s=>!s?'new':PROLE.get(s)||LEGACY_ROLE[s]||'open';
+const isNew=s=>roleOf(s)==='new';
+/* Has a lead at stage s not yet reached the role? Parked and lost leads have left the line. */
+const before=(s,role)=>{const r=roleOf(s);return !DEAD_R.has(r)&&ROLE_RANK[r]<ROLE_RANK[role]};
+function applyPipeline(p){const def=(window.DESK_WS&&window.DESK_WS.pipes&&window.DESK_WS.pipes.default)||{template:'web-agency',moves:'free',stages:Object.entries(LEGACY_ROLE).slice(0,11).map(([name,role])=>({name,role}))};
+ const next=p&&Array.isArray(p.stages)&&p.stages.length>=3?p:def,sig=JSON.stringify(next);if(sig===pipeSig)return false;pipeSig=sig;PIPE=next;
+ STAGES.length=0;PIPE.stages.forEach(x=>STAGES.push(x.name));PROLE=new Map(PIPE.stages.map(x=>[x.name,x.role]));
+ WON.clear();DEAD.clear();
+ for(const [name,r] of [...Object.entries(LEGACY_ROLE).filter(([k])=>!PROLE.has(k)),...PROLE]){if(WON_R.has(r))WON.add(name);if(DEAD_R.has(r))DEAD.add(name)}
+ for(const k of Object.keys(ROLE_RANK))ST[k]=(PIPE.stages.find(x=>x.role===k)||{}).name||null;ST.first=STAGES[0];
+ ['#fStage','#clStage'].forEach(id=>{const el=document.querySelector(id);if(el)while(el.options.length>1)el.remove(1)});
+ return true}
+applyPipeline(null);
 /* An outdated tender: still open on the desk after its closing date.
    'missed'  never submitted, and the deadline has passed: it can no longer be bid on.
    'waiting' submitted, closed over 30 days ago, and still no outcome: chase it or close it.
@@ -1364,7 +1396,8 @@ function tStale(l){if(l.kind!=='tender'||DEAD.has(l.stage)||WON.has(l.stage)||!/
  if(PRE_BID.has(l.stage||''))return 'missed';if(l.stage==='Submitted'&&l.closes<addDays(t,-30)&&(!l.resp||l.resp==='Waiting'||l.resp==='No response yet'))return 'waiting';return ''}
 const STALE_PILL={missed:'Closed, not bid',waiting:'No outcome after 30 days'};
 const stalePill=l=>{const s=tStale(l);return s?`<span class="pill ${s==='missed'?'bad':'warn'}" title="Outdated: closed ${esc(fmtD(l.closes))}">${STALE_PILL[s]}</span>`:''};
-const PRICE={
+const WS=window.DESK_WS&&typeof window.DESK_WS==='object'?window.DESK_WS:{home:true,open:true,name:'MiraiStack',features:[],payroll:-1,wa:-1};
+const PRICE_HOME={
  packages:[{id:'starter',name:'Starter',price:1499,days:'5-7 business days',features:['Up to 3 pages','Mobile-responsive','Contact form','Google Maps','Social media links','SSL certificate','2 months free maintenance']},
   {id:'business',name:'Business',price:1999,days:'7-10 business days',features:['Up to 5 pages','Blog or news section','Image gallery','Testimonials','Advanced SEO','Google Business Profile','Basic analytics','3 months free maintenance']},
   {id:'professional',name:'Professional',price:2499,days:'10-14 business days',features:['Custom pages and design','AI chatbot','Online booking','Team profiles','Case studies','Newsletter signup','Advanced analytics','Speed optimisation','3 months free maintenance']}],
@@ -1372,6 +1405,10 @@ const PRICE={
  addons:[{id:'form',name:'Form integration',price:150,unit:'form'},{id:'page',name:'Additional pages',price:150,unit:'page'},{id:'copy',name:'Content writing',price:150,unit:'page'},{id:'mailbox',name:'Additional mailbox',price:120,unit:'mailbox'},{id:'chatbot',name:'AI chatbot',price:200,unit:'month',rec:true},{id:'paygate',name:'PayGate payment page',price:599,unit:'once'},{id:'ecommerce',name:'E-commerce setup (from)',price:599,unit:'once'},{id:'logo',name:'Logo design',price:599,unit:'once'},{id:'photos',name:'Professional photos (from)',price:999,unit:'once'},{id:'video',name:'Video integration',price:299,unit:'once'},{id:'socialSetup',name:'Social media setup',price:499,unit:'once'},{id:'googleAds',name:'Google Ads setup',price:999,unit:'once'},{id:'emailMarketing',name:'Email marketing setup',price:599,unit:'once'},{id:'seoStarter',name:'SEO Starter',price:499,unit:'month',rec:true},{id:'seoGrowth',name:'SEO Growth',price:999,unit:'month',rec:true}],
  terms:['50% deposit to start work; 50% balance on completion, before the website goes live','Hosting billed monthly in advance; cancel any time with 30 days’ notice','EFT, credit card or PayFast','7-day money-back guarantee on website packages','The website is yours once the final payment is made']
 };
+/* Outside MiraiStack, Settings is the team and the pipeline: its price list, services and tender documents stay home. */
+if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').forEach(e=>{e.style.display='none'});document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team and pipeline'});
+ const sp=document.querySelector('#v-settings .top p');if(sp)sp.textContent='Your team, their access, and the stages your leads move through.'}
+const PRICE=WS.home?PRICE_HOME:{...PRICE_HOME,packages:[],hosting:[],addons:[]};
 
 const leads=new Map(), props=new Map(), money=new Map();let team=[];let fin={balance:0,asOf:""};
 let leadsReady=false, openId=null, editProp=null;
@@ -1396,7 +1433,7 @@ async function api(path,body){
 function applyState(s){
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
- money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
+ money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);applyPipeline(s.settings?.pipeline);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
@@ -1409,17 +1446,28 @@ const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,
    which with window.DESK_MODE, and only that tab's sections show. A link to a
    section of another tab opens that tab. */
 const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MODE:'sales';
+/* Which workspace this is and what its plan opens (set by /desk/app from lib/auth/permissions).
+   MiraiStack's own workspace (home) has the agency tools and everything else; any other
+   workspace has the desk its plan opens, under its own name. */
+const HOME_VIEWS=['sites','tenders','proposals','events','content','goals','services'];
+const PLAN_NEED={reports:'accounting',money:'accounting',expenses:'accounting',accounts:'accounting'};
+const PLAN_MSG={accounting:['Accounting comes with Starter','The money calendar, debit orders, accounts and reports come with Starter, Growth and Business. Invoices and receipts stay on every plan.'],payroll:['Payroll comes with Starter','Salaries and payslips come with Starter (5 employees), Growth (15) and Business (50).'],whatsapp:['WhatsApp comes with Growth','The shared WhatsApp inbox comes with Growth and Business, or as an add-on on Starter.']};
+/* What a view needs from the plan, or '' when it is open. */
+function planNeed(v){if(WS.home||WS.open)return '';if(PLAN_NEED[v]&&!(WS.features||[]).includes(PLAN_NEED[v]))return PLAN_NEED[v];if(v==='salaries'&&WS.payroll===0)return 'payroll';if(v==='whatsapp'&&WS.wa===0)return 'whatsapp';return ''}
+const homeOnly=v=>!WS.home&&HOME_VIEWS.includes(v);
 const MODE_VIEWS={sales:['overview','today','pipeline','leads','sites','tenders','proposals','clients','whatsapp','commission','events','content','dialer'],accounting:['reports','money','invoices','receipts','expenses','accounts','goals'],hr:['salaries']};
-const SHARED_VIEWS=['settings','profile','history','services','locked'];
+const SHARED_VIEWS=['settings','profile','history','services','locked','plan'];
 const MODE_HOME={sales:'overview',accounting:'money',hr:'salaries'};
+if(planNeed('money'))MODE_HOME.accounting='invoices';
 const MODE_URL={sales:'/desk',accounting:'/accounting',hr:'/hr?tab=payroll'};
-const inMode=v=>MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v);
+const inMode=v=>!homeOnly(v)&&(MODE_VIEWS[MODE].includes(v)||SHARED_VIEWS.includes(v));
 const modeOf=v=>Object.keys(MODE_VIEWS).find(m=>MODE_VIEWS[m].includes(v));
-const VIEWS=['locked','reports','clients','whatsapp','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
+const VIEWS=['plan','locked','reports','clients','whatsapp','invoices','receipts','salaries','overview','today','pipeline','leads','sites','tenders','proposals','money','expenses','accounts','goals','services','events','content','history','settings','dialer','commission','profile'];
 function route(){const full=location.hash.slice(1),[asked,sub]=full.split('/');let v=VIEWS.includes(asked)?asked:MODE_HOME[MODE];
  if(!inMode(v)){const m=modeOf(v);if(m&&window.top!==window){window.top.location.href=MODE_URL[m]+'#'+(v==='clients'||v==='whatsapp'?full:v);return}v=MODE_HOME[MODE]}
  if((isEmp()&&ADMIN_VIEWS.has(v))||(DIAL_OFF&&v==='dialer'))v=MODE==='sales'?'overview':'locked';
- if(v!==asked)history.replaceState(null,'','#'+v);
+ let need=planNeed(v);if(need){const [t,p]=PLAN_MSG[need];$('#planT').textContent=t;$('#planP').textContent=p+(WS.tierName?' This workspace is on '+WS.tierName+'.':'');v='plan'}
+ if(v!==asked&&v!=='plan')history.replaceState(null,'','#'+v);
  if(v==='reports'&&rpt.data)loadReports();
  if(v==='whatsapp'){const s=v===asked&&sub?sub.replace(/\D/g,'').slice(0,15):'';if(s!==wa.sel){wa.sel=s;wa.thread=null;wa.msg='';if(s&&wa.chats)loadThread(s).then(()=>{waCount();if(waView())drawWa()})}waPoll(true)}else waPoll(false);
  if(v==='clients'){const was=clientSel;clientSel=v===asked&&sub?decodeURIComponent(sub):'';workAsked='';if(was!==clientSel)scrollTo({top:0})}
@@ -1429,7 +1477,7 @@ addEventListener('hashchange',route);addEventListener('hashchange',()=>{try{wpPa
 (()=>{const nav=$('nav.side');if(!nav)return;
  nav.querySelectorAll('a[data-v]').forEach(a=>{if(a.id!=='navSet'&&!inMode(a.dataset.v))a.hidden=true});
  nav.querySelectorAll('.navh').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('navh')){if(n.matches('a[data-v]')&&!n.hidden&&n.id!=='navSet')any=true;n=n.nextElementSibling}if(!any)h.hidden=true});
- const name={sales:'Sales desk',accounting:'Accounting',hr:'Payroll'}[MODE];const b=nav.querySelector('.brand b');if(b)b.textContent=name;document.title='MiraiStack '+name.toLowerCase();
+ const name={sales:'Sales desk',accounting:'Accounting',hr:'Payroll'}[MODE];const b=nav.querySelector('.brand b');if(b)b.textContent=name;document.title=(WS.home?'MiraiStack ':WS.name?WS.name+' ':'')+name.toLowerCase();const wn=$('#wsName');if(wn)wn.textContent=WS.home?'MiraiStack':(WS.name||'Your workspace');
  if(MODE!=='sales'){const f=$('#dialFab');if(f)f.hidden=true}})();
 
 /* ---------- people ---------- */
@@ -1442,7 +1490,7 @@ const teamNames=()=>[...new Set([me,...arr().flatMap(l=>[l.owner,l.updatedBy,...
 const arr=()=>[...leads.values()];
 const isOpenLead=l=>!WON.has(l.stage)&&!DEAD.has(l.stage);
 const kindLabel={revamp:'Revamp',down:'Site down',tender:'Tender',custom:'Added'};
-function stagePill(s){const c=WON.has(s)?'ok':DEAD.has(s)?'':(s==='Not contacted'||s==='Not started')?'warn':'blue';return `<span class="pill ${c}">${esc(s||'')}</span>`}
+function stagePill(s){const c=WON.has(s)?'ok':DEAD.has(s)?'':((s&&isNew(s))||s==='Not started')?'warn':'blue';return `<span class="pill ${c}">${esc(s||'')}</span>`}
 function banner(t){const b=$('#banner');b.textContent=t||'';b.style.display=t?'block':'none'}
 
 /* ---------- overview ---------- */
@@ -1454,7 +1502,7 @@ function renderOverview(){
  const web=L.filter(l=>l.kind==='revamp'||l.kind==='custom');
  const openWeb=web.filter(isOpenLead), won=web.filter(l=>WON.has(l.stage));
  const value=openWeb.reduce((s,l)=>s+(+l.price||0),0), hostWon=won.reduce((s,l)=>s+(+l.host||0),0);
- const contacted=web.filter(l=>l.stage&&l.stage!=='Not contacted').length;
+ const contacted=web.filter(l=>l.stage&&!isNew(l.stage)).length;
  $('#ovTitle').textContent=`${R(value)} of website work in the pipeline`;
  $('#ovSub').textContent=`${openWeb.length} open website leads at their quoted build price, plus ${R(openWeb.reduce((s,l)=>s+(+l.host||0),0))} a month in hosting if they all sign. Shared by the whole team; all amounts in Rand.`;
  const t=today(), soon=new Date();soon.setDate(soon.getDate()+7);const s7=soon.getFullYear()+'-'+pad(soon.getMonth()+1)+'-'+pad(soon.getDate());
@@ -1462,7 +1510,7 @@ function renderOverview(){
  const groups={};due.forEach(l=>{const k=l.next<t?'Overdue':l.next;(groups[k]=groups[k]||[]).push(l)});
  const keys=Object.keys(groups).sort((a,b)=>a==='Overdue'?-1:b==='Overdue'?1:a.localeCompare(b));
  const agenda=keys.length?keys.map(k=>`<div class="day ${k==='Overdue'?'late':''}"><span>${k==='Overdue'?'Overdue':(k===t?'Today, ':'')+esc(fmtD(k))}</span><span>${groups[k].length}</span></div>`+groups[k].slice(0,14).map(l=>`<div class="item"><div><button class="link" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${esc(l.first||l.call?.split('\n')[0]||l.sector||'')}</small></div>${stagePill(l.stage)}</div>`).join('')+(groups[k].length>14?`<p class="note">and ${groups[k].length-14} more: see All leads</p>`:'')).join(''):'<p class="note">Nothing due in the next seven days.</p>';
- const sc={};web.forEach(l=>sc[l.stage||'Not contacted']=(sc[l.stage||'Not contacted']||0)+1);const mx=Math.max(1,...Object.values(sc));
+ const sc={};web.forEach(l=>sc[l.stage||ST.first]=(sc[l.stage||ST.first]||0)+1);const mx=Math.max(1,...Object.values(sc));
  const bars=STAGES.filter(s=>sc[s]).map(s=>`<div class="bar"><span>${esc(s)}</span><span class="t"><i style="width:${sc[s]/mx*100}%;${WON.has(s)?'background:var(--ok)':DEAD.has(s)?'background:var(--ink2)':''}"></i></span><em>${sc[s]}</em></div>`).join('');
  const tend=L.filter(l=>l.kind==='tender'&&l.closes>=t&&!DEAD.has(l.stage)).sort((a,b)=>a.closes.localeCompare(b.closes)).slice(0,6);
  el.innerHTML=`<div class="figs">
@@ -1603,7 +1651,7 @@ function openLead(id){
  if(!$('#dlg').open)$('#dlg').showModal();
 }
 function renderLog(l){const list=Array.isArray(l.log)?l.log:(l.log?[{t:'',text:String(l.log)}]:[]);
- $('#e_logList').innerHTML=list.slice().reverse().map(x=>`<div class="le">${av(x.by?nm(x.by):'MiraiStack','xs')}<div><p>${esc(x.text)}</p><small>${esc(x.by?nm(x.by):'')}${x.by&&x.t?', ':''}${x.t?esc(new Date(x.t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</small></div></div>`).join('')||'<p class="note">Nothing logged yet.</p>';
+ $('#e_logList').innerHTML=list.slice().reverse().map(x=>`<div class="le">${av(x.by?nm(x.by):(WS.home?'MiraiStack':(WS.name||'Desk')),'xs')}<div><p>${esc(x.text)}</p><small>${esc(x.by?nm(x.by):'')}${x.by&&x.t?', ':''}${x.t?esc(new Date(x.t).toLocaleString('en-ZA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</small></div></div>`).join('')||'<p class="note">Nothing logged yet.</p>';
  resolveNames(list.map(x=>x.by));}
 const FIELD={e_resp:'resp',e_stage:'stage',e_next:'next',e_owner:'owner',e_priority:'priority',e_price:'price',e_contact:'contact',e_ref:'ref',e_dm:'dm',e_sector:'sector',e_phone:'phone',e_email:'email',e_wa:'wa',e_pkg:'pkg',e_location:'location',e_address:'address',e_budget:'budget',e_site:'site',e_need:'need',e_submit:'submit',e_barriers:'barriers',e_pains:'pains',e_research:'research'};
 const queue={};
@@ -1612,10 +1660,10 @@ async function save(id,patch,extra){const k=id,was=leads.get(id)?.stage;queue[k]
  catch(e){banner('Could not save: '+e.message)}});return queue[k]}
 $('#dBody').addEventListener('change',e=>{const f=FIELD[e.target.id];if(!f||!openId)return;let v=e.target.value;
  const l=leads.get(openId);if(f==='next'&&l.kind==='tender'){save(openId,{closes:v});return}
- if(f==='price')v=+v||0;if(f==='stage'){save(openId,stagePatch(l,v));return}if(f==='resp'){save(openId,{resp:v,respAt:today()});return}save(openId,{[f]:v})});
+ if(f==='price')v=+v||0;if(f==='stage'){const no=moveRefused(l,v);if(no){banner(no);e.target.value=l.stage||ST.first;return}save(openId,stagePatch(l,v));return}if(f==='resp'){save(openId,{resp:v,respAt:today()});return}save(openId,{[f]:v})});
 $('#dBody').addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details.rsec'))return;d.open?recShut.delete(d.dataset.sec):recShut.add(d.dataset.sec);localStorage.setItem('recShut',JSON.stringify([...recShut]))},true);
 $('#dBody').addEventListener('click',async e=>{
- const sp=e.target.closest('.spath [data-stage]');if(sp&&openId){const l=leads.get(openId);if(l&&l.stage!==sp.dataset.stage)save(openId,stagePatch(l,sp.dataset.stage));return}
+ const sp=e.target.closest('.spath [data-stage]');if(sp&&openId){const l=leads.get(openId);if(l&&l.stage!==sp.dataset.stage){const no=moveRefused(l,sp.dataset.stage);if(no)banner(no);else save(openId,stagePatch(l,sp.dataset.stage))}return}
  if(e.target.id==='e_logAdd'){const i=$('#e_log');const text=i.value.trim();if(!text)return;const l=leads.get(openId);
   i.value='';await save(openId,{},{push:{field:'log',item:{text}}});}
  if(e.target.id==='e_del'){if(e.target.dataset.sure){const id=openId;try{$('#dlg').close();await send([{col:'leads',id,del:true}])}catch(x){banner('Could not delete: '+x.message)}}else{e.target.dataset.sure=1;e.target.textContent='Press again to delete for everyone'}}
@@ -1638,7 +1686,7 @@ $('#leadsBody').addEventListener('click',e=>{const b=e.target.closest('[data-pg]
 $('#leadsBody').addEventListener('change',e=>{if(e.target.id!=='lPer')return;lPer=+e.target.value;localStorage.setItem('lPer',lPer);lPage=0;renderLeads()});
 ['tq','tLine','tWhen'].forEach(i=>$('#'+i).addEventListener('input',renderTenders));
 $('#newLead').addEventListener('click',async()=>{const id=newId('c');
- try{await send([{col:'leads',id,set:{kind:'custom',name:'New lead (double-click the name to rename)',stage:'Not contacted',next:today(),owner:me,log:[]}}]);openLead(id)}catch(x){banner('Could not add: '+x.message)}});
+ try{await send([{col:'leads',id,set:{kind:'custom',name:'New lead (double-click the name to rename)',stage:ST.first,next:today(),owner:me,log:[]}}]);openLead(id)}catch(x){banner('Could not add: '+x.message)}});
 /* name edit for custom leads */
 $('#dTitle').addEventListener('dblclick',()=>{const l=leads.get(openId);if(!l||canWrite===false)return;const i=document.createElement('input');i.value=l.name;i.className='btn';i.style.width='100%';$('#dTitle').replaceChildren(i);i.focus();i.addEventListener('change',()=>save(openId,{name:i.value.trim()||l.name}));i.addEventListener('blur',()=>{$('#dTitle').textContent=i.value.trim()||l.name})});
 
@@ -1660,7 +1708,7 @@ function startProp(id){editProp=null;const l=leads.get(id);fillLeadSelect();$('#
 function readProp(){const adds=allAddons().filter(a=>$('#ad_'+a.id).checked).map(a=>({id:a.id,qty:Math.max(1,+$('#aq_'+a.id).value||1)}));
  return {lead:$('#pLead').value||null,client:$('#pClient').value.trim(),contact:$('#pContact').value.trim(),email:$('#pEmail').value.trim(),site:$('#pSite').value.trim(),concept:$('#pConcept').value.trim(),valid:+$('#pValid').value||30,
   pkg:$('#pPkg').value,host:$('#pHost').value,offer:$('#pOffer').value,status:$('#pStatus').value,adds,found:$('#pFound').value,notes:$('#pNotes').value}}
-function calc(p){const pk=PRICE.packages.find(x=>x.id===p.pkg)||PRICE.packages[1],h=PRICE.hosting.find(x=>x.id===p.host)||PRICE.hosting[1];
+function calc(p){const pk=PRICE.packages.find(x=>x.id===p.pkg)||PRICE.packages[1]||{id:'',name:'',price:0,days:'',features:[]},h=PRICE.hosting.find(x=>x.id===p.host)||PRICE.hosting[1]||{id:'',name:'',price:0,d:''};
  const pct=p.offer==='launch'?20:p.offer==='npo'?30:0,disc=Math.round(pk.price*pct/100);
  const items=p.adds.map(a=>{const d=allAddons().find(x=>x.id===a.id);return d&&{...d,qty:a.qty,total:d.price*a.qty}}).filter(Boolean);
  const once=pk.price-disc+items.filter(i=>!i.rec).reduce((s,i)=>s+i.total,0),monthly=h.price+items.filter(i=>i.rec).reduce((s,i)=>s+i.total,0);
@@ -2061,7 +2109,7 @@ $('#sdMailto').addEventListener('click',()=>{saveFile(sendCtx.pdf,sendCtx.name);
  opened('Your email app should open with the text. Attach the PDF that just downloaded ('+sendCtx.name+'), then send.')});
 $('#sdClose').addEventListener('click',()=>$('#sendDlg').close());
 $('#sdSent').addEventListener('click',async()=>{const c=sendCtx,to=oneLine($('#sdTo').value);const ops=[{col:'proposals',id:c.propId,set:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to}}];
- if(c.lead&&leads.has(c.lead)){ops.push({col:'leads',id:c.lead,push:{field:'log',item:{text:'Proposal emailed'+(to?' to '+to:'')}}});if(['Not contacted','Not started'].includes(leads.get(c.lead).stage))ops.push({col:'leads',id:c.lead,set:{stage:'Contacted'}})}
+ if(c.lead&&leads.has(c.lead)){ops.push({col:'leads',id:c.lead,push:{field:'log',item:{text:'Proposal emailed'+(to?' to '+to:'')}}});{const l0=leads.get(c.lead);if(l0.kind!=='tender'&&isNew(l0.stage)&&ST.contacted)ops.push({col:'leads',id:c.lead,set:stagePatch(l0,ST.contacted)})}}
  try{await send(ops);$('#pStatus').value='Sent';$('#sendDlg').close();$('#pMsg').textContent='Marked as sent and added to the lead’s log.'}catch(x){$('#sdMsg').textContent='Could not update: '+x.message}});
 
 /* ---------- money: financial calendar and planning ---------- */
@@ -2220,18 +2268,23 @@ const addDays=(d,n)=>{const x=Dt(d||today());x.setDate(x.getDate()+n);return iso
 const daysSince=s=>s?Math.floor((Dt(today())-Dt(String(s).slice(0,10)))/864e5):null;
 const hasResp=l=>GOODR.has(l.resp)||BADR.has(l.resp)&&l.resp!=='No answer after follow-ups';
 function respPill(r,T){if(!r||r==='No response yet'||r==='Waiting')return `<span class="pill">${T?'Waiting':'No response yet'}</span>`;return `<span class="pill ${GOODR.has(r)?'ok':BADR.has(r)?'bad':'blue'}">${esc(r)}</span>`}
-function stagePatch(l,stage){const p={stage},t=today();
- if((!l.stage||l.stage==='Not contacted')&&stage!=='Not contacted'&&!l.contactedAt)p.contactedAt=t;
+/* Why a person can't move this lead to stage s by hand, or '' when they can. A "steps" pipeline
+   goes one stage forward at a time; back, Not now and Lost are always open. Tenders are not limited. */
+function moveRefused(l,s){if(!l||l.kind==='tender'||!PIPE||PIPE.moves!=='steps'||!s||DEAD.has(s))return '';
+ const i=STAGES.indexOf(l.stage||ST.first),j=STAGES.indexOf(s);if(i<0||j<0||DEAD.has(l.stage)||j<=i+1)return '';
+ return 'This pipeline moves one stage at a time: '+(l.name||'this lead')+' goes to '+STAGES[i+1]+' next.'}
+function stagePatch(l,stage){if(!stage)return {};const p={stage},t=today();
+ if(isNew(l.stage)&&!isNew(stage)&&!l.contactedAt)p.contactedAt=t;
  if(stage==='Submitted'&&!l.appliedAt)p.appliedAt=t;
- if(['Replied','Call booked','Scope confirmed'].includes(stage)&&(!l.resp||l.resp==='No response yet')){p.resp=stage==='Replied'?'Responded':'Interested';p.respAt=t}
+ if(['replied','meeting','qualified'].includes(roleOf(stage))&&l.kind!=='tender'&&(!l.resp||l.resp==='No response yet')){p.resp=roleOf(stage)==='replied'?'Responded':'Interested';p.respAt=t}
  if(WON.has(stage)&&!l.wonAt)p.wonAt=t;
  return p}
 const waNum=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='27'+d.slice(1);return d.length>=10?d:''};
 function contactLinks(l){const ph=String(l.phone||'').split(/[,;/]/)[0].trim(),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0];
  return [wa||/@/.test(em)?`<button class="btn sm pri" type="button" data-out="${esc(l.id)}">Send a message</button>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect Zoho to send from the desk</a>`):''].join('')}
 function pipeFigs(){const L=arr(),W=L.filter(l=>l.kind!=='tender'),T=L.filter(l=>l.kind==='tender'),t=today();
- const contacted=W.filter(l=>l.stage&&l.stage!=='Not contacted'),sent=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status));
- const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['Replied','Call booked','Scope confirmed','Quote accepted'].includes(l.stage)||WON.has(l.stage));
+ const contacted=W.filter(l=>l.stage&&!isNew(l.stage)),sent=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status));
+ const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['replied','meeting','qualified','accepted'].includes(roleOf(l.stage))||WON.has(l.stage));
  const due=L.filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage)));
  const applied=T.filter(l=>APPLIED.has(l.stage)),won=W.filter(l=>WON.has(l.stage));
  const rate=contacted.length?Math.round(responded.length/contacted.length*100):0;
@@ -2243,17 +2296,17 @@ function pipeCard(l){const T=l.kind==='tender',t=today(),late=l.next&&l.next<t&&
   ${l.next&&!DEAD.has(l.stage)?`<small class="${late?'amt-out':''}">${late?'Follow-up late: ':'Next: '}${esc(fmtD(l.next))}${l.fuCount?' · '+l.fuCount+' done':''}</small>`:''}</article>`}
 function renderBoard(){const L=arr().filter(l=>pKind==='web'?l.kind!=='tender':l.kind==='tender'),S=pKind==='web'?STAGES:TSTAGES,q=$('#pq').value.trim().toLowerCase(),o=$('#pOwner').value;
  const F=L.filter(l=>(!q||[l.name,l.sector,l.line,l.need].join(' ').toLowerCase().includes(q))&&(!o||(o==='me'?l.owner===me:o==='none'?!l.owner:l.owner===o)));
- const by={};F.forEach(l=>{const s=S.includes(l.stage)?l.stage:S[0];(by[s]=by[s]||[]).push(l)});
+ const by={};F.forEach(l=>{const s=S.includes(l.stage)?l.stage:(pKind==='web'&&ST[roleOf(l.stage)])||S[0];(by[s]=by[s]||[]).push(l)});
  return `<div class="board">${S.map(s=>{const c=(by[s]||[]).sort((a,b)=>(a.next||'9').localeCompare(b.next||'9'));const v=c.reduce((x,l)=>x+(+l.price||0),0);
   return `<section class="pcol${WON.has(s)?' won':DEAD.has(s)?' dead':''}" data-stage="${esc(s)}"><header><b>${esc(s)}</b><span>${c.length}${pKind==='web'&&v?' · '+R(v):''}</span></header><div class="pcards">${c.slice(0,80).map(pipeCard).join('')}${c.length>80?`<p class="note">${c.length-80} more</p>`:''}</div></section>`}).join('')}</div>`}
 function fuRow(l){const T=l.kind==='tender',n=(+l.fuCount||0)+1,ds=daysSince(l.lastTouch||l.contactedAt||l.appliedAt);
  return `<div class="furow"><div><button class="link" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button>
-  <small>${esc(T?'Applied':l.stage||'')} · ${!T&&(!l.stage||l.stage==='Not contacted')?'first contact':'follow-up '+n}${ds!=null?' · last contact '+(ds===0?'today':ds+' days ago'):''}${l.next?' · due '+esc(fmtD(l.next)):''}</small><div class="prow">${stagePill(l.stage)}${respPill(l.resp,T)}</div></div>
+  <small>${esc(T?'Applied':l.stage||'')} · ${!T&&isNew(l.stage)?'first contact':'follow-up '+n}${ds!=null?' · last contact '+(ds===0?'today':ds+' days ago'):''}${l.next?' · due '+esc(fmtD(l.next)):''}</small><div class="prow">${stagePill(l.stage)}${respPill(l.resp,T)}</div></div>
   <div class="fuacts">${contactLinks(l)}<button class="btn sm" type="button" data-fu="${esc(l.id)}" data-days="3">Done, again in 3 days</button><button class="btn sm" type="button" data-fu="${esc(l.id)}" data-days="7">Done, in a week</button><button class="btn sm pri" type="button" data-replied="${esc(l.id)}">${T?'They replied':'Client responded'}</button>${n>3&&!T?`<button class="btn sm" type="button" data-noanswer="${esc(l.id)}">No answer, park it</button>`:''}</div></div>`}
 function renderFollowups(){const t=today(),w=addDays(t,7);
  const L=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&(l.kind!=='tender'||APPLIED.has(l.stage)));
  const withD=L.filter(l=>l.next).sort((a,b)=>a.next.localeCompare(b.next)),late=withD.filter(l=>l.next<t),now=withD.filter(l=>l.next===t),week=withD.filter(l=>l.next>t&&l.next<=w);
- const noDate=L.filter(l=>!l.next&&l.stage&&l.stage!=='Not contacted'&&l.stage!=='Not started');
+ const noDate=L.filter(l=>!l.next&&l.stage&&!isNew(l.stage)&&l.stage!=='Not started');
  const grp=(h,list,cls)=>list.length?`<div class="hday ${cls||''}"><span>${h}</span><span class="note">${list.length}</span></div>${list.slice(0,60).map(fuRow).join('')}${list.length>60?`<p class="note">and ${list.length-60} more</p>`:''}`:'';
  return (grp('Late',late,'late')+grp('Today',now)+grp('Next 7 days',week)+grp('Contacted but no follow-up date',noDate))||'<p class="note">No follow-ups due. Set a next action date on a lead to schedule one.</p>'}
 function renderSentProps(){const P=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status)).sort((a,b)=>String(b.sentAt||b.updatedAt).localeCompare(String(a.sentAt||a.updatedAt)));
@@ -2283,19 +2336,19 @@ $('#pipeBody').addEventListener('dragstart',e=>{const c=e.target.closest('[data-
 $('#pipeBody').addEventListener('dragend',e=>{e.target.closest?.('[data-pid]')?.classList.remove('dragging');$$('.pcol.over').forEach(c=>c.classList.remove('over'))});
 $('#pipeBody').addEventListener('dragover',e=>{const c=e.target.closest('.pcol');if(!c||!dragId)return;e.preventDefault();$$('.pcol.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
 $('#pipeBody').addEventListener('drop',e=>{const c=e.target.closest('.pcol');if(!c||!dragId)return;e.preventDefault();const l=leads.get(dragId),s=c.dataset.stage;dragId=null;c.classList.remove('over');
- if(!l||l.stage===s)return;save(l.id,stagePatch(l,s),{push:{field:'log',item:{text:`Moved to ${s} on the pipeline board`}}})});
+ if(!l||l.stage===s)return;const no=moveRefused(l,s);if(no){banner(no);return}save(l.id,stagePatch(l,s),{push:{field:'log',item:{text:`Moved to ${s} on the pipeline board`}}})});
 $('#pipeBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.presp){const p=props.get(t.dataset.presp);if(!p)return;const v=t.value,ops=[{col:'proposals',id:p.id,set:{resp:v,respAt:today(),status:v==='Accepted'||v==='Declined'?v:'Sent'}}];
-  const l=p.lead&&leads.get(p.lead);if(l&&v!=='Waiting')ops.push({col:'leads',id:l.id,set:{resp:v==='Declined'?'Not interested':v==='Accepted'?'Interested':'Responded',respAt:today(),...(v==='Accepted'&&!WON.has(l.stage)?{stage:'Scope confirmed'}:{})},push:{field:'log',item:{text:`Proposal response: ${v}`}}});
+  const l=p.lead&&leads.get(p.lead);if(l&&v!=='Waiting')ops.push({col:'leads',id:l.id,set:{resp:v==='Declined'?'Not interested':v==='Accepted'?'Interested':'Responded',respAt:today(),...(v==='Accepted'&&!WON.has(l.stage)&&before(l.stage,'qualified')&&ST.qualified?{stage:ST.qualified}:{})},push:{field:'log',item:{text:`Proposal response: ${v}`}}});
   send(ops).catch(x=>banner('Could not save: '+x.message))}
  if(t.dataset.tresp){const l=leads.get(t.dataset.tresp);if(!l)return;const v=t.value,st=v==='Awarded'?'Won':v==='Not awarded'?'Lost':null;save(l.id,{resp:v,respAt:today(),...(st?stagePatch(l,st):{})},{push:{field:'log',item:{text:`Response: ${v}`}}})}
  if(t.dataset.lnext){save(t.dataset.lnext,{next:t.value})}});
 document.addEventListener('click',async e=>{
  const f=e.target.closest('[data-fu]');if(f){const l=leads.get(f.dataset.fu);if(!l)return;const n=(+l.fuCount||0)+1,nx=addDays(today(),+f.dataset.days);f.disabled=true;
-  await save(l.id,{fuCount:n,lastTouch:today(),next:nx,...((!l.stage||l.stage==='Not contacted')?stagePatch(l,'Contacted'):{})},{push:{field:'log',item:{text:`Follow-up ${n} done. Next follow-up ${fmtD(nx)}.`}}});return}
+  await save(l.id,{fuCount:n,lastTouch:today(),next:nx,...(l.kind!=='tender'&&isNew(l.stage)?stagePatch(l,ST.contacted):{})},{push:{field:'log',item:{text:`Follow-up ${n} done. Next follow-up ${fmtD(nx)}.`}}});return}
  const r=e.target.closest('[data-replied]');if(r){const l=leads.get(r.dataset.replied);if(!l)return;const T=l.kind==='tender';r.disabled=true;
-  await save(l.id,{resp:T?'Clarification asked':'Responded',respAt:today(),lastTouch:today(),...(!T&&['Not contacted','Contacted'].includes(l.stage||'Not contacted')?stagePatch(l,'Replied'):{})},{push:{field:'log',item:{text:T?'They replied':'Client responded'}}});return}
- const na=e.target.closest('[data-noanswer]');if(na){const l=leads.get(na.dataset.noanswer);if(!l)return;await save(l.id,{resp:'No answer after follow-ups',stage:'Not now (revisit)',next:addDays(today(),60)},{push:{field:'log',item:{text:'No answer after follow-ups. Parked; revisit in 60 days.'}}});return}
+  await save(l.id,{resp:T?'Clarification asked':'Responded',respAt:today(),lastTouch:today(),...(!T&&before(l.stage,'replied')?stagePatch(l,ST.replied):{})},{push:{field:'log',item:{text:T?'They replied':'Client responded'}}});return}
+ const na=e.target.closest('[data-noanswer]');if(na){const l=leads.get(na.dataset.noanswer);if(!l)return;await save(l.id,{resp:'No answer after follow-ups',...(l.kind==='tender'?{stage:'Not bidding'}:ST.paused?{stage:ST.paused}:{}),next:addDays(today(),60)},{push:{field:'log',item:{text:'No answer after follow-ups. Parked; revisit in 60 days.'}}});return}
  if(e.target.id==='pNewApp'){const id=newId('t');await send([{col:'leads',id,set:{name:'New project application',kind:'tender',line:'Freelance project',stage:'Submitted',appliedAt:today(),resp:'Waiting',owner:me,next:addDays(today(),5)}}]);openLead(id);$('#pNewApp')&&($('#dTitle').title='Double-click the name to rename it')}});
 
 /* ---------- accounts: bank statement import and books ---------- */
@@ -2558,7 +2611,7 @@ $('#evCancel').addEventListener('click',()=>$('#evDlg').close());
 $('#evDel').addEventListener('click',async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Press again to delete';return}try{await send([{col:'events',id:evEdit,del:true}]);$('#evDlg').close()}catch(x){$('#evMsg').textContent='Could not delete: '+x.message}});
 $('#evLeadsBtn').addEventListener('click',async()=>{const e=events.get(evEdit);if(!e)return;const d=evData();const lines=d.met.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){$('#evMsg').textContent='Write the people you met in "People met", one per line, then press this again.';return}
  const ops=lines.map(line=>{const parts=line.split(/\s*[,;|]\s*/),email=(line.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[])[0]||'',phone=(line.match(/\+?\d[\d\s-]{7,}\d/)||[])[0]||'';const words=parts.filter(p=>p&&p!==email&&p!==phone&&!/\d{5}/.test(p));
-  const person=words[0]||line,company=words[1]||'';return {col:'leads',id:newId('ev'),set:{name:company||person,dm:company?person:'',phone,email,kind:'custom',sector:d.brand==='FitSocial'?'FitSocial contact':'',source:'Event: '+d.title,stage:'Not contacted',owner:me,next:addDays(d.date>today()?d.date:today(),2),research:`Met at ${d.title} on ${fmtD(d.date)}. ${line}`},push:{field:'log',item:{text:`Met at ${d.title}`}}}});
+  const person=words[0]||line,company=words[1]||'';return {col:'leads',id:newId('ev'),set:{name:company||person,dm:company?person:'',phone,email,kind:'custom',sector:d.brand==='FitSocial'?'FitSocial contact':'',source:'Event: '+d.title,stage:ST.first,owner:me,next:addDays(d.date>today()?d.date:today(),2),research:`Met at ${d.title} on ${fmtD(d.date)}. ${line}`},push:{field:'log',item:{text:`Met at ${d.title}`}}}});
  try{for(let i=0;i<ops.length;i+=40)await send(ops.slice(i,i+40));await send([{col:'events',id:e.id,set:{...d,metDone:true,status:d.status==='Considering'||d.status==='Going'||d.status==='Registered'?'Attended':d.status}}]);$('#evMsg').textContent=`Added ${ops.length} lead${ops.length===1?'':'s'}, with a follow-up in two days. Find them in All leads or the Pipeline.`}catch(x){$('#evMsg').textContent='Could not add: '+x.message}});
 $('#evPromo').addEventListener('click',async()=>{const e=events.get(evEdit);if(!e||!e.date)return;const b=e.brand,pl=b==='FitSocial'?['TikTok','Instagram']:['LinkedIn','Instagram'];
  const mk=(t,d,f,p)=>({col:'content',id:newId('ct'),set:{title:t,brand:b,date:d,time:null,platforms:pl,format:f,pillar:p,status:'Idea',owner:me,event:e.id,caption:'',notes:`For ${e.title}${e.venue?' at '+e.venue:''}`}});
@@ -2720,7 +2773,7 @@ function svCard(s,ro){const inc=String(s.includes||'').split('\n').map(x=>x.trim
   <div class="svfoot"><span class="note">${n?`${n} lead${n>1?'s':''} interested`:''}${ro?'':(s.unit==='quote'||!+s.price?(n?' · ':'')+'Set a price to use it in proposals':'')}</span>${ro?'':`<button class="btn sm" type="button" data-svedit="${esc(s.id)}">Edit</button>`}</div></article>`}
 function renderServices(){const act=[...services.values()].filter(s=>!s.archived),au=act.filter(s=>s.line!=='Web and digital').sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name)),wd=act.filter(s=>s.line==='Web and digital');
  $('#svAuto').innerHTML=au.length?`<div class="svgrid">${au.map(s=>svCard(s)).join('')}</div>`:`<div class="empty"><h3 style="margin:0">No Automations services yet</h3><p>Load the services MiraiStack took over from Kengan Automations, then set prices on the ones you sell.</p><button class="btn pri" type="button" id="svSeed">Load the Automations services</button></div>`;
- const web=[...PRICE.packages.map(p=>({id:'pk-'+p.id,name:p.name+' website',priceText:R(p.price)+' once-off',desc:p.days+'.',includes:p.features.join('\n')})),
+ const web=!WS.home?wd:[...PRICE.packages.map(p=>({id:'pk-'+p.id,name:p.name+' website',priceText:R(p.price)+' once-off',desc:p.days+'.',includes:p.features.join('\n')})),
   {id:'hosting',name:'Hosting, email and maintenance',priceText:'From '+R(PRICE.hosting[0].price)+' a month',desc:'Hosting, SSL, daily backups and support, billed monthly.',includes:PRICE.hosting.map(h=>`${h.name} ${R(h.price)} a month: ${h.d}`).join('\n')},
   {id:'seo',name:'SEO plans',priceText:'From R499 a month',desc:'Monthly search optimisation, reporting and local SEO.',includes:PRICE.addons.filter(a=>/^SEO/.test(a.name)).map(a=>`${a.name}: ${R(a.price)} a month`).join('\n')},
   {id:'addons',name:'Website add-ons',priceText:'Priced per item',desc:'Extras that go on any website proposal.',includes:PRICE.addons.filter(a=>!/^SEO/.test(a.name)).map(a=>`${a.name}: ${R(a.price)}${a.unit==='month'?' a month':a.unit==='once'?'':' per '+a.unit}`).join('\n')},...wd];
@@ -2897,7 +2950,7 @@ $('#liCancel').addEventListener('click',()=>$('#liDlg').close());
 $('#liGo').addEventListener('click',async()=>{const upd=$('#liUpd').checked,ops=[],ids=new Set(leads.keys()),now=new Date().toISOString();let a=0,u=0;
  for(const r of li.rows){if(r.ex){if(!upd||!Object.keys(r.ch).length)continue;ops.push({col:'leads',id:r.ex.id,set:r.ch,push:{field:'log',item:{text:'Details updated from the uploaded list '+li.file+': '+Object.keys(r.ch).map(hLabel).join(', ')}}});u++;continue}
   const base=({revamp:'w',down:'d',tender:'t',custom:'c'})[r.kind]+'-'+(r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,56)||'lead');let id=base,n=2;while(ids.has(id))id=base+'-'+n++;ids.add(id);
-  const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':'Not contacted',...(T?{list:'open',priority:'B',line:'Web & Digital'}:{next:today()}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
+  const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':ST.first,...(T?{list:'open',priority:'B',line:'Web & Digital'}:{next:today()}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
  ops.forEach(o=>{for(const k of Object.keys(o.set))if(o.set[k]===undefined)delete o.set[k]});
  $('#liGo').disabled=true;try{for(let i=0;i<ops.length;i+=40){$('#liMsg').textContent=`Saving ${Math.min(i+40,ops.length)} of ${ops.length}…`;await send(ops.slice(i,i+40))}
   $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list.`;li=null}
@@ -2911,7 +2964,60 @@ function applyPricing(o){pricing=o||{};const sig=JSON.stringify([pricing.pk,pric
  [...$('#pPkg').options].forEach(o=>{const p=PRICE.packages.find(x=>x.id===o.value);if(p)o.text=`${p.name}: ${R(p.price)}`});[...$('#pHost').options].forEach(o=>{const h=PRICE.hosting.find(x=>x.id===o.value);if(h)o.text=`${h.name}: ${R(h.price)} a month`});
  try{renderAdds();renderPaper()}catch{}}
 const unitLabel=u=>({once:'once-off',month:'a month',form:'per form',page:'per page',mailbox:'per mailbox a month'})[u]||u||'';
+/* ---------- Settings, Pipeline ---------- */
+const PIPES=(WS.pipes&&Array.isArray(WS.pipes.templates))?WS.pipes:{roles:[],templates:[],max:20};
+let ppDraft=null,ppMsg='';
+const ppFrom=p=>({template:p.template||'custom',moves:p.moves==='steps'?'steps':'free',stages:p.stages.map(x=>({name:x.name,role:x.role,orig:x.name}))});
+const ppDirty=()=>ppDraft&&JSON.stringify({t:ppDraft.template,m:ppDraft.moves,s:ppDraft.stages.map(x=>[x.name.trim(),x.role])})!==JSON.stringify({t:PIPE.template,m:PIPE.moves||'free',s:PIPE.stages.map(x=>[x.name,x.role])});
+function renderPipe(){const box=$('#stPipe');if(!box||!PIPE)return;if(!ppDraft)ppDraft=ppFrom(PIPE);const D=ppDraft;
+ const count={};arr().forEach(l=>{if(l.kind!=='tender'){const k=STAGES.includes(l.stage)?l.stage:ST[roleOf(l.stage)]||ST.first;count[k]=(count[k]||0)+1}});
+ const roleOpts=r=>PIPES.roles.map(x=>`<option value="${esc(x.id)}"${x.id===r?' selected':''}>${esc(x.label)}</option>`).join('');
+ const hint=r=>(PIPES.roles.find(x=>x.id===r)||{}).hint||'';
+ box.innerHTML=`<h3 style="margin:0 0 8px">Start from a template</h3><div class="pptpl" role="group" aria-label="Pipeline templates">${PIPES.templates.map(t=>`<button type="button" data-pptpl="${esc(t.id)}" aria-pressed="${D.template===t.id}"><b>${esc(t.name)}</b><small>${esc(t.for)}</small><small>${t.stages.length} stages</small></button>`).join('')}</div>
+ <div class="card" style="margin-bottom:12px"><div class="ghead"><h3 style="margin:0">Stages${D.template==='custom'?' (custom)':''}</h3><span class="note">${D.stages.length} of ${PIPES.max}</span></div>
+ ${D.stages.map((x,i)=>`<div class="pprow"><div class="ppmv"><button class="btn sm" type="button" data-ppup="${i}" aria-label="Move ${esc(x.name)} up" ${i?'':'disabled'}>&#8593;</button><button class="btn sm" type="button" data-ppdn="${i}" aria-label="Move ${esc(x.name)} down" ${i<D.stages.length-1?'':'disabled'}>&#8595;</button></div>
+  <input class="stin" value="${esc(x.name)}" maxlength="40" data-ppname="${i}" aria-label="Stage ${i+1} name">
+  <select class="stin" data-pprole="${i}" aria-label="What ${esc(x.name)} means" title="${esc(hint(x.role))}">${roleOpts(x.role)}</select>
+  <p class="note">${x.orig&&count[x.orig]?count[x.orig]+' lead'+(count[x.orig]>1?'s':''):''}</p>
+  <button class="btn sm" type="button" data-ppdel="${i}" ${D.stages.length>3?'':'disabled'}>Remove</button></div>`).join('')}
+ <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn sm" type="button" id="ppAdd" ${D.stages.length<PIPES.max?'':'disabled'}>Add a stage</button></div></div>
+ <div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">Moving leads</h3>
+ <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 8px"><input type="radio" name="ppMoves" value="free" ${D.moves!=='steps'?'checked':''}><span><b>Any stage</b><br><span class="note">Drag a lead to any stage on the board, or pick any stage on the lead.</span></span></label>
+ <label style="display:flex;gap:8px;align-items:flex-start;margin:0"><input type="radio" name="ppMoves" value="steps" ${D.moves==='steps'?'checked':''}><span><b>One step at a time</b><br><span class="note">Forward one stage at a time, so no step is skipped. Moving back, Not now and Lost are always allowed. Orbit's own moves (a reply, a paid deposit) still go straight to their stage.</span></span></label></div>
+ <p class="note" style="margin:0 0 10px">What each stage means: ${PIPES.roles.map(x=>'<b>'+esc(x.label)+'</b> '+esc(x.hint.charAt(0).toLowerCase()+x.hint.slice(1))).join('; ')}.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri" type="button" id="ppSave" ${ppDirty()?'':'disabled'}>Save the pipeline</button><button class="btn" type="button" id="ppUndo" ${ppDirty()?'':'disabled'}>Undo changes</button><p class="note" id="ppMsg" role="status" style="margin:0">${esc(ppMsg)}</p></div>`}
+function ppCheck(D){const names=D.stages.map(x=>x.name.replace(/\s+/g,' ').trim());if(names.some(x=>!x))return 'Every stage needs a name.';
+ const low=names.map(x=>x.toLowerCase()),dup=low.find((x,i)=>low.indexOf(x)!==i);if(dup)return 'Two stages are called "'+names[low.indexOf(dup)]+'". Give each its own name.';
+ if(D.stages[0].role!=='new')return 'The first stage is where new leads start: set it to New.';if(D.stages.filter(x=>x.role==='new').length>1)return 'Only one stage can be New.';
+ if(!D.stages.some(x=>WON_R.has(x.role)))return 'Add a stage for won deals, so Orbit knows who your clients are.';if(!D.stages.some(x=>x.role==='lost'))return 'Add a stage for lost deals.';return ''}
+/* Where each lead goes when the pipeline changes: same name, else its renamed stage, else the stage with the same meaning, else the start. */
+function ppMoves(D){const names=new Set(D.stages.map(x=>x.name.trim())),renamed={};D.stages.forEach(x=>{if(x.orig&&x.orig!==x.name.trim())renamed[x.orig]=x.name.trim()});
+ const byRole=r=>(D.stages.find(x=>x.role===r)||D.stages[0]).name.trim(),ops=[];
+ arr().forEach(l=>{if(l.kind==='tender')return;const cur=l.stage||'';if(!cur||names.has(cur))return;const to=renamed[cur]&&names.has(renamed[cur])?renamed[cur]:byRole(roleOf(cur));
+  if(to!==cur)ops.push({col:'leads',id:l.id,set:{stage:to},push:{field:'log',item:{text:`Pipeline changed: ${cur} is now ${to}`}}})});return ops}
+$('#stPipe').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!ppDraft)return;const D=ppDraft;ppMsg='';
+ if(b.dataset.pptpl){const t=PIPES.templates.find(x=>x.id===b.dataset.pptpl);if(!t)return;
+  // Keep the current stage names as "orig" where the meaning matches, so leads follow their stage.
+  const left=[...D.stages];D.stages=t.stages.map(x=>{const k=left.findIndex(y=>y.role===x.role);const o=k>=0?left.splice(k,1)[0].orig:null;return {name:x.name,role:x.role,orig:o}});D.template=t.id;ppMsg='Template loaded. Check the stages, then save.';renderPipe();return}
+ const i=+(b.dataset.ppup??b.dataset.ppdn??b.dataset.ppdel??-1);
+ if(b.dataset.ppup!=null&&i>0){[D.stages[i-1],D.stages[i]]=[D.stages[i],D.stages[i-1]];D.template='custom'}
+ else if(b.dataset.ppdn!=null&&i<D.stages.length-1){[D.stages[i+1],D.stages[i]]=[D.stages[i],D.stages[i+1]];D.template='custom'}
+ else if(b.dataset.ppdel!=null&&D.stages.length>3){D.stages.splice(i,1);D.template='custom'}
+ else if(b.id==='ppAdd'&&D.stages.length<PIPES.max){const at=D.stages.findIndex(x=>WON_R.has(x.role)||DEAD_R.has(x.role));D.stages.splice(at<0?D.stages.length:at,0,{name:'New stage',role:'open',orig:null});D.template='custom'}
+ else if(b.id==='ppUndo'){ppDraft=null}
+ else if(b.id==='ppSave'){const no=ppCheck(D);if(no){ppMsg=no;renderPipe();return}
+  const set={template:D.template,moves:D.moves,stages:D.stages.map(x=>({name:x.name.replace(/\s+/g,' ').trim(),role:x.role}))},moves=ppMoves(D);
+  b.disabled=true;$('#ppMsg').textContent='Saving…';
+  try{await send([{col:'settings',id:'pipeline',set}]);for(let k=0;k<moves.length;k+=40)await send(moves.slice(k,k+40));
+   ppDraft=null;ppMsg='Saved.'+(moves.length?' '+moves.length+' lead'+(moves.length>1?'s':'')+' moved to their new stage.':'')}
+  catch(x){ppMsg='Could not save: '+x.message}}
+ renderPipe()});
+$('#stPipe').addEventListener('input',e=>{const t=e.target;if(!ppDraft)return;if(t.dataset.ppname!=null){ppDraft.stages[+t.dataset.ppname].name=t.value;ppDraft.template='custom';const sv=$('#ppSave'),u=$('#ppUndo');if(sv)sv.disabled=!ppDirty();if(u)u.disabled=!ppDirty()}});
+$('#stPipe').addEventListener('change',e=>{const t=e.target;if(!ppDraft)return;
+ if(t.dataset.pprole!=null){ppDraft.stages[+t.dataset.pprole].role=t.value;ppDraft.template='custom';renderPipe()}
+ else if(t.name==='ppMoves'){ppDraft.moves=t.value;renderPipe()}});
 function renderSettings(){const inside=sel=>document.activeElement&&document.activeElement.closest(sel);
+ if(!inside('#stPipe')&&!ppDirty())renderPipe();
  if(!inside('#stPrice')){const tbl=(title,headCols,rows)=>`<div class="card" style="margin-bottom:16px"><h3>${title}</h3><div class="scroll"><table class="stack"><thead><tr>${headCols.map(h=>`<th${h==='Price (R)'?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`,inp=(g,id,v,d)=>`<input class="stin num" type="number" min="0" step="1" value="${v}" data-pp="${g}:${id}" aria-label="Price">${v!==d?`<br><span class="note">Standard ${esc(R(d))}</span>`:''}`;
   $('#stPrice').innerHTML=tbl('Website packages',['Package','Price (R)','Delivery time'],PRICE.packages.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${inp('pk',p.id,p.price,PRICE_DEF.packages[i].price)}</td><td><input class="stin" value="${esc(p.days)}" data-pp="days:${p.id}" aria-label="Delivery time"></td></tr>`))
    +tbl('Hosting, a month',['Plan','Price (R)','What is included'],PRICE.hosting.map((h,i)=>`<tr><td><b>${esc(h.name)}</b></td><td class="num">${inp('host',h.id,h.price,PRICE_DEF.hosting[i].price)}</td><td>${esc(h.d)}</td></tr>`))
@@ -2990,7 +3096,7 @@ function repStats(name,from){
  const P=[...props.values()].filter(p=>p.by===name||leads.get(p.lead)?.owner===name);
  const sent=P.filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status)),sentP=sent.filter(p=>String(p.sentAt||p.updatedAt||'').slice(0,10)>=from);
  const won=L.filter(l=>WON.has(l.stage)),wonP=won.filter(l=>String(l.wonAt||'')>=from);
- const contacted=W.filter(l=>l.stage&&l.stage!=='Not contacted');
+ const contacted=W.filter(l=>l.stage&&!isNew(l.stage));
  return {L,W,open:L.filter(isOpenLead),calls,spoke,talk,emails,P,sent,sentP,acc:P.filter(p=>p.status==='Accepted'),won,wonP,contacted,conv:contacted.length?W.filter(l=>WON.has(l.stage)).length/contacted.length:0}}
 
 /* team info (admins): rates, extensions, mailbox status */
@@ -3016,7 +3122,7 @@ function renderMyOverview(){const el=$('#ovBody');
  $('#ovTitle').textContent=`Your desk, ${me}`;
  $('#ovSub').textContent=`Your leads, calls, proposals and commission. ${arr().filter(l=>!l.owner&&isOpenLead(l)).length} unassigned leads are free to pick up in All leads.`;
  const due=S.open.filter(l=>l.next&&l.next<=addDays(t,7)).sort((a,b)=>a.next.localeCompare(b.next)||String(a.name).localeCompare(b.name));
- const sc={};S.W.forEach(l=>sc[l.stage||'Not contacted']=(sc[l.stage||'Not contacted']||0)+1);const mx=Math.max(1,...Object.values(sc));
+ const sc={};S.W.forEach(l=>sc[l.stage||ST.first]=(sc[l.stage||ST.first]||0)+1);const mx=Math.max(1,...Object.values(sc));
  const bars=STAGES.filter(s=>sc[s]).map(s=>`<div class="bar"><span>${esc(s)}</span><span class="t"><i style="width:${sc[s]/mx*100}%;${WON.has(s)?'background:var(--ok)':DEAD.has(s)?'background:var(--ink2)':''}"></i></span><em>${sc[s]}</em></div>`).join('');
  const P=S.P.slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).slice(0,6);
  el.innerHTML=`<div class="figs">
@@ -3064,18 +3170,18 @@ function renderCommission(){if(!leadsReady){$('#cmBody').innerHTML='<p class="no
    sets the response, can update the lead's latest proposal, and suggests the next call date (d days, null = none). */
 const DISPO=[
  {g:'No connection',o:'No answer',d:2},
- {g:'No connection',o:'Left voicemail',d:3,st:'Contacted'},
+ {g:'No connection',o:'Left voicemail',d:3,st:'contacted'},
  {g:'No connection',o:'Wrong number',d:null},
- {g:'Talked',o:'Call back later',d:3,st:'Contacted',resp:'Responded'},
- {g:'Talked',o:'Not interested right now',d:90,st:'Not now (revisit)',resp:'Not interested'},
- {g:'Talked',o:'Do not call again',d:null,st:'Lost / opted out',resp:'Not interested'},
- {g:'Moving forward',o:'Interested: send the concept',d:2,st:'Replied',resp:'Interested'},
- {g:'Moving forward',o:'Meeting booked',d:2,st:'Call booked',resp:'Interested'},
- {g:'Moving forward',o:'Scope agreed: send the proposal',d:1,st:'Scope confirmed',resp:'Interested'},
- {g:'Proposal',o:'Reviewing the proposal',d:3,st:'Scope confirmed',prop:'Sent'},
- {g:'Proposal',o:'Accepted: send the deposit invoice',d:2,st:'Quote accepted',prop:'Accepted',resp:'Interested'},
- {g:'Proposal',o:'Declined the proposal',d:null,st:'Lost / opted out',prop:'Declined',resp:'Not interested'},
- {g:'Proposal',o:'Deposit paid',d:null,st:'Deposit paid (won)',prop:'Accepted',resp:'Interested'}];
+ {g:'Talked',o:'Call back later',d:3,st:'contacted',resp:'Responded'},
+ {g:'Talked',o:'Not interested right now',d:90,st:'paused',resp:'Not interested'},
+ {g:'Talked',o:'Do not call again',d:null,st:'lost',resp:'Not interested'},
+ {g:'Moving forward',o:'Interested: send the concept',d:2,st:'replied',resp:'Interested'},
+ {g:'Moving forward',o:'Meeting booked',d:2,st:'meeting',resp:'Interested'},
+ {g:'Moving forward',o:'Scope agreed: send the proposal',d:1,st:'qualified',resp:'Interested'},
+ {g:'Proposal',o:'Reviewing the proposal',d:3,st:'qualified',prop:'Sent'},
+ {g:'Proposal',o:'Accepted: send the deposit invoice',d:2,st:'accepted',prop:'Accepted',resp:'Interested'},
+ {g:'Proposal',o:'Declined the proposal',d:null,st:'lost',prop:'Declined',resp:'Not interested'},
+ {g:'Proposal',o:'Deposit paid',d:null,st:'won',prop:'Accepted',resp:'Interested'}];
 const TDISPO=[
  {g:'No connection',o:'No answer',d:2},
  {g:'No connection',o:'Left voicemail',d:3},
@@ -3086,17 +3192,19 @@ const TDISPO=[
  {g:'Outcome',o:'Not awarded',d:null,st:'Lost',resp:'Not awarded'}];
 const dispoFor=l=>l?.kind==='tender'?TDISPO:DISPO;
 const latestProp=id=>[...props.values()].filter(p=>p.lead===id).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
+/* A website disposition names a role; a tender one names the tender stage. */
+const dst=(D,l)=>!D||!D.st?null:l&&l.kind==='tender'?D.st:ST[D.st]||null;
 function stageMoves(cur,st,T){const SL=T?TSTAGES:STAGES;cur=cur||SL[0];if(!st||st===cur)return false;if(DEAD.has(st))return true;if(DEAD.has(cur))return true;return SL.indexOf(st)>SL.indexOf(cur)}
 function dispoEffect(l,D){if(!l||!D)return '';const T=l.kind==='tender',bits=[];
- if(D.st&&stageMoves(l.stage,D.st,T))bits.push('moves to '+D.st);else bits.push('stays at '+(l.stage||(T?'Not started':'Not contacted')));
+ const to=dst(D,l);if(to&&stageMoves(l.stage,to,T))bits.push('moves to '+to);else bits.push('stays at '+(l.stage||(T?'Not started':ST.first)));
  if(D.prop){const P=latestProp(l.id);bits.push(P?(P.status===D.prop?'proposal already '+D.prop:'proposal marked '+D.prop):'no proposal yet'+(D.prop==='Sent'?'':': make one from the lead'))}
- if(D.st==='Deposit paid (won)')bits.push('counts as a paying client for commission');
+ if(!T&&D.st==='won')bits.push('counts as a paying client for commission');
  if(D.o==='Do not call again')bits.push('POPIA: no further contact');
  return bits.join(', ')}
 
 let payAsk='',dFindMap=new Map();let dSel=null,dOut='',dStart=0,dSecs=0,dTimer=0,dNotes='';
 function dialQueue(){const t=today(),w=$('#dqWhich').value,free=$('#dqFree').checked;
- return arr().filter(l=>isOpenLead(l)&&phoneOf(l)&&(l.owner===me||(free&&!l.owner))&&(w==='all'||(w==='due'?(l.next&&l.next<=t):(!l.stage||l.stage==='Not contacted'||l.stage==='Not started'))))
+ return arr().filter(l=>isOpenLead(l)&&phoneOf(l)&&(l.owner===me||(free&&!l.owner))&&(w==='all'||(w==='due'?(l.next&&l.next<=t):(isNew(l.stage)||l.stage==='Not started'))))
   .sort((a,b)=>String(a.next||'9').localeCompare(String(b.next||'9'))||String(a.name).localeCompare(String(b.name)))}
 function stopTimer(){if(dStart){dSecs=Math.round((Date.now()-dStart)/1000);dStart=0}clearInterval(dTimer);dTimer=0}
 function startTimer(){stopTimer();dSecs=0;dStart=Date.now();dTimer=setInterval(()=>{$$('.dTime').forEach(e=>e.textContent=mmss((Date.now()-dStart)/1000))},1000)}
@@ -3199,7 +3307,7 @@ async function saveCall(next){const l=leads.get(dSel);if(!l)return;const msg=$('
  if(!D){msg.textContent='Pick how the call went first.';return}
  const notes=$('#dNotes').value.trim(),nx=$('#dNext').value,T=l.kind==='tender',t=today(),secs=WP.wrap&&WP.wrap.lead===l.id?WP.wrap.secs:dSecs;
  let p={lastTouch:t,fuCount:(+l.fuCount||0)+1};if(!l.owner)p.owner=me;p.next=nx||'';
- if(D.st&&stageMoves(l.stage,D.st,T))p={...p,...stagePatch(l,D.st)};
+ if(dst(D,l)&&stageMoves(l.stage,dst(D,l),T))p={...p,...stagePatch(l,dst(D,l))};
  if(D.resp){p.resp=D.resp;p.respAt=t}
  const how=WP.wrap&&WP.wrap.lead===l.id?'browser':'phone';
  const text=`Call${secs?' ('+mmss(secs)+')':''}: ${D.o}${notes?'. '+notes:''}`;
@@ -3292,13 +3400,13 @@ $('#dqWhich').addEventListener('change',()=>{dSel=null;renderDialer()});$('#dqFr
 $('#sdZoho').addEventListener('click',async()=>{const b=$('#sdZoho'),c=sendCtx;if(!c)return;b.disabled=true;$('#sdMsg').textContent='Sending from '+profile.mail.user+'…';
  try{const r=await api('/api/desk/mail',{lead:c.lead&&leads.has(c.lead)?c.lead:'',to:$('#sdTo').value,subject:$('#sdSubj').value,text:$('#sdBody').value,attach:{name:c.name,type:'application/pdf',data:await fileB64(c.pdf)}});
   const to=oneLine($('#sdTo').value),ops=[{col:'proposals',id:c.propId,set:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to}}];
-  if(c.lead&&leads.has(c.lead)&&['Not contacted','Not started'].includes(leads.get(c.lead).stage))ops.push({col:'leads',id:c.lead,set:stagePatch(leads.get(c.lead),'Contacted')});
+  if(c.lead&&leads.has(c.lead)&&leads.get(c.lead).kind!=='tender'&&isNew(leads.get(c.lead).stage)&&ST.contacted)ops.push({col:'leads',id:c.lead,set:stagePatch(leads.get(c.lead),ST.contacted)});
   await send(ops);$('#pStatus').value='Sent';$('#sendDlg').close();$('#pMsg').textContent=r.message+'. Marked as sent and logged on the lead.'}catch(x){$('#sdMsg').textContent=x.message}finally{b.disabled=false}});
 
 /* ---------- today: the day's leads, one after another ---------- */
 let tySel=null,tyOut='',tyCh='Call',tyNotes='',tyLast='',tyScope=localStorage.msTyScope||'both';const tySkip=new Set();
 const TY_CH=['Call','WhatsApp','Email','In person'];
-const MSG_DISPO=[{g:'Sent',o:'Message sent, waiting for a reply',d:3,st:'Contacted'},...DISPO.filter(x=>x.g!=='No connection')];
+const MSG_DISPO=[{g:'Sent',o:'Message sent, waiting for a reply',d:3,st:'contacted'},...DISPO.filter(x=>x.g!=='No connection')];
 const tyDispo=l=>l?.kind==='tender'?TDISPO:tyCh==='Call'?DISPO:MSG_DISPO;
 // Web responses the team has not acted on yet: the website entries at the end of the log.
 const webUnread=l=>{const L=l.log||[],w=[];for(let i=L.length-1;i>=0&&L[i]?.web;i--)w.push(L[i]);return w};
@@ -3306,7 +3414,7 @@ function tyReason(l,t,cbs){const cb=cbs.get(l.id);if(cb)return{p:0,why:'Callback
  const w=webUnread(l);if(w.length)return{p:1,why:w.some(x=>/Quote accepted/.test(x.text))?'Accepted the quote on the website':w.some(x=>x.feedback)?'Sent feedback on the website':'Booked a callback on the website',cls:'ok'};
  if(l.next&&l.next<t){const n=daysSince(l.next);return{p:2,why:'Late by '+n+' day'+(n===1?'':'s'),cls:'bad'}}
  if(l.next===t)return{p:3,why:'Due today',cls:'warn'};
- if(l.kind!=='tender'&&(!l.stage||l.stage==='Not contacted')&&!l.next)return{p:4,why:'New lead'+(l.wave?', wave '+String(l.wave).split(' ')[0]:''),cls:''};
+ if(l.kind!=='tender'&&isNew(l.stage)&&!l.next)return{p:4,why:'New lead'+(l.wave?', wave '+String(l.wave).split(' ')[0]:''),cls:''};
  return null}
 function tyList(){const t=today(),cbs=new Map();
  for(const e of events.values())if(e&&e.type==='Callback'&&e.lead&&e.date===t&&e.status!=='Cancelled'&&(!e.host||e.host===me||!isEmp()))cbs.set(e.lead,e);
@@ -3346,7 +3454,7 @@ async function tySave(next){const l=leads.get(tySel);if(!l)return;const msg=$('#
  if(!D){msg.textContent='Pick how it went first.';return}
  const notes=$('#tyNotes').value.trim(),nx=$('#tyNext').value,T=l.kind==='tender',t=today();
  let p={lastTouch:t,fuCount:(+l.fuCount||0)+1,next:nx||''};if(!l.owner)p.owner=me;
- if(D.st&&stageMoves(l.stage,D.st,T))p={...p,...stagePatch(l,D.st)};if(D.resp){p.resp=D.resp;p.respAt=t}
+ if(dst(D,l)&&stageMoves(l.stage,dst(D,l),T))p={...p,...stagePatch(l,dst(D,l))};if(D.resp){p.resp=D.resp;p.respAt=t}
  const item={text:`${tyCh}: ${D.o}${notes?'. '+notes:''}`};if(tyCh==='Call')item.call={outcome:D.o,secs:0,how:'phone',spoke:/^(Talked|Moving forward|Proposal|Outcome)$/.test(D.g)};
  const ops=[{col:'leads',id:l.id,set:p,push:{field:'log',item}}];
  const P=latestProp(l.id);if(D.prop&&P&&P.status!==D.prop)ops.push({col:'proposals',id:P.id,set:{status:D.prop,...(D.prop==='Sent'&&!P.sentAt?{sentAt:new Date().toISOString()}:{})}});
@@ -3370,13 +3478,14 @@ const OUT_TPL=[
  {k:'fu2',n:'Follow-up: last message',next:21,fu:1},
  {k:'prop',n:'Nudge about the proposal',next:3,fu:1,ok:l=>!!latestProp(l.id)},
  {k:'cb',n:'Confirm the callback',next:null,ok:l=>!!l.callback?.date},
- {k:'dep',n:'Quote accepted: deposit next',next:2,ok:l=>l.stage==='Quote accepted'}];
+ {k:'dep',n:'Quote accepted: deposit next',next:2,ok:l=>roleOf(l.stage)==='accepted'}];
 const OPT_OUT='If you would rather not hear from us again, reply "no thanks" and we will not contact you again.';
 const firstName=l=>(String(l.dm||l.contact||'').replace(/\(.*?\)/g,'').trim().split(/\s+/)[0]||'').replace(/[^\p{L}'-]/gu,'');
-function bestTpl(l){const P=latestProp(l.id);if(l.callback?.date&&l.callback.date>=today())return 'cb';if(l.stage==='Quote accepted')return 'dep';
- if(P&&(P.status==='Sent'||P.sentAt)&&!WON.has(l.stage))return 'prop';if(!l.stage||l.stage==='Not contacted')return 'first';return (+l.fuCount||0)>=2?'fu2':'fu1'}
+function bestTpl(l){const P=latestProp(l.id);if(l.callback?.date&&l.callback.date>=today())return 'cb';if(roleOf(l.stage)==='accepted')return 'dep';
+ if(P&&(P.status==='Sent'||P.sentAt)&&!WON.has(l.stage))return 'prop';if(isNew(l.stage))return 'first';return (+l.fuCount||0)>=2?'fu2':'fu1'}
 function outText(l,k,ch){const hi='Hi '+(firstName(l)||'there')+',',biz=l.gen?.d?.name||l.name,cu=safeUrl(l.concept),rv=safeUrl(l.review),em=ch==='email',P=latestProp(l.id);
- const sign=em?`\n\nKind regards,\n${me}\nMiraiStack\ninfo@miraistack.co.za | www.miraistack.co.za\n\n${OPT_OUT}`:`\n${me}, MiraiStack`;
+ const C=invCo(),cn=WS.home?'MiraiStack':(C.name||WS.name||''),cl=WS.home?'info@miraistack.co.za | www.miraistack.co.za':[C.email,C.web].filter(Boolean).join(' | ');
+ const sign=em?`\n\nKind regards,\n${me}${cn?'\n'+cn:''}${cl?'\n'+cl:''}\n\n${OPT_OUT}`:`\n${me}${cn?', '+cn:''}`;
  const fill=s=>String(s||'').replace(/\[Your name\]/g,me);
  // After the greeting: a new paragraph with a capital in email, the same line in WhatsApp and SMS.
  const say=s=>hi+(em?'\n\n'+s[0].toUpperCase()+s.slice(1):' '+s);
@@ -3399,7 +3508,7 @@ function openOut(id,ch){const l=leads.get(id);if(!l)return;otLead=id;const ph=ph
 function outFill(){const l=leads.get(otLead);if(!l)return;const ch=$('#otCh').value,k=$('#otTpl').value,m=outText(l,k,ch),T=OUT_TPL.find(t=>t.k===k);
  $('#otSubjL').hidden=ch!=='email';$('#otSubj').value=m.subject;$('#otBody').value=m.text;
  const zoho=ch==='email'&&profile.mail?.ready;$('#otSend').textContent=ch==='wa'?'Open WhatsApp and log it':ch==='sms'?'Open SMS and log it':zoho?'Send from '+profile.mail.user:'Open my email app and log it';
- const bits=['Logs it on the lead'];if(!l.stage||l.stage==='Not contacted')bits.push('moves it to Contacted');if(T?.next!=null)bits.push('sets the next follow-up to '+fmtD(addDays(today(),T.next)));if(!l.owner)bits.push('makes it yours');
+ const bits=['Logs it on the lead'];if(isNew(l.stage)&&ST.contacted)bits.push('moves it to '+ST.contacted);if(T?.next!=null)bits.push('sets the next follow-up to '+fmtD(addDays(today(),T.next)));if(!l.owner)bits.push('makes it yours');
  $('#otEffect').textContent=bits.join(', ')+'.'}
 async function outSend(copy){const l=leads.get(otLead);if(!l)return;const ch=$('#otCh').value,k=$('#otTpl').value,T=OUT_TPL.find(t=>t.k===k)||{n:'Message'},text=$('#otBody').value.trim(),subject=$('#otSubj').value.trim(),msg=$('#otMsg');
  if(!text){msg.textContent='Write the message first.';return}if(ch==='email'&&!subject){msg.textContent='Add a subject.';return}
@@ -3409,7 +3518,7 @@ async function outSend(copy){const l=leads.get(otLead);if(!l)return;const ch=$('
  else if(ch==='wa')window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(text),'_blank','noopener');
  else if(ch==='sms')location.href='sms:'+ph.replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(text);
  else if(!zoho)location.href='mailto:'+encodeURIComponent(to).replace(/%40/g,'@')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
- const set={lastTouch:t,...(T.fu?{fuCount:(+l.fuCount||0)+1}:{}),...(T.next!=null?{next:addDays(t,T.next)}:{}),...((!l.stage||l.stage==='Not contacted')?stagePatch(l,'Contacted'):{})};if(!l.owner)set.owner=me;
+ const set={lastTouch:t,...(T.fu?{fuCount:(+l.fuCount||0)+1}:{}),...(T.next!=null?{next:addDays(t,T.next)}:{}),...(isNew(l.stage)?stagePatch(l,ST.contacted):{})};if(!l.owner)set.owner=me;
  $('#otSend').disabled=true;$('#otCopy').disabled=true;
  try{if(zoho){msg.textContent='Sending from '+profile.mail.user+'…';await api('/api/desk/mail',{lead:l.id,to,subject,text});await send([{col:'leads',id:l.id,set}])}
   else await send([{col:'leads',id:l.id,set,push:{field:'log',item:{text:`${chName}${copy?' (copied)':''}: ${T.n}${ch==='email'&&subject?' ('+subject+')':''}`,out:{ch,tpl:k}}}}]);
@@ -3471,7 +3580,7 @@ let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(
    balance invoices follow the 50/50 terms; hosting can repeat every month. */
 const invoices=new Map();let invSet={};
 const INV_KIND={full:'Full invoice',deposit:'Deposit',balance:'Balance'};
-const invCo=()=>({name:'MiraiStack',prefix:'INV-',days:7,notes:'',...invSet});
+const invCo=()=>({name:WS.home?'MiraiStack':(WS.name||''),prefix:'INV-',days:7,notes:'',...invSet});
 const invCoOf=v=>v&&v.co?v.co:invCo();
 function invNext(){const p=invCo().prefix||'INV-';let n=0;for(const v of invoices.values()){const s=String(v.number||'');if(s.startsWith(p)){const m=s.slice(p.length).match(/^\d+/);if(m)n=Math.max(n,+m[0])}}return p+String(n+1).padStart(4,'0')}
 function invTot(v){const co=invCoOf(v),sub=(v.lines||[]).reduce((s,l)=>s+(+l.qty||0)*(+l.price||0),0),vat=co.vat?sub*.15:0,total=sub+vat,pct=v.kind==='full'?100:(+v.pct||50),share=total*pct/100;
@@ -3499,8 +3608,8 @@ function invForLead(id,kind){const l=leads.get(id);if(!l)return blankInv();const
 /* Ready to invoice: what the pipeline says is owed but not yet billed. */
 function invSuggest(){const out=[],t=today();
  for(const l of arr()){if(l.kind==='tender')continue;const has=leadInvs(l.id);
-  if(['Quote accepted','Deposit paid (won)'].includes(l.stage)&&!has.some(v=>v.kind==='deposit'||v.kind==='full'))out.push({l,kind:'deposit',why:l.stage==='Quote accepted'?'Accepted the quote; send the 50% deposit invoice to start':'Marked as deposit paid, but no deposit invoice is on file'});
-  else if(['Building','Live'].includes(l.stage)&&has.some(v=>v.kind==='deposit')&&!has.some(v=>v.kind==='balance'||v.kind==='full'))out.push({l,kind:'balance',why:l.stage==='Live'?'Live; the balance is due':'Building; the balance is due before it goes live'})}
+  if(['accepted','won'].includes(roleOf(l.stage))&&!has.some(v=>v.kind==='deposit'||v.kind==='full'))out.push({l,kind:'deposit',why:roleOf(l.stage)==='accepted'?'Accepted the quote; send the 50% deposit invoice to start':'Marked as '+l.stage+', but no deposit invoice is on file'});
+  else if(['delivering','done'].includes(roleOf(l.stage))&&has.some(v=>v.kind==='deposit')&&!has.some(v=>v.kind==='balance'||v.kind==='full'))out.push({l,kind:'balance',why:roleOf(l.stage)==='done'?l.stage+'; the balance is due':l.stage+'; the balance is due before the work is handed over'})}
  for(const v of invoices.values()){if(v.repeat!=='monthly'||v.status==='Void'||v.from)continue;const ym=t.slice(0,7),kids=[v,...[...invoices.values()].filter(x=>x.from===v.id)];
   if(!kids.some(x=>String(x.issued||'').slice(0,7)===ym)&&String(v.issued||'')<t)out.push({rep:v,why:'Repeats monthly; this month\'s invoice has not been made'})}
  return out}
@@ -3587,7 +3696,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
   try{const v=invEd,tt=invTot(v),only=v.lines.every(x=>x.monthly);
    const mid=newId('m');await send([{col:'money',id:mid,set:{type:'in',title:`${v.client?.name||'Client'}, ${v.number}`,category:v.kind==='deposit'?'Deposit':only?'Hosting fees':'Website project',amount:Math.round(tt.due*100)/100,date:on,repeat:'none',end:null,how:'EFT',who:null,planned:false,notes:'Invoice '+v.number+' paid',paid:[on]}}]);
    await invSaveNow({status:'Paid',paidAt:on,money:mid,co:invCoOf(v)});
-   const l=v.lead&&leads.get(v.lead);if(l&&v.kind==='deposit'&&l.stage==='Quote accepted')await save(l.id,stagePatch(l,'Deposit paid (won)'));
+   const l=v.lead&&leads.get(v.lead);if(l&&v.kind==='deposit'&&roleOf(l.stage)==='accepted'&&ST.won)await save(l.id,stagePatch(l,ST.won));
    drawInv();msg('Marked as paid and added to the money calendar. Make the receipt for the client from here when you are ready.')}catch(x){msg(x.message);t.disabled=false}return}
  if(t.id==='invVoid'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to void it';return}try{await invSaveNow({status:'Void'});drawInv();msg('Voided. It stays on file with its number.')}catch(x){msg(x.message)}return}
 });
@@ -3655,7 +3764,7 @@ function renderReports(){const el=$('#rpBody');if(!el)return;
   <div class="rp2"><div class="card"><h3>Win rate</h3><p class="note">Won out of the deals each person closed, won or lost.</p>${hbars(s.reps.filter(r=>r.won+r.lost).map(r=>({label:r.owner===me?r.owner+' (you)':r.owner,sub:`${r.won} won, ${r.lost} lost`,v:r.winRate*100,text:pct(r.winRate),tip:[r.owner,`${pct(r.winRate)} win rate`,`${r.won} won, ${r.lost} lost`]})),{max:100})||'<p class="note">Nobody has closed a deal yet.</p>'}</div>
   <div class="card"><h3>From lead to won</h3><p class="note">Every website lead, and how far each got.</p>${hbars(s.funnel.map((f,i,a)=>({label:f.step,sub:i?`${a[i-1].count?Math.round(f.count/a[i-1].count*100):0}% of ${a[i-1].step.toLowerCase()}`:'',v:f.count,text:String(f.count),tip:[f.step,`${f.count} lead${f.count===1?'':'s'}`,i?`${a[i-1].count?Math.round(f.count/a[i-1].count*100):0}% of ${a[i-1].step.toLowerCase()}`:'']})))}</div></div>
   <div class="card"><div class="scroll"><table class="stack crm"><thead><tr><th>Rep</th><th class="num">Leads</th><th class="num">Open</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Win rate</th><th class="num">Pipeline</th><th class="num">Weighted</th><th class="num">Won value</th><th class="num">Days to win</th></tr></thead><tbody>${s.reps.map(r=>`<tr><td data-l="Rep"><span class="own">${av(nm(r.owner==='Unassigned'?'':r.owner),'sm')}${esc(r.owner===me?r.owner+' (you)':r.owner)}</span></td><td data-l="Leads" class="num">${r.leads}</td><td data-l="Open" class="num">${r.open}</td><td data-l="Won" class="num">${r.won}</td><td data-l="Lost" class="num">${r.lost}</td><td data-l="Win rate" class="num">${pct(r.winRate)}</td><td data-l="Pipeline" class="num">${esc(R(r.pipeline))}</td><td data-l="Weighted" class="num">${esc(R(r.weighted))}</td><td data-l="Won value" class="num">${esc(R(r.wonValue))}${r.wonMonthly?`<br><span class="note">+ ${esc(R(r.wonMonthly))} a month</span>`:''}</td><td data-l="Days to win" class="num">${r.avgDaysToWin??''}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note" style="margin:8px 0 0">Weighted pipeline counts each open deal's build price by how often deals at its stage are won: ${Object.entries({'New':2,'Contacted':5,'Replied':15,'Call booked':25,'Scope agreed':40,'Quote accepted':80}).map(([k,v])=>k+' '+v+'%').join(', ')}. Tenders are not included.</p></div></section>`;
+  <p class="note" style="margin:8px 0 0">Weighted pipeline counts each open deal's build price by how often deals at its stage are won: ${PIPE.stages.filter(x=>ROLE_ODDS[x.role]!=null).map(x=>x.name+' '+Math.round(ROLE_ODDS[x.role]*100)+'%').join(', ')}. Tenders are not included.</p></div></section>`;
  const maxA=Math.max(1,...p.aged.map(a=>a.amount));
  const paid=`<section class="rpsec"><h2>Getting paid</h2>
   <div class="figs">${tile(p.avgDays==null?'None yet':p.avgDays+' days',p.paidCount?`from invoice to payment on average (middle invoice ${p.medianDays} days), ${p.paidCount} paid this year`:'from invoice to payment, once invoices are paid')}${tile(pct(p.onTime),'paid on or before the due date')}${tile(R(p.outstanding),'owed by clients now',p.aged.slice(1).some(a=>a.amount)?'amt-out':'')}${tile(R(p.monthlyRecurring),'billed every month: hosting and retainers')}</div>
@@ -3747,11 +3856,11 @@ function renderClients(){const el=$('#clList'),pg=$('#clPage');if(!el||!pg)retur
   if(l)renderClient(l);else pg.innerHTML=`<a class="link clback" href="#clients">All clients</a><div class="empty"><h2>Not on your desk</h2><p>This client was removed, or belongs to someone else.</p></div>`;return}
  $('#clListWrap').hidden=false;pg.hidden=true;pg.innerHTML='';
  const C=clients(),adm=!isEmp(),q=clQ.toLowerCase();
- const building=C.filter(l=>['Deposit paid (won)','Building'].includes(l.stage)),live=C.filter(l=>['Live','Won'].includes(l.stage));
+ const building=C.filter(l=>['won','delivering'].includes(roleOf(l.stage))&&l.kind!=='tender'),live=C.filter(l=>roleOf(l.stage)==='done'||l.stage==='Won');
  const mrr=C.reduce((s,l)=>s+quoteSplit(l).monthly,0);
  const owed=adm?C.reduce((s,l)=>s+clMoney(l.id).owed,0):0;
  $('#clFigs').innerHTML=`<div class="fig"><b>${C.length}</b><span>clients</span></div><div class="fig"><b>${building.length}</b><span>work under way</span></div><div class="fig"><b>${live.length}</b><span>live or delivered</span></div><div class="fig"><b>${R(mrr)}</b><span>a month, hosting and retainers quoted</span></div>${adm?`<div class="fig"><b class="${owed?'amt-out':''}">${R(owed)}</b><span>owed by clients now</span></div>`:''}`;
- const stg=$('#clStage');if(stg.options.length<2)['Deposit paid (won)','Building','Live','Won'].forEach(s=>stg.add(new Option(s==='Won'?'Won (tenders)':s,s)));
+ const stg=$('#clStage');if(stg.options.length<2)[...STAGES.filter(s=>WON_R.has(roleOf(s))),...(WS.home?['Won']:[])].forEach(s=>stg.add(new Option(s==='Won'?'Won (tenders)':s,s)));
  const L=C.filter(l=>(!clStage||l.stage===clStage)&&(!clMine||l.owner===me)&&(!q||[l.name,l.dm,l.contact,l.email,l.phone,l.sector].some(x=>String(x||'').toLowerCase().includes(q))));
  $('#clCount').textContent=`${L.length} of ${C.length}`;
  el.innerHTML=C.length?`<div class="scroll"><table class="stack crm"><thead><tr><th>Client</th><th>Stage</th><th>Owner</th><th>Won on</th><th>Project</th><th class="num">Per month</th>${adm?'<th class="num">Owed</th>':''}</tr></thead><tbody>${L.map(l=>{const qs=quoteSplit(l),m=adm?clMoney(l.id):null;
@@ -3796,7 +3905,7 @@ function renderClient(l){const id=l.id,T=l.kind==='tender',adm=!isEmp(),qs=quote
   <div class="dacts">${contactLinks(l)}${(wa.chats||[]).some(c=>c.lead===id)?`<a class="btn sm" href="#whatsapp/${esc((wa.chats||[]).find(c=>c.lead===id).waId)}">WhatsApp chat</a>`:''}<button class="btn sm" type="button" data-open="${esc(id)}">Open the lead record</button></div></div>
  <div class="figs">${figs.map(([b,s,cl])=>`<div class="fig"><b class="${cl||''}">${b}</b><span>${esc(s)}</span></div>`).join('')}</div>
  <div class="rgrid"><div class="rmain">
-  ${!isClient(l)?`<div class="card"><p class="note" style="margin:0">Not won yet: this is still a lead, at ${esc(l.stage||'Not contacted')}. It joins your clients when the deal is won.</p></div>`:''}
+  ${!isClient(l)?`<div class="card"><p class="note" style="margin:0">Not won yet: this is still a lead, at ${esc(l.stage||ST.first)}. It joins your clients when the deal is won.</p></div>`:''}
   ${needs.length?`<div class="card clsetup"><div><b>Still to set up</b><p class="note" style="margin:4px 0 0">${esc(cap(andList(needs.map(n=>NEED_TXT[n]))))}.</p></div><button class="btn sm pri" type="button" data-setup="${esc(id)}">Set up</button></div>`:''}
   <section class="rcard"><h3>Project${w?` <span class="note">${w.done} of ${w.total} done</span>`:''}</h3>${proj}</section>
   ${invs}
@@ -3832,6 +3941,10 @@ function waPoll(on){clearInterval(wa.timer);wa.timer=0;if(on)wa.timer=setInterva
 function renderWhatsapp(){if(!wa.chats){$('#waBody').innerHTML='<p class="note">Loading WhatsApp…</p>';loadWa();return}drawWa()}
 function waSetupCard(s,fold){
  if(isEmp())return `<div class="card wasetup"><p style="margin:0"><b>WhatsApp is not connected yet.</b> An Owner connects the business number; then client messages land here for the team.</p></div>`;
+ /* Not on the plan: say so. Connected per workspace (Settings, Integrations): point there. The env steps below are only MiraiStack's own fallback. */
+ if(s.included===false)return `<div class="card wasetup"><p style="margin:0"><b>WhatsApp comes with Growth and Business.</b> On Starter it is an add-on. <a href="/pricing" target="_top">See the plans</a></p></div>`;
+ if(s.perWorkspace&&!(s.missing||[]).some(m=>/^WHATSAPP_/.test(m))){const mm=(s.missing||[]).length?' Still missing: '+esc(s.missing.join(', '))+'.':'';
+  return `<${fold?'details':'div'} class="card wasetup">${fold?'<summary><b>WhatsApp is not fully connected.</b> <span class="note">What is missing</span></summary>':''}<div>${fold?'':'<h2 style="margin:0 0 4px">Connect your business WhatsApp number</h2>'}<p class="note" style="margin:0">${s.sending?'Sending works. Receiving needs the webhook set in Meta.':'Nothing is sent or received until the Meta details are added.'}${mm} An Owner adds them under Settings, Integrations, WhatsApp Business, which also shows the callback URL and verify token to paste into Meta.</p><p style="margin:8px 0 0"><a class="btn sm pri" href="${esc(s.settingsUrl||'/settings?tab=integrations')}" target="_top">Open WhatsApp settings</a></p></div></${fold?'details':'div'}>`}
  const hook=location.origin+'/api/whatsapp/webhook',miss=new Set(s.missing||[]);
  const env=[['WHATSAPP_TOKEN','the permanent access token of a System User (Business settings, Users, System users), with whatsapp_business_messaging and whatsapp_business_management'],['WHATSAPP_PHONE_NUMBER_ID','the Phone number ID under WhatsApp, API Setup (not the phone number itself)'],['WHATSAPP_VERIFY_TOKEN','any long random text you make up; type the same text into Meta in step 5'],['WHATSAPP_APP_SECRET','the App secret under App settings, Basic'],['WHATSAPP_TEMPLATE','optional: the name of your approved opening template (now '+(s.template||'hello_world')+')']];
  const head=`<h2 style="margin:0 0 4px">Connect the business WhatsApp number</h2>`;

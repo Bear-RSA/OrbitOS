@@ -1,4 +1,5 @@
 import type { DeskDoc } from "./ops";
+import { DEAD_ROLES, defaultPipeline, pipeTools, WON_ROLES, type Pipeline } from "./pipeline";
 
 /* ------------------------------------------------------------------ */
 /*  Sales desk figures for the dashboard                               */
@@ -216,21 +217,23 @@ export interface ProspectFigures {
   due: FollowUpRow[];
 }
 
-const WON = new Set(["Deposit paid (won)", "Building", "Live", "Won"]);
-const DEAD = new Set(["Lost / opted out", "Not now (revisit)", "Lost", "Not bidding"]);
 const APPLIED = new Set(["Submitted", "Won", "Lost"]);
 const GOOD_RESPONSE = new Set(["Responded", "Interested", "Shortlisted", "Awarded", "Clarification asked"]);
-const ENGAGED = new Set(["Replied", "Call booked", "Scope confirmed", "Quote accepted"]);
+const ENGAGED = new Set(["replied", "meeting", "qualified", "accepted"]);
 
-export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: string): ProspectFigures {
+/** Counted against the workspace's pipeline (lib/desk/pipeline): won, parked and engaged are read from each stage's role. */
+export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: string, pipe: Pipeline = defaultPipeline(false)): ProspectFigures {
+  const T = pipeTools(pipe);
+  const WON = { has: (s: string) => T.isWon(s) };
+  const DEAD = { has: (s: string) => T.isDead(s) };
   const web = leads.filter((l) => l.kind !== "tender");
   const tenders = leads.filter((l) => l.kind === "tender");
   const stage = (l: DeskDoc) => str(l.stage);
 
-  const contacted = web.filter((l) => stage(l) && stage(l) !== "Not contacted");
+  const contacted = web.filter((l) => stage(l) && T.roleOf(stage(l)) !== "new");
   const sent = proposals.filter((p) => p.sentAt || ["Sent", "Accepted", "Declined"].includes(str(p.status)));
   const responded = web.filter(
-    (l) => GOOD_RESPONSE.has(str(l.resp)) || l.resp === "Not interested" || ENGAGED.has(stage(l)) || WON.has(stage(l))
+    (l) => GOOD_RESPONSE.has(str(l.resp)) || l.resp === "Not interested" || ENGAGED.has(T.roleOf(stage(l))) || WON.has(stage(l))
   );
   const due = leads.filter(
     (l) =>
@@ -254,18 +257,17 @@ export function prospectFigures(leads: DeskDoc[], proposals: DeskDoc[], today: s
     tendersWaiting: applied.filter((l) => stage(l) === "Submitted").length,
     won: won.length,
     wonValue: won.reduce((s, l) => s + num(l.price), 0),
+    // The open stages in pipeline order (a lead on an old stage name counts under the one with its meaning), then Won.
     stages: [
-      { label: "Not contacted", count: web.filter((l) => !stage(l) || stage(l) === "Not contacted").length },
-      ...["Contacted", "Replied", "Call booked", "Scope confirmed", "Quote accepted"].map((label) => ({
-        label,
-        count: web.filter((l) => stage(l) === label).length,
-      })),
+      ...pipe.stages
+        .filter((st) => !WON_ROLES.has(st.role) && !DEAD_ROLES.has(st.role))
+        .map((st) => ({ label: st.name, count: web.filter((l) => T.normalize(stage(l)) === st.name).length })),
       { label: "Won", count: won.length },
     ],
     due: [...due]
       .sort((a, b) => str(a.next).localeCompare(str(b.next)))
       .slice(0, LIST_SHOWN)
-      .map((l) => ({ name: str(l.name) || "Unnamed lead", stage: stage(l) || "Not contacted", next: str(l.next) })),
+      .map((l) => ({ name: str(l.name) || "Unnamed lead", stage: stage(l) || T.first, next: str(l.next) })),
   };
 }
 

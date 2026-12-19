@@ -181,6 +181,15 @@ await t("cannot open pages for yourself", updateDoc(me("none"), { pageAccess: ["
 await t("cannot close them for someone else", updateDoc(doc(as("owner"), "users", "sarah"), { pageAccess: [] }), false);
 await t("narrowed member still edits their profile", updateDoc(me("none"), { bio: "hi" }), true);
 
+/* What a new workspace may start on: Free or the 14-day Growth trial, nothing it did not pay for. */
+const DAY = 86400000;
+const genesis = (uid, id, subscription) => setDoc(doc(as(uid), "organizations", id), { name: "New", ownerId: uid, createdAt: serverTimestamp(), subscription });
+await t("a new workspace starts on Free", genesis("founder1", "new1", { tier: "exploration", status: "active", updatedAt: serverTimestamp() }), true);
+await t("a new workspace starts on the 14-day trial", genesis("founder2", "new2", { tier: "studio_core", status: "trialing", trialEndsAt: Date.now() + 14 * DAY, updatedAt: serverTimestamp() }), true);
+await t("a new workspace cannot start on Business", genesis("founder3", "new3", { tier: "business", status: "active", updatedAt: serverTimestamp() }), false);
+await t("a trial cannot run for a year", genesis("founder4", "new4", { tier: "studio_core", status: "trialing", trialEndsAt: Date.now() + 365 * DAY, updatedAt: serverTimestamp() }), false);
+await t("a new workspace cannot give itself add-ons", genesis("founder5", "new5", { tier: "exploration", status: "active", updatedAt: serverTimestamp(), addOns: { users: 50 } }), false);
+
 console.log(`pass ${pass} fail ${fail}`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

@@ -40,7 +40,7 @@ import { useCall } from "@/contexts/call-context";
 import { useNow } from "@/hooks/use-now";
 import { canOpenPage } from "@/lib/access/pages";
 import { callParticipants } from "@/lib/calls/party";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { db } from "@/lib/firebase/client";
 import { DEPARTMENT_TINTS, tintOf } from "@/lib/members/department-tint";
 import { presenceLabel, presenceOfMember, presenceTone, statusMessageOf, wantsQuiet } from "@/lib/members/presence";
@@ -825,7 +825,7 @@ export default function OfficePage() {
           viewerId={user.id}
           accent={look.accent}
           businessName={orgName}
-          canOpen={(page) => canOpenPage(user, page) && (page !== "desk" || isDeskOrg(user.orgId))}
+          canOpen={(page) => canOpenPage(user, page) && (page !== "desk" || hasDesk(user.orgId))}
           desk={desk}
           setDesk={setDesk}
           onClose={() => setComputer(null)}

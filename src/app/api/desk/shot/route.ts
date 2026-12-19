@@ -1,5 +1,5 @@
 import { cloudinary } from "@/lib/cloudinary";
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withHomeDesk } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
@@ -31,7 +31,7 @@ function explain(message: string): string {
 }
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withHomeDesk(async (caller) => {
     const b = await readJson(req);
     const id = String(b.lead || "");
     const which = b.which === "after" ? "after" : "before";

@@ -4,7 +4,7 @@ import { LayoutGrid } from "lucide-react";
 
 import { useTodayEvents } from "@/hooks/use-today-events";
 import { canOpenPage } from "@/lib/access/pages";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import type { User } from "@/types/auth";
 import type { Member } from "@/types/member";
 
@@ -31,7 +31,7 @@ export function LimitedDashboard({
   clock24h: boolean;
   refreshKey: number;
 }) {
-  const desk = isDeskOrg(user.orgId) && canOpenPage(user, "desk");
+  const desk = hasDesk(user.orgId) && canOpenPage(user, "desk");
   const calendar = canOpenPage(user, "calendar");
   const { events, failed } = useTodayEvents(user.orgId, refreshKey, calendar);
 

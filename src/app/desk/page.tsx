@@ -7,7 +7,7 @@ import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { DeskFrame } from "@/components/desk/desk-frame";
 import { AppHeader } from "@/components/nav/app-header";
 import { useAuth } from "@/contexts/auth-context";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 
 /* ------------------------------------------------------------------ */
 /*  /desk — MiraiStack's sales desk                                    */
@@ -41,7 +41,7 @@ export default function DeskPage() {
     );
   }
 
-  if (!isDeskOrg(user.orgId)) {
+  if (!hasDesk(user.orgId)) {
     return (
       <div className="flex min-h-[100dvh] flex-col bg-ground text-ink">
         <AppHeader user={user} variant="flush" />
@@ -58,7 +58,7 @@ export default function DeskPage() {
     <div className="flex h-[calc(100dvh-2.5rem-env(safe-area-inset-bottom,0px))] flex-col bg-ground text-ink">
       <AppHeader user={user} variant="flush" />
       <main className="mt-3 min-h-0 flex-1 overflow-hidden">
-        <DeskFrame mode="sales" title="MiraiStack sales desk" />
+        <DeskFrame mode="sales" title="Sales desk" />
       </main>
     </div>
   );

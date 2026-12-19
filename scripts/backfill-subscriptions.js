@@ -33,9 +33,10 @@ const ONLY = (args.find((a) => a.startsWith("--only=")) || "")
 // Mirrors the member, owner and project limits in src/types/subscription.ts.
 const LIMITS = {
   exploration: { name: "Free", owners: 1, members: 2, projects: 3 },
-  foundational: { name: "Standard", owners: 1, members: 5, projects: 5 },
-  studio_core: { name: "Pro", owners: 3, members: 15, projects: 25 },
-  total_visibility: { name: "Custom", owners: 5, members: -1, projects: -1 },
+  foundational: { name: "Starter", owners: 1, members: 5, projects: 10 },
+  studio_core: { name: "Growth", owners: 3, members: 15, projects: 50 },
+  business: { name: "Business", owners: 5, members: 40, projects: -1 },
+  total_visibility: { name: "Enterprise", owners: 5, members: -1, projects: -1 },
 };
 
 if (APPLY && !LIMITS[TIER]) {

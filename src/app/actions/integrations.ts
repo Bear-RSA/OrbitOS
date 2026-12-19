@@ -23,6 +23,14 @@ import {
 } from "@/lib/payments/config";
 import { registerYocoWebhook, YocoError, yocoKeyMode } from "@/lib/payments/yoco";
 import { getAppUrl } from "@/lib/utils/getAppUrl";
+import {
+  ensureVerifyToken,
+  readWaSummary,
+  removeOrgWa,
+  saveOrgWa,
+  WaSetupError,
+  type WaSummary,
+} from "@/lib/desk/whatsapp-config";
 
 /* ------------------------------------------------------------------ */
 /*  Settings, Integrations: the workspace's Stitch keys                */
@@ -214,5 +222,70 @@ export async function removePaymentProviderAction(provider: string): Promise<Pay
   } catch (err) {
     console.error("[Integrations] Could not remove a provider:", err);
     return { success: false, error: "Could not disconnect it." };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  WhatsApp Business: the workspace's own Meta app and numbers        */
+/*  (lib/desk/whatsapp-config). Owner only; the token and app secret   */
+/*  go in and never come back out. Saving checks each number with      */
+/*  Meta, within the plan's number limit.                              */
+/* ------------------------------------------------------------------ */
+
+type WaResult = { success: true; whatsapp: WaSummary; note?: string } | { success: false; error: string };
+
+export async function getWhatsAppSettingsAction(): Promise<WaResult> {
+  const caller = await requireOwner();
+  if (!caller.ok) return { success: false, error: caller.error };
+  try {
+    // Made the first time the owner looks, so they can paste it into Meta before anything else.
+    await ensureVerifyToken(caller.orgId);
+    return { success: true, whatsapp: await readWaSummary(caller.orgId) };
+  } catch (err) {
+    console.error("[Integrations] Could not read the WhatsApp settings:", err);
+    return { success: false, error: "Could not load the WhatsApp settings." };
+  }
+}
+
+export async function saveWhatsAppSettingsAction(input: {
+  token?: string;
+  appSecret?: string;
+  numbers: string[];
+  template?: string;
+  templateLang?: string;
+}): Promise<WaResult> {
+  const caller = await requireOwner();
+  if (!caller.ok) return { success: false, error: caller.error };
+  try {
+    await saveOrgWa(
+      caller.orgId,
+      {
+        token: String(input?.token ?? ""),
+        appSecret: String(input?.appSecret ?? ""),
+        numbers: Array.isArray(input?.numbers) ? input.numbers.map((n) => String(n ?? "")) : [],
+        template: String(input?.template ?? ""),
+        templateLang: String(input?.templateLang ?? ""),
+      },
+      caller.name
+    );
+    const whatsapp = await readWaSummary(caller.orgId);
+    const n = whatsapp.numbers.length;
+    return { success: true, whatsapp, note: `Meta accepted the details. ${n} number${n === 1 ? "" : "s"} connected.` };
+  } catch (err) {
+    if (err instanceof WaSetupError) return { success: false, error: err.message };
+    console.error("[Integrations] Could not save the WhatsApp settings:", err);
+    return { success: false, error: "Could not save the WhatsApp settings." };
+  }
+}
+
+export async function removeWhatsAppAction(): Promise<WaResult> {
+  const caller = await requireOwner();
+  if (!caller.ok) return { success: false, error: caller.error };
+  try {
+    await removeOrgWa(caller.orgId);
+    return { success: true, whatsapp: await readWaSummary(caller.orgId), note: "WhatsApp is disconnected. The conversations stay in the inbox." };
+  } catch (err) {
+    console.error("[Integrations] Could not disconnect WhatsApp:", err);
+    return { success: false, error: "Could not disconnect WhatsApp." };
   }
 }

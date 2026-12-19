@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireDeskCaller } from "./access";
+import { isDeskOrg, requireDeskCaller } from "./access";
 import { readDeskWho } from "./people";
 
 /* ------------------------------------------------------------------ */
@@ -23,6 +23,11 @@ export async function withDeskCaller(fn: (caller: DeskCaller) => Promise<NextRes
   // `noDesk` tells the page this is about access, not a missing lead or file (also 404).
   if (!caller.ok) return deskJson({ error: caller.error, ...(caller.status === 404 ? { noDesk: true } : {}) }, caller.status);
   return fn(caller);
+}
+
+/** As `withDeskCaller`, for MiraiStack's agency tools: other workspaces are told they aren't there. */
+export async function withHomeDesk(fn: (caller: DeskCaller) => Promise<NextResponse>): Promise<NextResponse> {
+  return withDeskCaller(async (caller) => (isDeskOrg(caller.orgId) ? fn(caller) : deskJson({ error: "Not found." }, 404)));
 }
 
 /** As `withDeskCaller`, for desk admins only: an employee is answered 403 with `refusal`. */

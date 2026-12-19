@@ -2,7 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
-import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import crypto from "crypto";
 import { TIER_DEFINITIONS, paymentCoversTier, type SubscriptionTier } from "@/types/subscription";
 
@@ -155,6 +155,8 @@ export async function POST(req: NextRequest) {
       await orgRef.update({
         "subscription.tier": activeTier,
         "subscription.status": "active",
+        "subscription.billing": tierDef.annualPriceZAR > 0 && amountPaid >= tierDef.annualPriceZAR ? "yearly" : "monthly",
+        "subscription.trialEndsAt": FieldValue.delete(),
         "subscription.payfastSubscriptionId": payfastSubscriptionId || null,
         "subscription.currentPeriodStart": now,
         "subscription.updatedAt": now,

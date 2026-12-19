@@ -1,4 +1,4 @@
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withHomeDesk } from "@/lib/desk/http";
 import { findLogo, uploadLogo } from "@/lib/desk/logo";
 import { DESK_ID } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
@@ -16,7 +16,7 @@ import { readDeskLead } from "@/lib/desk/store";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withHomeDesk(async (caller) => {
     const b = await readJson(req);
     const id = String(b.lead || "");
     if (!DESK_ID.test(id)) return deskJson({ error: "Bad lead" }, 400);

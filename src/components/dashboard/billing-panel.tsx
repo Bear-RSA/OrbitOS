@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils/classnames";
 import {
   TIER_DEFINITIONS,
   formatRand,
+  tierInForce,
   type SubscriptionTier,
   type OrgSubscription,
 } from "@/types/subscription";
@@ -67,6 +68,7 @@ export function BillingPanel() {
   const [pendingTier, setPendingTier] = useState<SubscriptionTier | null>(null);
   const [requesting, setRequesting] = useState<SubscriptionTier | null>(null);
   const [requestError, setRequestError] = useState<{ tier: SubscriptionTier; message: string } | null>(null);
+  const [yearly, setYearly] = useState(false);
 
   const orgId = user?.orgId;
 
@@ -81,7 +83,7 @@ export function BillingPanel() {
   async function requestUpgrade(tier: SubscriptionTier) {
     setRequesting(tier);
     setRequestError(null);
-    const res = await requestUpgradeAction(tier);
+    const res = await requestUpgradeAction(tier, yearly ? "yearly" : "monthly");
     setRequesting(null);
     if (res.success) {
       setPendingTier(tier);
@@ -143,7 +145,12 @@ export function BillingPanel() {
 
   if (!user || !orgId) return null;
 
-  const currentTier = (subscription?.tier as SubscriptionTier) || "exploration";
+  // A trial that has run out shows as Free, as the server treats it.
+  const currentTier = tierInForce(subscription);
+  const trialEnds =
+    subscription?.status === "trialing" && currentTier !== "exploration" && subscription.trialEndsAt
+      ? new Date(subscription.trialEndsAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long" })
+      : null;
   const tierDef = TIER_DEFINITIONS[currentTier];
   const tierAccent = TIER_ACCENTS[currentTier];
   const TierIcon = TIER_ICONS[currentTier];
@@ -157,20 +164,23 @@ export function BillingPanel() {
 
   function buildPayfastFields(tier: SubscriptionTier): Record<string, string> {
     const def = TIER_DEFINITIONS[tier];
+    const annual = yearly && def.annualPriceZAR > 0;
+    const price = annual ? def.annualPriceZAR : def.priceZAR;
     const origin = typeof window !== "undefined" ? window.location.origin : "";
 
     return {
       merchant_id: merchantId,
       merchant_key: merchantKey,
-      amount: def.priceZAR.toFixed(2),
+      amount: price.toFixed(2),
       item_name: `OrbitOS ${def.name} Plan`,
-      item_description: `Monthly subscription — ${def.name}`,
+      item_description: `${annual ? "Yearly" : "Monthly"} subscription — ${def.name}`,
       custom_str1: orgId!,
       custom_str2: tier,
       subscription_type: "1",
       billing_date: new Date().toISOString().split("T")[0],
-      recurring_amount: def.priceZAR.toFixed(2),
-      frequency: "3",
+      recurring_amount: price.toFixed(2),
+      // Payfast frequency: 3 is monthly, 6 is annual.
+      frequency: annual ? "6" : "3",
       cycles: "0",
       return_url: `${origin}/admin`,
       cancel_url: `${origin}/admin`,
@@ -219,7 +229,7 @@ export function BillingPanel() {
                       className="ml-3 uppercase tracking-widest text-[11px]"
                       style={{ color: subscription?.status === "active" ? themeColor.teal : themeColor.red }}
                     >
-                      {subscription?.status || "active"}
+                      {trialEnds ? `trial until ${trialEnds}` : subscription?.status || "active"}
                     </span>
                   </p>
                 </div>
@@ -264,17 +274,28 @@ export function BillingPanel() {
             <h3 className="text-[12px] text-ink-dim">
               Available Plans
             </h3>
-            <div className="flex items-center gap-2 opacity-50">
-              <Zap className="w-3.5 h-3.5 text-orbit-violet" />
-              <span className="text-[12px] text-orbit-violet">
-                Upgrade Anytime
-              </span>
+            <div className="flex items-center gap-1 rounded-xl bg-surface-sunken p-1 ring-1 ring-line/[0.04]" role="group" aria-label="Billing period">
+              {([false, true] as const).map((y) => (
+                <button
+                  key={String(y)}
+                  type="button"
+                  aria-pressed={yearly === y}
+                  onClick={() => setYearly(y)}
+                  className={cn(
+                    "h-8 rounded-lg px-3 text-[12px] transition-colors",
+                    yearly === y ? "bg-surface-control text-ink" : "text-ink-dim hover:text-ink"
+                  )}
+                >
+                  {y ? "Yearly · 2 months free" : "Monthly"}
+                </button>
+              ))}
+              <Zap className="ml-1 w-3.5 h-3.5 text-orbit-violet opacity-50" aria-hidden />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {Object.values(TIER_DEFINITIONS).map((def) => {
-              const isActive = currentTier === def.id;
+              const isActive = currentTier === def.id && !trialEnds;
               const Icon = TIER_ICONS[def.id];
               const accent = TIER_ACCENTS[def.id];
 
@@ -334,10 +355,10 @@ export function BillingPanel() {
                   <div className="flex items-center justify-between pt-6 border-t border-line/[0.04]">
                     <div>
                       <span className="text-xl font-light text-ink tracking-tight">
-                        {def.contactSales ? (def.fromPriceZAR ? `From ${formatRand(def.fromPriceZAR)}` : "Agreed") : def.priceZAR === 0 ? "Free" : formatRand(def.priceZAR)}
+                        {def.contactSales ? (def.fromPriceZAR ? `From ${formatRand(def.fromPriceZAR)}` : "Agreed") : def.priceZAR === 0 ? "Free" : formatRand(yearly && def.annualPriceZAR ? def.annualPriceZAR : def.priceZAR)}
                       </span>
                       {!def.contactSales && def.priceZAR > 0 && (
-                        <span className="text-[11px] font-mono text-ink-dim ml-1.5">/mo</span>
+                        <span className="text-[11px] font-mono text-ink-dim ml-1.5">{yearly && def.annualPriceZAR ? "/yr" : "/mo"}</span>
                       )}
                     </div>
 

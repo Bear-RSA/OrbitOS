@@ -6,6 +6,7 @@ import { logActivity } from "@/lib/telemetry";
 import {
   TIER_DEFINITIONS,
   DEFAULT_SUBSCRIPTION_TIER,
+  formatRand,
 } from "@/types/subscription";
 import type { SubscriptionTier } from "@/types/subscription";
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
@@ -192,7 +193,8 @@ export async function getUpgradeRequestAction(): Promise<{
       adminDb.collection("organizations").doc(orgId).get(),
     ]);
     const req = reqSnap.data();
-    const currentTier = orgSnap.data()?.subscription?.tier || DEFAULT_SUBSCRIPTION_TIER;
+    const sub = orgSnap.data()?.subscription;
+    const currentTier = sub?.status === "trialing" ? DEFAULT_SUBSCRIPTION_TIER : sub?.tier || DEFAULT_SUBSCRIPTION_TIER;
 
     const pending =
       req?.status === "pending" && req.tier !== currentTier && req.tier in TIER_DEFINITIONS
@@ -208,7 +210,10 @@ export async function getUpgradeRequestAction(): Promise<{
 /**
  * Asks sales to move this workspace onto a paid plan. Internal Management only.
  */
-export async function requestUpgradeAction(tier: SubscriptionTier): Promise<{
+export async function requestUpgradeAction(
+  tier: SubscriptionTier,
+  billing: "monthly" | "yearly" = "monthly"
+): Promise<{
   success: boolean;
   error?: string;
 }> {
@@ -231,14 +236,17 @@ export async function requestUpgradeAction(tier: SubscriptionTier): Promise<{
       reqRef.get(),
     ]);
 
+    const period = billing === "yearly" && tierDef.annualPriceZAR > 0 ? "yearly" : "monthly";
+    const sub = orgSnap.data()?.subscription;
+    // A trial is not a subscription: a workspace trying Growth can ask to keep it.
     const currentTier: SubscriptionTier =
-      orgSnap.data()?.subscription?.tier || DEFAULT_SUBSCRIPTION_TIER;
-    if (currentTier === tier) {
+      sub?.status === "trialing" ? DEFAULT_SUBSCRIPTION_TIER : sub?.tier || DEFAULT_SUBSCRIPTION_TIER;
+    if (currentTier === tier && (sub?.billing || "monthly") === period) {
       return { success: false, error: `You're already on ${tierDef.name}.` };
     }
 
     const existing = reqSnap.data();
-    if (existing?.status === "pending" && existing.tier === tier) {
+    if (existing?.status === "pending" && existing.tier === tier && (existing.billing || "monthly") === period) {
       return { success: true };
     }
 
@@ -250,6 +258,7 @@ export async function requestUpgradeAction(tier: SubscriptionTier): Promise<{
       orgId,
       orgName,
       tier,
+      billing: period,
       currentTier,
       status: "pending",
       requestedBy: uid,
@@ -266,6 +275,7 @@ export async function requestUpgradeAction(tier: SubscriptionTier): Promise<{
       orgName,
       currentPlan: TIER_DEFINITIONS[currentTier]?.name || currentTier,
       requestedPlan: tierDef.name,
+      billing: period === "yearly" ? `Yearly, ${formatRand(tierDef.annualPriceZAR)}` : `Monthly, ${formatRand(tierDef.priceZAR)}`,
       owner: { name: ownerName, email: ownerEmail },
     });
     if (!sent.success) {

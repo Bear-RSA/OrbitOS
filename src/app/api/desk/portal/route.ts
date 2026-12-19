@@ -4,6 +4,7 @@ import { readDeskWho } from "@/lib/desk/people";
 import { makePortalLink, portalLinkFor, revokePortal } from "@/lib/desk/portal-store";
 import { viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskLead, readDeskState } from "@/lib/desk/store";
+import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /* ------------------------------------------------------------------ */
 /*  Sharing a client portal (lib/desk/portal)                          */
@@ -43,6 +44,9 @@ export async function POST(req: Request) {
       if (!l) return deskJson({ error: "That client is not on your desk." }, 404);
 
       if (b.action === "make") {
+        if (!planAllows(await resolveOrgPlan(caller.orgId), "portal")) {
+          return deskJson({ error: "The client portal comes with Starter, Growth and Business." }, 403);
+        }
         const link = await makePortalLink(caller.orgId, lead, caller.name);
         const renewed = Boolean(l.portal && typeof l.portal === "object");
         await mutateDesk(

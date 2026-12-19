@@ -2,7 +2,10 @@ import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DeskOpError, validateOps } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { viewFor } from "@/lib/desk/roles";
-import { mutateDesk, readDeskState } from "@/lib/desk/store";
+import { mutateDesk, readDeskCollections, readDeskState } from "@/lib/desk/store";
+import { payrollRefusal } from "@/lib/desk/plan-gates";
+import { cleanPipeline } from "@/lib/desk/pipeline";
+import { planLimit, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /* Saves a batch of the page's changes. They are recorded under the
    caller's own OrbitOS name: a name sent by the page is ignored. */
@@ -18,6 +21,23 @@ export async function POST(req: Request) {
       // A salary payout is recorded by /api/desk/payroll from Stitch's answer, never by a page.
       if (ops.some((op) => op.col === "payslips" && op.set && typeof op.set === "object" && "payout" in op.set)) {
         return deskJson({ error: "Payouts are recorded by Pay now" }, 400);
+      }
+      // A pipeline is saved whole, and only one that checks out: every stage named, one start, a won and a lost.
+      for (const op of ops) {
+        if (op.col !== "settings" || op.id !== "pipeline") continue;
+        if (op.del || op.push || !op.set) return deskJson({ error: "Save the pipeline from Settings, Pipeline" }, 400);
+        const p = cleanPipeline(op.set);
+        if ("error" in p) return deskJson({ error: p.error }, 400);
+        op.set = { name: "Pipeline", ...p };
+      }
+      // The plan's payroll: none on Free, and a headcount on the others.
+      if (ops.some((op) => op.col === "salaries" || op.col === "payslips")) {
+        const limit = planLimit(await resolveOrgPlan(caller.orgId), "maxPayrollEmployees");
+        if (limit !== -1) {
+          const { salaries } = await readDeskCollections(caller.orgId, ["salaries"]);
+          const refusal = payrollRefusal(ops, new Set(salaries.map((d) => String(d.id))), limit);
+          if (refusal) return deskJson({ error: refusal, plan: "payroll" }, 403);
+        }
       }
       const who = await readDeskWho(caller.orgId, caller.uid);
       await mutateDesk(caller.orgId, ops, caller.name, who);

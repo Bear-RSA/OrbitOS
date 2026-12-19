@@ -54,6 +54,8 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
   const leads = pick(state.leads, (l) => canSeeLead(l, who));
   const proposals = pick(state.proposals, (p) => canSeeProposal(p, who, (id) => Object.hasOwn(leads, id)));
   const pricing = state.settings?.pricing;
+  // Everyone works the same pipeline, so its stages go to employees too.
+  const pipeline = state.settings?.pipeline;
 
   const view = {
     leads,
@@ -63,7 +65,7 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
     content: state.content || {},
     services: state.services || {},
     docs: state.docs || {},
-    settings: pricing ? { pricing } : {},
+    settings: { ...(pricing ? { pricing } : {}), ...(pipeline ? { pipeline } : {}) },
   } as DeskState;
   view.history = (state.history || []).filter(
     (h) =>

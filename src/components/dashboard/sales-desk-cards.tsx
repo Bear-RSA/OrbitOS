@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarHeart, PiggyBank, Radar } from "lucide-react";
 
 import { getDeskDashboardStatsAction } from "@/app/actions/desk-stats";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import type { DeskDashboardStats } from "@/lib/desk/stats";
 import { themeColor } from "@/lib/theme/colors";
 import { cn } from "@/lib/utils/classnames";
@@ -351,7 +351,7 @@ function SkeletonCard() {
 }
 
 export function SalesDeskCards({ orgId, refreshKey }: { orgId?: string; refreshKey?: number }) {
-  const enabled = isDeskOrg(orgId);
+  const enabled = hasDesk(orgId);
   const [stats, setStats] = useState<DeskDashboardStats | null>(null);
   // Why the figures failed, in words, or null. Shown on the dashboard so a
   // failure says what went wrong instead of only that something did.

@@ -1,5 +1,5 @@
 import { cloudinary } from "@/lib/cloudinary";
-import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, readJson, withHomeDesk } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
 import { download, siteFolder, stamp, storeBytes } from "@/lib/desk/media-store";
 
@@ -95,7 +95,7 @@ async function copy(url: string, publicId: string, kind: "image" | "video"): Pro
 export const maxDuration = 60;
 
 export async function GET(req: Request) {
-  return withDeskCaller(async () => {
+  return withHomeDesk(async () => {
     if (!KEY()) return deskJson({ error: "Media is not set up on the server" }, 500);
     const params = new URL(req.url).searchParams;
     const q = String(params.get("q") || "").slice(0, 80).trim() || "city";
@@ -109,7 +109,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  return withDeskCaller(async (caller) => {
+  return withHomeDesk(async (caller) => {
     const b = await readJson(req);
     const lead = String(b.lead || "");
     if (!DESK_ID.test(lead)) return deskJson({ error: "Bad lead" }, 400);

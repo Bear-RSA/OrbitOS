@@ -3,15 +3,8 @@ import { DESK_ID, type DeskDoc } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead, type DeskWho } from "@/lib/desk/roles";
 import { mutateDesk, readDeskCollections } from "@/lib/desk/store";
-import {
-  cleanText,
-  readWaConfig,
-  templateMessage,
-  textMessage,
-  waNumber,
-  waSetup,
-  windowOpen,
-} from "@/lib/desk/whatsapp";
+import { cleanText, templateMessage, textMessage, waNumber, waSetup, windowOpen } from "@/lib/desk/whatsapp";
+import { readOrgWa, WA_NOT_IN_PLAN, type OrgWa } from "@/lib/desk/whatsapp-config";
 import { linkChat, listChats, readChat, readThread, saveOutbound, sendWa, type WaChat } from "@/lib/desk/whatsapp-store";
 
 /* ------------------------------------------------------------------ */
@@ -24,6 +17,11 @@ import { linkChat, listChats, readChat, readThread, saveOutbound, sendWa, type W
 /*  POST {action: "template", chat | lead}   the approved template,    */
 /*                                           to start or reopen one    */
 /*  POST {action: "link", chat, lead|null}   which lead it belongs to  */
+/*                                                                     */
+/*  Each workspace sends and receives through the Meta app and numbers */
+/*  it connected under Settings, Integrations (lib/desk/whatsapp-      */
+/*  config), within its plan. A reply goes out from the number the    */
+/*  customer wrote to (the chat's `via`).                              */
 /*                                                                     */
 /*  Owners and executives see every conversation. Anyone else sees     */
 /*  the ones about leads they can see, and numbers not yet linked to   */
@@ -38,6 +36,26 @@ async function leadsFor(orgId: string) {
   const { leads } = await readDeskCollections(orgId, ["leads"]);
   return new Map(leads.map((l) => [String(l.id), l]));
 }
+
+const SETTINGS_URL = "/settings?tab=integrations";
+
+/** What the inbox shows about the connection. `missing` is in plain words unless it runs on the server's env values. */
+function setupOf(cfg: OrgWa) {
+  const base = waSetup(cfg, cfg.source !== "env");
+  return {
+    ...base,
+    sending: cfg.included && base.sending,
+    receiving: cfg.included && base.receiving,
+    included: cfg.included,
+    perWorkspace: true as const,
+    settingsUrl: SETTINGS_URL,
+    numbers: cfg.numbers.map(({ phoneId, display }) => ({ phoneId, display })),
+  };
+}
+
+/** The connected number to send from: the one this chat came in on, else the first. */
+const fromFor = (cfg: OrgWa, chat: WaChat | null) =>
+  chat?.via && cfg.numbers.some((n) => n.phoneId === chat.via) ? chat.via : cfg.phoneId;
 
 const sees = (chat: WaChat, leads: Map<string, DeskDoc>, who: DeskWho) => {
   if (who.role === "admin" || !chat.lead) return true;
@@ -54,7 +72,7 @@ function answer(err: unknown) {
 export async function GET(req: Request) {
   return withDeskCaller(async (caller) => {
     try {
-      const setup = waSetup(readWaConfig());
+      const setup = setupOf(await readOrgWa(caller.orgId));
       const who = await readDeskWho(caller.orgId, caller.uid);
       // Owners see every conversation, so only others need the leads to filter by.
       const leads = who.role === "admin" ? new Map<string, DeskDoc>() : await leadsFor(caller.orgId);
@@ -77,7 +95,7 @@ export async function POST(req: Request) {
   return withDeskCaller(async (caller) => {
     try {
       const b = await readJson(req);
-      const cfg = readWaConfig();
+      const cfg = await readOrgWa(caller.orgId);
       const who = await readDeskWho(caller.orgId, caller.uid);
       const leads = await leadsFor(caller.orgId);
       const chatId = waNumber(b.chat);
@@ -96,15 +114,17 @@ export async function POST(req: Request) {
       }
 
       if (b.action !== "send" && b.action !== "template") throw fail("Unknown action");
-      if (!waSetup(cfg).sending) throw fail("WhatsApp sending is not set up yet. An Owner adds the Meta details first (see the WhatsApp page).", 503);
+      if (!cfg.included) throw fail(`${WA_NOT_IN_PLAN} See the pricing page to add it.`, 403);
+      if (!waSetup(cfg).sending) throw fail("WhatsApp sending is not set up yet. An Owner connects the Meta details under Settings, Integrations.", 503);
 
       if (b.action === "send") {
         if (!chat) throw fail("Pick a conversation.");
         const text = cleanText(b.text);
         if (!text) throw fail("Write a message first.");
         if (!windowOpen(chat.lastInAt)) throw fail("More than 24 hours since their last message: WhatsApp only allows the template now.", 409);
-        const sent = await sendWa(cfg, textMessage(chat.waId, text));
-        await saveOutbound(caller.orgId, chat.waId, { id: sent.id, type: "text", text, by: caller.name });
+        const from = fromFor(cfg, chat);
+        const sent = await sendWa(cfg, textMessage(chat.waId, text), from);
+        await saveOutbound(caller.orgId, chat.waId, { id: sent.id, type: "text", text, by: caller.name }, { via: from });
         return deskJson({ ok: true, id: sent.id });
       }
 
@@ -120,13 +140,14 @@ export async function POST(req: Request) {
         leadId = String(l.id);
         name = String(l.name || "");
       }
-      const sent = await sendWa(cfg, templateMessage(to, cfg.template, cfg.templateLang));
+      const from = fromFor(cfg, chat);
+      const sent = await sendWa(cfg, templateMessage(to, cfg.template, cfg.templateLang), from);
       const waId = sent.waId || to;
       await saveOutbound(
         caller.orgId,
         waId,
         { id: sent.id, type: "template", text: `[Template: ${cfg.template}]`, by: caller.name },
-        { name: chat ? undefined : name, lead: chat ? undefined : leadId }
+        { name: chat ? undefined : name, lead: chat ? undefined : leadId, via: from }
       );
       if (leadId && leads.get(leadId)) {
         await mutateDesk(

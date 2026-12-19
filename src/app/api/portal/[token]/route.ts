@@ -54,13 +54,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
       if (name.length < 2) throw fail("Please add your full name");
       if (q.agree !== true) throw fail("Tick the box to accept");
       const id = String(q.proposal || "");
-      const { view } = await readPortal(orgId, lead);
+      const { view, pipe } = await readPortal(orgId, lead);
       const p = DESK_ID.test(id) ? view.proposals.find((x) => x.id === id) : undefined;
       if (!p) throw fail("That proposal is not here any more.", 404);
       if (p.status === "Accepted") return json({ ok: true, message: "This proposal is already accepted. Thank you." });
       if (p.status !== "Sent") throw fail(p.status === "Expired" ? "This proposal has expired. Send us a message and we will update it." : "This proposal can no longer be accepted.", 409);
 
-      await mutateDesk(orgId, portalAcceptOps(lead, p, name, today), "Client portal: " + name.slice(0, 40), PORTAL);
+      await mutateDesk(orgId, portalAcceptOps(lead, p, name, today, pipe), "Client portal: " + name.slice(0, 40), PORTAL);
       const host = await hostFor(orgId, lead);
       const sent = await notify(host, `Proposal accepted: ${client}`, `${name} accepted the proposal for ${client} on their client portal.\n\nNext: send the deposit invoice.\n${link}`);
       return json({ ok: true, message: `Thank you, ${name.split(" ")[0]}. We will be in touch with the next steps and the deposit invoice.`, notified: sent });

@@ -11,7 +11,7 @@ import { AppHeader } from "@/components/nav/app-header";
 import { HrDesk } from "@/components/office/office-hr";
 import { useAuth } from "@/contexts/auth-context";
 import { canOpenPage } from "@/lib/access/pages";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { isHrAdmin } from "@/lib/hr/staff";
 import { normaliseRole } from "@/lib/members/rank";
 import { cn } from "@/lib/utils/classnames";
@@ -51,7 +51,7 @@ export default function HrPage() {
   }, [user?.orgId]);
 
   const payroll = useMemo(
-    () => !!user && isDeskOrg(user.orgId) && canOpenPage(user, "desk") && isHrAdmin(normaliseRole(user.role)),
+    () => !!user && hasDesk(user.orgId) && canOpenPage(user, "desk") && isHrAdmin(normaliseRole(user.role)),
     [user]
   );
 

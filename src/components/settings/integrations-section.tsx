@@ -13,6 +13,7 @@ import type { StitchSummary } from "@/lib/payouts/config";
 import { CardHeader, DashboardCard, StatusChip } from "@/components/dashboard/dashboard-card";
 import { FormNotice, SettingsButton, SETTINGS_FIELD_CLASS } from "./settings-primitives";
 import { InvoicePaymentsCards } from "./invoice-payments-cards";
+import { WhatsAppCard } from "./whatsapp-card";
 
 /* ------------------------------------------------------------------ */
 /*  Integrations: services this workspace connects with its own keys   */
@@ -177,6 +178,7 @@ export function IntegrationsSection() {
         <FormNotice tone="error">{error}</FormNotice>
         <FormNotice tone="success">{notice}</FormNotice>
       </DashboardCard>
+      <WhatsAppCard />
     </div>
   );
 }

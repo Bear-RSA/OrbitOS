@@ -1,6 +1,6 @@
 import { FieldValue, type WriteBatch } from "firebase-admin/firestore";
 
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { deskRole, deskUsers } from "@/lib/desk/people";
 import { adminDb } from "@/lib/firebase/admin";
 
@@ -21,7 +21,7 @@ import { pagesOf, type AccessGrant } from "./pages";
 export function writeAccess(batch: WriteBatch, orgId: string, uid: string, grant: AccessGrant): void {
   batch.set(adminDb.collection("users").doc(uid), { pageAccess: grant.pages }, { merge: true });
 
-  if (isDeskOrg(orgId)) {
+  if (hasDesk(orgId)) {
     // Closed means employee underneath, so reopening it later never hands back admin.
     const role = grant.desk === "admin" ? "admin" : "employee";
     batch.set(deskUsers(orgId).doc(uid), { role }, { merge: true });
@@ -38,7 +38,7 @@ export function clearAccess(batch: WriteBatch, uid: string): void {
 
 /** The desk role chosen for each person, by uid. Empty where there is no desk. */
 export async function loadDeskChoices(orgId: string): Promise<Map<string, unknown>> {
-  if (!isDeskOrg(orgId)) return new Map();
+  if (!hasDesk(orgId)) return new Map();
   const snap = await deskUsers(orgId).get();
   return new Map(snap.docs.map((d) => [d.id, d.data().role]));
 }
@@ -49,6 +49,6 @@ export function grantOf(
   person: { role?: unknown; pageAccess?: unknown },
   deskChoice: unknown
 ): AccessGrant {
-  const pages = pagesOf(person).filter((page) => page !== "desk" || isDeskOrg(orgId));
+  const pages = pagesOf(person).filter((page) => page !== "desk" || hasDesk(orgId));
   return { pages, desk: pages.includes("desk") ? deskRole(person.role, deskChoice) : "none" };
 }

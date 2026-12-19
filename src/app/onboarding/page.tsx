@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TRIAL_DAYS, TRIAL_TIER } from "@/types/subscription";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -70,9 +71,12 @@ export default function OnboardingPage() {
         name: data.orgName,
         ownerId: uid,
         createdAt: now,
+        // Every new workspace starts with a 14-day Growth trial, then falls back to Free
+        // unless it subscribes (tierInForce). The Firestore rules allow only this or Free here.
         subscription: {
-          tier: "exploration",
-          status: "active",
+          tier: TRIAL_TIER,
+          status: "trialing",
+          trialEndsAt: Date.now() + TRIAL_DAYS * 86_400_000,
           updatedAt: now,
         },
       });

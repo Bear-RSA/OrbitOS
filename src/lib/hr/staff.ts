@@ -153,3 +153,33 @@ export function directoryView(record: StaffRecord): Pick<StaffRecord, "jobTitle"
 
 /** Whether this person handles HR: the Owner and Executives. */
 export const isHrAdmin = (role: string) => role === "OWNER" || role === "EXECUTIVE";
+
+/* ------------------------------------------------------------------ */
+/*  Staff without an Orbit login                                       */
+/*                                                                     */
+/*  HR can add someone who works here but doesn't use Orbit (or hasn't  */
+/*  joined yet): a record with their name, work email and department   */
+/*  on it. When someone joins the workspace with that email, the       */
+/*  record moves onto their account (app/actions/staff).               */
+/* ------------------------------------------------------------------ */
+
+export interface StaffIdentity {
+  name: string;
+  /** Work email, lower case, or "". */
+  email: string;
+  departmentId: string | null;
+}
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Who an added person is, checked: or why it can't be saved. */
+export function parseStaffIdentity(input: unknown): { ok: true; identity: StaffIdentity } | { ok: false; error: string } {
+  const v = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  const name = typeof v.name === "string" ? v.name.replace(/\s+/g, " ").trim() : "";
+  if (name.length < 2) return { ok: false, error: "Add their full name." };
+  if (name.length > 80) return { ok: false, error: "The name is too long (at most 80 characters)." };
+  const email = typeof v.email === "string" ? v.email.trim().toLowerCase() : "";
+  if (email && (email.length > 120 || !EMAIL.test(email))) return { ok: false, error: "That work email doesn't look right." };
+  const dep = typeof v.departmentId === "string" && /^[\w-]{1,128}$/.test(v.departmentId) ? v.departmentId : null;
+  return { ok: true, identity: { name, email, departmentId: dep } };
+}

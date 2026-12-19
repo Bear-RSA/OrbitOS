@@ -3,6 +3,7 @@ import { cleanPayslip, payslipTotals } from "./payslip";
 import { daysBetween } from "./reminders";
 import { occurrences } from "./stats";
 import type { DeskDoc } from "./ops";
+import { pipeTools, pipelineFromSettings, ROLE_ODDS, type Pipeline, type PipeTools } from "./pipeline";
 
 /* ------------------------------------------------------------------ */
 /*  The owner's reports                                                */
@@ -33,19 +34,8 @@ export interface DeskBooks {
   settings: Doc[];
 }
 
-const WON = new Set(["Deposit paid (won)", "Building", "Live", "Won"]);
-const LOST = new Set(["Lost / opted out", "Lost"]);
-const SHELVED = new Set(["Not now (revisit)", "Not bidding"]);
-const STAGES = ["Not contacted", "Contacted", "Replied", "Call booked", "Scope confirmed", "Quote accepted"];
-/** How likely an open deal at each stage is to be won, for the weighted pipeline. */
-export const STAGE_ODDS: Record<string, number> = {
-  "Not contacted": 0.02,
-  Contacted: 0.05,
-  Replied: 0.15,
-  "Call booked": 0.25,
-  "Scope confirmed": 0.4,
-  "Quote accepted": 0.8,
-};
+/* Won, lost and how far along are read from each stage's role in the workspace's pipeline
+   (lib/desk/pipeline), so a renamed or custom stage counts the same. */
 const SALARIES = "Salaries and wages";
 
 /** Rounded to cents, and never "-0". */
@@ -205,14 +195,13 @@ export interface SalesReport {
 
 const UNASSIGNED = "Unassigned";
 
-function repRow(owner: string, leads: Doc[]): RepRow {
-  const won = leads.filter((l) => WON.has(String(l.stage)));
-  const lost = leads.filter((l) => LOST.has(String(l.stage)));
-  const open = leads.filter((l) => !WON.has(String(l.stage)) && !LOST.has(String(l.stage)) && !SHELVED.has(String(l.stage)));
+function repRow(owner: string, leads: Doc[], T: PipeTools): RepRow {
+  const won = leads.filter((l) => T.isWon(l.stage));
+  const lost = leads.filter((l) => T.roleOf(l.stage) === "lost");
+  const open = leads.filter((l) => !T.isWon(l.stage) && !T.isDead(l.stage));
   const days = won
     .map((l) => (day(l.wonAt) && day(l.contactedAt) ? daysBetween(day(l.contactedAt), day(l.wonAt)) : null))
     .filter((d): d is number => d !== null && d >= 0);
-  const stage = (l: Doc) => String(l.stage || "Not contacted");
   return {
     owner,
     leads: leads.length,
@@ -221,14 +210,15 @@ function repRow(owner: string, leads: Doc[]): RepRow {
     lost: lost.length,
     winRate: won.length + lost.length ? won.length / (won.length + lost.length) : null,
     pipeline: r2(open.reduce((s, l) => s + amount(l.price), 0)),
-    weighted: r2(open.reduce((s, l) => s + amount(l.price) * (STAGE_ODDS[stage(l)] ?? 0), 0)),
+    weighted: r2(open.reduce((s, l) => s + amount(l.price) * (ROLE_ODDS[T.roleOf(l.stage)] ?? 0), 0)),
     wonValue: r2(won.reduce((s, l) => s + amount(l.price), 0)),
     wonMonthly: r2(won.reduce((s, l) => s + amount(l.host), 0)),
     avgDaysToWin: days.length ? Math.round(days.reduce((s, d) => s + d, 0) / days.length) : null,
   };
 }
 
-export function salesReport(b: DeskBooks, today: string, recentDays = 90): SalesReport {
+export function salesReport(b: DeskBooks, today: string, recentDays = 90, pipe: Pipeline = pipelineFromSettings(b.settings, false)): SalesReport {
+  const T = pipeTools(pipe);
   const web = b.leads.filter((l) => l.kind !== "tender");
   const byOwner = new Map<string, Doc[]>();
   for (const l of web) {
@@ -236,17 +226,16 @@ export function salesReport(b: DeskBooks, today: string, recentDays = 90): Sales
     byOwner.set(o, [...(byOwner.get(o) ?? []), l]);
   }
   const reps = [...byOwner.entries()]
-    .map(([o, ls]) => repRow(o, ls))
+    .map(([o, ls]) => repRow(o, ls, T))
     .sort((a, b) => b.wonValue - a.wonValue || b.weighted - a.weighted || a.owner.localeCompare(b.owner));
 
-  const idx = (l: Doc) => STAGES.indexOf(String(l.stage || "Not contacted"));
   const proposed = new Set(b.proposals.filter((p) => p.sentAt || p.status === "Sent" || p.status === "Accepted").map((p) => String(p.lead)));
-  const isWon = (l: Doc) => WON.has(String(l.stage));
+  const isWon = (l: Doc) => T.isWon(l.stage);
   const funnel = [
     { step: "Leads", count: web.length },
-    { step: "Contacted", count: web.filter((l) => isWon(l) || !!l.contactedAt || idx(l) >= 1).length },
-    { step: "Replied", count: web.filter((l) => isWon(l) || idx(l) >= 2 || /respond|interest/i.test(String(l.resp || ""))).length },
-    { step: "Proposal sent", count: web.filter((l) => isWon(l) || proposed.has(String(l.id)) || idx(l) >= 5).length },
+    { step: "Contacted", count: web.filter((l) => isWon(l) || !!l.contactedAt || T.reached(l.stage, "contacted")).length },
+    { step: "Replied", count: web.filter((l) => isWon(l) || T.reached(l.stage, "replied") || /respond|interest/i.test(String(l.resp || ""))).length },
+    { step: "Proposal sent", count: web.filter((l) => isWon(l) || proposed.has(String(l.id)) || T.reached(l.stage, "accepted")).length },
     { step: "Won", count: web.filter(isWon).length },
   ];
 
@@ -254,7 +243,7 @@ export function salesReport(b: DeskBooks, today: string, recentDays = 90): Sales
   const recent = web.filter((l) => isWon(l) && day(l.wonAt) >= since && day(l.wonAt) <= today);
   return {
     reps,
-    total: repRow("Everyone", web),
+    total: repRow("Everyone", web, T),
     funnel,
     wonRecent: { days: recentDays, count: recent.length, value: r2(recent.reduce((s, l) => s + amount(l.price), 0)) },
   };
@@ -370,6 +359,6 @@ export interface DeskReports {
   payroll: PayrollMonth[];
 }
 
-export function deskReports(b: DeskBooks, today: string): DeskReports {
-  return { today, cash: cashReport(b, today), sales: salesReport(b, today), paid: paidReport(b, today), payroll: payrollReport(b, today) };
+export function deskReports(b: DeskBooks, today: string, home = false): DeskReports {
+  return { today, cash: cashReport(b, today), sales: salesReport(b, today, 90, pipelineFromSettings(b.settings, home)), paid: paidReport(b, today), payroll: payrollReport(b, today) };
 }

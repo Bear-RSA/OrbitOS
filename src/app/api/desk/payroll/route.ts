@@ -4,6 +4,9 @@ import { readDeskWho } from "@/lib/desk/people";
 import { viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskItem, readDeskState } from "@/lib/desk/store";
 import { readStitchCredentials } from "@/lib/payouts/config";
+import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
+
+const PAYOUTS_OFF = "Paying salaries out through Stitch comes with Growth and Business. You can still mark salaries paid by hand.";
 import { payBlock, payoutRecord, salaryPayout, slipUpdate, type SlipPayout } from "@/lib/payouts/payroll";
 import { createPayout, payoutStatus, StitchError } from "@/lib/payouts/stitch";
 
@@ -27,6 +30,7 @@ const ADMINS_ONLY = "Only an admin can pay salaries";
 export async function GET() {
   return withDeskAdmin(ADMINS_ONLY, async (caller) => {
     try {
+      if (!planAllows(await resolveOrgPlan(caller.orgId), "payouts")) return deskJson({ stitch: false, plan: PAYOUTS_OFF });
       return deskJson({ stitch: (await readStitchCredentials(caller.orgId)) !== null });
     } catch (err) {
       console.error("[Payroll] Could not read the Stitch settings:", err);
@@ -42,6 +46,7 @@ export async function POST(req: Request) {
     const action = body.action;
     if (!DESK_ID.test(slipId) || (action !== "pay" && action !== "check")) return deskJson({ error: "Bad request" }, 400);
 
+    if (!planAllows(await resolveOrgPlan(caller.orgId), "payouts")) return deskJson({ error: PAYOUTS_OFF }, 403);
     const creds = await readStitchCredentials(caller.orgId);
     if (!creds) return deskJson({ error: "Stitch is not connected. The workspace owner connects it under Settings, Integrations." }, 409);
 

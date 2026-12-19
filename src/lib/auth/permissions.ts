@@ -101,9 +101,12 @@ export async function validateOwner(userId: string, targetUserId?: string, proje
 
 import {
   TIER_DEFINITIONS,
-  DEFAULT_SUBSCRIPTION_TIER,
+  limitsWithAddOns,
+  tierFeatures,
+  tierInForce,
 } from "@/types/subscription";
-import type { SubscriptionTier, QuotaResource } from "@/types/subscription";
+import type { DeskFeature, OrgSubscription, SubscriptionTier, QuotaResource, TierLimits } from "@/types/subscription";
+import { isDeskOrg } from "@/lib/desk/access-client";
 
 /**
  * Master switch for tier enforcement.
@@ -132,28 +135,76 @@ const GUARDRAILS_ENABLED = process.env.BILLING_GUARDRAILS_ENABLED === "true";
  */
 const TIER_CACHE_TTL_MS = 60_000;
 
-const tierCache = new Map<string, { tier: SubscriptionTier; expires: number }>();
+/**
+ * The plan in force for one workspace: its tier (a trial that has run out
+ * counts as Free), its limits with add-ons on top, and the desk features
+ * the tier opens. `home` is MiraiStack's own workspace, which has the
+ * whole desk whatever its plan. `enforced` is GUARDRAILS_ENABLED: while
+ * it is off nothing is gated, as before.
+ */
+export interface OrgPlan {
+  tier: SubscriptionTier;
+  status: OrgSubscription["status"];
+  trialEndsAt: number | null;
+  billing: "monthly" | "yearly";
+  limits: TierLimits;
+  features: DeskFeature[];
+  home: boolean;
+  enforced: boolean;
+}
 
-export async function resolveOrgTier(orgId: string): Promise<SubscriptionTier> {
+const planCache = new Map<string, { plan: OrgPlan; expires: number }>();
+
+export async function resolveOrgPlan(orgId: string): Promise<OrgPlan> {
   const now = Date.now();
-  const hit = tierCache.get(orgId);
-  if (hit && hit.expires > now) return hit.tier;
+  const hit = planCache.get(orgId);
+  if (hit && hit.expires > now) return hit.plan;
 
-  let tier: SubscriptionTier = DEFAULT_SUBSCRIPTION_TIER;
+  let sub: Partial<OrgSubscription> | null = null;
   try {
     const orgDoc = await adminDb.collection("organizations").doc(orgId).get();
-    const sub = orgDoc.exists ? orgDoc.data()?.subscription : null;
-    if (sub?.tier && sub.tier in TIER_DEFINITIONS) {
-      tier = sub.tier as SubscriptionTier;
-    }
+    sub = orgDoc.exists ? (orgDoc.data()?.subscription as Partial<OrgSubscription>) || null : null;
   } catch (error) {
     console.error("Error resolving organization tier:", error);
     // Fall through to the default rather than failing the caller — the hard
     // cost ceilings still apply on top of whatever this returns.
   }
+  const tier = tierInForce(sub, now);
+  const plan: OrgPlan = {
+    tier,
+    status: sub?.status === "trialing" && tier !== sub.tier ? "cancelled" : sub?.status || "active",
+    trialEndsAt: sub?.status === "trialing" && Number.isFinite(Number(sub.trialEndsAt)) ? Number(sub.trialEndsAt) : null,
+    billing: sub?.billing === "yearly" ? "yearly" : "monthly",
+    limits: limitsWithAddOns(TIER_DEFINITIONS[tier].limits, sub?.addOns),
+    features: tierFeatures(tier),
+    home: isDeskOrg(orgId),
+    enforced: GUARDRAILS_ENABLED,
+  };
+  planCache.set(orgId, { plan, expires: now + TIER_CACHE_TTL_MS });
+  return plan;
+}
 
-  tierCache.set(orgId, { tier, expires: now + TIER_CACHE_TTL_MS });
-  return tier;
+/** Forget a workspace's cached plan, after its subscription was changed here. */
+export function forgetOrgPlan(orgId: string): void {
+  planCache.delete(orgId);
+}
+
+export async function resolveOrgTier(orgId: string): Promise<SubscriptionTier> {
+  return (await resolveOrgPlan(orgId)).tier;
+}
+
+async function resolveOrgLimits(orgId: string): Promise<TierLimits> {
+  return (await resolveOrgPlan(orgId)).limits;
+}
+
+/** Whether the plan opens a desk feature. Everything is open while enforcement is off, and in the home workspace. */
+export function planAllows(plan: OrgPlan, feature: DeskFeature): boolean {
+  return !plan.enforced || plan.home || plan.features.includes(feature);
+}
+
+/** A desk limit for this plan: -1 (not narrowed) while enforcement is off and in the home workspace. */
+export function planLimit(plan: OrgPlan, key: "maxPayrollEmployees" | "maxWhatsAppNumbers"): number {
+  return !plan.enforced || plan.home ? -1 : plan.limits[key];
 }
 
 /**
@@ -168,8 +219,7 @@ export async function resolveLiveStreamLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxLiveStreams;
+  return (await resolveOrgLimits(orgId)).maxLiveStreams;
 }
 
 /**
@@ -184,8 +234,7 @@ export async function resolveTaskReminderLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxTaskRemindersPerDay;
+  return (await resolveOrgLimits(orgId)).maxTaskRemindersPerDay;
 }
 
 /**
@@ -198,8 +247,7 @@ export async function resolveMonthlyReportLimit(orgId: string): Promise<number> 
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxMonthlyReportRecipients;
+  return (await resolveOrgLimits(orgId)).maxMonthlyReportRecipients;
 }
 
 /**
@@ -214,8 +262,7 @@ export async function resolveGuestInviteLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxGuestsPerEngagement;
+  return (await resolveOrgLimits(orgId)).maxGuestsPerEngagement;
 }
 
 /**
@@ -237,8 +284,7 @@ export async function resolveCallLimits(
     return { maxParticipants: -1, maxGuests: -1 };
   }
 
-  const tier = await resolveOrgTier(orgId);
-  const limits = TIER_DEFINITIONS[tier].limits;
+  const limits = await resolveOrgLimits(orgId);
 
   return {
     maxParticipants: limits.maxCallParticipants,
@@ -267,8 +313,7 @@ export async function resolveVaultLimits(
     return { maxStorageMb: -1, maxDocuments: -1 };
   }
 
-  const tier = await resolveOrgTier(orgId);
-  const limits = TIER_DEFINITIONS[tier].limits;
+  const limits = await resolveOrgLimits(orgId);
 
   return {
     maxStorageMb: limits.maxVaultStorageMb,
@@ -292,8 +337,7 @@ export async function resolveTranscriptLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxTranscriptsPerMonth;
+  return (await resolveOrgLimits(orgId)).maxTranscriptsPerMonth;
 }
 
 /**
@@ -307,8 +351,7 @@ export async function resolveRecapLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxRecapsPerMonth;
+  return (await resolveOrgLimits(orgId)).maxRecapsPerMonth;
 }
 
 /**
@@ -320,8 +363,7 @@ export async function resolveRecordingLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxRecordingMinutesPerMonth;
+  return (await resolveOrgLimits(orgId)).maxRecordingMinutesPerMonth;
 }
 
 /**
@@ -338,8 +380,7 @@ export async function resolveChatImageLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxChatImagesPerMonth;
+  return (await resolveOrgLimits(orgId)).maxChatImagesPerMonth;
 }
 
 /**
@@ -353,8 +394,7 @@ export async function resolveDepartmentLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxDepartments;
+  return (await resolveOrgLimits(orgId)).maxDepartments;
 }
 
 /**
@@ -364,7 +404,7 @@ export async function resolveDepartmentLimit(orgId: string): Promise<number> {
 export async function resolveRankLimits(orgId: string): Promise<RankLimits> {
   if (!GUARDRAILS_ENABLED || !orgId) return { maxManagers: -1, maxExecutives: -1, maxTeamLeads: -1 };
 
-  const { maxManagers, maxExecutives, maxDepartments } = TIER_DEFINITIONS[await resolveOrgTier(orgId)].limits;
+  const { maxManagers, maxExecutives, maxDepartments } = await resolveOrgLimits(orgId);
   return { maxManagers, maxExecutives, maxTeamLeads: maxDepartments === 0 ? 0 : -1 };
 }
 
@@ -377,8 +417,7 @@ export async function resolveApiTokenLimit(orgId: string): Promise<number> {
   if (!GUARDRAILS_ENABLED) return -1;
   if (!orgId) return -1;
 
-  const tier = await resolveOrgTier(orgId);
-  return TIER_DEFINITIONS[tier].limits.maxApiTokens;
+  return (await resolveOrgLimits(orgId)).maxApiTokens;
 }
 
 /** Whether tier limits are enforced yet. For display only; checks use the resolvers. */
@@ -408,7 +447,7 @@ export async function validateTierQuota(
 
     // 1. Fetch org subscription state
     const tier = await resolveOrgTier(orgId);
-    const limits = TIER_DEFINITIONS[tier].limits;
+    const limits = await resolveOrgLimits(orgId);
 
     // 2. Resolve the applicable limit
     let maxAllowed: number;

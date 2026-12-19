@@ -2,7 +2,7 @@
 
 import { BASIC_ACCESS, describeAccess, PAGE_KEYS, parseAccessGrant, type AccessGrant } from "@/lib/access/pages";
 import { clearAccess, writeAccess } from "@/lib/access/store";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { adminDb } from "@/lib/firebase/admin";
 import type { MemberInvite } from "@/types/member";
 import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
@@ -110,7 +110,7 @@ export async function createInviteAction(
     const invitedBy = caller.uid;
     const orgId = caller.orgId;
 
-    const salesDesk = isDeskOrg(orgId);
+    const salesDesk = hasDesk(orgId);
     const chosen = payload.access === undefined ? null : parseAccessGrant(payload.access, salesDesk);
     if (payload.access !== undefined && !chosen) return { success: false, error: "Choose their access first." };
 
@@ -384,7 +384,7 @@ export async function redeemInviteAction(payload: RedeemPayload): Promise<{ succ
     // Their checklist lands with their membership, in the same write.
     if (currentOrgId !== invite.orgId) {
       if (invite.access) {
-        writeAccess(batch, invite.orgId, uid, parseAccessGrant(invite.access, isDeskOrg(invite.orgId)) ?? BASIC_ACCESS);
+        writeAccess(batch, invite.orgId, uid, parseAccessGrant(invite.access, hasDesk(invite.orgId)) ?? BASIC_ACCESS);
       } else {
         clearAccess(batch, uid);
       }
@@ -475,7 +475,7 @@ export async function listPendingInvitesAction(): Promise<InviteResult<{ invites
     const inviterSnaps = await Promise.all(inviterIds.map((id) => adminDb.collection("users").doc(id).get()));
     const inviterNames = new Map(inviterSnaps.map((u) => [u.id, (u.data()?.name as string)?.trim() || "A teammate"]));
 
-    const salesDesk = isDeskOrg(caller.orgId);
+    const salesDesk = hasDesk(caller.orgId);
     const everything: AccessGrant = { pages: [...PAGE_KEYS], desk: salesDesk ? "employee" : "none" };
     const now = Date.now();
     const invites = snap.docs

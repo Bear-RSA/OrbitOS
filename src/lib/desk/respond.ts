@@ -14,9 +14,6 @@ import { unseal } from "./seal";
 
 export const TZ = 2 * 3600e3; // South Africa: UTC+2 all year
 export const DAY = 86400e3;
-export const EARLY = new Set(["Not contacted", "Contacted", "", undefined]);
-export const BEFORE_CALL = new Set([...EARLY, "Replied"]);
-export const DONE = new Set(["Deposit paid (won)", "Building", "Live"]);
 
 export const txt = (v: unknown, n: number) =>
   String(v ?? "")

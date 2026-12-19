@@ -19,6 +19,8 @@ export interface UpgradeRequestParams {
   orgName: string;
   currentPlan: string;
   requestedPlan: string;
+  /** "Monthly, R1,439" or "Yearly, R14,390". */
+  billing?: string;
   owner: { name: string; email: string };
 }
 
@@ -39,6 +41,7 @@ function lines(p: UpgradeRequestParams): [string, string][] {
     ["Org ID", p.orgId],
     ["Current plan", p.currentPlan],
     ["Requested plan", p.requestedPlan],
+    ["Billing", p.billing || "Monthly"],
     ["Owner", p.owner.name || "(no name)"],
     ["Owner email", p.owner.email || "(none on file)"],
   ];
@@ -47,7 +50,7 @@ function lines(p: UpgradeRequestParams): [string, string][] {
 export async function sendUpgradeRequest(params: UpgradeRequestParams): Promise<SendResult> {
   const subject = `Upgrade request: ${params.orgName || params.orgId} wants ${params.requestedPlan}`;
   const rows = lines(params);
-  const command = `node scripts/backfill-subscriptions.js --apply --tier=<tier id> --only=${params.orgId}`;
+  const command = `node scripts/set-plan.js --org=${params.orgId} --tier=<tier id> --billing=<monthly|yearly> --apply`;
 
   const text = [
     subject,

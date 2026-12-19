@@ -36,7 +36,7 @@ import { Panel } from "./office-tools";
 /* ------------------------------------------------------------------ */
 
 const control = "rounded-lg bg-surface-control text-[12px] text-ink transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-40";
-const primary = "rounded-lg bg-ink-strong text-[12px] font-medium text-ground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
+const primary = "rounded-lg bg-ink-strong text-[12px] font-medium text-on-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 const field = "w-full rounded-lg bg-surface-control px-3 py-2 text-[13px] text-ink placeholder:text-ink-dim focus:outline-none focus:ring-2 focus:ring-focus";
 const heading = "mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-dim";
 

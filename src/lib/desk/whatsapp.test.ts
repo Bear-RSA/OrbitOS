@@ -7,6 +7,7 @@ import {
   msgKey,
   parseWebhook,
   readWaConfig,
+  sameToken,
   statusMovesOn,
   templateMessage,
   textMessage,
@@ -32,6 +33,18 @@ describe("whatsapp config", () => {
     expect(half.version).toBe("v23.0");
     expect(waSetup(half)).toMatchObject({ sending: true, receiving: false, missing: ["WHATSAPP_VERIFY_TOKEN", "WHATSAPP_APP_SECRET"] });
     expect(readWaConfig({ WHATSAPP_API_VERSION: "v24.0" }).version).toBe("v24.0");
+  });
+
+  it("names what is missing in plain words for a workspace that connects in Settings", () => {
+    const cfg = { ...readWaConfig({}), verify: "made-for-it" };
+    expect(waSetup(cfg, true).missing).toEqual(["access token", "app secret", "phone number"]);
+    expect(waSetup({ ...cfg, token: "t", secret: "s", phoneId: "111" }, true)).toMatchObject({ sending: true, receiving: true, missing: [] });
+  });
+
+  it("compares verify tokens exactly", () => {
+    expect(sameToken("abc", "abc")).toBe(true);
+    expect(sameToken("abc", "abd")).toBe(false);
+    expect(sameToken("", "")).toBe(false);
   });
 });
 
@@ -78,8 +91,8 @@ describe("parseWebhook", () => {
       "111"
     );
     expect(out.messages).toEqual([
-      { waId: "27821234567", name: "Thandi", id: "wamid.A/1=", at: 1766000000000, type: "text", text: "Hi, is the site ready?", media: null },
-      { waId: "27821234567", name: "Thandi", id: "wamid.B", at: 1766000100000, type: "image", text: "[Photo] Our logo", media: { id: "m1", kind: "image", mime: "image/jpeg" } },
+      { waId: "27821234567", name: "Thandi", id: "wamid.A/1=", at: 1766000000000, type: "text", text: "Hi, is the site ready?", media: null, via: "111" },
+      { waId: "27821234567", name: "Thandi", id: "wamid.B", at: 1766000100000, type: "image", text: "[Photo] Our logo", media: { id: "m1", kind: "image", mime: "image/jpeg" }, via: "111" },
     ]);
     expect(out.statuses).toEqual([
       { id: "wamid.C", waId: "27821234567", status: "read", at: 1766000200000, error: "" },
@@ -93,6 +106,24 @@ describe("parseWebhook", () => {
     expect(parseWebhook({ ...hook(msg), object: "page" }, "111").messages).toHaveLength(0);
     expect(parseWebhook({ object: "whatsapp_business_account", entry: [{ changes: [{ field: "account_update", value: msg }] }] }, "111").messages).toHaveLength(0);
     expect(parseWebhook(null, "111")).toEqual({ messages: [], statuses: [] });
+  });
+
+  it("takes changes for any of a workspace's numbers, and records which one each came in on", () => {
+    const msg = (id: string) => ({ messages: [{ from: "27821234567", id, timestamp: "1", type: "text", text: { body: "hi" } }] });
+    const body = {
+      object: "whatsapp_business_account",
+      entry: [
+        { changes: [hook(msg("a"), "111").entry[0].changes[0], hook(msg("b"), "222").entry[0].changes[0]] },
+        { changes: [hook(msg("c"), "333").entry[0].changes[0]] },
+      ],
+    };
+    const out = parseWebhook(body, ["111", "222"]);
+    expect(out.messages.map((m) => [m.id, m.via])).toEqual([
+      ["a", "111"],
+      ["b", "222"],
+    ]);
+    expect(parseWebhook(body, new Set(["333"])).messages.map((m) => m.via)).toEqual(["333"]);
+    expect(parseWebhook(body, []).messages).toHaveLength(3);
   });
 });
 
@@ -133,7 +164,9 @@ describe("the 24-hour window, receipts and payloads", () => {
   });
 
   it("explains Meta's errors in plain words", () => {
-    expect(explainGraphError(401, { error: { code: 190 } })).toMatch(/token/);
+    expect(explainGraphError(401, { error: { code: 190 } })).toMatch(/token.*Settings, Integrations/);
+    expect(explainGraphError(400, { error: { code: 132001 } })).toMatch(/Settings, Integrations/);
+    expect(explainGraphError(400, { error: { code: 132001 } })).not.toMatch(/WHATSAPP_/);
     expect(explainGraphError(400, { error: { code: 131047 } })).toMatch(/24 hours/);
     expect(explainGraphError(400, { error: { code: 1, message: "Odd" } })).toBe("WhatsApp refused it: Odd");
     expect(explainGraphError(500, null)).toBe("WhatsApp refused it (500).");

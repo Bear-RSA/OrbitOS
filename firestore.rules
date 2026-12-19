@@ -833,7 +833,25 @@ service cloud.firestore {
       /* You may only create an organization you own. `isWorkspaceGenesis`
          above depends on this to keep org binding self-referential. */
       allow create: if isSignedIn()
-        && request.resource.data.ownerId == request.auth.uid;
+        && request.resource.data.ownerId == request.auth.uid
+        && genesisSubscription(request.resource.data);
+
+      /* What a new workspace may start on: nothing (Free), Free, or the
+         14-day Growth trial (TRIAL_DAYS in types/subscription), ending no
+         later than 15 days from now. Without this the create path would
+         let anyone open a workspace already on Business or Enterprise,
+         since `subscription` is otherwise written only by the server. */
+      function genesisSubscription(data) {
+        return !('subscription' in data)
+          || (data.subscription.keys().hasOnly(['tier', 'status', 'updatedAt'])
+              && data.subscription.tier == 'exploration'
+              && data.subscription.status == 'active')
+          || (data.subscription.keys().hasOnly(['tier', 'status', 'updatedAt', 'trialEndsAt'])
+              && data.subscription.tier == 'studio_core'
+              && data.subscription.status == 'trialing'
+              && data.subscription.trialEndsAt is int
+              && data.subscription.trialEndsAt <= request.time.toMillis() + 1296000000);
+      }
 
       /* Billing state is authoritative and server-owned. Letting an OWNER
          write `subscription` from the client would let them grant

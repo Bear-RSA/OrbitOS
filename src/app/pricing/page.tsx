@@ -39,7 +39,8 @@ const CARDS: Card[] = [
     features: [
       '1 owner + 2 members',
       '3 active projects',
-      'Sales desk, leads and invoices',
+      'Sales desk with pipelines for your industry',
+      'Leads, clients and invoices',
       'Invoices paid by bank transfer',
       'Calls with 2 people',
       '100 MB vault',
@@ -68,7 +69,7 @@ const CARDS: Card[] = [
       '3 owners + 15 members',
       '50 active projects',
       'Payroll for 15, salaries paid out by Stitch',
-      'WhatsApp shared inbox (coming soon)',
+      'WhatsApp shared inbox on 1 business number',
       'Calls with 10 people + 5 outside guests',
       '100 transcripts and AI recaps a month',
       'Departments, managers and executives',
@@ -83,6 +84,7 @@ const CARDS: Card[] = [
       '5 owners + 40 members',
       'Unlimited projects',
       'Payroll for 50, salaries paid out by Stitch',
+      'WhatsApp shared inbox on 3 business numbers',
       'Calls with 12 people + 10 outside guests',
       '300 transcripts and AI recaps a month',
       '1,000 recording minutes a month',
@@ -98,6 +100,7 @@ const ADD_ONS: [string, string][] = [
   ["Extra 50 AI meeting recaps", "R49"],
   ["Extra 300 recording minutes", "R149"],
   ["Extra 10 GB vault storage", "R99 a month"],
+  ["WhatsApp inbox on Starter, or an extra number", "R299 a month per number"],
 ];
 
 const yearly = (tier: SubscriptionTier) => {
@@ -122,7 +125,7 @@ export default function PricingPage() {
             Sales, invoicing, accounting, payroll and your team in one workspace. One price per workspace, billed in rand.
           </p>
           <p className="text-sm text-ink-dim font-light mb-12">
-            Prices are per month, excluding VAT. Pay yearly and get two months free.
+            Prices are per month, excluding VAT. Pay yearly and get two months free. New workspaces try Growth free for 14 days.
           </p>
           <div className="w-24 h-px bg-gradient-to-r from-transparent via-white/[0.2] to-transparent"></div>
         </ScrollReveal>

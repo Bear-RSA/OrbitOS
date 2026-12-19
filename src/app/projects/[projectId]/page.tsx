@@ -17,7 +17,7 @@ import { TasksTable } from "@/components/dashboard/tasks-table";
 import { ProjectSettingsMenu } from "@/components/projects/project-settings";
 import { ArrowLeft, RefreshCw, Folder, Archive, Building2 } from "lucide-react";
 import { canOpenPage } from "@/lib/access/pages";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { SystemExplorer } from "@/components/projects/system-explorer";
 import { ProjectCalendar } from "@/components/projects/project-calendar";
 import { CommandCenter } from "@/components/projects/command-center";
@@ -157,7 +157,7 @@ export default function ProjectDashboardPage({ params }: { params: Promise<{ pro
                 {project.description}
               </p>
             )}
-            {project.client?.lead && isDeskOrg(user?.orgId) && canOpenPage(user, "desk") && (
+            {project.client?.lead && hasDesk(user?.orgId) && canOpenPage(user, "desk") && (
               <a
                 href={`/desk#clients/${encodeURIComponent(project.client.lead)}`}
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-surface-card px-3 py-1.5 text-[13px] text-ink-muted ring-1 ring-inset ring-line/[0.08] transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"

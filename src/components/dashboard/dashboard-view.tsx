@@ -22,7 +22,7 @@ import { RecentWinsCard } from "./recent-wins-card";
 import { SalesDeskCards } from "./sales-desk-cards";
 import { useAuth } from "@/contexts/auth-context";
 import { canOpenPage } from "@/lib/access/pages";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { Member } from "@/types/member";
 import { Task } from "@/types/task";
 import { cn } from "@/lib/utils/classnames";
@@ -138,7 +138,7 @@ export function DashboardView({
       {/* Sales desk — money goals, prospects, then events, each a full
           card. MiraiStack leads with these; in any other workspace they
           don't exist and the page opens on Coming up. */}
-      {isDeskOrg(orgId) && canOpenPage(user, "desk") && (
+      {hasDesk(orgId) && canOpenPage(user, "desk") && (
         <ScrollReveal>
           <SalesDeskCards orgId={orgId} refreshKey={refreshKey} />
         </ScrollReveal>

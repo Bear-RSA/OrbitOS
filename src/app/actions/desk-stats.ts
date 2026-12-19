@@ -1,6 +1,7 @@
 "use server";
 
-import { requireDeskCaller } from "@/lib/desk/access";
+import { isDeskOrg, requireDeskCaller } from "@/lib/desk/access";
+import { pipelineFromSettings } from "@/lib/desk/pipeline";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead, canSeeProposal, isDeskAdmin } from "@/lib/desk/roles";
 import { eventFigures, goalFigures, isDeskDate, prospectFigures, type DeskDashboardStats } from "@/lib/desk/stats";
@@ -30,7 +31,7 @@ export async function getDeskDashboardStatsAction(today: string): Promise<Result
   const day = isDeskDate(today) ? today : new Date().toISOString().slice(0, 10);
   try {
     const [all, who] = await Promise.all([
-      readDeskCollections(caller.orgId, ["leads", "proposals", "goals", "events"]),
+      readDeskCollections(caller.orgId, ["leads", "proposals", "goals", "events", "settings"]),
       readDeskWho(caller.orgId, caller.uid),
     ]);
     const leads = all.leads.filter((l) => canSeeLead(l, who));
@@ -41,7 +42,7 @@ export async function getDeskDashboardStatsAction(today: string): Promise<Result
       stats: {
         goals: isDeskAdmin(who) ? goalFigures(all.goals, day) : null,
         events: eventFigures(all.events, leads, day),
-        prospects: prospectFigures(leads, proposals, day),
+        prospects: prospectFigures(leads, proposals, day, pipelineFromSettings(all.settings, isDeskOrg(caller.orgId))),
       },
     };
   } catch (err) {

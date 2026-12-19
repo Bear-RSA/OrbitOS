@@ -1,4 +1,4 @@
-import { deskJson, withDeskCaller } from "@/lib/desk/http";
+import { deskJson, withHomeDesk } from "@/lib/desk/http";
 import { SUGGEST, TEMPLATES } from "@/lib/desk/premium.js";
 
 /* ------------------------------------------------------------------ */
@@ -9,7 +9,7 @@ import { SUGGEST, TEMPLATES } from "@/lib/desk/premium.js";
 type Tpl = { name: string; mood: string; fits: string; accent: string; dark?: boolean };
 
 export async function GET() {
-  return withDeskCaller(async () =>
+  return withHomeDesk(async () =>
     deskJson({
       templates: Object.entries(TEMPLATES as Record<string, Tpl>).map(([id, t]) => ({
         id,

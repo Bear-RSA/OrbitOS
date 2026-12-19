@@ -1,4 +1,5 @@
 import { adminDb } from "@/lib/firebase/admin";
+import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
 import { seal, unseal } from "@/lib/desk/seal";
 import type { PayfastMerchant } from "./payfast";
 import { yocoKeyMode, type YocoMode } from "./yoco";
@@ -88,6 +89,8 @@ export async function readYoco(orgId: string): Promise<{ secretKey: string; webh
 
 /** The provider invoices are paid through, when it is chosen and its keys are complete. */
 export async function activeInvoiceProvider(orgId: string): Promise<InvoicePayProvider | null> {
+  // Online payment is a Starter feature: on Free the invoice carries the bank details only.
+  if (!planAllows(await resolveOrgPlan(orgId), "onlinePay")) return null;
   const choice = str((await read(orgId, "invoicePay")).provider);
   if (choice === "payfast") return (await readPayfast(orgId)) ? "payfast" : null;
   if (choice === "yoco") return (await readYoco(orgId)) ? "yoco" : null;

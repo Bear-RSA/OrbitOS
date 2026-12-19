@@ -34,6 +34,8 @@ export interface WaChat {
   lastDir: "in" | "out";
   lastInAt: number;
   unread: number;
+  /** Our phone number id they last wrote to (or we last wrote from), so replies go out from the same number. */
+  via: string;
 }
 
 export interface WaMessage {
@@ -60,6 +62,7 @@ const asChat = (waId: string, d: FirebaseFirestore.DocumentData | undefined): Wa
   lastDir: d?.lastDir === "out" ? "out" : "in",
   lastInAt: Number(d?.lastInAt) || 0,
   unread: Number(d?.unread) || 0,
+  via: typeof d?.via === "string" ? d.via : "",
 });
 
 /** The desk's leads by WhatsApp number (or phone, when no WhatsApp number is on the lead). */
@@ -104,6 +107,7 @@ export async function saveInbound(orgId: string, msgs: WaInbound[]): Promise<num
           lead,
           unread: (cur?.unread || 0) + 1,
           lastInAt: Math.max(cur?.lastInAt || 0, m.at),
+          ...(m.via ? { via: m.via } : {}),
           ...(newest ? { lastAt: m.at, lastText: preview(m.text), lastDir: "in" } : {}),
         },
         { merge: true }
@@ -165,7 +169,7 @@ export async function saveOutbound(
   orgId: string,
   waId: string,
   m: { id: string; type: string; text: string; by: string },
-  extra: { name?: string; lead?: string | null } = {}
+  extra: { name?: string; lead?: string | null; via?: string } = {}
 ): Promise<void> {
   const chatRef = chats(orgId).doc(waId);
   const at = Date.now();
@@ -180,6 +184,7 @@ export async function saveOutbound(
       lastDir: "out",
       ...(extra.name ? { name: extra.name } : {}),
       ...(extra.lead ? { lead: extra.lead, leadOff: false } : {}),
+      ...(extra.via ? { via: extra.via } : {}),
     },
     { merge: true }
   );
@@ -190,9 +195,9 @@ export async function linkChat(orgId: string, waId: string, lead: string | null)
   await chats(orgId).doc(waId).set({ lead, leadOff: lead === null }, { merge: true });
 }
 
-/** Sends one message through Meta's Cloud API. Returns Meta's message id. */
-export async function sendWa(cfg: WaConfig, payload: object): Promise<{ id: string; waId: string }> {
-  const res = await fetch(`https://graph.facebook.com/${cfg.version}/${encodeURIComponent(cfg.phoneId)}/messages`, {
+/** Sends one message through Meta's Cloud API, from `from` (one of our phone number ids). Returns Meta's message id. */
+export async function sendWa(cfg: WaConfig, payload: object, from = cfg.phoneId): Promise<{ id: string; waId: string }> {
+  const res = await fetch(`https://graph.facebook.com/${cfg.version}/${encodeURIComponent(from)}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
     body: JSON.stringify(payload),

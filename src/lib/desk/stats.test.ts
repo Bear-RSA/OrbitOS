@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eventFigures, goalFigures, occurrences, prospectFigures } from "./stats";
+import { defaultPipeline } from "./pipeline";
 
 const TODAY = "2026-12-15";
 
@@ -98,7 +99,8 @@ describe("prospectFigures", () => {
         { name: "T2", kind: "tender", stage: "Not started", next: "2026-12-01" },
       ],
       [{ status: "Sent" }, { status: "Draft" }, { sentAt: "2026-12-01" }],
-      TODAY
+      TODAY,
+      defaultPipeline(true)
     );
     expect(f).toEqual({
       leads: 5,
@@ -125,5 +127,20 @@ describe("prospectFigures", () => {
         { name: "T1", stage: "Submitted", next: "2026-12-15" },
       ],
     });
+  });
+});
+
+describe("prospectFigures with a workspace's own pipeline", () => {
+  it("lists that pipeline's open stages and counts old stage names by meaning", () => {
+    const f = prospectFigures(
+      [{ name: "A", stage: "" }, { name: "B", stage: "Call booked" }, { name: "C", stage: "Site visit booked" }, { name: "D", stage: "Deposit paid" }],
+      [],
+      "2026-12-19",
+      { template: "trades", moves: "free", stages: [
+        { name: "New enquiry", role: "new" }, { name: "Site visit booked", role: "meeting" }, { name: "Deposit paid", role: "won" }, { name: "Lost", role: "lost" },
+      ] }
+    );
+    expect(f.stages).toEqual([{ label: "New enquiry", count: 1 }, { label: "Site visit booked", count: 2 }, { label: "Won", count: 1 }]);
+    expect(f.won).toBe(1);
   });
 });

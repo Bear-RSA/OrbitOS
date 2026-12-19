@@ -1,7 +1,6 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
-import { deskOrgId } from "./access-client";
 import { activeInvoiceProvider } from "@/lib/payments/config";
 import { invoicePayUrl } from "@/lib/payments/invoice-pay";
 import { DESK_ID, type DeskDoc } from "./ops";
@@ -9,6 +8,8 @@ import { newPortalToken, PORTAL_DAYS, PORTAL_TOKEN, portalKey, portalView, type 
 import { seal, unseal } from "./seal";
 import { readDeskCollections, readDeskLead } from "./store";
 import { readWork } from "./work-store";
+import { pipelineFromSettings, type Pipeline } from "./pipeline";
+import { isDeskOrg } from "./access-client";
 
 /* ------------------------------------------------------------------ */
 /*  Client portal links (lib/desk/portal says what they show)          */
@@ -79,8 +80,7 @@ export async function openPortal(token: string): Promise<{ orgId: string; lead: 
   const snap = await links().doc(key).get();
   const d = snap.data();
   if (!d || d.revoked === true || Number(d.until) <= Date.now()) return null;
-  // The desk is one workspace's for now: a link from any other is not honoured.
-  if (d.orgId !== deskOrgId() || !DESK_ID.test(String(d.lead))) return null;
+  if (typeof d.orgId !== "string" || !/^[\w-]{1,128}$/.test(d.orgId) || !DESK_ID.test(String(d.lead))) return null;
   const lead = await readDeskLead(d.orgId, d.lead);
   if (!lead) return null;
   if (Date.now() - (Number(d.seenAt) || 0) > 3600e3) {
@@ -92,13 +92,14 @@ export async function openPortal(token: string): Promise<{ orgId: string; lead: 
 export const portalToday = () => toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
 
 /** Everything the portal shows for the client. */
-export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown }> {
+export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline }> {
   const today = portalToday();
   const { proposals, invoices, settings } = await readDeskCollections(orgId, ["proposals", "invoices", "settings"]);
   const company = settings.find((s) => s.id === "invoicing") ?? {};
+  const pipe = pipelineFromSettings(settings, isDeskOrg(orgId));
   const projectId = typeof lead.project === "string" && DESK_ID.test(lead.project) ? lead.project : "";
   const work = projectId ? ((await readWork(orgId, [projectId], today))[projectId] ?? null) : null;
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const payUrl = online ? (invoiceId: string) => invoicePayUrl(orgId, invoiceId) : undefined;
-  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl }), invoices, company };
+  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe };
 }

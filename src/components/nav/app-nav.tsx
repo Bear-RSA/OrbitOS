@@ -8,7 +8,7 @@ import { LayoutGrid, FolderKanban, CalendarDays, Users, Building2, MessageSquare
 import { useUnreadMessages } from "@/hooks/use-unread-messages";
 import { useAuth } from "@/contexts/auth-context";
 import { canOpenPage, pageForPath } from "@/lib/access/pages";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { isHrAdmin } from "@/lib/hr/staff";
 import { normaliseRole } from "@/lib/members/rank";
 import { cn } from "@/lib/utils/classnames";
@@ -84,7 +84,7 @@ export function AppNav({ uid, orgId, className, hide }: AppNavProps) {
   const items = ITEMS.filter((item) => {
     const page = pageForPath(item.href);
     return (
-      (!item.deskOnly || isDeskOrg(orgId)) &&
+      (!item.deskOnly || hasDesk(orgId)) &&
       (!item.adminOnly || isHrAdmin(normaliseRole(user?.role))) &&
       !hide?.includes(item.href) &&
       (!page || canOpenPage(user, page))

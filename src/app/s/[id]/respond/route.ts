@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { deskOrgId } from "@/lib/desk/access-client";
 import { DESK_ID, type DeskOp } from "@/lib/desk/ops";
-import { acceptedQuote, BEFORE_CALL, DAY, DONE, EARLY, hostFor, ics, notify, slots, txt, TZ } from "@/lib/desk/respond";
+import { acceptedQuote, DAY, hostFor, ics, notify, slots, txt, TZ } from "@/lib/desk/respond";
+import { pipelineFromSettings, pipeTools } from "@/lib/desk/pipeline";
 import { mutateDesk, readDeskCollections, readDeskLead, readLatestProposal } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
@@ -34,8 +35,10 @@ async function load(id: string) {
   if (!orgId || !DESK_ID.test(id)) throw fail("Bad link");
   const lead = await readDeskLead(orgId, id);
   if (!lead || !lead.gen || lead.kind === "tender") throw fail("This page is no longer available", 404);
-  const host = await hostFor(orgId, lead);
-  return { orgId, lead, host, first: txt(host.name, 40).split(" ")[0] };
+  const [host, { settings }] = await Promise.all([hostFor(orgId, lead), readDeskCollections(orgId, ["settings"])]);
+  // The workspace's pipeline says which stage means "quote accepted", "replied" and "meeting booked".
+  const T = pipeTools(pipelineFromSettings(settings, true));
+  return { orgId, lead, host, T, first: txt(host.name, 40).split(" ")[0] };
 }
 
 function answer(err: unknown) {
@@ -47,9 +50,9 @@ function answer(err: unknown) {
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const { orgId, lead, host, first } = await load(id);
+    const { orgId, lead, host, T, first } = await load(id);
     const { events } = await readDeskCollections(orgId, ["events"]);
-    return json({ host: first, slots: slots(events, host.name), accepted: lead.stage === "Quote accepted" || DONE.has(String(lead.stage)) });
+    return json({ host: first, slots: slots(events, host.name), accepted: T.reached(lead.stage, "accepted") });
   } catch (err) {
     return answer(err);
   }
@@ -58,7 +61,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const { orgId, lead: l, host, first } = await load(id);
+    const { orgId, lead: l, host, T, first } = await load(id);
     let q: Record<string, unknown> = {};
     try {
       q = (await req.json()) as Record<string, unknown>;
@@ -88,7 +91,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
           col: "leads",
           id,
           set: {
-            ...(DONE.has(String(stage)) ? {} : { stage: "Quote accepted" }),
+            ...(T.isWon(stage) || !T.stageFor("accepted") ? {} : { stage: T.stageFor("accepted") }),
             resp: "Interested",
             respAt: today,
             next: today,
@@ -102,7 +105,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const sent = await notify(
         host,
         `Quote accepted: ${biz}`,
-        `${name} accepted the quote for ${biz} on their concept website.${quote.text}\n\nNext: send the deposit invoice. The lead is now in Quote accepted.\n${link}`
+        `${name} accepted the quote for ${biz} on their concept website.${quote.text}\n\nNext: send the deposit invoice. The lead is now in ${T.isWon(stage) ? stage : (T.stageFor("accepted") ?? stage)}.\n${link}`
       );
       return json({
         ok: true,
@@ -116,7 +119,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const contact = txt(q.contact, 120);
       if (message.length < 3) throw fail("Please write your feedback");
       const set: Record<string, unknown> = { next: today, ...(!l.resp || l.resp === "No response yet" ? { resp: "Responded", respAt: today } : {}) };
-      if (EARLY.has(stage)) set.stage = "Replied";
+      if (T.before(stage, "replied") && T.stageFor("replied")) set.stage = T.stageFor("replied");
       await mutateDesk(
         orgId,
         [
@@ -188,7 +191,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             col: "leads",
             id,
             set: {
-              ...(BEFORE_CALL.has(stage) ? { stage: "Call booked" } : {}),
+              ...(T.before(stage, "meeting") && T.stageFor("meeting") ? { stage: T.stageFor("meeting") } : {}),
               resp: "Interested",
               respAt: today,
               next: date,

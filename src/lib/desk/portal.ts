@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cleanCompany, cleanInvoice, invoiceTotals, payLinkFor, rand, type InvoiceCompany } from "./invoice";
 import type { DeskDoc, DeskOp } from "./ops";
+import { defaultPipeline, pipeTools, type Pipeline } from "./pipeline";
 
 /* ------------------------------------------------------------------ */
 /*  The client portal: what a client sees, and what they may do        */
@@ -23,7 +24,6 @@ import type { DeskDoc, DeskOp } from "./ops";
 /* ------------------------------------------------------------------ */
 
 /** As lib/desk/respond: the stages after a won deal, and text trimmed of control characters. */
-const DONE = new Set(["Deposit paid (won)", "Building", "Live"]);
 const txt = (v: unknown, n: number) =>
   String(v ?? "")
     // eslint-disable-next-line no-control-regex
@@ -96,6 +96,8 @@ export function portalView(o: {
   today: string;
   /** The invoice's own Pay online link, while the workspace takes payments online (lib/payments/invoice-pay). */
   payUrl?: (invoiceId: string) => string;
+  /** The workspace's pipeline, which says which stage means "quote accepted". */
+  pipe?: Pipeline;
 }): PortalView {
   const { lead, today } = o;
   const id = String(lead.id);
@@ -159,7 +161,7 @@ export function portalView(o: {
     bank: owed > 0 && co.account ? { bank: co.bank, holder: co.holder, account: co.account, branch: co.branch, accType: co.accType } : null,
     proposals,
     work,
-    accepted: lead.stage === "Quote accepted" || DONE.has(String(lead.stage)) || lead.stage === "Won",
+    accepted: pipeTools(o.pipe ?? defaultPipeline(false)).reached(lead.stage, "accepted"),
   };
 }
 
@@ -173,17 +175,18 @@ export function cleanPortalMessage(b: Record<string, unknown>): { name: string; 
 }
 
 /** What accepting a proposal on the portal changes on the desk. */
-export function portalAcceptOps(lead: DeskDoc, p: PortalProposal, name: string, today: string): DeskOp[] {
+export function portalAcceptOps(lead: DeskDoc, p: PortalProposal, name: string, today: string, pipe: Pipeline = defaultPipeline(false)): DeskOp[] {
   const id = String(lead.id);
-  const stage = String(lead.stage || "");
-  const early = !(stage === "Quote accepted" || DONE.has(stage) || stage === "Won");
+  const T = pipeTools(pipe);
+  const accepted = T.stageFor("accepted");
+  const early = !T.reached(lead.stage, "accepted") && !!accepted;
   const money = `${rand(p.once)} once-off${p.monthly ? ` and ${rand(p.monthly)} a month` : ""}`;
   return [
     {
       col: "leads",
       id,
       set: {
-        ...(early ? { stage: "Quote accepted" } : {}),
+        ...(early ? { stage: accepted } : {}),
         resp: "Interested",
         respAt: today,
         next: today,

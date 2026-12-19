@@ -5,7 +5,7 @@ import { Timestamp } from "firebase-admin/firestore";
 
 import { parseAccessGrant, type AccessGrant } from "@/lib/access/pages";
 import { grantOf, loadDeskChoices, writeAccess } from "@/lib/access/store";
-import { isDeskOrg } from "@/lib/desk/access-client";
+import { hasDesk } from "@/lib/desk/access-client";
 import { adminDb } from "@/lib/firebase/admin";
 import { requireCaller } from "@/lib/auth/caller";
 import { resolveOrgTier, resolveRankLimits, validateTierQuota } from "@/lib/auth/permissions";
@@ -354,7 +354,7 @@ export async function getAdminOverviewAction(): Promise<Result<{ overview: Admin
       success: true,
       overview: {
         workspaceName: (orgSnap.data()?.name as string) || "",
-        salesDesk: isDeskOrg(caller.orgId),
+        salesDesk: hasDesk(caller.orgId),
         planName: TIER_DEFINITIONS[tier].name,
         people,
         internalManagementIds: ids,
@@ -453,7 +453,7 @@ export async function setAccessAction(input: { targetUid: string; access: Access
   const caller = await requireAdminTools();
   if (!caller.ok) return { success: false, error: caller.error };
 
-  const grant = parseAccessGrant(input?.access, isDeskOrg(caller.orgId));
+  const grant = parseAccessGrant(input?.access, hasDesk(caller.orgId));
   if (!grant || typeof input.targetUid !== "string" || !input.targetUid) {
     return { success: false, error: "Choose their access first." };
   }
