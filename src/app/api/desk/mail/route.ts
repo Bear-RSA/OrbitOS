@@ -3,7 +3,9 @@ import { DESK_ID } from "@/lib/desk/ops";
 import { explainMailError, openMailbox } from "@/lib/desk/mailer";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
-import { mutateDesk, readDeskLead } from "@/lib/desk/store";
+import { mutateDesk, readDeskLead, readSenderCompany } from "@/lib/desk/store";
+import { accountsEmailFor, MIRAISTACK_OUTREACH_EMAIL } from "@/lib/desk/brand";
+import { isDeskOrg } from "@/lib/desk/access";
 
 /* ------------------------------------------------------------------ */
 /*  Email from a member's own Zoho mailbox                             */
@@ -66,9 +68,15 @@ export async function POST(req: Request) {
         if (!lead || !canSeeLead(lead, who)) return deskJson({ error: "Lead not found" }, 404);
       }
 
+      const company = await readSenderCompany(caller.orgId);
+      // MiraiStack's replies go to accounts@ for invoices, receipts and payslips
+      // (`money`), and to outreach@ for everything else the desk sends: leads,
+      // follow-ups and proposals.
+      const replyTo = !isDeskOrg(caller.orgId) ? "" : b.money === true ? accountsEmailFor(caller.orgId) : MIRAISTACK_OUTREACH_EMAIL;
       const info = await transport.sendMail({
-        from: { name: `${caller.name} | MiraiStack`, address: user },
+        from: { name: company ? `${caller.name} | ${company}` : caller.name, address: user },
         to,
+        ...(replyTo ? { replyTo } : {}),
         subject,
         text,
         attachments,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { cloudinary } from "@/lib/cloudinary";
 import { adminAuth } from "@/lib/firebase/admin";
 import { verifyProjectAccess } from "@/lib/auth/permissions";
+import { projectAssetFolder } from "@/lib/projects/asset-path";
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,9 +15,10 @@ export async function POST(req: NextRequest) {
     const decodedToken = await adminAuth.verifyIdToken(idToken);
     const uid = decodedToken.uid;
 
-    const { projectId, folder, name, type } = await req.json();
+    // Any folder the browser names is ignored: uploads go into the project's own.
+    const { projectId, type } = await req.json();
 
-    if (!projectId) {
+    if (typeof projectId !== "string" || !/^[\w-]{1,128}$/.test(projectId)) {
       return NextResponse.json({ error: "Project ID is required" }, { status: 400 });
     }
 
@@ -27,7 +29,7 @@ export async function POST(req: NextRequest) {
     }
 
     const timestamp = Math.round(new Date().getTime() / 1000);
-    const uploadFolder = folder || `projects/${projectId}/assets`;
+    const uploadFolder = projectAssetFolder(projectId);
     
     // Generate signature for signed upload
     const paramsToSign = {
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
     // Cloudinary types; everything else (PDFs, archives, docs, code,
     // unknown extensions) is uploaded as "raw" to prevent rejection.
     let resource_type = "raw";
-    if (type) {
+    if (typeof type === "string") {
       if (type.startsWith("image/")) {
         resource_type = "image";
       } else if (type.startsWith("video/")) {

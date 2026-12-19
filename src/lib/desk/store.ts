@@ -1,4 +1,5 @@
 import { paperLook, type PaperLook } from "./paper-look";
+import { isDeskOrg } from "./access-client";
 import { adminDb } from "@/lib/firebase/admin";
 import { applyRules, applyTxnSet, cleanImport, cleanTxn, type BankBook, type BankChange, type BankImport, type BankTxn } from "./bank";
 import { applyOps, DESK_ID, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
@@ -229,9 +230,19 @@ export async function changeBank(orgId: string, body: BankChange, by: string): P
 }
 
 /** The workspace's branding for its papers: settings/brand and settings/logo. */
+/**
+ * The name a workspace's mail goes out under ("Thandi | <this>"): MiraiStack
+ * for the home desk, otherwise the workspace's own name, or "" when it has none.
+ */
+export async function readSenderCompany(orgId: string): Promise<string> {
+  if (isDeskOrg(orgId)) return "MiraiStack";
+  const snap = await adminDb.collection("organizations").doc(orgId).get();
+  return String(snap.data()?.name ?? "").replace(/[\r\n|]+/g, " ").trim().slice(0, 80);
+}
+
 export async function readPaperLook(orgId: string): Promise<PaperLook> {
   const [brand, logo] = await Promise.all([readDeskItem(orgId, "settings", "brand"), readDeskItem(orgId, "settings", "logo")]);
-  return paperLook(brand, logo);
+  return paperLook(brand, logo, isDeskOrg(orgId));
 }
 
 /**

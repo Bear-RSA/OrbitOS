@@ -6,6 +6,21 @@
 /*  request to show it. Made with sharp; remake it if the logo changes.*/
 /* ------------------------------------------------------------------ */
 
+import { isDeskOrg } from "./access-client";
+
+/**
+ * MiraiStack's address for anything about money: invoices, receipts,
+ * payslips, payment reminders and the client portal show it, and those
+ * emails ask for replies to it. Sales mail keeps info@.
+ */
+export const MIRAISTACK_ACCOUNTS_EMAIL = "accounts@miraistack.co.za";
+
+/** MiraiStack's address for sales: messages to leads, follow-ups and proposals. */
+export const MIRAISTACK_OUTREACH_EMAIL = "outreach@miraistack.co.za";
+
+/** The accounts address for the home workspace, or "" for every other workspace. */
+export const accountsEmailFor = (orgId: string | undefined | null): string => (isDeskOrg(orgId) ? MIRAISTACK_ACCOUNTS_EMAIL : "");
+
 export const BRAND = {
   /** The logo's dark teal, behind the header and the amount due. */
   night: "#021b20",
@@ -17,8 +32,6 @@ export const BRAND = {
   wash: "#e8fbfc",
 } as const;
 
-/** Whether a company is MiraiStack, so its logo goes on the paper. */
-export const isMiraiStack = (name: string) => /mirai\s*stack/i.test(name);
 
 export const MIRAISTACK_LOGO =
   "data:image/jpeg;base64," +

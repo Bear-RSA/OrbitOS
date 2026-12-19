@@ -15,6 +15,7 @@
 /* ------------------------------------------------------------------ */
 
 import { cleanBrand, footerFor, paperTheme, type PaperLook, type PaperTheme } from "./paper-look";
+import { MIRAISTACK_ACCOUNTS_EMAIL } from "./brand";
 
 export const VAT_RATE = 0.15;
 
@@ -125,11 +126,12 @@ export function cleanInvoice(raw: unknown): Invoice {
 export function cleanCompany(raw: unknown, look?: PaperLook): InvoiceCompany {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
-    name: str(r.name, 160) || "MiraiStack",
+    name: str(r.name, 160),
     address: str(r.address, 400),
     reg: str(r.reg, 60),
     vat: str(r.vat, 40),
-    email: str(r.email, 200),
+    // MiraiStack's papers are about money, so they carry its accounts address.
+    email: look?.home ? MIRAISTACK_ACCOUNTS_EMAIL : str(r.email, 200),
     phone: str(r.phone, 60),
     web: str(r.web, 120),
     bank: str(r.bank, 80),
@@ -201,7 +203,7 @@ export function invoiceHtml(inv: Invoice, co: InvoiceCompany): string {
     ...(inv.kind === "deposit" ? [[`Deposit, ${inv.pct}%`, rand(t.share)]] : []),
     ...(inv.kind === "balance" ? [[`Less deposit, ${inv.pct}%`, rand(-t.share)]] : []),
   ];
-  const T = paperTheme(co.name, co.look);
+  const T = paperTheme(co.look);
   const H = T.head;
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
 ${PAPER_CSP}

@@ -196,6 +196,23 @@ await t("owner cannot reset video minutes", updateDoc(doc(as("owner"), "organiza
 await t("owner cannot reset recording minutes", updateDoc(doc(as("owner"), "organizations", ORG), { recordingUsage: { periodKey: "2026-12", minutes: 0 } }), false);
 await t("nobody reads the room map", getDoc(doc(as("owner"), "callRooms", "room1")), false);
 
+/* A record stays in its own workspace: no moving a task, event or project into another company. */
+await t("member cannot move a task into another workspace", updateDoc(doc(as("sarah"), "tasks", "t1"), { orgId: "org2" }), false);
+await t("member cannot move an event into another workspace", updateDoc(doc(as("sarah"), "events", "e1"), { orgId: "org2" }), false);
+await t("owner cannot move a project into another workspace", updateDoc(doc(as("owner"), "projects", "p1"), { orgId: "org2" }), false);
+await t("owner still edits a project", updateDoc(doc(as("owner"), "projects", "p1"), { name: "P2" }), true);
+await t("a new workspace cannot start with its own usage counters", setDoc(doc(as("founder6"), "organizations", "new6"), { name: "New", ownerId: "founder6", createdAt: serverTimestamp(), videoUsage: { periodKey: "2026-12", seconds: -1e9 } }), false);
+
+/* People who have signed up but have no workspace yet are not each other's teammates. */
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, "users", "lone1"), { orgId: "", role: "OWNER", name: "a", email: "a@example.com" });
+  await setDoc(doc(db, "users", "lone2"), { orgId: "", role: "OWNER", name: "b", email: "b@example.com" });
+});
+await t("no-workspace user cannot read another no-workspace user", getDoc(doc(as("lone1"), "users", "lone2")), false);
+await t("no-workspace user cannot list no-workspace users", getDocs(query(collection(as("lone1"), "users"), where("orgId", "==", ""))), false);
+await t("no-workspace user still reads their own profile", getDoc(doc(as("lone1"), "users", "lone1")), true);
+
 console.log(`pass ${pass} fail ${fail}`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanCompany, cleanInvoice, invoiceHtml, invoiceProblems, invoiceTotals } from "./invoice";
+import { paperLook } from "./paper-look";
 
 const co = cleanCompany({ name: "Studio", bank: "Bank", account: "123", branch: "250655" });
 const inv = (extra: Record<string, unknown> = {}) =>
@@ -56,12 +57,28 @@ describe("invoiceHtml", () => {
   });
 
   it("carries the MiraiStack logo and colours only on MiraiStack's own invoices", () => {
-    const ours = invoiceHtml(inv(), { ...co, name: "MiraiStack" });
+    const ours = invoiceHtml(inv(), { ...co, name: "MiraiStack", look: paperLook(null, null, true) });
     expect(ours).toContain('<img class="logo" src="data:image/jpeg;base64,');
     expect(ours).toContain("img-src data:");
     expect(ours).toContain("#00f7ff");
     expect(invoiceHtml(inv(), co)).not.toContain('class="logo"');
     expect(invoiceHtml(inv(), co)).toContain("<b>Studio</b>");
+    // A workspace that merely calls itself MiraiStack is not MiraiStack.
+    const named = invoiceHtml(inv(), { ...co, name: "MiraiStack", look: paperLook(null, null, false) });
+    expect(named).not.toContain('class="logo"');
+    expect(named).not.toContain("#00f7ff");
+  });
+
+  it("puts MiraiStack's accounts address on its own papers, and leaves everyone else's alone", () => {
+    expect(cleanCompany({ name: "MiraiStack", email: "info@miraistack.co.za" }, paperLook(null, null, true)).email).toBe("accounts@miraistack.co.za");
+    expect(cleanCompany({ name: "Fitsocial", email: "hello@fitsocial.example" }, paperLook(null, null, false)).email).toBe("hello@fitsocial.example");
+    expect(cleanCompany({ email: "hello@fitsocial.example" }).email).toBe("hello@fitsocial.example");
+    const html = invoiceHtml(inv(), cleanCompany({ ...co, name: "MiraiStack" }, paperLook(null, null, true)));
+    expect(html).toContain("accounts@miraistack.co.za");
+  });
+
+  it("has no company name of its own when none is set", () => {
+    expect(cleanCompany({}).name).toBe("");
   });
 
   it("is a tax invoice only for a VAT-registered company", () => {

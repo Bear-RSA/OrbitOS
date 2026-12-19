@@ -160,13 +160,13 @@ export default function OnboardingPage() {
             )}
 
             <div className="space-y-2.5">
-              <Label htmlFor="onboard-org">Studio or agency name</Label>
+              <Label htmlFor="onboard-org">Company name</Label>
               <Input
                 id="onboard-org"
                 autoComplete="organization"
                 aria-invalid={errors.orgName ? true : undefined}
                 aria-describedby={errors.orgName ? "onboard-org-error" : undefined}
-                placeholder="e.g. MiraiStack"
+                placeholder="Your company or business name"
                 {...register("orgName")}
               />
               {errors.orgName && (

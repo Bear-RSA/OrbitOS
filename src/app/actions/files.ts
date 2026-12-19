@@ -6,6 +6,7 @@ import { logActivity } from "@/lib/telemetry";
 import { verifyProjectAccess } from "@/lib/auth/permissions";
 import { requireCaller } from "@/lib/auth/caller";
 import { isWorkspaceRole } from "@/lib/members/rank";
+import { isAssetUrl, isProjectAsset } from "@/lib/projects/asset-path";
 
 /* ------------------------------------------------------------------ */
 /*  Asset actions                                                      */
@@ -92,6 +93,10 @@ export async function getSignedDownloadUrlAction(
     }
 
     // 3. Fallback: generate a signed URL if the Firestore record has no stored URL.
+    //    Only for a file in this project's own folder: the account is shared by every workspace.
+    if (!isProjectAsset(projectId, publicId)) {
+      return { success: false, error: "File not found." };
+    }
     const resolvedType = (["image", "video", "raw"].includes(payload.resourceType))
       ? payload.resourceType
       : "raw";
@@ -160,6 +165,11 @@ export async function registerProjectFileAction(
       return { success: false, error: access.error || "Access denied." };
     }
 
+    // Only a file the browser uploaded into this project's own folder.
+    if (!isProjectAsset(projectId, publicId) || !isAssetUrl(url, publicId)) {
+      return { success: false, error: "That file is not in this project." };
+    }
+
     // Derive Cloudinary resource_type from the browser MIME type so
     // download URL generation can read it directly from Firestore.
     const mimePrefix = type.split("/")[0];
@@ -202,7 +212,7 @@ export async function registerProjectFileAction(
 export async function deleteProjectFileAction(
   payload: DeleteFilePayload
 ): Promise<{ success: boolean; error?: string }> {
-  const { projectId, fileId, publicId, resourceType } = payload;
+  const { projectId, fileId } = payload;
 
   try {
     // 1. Resolve the caller from the session
@@ -210,7 +220,7 @@ export async function deleteProjectFileAction(
     if (!caller.ok) return { success: false, error: caller.error };
     const { uid } = caller;
 
-    console.log("[DeleteFile] Deleting asset:", { projectId, fileId, publicId, resourceType, uid });
+    console.log("[DeleteFile] Deleting asset:", { projectId, fileId, uid });
 
     if (!isWorkspaceRole(caller.role)) {
       console.error("[DeleteFile] Unauthorized attempted file deletion:", uid, caller.role);
@@ -233,27 +243,34 @@ export async function deleteProjectFileAction(
       return { success: false, error: "Project does not belong to your workspace." };
     }
 
-    // 3. Delete the Cloudinary asset (best-effort)
-    try {
-      // Cloudinary destroy expects resource_type (image, video, raw)
-      // Our file.type is "resource_type/format"
-      const cResource = resourceType || "image"; 
-      
-      const cloudResult = await cloudinary.uploader.destroy(publicId, { 
-        resource_type: cResource 
-      });
-      console.log("[DeleteFile] Cloudinary result:", cloudResult);
-    } catch (cloudErr) {
-      console.warn("[DeleteFile] Cloudinary deletion error (non-blocking):", cloudErr);
+    // 3. The file is the project's own record. The public id and type the
+    //    browser sent are ignored: every workspace shares one Cloudinary
+    //    account, so they could name another company's file.
+    if (typeof fileId !== "string" || !/^[\w-]{1,128}$/.test(fileId)) {
+      return { success: false, error: "File not found." };
+    }
+    const fileRef = adminDb.collection("projects").doc(projectId).collection("files").doc(fileId);
+    const fileSnap = await fileRef.get();
+    if (!fileSnap.exists) return { success: false, error: "File not found." };
+    const stored = fileSnap.data() ?? {};
+
+    // 4. Delete the Cloudinary asset (best-effort), only when it is in this project's folder.
+    if (isProjectAsset(projectId, stored.publicId)) {
+      try {
+        const kind = typeof stored.resource_type === "string" ? stored.resource_type : "";
+        const fromUrl = typeof stored.url === "string" ? stored.url.match(/res\.cloudinary\.com\/[^/]+\/(image|video|raw)\//)?.[1] : undefined;
+        const cResource = ["image", "video", "raw"].includes(kind) ? kind : fromUrl || "image";
+        const cloudResult = await cloudinary.uploader.destroy(stored.publicId, { resource_type: cResource });
+        console.log("[DeleteFile] Cloudinary result:", cloudResult);
+      } catch (cloudErr) {
+        console.warn("[DeleteFile] Cloudinary deletion error (non-blocking):", cloudErr);
+      }
+    } else {
+      console.warn("[DeleteFile] Stored asset is outside the project's folder; removing the record only:", fileId);
     }
 
-    // 4. Delete the Firestore document
-    await adminDb
-      .collection("projects")
-      .doc(projectId)
-      .collection("files")
-      .doc(fileId)
-      .delete();
+    // 5. Delete the Firestore document
+    await fileRef.delete();
 
     console.log("[DeleteFile] ✓ File record deleted:", fileId, "→ project:", projectId);
 

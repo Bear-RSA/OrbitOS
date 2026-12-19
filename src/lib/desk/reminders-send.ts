@@ -2,8 +2,9 @@ import { explainMailError, openMailbox } from "./mailer";
 import { readDeskWho } from "./people";
 import { cleanReminderPolicy, reminderMessage, remindersDue, type DueReminder, type ReminderPolicy } from "./reminders";
 import { isDeskAdmin } from "./roles";
-import { mutateDesk, readDeskCollections } from "./store";
+import { mutateDesk, readDeskCollections, readSenderCompany } from "./store";
 import { cleanCompany } from "./invoice";
+import { accountsEmailFor } from "./brand";
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { activeInvoiceProvider } from "@/lib/payments/config";
 import { invoicePayUrl } from "@/lib/payments/invoice-pay";
@@ -64,6 +65,8 @@ export async function sendReminders(opts: {
   if (!mailbox) throw new Error(`${sender.name || "The sender"} has not connected a Zoho mailbox under My profile.`);
 
   const online = await activeInvoiceProvider(orgId).catch(() => null);
+  const workspace = await readSenderCompany(orgId);
+  const accounts = accountsEmailFor(orgId);
   try {
     for (const r of due) {
       const inv = book.invoices.find((i) => i.id === r.id)!;
@@ -72,8 +75,9 @@ export async function sendReminders(opts: {
       let messageId = "";
       try {
         const info = await mailbox.transport.sendMail({
-          from: { name: `${sender.name} | ${co.name}`, address: mailbox.user },
+          from: { name: (co.name || workspace) ? `${sender.name} | ${co.name || workspace}` : sender.name, address: mailbox.user },
           to: r.to,
+          ...(accounts ? { replyTo: accounts } : {}),
           subject: msg.subject,
           text: msg.text,
         });

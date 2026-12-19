@@ -27,8 +27,18 @@ service cloud.firestore {
       return hasUserDoc() ? userData().role : null;
     }
 
+    /* An empty orgId is "no workspace yet", never a shared one: two
+       people who have both signed up but not set up a workspace are not
+       teammates, so neither may read the other. */
     function isInOrg(orgId) {
-      return hasUserDoc() && userOrg() == orgId;
+      return hasUserDoc() && orgId is string && orgId != '' && userOrg() == orgId;
+    }
+
+    /* An update keeps the record in its workspace. Without this, a member
+       could write a task or event into their own workspace and then move
+       it into another one by changing its orgId. */
+    function keepsOrg() {
+      return request.resource.data.orgId == resource.data.orgId;
     }
 
     function isOwner(orgId) {
@@ -113,7 +123,7 @@ service cloud.firestore {
     match /tasks/{taskId} {
       allow read: if isMember(resource.data.orgId) && mayOpen('projects');
       allow create: if isMember(request.resource.data.orgId) && mayOpen('projects');
-      allow update: if isMember(resource.data.orgId) && mayOpen('projects');
+      allow update: if isMember(resource.data.orgId) && keepsOrg() && mayOpen('projects');
       allow delete: if isMember(resource.data.orgId) && mayOpen('projects');
     }
 
@@ -145,6 +155,7 @@ service cloud.firestore {
          attendees walk into it. `callActive` is the gate the walk-in
          path checks, so forging it would re-open a forwarded link. */
       allow update: if isMember(resource.data.orgId)
+        && keepsOrg()
         && mayOpen('calendar')
         && !editedKeys().hasAny([
           'guests', 'guestRsvp', 'guestNames', 'sequence',
@@ -688,7 +699,7 @@ service cloud.firestore {
       /* Created only by `createProjectAction` on the Admin SDK, which
          enforces the plan's project limit. A client create would skip it. */
       allow create: if false;
-      allow update: if isOwner(resource.data.orgId);
+      allow update: if isOwner(resource.data.orgId) && keepsOrg();
       allow delete: if isOwner(resource.data.orgId);
 
       match /files/{fileId} {
@@ -834,7 +845,13 @@ service cloud.firestore {
          above depends on this to keep org binding self-referential. */
       allow create: if isSignedIn()
         && request.resource.data.ownerId == request.auth.uid
-        && genesisSubscription(request.resource.data);
+        && genesisSubscription(request.resource.data)
+        /* The usage counters are quotas the server keeps; a workspace that
+           could open with its own (say, a large negative video count) would
+           start with free minutes and storage. */
+        && !request.resource.data.keys().hasAny([
+             'vaultUsage', 'transcriptUsage', 'chatImageUsage', 'recordingUsage', 'videoUsage'
+           ]);
 
       /* What a new workspace may start on: nothing (Free), Free, or the
          14-day Growth trial (TRIAL_DAYS in types/subscription), ending no

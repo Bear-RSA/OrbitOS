@@ -1404,7 +1404,7 @@ function tStale(l){if(l.kind!=='tender'||DEAD.has(l.stage)||WON.has(l.stage)||!/
  if(PRE_BID.has(l.stage||''))return 'missed';if(l.stage==='Submitted'&&l.closes<addDays(t,-30)&&(!l.resp||l.resp==='Waiting'||l.resp==='No response yet'))return 'waiting';return ''}
 const STALE_PILL={missed:'Closed, not bid',waiting:'No outcome after 30 days'};
 const stalePill=l=>{const s=tStale(l);return s?`<span class="pill ${s==='missed'?'bad':'warn'}" title="Outdated: closed ${esc(fmtD(l.closes))}">${STALE_PILL[s]}</span>`:''};
-const WS=window.DESK_WS&&typeof window.DESK_WS==='object'?window.DESK_WS:{home:true,open:true,name:'MiraiStack',features:[],payroll:-1,wa:-1};
+const WS=window.DESK_WS&&typeof window.DESK_WS==='object'?window.DESK_WS:{home:false,open:false,name:'',features:[],payroll:0,wa:0};
 const PRICE_HOME={
  packages:[{id:'starter',name:'Starter',price:1499,days:'5-7 business days',features:['Up to 3 pages','Mobile-responsive','Contact form','Google Maps','Social media links','SSL certificate','2 months free maintenance']},
   {id:'business',name:'Business',price:1999,days:'7-10 business days',features:['Up to 5 pages','Blog or news section','Image gallery','Testimonials','Advanced SEO','Google Business Profile','Basic analytics','3 months free maintenance']},
@@ -2101,7 +2101,7 @@ async function buildEml({to,subject,text,pdf,name}){const B='=_ms_'+Math.random(
   '--'+B,'Content-Type: application/pdf; name="'+name+'"','Content-Transfer-Encoding: base64','Content-Disposition: attachment; filename="'+name+'"','',b64(await pdf.arrayBuffer()),'--'+B+'--',''].join('\r\n')}
 function saveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function defaultEmail(p){const c=calc(p),first=(p.contact||'').split(/\s+/)[0];const cu=safeUrl(p.concept);
- return `Hi ${first||'there'},\n\n${cu?`I put together a concept of a new website for ${p.client}, so you can see the difference before deciding anything:\n${cu}\nIt is best opened on your phone.${/\/s\/[\w-]+$/.test(cu)&&leads.get(p.lead)?.gen?.issues?.length?` The Website review tab at the top shows what we found on your current site and how the new one fixes it.`:''}\n\n`:''}Attached is our proposal: the ${c.pk.name} package at ${R(c.once)} once-off (a 50% deposit of ${R(c.deposit)} starts the work), with ${c.h.name} hosting at ${R(c.monthly)} a month. It is live in ${c.pk.days} once we have your go-ahead.\n\nIf it looks right, reply to this email and we will send the deposit invoice the same day. I am happy to talk it through on a short call too.\n\nKind regards,\n${me}\nMiraiStack\ninfo@miraistack.co.za | www.miraistack.co.za\n\nIf you would rather not hear from us again, reply "no thanks" and we will not contact you again.`}
+ return `Hi ${first||'there'},\n\n${cu?`I put together a concept of a new website for ${p.client}, so you can see the difference before deciding anything:\n${cu}\nIt is best opened on your phone.${/\/s\/[\w-]+$/.test(cu)&&leads.get(p.lead)?.gen?.issues?.length?` The Website review tab at the top shows what we found on your current site and how the new one fixes it.`:''}\n\n`:''}Attached is our proposal: the ${c.pk.name} package at ${R(c.once)} once-off (a 50% deposit of ${R(c.deposit)} starts the work), with ${c.h.name} hosting at ${R(c.monthly)} a month. It is live in ${c.pk.days} once we have your go-ahead.\n\nIf it looks right, reply to this email and we will send the deposit invoice the same day. I am happy to talk it through on a short call too.\n\nKind regards,\n${me}\nMiraiStack\noutreach@miraistack.co.za | www.miraistack.co.za\n\nIf you would rather not hear from us again, reply "no thanks" and we will not contact you again.`}
 let sendCtx=null;
 async function openSend(propId){const p=readProp();$('#pMsg').textContent='Making the PDF…';
  let pdf;try{pdf=await makePdf()}catch(x){$('#pMsg').textContent='Could not make the PDF: '+x.message;return}
@@ -3496,14 +3496,20 @@ const firstName=l=>(String(l.dm||l.contact||'').replace(/\(.*?\)/g,'').trim().sp
 function bestTpl(l){const P=latestProp(l.id);if(l.callback?.date&&l.callback.date>=today())return 'cb';if(roleOf(l.stage)==='accepted')return 'dep';
  if(P&&(P.status==='Sent'||P.sentAt)&&!WON.has(l.stage))return 'prop';if(isNew(l.stage))return 'first';return (+l.fuCount||0)>=2?'fu2':'fu1'}
 function outText(l,k,ch){const hi='Hi '+(firstName(l)||'there')+',',biz=l.gen?.d?.name||l.name,cu=safeUrl(l.concept),rv=safeUrl(l.review),em=ch==='email',P=latestProp(l.id);
- const C=invCo(),cn=WS.home?'MiraiStack':(C.name||WS.name||''),cl=WS.home?'info@miraistack.co.za | www.miraistack.co.za':[C.email,C.web].filter(Boolean).join(' | ');
+ const C=invCo(),cn=WS.home?'MiraiStack':(C.name||WS.name||''),cl=WS.home?'outreach@miraistack.co.za | www.miraistack.co.za':[C.email,C.web].filter(Boolean).join(' | ');
  const sign=em?`\n\nKind regards,\n${me}${cn?'\n'+cn:''}${cl?'\n'+cl:''}\n\n${OPT_OUT}`:`\n${me}${cn?', '+cn:''}`;
  const fill=s=>String(s||'').replace(/\[Your name\]/g,me);
  // After the greeting: a new paragraph with a capital in email, the same line in WhatsApp and SMS.
  const say=s=>hi+(em?'\n\n'+s[0].toUpperCase()+s.slice(1):' '+s);
  if(k==='first'){if(em&&l.emailBody)return{subject:fill(l.subject)||`A new website for ${biz}`,text:fill(l.emailBody)+(/no thanks|opt out|unsubscribe/i.test(l.emailBody)?'':'\n\n'+OPT_OUT)};
   if(!em&&l.waMsg)return{subject:'',text:fill(l.waMsg)};
+  // Other workspaces sell their own thing: a plain introduction under their own name, not MiraiStack's web pitch.
+  if(!WS.home)return{subject:cn?`${cn} and ${biz}`:`A quick introduction for ${biz}`,text:say(`this is ${me}${cn?` from ${cn}`:''}. I would like to show you what we do and how it could help ${biz}.${em?'\n\n':' '}Would you be open to a short call this week?`)+(em?sign:`${sign}\n\nIf you would rather not hear from us, reply STOP.`)};
   return{subject:`A new website for ${biz}`,text:say(`this is ${me} from MiraiStack, a Durban web studio. ${cu?`We built a free concept of a new ${biz} website. Have a look on your phone: ${cu}`:`We looked at the ${biz} website the way a new customer would and found a few things that are costing you enquiries.`}${em?'\n\n':' '}Would you be open to a short call this week?`)+(em?sign:`${sign}\n\nIf you would rather not hear from us, reply STOP.`)}}
+ if(!WS.home&&k==='fu1')return{subject:`Following up: ${biz}`,text:say(`just checking you saw my last message. I am happy to explain more on a 10-minute call. What day suits you?`)+sign};
+ if(!WS.home&&k==='fu2')return{subject:`Last note for ${biz}`,text:say(`this is my last message on this. If now is not the right time, no problem. Reply any time if you want to pick it up.`)+sign};
+ if(!WS.home&&k==='prop')return{subject:`Your proposal for ${biz}`,text:say(`did you get a chance to look at the proposal for ${biz}? If anything needs changing, tell me and I will adjust it.`)+sign};
+ if(!WS.home&&k==='dep')return{subject:`Next step for ${biz}`,text:say(`thank you for accepting the quote. I will send the deposit invoice today, and we start once it is paid.`)+sign};
  if(k==='fu1')return{subject:`Following up: ${biz} website`,text:say(`just checking you saw ${cu?`the concept website we made for ${biz}: ${cu}`:`my message about the ${biz} website`}. I am happy to walk you through it on a 10-minute call. What day suits you?`)+sign};
  if(k==='fu2')return{subject:`Last note on the ${biz} website`,text:say(`this is my last message on this. If a new website is not a priority right now, no problem.${cu?` The concept stays up for you here: ${cu}`:''} Reply any time if you want to pick it up.`)+sign};
  if(k==='prop')return{subject:`Your website proposal for ${biz}`,text:say(`did you get a chance to look at the proposal for ${biz}?${rv?` The quote is also on the Website review tab of your concept site: ${rv}`:''} If anything needs changing, tell me and I will adjust it.`)+sign};
@@ -3592,7 +3598,9 @@ let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(
    balance invoices follow the 50/50 terms; hosting can repeat every month. */
 const invoices=new Map();let invSet={};let brandSet={},logoSet='';
 const INV_KIND={full:'Full invoice',deposit:'Deposit',balance:'Balance'};
-const invCo=()=>({name:WS.home?'MiraiStack':(WS.name||''),prefix:'INV-',days:7,notes:'',...invSet});
+// MiraiStack's invoices, receipts and payslips carry its accounts address, whatever the settings say.
+const ACCOUNTS_EMAIL='accounts@miraistack.co.za';
+const invCo=()=>({name:WS.home?'MiraiStack':(WS.name||''),prefix:'INV-',days:7,notes:'',...invSet,...(WS.home?{email:ACCOUNTS_EMAIL}:{})});
 const invCoOf=v=>v&&v.co?v.co:invCo();
 function invNext(){const p=invCo().prefix||'INV-';let n=0;for(const v of invoices.values()){const s=String(v.number||'');if(s.startsWith(p)){const m=s.slice(p.length).match(/^\d+/);if(m)n=Math.max(n,+m[0])}}return p+String(n+1).padStart(4,'0')}
 function invTot(v){const co=invCoOf(v),sub=(v.lines||[]).reduce((s,l)=>s+(+l.qty||0)*(+l.price||0),0),vat=co.vat?sub*.15:0,total=sub+vat,pct=v.kind==='full'?100:(+v.pct||50),share=total*pct/100;
@@ -3702,7 +3710,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
   try{if(!invEd.id)await invSaveNow();const co=invCo(),snap={...invEd,co};invEd=snap;const j=await invPdfData();const pay=j.payUrl||payLinkOf(co,snap);const tt=invTot(snap),first=String(snap.client.contact||'').split(' ')[0];
    const bank=[co.bank&&'Bank: '+co.bank,'Account holder: '+(co.holder||co.name),co.account&&'Account number: '+co.account,co.branch&&'Branch code: '+co.branch,'Reference: '+snap.number].filter(Boolean).join('\n');
    const title=co.vat?'Tax invoice':'Invoice';
-   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}${pay?'\n\nOr pay online: '+pay:''}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
+   await api('/api/desk/mail',{to,subject:`${title} ${snap.number} from ${co.name}`,text:`Hi ${first||'there'},\n\nPlease find attached ${title.toLowerCase()} ${snap.number} for ${rc(tt.due)}${snap.due?', due on '+fmtD(snap.due):''}.\n\nYou can pay by EFT to:\n${bank}${pay?'\n\nOr pay online: '+pay:''}\n\nThank you,\n${me}\n${co.name}`,lead:snap.lead||undefined,money:true,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
    await invSaveNow({status:'Sent',sentAt:new Date().toISOString(),sentTo:to,co});drawInv();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='invPaid'){const on=$('#invPaidOn').value||today();t.disabled=true;
   try{const v=invEd,tt=invTot(v),only=v.lines.every(x=>x.monthly);
@@ -3723,7 +3731,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr
 $('#invNew').addEventListener('click',()=>openInv(blankInv()));
 /* Invoice settings: whose name is on it and where to pay. Admin-only, like all settings. */
 const INV_FIELDS=[['name','Business name'],['address','Business address',1],['reg','Company registration number'],['vat','VAT number (leave empty if not VAT registered)'],['email','Email for accounts'],['phone','Phone'],['web','Website'],['bank','Bank'],['holder','Account holder'],['account','Account number'],['branch','Branch code'],['accType','Account type'],['payLink','Online payment link (optional, https). Put {number} and {amount} in it to fill in the invoice number and amount',2],['prefix','Invoice number starts with'],['days','Days to pay'],['notes','Default note on every invoice',1]];
-$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set. Your logo, colours and footer lines are under <a href="#settings" data-brandlink>Settings, Branding</a>.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
+$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set. Your logo, colours and footer lines are under <a href="#settings" data-brandlink>Settings, Branding</a>.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}${k==='email'&&WS.home?' readonly title="Everything about money uses the accounts address"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
 $('#invSetSave').addEventListener('click',async()=>{$('#invSetMsg').textContent='';const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});if(set.payLink&&!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(set.payLink)){$('#invSetMsg').textContent='The online payment link must start with https:// and be a full web address.';return}try{await send([{col:'settings',id:'invoicing',set}]);await saveRemPol();$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
 /* ---------- branding: logo, colours, typeface and footers on every paper (lib/desk/paper-look) ---------- */
 const BR_FONT={sans:'-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif',serif:'Georgia,Cambria,"Times New Roman",Times,serif',modern:'"Avenir Next",Avenir,"Century Gothic","Trebuchet MS",Futura,Verdana,sans-serif'};
@@ -3737,7 +3745,7 @@ const brCtr=(a,b)=>{const x=brLum(a),y=brLum(b);return (Math.max(x,y)+.05)/(Math
 const brMix=(a,b,t)=>{const p=rgbOf(a),q=rgbOf(b);return '#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 function brOnWhite(h){let c=h;for(let i=0;i<20&&brCtr(c,'#ffffff')<4.5;i++)c=brMix(c,'#000000',.12);return c}
 const brTextOn=bg=>brCtr('#ffffff',bg)>=brCtr('#16181d',bg)?'#ffffff':'#16181d';
-function propFootDef(){if(WS.home)return 'MiraiStack · info@miraistack.co.za · www.miraistack.co.za';const c=invCo();return [c.name||WS.name,c.email,c.web].filter(Boolean).join(' · ')}
+function propFootDef(){if(WS.home)return 'MiraiStack · outreach@miraistack.co.za · www.miraistack.co.za';const c=invCo();return [c.name||WS.name,c.email,c.web].filter(Boolean).join(' · ')}
 /* The proposal's look: the same rules as the server's paperTheme, from the saved branding. */
 function propTheme(){const b=brandClean(brandSet),light=b.header==='light',name=WS.home?'MiraiStack':(invCo().name||WS.name||''),foot=b.footers.proposal||propFootDef(),font=BR_FONT[b.font];
  const logo=logoSet||(WS.home&&!light?'logo.png':'');
@@ -4353,7 +4361,7 @@ $('#papDlg').addEventListener('click',async e=>{const t=e.target,isP=papKind==='
    const first=String(isP?papEd.employee?.name:papEd.client?.contact||'').split(' ')[0];
    const subject=isP?`Your payslip for ${monthLabel(papEd.period)}`:`Receipt ${papEd.number} from ${co.name}`;
    const text=isP?`Hi ${first||'there'},\n\nYour payslip for ${monthLabel(papEd.period)} is attached. Net pay: ${rc(payTot(papEd).net)}.\n\nRegards,\n${me}\n${co.name}`:`Hi ${first||'there'},\n\nThank you for your payment of ${rc(+papEd.amount||0)}${papEd.invoiceNumber?' for invoice '+papEd.invoiceNumber:''}. Your receipt is attached.\n\nRegards,\n${me}\n${co.name}`;
-   await api('/api/desk/mail',{to,subject,text,lead:!isP&&papEd.lead||undefined,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
+   await api('/api/desk/mail',{to,subject,text,lead:!isP&&papEd.lead||undefined,money:true,attach:{name:j.name,type:'application/pdf',data:j.pdf}});
    await papSaveNow(isP&&papEd.status==='Paid'?{sentAt:new Date().toISOString(),sentTo:to}:{status:'Sent',sentAt:new Date().toISOString(),sentTo:to});drawPaper();msg('Sent to '+to+'.')}catch(x){msg(x.message)}t.disabled=false;return}
  /* Paid: ticks this month's salary on the money calendar, so the forecast stops counting it as still to go. */
  if(t.id==='papPaid'){t.disabled=true;try{const tick=salaryTick(staff.get(papEd.staff),papEd.period);

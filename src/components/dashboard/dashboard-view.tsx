@@ -135,9 +135,8 @@ export function DashboardView({
      fourth, below nine cards of equal weight. */
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
-      {/* Sales desk — money goals, prospects, then events, each a full
-          card. MiraiStack leads with these; in any other workspace they
-          don't exist and the page opens on Coming up. */}
+      {/* Sales desk: every workspace has the prospects card. MiraiStack's
+          own workspace also gets money goals and events around it. */}
       {hasDesk(orgId) && canOpenPage(user, "desk") && (
         <ScrollReveal>
           <SalesDeskCards orgId={orgId} refreshKey={refreshKey} />

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarHeart, PiggyBank, Radar } from "lucide-react";
 
 import { getDeskDashboardStatsAction } from "@/app/actions/desk-stats";
-import { hasDesk } from "@/lib/desk/access-client";
+import { hasDesk, isDeskOrg } from "@/lib/desk/access-client";
 import type { DeskDashboardStats } from "@/lib/desk/stats";
 import { themeColor } from "@/lib/theme/colors";
 import { cn } from "@/lib/utils/classnames";
@@ -164,7 +164,7 @@ function GoalsCard({ goals }: { goals: NonNullable<DeskDashboardStats["goals"]> 
   );
 }
 
-function ProspectsCard({ prospects }: { prospects: DeskDashboardStats["prospects"] }) {
+function ProspectsCard({ prospects, home }: { prospects: DeskDashboardStats["prospects"]; home: boolean }) {
   const due = prospects.followUpsDue;
   const most = Math.max(1, ...prospects.stages.map((s) => s.count));
   return (
@@ -239,8 +239,8 @@ function ProspectsCard({ prospects }: { prospects: DeskDashboardStats["prospects
           <div className="grid grid-cols-2 gap-x-4 gap-y-6">
             <Figure value={prospects.proposalsSent} label="proposals sent" />
             <Figure value={prospects.won} label={`won, ${rand(prospects.wonValue)}`} tone={prospects.won ? "positive" : undefined} />
-            <Figure value={prospects.tendersApplied} label="tenders applied for" />
-            <Figure value={prospects.tendersWaiting} label="tenders waiting" />
+            {home && <Figure value={prospects.tendersApplied} label="tenders applied for" />}
+            {home && <Figure value={prospects.tendersWaiting} label="tenders waiting" />}
           </div>
         </Split>
       )}
@@ -318,13 +318,17 @@ function EventsCard({ events }: { events: DeskDashboardStats["events"] }) {
   );
 }
 
-/** The cards in reading order, given the figures. Desk employees have no goals card. */
-export function SalesDeskStack({ stats }: { stats: DeskDashboardStats }) {
+/**
+ * The cards in reading order, given the figures. Desk employees have no goals
+ * card. Money goals, events and tenders are MiraiStack's own desk views, so
+ * every other workspace gets the prospects card alone.
+ */
+export function SalesDeskStack({ stats, home }: { stats: DeskDashboardStats; home: boolean }) {
   return (
     <>
-      {stats.goals && <GoalsCard goals={stats.goals} />}
-      <ProspectsCard prospects={stats.prospects} />
-      <EventsCard events={stats.events} />
+      {home && stats.goals && <GoalsCard goals={stats.goals} />}
+      <ProspectsCard prospects={stats.prospects} home={home} />
+      {home && <EventsCard events={stats.events} />}
     </>
   );
 }
@@ -352,6 +356,7 @@ function SkeletonCard() {
 
 export function SalesDeskCards({ orgId, refreshKey }: { orgId?: string; refreshKey?: number }) {
   const enabled = hasDesk(orgId);
+  const home = isDeskOrg(orgId);
   const [stats, setStats] = useState<DeskDashboardStats | null>(null);
   // Why the figures failed, in words, or null. Shown on the dashboard so a
   // failure says what went wrong instead of only that something did.
@@ -396,12 +401,12 @@ export function SalesDeskCards({ orgId, refreshKey }: { orgId?: string; refreshK
       ) : (
         <div className="flex flex-col gap-6 sm:gap-8">
           {stats ? (
-            <SalesDeskStack stats={stats} />
+            <SalesDeskStack stats={stats} home={home} />
           ) : (
             <>
               <SkeletonCard />
-              <SkeletonCard />
-              <SkeletonCard />
+              {home && <SkeletonCard />}
+              {home && <SkeletonCard />}
             </>
           )}
         </div>

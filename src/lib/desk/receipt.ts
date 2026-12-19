@@ -68,7 +68,7 @@ export function receiptHtml(r: Receipt, co: InvoiceCompany): string {
     ["For invoice", r.invoiceNumber],
     ["For", r.forText],
   ].filter(([, v]) => v);
-  const T = paperTheme(co.name, co.look);
+  const T = paperTheme(co.look);
   const H = T.head;
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
 ${PAPER_CSP}

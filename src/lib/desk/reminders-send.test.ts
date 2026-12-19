@@ -21,6 +21,7 @@ vi.mock("./store", () => ({
       { id: "inv-3", number: "INV-0003", status: "Paid", due: "2026-12-01", sentTo: "c@client.example", client: { name: "C" }, lines: [{ name: "Site", qty: 1, price: 500 }] },
     ],
   })),
+  readSenderCompany: vi.fn(async () => "Fallback Co"),
 }));
 vi.mock("@/lib/utils/dates", () => ({ toDateKeyInZone: () => "2026-12-16" }));
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { verifyProjectAccess } from "@/lib/auth/permissions";
 import { FieldValue } from "firebase-admin/firestore";
+import { isAssetUrl, isProjectAsset } from "@/lib/projects/asset-path";
 
 /**
  * @deprecated Favor using the Cloudinary Webhook ingestion system (/api/webhooks/cloudinary).
@@ -35,6 +36,11 @@ export async function POST(
     const { hasAccess, error } = await verifyProjectAccess(uid, projectId);
     if (!hasAccess) {
       return NextResponse.json({ error }, { status: 403 });
+    }
+
+    // Only a file uploaded into this project's own folder may be indexed here.
+    if (!isProjectAsset(projectId, fileData.publicId) || !isAssetUrl(fileData.url, fileData.publicId)) {
+      return NextResponse.json({ error: "That file is not in this project" }, { status: 400 });
     }
 
     // Save metadata to Firestore subcollection: projects/{projectId}/files

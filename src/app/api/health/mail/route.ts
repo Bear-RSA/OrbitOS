@@ -3,7 +3,9 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth/session";
 import { validateOwner } from "@/lib/auth/permissions";
 import { readRecentRunFailures } from "@/lib/tasks/run-log";
-import { readRecentDeliveryFailures } from "@/lib/tasks/mail-deliveries";
+import { readRecentDeliveryFailures, type DeliveryFailure } from "@/lib/tasks/mail-deliveries";
+import { adminDb } from "@/lib/firebase/admin";
+import { isDeskOrg } from "@/lib/desk/access-client";
 
 /* ------------------------------------------------------------------ */
 /*  Mail health                                                        */
@@ -36,16 +38,29 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { isOwner } = await validateOwner(session.uid);
-  if (!isOwner) {
+  const { isOwner, orgId } = await validateOwner(session.uid);
+  if (!isOwner || !orgId) {
     // Not an error the member can act on, and not their business either.
     return NextResponse.json({ failures: [], deliveryFailures: [] });
   }
 
-  const [failures, deliveryFailures] = await Promise.all([
-    readRecentRunFailures(),
+  /* Neither store records a workspace. Scheduled runs are the platform's
+     own jobs, so only the owner of the home workspace (who runs OrbitOS)
+     sees them. A delivery failure belongs to the workspace whose event
+     sent the invite; anything that cannot be traced to one is left out. */
+  const [failures, allDeliveryFailures] = await Promise.all([
+    isDeskOrg(orgId) ? readRecentRunFailures() : Promise.resolve([]),
     readRecentDeliveryFailures(),
   ]);
+  const deliveryFailures = await ownFailures(allDeliveryFailures, orgId);
 
   return NextResponse.json({ failures, deliveryFailures });
+}
+
+async function ownFailures(list: DeliveryFailure[], orgId: string): Promise<DeliveryFailure[]> {
+  const ids = [...new Set(list.map((f) => f.engagementId).filter((id): id is string => !!id))];
+  if (!ids.length) return [];
+  const snaps = await adminDb.getAll(...ids.map((id) => adminDb.collection("events").doc(id)));
+  const mine = new Set(snaps.filter((s) => s.exists && s.data()?.orgId === orgId).map((s) => s.id));
+  return list.filter((f) => f.engagementId && mine.has(f.engagementId));
 }

@@ -1,4 +1,4 @@
-import { BRAND, isMiraiStack, MIRAISTACK_LOGO } from "./brand";
+import { BRAND, MIRAISTACK_LOGO } from "./brand";
 
 /* ------------------------------------------------------------------ */
 /*  How the company's papers look                                      */
@@ -32,7 +32,8 @@ export type PaperBrand = {
   footers: Record<PaperKind, string>;
 };
 
-export type PaperLook = { brand: PaperBrand; logo: string; saved: boolean };
+/** `home` is true for MiraiStack's own workspace only (by its id, never its name): its papers keep MiraiStack's logo and palette until it picks its own. */
+export type PaperLook = { brand: PaperBrand; logo: string; saved: boolean; home?: boolean };
 
 export const PAPER_KINDS: PaperKind[] = ["invoice", "receipt", "payslip", "proposal"];
 
@@ -96,14 +97,14 @@ export function cleanLogo(v: unknown): string {
 }
 
 /** The look from the desk's settings records (either may be missing). */
-export function paperLook(brandDoc: unknown, logoDoc: unknown): PaperLook {
+export function paperLook(brandDoc: unknown, logoDoc: unknown, home = false): PaperLook {
   const logo = cleanLogo((logoDoc as { logo?: unknown } | null | undefined)?.logo);
-  return { brand: cleanBrand(brandDoc), logo, saved: !!brandDoc || !!logo };
+  return { brand: cleanBrand(brandDoc), logo, saved: !!brandDoc || !!logo, home };
 }
 
 /** The look from a list of desk settings records, as the server's readers get them. */
-export function paperLookFrom(settings: Array<{ id?: unknown; [k: string]: unknown }>): PaperLook {
-  return paperLook(settings.find((s) => s.id === "brand") ?? null, settings.find((s) => s.id === "logo") ?? null);
+export function paperLookFrom(settings: Array<{ id?: unknown; [k: string]: unknown }>, home = false): PaperLook {
+  return paperLook(settings.find((s) => s.id === "brand") ?? null, settings.find((s) => s.id === "logo") ?? null, home);
 }
 
 /* ---------- colour ---------- */
@@ -163,8 +164,8 @@ export type PaperTheme = {
 const NEUTRAL = { color: "#1f2a37", accent: "#2b6cb0" };
 
 /** The colours, type and logo a paper is drawn with. */
-export function paperTheme(name: string, look?: PaperLook): PaperTheme {
-  const mirai = isMiraiStack(name);
+export function paperTheme(look?: PaperLook): PaperTheme {
+  const mirai = !!look?.home;
   const b = look?.brand ?? cleanBrand(null);
   const font = FONT_STACKS[b.font];
   const logo = look?.logo || (mirai && b.header === "band" ? MIRAISTACK_LOGO : "");
@@ -225,5 +226,5 @@ export function previewLook(body: Record<string, unknown>, saved: PaperLook): Pa
   if (body.format === "pdf" || !l || typeof l !== "object") return saved;
   const r = l as Record<string, unknown>;
   const logo = "logo" in r ? cleanLogo(r.logo) : saved.logo;
-  return { brand: "brand" in r ? cleanBrand(r.brand) : saved.brand, logo, saved: true };
+  return { brand: "brand" in r ? cleanBrand(r.brand) : saved.brand, logo, saved: true, home: saved.home };
 }

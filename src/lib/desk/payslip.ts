@@ -131,7 +131,7 @@ export function payslipHtml(p: Payslip, co: InvoiceCompany): string {
     `<table><thead><tr><th>${esc(head)}</th><th class="n">Amount</th></tr></thead><tbody>${rows
       .map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${rand(b)}</td></tr>`)
       .join("")}<tr class="tot"><td>${esc(total)}</td><td class="n">${rand(sum)}</td></tr></tbody></table>`;
-  const T = paperTheme(co.name, co.look);
+  const T = paperTheme(co.look);
   const H = T.head;
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
 ${PAPER_CSP}

@@ -11,6 +11,7 @@ import { readDeskCollections, readDeskLead } from "./store";
 import { readWork } from "./work-store";
 import { pipelineFromSettings, type Pipeline } from "./pipeline";
 import { isDeskOrg } from "./access-client";
+import { accountsEmailFor } from "./brand";
 
 /* ------------------------------------------------------------------ */
 /*  Client portal links (lib/desk/portal says what they show)          */
@@ -96,11 +97,14 @@ export const portalToday = () => toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE)
 export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline; look: PaperLook }> {
   const today = portalToday();
   const { proposals, invoices, settings } = await readDeskCollections(orgId, ["proposals", "invoices", "settings"]);
-  const company = settings.find((s) => s.id === "invoicing") ?? {};
+  const invoicing = settings.find((s) => s.id === "invoicing") ?? {};
+  // The portal is about invoices and payments: MiraiStack's shows its accounts address.
+  const accounts = accountsEmailFor(orgId);
+  const company = accounts ? { ...invoicing, email: accounts } : invoicing;
   const pipe = pipelineFromSettings(settings, isDeskOrg(orgId));
   const projectId = typeof lead.project === "string" && DESK_ID.test(lead.project) ? lead.project : "";
   const work = projectId ? ((await readWork(orgId, [projectId], today))[projectId] ?? null) : null;
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const payUrl = online ? (invoiceId: string) => invoicePayUrl(orgId, invoiceId) : undefined;
-  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe, look: paperLookFrom(settings) };
+  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe, look: paperLookFrom(settings, isDeskOrg(orgId)) };
 }

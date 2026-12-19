@@ -50,15 +50,26 @@ describe("cleanLogo", () => {
 });
 
 describe("paperTheme", () => {
-  it("is MiraiStack's palette and logo until it picks colours", () => {
-    const t = paperTheme("MiraiStack", paperLook(null, null));
+  it("is MiraiStack's palette and logo for the home workspace until it picks colours", () => {
+    const t = paperTheme(paperLook(null, null, true));
     expect(t.head.bg).toBe(BRAND.night);
     expect(t.logo).toBe(MIRAISTACK_LOGO);
     expect(t.accent).toBe(BRAND.teal);
   });
 
+  it("never gives MiraiStack's logo to another workspace, whatever it is called", () => {
+    const t = paperTheme(paperLook(null, null));
+    expect(t.logo).toBe("");
+    expect(t.head.bg).not.toBe(BRAND.night);
+  });
+
+  it("keeps the home flag through an unsaved preview", () => {
+    const t = paperTheme(previewLook({ look: { brand: { header: "band" } } }, paperLook(null, null, true)));
+    expect(t.logo).toBe(MIRAISTACK_LOGO);
+  });
+
   it("puts dark text on a light band and keeps the accent readable on white", () => {
-    const t = paperTheme("Sunny Bakery", paperLook({ color: "#ffd84d", accent: "#ffe680" }, null));
+    const t = paperTheme(paperLook({ color: "#ffd84d", accent: "#ffe680" }, null));
     expect(t.head.bg).toBe("#ffd84d");
     expect(t.head.fg).toBe("#16181d");
     expect(contrast(t.accent, "#ffffff")).toBeGreaterThanOrEqual(4.5);
@@ -66,13 +77,13 @@ describe("paperTheme", () => {
   });
 
   it("puts white text on a dark band", () => {
-    const t = paperTheme("Deep Blue Law", paperLook({ color: "#0b1f4d" }, null));
+    const t = paperTheme(paperLook({ color: "#0b1f4d" }, null));
     expect(t.head.fg).toBe("#ffffff");
     expect(t.strong.bg).toBe("#0b1f4d");
   });
 
   it("uses the uploaded logo, and a white header when asked", () => {
-    const t = paperTheme("Acme", paperLook({ header: "light", color: "#aa0000" }, { logo: PNG }));
+    const t = paperTheme(paperLook({ header: "light", color: "#aa0000" }, { logo: PNG }));
     expect(t.logo).toBe(PNG);
     expect(t.head.bg).toBe("#ffffff");
   });
@@ -129,7 +140,7 @@ describe("the papers", () => {
   });
 
   it("MiraiStack's payslip is no longer plain: its band and logo show", () => {
-    const slip = payslipHtml(cleanPayslip({ number: "PS-1", period: "2026-12", employee: { name: "N" }, gross: 5000 }), cleanCompany({ name: "MiraiStack" }));
+    const slip = payslipHtml(cleanPayslip({ number: "PS-1", period: "2026-12", employee: { name: "N" }, gross: 5000 }), cleanCompany({ name: "MiraiStack" }, paperLook(null, null, true)));
     expect(slip).toContain(BRAND.night);
     expect(slip).toContain(MIRAISTACK_LOGO.slice(0, 60));
   });
