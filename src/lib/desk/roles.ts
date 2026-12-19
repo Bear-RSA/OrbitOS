@@ -56,6 +56,8 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
   const pricing = state.settings?.pricing;
   // Everyone works the same pipeline, so its stages go to employees too.
   const pipeline = state.settings?.pipeline;
+  // Proposals carry the company's logo and colours, and employees write proposals.
+  const { brand, logo } = state.settings || {};
 
   const view = {
     leads,
@@ -65,7 +67,7 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
     content: state.content || {},
     services: state.services || {},
     docs: state.docs || {},
-    settings: { ...(pricing ? { pricing } : {}), ...(pipeline ? { pipeline } : {}) },
+    settings: { ...(pricing ? { pricing } : {}), ...(pipeline ? { pipeline } : {}), ...(brand ? { brand } : {}), ...(logo ? { logo } : {}) },
   } as DeskState;
   view.history = (state.history || []).filter(
     (h) =>

@@ -14,7 +14,7 @@
 /*  not registered for VAT may not issue one.                          */
 /* ------------------------------------------------------------------ */
 
-import { BRAND, isMiraiStack, MIRAISTACK_LOGO } from "./brand";
+import { cleanBrand, footerFor, paperTheme, type PaperLook, type PaperTheme } from "./paper-look";
 
 export const VAT_RATE = 0.15;
 
@@ -56,6 +56,8 @@ export type InvoiceCompany = {
   accType: string;
   /** The company's own online payment page, https only. `{number}` and `{amount}` are filled in per invoice. */
   payLink: string;
+  /** The company's logo, colours and footer lines (Settings, Branding). Read from the settings, never from a snapshot. */
+  look?: PaperLook;
 };
 
 /** The company's payment page for one invoice, with `{number}` and `{amount}` filled in. */
@@ -115,7 +117,12 @@ export function cleanInvoice(raw: unknown): Invoice {
   };
 }
 
-export function cleanCompany(raw: unknown): InvoiceCompany {
+/**
+ * The company details for a paper. `look` is the workspace's branding as it
+ * stands now: it is not copied onto sent invoices, so a new logo shows on
+ * every paper drawn from then on.
+ */
+export function cleanCompany(raw: unknown, look?: PaperLook): InvoiceCompany {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   return {
     name: str(r.name, 160) || "MiraiStack",
@@ -131,8 +138,17 @@ export function cleanCompany(raw: unknown): InvoiceCompany {
     branch: str(r.branch, 20),
     accType: str(r.accType, 40),
     payLink: cleanPayLink(r.payLink),
+    look: look ?? { brand: cleanBrand(null), logo: "", saved: false },
   };
 }
+
+/** The company's name or logo, for the top of a paper. */
+export function paperMark(co: InvoiceCompany, th: PaperTheme): string {
+  return th.logo ? `<img class="logo" src="${th.logo}" alt="${esc(co.name)}">` : `<b>${esc(co.name)}</b>`;
+}
+
+/** The CSP every paper carries: nothing is fetched, the logo is inline. */
+export const PAPER_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">`;
 
 /** What stops an invoice going to a client: nothing to bill, nobody to bill, or nowhere to pay. */
 export function invoiceProblems(inv: Invoice, co: InvoiceCompany): string[] {
@@ -185,49 +201,49 @@ export function invoiceHtml(inv: Invoice, co: InvoiceCompany): string {
     ...(inv.kind === "deposit" ? [[`Deposit, ${inv.pct}%`, rand(t.share)]] : []),
     ...(inv.kind === "balance" ? [[`Less deposit, ${inv.pct}%`, rand(-t.share)]] : []),
   ];
-  const B = BRAND;
-  const brandHead = isMiraiStack(co.name) ? `<img class="logo" src="${MIRAISTACK_LOGO}" alt="${esc(co.name)}" width="323" height="88">` : `<b>${esc(co.name)}</b>`;
+  const T = paperTheme(co.name, co.look);
+  const H = T.head;
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+${PAPER_CSP}
 <title>${esc(title)} ${esc(inv.number)}</title>
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{background:#fff}
-body{margin:0;font:13px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#10181b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:13px/1.55 ${T.font};color:${T.ink};-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg{width:210mm;min-height:297mm;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;padding:13mm 18mm 9mm;background:${B.night};color:#fff;border-bottom:3px solid ${B.cyan}}
-.co .logo{display:block;width:60mm;height:auto;margin:-2mm 0 0 -2mm}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;padding:13mm 18mm 9mm;background:${H.bg};color:${H.fg};border-bottom:3px solid ${H.rule}}
+.co .logo{display:block;max-width:64mm;max-height:24mm;width:auto;height:auto;margin:-2mm 0 0 0}
 .co b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
-.co p{margin:6px 0 0;color:#a8c6cb;font-size:11.5px}
+.co p{margin:6px 0 0;color:${H.dim};font-size:11.5px}
 .doc{text-align:right}
-.doc h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em;color:#fff}
+.doc h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em;color:${H.fg}}
 .doc dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;margin:10px 0 0;font-size:12px}
-.doc dt{color:${B.cyan}}.doc dd{margin:0;font-weight:500;text-align:right;color:#fff}
+.doc dt{color:${H.label}}.doc dd{margin:0;font-weight:500;text-align:right;color:${H.fg}}
 .main{flex:1;display:flex;flex-direction:column;gap:9mm;padding:10mm 18mm 14mm}
-.kind{margin:0;padding:9px 12px;border-radius:8px;border-left:3px solid ${B.teal};background:${B.wash};font-size:12px;color:#0c4549}
-.to small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${B.teal}}
+.kind{margin:0;padding:9px 12px;border-radius:8px;border-left:3px solid ${T.accent};background:${T.wash};font-size:12px;color:${T.ink}}
+.to small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${T.accent}}
 .to b{display:block;font-size:15px;font-weight:600;margin-top:2px}
-.to p{margin:4px 0 0;color:#55636a;font-size:12px}
+.to p{margin:4px 0 0;color:${T.muted};font-size:12px}
 table{width:100%;border-collapse:collapse}
-th{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:${B.teal};text-align:left;padding:0 0 8px;border-bottom:2px solid ${B.teal}}
-td{padding:11px 0;border-bottom:1px solid #dcebed;vertical-align:top}
-td span{display:block;font-size:11.5px;color:#66747a;margin-top:2px}
+th{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:${T.accent};text-align:left;padding:0 0 8px;border-bottom:2px solid ${T.accent}}
+td{padding:11px 0;border-bottom:1px solid ${T.line};vertical-align:top}
+td span{display:block;font-size:11.5px;color:${T.muted};margin-top:2px}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
 th.n{padding-left:12px}
 .sum{margin-left:auto;width:78mm;display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .sum div{display:flex;justify-content:space-between;gap:12px}
-.sum .due{margin-top:6px;padding:12px 14px;border-radius:10px;background:${B.night};color:#fff;font-size:15px;font-weight:600;border-left:4px solid ${B.cyan}}
-.sum .due span:last-child{color:${B.cyan}}
+.sum .due{margin-top:6px;padding:12px 14px;border-radius:10px;background:${T.strong.bg};color:${T.strong.fg};font-size:15px;font-weight:600;border-left:4px solid ${T.strong.edge}}
+.sum .due span:last-child{color:${T.strong.figure}}
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:auto}
-.pay h2{margin:0 0 6px;font-size:13px;font-weight:600;color:${B.teal}}
+.pay h2{margin:0 0 6px;font-size:13px;font-weight:600;color:${T.accent}}
 .pay dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:12px}
-.pay dt{color:#66747a}.pay dd{margin:0}
-.pay p{margin:0;font-size:12px;color:#33444a}
-.pay .online{margin-top:10px}.pay .online a{color:${B.teal};font-weight:600;word-break:break-all}
-footer{font-size:11px;color:#66747a;border-top:2px solid ${B.cyan};padding-top:4mm}
+.pay dt{color:${T.muted}}.pay dd{margin:0}
+.pay p{margin:0;font-size:12px;color:${T.ink}}
+.pay .online{margin-top:10px}.pay .online a{color:${T.accent};font-weight:600;word-break:break-all}
+footer{font-size:11px;color:${T.muted};border-top:2px solid ${H.rule};padding-top:4mm;white-space:pre-line}
 </style></head><body><div class="pg">
-<header><div class="co">${brandHead}${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
+<header><div class="co">${paperMark(co, T)}${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
 <div class="doc"><h1>${esc(title)}</h1><dl><dt>Number</dt><dd>${esc(inv.number)}</dd><dt>Date</dt><dd>${esc(longDate(inv.issued))}</dd>${inv.due ? `<dt>Due</dt><dd>${esc(longDate(inv.due))}</dd>` : ""}</dl></div></header>
 <div class="main">
 <div class="to"><small>Bill to</small><b>${esc(inv.client.name)}</b>${toLines.length ? `<p>${toLines.join("<br>")}</p>` : ""}</div>
@@ -236,6 +252,6 @@ ${kindLine ? `<p class="kind">${esc(kindLine)}</p>` : ""}
 <div class="sum">${sums.map(([a, b]) => `<div><span>${esc(a)}</span><span>${b}</span></div>`).join("")}<div class="due"><span>Amount due</span><span>${rand(t.due)}</span></div></div>
 <div class="pay"><div><h2>How to pay</h2>${bank.length ? `<dl>${bank.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : `<p>Banking details to follow.</p>`}${link ? `<p class="online">Or pay online: <a href="${esc(link)}">${esc(link)}</a></p>` : ""}</div>
 <div>${inv.notes ? `<h2>Notes</h2><p>${br(inv.notes)}</p>` : ""}</div></div>
-<footer>Please use the invoice number as your payment reference. Thank you for your business.</footer>
+<footer>${esc(footerFor(co.look, "invoice"))}</footer>
 </div></div></body></html>`;
 }

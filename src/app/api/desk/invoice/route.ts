@@ -1,5 +1,7 @@
 import { deskJson, readJson, withDeskAdmin } from "@/lib/desk/http";
 import { cleanCompany, cleanInvoice, invoiceHtml, invoiceProblems, invoiceTotals } from "@/lib/desk/invoice";
+import { previewLook } from "@/lib/desk/paper-look";
+import { readPaperLook } from "@/lib/desk/store";
 import { htmlToPdf } from "@/lib/desk/screenshot";
 import { DESK_ID } from "@/lib/desk/ops";
 import { activeInvoiceProvider } from "@/lib/payments/config";
@@ -26,7 +28,7 @@ export async function POST(req: Request) {
   return withDeskAdmin("Only an admin can make invoices", async (caller) => {
     const b = await readJson(req);
     const inv = cleanInvoice(b.invoice);
-    const co = cleanCompany(b.company);
+    const co = cleanCompany(b.company, previewLook(b, await readPaperLook(caller.orgId)));
     const id = String((b.invoice as Record<string, unknown> | undefined)?.id ?? "");
     const payUrl = DESK_ID.test(id) && (await activeInvoiceProvider(caller.orgId).catch(() => null)) ? invoicePayUrl(caller.orgId, id) : "";
     if (payUrl) co.payLink = payUrl;

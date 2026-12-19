@@ -1,4 +1,5 @@
-import { br, date, esc, longDate, num, rand, str, type InvoiceCompany } from "./invoice";
+import { br, date, esc, longDate, num, PAPER_CSP, paperMark, rand, str, type InvoiceCompany } from "./invoice";
+import { footerFor, paperTheme } from "./paper-look";
 
 /* ------------------------------------------------------------------ */
 /*  Salaries and payslips                                              */
@@ -130,43 +131,49 @@ export function payslipHtml(p: Payslip, co: InvoiceCompany): string {
     `<table><thead><tr><th>${esc(head)}</th><th class="n">Amount</th></tr></thead><tbody>${rows
       .map(([a, b]) => `<tr><td>${esc(a)}</td><td class="n">${rand(b)}</td></tr>`)
       .join("")}<tr class="tot"><td>${esc(total)}</td><td class="n">${rand(sum)}</td></tr></tbody></table>`;
+  const T = paperTheme(co.name, co.look);
+  const H = T.head;
   return `<!DOCTYPE html><html lang="en-ZA"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+${PAPER_CSP}
 <title>Payslip ${esc(p.number)}</title>
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{background:#fff}
-body{margin:0;font:13px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#16181d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pg{width:210mm;min-height:297mm;padding:18mm 18mm 16mm;display:flex;flex-direction:column;gap:9mm}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm}
+body{margin:0;font:13px/1.55 ${T.font};color:${T.ink};-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;min-height:297mm;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12mm;padding:13mm 18mm 9mm;background:${H.bg};color:${H.fg};border-bottom:3px solid ${H.rule}}
+.co .logo{display:block;max-width:64mm;max-height:24mm;width:auto;height:auto;margin:-2mm 0 0 0}
 .co b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
-.co p{margin:4px 0 0;color:#585d68;font-size:12px}
+.co p{margin:6px 0 0;color:${H.dim};font-size:11.5px}
 .doc{text-align:right}
-.doc h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em}
+.doc h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em;color:${H.fg}}
 dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;margin:10px 0 0;font-size:12px}
-dt{color:#6b7079}dd{margin:0;font-weight:500}
-.doc dd{text-align:right}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:10mm;padding:12px 14px;border-radius:10px;background:#f2f0ea}
-.who dl{margin:0;grid-template-columns:auto 1fr}
+dd{margin:0;font-weight:500}
+.doc dt{color:${H.label}}.doc dd{text-align:right;color:${H.fg}}
+.main{flex:1;display:flex;flex-direction:column;gap:9mm;padding:10mm 18mm 14mm}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10mm;padding:12px 14px;border-radius:10px;background:${T.wash};border-left:3px solid ${T.accent}}
+.who dl{margin:0;grid-template-columns:auto 1fr}.who dt{color:${T.muted}}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10mm;align-items:start}
 table{width:100%;border-collapse:collapse}
-th{font-size:11px;font-weight:500;color:#6b7079;text-align:left;padding:0 0 8px;border-bottom:1px solid #16181d}
-td{padding:9px 0;border-bottom:1px solid #e4e1d9}
+th{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:${T.accent};text-align:left;padding:0 0 8px;border-bottom:2px solid ${T.accent}}
+td{padding:9px 0;border-bottom:1px solid ${T.line}}
 .tot td{font-weight:600;border-bottom:0}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
-.net{display:flex;justify-content:space-between;padding:14px 16px;border-radius:10px;background:#16181d;color:#fff;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-.er{font-size:12px;color:#585d68}
-.notes h2{margin:0 0 6px;font-size:13px;font-weight:600}.notes p{margin:0;font-size:12px;color:#3c4048}
-footer{margin-top:auto;font-size:11px;color:#8b9099;border-top:1px solid #e4e1d9;padding-top:4mm}
+.net{display:flex;justify-content:space-between;padding:14px 16px;border-radius:10px;background:${T.strong.bg};color:${T.strong.fg};border-left:4px solid ${T.strong.edge};font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.net span:last-child{color:${T.strong.figure}}
+.er{margin:0;font-size:12px;color:${T.muted}}
+.notes h2{margin:0 0 6px;font-size:13px;font-weight:600;color:${T.accent}}.notes p{margin:0;font-size:12px;color:${T.ink}}
+footer{margin-top:auto;font-size:11px;color:${T.muted};border-top:2px solid ${H.rule};padding-top:4mm;white-space:pre-line}
 </style></head><body><div class="pg">
-<header><div class="co"><b>${esc(co.name)}</b>${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
+<header><div class="co">${paperMark(co, T)}${fromLines.length ? `<p>${fromLines.join("<br>")}</p>` : ""}</div>
 <div class="doc"><h1>Payslip</h1><dl><dt>Number</dt><dd>${esc(p.number)}</dd><dt>Pay period</dt><dd>${esc(monthName(p.period))}</dd>${p.payDate ? `<dt>Paid on</dt><dd>${esc(longDate(p.payDate))}</dd>` : ""}</dl></div></header>
+<div class="main">
 <div class="who"><dl>${who.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>${paid.length ? `<dl>${paid.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : "<div></div>"}</div>
 <div class="cols">${table("Earnings", earn, "Total earnings", t.earnings)}${table("Deductions", off, "Total deductions", t.deducted)}</div>
 <div class="net"><span>Net pay</span><span>${rand(t.net)}</span></div>
 ${p.uif ? `<p class="er">Employer contributions, not deducted from your pay: UIF ${rand(t.uifEmployer)}.</p>` : ""}
 ${p.notes ? `<div class="notes"><h2>Notes</h2><p>${br(p.notes)}</p></div>` : ""}
-<footer>This payslip is confidential to the employee named above. Keep it for your tax records.</footer>
-</div></body></html>`;
+<footer>${esc(footerFor(co.look, "payslip"))}</footer>
+</div></div></body></html>`;
 }

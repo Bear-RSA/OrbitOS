@@ -110,9 +110,16 @@ dialog::backdrop{background:rgba(1,28,31,.45)}
 .paper .band{background:#011c1f;margin:calc(-1*clamp(18px,3vw,36px)) calc(-1*clamp(18px,3vw,36px)) 22px;padding:18px clamp(18px,3vw,36px)}
 .paper .band img{height:38px;width:auto}
 .paper h2{font-size:24px;margin:0 0 4px;color:#12161c}
-.paper h4{font:700 15px "Inter Tight",Inter,sans-serif;margin:20px 0 6px;color:#12161c}
+.paper h4{font:700 15px "Inter Tight",Inter,sans-serif;font-family:var(--pf,"Inter Tight",Inter,sans-serif);margin:20px 0 6px;color:var(--pa,#12161c)}
 .paper table{font-size:14px}.paper td,.paper th{color:#12161c;border-color:#d5dae1;padding:6px 8px}.paper th{border-color:#12161c}
-.paper tr.tot td{font-weight:700;border-top:2px solid #12161c}
+.paper tr.tot td{font-weight:700;border-top:2px solid var(--pm,#12161c)}
+.paper{font-family:var(--pf,inherit)}
+.paper .band img{max-height:38px;max-width:60%;object-fit:contain}
+.brlogo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 16px}
+.brlogobox{width:200px;height:78px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:10px;background:repeating-conic-gradient(rgb(var(--o-sunken)) 0 25%,transparent 0 50%) 0 0/16px 16px;padding:8px;text-align:center}
+.brlogobox img{max-width:100%;max-height:100%;object-fit:contain}
+.brcol{display:flex;gap:8px;align-items:center}.brcol input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;flex:none}.brcol input:not([type]){flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace}
+#stBrand .segs{margin:0 0 4px}
 .paper ul{margin:4px 0;padding-left:20px}
 .paper .muted{color:#5b6470}
 .plist{display:grid;gap:0;margin-top:8px}
@@ -1080,12 +1087,12 @@ dialog.rec .db{padding:20px 24px 48px}
   <div id="cmBody"></div>
 </section>
 <section class="view" id="v-profile">
-  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, branding, prices and documents</a></nav>
   <div class="top"><div><h1>My profile</h1><p>Your Zoho mailbox, for sending from the desk. Its password is stored encrypted on the server and never shown again.</p></div></div>
   <div id="pfBody"></div>
 </section>
 <section class="view" id="v-history">
-  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, branding, prices and documents</a></nav>
   <div class="top"><div><h1>History</h1><p>Every change anyone makes: who, what and when. Recorded by the server as it saves, so it cannot be edited from here.</p></div></div>
   <div class="filters">
     <input type="search" id="hQ" placeholder="Search name, field or value" aria-label="Search history">
@@ -1113,10 +1120,11 @@ dialog.rec .db{padding:20px 24px 48px}
   <div id="bkBody"></div>
 </section>
 <section class="view" id="v-settings">
-  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, branding, prices and documents</a></nav>
   <div class="top"><div><h1>Settings</h1><p>Our prices, our services and the documents we keep on file. Proposals use these prices, and every tender is checked against the documents list so you can see what is missing before you bid.</p></div></div>
   <div class="stsec"><h2>Team and access</h2><p class="note" style="margin:0 0 12px">Admins see everything. Employees see their own leads, unassigned leads, their proposals, their commission and their own stats, never the company money, accounts or goals. People join and leave in OrbitOS. Until you choose here, Owners and Executives are admins and everyone else is an employee.</p><div id="stTeam"></div></div>
   <div class="stsec" id="stPipeSec"><h2>Pipeline</h2><p class="note" style="margin:0 0 12px">The stages your leads move through. Start from your industry's template, then rename, add, remove or reorder stages. Each stage says what it means, so Orbit still moves leads by itself: to the contacted stage when the first message goes out, to the won stage when the deposit is paid. Saved for the whole team.</p><div id="stPipe"></div></div>
+  <div class="stsec" id="stBrandSec"><h2>Branding</h2><p class="note" style="margin:0 0 12px">Your logo, colours, typeface and footer lines on every invoice, receipt, payslip and proposal. Change something and the preview shows it before you save. Saved for the whole team.</p><div id="stBrand"></div></div>
   <div class="stsec"><h2>Phone line</h2><div id="stPhone"></div></div>
   <div class="stsec stHome"><h2>Pricing</h2><p class="note" style="margin:0 0 12px">Change a price and it is used in every new proposal straight away. Saved for the whole team.</p><div id="stPrice"></div></div>
   <div class="stsec stHome"><h2>Services</h2><div id="stSvc"></div></div>
@@ -1125,7 +1133,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <div id="dcUpMsg" role="status" style="margin:0 0 16px"></div><div id="stDocs"></div></div>
 </section>
 <section class="view" id="v-services">
-  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, prices and documents</a></nav>
+  <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, branding, prices and documents</a></nav>
   <div class="top"><div><h1>Services</h1><p>Everything MiraiStack sells, in two lines: Web and digital, and Automations (the services that came over from Kengan Automations). Set a price on an Automations service and it shows up as an add-on in proposals. Tick services on a lead to track what they need.</p></div><button class="btn pri" type="button" id="svAdd">Add a service</button></div>
   <h2 style="margin:0 0 12px">Automations</h2><div id="svAuto"></div>
   <h2 style="margin:36px 0 12px">Web and digital</h2><p class="note" style="margin:-6px 0 12px">Fixed prices from the MiraiStack price list.</p><div id="svWeb"></div>
@@ -1406,7 +1414,7 @@ const PRICE_HOME={
  terms:['50% deposit to start work; 50% balance on completion, before the website goes live','Hosting billed monthly in advance; cancel any time with 30 days’ notice','EFT, credit card or PayFast','7-day money-back guarantee on website packages','The website is yours once the final payment is made']
 };
 /* Outside MiraiStack, Settings is the team and the pipeline: its price list, services and tender documents stay home. */
-if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').forEach(e=>{e.style.display='none'});document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team and pipeline'});
+if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').forEach(e=>{e.style.display='none'});document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team, pipeline and branding'});
  const sp=document.querySelector('#v-settings .top p');if(sp)sp.textContent='Your team, their access, and the stages your leads move through.'}
 const PRICE=WS.home?PRICE_HOME:{...PRICE_HOME,packages:[],hosting:[],addons:[]};
 
@@ -1433,7 +1441,7 @@ async function api(path,body){
 function applyState(s){
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
- money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);applyPipeline(s.settings?.pipeline);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
+ money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};brandSet={...(s.settings?.brand||{})};logoSet=String(s.settings?.logo?.logo||'');remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);applyPipeline(s.settings?.pipeline);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
@@ -1716,7 +1724,8 @@ function calc(p){const pk=PRICE.packages.find(x=>x.id===p.pkg)||PRICE.packages[1
 function proposalHTML(p,forDoc){const c=calc(p);const d=new Date(),until=new Date(d);until.setDate(d.getDate()+p.valid);
  const dt=x=>x.toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'});
  const found=p.found.split('\n').map(s=>s.trim()).filter(Boolean),cu=safeUrl(p.concept);
- return `<div class="band">${forDoc?'<b style="color:#fff;font:700 20px Arial">MiraiStack</b>':'<img src="logo.png" alt="MiraiStack">'}</div>
+ const th=propTheme();
+ return `<div class="band" style="background:${th.bg};${th.light?'border-bottom:3px solid '+th.rule+';':''}">${th.logo&&!forDoc?`<img src="${esc(th.logo)}" alt="${esc(th.name)}">`:`<b style="color:${th.fg};font:700 20px Arial">${esc(th.name)}</b>`}</div>
  <h2>Website proposal for ${esc(p.client||'your business')}</h2>
  <p class="muted">${p.contact?'Prepared for '+esc(p.contact)+'. ':''}${esc(dt(d))}. Valid until ${esc(dt(until))}.</p>
  ${found.length?`<h4>What we found${p.site?' on '+esc(p.site.replace(/^https?:\/\//,'')):''}</h4><ul>${found.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
@@ -1733,8 +1742,9 @@ function proposalHTML(p,forDoc){const c=calc(p);const d=new Date(),until=new Dat
  ${p.notes?`<h4>Notes</h4><p>${esc(p.notes).replace(/\n/g,'<br>')}</p>`:''}
  <h4>Terms</h4><ul>${PRICE.terms.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  <h4>Next step</h4><p>Reply to accept, and we will send the deposit invoice the same day.</p>
- <p class="muted">MiraiStack · info@miraistack.co.za · www.miraistack.co.za</p>`}
-function renderPaper(){if(edited)return;$('#paper').innerHTML=proposalHTML(readProp(),false)}
+ <p class="muted">${esc(th.foot)}</p>`}
+function paintPaper(){const th=propTheme(),p=$('#paper');p.style.setProperty('--pa',th.accent);p.style.setProperty('--pm',th.main);p.style.setProperty('--pf',th.font)}
+function renderPaper(){paintPaper();if(edited)return;$('#paper').innerHTML=proposalHTML(readProp(),false)}
 $('#pform').addEventListener('input',e=>{if(e.target.id==='pLead'){startProp(e.target.value);return}renderPaper()});
 $('#newProp').addEventListener('click',()=>startProp(''));
 async function saveProp(){const p=readProp();if(!p.client){$('#pMsg').textContent='Add the client name first.';return null}
@@ -1745,7 +1755,7 @@ $('#pform').addEventListener('submit',async e=>{e.preventDefault();const b=$('#p
 $('#pDraft').addEventListener('click',()=>saveProp());
 const fileName=p=>(p.client||'client').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'-website-proposal';
 $('#pDoc').addEventListener('click',()=>{const p=readProp();
- const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Proposal</title><style>body{font:11pt Arial,sans-serif;color:#12161c}h2{font-size:18pt}h4{font-size:12pt;margin:14pt 0 4pt}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d5dae1;padding:4pt 6pt;text-align:left}tr.tot td{font-weight:bold;border-top:1.5pt solid #12161c}.muted{color:#5b6470}.band{background:#011c1f;padding:10pt 14pt;margin-bottom:12pt}</style></head><body>${edited?$('#paper').innerHTML.replace(/<img[^>]*>/,'<b style="color:#fff;font:700 20px Arial">MiraiStack</b>'):proposalHTML(p,true)}</body></html>`;
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Proposal</title><style>body{font:11pt Arial,sans-serif;color:#12161c}h2{font-size:18pt}h4{font-size:12pt;margin:14pt 0 4pt;color:${propTheme().accent}}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d5dae1;padding:4pt 6pt;text-align:left}tr.tot td{font-weight:bold;border-top:1.5pt solid #12161c}.muted{color:#5b6470}.band{background:#011c1f;padding:10pt 14pt;margin-bottom:12pt}</style></head><body>${edited?$('#paper').innerHTML.replace(/<img[^>]*>/,`<b style="color:${propTheme().fg};font:700 20px Arial">${esc(propTheme().name)}</b>`):proposalHTML(p,true)}</body></html>`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+html],{type:'application/msword'}));a.download=fileName(p)+'.doc';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#pMsg').textContent='Downloaded. Open it in Word, then save it as .docx or PDF.'});
 $('#pCopy').addEventListener('click',async()=>{const t=$('#paper').innerText;try{await navigator.clipboard.writeText(t);$('#pMsg').textContent='Copied. Paste it into an email or document.'}catch{$('#pMsg').textContent='Copy was blocked: select the preview and copy it.'}});
 function renderProps(){const P=[...props.values()].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
@@ -2055,7 +2065,7 @@ let pdfLib=null,logoData=null;
 function loadPdfLib(){return pdfLib||(pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf.jsPDF);s.onerror=()=>{pdfLib=null;no(new Error('PDF tool did not load'))};document.head.append(s)}))}
 async function getLogo(){if(logoData)return logoData;const b=await (await fetch('logo.png')).blob();return logoData=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
 /* Draws the proposal (including any wording edits) as real text, page by page. */
-async function makePdf(){const JsPDF=await loadPdfLib();const doc=new JsPDF({unit:'pt',format:'a4'});
+async function makePdf(){const JsPDF=await loadPdfLib();const doc=new JsPDF({unit:'pt',format:'a4'});const th=propTheme();
  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=50,TW=W-2*M;let y=56;
  const INK=[18,22,28],MUTED=[91,100,112],BLUE=[31,95,208],LINE=[213,218,225];
  const norm=s=>String(s||'').replace(/[   ]/g,' ').replace(/→/g,'->').replace(/\s+/g,' ').trim();
@@ -2065,20 +2075,21 @@ async function makePdf(){const JsPDF=await loadPdfLib();const doc=new JsPDF({uni
  const link=(u,size=10.5)=>{font(size,false,BLUE);need(size*1.4);doc.textWithLink(norm(u),M,y+size,{url:u});y+=size*1.4+7};
  const box=document.createElement('div');box.innerHTML=$('#paper').innerHTML;
  for(const el of box.children){const tag=el.tagName,cls=String(el.className||'');
-  if(cls.includes('band')){doc.setFillColor(1,28,31);doc.rect(0,0,W,78,'F');try{doc.addImage(await getLogo(),'PNG',M,18,154,42)}catch{font(18,true,[255,255,255]);doc.text('MiraiStack',M,48)}y=110;continue}
+  if(cls.includes('band')){doc.setFillColor(...rgbOf(th.bg));doc.rect(0,0,W,78,'F');if(th.light){doc.setDrawColor(...rgbOf(th.rule));doc.setLineWidth(3);doc.line(0,78,W,78)}
+   try{if(!th.logo)throw 0;const img=th.logo==='logo.png'?await getLogo():th.logo,ip=doc.getImageProperties(img),s=Math.min(154/ip.width,42/ip.height);doc.addImage(img,'PNG',M,18+(42-ip.height*s)/2,ip.width*s,ip.height*s)}catch{font(18,true,rgbOf(th.fg));doc.text(norm(th.name),M,48)}y=110;continue}
   if(tag==='H2'){text(el.textContent,{size:20,bold:true,gap:4});continue}
-  if(tag==='H3'||tag==='H4'){y+=8;need(40);text(el.textContent,{size:12.5,bold:true,gap:4});continue}
+  if(tag==='H3'||tag==='H4'){y+=8;need(40);text(el.textContent,{size:12.5,bold:true,gap:4,color:rgbOf(th.accent)});continue}
   if(tag==='UL'||tag==='OL'){for(const li of el.querySelectorAll('li')){const t=norm(li.textContent);if(!t)continue;font(10.5,false,INK);const lines=doc.splitTextToSize(t,TW-16);need(15);doc.text('•',M+3,y+10.5);for(const ln of lines){need(15);doc.text(ln,M+16,y+10.5);y+=14.7}y+=2}y+=6;continue}
   if(tag==='TABLE'){for(const tr of el.querySelectorAll('tr')){const cells=[...tr.children];const head=cells[0]?.tagName==='TH',tot=tr.classList.contains('tot');
     const left=norm(cells[0]?.textContent),right=norm(cells.slice(1).map(c=>c.textContent).join(' '));font(head?9.5:10.5,head||tot,head?MUTED:INK);
     const lines=doc.splitTextToSize(left,TW-150);const h=Math.max(1,lines.length)*14+8;need(h);
-    if(tot){doc.setDrawColor(...INK);doc.setLineWidth(1.2);doc.line(M,y,W-M,y)}
+    if(tot){doc.setDrawColor(...rgbOf(th.main));doc.setLineWidth(1.2);doc.line(M,y,W-M,y)}
     lines.forEach((ln,i)=>doc.text(ln,M+4,y+14+i*14));doc.text(right,W-M-4,y+14,{align:'right'});y+=h;
     doc.setDrawColor(...(head?INK:LINE));doc.setLineWidth(head?1.2:.6);doc.line(M,y,W-M,y)}y+=12;continue}
   const a=el.querySelector&&el.querySelector('a[href^="http"]');
   if(a){const before=norm(el.textContent.replace(a.textContent,''));if(before)text(before,{gap:2});link(a.getAttribute('href'));continue}
   const muted=cls.includes('muted');text(el.textContent,{color:muted?MUTED:INK,size:muted?9.5:10.5})}
- const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);font(8.5,false,MUTED);doc.text('MiraiStack  |  info@miraistack.co.za  |  page '+i+' of '+n,W/2,H-28,{align:'center'})}
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);font(8.5,false,MUTED);doc.text(norm((th.foot||th.name).replace(/ · /g,'  |  '))+'  |  page '+i+' of '+n,W/2,H-28,{align:'center',maxWidth:W-2*M})}
  return doc.output('blob')}
 const b64=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/.{76}(?=.)/g,'$&\r\n')};
 const oneLine=s=>String(s||'').replace(/[\r\n]+/g,' ').trim();
@@ -3018,6 +3029,7 @@ $('#stPipe').addEventListener('change',e=>{const t=e.target;if(!ppDraft)return;
  else if(t.name==='ppMoves'){ppDraft.moves=t.value;renderPipe()}});
 function renderSettings(){const inside=sel=>document.activeElement&&document.activeElement.closest(sel);
  if(!inside('#stPipe')&&!ppDirty())renderPipe();
+ if(!inside('#stBrand'))syncBrand();
  if(!inside('#stPrice')){const tbl=(title,headCols,rows)=>`<div class="card" style="margin-bottom:16px"><h3>${title}</h3><div class="scroll"><table class="stack"><thead><tr>${headCols.map(h=>`<th${h==='Price (R)'?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`,inp=(g,id,v,d)=>`<input class="stin num" type="number" min="0" step="1" value="${v}" data-pp="${g}:${id}" aria-label="Price">${v!==d?`<br><span class="note">Standard ${esc(R(d))}</span>`:''}`;
   $('#stPrice').innerHTML=tbl('Website packages',['Package','Price (R)','Delivery time'],PRICE.packages.map((p,i)=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${inp('pk',p.id,p.price,PRICE_DEF.packages[i].price)}</td><td><input class="stin" value="${esc(p.days)}" data-pp="days:${p.id}" aria-label="Delivery time"></td></tr>`))
    +tbl('Hosting, a month',['Plan','Price (R)','What is included'],PRICE.hosting.map((h,i)=>`<tr><td><b>${esc(h.name)}</b></td><td class="num">${inp('host',h.id,h.price,PRICE_DEF.hosting[i].price)}</td><td>${esc(h.d)}</td></tr>`))
@@ -3578,7 +3590,7 @@ let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(
    desk numbers it, draws it (lib/desk/invoice, the same template as the PDF), emails it
    from your own Zoho mailbox and, once paid, books it on the money calendar. Deposit and
    balance invoices follow the 50/50 terms; hosting can repeat every month. */
-const invoices=new Map();let invSet={};
+const invoices=new Map();let invSet={};let brandSet={},logoSet='';
 const INV_KIND={full:'Full invoice',deposit:'Deposit',balance:'Balance'};
 const invCo=()=>({name:WS.home?'MiraiStack':(WS.name||''),prefix:'INV-',days:7,notes:'',...invSet});
 const invCoOf=v=>v&&v.co?v.co:invCo();
@@ -3655,7 +3667,7 @@ function drawInv(){const v=invEd,ro=v.status==='Paid'||v.status==='Void',c=v.cli
    ${ro?'':'<div><button class="btn sm" type="button" id="invAddLine">Add a line of your own</button></div>'}
    <dl class="invsum"><div><dt>Subtotal</dt><dd>${esc(rc(t.sub))}</dd></div>${invCoOf(v).vat?`<div><dt>VAT 15%</dt><dd>${esc(rc(t.vat))}</dd></div>`:''}<div><dt>Total</dt><dd>${esc(rc(t.total))}</dd></div><div class="due"><dt>Amount due${v.kind==='deposit'?', deposit':v.kind==='balance'?', balance':''}</dt><dd>${esc(rc(t.due))}</dd></div></dl></section>
   ${F2('Notes for the client (optional)','notes',v.notes,{ta:1})}
- </div><div class="invside"><div class="invpv" id="invPv"><iframe title="Invoice preview" sandbox="" id="invFrame"></iframe></div><p class="note" id="invProb" role="status"></p></div></div>`;
+ </div><div class="invside"><div class="invpv" id="invPv"><iframe title="Invoice preview" sandbox="" id="invFrame"></iframe></div><p class="note" id="invProb" role="status"></p><p class="note" style="margin:0"><a href="#settings" data-brandlink>Change the logo, colours and footer</a></p></div></div>`;
  const paid=v.status==='Paid';
  $('#invActs').innerHTML=`${!ro?`<button class="btn sm" type="button" id="invSave">Save</button>`:''}<button class="btn sm" type="button" id="invPdf">Download PDF</button>${!ro?`<button class="btn sm pri" type="button" id="invSend">Email to client</button>`:''}${v.id&&!paid&&v.status!=='Void'?`<span class="invpaid"><input type="date" id="invPaidOn" value="${today()}" aria-label="Paid on"><button class="btn sm" type="button" id="invPaid">Mark as paid</button></span>`:''}${paid&&v.id?`<button class="btn sm" type="button" data-rcinv="${esc(v.id)}">${rcFor(v.id)?'Open the receipt':'Make the receipt'}</button>`:''}${v.id&&!paid&&v.status!=='Void'?`<button class="btn sm" type="button" id="invVoid" style="color:var(--bad)">Void</button>`:''}`;
  $('#invMsg').textContent='';
@@ -3711,8 +3723,76 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr
 $('#invNew').addEventListener('click',()=>openInv(blankInv()));
 /* Invoice settings: whose name is on it and where to pay. Admin-only, like all settings. */
 const INV_FIELDS=[['name','Business name'],['address','Business address',1],['reg','Company registration number'],['vat','VAT number (leave empty if not VAT registered)'],['email','Email for accounts'],['phone','Phone'],['web','Website'],['bank','Bank'],['holder','Account holder'],['account','Account number'],['branch','Branch code'],['accType','Account type'],['payLink','Online payment link (optional, https). Put {number} and {amount} in it to fill in the invoice number and amount',2],['prefix','Invoice number starts with'],['days','Days to pay'],['notes','Default note on every invoice',1]];
-$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
+$('#invSetBtn').addEventListener('click',()=>{const co=invCo();$('#invSetBody').innerHTML=`<p class="note" style="margin:0">Shown on every invoice. Invoices cannot be sent until the bank, account number and branch code are filled in. VAT is added only when a VAT number is set. Your logo, colours and footer lines are under <a href="#settings" data-brandlink>Settings, Branding</a>.</p><div class="grid2">${INV_FIELDS.map(([k,lab,ta])=>`<label class="f"${ta?' style="grid-column:1/-1"':''}>${esc(lab)}${ta===1?`<textarea id="is_${k}">${esc(co[k]||'')}</textarea>`:`<input id="is_${k}" value="${esc(co[k]??'')}" ${k==='days'?'type="number" min="0" max="120"':''}${k==='payLink'?' type="url" placeholder="https://"':''}>`}</label>`).join('')}</div>${remSettings()}`;$('#invSetMsg').textContent='';$('#invSetDlg').showModal()});
 $('#invSetSave').addEventListener('click',async()=>{$('#invSetMsg').textContent='';const set={};INV_FIELDS.forEach(([k])=>{const v=$('#is_'+k).value.trim();set[k]=k==='days'?(+v||7):v});if(set.payLink&&!/^https:\/\/[^\s/]+\.[^\s]+$/i.test(set.payLink)){$('#invSetMsg').textContent='The online payment link must start with https:// and be a full web address.';return}try{await send([{col:'settings',id:'invoicing',set}]);await saveRemPol();$('#invSetDlg').close();if(invEd){drawInv();invPreview(0)}}catch(x){$('#invSetMsg').textContent='Could not save: '+x.message}});
+/* ---------- branding: logo, colours, typeface and footers on every paper (lib/desk/paper-look) ---------- */
+const BR_FONT={sans:'-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif',serif:'Georgia,Cambria,"Times New Roman",Times,serif',modern:'"Avenir Next",Avenir,"Century Gothic","Trebuchet MS",Futura,Verdana,sans-serif'};
+const BR_FOOT=[['invoice','Invoices','Please use the invoice number as your payment reference. Thank you for your business.'],['receipt','Receipts','Thank you for your payment. Please keep this receipt for your records.'],['payslip','Payslips','This payslip is confidential to the employee named above. Keep it for your tax records.'],['proposal','Proposals','']];
+const brDef=()=>WS.home?{color:'#021b20',accent:'#00f7ff'}:{color:'#1f2a37',accent:'#2b6cb0'};
+const brHex=v=>{v=String(v||'').trim().toLowerCase();if(/^#[0-9a-f]{3}$/.test(v))v='#'+[...v.slice(1)].map(c=>c+c).join('');return /^#[0-9a-f]{6}$/.test(v)?v:''};
+function brandClean(b){b=b||{};const f=b.footers||{};return {color:brHex(b.color),accent:brHex(b.accent),font:BR_FONT[b.font]?b.font:'sans',header:b.header==='light'?'light':'band',footers:Object.fromEntries(BR_FOOT.map(([k])=>[k,String(f[k]||'')]))}}
+const rgbOf=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0);
+const brLum=h=>rgbOf(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);
+const brCtr=(a,b)=>{const x=brLum(a),y=brLum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const brMix=(a,b,t)=>{const p=rgbOf(a),q=rgbOf(b);return '#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+function brOnWhite(h){let c=h;for(let i=0;i<20&&brCtr(c,'#ffffff')<4.5;i++)c=brMix(c,'#000000',.12);return c}
+const brTextOn=bg=>brCtr('#ffffff',bg)>=brCtr('#16181d',bg)?'#ffffff':'#16181d';
+function propFootDef(){if(WS.home)return 'MiraiStack · info@miraistack.co.za · www.miraistack.co.za';const c=invCo();return [c.name||WS.name,c.email,c.web].filter(Boolean).join(' · ')}
+/* The proposal's look: the same rules as the server's paperTheme, from the saved branding. */
+function propTheme(){const b=brandClean(brandSet),light=b.header==='light',name=WS.home?'MiraiStack':(invCo().name||WS.name||''),foot=b.footers.proposal||propFootDef(),font=BR_FONT[b.font];
+ const logo=logoSet||(WS.home&&!light?'logo.png':'');
+ if(WS.home&&!b.color&&!b.accent)return {light,name,foot,font,logo,bg:light?'#ffffff':'#011c1f',fg:light?'#16181d':'#ffffff',rule:'#00f7ff',accent:'#12161c',main:'#12161c'};
+ const main=b.color||'#1f2a37',acc=b.accent||b.color||'#2b6cb0';
+ return {light,name,foot,font,logo,bg:light?'#ffffff':main,fg:light?'#16181d':brTextOn(main),rule:acc,accent:brOnWhite(acc),main:brOnWhite(main)}}
+let brDraft=null,brLogo='',brKind='invoice',brTimer=0,brSeq=0,brKey='',brBase='';
+/* Changed in the form since it was filled from the saved branding. */
+const brDirty=()=>!!brDraft&&JSON.stringify(brDraft)+'|'+brLogo!==brBase;
+function syncBrand(){const el=$('#stBrand');if(!el||brDirty())return;const k=JSON.stringify(brandSet)+'|'+logoSet.length+'|'+logoSet.slice(-32);if(k===brKey&&el.childElementCount)return;brKey=k;brDraft=null;renderBrand()}
+function renderBrand(){const el=$('#stBrand');if(!el)return;if(!brDraft){brDraft=brandClean(brandSet);brLogo=logoSet;brBase=JSON.stringify(brDraft)+'|'+brLogo}
+ const d=brDraft,D=brDef(),col=(k,lab)=>`<label class="f">${lab}<span class="brcol"><input type="color" data-brc="${k}" value="${esc(d[k]||D[k])}" aria-label="${lab}: colour picker"><input data-brh="${k}" value="${esc(d[k])}" placeholder="${esc(D[k])} standard" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${lab}: colour code"></span></label>`;
+ const kinds=[['invoice','Invoice'],['payslip','Payslip'],['receipt','Receipt']];
+ el.innerHTML=`<div class="invgrid"><div class="invform">
+  <div class="brlogo"><div class="brlogobox">${brLogo?`<img src="${esc(brLogo)}" alt="Your logo">`:`<span class="note">${WS.home?'The MiraiStack logo':'No logo yet: your business name is printed instead'}</span>`}</div>
+   <div><div style="display:flex;flex-wrap:wrap;gap:8px"><label class="btn sm pri" for="brFile">${brLogo?'Change the logo':'Upload a logo'}</label><input type="file" id="brFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>${brLogo?'<button class="btn sm" type="button" id="brNoLogo">Remove the logo</button>':''}</div><p class="note" style="margin:6px 0 0;max-width:46ch">PNG, JPEG, WebP or SVG, shrunk to fit. A logo with a see-through background works on both header styles.</p></div></div>
+  <div class="grid2">${col('color','Main colour (header and totals)')}${col('accent','Accent (headings and lines)')}
+   <label class="f">Typeface<select data-brs="font"><option value="sans">Clean sans-serif</option><option value="serif">Classic serif</option><option value="modern">Modern geometric</option></select></label>
+   <label class="f">Header<select data-brs="header"><option value="band">Coloured band</option><option value="light">White, with a coloured line</option></select></label></div>
+  <h3 style="margin:18px 0 4px">Footer lines</h3><p class="note" style="margin:0 0 8px">Printed at the foot of each paper. Leave one empty for the standard wording shown in it.</p>
+  ${BR_FOOT.filter(([k])=>k!=='proposal'||WS.home).map(([k,lab,def])=>`<label class="f">${lab}<textarea data-brf="${k}" rows="2" maxlength="400" placeholder="${esc(def||propFootDef())}">${esc(d.footers[k])}</textarea></label>`).join('')}
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px"><button class="btn pri" type="button" id="brSave">Save branding</button><button class="btn" type="button" id="brStd">Back to the standard look</button><p class="note" id="brMsg" role="status" style="margin:0"></p></div>
+ </div><div class="invside"><div class="segs sm" role="group" aria-label="Preview">${kinds.map(([k,l])=>`<button type="button" data-brk="${k}" aria-pressed="${brKind===k}">${l}</button>`).join('')}</div><div class="invpv" id="brPv"><iframe title="Branding preview" sandbox="" id="brFrame"></iframe></div><p class="note" style="margin:0">A sample${WS.home?'. Proposals take the same logo, colours and typeface':''}.</p></div></div>`;
+ el.querySelector('[data-brs="font"]').value=d.font;el.querySelector('[data-brs="header"]').value=d.header;
+ invFit.observe($('#brPv'));brPreview(0)}
+function brSample(){const t=today(),co=invCo();
+ if(brKind==='invoice')return ['/api/desk/invoice',{invoice:{number:(co.prefix||'INV-')+'0001',kind:'full',issued:t,due:addDays(t,+co.days||7),client:{name:'Sample Client (Pty) Ltd',contact:'Thandi Mkhize',email:'accounts@example.co.za'},lines:[{name:'Website design',detail:'Five pages, built for phones first',qty:1,price:12500},{name:'Hosting',qty:1,price:450,monthly:true}],notes:co.notes||''},company:co}];
+ if(brKind==='payslip')return ['/api/desk/paper',{kind:'payslip',doc:{number:'PS-0001',period:t.slice(0,7),payDate:t,employee:{name:'Sample Employee',role:'Designer',empNo:'E001',bank:'Capitec',account:'1234567890'},gross:18000,paye:1850,uif:true},company:co}];
+ return ['/api/desk/paper',{kind:'receipt',doc:{number:'RC-0001',date:t,amount:6250,method:'EFT',client:{name:'Sample Client (Pty) Ltd'},forText:'Deposit for the new website'},company:co}]}
+function brPreview(wait=300){clearTimeout(brTimer);brTimer=setTimeout(async()=>{const seq=++brSeq,[url,body]=brSample();try{const j=await api(url,{...body,format:'html',look:{brand:brDraft,logo:brLogo||''}});if(seq!==brSeq)return;const f=$('#brFrame');if(f)f.srcdoc=j.html}catch(x){const m=$('#brMsg');if(m)m.textContent='Preview unavailable: '+x.message}},wait)}
+/* A picture, shrunk and turned into a PNG the papers and the proposal PDF can carry. */
+async function brLogoFrom(file){const url=URL.createObjectURL(file);try{
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('That file could not be opened as a picture.'));i.src=url});
+ const iw=img.naturalWidth||600,ih=img.naturalHeight||200;
+ for(const [mw,mh] of [[900,320],[640,230],[420,150],[280,100]]){const s=Math.min(1,mw/iw,mh/ih),w=Math.max(1,Math.round(iw*s)),h=Math.max(1,Math.round(ih*s));const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);const out=c.toDataURL('image/png');if(out.length<190000)return out}
+ throw new Error('That logo is too detailed to use. Try a simpler or smaller picture.')}finally{URL.revokeObjectURL(url)}}
+$('#stBrand')?.addEventListener('input',e=>{const t=e.target,d=brDraft;if(!d)return;
+ if(t.dataset.brc){d[t.dataset.brc]=t.value;const h=$(`[data-brh="${t.dataset.brc}"]`);if(h)h.value=t.value}
+ else if(t.dataset.brh){const v=brHex(t.value.startsWith('#')?t.value:'#'+t.value);if(v){d[t.dataset.brh]=v;const c=$(`[data-brc="${t.dataset.brh}"]`);if(c)c.value=v}else if(!t.value.trim()){d[t.dataset.brh]='';const c=$(`[data-brc="${t.dataset.brh}"]`);if(c)c.value=brDef()[t.dataset.brh]}else return}
+ else if(t.dataset.brs)d[t.dataset.brs]=t.value;
+ else if(t.dataset.brf)d.footers[t.dataset.brf]=t.value;
+ else return;
+ $('#brMsg').textContent='Not saved yet.';brPreview()});
+$('#stBrand')?.addEventListener('change',async e=>{if(e.target.id!=='brFile')return;const f=e.target.files?.[0];e.target.value='';if(!f)return;
+ try{brLogo=await brLogoFrom(f);renderBrand();$('#brMsg').textContent='Not saved yet.'}catch(x){$('#brMsg').textContent=x.message}});
+$('#stBrand')?.addEventListener('click',async e=>{const k=e.target.closest('[data-brk]');
+ if(k){brKind=k.dataset.brk;$$('#stBrand [data-brk]').forEach(b=>b.setAttribute('aria-pressed',String(b===k)));brPreview(0);return}
+ if(e.target.id==='brNoLogo'){brLogo='';renderBrand();$('#brMsg').textContent='Not saved yet.';return}
+ if(e.target.id==='brStd'){brDraft=brandClean(null);renderBrand();$('#brMsg').textContent='The standard look. Save to use it.';return}
+ if(e.target.id==='brSave'){const b=e.target;b.disabled=true;$('#brMsg').textContent='Saving…';
+  try{if(brLogo!==logoSet){const j=await api('/api/desk/brand',{logo:brLogo||''});logoSet=String(j.logo||'')}
+   await send([{col:'settings',id:'brand',set:brDraft}]);brandSet={...brDraft};brBase=JSON.stringify(brDraft)+'|'+brLogo;brKey='';if($('#paper'))renderPaper();
+   const m=$('#brMsg');if(m)m.textContent='Saved. Every invoice, receipt, payslip'+(WS.home?' and proposal':'')+' made from now on uses it.'}
+  catch(x){$('#brMsg').textContent='Could not save: '+x.message}finally{b.disabled=false}}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-brandlink]');if(!a)return;e.preventDefault();$$('dialog[open]').forEach(d=>d.close());location.hash='settings';setTimeout(()=>$('#stBrandSec')?.scrollIntoView({behavior:'smooth',block:'start'}),60)});
 $('#invSetClose').addEventListener('click',()=>$('#invSetDlg').close());
 
 /* ---------- reports ---------- */
@@ -4236,7 +4316,7 @@ function drawPaper(){const v=papEd,isP=papKind==='payslip',ro=isP&&(v.status==='
   <section class="rcard"><h3>Payment</h3><div class="grid2">${F('Receipt number','number',v.number)}${F('Date received','date',v.date,{type:'date'})}${F('Amount received (R)','amount',v.amount,{type:'number'})}<label class="f">Paid by<select data-pv="method">${PAY_METHODS.map(m=>`<option ${v.method===m?'selected':''}>${m}</option>`).join('')}</select></label>${F('Their payment reference','reference',v.reference)}${F('For invoice number','invoiceNumber',v.invoiceNumber)}</div>${F('What it was for','forText',v.forText)}
    ${!v.id&&!v.invoice?`<label class="chk"><input type="checkbox" data-pv="toMoney" ${v.toMoney!==false?'checked':''}> Add it to the money calendar as money received</label>`:''}</section>
   ${F('Note on the receipt (optional)','notes',v.notes,{ta:1})}`}
- $('#papBody').innerHTML=`<div class="invgrid"><div class="invform">${form}</div><div class="invside"><div class="invpv" id="papPv"><iframe title="Preview" sandbox="" id="papFrame"></iframe></div><p class="note" id="papProb" role="status"></p></div></div>`;
+ $('#papBody').innerHTML=`<div class="invgrid"><div class="invform">${form}</div><div class="invside"><div class="invpv" id="papPv"><iframe title="Preview" sandbox="" id="papFrame"></iframe></div><p class="note" id="papProb" role="status"></p><p class="note" style="margin:0"><a href="#settings" data-brandlink>Change the logo, colours and footer</a></p></div></div>`;
  const email=isP?v.employee?.email:v.client?.email;
  $('#papActs').innerHTML=`${ro?'':'<button class="btn sm" type="button" id="papSave">Save</button>'}<button class="btn sm" type="button" id="papPdf">Download PDF</button><button class="btn sm pri" type="button" id="papSend" ${email?'':'title="Add an email address first"'}>Email to ${isP?'employee':'client'}</button>${isP&&v.id&&v.status!=='Paid'?'<button class="btn sm" type="button" id="papPaid">Mark as paid</button>':''}${v.id?'<button class="btn sm" type="button" id="papDel" style="color:var(--bad)">Delete</button>':''}`;
  invFit.observe($('#papPv'));papPreview(0)}

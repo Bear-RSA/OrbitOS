@@ -3,6 +3,8 @@ import { cleanCompany } from "@/lib/desk/invoice";
 import { cleanPayslip, payslipHtml, payslipProblems, payslipTotals } from "@/lib/desk/payslip";
 import { cleanReceipt, receiptHtml, receiptProblems } from "@/lib/desk/receipt";
 import { htmlToPdf } from "@/lib/desk/screenshot";
+import { previewLook } from "@/lib/desk/paper-look";
+import { readPaperLook } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
 /*  Payslips and receipts, drawn and printed                           */
@@ -12,15 +14,17 @@ import { htmlToPdf } from "@/lib/desk/screenshot";
 /*    format "pdf":  an A4 PDF, base64                                 */
 /*                                                                     */
 /*  Admins only, like invoices and the rest of the company's money.    */
+/*  Drawn in the company's branding (Settings, Branding); a preview    */
+/*  may send {look} to show branding that is not saved yet.            */
 /*  The desk sends data; the page is built and escaped here.           */
 /* ------------------------------------------------------------------ */
 
 export const maxDuration = 60;
 
 export async function POST(req: Request) {
-  return withDeskAdmin("Only an admin can make payslips and receipts", async () => {
+  return withDeskAdmin("Only an admin can make payslips and receipts", async (caller) => {
     const b = await readJson(req);
-    const co = cleanCompany(b.company);
+    const co = cleanCompany(b.company, previewLook(b, await readPaperLook(caller.orgId)));
     let html: string;
     let problems: string[];
     let name: string;

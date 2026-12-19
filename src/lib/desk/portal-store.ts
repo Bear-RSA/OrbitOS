@@ -1,3 +1,4 @@
+import { paperLookFrom, type PaperLook } from "./paper-look";
 import { adminDb } from "@/lib/firebase/admin";
 import { toDateKeyInZone } from "@/lib/utils/dates";
 import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
@@ -92,7 +93,7 @@ export async function openPortal(token: string): Promise<{ orgId: string; lead: 
 export const portalToday = () => toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
 
 /** Everything the portal shows for the client. */
-export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline }> {
+export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: PortalView; invoices: DeskDoc[]; company: unknown; pipe: Pipeline; look: PaperLook }> {
   const today = portalToday();
   const { proposals, invoices, settings } = await readDeskCollections(orgId, ["proposals", "invoices", "settings"]);
   const company = settings.find((s) => s.id === "invoicing") ?? {};
@@ -101,5 +102,5 @@ export async function readPortal(orgId: string, lead: DeskDoc): Promise<{ view: 
   const work = projectId ? ((await readWork(orgId, [projectId], today))[projectId] ?? null) : null;
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const payUrl = online ? (invoiceId: string) => invoicePayUrl(orgId, invoiceId) : undefined;
-  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe };
+  return { view: portalView({ lead, proposals, invoices, company, work, today, payUrl, pipe }), invoices, company, pipe, look: paperLookFrom(settings) };
 }

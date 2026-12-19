@@ -5,6 +5,7 @@ import { viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskCollections, readDeskState } from "@/lib/desk/store";
 import { payrollRefusal } from "@/lib/desk/plan-gates";
 import { cleanPipeline } from "@/lib/desk/pipeline";
+import { cleanBrand } from "@/lib/desk/paper-look";
 import { planLimit, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /* Saves a batch of the page's changes. They are recorded under the
@@ -29,6 +30,15 @@ export async function POST(req: Request) {
         const p = cleanPipeline(op.set);
         if ("error" in p) return deskJson({ error: p.error }, 400);
         op.set = { name: "Pipeline", ...p };
+      }
+      // The logo has its own route (/api/desk/brand); the rest of the branding is checked here.
+      for (const op of ops) {
+        if (op.col !== "settings") continue;
+        if (op.id === "logo") return deskJson({ error: "Change the logo under Settings, Branding" }, 400);
+        if (op.id !== "brand") continue;
+        if (op.del) continue;
+        if (op.push || !op.set) return deskJson({ error: "Save the branding from Settings, Branding" }, 400);
+        op.set = { name: "Branding", ...cleanBrand(op.set) };
       }
       // The plan's payroll: none on Free, and a headcount on the others.
       if (ops.some((op) => op.col === "salaries" || op.col === "payslips")) {

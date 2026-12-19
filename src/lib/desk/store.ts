@@ -1,3 +1,4 @@
+import { paperLook, type PaperLook } from "./paper-look";
 import { adminDb } from "@/lib/firebase/admin";
 import { applyRules, applyTxnSet, cleanImport, cleanTxn, type BankBook, type BankChange, type BankImport, type BankTxn } from "./bank";
 import { applyOps, DESK_ID, docKey, type DeskDoc, type DeskHistoryEntry, type DeskOp } from "./ops";
@@ -225,4 +226,25 @@ export async function changeBank(orgId: string, body: BankChange, by: string): P
 
   await commitInChunks(writes);
   return readBank(orgId);
+}
+
+/** The workspace's branding for its papers: settings/brand and settings/logo. */
+export async function readPaperLook(orgId: string): Promise<PaperLook> {
+  const [brand, logo] = await Promise.all([readDeskItem(orgId, "settings", "brand"), readDeskItem(orgId, "settings", "logo")]);
+  return paperLook(brand, logo);
+}
+
+/**
+ * Saves or removes the logo the papers carry. Kept out of the page's patches:
+ * a logo is far longer than any text field a patch may hold.
+ */
+export async function saveDeskLogo(orgId: string, logo: string, by: string): Promise<void> {
+  const now = new Date().toISOString();
+  const ref = items(orgId).doc(docKey("settings", "logo"));
+  const line: DeskHistoryEntry = { t: now, by, col: "settings", id: "logo", name: "Logo", act: logo ? "changed" : "deleted" };
+  const batch = adminDb.batch();
+  if (logo) batch.set(ref, { col: "settings", id: "logo", json: JSON.stringify({ name: "Logo", logo, updatedAt: now, updatedBy: by }), updatedAt: now });
+  else batch.delete(ref);
+  batch.set(history(orgId).doc(), { t: now, json: JSON.stringify(line) });
+  await batch.commit();
 }
