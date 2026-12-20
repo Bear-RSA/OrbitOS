@@ -1,27 +1,18 @@
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { readDeskMail, readDeskPeople, saveDeskUser, whoIn, type DeskUserFields } from "@/lib/desk/people";
 import { seal } from "@/lib/desk/seal";
+import { DEFAULT_MAIL_HOST, isMailHost } from "@/lib/desk/mail-hosts";
 
 /* ------------------------------------------------------------------ */
 /*  The desk's team                                                    */
 /*                                                                     */
 /*  GET                    everyone, with their desk settings          */
 /*  POST action "save"     an admin sets access, title and commission  */
-/*  POST action "profile"  a member connects their own Zoho mailbox    */
+/*  POST action "profile"  a member connects their own mailbox         */
 /*                                                                     */
 /*  People join, leave and change passwords in OrbitOS, not here.      */
 /* ------------------------------------------------------------------ */
 
-const HOSTS = new Set([
-  "smtppro.zoho.com",
-  "smtp.zoho.com",
-  "smtppro.zoho.eu",
-  "smtp.zoho.eu",
-  "smtppro.zoho.in",
-  "smtp.zoho.in",
-  "smtppro.zoho.com.au",
-  "smtp.zoho.com.au",
-]);
 const num = (v: unknown, max: number) => Math.max(0, Math.min(max, Number(v) || 0));
 const txt = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 
@@ -79,14 +70,14 @@ export async function POST(req: Request) {
           return deskJson(await payload(caller.orgId, caller.uid));
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user)) {
-          return deskJson({ error: "Enter your full Zoho email address" }, 400);
+          return deskJson({ error: "Enter your full email address" }, 400);
         }
         // The saved password belongs to the saved address; a new address needs its own.
         const saved = await readDeskMail(caller.orgId, caller.uid);
         const pass = b.mailPass ? seal(String(b.mailPass).slice(0, 200)) : saved?.user === user ? saved.pass : "";
         if (!pass) return deskJson({ error: "Paste the app password for this mailbox" }, 400);
 
-        const host = HOSTS.has(String(b.mailHost)) ? String(b.mailHost) : saved?.host || "smtppro.zoho.com";
+        const host = isMailHost(b.mailHost) ? b.mailHost : isMailHost(saved?.host) ? saved.host : DEFAULT_MAIL_HOST;
         await saveDeskUser(caller.orgId, caller.uid, { mail: { host, user, pass } });
         return deskJson(await payload(caller.orgId, caller.uid));
       }

@@ -1,3 +1,4 @@
+import { mailHostOf, smtpOptions } from "./mail-hosts";
 import nodemailer from "nodemailer";
 import { adminDb } from "@/lib/firebase/admin";
 import type { DeskDoc, DeskOp } from "./ops";
@@ -52,7 +53,7 @@ export async function hostFor(orgId: string, lead: DeskDoc): Promise<Host> {
   if (via) {
     const mail = await readDeskMail(orgId, via.uid);
     const pass = unseal(mail?.pass);
-    if (mail && pass) sender = { user: mail.user, pass, host: mail.host || "smtppro.zoho.com" };
+    if (mail && pass) sender = { user: mail.user, pass, host: mailHostOf(mail.host).host };
   }
   return { name, email, sender };
 }
@@ -61,14 +62,7 @@ export async function notify(host: Host, subject: string, text: string, ics?: st
   if (!host.email || !host.sender?.pass) return false;
   if (process.env.RESPOND_DRY_MAIL) return "dry-run: would email " + host.email + (ics ? " with an invite" : "");
   try {
-    const t = nodemailer.createTransport({
-      host: host.sender.host,
-      port: 465,
-      secure: true,
-      auth: { user: host.sender.user, pass: host.sender.pass },
-      connectionTimeout: 10_000,
-      greetingTimeout: 10_000,
-    });
+    const t = nodemailer.createTransport(smtpOptions(host.sender.host, host.sender.user, host.sender.pass, 10_000));
     await t.sendMail({
       from: { name: "MiraiStack desk", address: host.sender.user },
       to: host.email,

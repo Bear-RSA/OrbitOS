@@ -23,4 +23,4 @@ export const SALES_EMAIL =
   (process.env.NEXT_PUBLIC_SALES_EMAIL || "").trim() || "accounts@miraistack.co.za";
 
 export const CHECKOUT_PAUSED_NOTE =
-  "We're choosing the best payment gateway for South African studios. Until it's connected, subscriptions go through our sales team: request a plan and we'll move your workspace across.";
+  "We're choosing the best payment gateway for South African businesses. Until it's connected, subscriptions go through our sales team: request a plan and we'll move your workspace across.";

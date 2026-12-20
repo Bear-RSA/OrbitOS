@@ -3,7 +3,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
-import crypto from "crypto";
+import { resolve4 } from "node:dns/promises";
+import { fromPayfast, itnSignatureValid, parseItn, payfastConfirms } from "@/lib/payments/payfast";
 import { TIER_DEFINITIONS, paymentCoversTier, type SubscriptionTier } from "@/types/subscription";
 
 /* ------------------------------------------------------------------ */
@@ -20,62 +21,39 @@ import { TIER_DEFINITIONS, paymentCoversTier, type SubscriptionTier } from "@/ty
 /*    PAYFAST_SANDBOX (optional, defaults to "false")                  */
 /* ------------------------------------------------------------------ */
 
-const PAYFAST_VALID_HOSTS = [
-  "www.payfast.co.za",
-  "sandbox.payfast.co.za",
-  "w1w.payfast.co.za",
-  "w2w.payfast.co.za",
-];
-
-/**
- * Verifies the Payfast ITN signature using MD5 hashing.
- *
- * Steps:
- * 1. Sort all received fields alphabetically (excluding "signature")
- * 2. URL-encode values, replace %20 with +
- * 3. Append passphrase as final field
- * 4. Compare MD5 hash to received signature
- */
-function verifySignature(
-  data: Record<string, string>,
-  passphrase: string
-): boolean {
-  const receivedSignature = data.signature;
-  if (!receivedSignature) return false;
-
-  // Build sorted parameter string (exclude signature itself)
-  const sortedKeys = Object.keys(data)
-    .filter((key) => key !== "signature")
-    .sort();
-
-  const paramString = sortedKeys
-    .map(
-      (key) =>
-        `${key}=${encodeURIComponent(data[key]).replace(/%20/g, "+")}`
-    )
-    .join("&");
-
-  // Append passphrase
-  const stringWithPassphrase = `${paramString}&passphrase=${encodeURIComponent(passphrase).replace(/%20/g, "+")}`;
-
-  // Generate MD5 hash
-  const generatedSignature = crypto
-    .createHash("md5")
-    .update(stringWithPassphrase)
-    .digest("hex");
-
-  return generatedSignature === receivedSignature;
-}
-
 export async function POST(req: NextRequest) {
   try {
-    // 1. Parse the URL-encoded body
+    // 1. Configured at all? Without Orbit's own merchant account there is
+    //    nothing to check a notice against, so nothing is trusted.
+    const passphrase = process.env.PAYFAST_PASSPHRASE;
+    const expectedMerchantId = process.env.PAYFAST_MERCHANT_ID;
+    if (!passphrase || !expectedMerchantId) {
+      console.error("[Payfast ITN] PAYFAST_PASSPHRASE or PAYFAST_MERCHANT_ID not configured");
+      return NextResponse.json({ error: "Server misconfiguration" }, { status: 500 });
+    }
+
+    // 2. The checks PayFast's docs ask for (as /api/pay/payfast does them):
+    //    the signature over the fields in the order posted, that it came
+    //    from one of PayFast's hosts, our merchant id, and PayFast's VALID.
     const body = await req.text();
-    const params = new URLSearchParams(body);
-    const data: Record<string, string> = {};
-    params.forEach((value, key) => {
-      data[key] = value;
-    });
+    if (!itnSignatureValid(body, passphrase)) {
+      console.error("[Payfast ITN] Invalid signature — possible spoofing attempt");
+      return NextResponse.json({ error: "Invalid signature" }, { status: 403 });
+    }
+    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+    if (!(await fromPayfast(ip, resolve4))) {
+      console.error("[Payfast ITN] Notice from an address that is not PayFast's:", ip);
+      return NextResponse.json({ error: "Not from PayFast" }, { status: 403 });
+    }
+    const { data, signed } = parseItn(body);
+    if (data.merchant_id !== expectedMerchantId) {
+      console.error("[Payfast ITN] Merchant ID mismatch:", { received: data.merchant_id });
+      return NextResponse.json({ error: "Merchant ID mismatch" }, { status: 403 });
+    }
+    if (!(await payfastConfirms(signed, process.env.PAYFAST_SANDBOX === "true"))) {
+      console.error("[Payfast ITN] PayFast did not confirm the notice");
+      return NextResponse.json({ error: "Not confirmed" }, { status: 400 });
+    }
 
     console.log("[Payfast ITN] Received notification:", {
       payment_status: data.payment_status,
@@ -83,28 +61,6 @@ export async function POST(req: NextRequest) {
       custom_str1: data.custom_str1,
       custom_str2: data.custom_str2,
     });
-
-    // 2. Verify signature
-    const passphrase = process.env.PAYFAST_PASSPHRASE;
-    if (!passphrase) {
-      console.error("[Payfast ITN] PAYFAST_PASSPHRASE not configured");
-      return NextResponse.json({ error: "Server misconfiguration" }, { status: 500 });
-    }
-
-    if (!verifySignature(data, passphrase)) {
-      console.error("[Payfast ITN] Invalid signature — possible spoofing attempt");
-      return NextResponse.json({ error: "Invalid signature" }, { status: 403 });
-    }
-
-    // 3. Validate merchant ID
-    const expectedMerchantId = process.env.PAYFAST_MERCHANT_ID;
-    if (expectedMerchantId && data.merchant_id !== expectedMerchantId) {
-      console.error("[Payfast ITN] Merchant ID mismatch:", {
-        received: data.merchant_id,
-        expected: expectedMerchantId,
-      });
-      return NextResponse.json({ error: "Merchant ID mismatch" }, { status: 403 });
-    }
 
     // 4. Extract custom fields
     //    custom_str1 = orgId
@@ -152,6 +108,21 @@ export async function POST(req: NextRequest) {
       }
       const activeTier = tierDef.id;
 
+      // custom_str1 comes from the buyer's browser. Paying for a workspace
+      // on Free or a trial only gives it a plan, but a workspace already
+      // paying under another subscription must not have that one swapped
+      // for a stranger's, which the stranger could then cancel.
+      const current = orgSnap.data()?.subscription ?? {};
+      if (
+        current.status === "active" &&
+        current.payfastSubscriptionId &&
+        payfastSubscriptionId &&
+        current.payfastSubscriptionId !== payfastSubscriptionId
+      ) {
+        console.error("[Payfast ITN] Workspace already pays under another subscription:", { orgId });
+        return new NextResponse("OK", { status: 200 });
+      }
+
       await orgRef.update({
         "subscription.tier": activeTier,
         "subscription.status": "active",
@@ -190,7 +161,13 @@ export async function POST(req: NextRequest) {
         console.error("[Payfast ITN] Telemetry logging failed:", telemetryErr);
       }
     } else if (paymentStatus === "CANCELLED") {
-      // Subscription cancelled — downgrade to exploration
+      // Only the subscription the workspace actually pays under can end
+      // its plan: a cancel for any other token leaves it as it is.
+      const storedId = orgSnap.data()?.subscription?.payfastSubscriptionId;
+      if (!storedId || !payfastSubscriptionId || storedId !== payfastSubscriptionId) {
+        console.error("[Payfast ITN] Cancel for a subscription this workspace does not pay under:", { orgId });
+        return new NextResponse("OK", { status: 200 });
+      }
       await orgRef.update({
         "subscription.tier": "exploration",
         "subscription.status": "cancelled",

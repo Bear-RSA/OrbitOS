@@ -380,7 +380,12 @@ service cloud.firestore {
           );
       }
 
-      allow read: if isSignedIn() && mayRead();
+      /* A workspace's Town Hall is watched by its derived id before
+         anyone has posted (subscribeToConversation), so a missing
+         document reads as missing rather than refused. It holds nothing
+         to leak, and the refusal tripped the Firestore SDK into an
+         internal assertion on every new workspace's dashboard. */
+      allow read: if isSignedIn() && (resource == null || mayRead());
 
       // Creation is server-only (Admin SDK) — see the block comment above.
       allow create: if false;
@@ -843,14 +848,19 @@ service cloud.firestore {
 
       /* You may only create an organization you own. `isWorkspaceGenesis`
          above depends on this to keep org binding self-referential. */
+      /* Only a confirmed email opens a workspace (onboarding sends the
+         link), so nobody can start trials under an address they do not
+         own. Google sign-ins arrive confirmed. */
       allow create: if isSignedIn()
+        && request.auth.token.email_verified == true
         && request.resource.data.ownerId == request.auth.uid
         && genesisSubscription(request.resource.data)
         /* The usage counters are quotas the server keeps; a workspace that
            could open with its own (say, a large negative video count) would
            start with free minutes and storage. */
         && !request.resource.data.keys().hasAny([
-             'vaultUsage', 'transcriptUsage', 'chatImageUsage', 'recordingUsage', 'videoUsage'
+             'vaultUsage', 'transcriptUsage', 'chatImageUsage', 'recordingUsage', 'videoUsage',
+             'trialNotices'
            ]);
 
       /* What a new workspace may start on: nothing (Free), Free, or the
@@ -884,7 +894,7 @@ service cloud.firestore {
       allow update: if isOwner(orgId)
         && !editedKeys().hasAny([
              'subscription', 'ownerId', 'vaultUsage', 'transcriptUsage', 'chatImageUsage',
-             'recordingUsage', 'videoUsage'
+             'recordingUsage', 'videoUsage', 'trialNotices'
            ]);
 
       /* ---- The virtual office: where everyone is standing ---- */

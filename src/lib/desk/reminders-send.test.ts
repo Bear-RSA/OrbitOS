@@ -69,6 +69,6 @@ describe("sending payment reminders", () => {
     await expect(sendReminders({ orgId: "o", sender: { uid: "u", name: "Lu" }, auto: true })).rejects.toThrow(/not a desk admin/);
     role = "admin";
     mailbox = null;
-    await expect(sendReminders({ orgId: "o", sender: { uid: "u", name: "Lu" }, auto: true })).rejects.toThrow(/Zoho mailbox/);
+    await expect(sendReminders({ orgId: "o", sender: { uid: "u", name: "Lu" }, auto: true })).rejects.toThrow(/connected a mailbox/);
   });
 });

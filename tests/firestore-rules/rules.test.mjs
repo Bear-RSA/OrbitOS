@@ -51,6 +51,8 @@ const newMsg = (db, c) => doc(collection(db, "conversations", c, "messages"));
 await t("team member reads channel", getDoc(doc(as("sarah"), "conversations", CH)), true);
 await t("other team cannot", getDoc(doc(as("marcus"), "conversations", CH)), false);
 await t("no-dept cannot", getDoc(doc(as("nodept"), "conversations", CH)), false);
+await t("a Town Hall nobody has posted in yet reads as missing", getDoc(doc(as("sarah"), "conversations", "townhall-not-yet")), true);
+await t("signed out still cannot", getDoc(doc(env.unauthenticatedContext().firestore(), "conversations", "townhall-not-yet")), false);
 await t("owner reads", getDoc(doc(as("owner"), "conversations", CH)), true);
 await t("exec reads", getDoc(doc(as("exec"), "conversations", CH)), true);
 await t("outsider owner cannot", getDoc(doc(as("outsider"), "conversations", CH)), false);
@@ -183,17 +185,23 @@ await t("narrowed member still edits their profile", updateDoc(me("none"), { bio
 
 /* What a new workspace may start on: Free or the 14-day Growth trial, nothing it did not pay for. */
 const DAY = 86400000;
-const genesis = (uid, id, subscription) => setDoc(doc(as(uid), "organizations", id), { name: "New", ownerId: uid, createdAt: serverTimestamp(), subscription });
+/* Fresh ids each run, so a leftover doc in the emulator never turns a create into an update. */
+const RUN = Date.now().toString(36);
+const verified = (uid) => env.authenticatedContext(uid, { email: uid + "@example.com", email_verified: true }).firestore();
+const genesis = (uid, id, subscription) => setDoc(doc(verified(uid), "organizations", id + RUN), { name: "New", ownerId: uid, createdAt: serverTimestamp(), subscription });
 await t("a new workspace starts on Free", genesis("founder1", "new1", { tier: "exploration", status: "active", updatedAt: serverTimestamp() }), true);
 await t("a new workspace starts on the 14-day trial", genesis("founder2", "new2", { tier: "studio_core", status: "trialing", trialEndsAt: Date.now() + 14 * DAY, updatedAt: serverTimestamp() }), true);
 await t("a new workspace cannot start on Business", genesis("founder3", "new3", { tier: "business", status: "active", updatedAt: serverTimestamp() }), false);
 await t("a trial cannot run for a year", genesis("founder4", "new4", { tier: "studio_core", status: "trialing", trialEndsAt: Date.now() + 365 * DAY, updatedAt: serverTimestamp() }), false);
+await t("an unconfirmed email cannot open a workspace", setDoc(doc(as("founder7"), "organizations", "new7" + RUN), { name: "New", ownerId: "founder7", createdAt: serverTimestamp() }), false);
+await t("a confirmed email opens a workspace on Free", setDoc(doc(verified("founder8"), "organizations", "new8" + RUN), { name: "New", ownerId: "founder8", createdAt: serverTimestamp() }), true);
 await t("a new workspace cannot give itself add-ons", genesis("founder5", "new5", { tier: "exploration", status: "active", updatedAt: serverTimestamp(), addOns: { users: 50 } }), false);
 
 /* Usage counters are quotas: an owner cannot zero them from the browser. */
 await t("owner may rename the workspace", updateDoc(doc(as("owner"), "organizations", ORG), { name: "Renamed" }), true);
 await t("owner cannot reset video minutes", updateDoc(doc(as("owner"), "organizations", ORG), { videoUsage: { periodKey: "2026-12", seconds: 0 } }), false);
 await t("owner cannot reset recording minutes", updateDoc(doc(as("owner"), "organizations", ORG), { recordingUsage: { periodKey: "2026-12", minutes: 0 } }), false);
+await t("owner cannot mark trial reminders as sent", updateDoc(doc(as("owner"), "organizations", ORG), { trialNotices: { soon: 1, ended: 1 } }), false);
 await t("nobody reads the room map", getDoc(doc(as("owner"), "callRooms", "room1")), false);
 
 /* A record stays in its own workspace: no moving a task, event or project into another company. */
@@ -201,7 +209,7 @@ await t("member cannot move a task into another workspace", updateDoc(doc(as("sa
 await t("member cannot move an event into another workspace", updateDoc(doc(as("sarah"), "events", "e1"), { orgId: "org2" }), false);
 await t("owner cannot move a project into another workspace", updateDoc(doc(as("owner"), "projects", "p1"), { orgId: "org2" }), false);
 await t("owner still edits a project", updateDoc(doc(as("owner"), "projects", "p1"), { name: "P2" }), true);
-await t("a new workspace cannot start with its own usage counters", setDoc(doc(as("founder6"), "organizations", "new6"), { name: "New", ownerId: "founder6", createdAt: serverTimestamp(), videoUsage: { periodKey: "2026-12", seconds: -1e9 } }), false);
+await t("a new workspace cannot start with its own usage counters", setDoc(doc(verified("founder6"), "organizations", "new6" + RUN), { name: "New", ownerId: "founder6", createdAt: serverTimestamp(), videoUsage: { periodKey: "2026-12", seconds: -1e9 } }), false);
 
 /* People who have signed up but have no workspace yet are not each other's teammates. */
 await env.withSecurityRulesDisabled(async (ctx) => {

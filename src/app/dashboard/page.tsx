@@ -9,6 +9,7 @@ import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { StuckLoaderEscape } from "@/components/brand/stuck-loader-escape";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { MailHealthBanner } from "@/components/dashboard/mail-health-banner";
+import { TrialBanner } from "@/components/dashboard/trial-banner";
 import { DashboardView } from "@/components/dashboard/dashboard-view";
 import { LimitedDashboard } from "@/components/dashboard/limited-dashboard";
 import { EmptyDashboardState } from "@/components/dashboard/empty-dashboard-state";
@@ -146,6 +147,9 @@ export default function DashboardPage() {
 
       {/* Renders nothing unless a scheduled mail was actually refused. */}
       <MailHealthBanner />
+
+      {/* Renders nothing unless the free trial is nearly over or just ended. */}
+      <TrialBanner />
 
       {/* Content Rendering Layer */}
       <div key={refreshKey} className="flex-1">

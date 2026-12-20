@@ -6,7 +6,7 @@ import { canSeeLead } from "@/lib/desk/roles";
 import { mutateDesk, readBusinessEmails, readDeskLead, readSenderCompany } from "@/lib/desk/store";
 
 /* ------------------------------------------------------------------ */
-/*  Email from a member's own Zoho mailbox                             */
+/*  Email from a member's own mailbox                                  */
 /*                                                                     */
 /*  POST {test: true}                        checks the connection     */
 /*  POST {to, subject, text, lead, attach}   sends, and logs it on the */
@@ -27,13 +27,13 @@ export async function POST(req: Request) {
   return withDeskCaller(async (caller) => {
     const b = await readJson(req);
     const mailbox = await openMailbox(caller.orgId, caller.uid);
-    if (!mailbox) return deskJson({ error: "Connect your Zoho mailbox under My profile first" }, 400);
-    const { transport, user } = mailbox;
+    if (!mailbox) return deskJson({ error: "Connect your mailbox under My profile first" }, 400);
+    const { transport, user, host } = mailbox;
 
     try {
       if (b.test) {
         await transport.verify();
-        return deskJson({ ok: true, message: `Connected to Zoho as ${user}` });
+        return deskJson({ ok: true, message: `Connected as ${user}` });
       }
 
       const to = String(b.to || "").split(/[,;\s]+/).filter(Boolean);
@@ -102,8 +102,8 @@ export async function POST(req: Request) {
       }
       return deskJson({ ok: true, message: `Sent from ${user}`, logged });
     } catch (err) {
-      console.error("[Desk] Zoho mail failed:", (err as Error)?.message);
-      return deskJson({ error: explainMailError(err) }, 502);
+      console.error("[Desk] Mail failed:", (err as Error)?.message);
+      return deskJson({ error: explainMailError(err, host) }, 502);
     } finally {
       transport.close();
     }

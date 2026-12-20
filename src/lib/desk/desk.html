@@ -616,6 +616,16 @@ nav.side{background:rgb(var(--o-base)/.5);-webkit-backdrop-filter:blur(20px);bac
 nav.side a.on{background:rgb(var(--o-control)/.8);box-shadow:inset 0 0 0 1px rgb(var(--o-line)/.08),var(--o-shadow-card)}
 nav.side a:hover:not(.on){background:rgb(var(--o-control)/.6)}
 .app{grid-template-columns:244px minmax(0,1fr)}
+/* A short window still reaches every page: the rail scrolls on its own,
+   with a thin bar that only darkens when you reach for it */
+@media(min-width:761px){
+ nav.side{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgb(var(--o-line)/.18) transparent}
+ nav.side:hover{scrollbar-color:rgb(var(--o-line)/.32) transparent}
+ nav.side>*{flex-shrink:0}
+ nav.side::-webkit-scrollbar{display:block;width:6px}
+ nav.side::-webkit-scrollbar-track{background:transparent;margin:18px 0}
+ nav.side::-webkit-scrollbar-thumb{background:rgb(var(--o-line)/.18);border-radius:6px}
+ nav.side:hover::-webkit-scrollbar-thumb{background:rgb(var(--o-line)/.32)}}
 
 /* Sheets float over the page's own text, so they take the heavier fog */
 dialog{background:rgb(var(--o-raised)/.72);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
@@ -921,7 +931,7 @@ dialog.rec .db{padding:20px 24px 48px}
 </section>
 
 <section class="view" id="v-leads">
-  <div class="top"><div><h1>All leads</h1><p>Website revamps, sites that are down, and tenders. Click a row to update it: stage, next date, owner, call notes and messages.</p></div>
+  <div class="top"><div><h1>All leads</h1><p id="leadsIntro">Website revamps, sites that are down, and tenders. Click a row to update it: stage, next date, owner, call notes and messages.</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" id="upLeads" type="button">Upload a leads list</button><button class="btn" id="packLeads" type="button" title="100 businesses researched for a website revamp, AI chatbot and lead funnel. Leads already in your list are matched by name, website and email, not added twice.">Add the research pack</button><button class="btn pri" id="newLead" type="button">Add a lead</button><input type="file" id="liFile" accept=".csv,.tsv,.txt,.xlsx,text/csv" hidden></div></div>
   <p class="note" id="liDone" role="status" style="margin:0 0 12px"></p>
   <div class="lviews" id="lViews" role="tablist" aria-label="Saved views"></div>
@@ -1088,7 +1098,7 @@ dialog.rec .db{padding:20px 24px 48px}
 </section>
 <section class="view" id="v-profile">
   <nav class="stnav" aria-label="Settings"><a href="#profile" data-st="profile">My profile</a><a href="#history" data-st="history">History <small class="nHistS"></small></a><a href="#services" data-st="services">Services</a><a href="#settings" data-st="settings" data-admin>Team, branding, prices and documents</a></nav>
-  <div class="top"><div><h1>My profile</h1><p>Your Zoho mailbox, for sending from the desk. Its password is stored encrypted on the server and never shown again.</p></div></div>
+  <div class="top"><div><h1>My profile</h1><p>Your mailbox (Zoho, Gmail or Microsoft 365), for sending from the desk. Its password is stored encrypted on the server and never shown again.</p></div></div>
   <div id="pfBody"></div>
 </section>
 <section class="view" id="v-history">
@@ -1326,7 +1336,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <label class="f">Message<textarea id="sdBody" style="min-height:240px"></textarea></label>
   <div class="att"><span>PDF attached: <b id="sdFile"></b></span><a id="sdPrev" href="#" target="_blank" rel="noopener">Preview</a></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px">
-    <button class="btn pri" type="button" id="sdZoho" hidden>Send from my Zoho mailbox</button>
+    <button class="btn pri" type="button" id="sdZoho" hidden>Send from my mailbox</button>
     <button class="btn pri" type="button" id="sdOpen">Open in my email app</button>
     <button class="btn" type="button" id="sdShare" hidden>Share to Outlook / Mail</button>
     <button class="btn" type="button" id="sdMailto">Plain email + download PDF</button>
@@ -1415,7 +1425,11 @@ const PRICE_HOME={
  terms:['50% deposit to start work; 50% balance on completion, before the website goes live','Hosting billed monthly in advance; cancel any time with 30 days’ notice','EFT, credit card or PayFast','7-day money-back guarantee on website packages','The website is yours once the final payment is made']
 };
 /* Outside MiraiStack, Settings is the team and the pipeline: its price list, services and tender documents stay home. */
-if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').forEach(e=>{e.style.display='none'});document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team, pipeline and branding'});
+if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').forEach(e=>{e.style.display='none'});
+ /* Website revamps, sites that are down and tenders are MiraiStack's own lead types. */
+ {const li=$('#leadsIntro');if(li)li.textContent='Every lead, from your lists and your team. Click a row to update it: stage, next date, owner, call notes and messages.';
+  document.querySelectorAll('#fKind option[value="revamp"],#fKind option[value="down"],#fKind option[value="tender"],#liKind option[value="down"],#liKind option[value="tender"]').forEach(o=>o.remove());
+  const rv=document.querySelector('#liKind option[value="revamp"]');if(rv)rv.textContent='Leads';const au=document.querySelector('#liKind option[value="auto"]');if(au)au.remove();}document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team, pipeline and branding'});
  const sp=document.querySelector('#v-settings .top p');if(sp)sp.textContent='Your team, their access, and the stages your leads move through.'}
 const PRICE=WS.home?PRICE_HOME:{...PRICE_HOME,packages:[],hosting:[],addons:[]};
 
@@ -2293,7 +2307,7 @@ function stagePatch(l,stage){if(!stage)return {};const p={stage},t=today();
  return p}
 const waNum=s=>{let d=String(s||'').replace(/\D/g,'');if(d.startsWith('0'))d='27'+d.slice(1);return d.length>=10?d:''};
 function contactLinks(l){const ph=String(l.phone||'').split(/[,;/]/)[0].trim(),wa=waNum(l.wa||ph),em=String(l.email||'').split(/[,;\s]/)[0];
- return [wa||/@/.test(em)?`<button class="btn sm pri" type="button" data-out="${esc(l.id)}">Send a message</button>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect Zoho to send from the desk</a>`):''].join('')}
+ return [wa||/@/.test(em)?`<button class="btn sm pri" type="button" data-out="${esc(l.id)}">Send a message</button>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:'',wa?`<a class="btn sm" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:'',ph&&ph.replace(/\D/g,'').length>=9?`<button class="btn sm" type="button" data-dial="${esc(l.id)}">Dialer</button>`:'',/@/.test(em)?(profile.mail?.ready?`<button class="btn sm" type="button" data-mail="${esc(l.id)}">Email</button>`:`<a class="btn sm" href="mailto:${esc(em)}">Email</a><a class="btn sm" href="#profile">Connect your mailbox to send from the desk</a>`):''].join('')}
 function pipeFigs(){const L=arr(),W=L.filter(l=>l.kind!=='tender'),T=L.filter(l=>l.kind==='tender'),t=today();
  const contacted=W.filter(l=>l.stage&&!isNew(l.stage)),sent=[...props.values()].filter(p=>p.sentAt||['Sent','Accepted','Declined'].includes(p.status));
  const responded=W.filter(l=>GOODR.has(l.resp)||l.resp==='Not interested'||['replied','meeting','qualified','accepted'].includes(roleOf(l.stage))||WON.has(l.stage));
@@ -2554,7 +2568,7 @@ async function bImport(){const r=bkReview,L=r.list.filter(t=>t.inc);if(!L.length
  catch(x){b.disabled=false;b.textContent='Try again';$('#bkrMsg').textContent='Could not import: '+x.message}}
 function bExport(){const [from,to]=bPeriod(),T=Object.values(bank.txns).filter(t=>t.date>=from&&t.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=['Date,Description,Category,Money in,Money out,Balance,Client,Debit order,Counts in profit'].concat(T.map(t=>[t.date,q(t.desc),q(t.cat),t.amt>0?t.amt.toFixed(2):'',t.amt<0?(-t.amt).toFixed(2):'',t.bal??'',q(t.who||''),t.do?'yes':'',NOPL.has(t.cat)?'no':'yes'].join(','))).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`miraistack-books-${from}-to-${to}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=`${(WS.home?'MiraiStack':WS.name||'workspace').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'workspace'}-books-${from}-to-${to}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('#bkFile').addEventListener('change',e=>{bOpenFile(e.target.files[0]);e.target.value=''});
 new MutationObserver(()=>{const x=$('#xMsg');if(x)x.textContent=$('#bkMsg').textContent}).observe($('#bkMsg'),{childList:true,characterData:true,subtree:true});
 $('#v-expenses').addEventListener('dragover',e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();$('#v-expenses').classList.add('dropping')}});
@@ -3335,18 +3349,22 @@ async function saveCall(next){const l=leads.get(dSel);if(!l)return;const msg=$('
 /* ---------- Zoho mail from a lead ---------- */
 let mlLead=null;
 function openMail(id){const l=leads.get(id);if(!l)return;if(!profile.mail?.ready){location.hash='#profile';return}mlLead=id;
- $('#mlT').textContent='Email '+l.name;$('#mlFrom').textContent='From '+profile.mail.user+', your Zoho mailbox. It is logged on the lead.';
+ $('#mlT').textContent='Email '+l.name;$('#mlFrom').textContent='From '+profile.mail.user+', your mailbox. It is logged on the lead.';
  $('#mlTo').value=String(l.email||'').split(/[,;\s]/)[0];$('#mlSubj').value=l.subject||'';$('#mlBody').value=l.emailBody||'';$('#mlMsg').textContent='';$('#mlSend').disabled=false;$('#mailDlg').showModal()}
 
 /* ---------- my profile ---------- */
-const ZHOSTS=[['smtppro.zoho.com','Business email on your own domain (most common)'],['smtp.zoho.com','Personal @zoho.com address'],['smtppro.zoho.eu','Business email, Zoho Europe account'],['smtp.zoho.eu','Personal, Zoho Europe account'],['smtppro.zoho.in','Business email, Zoho India account']];
+// Mirrors lib/desk/mail-hosts (the server accepts only these).
+const ZHOSTS=[['smtppro.zoho.com','Zoho Mail, business email on your own domain'],['smtp.zoho.com','Zoho Mail, personal @zoho.com address'],['smtppro.zoho.eu','Zoho Mail, business, Europe account'],['smtp.zoho.eu','Zoho Mail, personal, Europe account'],['smtppro.zoho.in','Zoho Mail, business, India account'],['smtp.gmail.com','Gmail or Google Workspace'],['smtp.office365.com','Microsoft 365 (Outlook for business)']];
+const MAIL_HELP={zoho:'In your Zoho account (accounts.zoho.com) open Security, then App passwords, and make one for the desk. If Zoho refuses the login, check that SMTP access is on in Zoho Mail settings under Mail accounts.',google:'In your Google Account open Security, turn on 2-Step Verification, then open App passwords and make one for the desk. Paste it here, not your Google password.',microsoft:'Make an app password for your Microsoft account, and ask your Microsoft 365 admin to allow SMTP AUTH for your mailbox. Microsoft is retiring this kind of sign-in, so it may stop working when Microsoft ends it.'};
+const mailProv=h=>/gmail/.test(h)?'google':/office365/.test(h)?'microsoft':'zoho';
+document.addEventListener('change',e=>{if(e.target.id==='pfHost'){const h=$('#pfHelp');if(h)h.textContent=MAIL_HELP[mailProv(e.target.value)]}});
 function renderProfile(){if(document.activeElement?.closest('#pfBody'))return;const m=profile.mail||{},emp=isEmp();
  $('#pfBody').innerHTML=`<div class="cols"><div style="display:grid;gap:28px;align-content:start">
- <div class="card"><h3>Zoho Mail</h3><p class="note">${m.ready?`Connected as <b>${esc(m.user)}</b>. Proposals and lead emails can go straight from your mailbox, with a copy in your Zoho Sent folder.`:'Connect your Zoho mailbox to send proposals and lead emails from the desk.'}</p>
-  <div class="grid2"><label class="f">Your Zoho email address<input id="pfMail" type="email" value="${esc(m.user||'')}" placeholder="you@miraistack.co.za"></label>
+ <div class="card"><h3>Your mailbox</h3><p class="note">${m.ready?`Connected as <b>${esc(m.user)}</b>. Proposals and lead emails can go straight from your mailbox, with a copy in its Sent folder.`:'Connect your mailbox (Zoho, Gmail or Microsoft 365) to send proposals and lead emails from the desk.'}</p>
+  <div class="grid2"><label class="f">Your email address<input id="pfMail" type="email" value="${esc(m.user||'')}" placeholder="you@yourcompany.co.za"></label>
   <label class="f">Mail server<select id="pfHost">${ZHOSTS.map(([h,d])=>`<option value="${h}" ${(m.host||'smtppro.zoho.com')===h?'selected':''}>${esc(d)}</option>`).join('')}</select></label></div>
-  <label class="f" style="margin-top:12px">App password<input id="pfPass" type="password" autocomplete="new-password" placeholder="${m.ready?'Saved. Leave blank to keep it':'Paste the app password from Zoho'}"></label>
-  <p class="note">In your Zoho account (accounts.zoho.com) open Security, then App passwords, and generate one named MiraiStack desk. If Zoho refuses the login, check that SMTP access is switched on in Zoho Mail settings under Mail accounts.</p>
+  <label class="f" style="margin-top:12px">App password<input id="pfPass" type="password" autocomplete="new-password" placeholder="${m.ready?'Saved. Leave blank to keep it':'Paste the app password'}"></label>
+  <p class="note" id="pfHelp">${esc(MAIL_HELP[mailProv(m.host||'smtppro.zoho.com')])}</p>
   <div class="dacts"><button class="btn pri" type="button" id="pfSaveM">Save</button>${m.ready?'<button class="btn" type="button" id="pfTest">Test the connection</button><button class="btn" type="button" id="pfOff">Disconnect</button>':''}</div><p class="note" id="pfMMsg" role="status" style="margin:0"></p></div>
  <div class="card" data-dialonly><h3>Phone</h3><p class="note">Your Zadarma extension, for "Ring my desk phone first" in the dialer: Zadarma rings you, then dials the client, so the client sees the business number. Without it the dialer still calls from your phone.</p>
   <div class="grid2"><label class="f">Zadarma extension<input id="pfExt" value="${esc(profile.ext||'')}" placeholder="100" inputmode="numeric"></label><label class="f">Your mobile<input id="pfPhone" type="tel" value="${esc(profile.phone||'')}"></label></div>
@@ -3359,7 +3377,7 @@ async function profileSave(body,msgEl){const e=$(msgEl);e.textContent='Saving…
 function renderTeam(){if(isEmp())return;if(!teamInfo){needTeam();$('#stTeam').innerHTML='<p class="note">Loading the team…</p>';return}
  if(document.activeElement?.closest('#stTeam,#stPhone'))return;
  const U=teamInfo.users||[];
- $('#stTeam').innerHTML=`<div class="scroll"><table class="stack tm"><thead><tr><th>Name</th><th>Job title</th><th>Access</th><th>Commission %</th><th>Per client won (R)</th><th>Zoho mail</th><th></th></tr></thead><tbody>${U.map(u=>`<tr data-tm="${esc(u.uid)}"><td><b>${esc(u.name)}</b>${u.uid===profile.uid?' (you)':''}${u.founder?'<br><span class="note">Co-Founder</span>':''}</td>
+ $('#stTeam').innerHTML=`<div class="scroll"><table class="stack tm"><thead><tr><th>Name</th><th>Job title</th><th>Access</th><th>Commission %</th><th>Per client won (R)</th><th>Mailbox</th><th></th></tr></thead><tbody>${U.map(u=>`<tr data-tm="${esc(u.uid)}"><td><b>${esc(u.name)}</b>${u.uid===profile.uid?' (you)':''}${u.founder?'<br><span class="note">Co-Founder</span>':''}</td>
   <td>${u.founder?esc(u.title):`<input data-k="title" value="${esc(u.title||'')}" maxlength="60" placeholder="Sales rep" aria-label="Job title">`}</td>
   <td>${u.locked||u.uid===profile.uid?(u.role==='employee'?'Employee':'Admin'):`<select data-k="role" aria-label="Access"><option value="admin" ${u.role!=='employee'?'selected':''}>Admin</option><option value="employee" ${u.role==='employee'?'selected':''}>Employee</option></select>`}</td>
   <td><input data-k="rate" type="number" min="0" max="100" step="0.5" value="${u.rate||''}" aria-label="Commission percent"></td><td><input data-k="flat" type="number" min="0" step="50" value="${u.flat||''}" aria-label="Amount per client"></td>
@@ -3589,7 +3607,7 @@ function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites
  $('#nGoals').textContent=[...goals.values()].filter(g=>!g.archived&&goalCalc(g).status==='behind').length||'';
  $('#nSet').textContent=docTodo().length||'';$('#nDial').textContent=arr().filter(l=>l.owner===me&&isOpenLead(l)&&l.next&&l.next<=today()&&phoneOf(l)).length||'';$$('.nHistS').forEach(e=>e.textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||'');($('#nHist')||{}).textContent=hist.filter(h=>new Date(h.t).toDateString()===td).length||''}
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{counts();if(leadsReady)$('#nToday').textContent=tyList().filter(x=>x.p<4).length||'';const v=location.hash.slice(1).split('/')[0]||MODE_HOME[MODE];
- if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your Zoho mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect Zoho Mail</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='whatsapp')renderWhatsapp();if(v==='reports')renderReports();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
+ if(v==='overview'||!VIEWS.includes(v)||(isEmp()&&ADMIN_VIEWS.has(v))){renderOverview();const ob=$('#ovBody');if(ob&&me&&!profile.mail?.ready&&!ob.querySelector('.mailnudge'))ob.insertAdjacentHTML('afterbegin','<div class="card mailnudge"><p style="margin:0">Connect your mailbox so proposals and lead emails go out from your own address and are logged on the lead.</p><a class="btn" href="#profile">Connect your mailbox</a></div>')}if(v==='leads')renderLeads();if(v==='clients')renderClients();if(v==='whatsapp')renderWhatsapp();if(v==='reports')renderReports();if(v==='today')renderToday();if(v==='sites')renderSites();if(v==='tenders')renderTenders();if(v==='proposals'){fillLeadSelect();renderProps()}if(v==='money')renderMoney();if(v==='invoices')renderInvoices();if(v==='receipts')renderReceipts();if(v==='salaries')renderSalaries();if(v==='expenses')renderExpenses();if(v==='history')renderHistory();if(v==='pipeline')renderPipeline();if(v==='accounts')renderAccounts();if(v==='goals')renderGoals();if(v==='services')renderServices();if(v==='settings')renderSettings();if(v==='events')renderEvents();if(v==='content')renderContent();if(v==='dialer')renderDialer();if(v==='commission')renderCommission();if(v==='profile')renderProfile();if(v==='settings')renderTeam();
  if(openId&&$('#dlg').open&&leads.has(openId)&&genOpen!==openId){const l=leads.get(openId);if(document.activeElement?.closest('#dBody')==null)openLead(openId);else renderLog(l)}})}
 
 
@@ -3710,7 +3728,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
  if(t.id==='invSave'){t.disabled=true;try{await invSaveNow();drawInv();msg('Saved.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='invPdf'){t.disabled=true;msg('Making the PDF…');try{const j=await invPdfData();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(j.pdf),c=>c.charCodeAt(0))],{type:'application/pdf'}));a.download=j.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('Downloaded.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='invSend'){const to=String(invEd.client?.email||'').trim();if(!/@/.test(to)){msg('Add the client\'s email address first.');return}
-  if(!profile.mail?.ready){msg('Connect your Zoho mailbox under My profile to email invoices. Download PDF works without it.');return}
+  if(!profile.mail?.ready){msg('Connect your mailbox under My profile to email invoices. Download PDF works without it.');return}
   t.disabled=true;msg('Making the PDF and sending…');
   try{if(!invEd.id)await invSaveNow();const co=invCo(),snap={...invEd,co};invEd=snap;const j=await invPdfData();const pay=j.payUrl||payLinkOf(co,snap);const tt=invTot(snap),first=String(snap.client.contact||'').split(' ')[0];
    const bank=[co.bank&&'Bank: '+co.bank,'Account holder: '+(co.holder||co.name),co.account&&'Account number: '+co.account,co.branch&&'Branch code: '+co.branch,'Reference: '+snap.number].filter(Boolean).join('\n');
@@ -3924,7 +3942,7 @@ function remSettings(){const P=remPol,can=!!profile.mail?.ready;
  return `<section class="rcard clsu" style="margin-top:16px"><h3>Payment reminders</h3>
  <label class="chk"><input type="checkbox" id="rm_on" ${P.on!==false?'checked':''}> <span><b>Remind clients about sent invoices that are not paid</b><small>Each reminder is a short, polite email with the amount, your banking details and your payment link.</small></span></label>
  <div class="grid2"><label class="f">Days before the due date (0 for none)<input id="rm_before" type="number" min="0" max="30" value="${esc(P.before??2)}"></label><label class="f">Days after the due date<input id="rm_after" value="${esc((P.after||[]).join(', '))}" placeholder="3, 7, 14"></label></div>
- <label class="chk"><input type="checkbox" id="rm_auto" ${P.auto?'checked':''} ${can||P.auto?'':'disabled'}> <span><b>Send them automatically at 9:00 each morning</b><small>${P.auto&&P.from?`From ${esc(P.from.name)}'s mailbox (${esc(P.from.email)}). To send from yours instead, untick, save, then tick it again.`:can?'From your own Zoho mailbox. Until this is on, they wait in Invoices for someone to press Send.':'Connect your Zoho mailbox under My profile first: they go out from it.'}</small></span></label></section>`}
+ <label class="chk"><input type="checkbox" id="rm_auto" ${P.auto?'checked':''} ${can||P.auto?'':'disabled'}> <span><b>Send them automatically at 9:00 each morning</b><small>${P.auto&&P.from?`From ${esc(P.from.name)}'s mailbox (${esc(P.from.email)}). To send from yours instead, untick, save, then tick it again.`:can?'From your own mailbox. Until this is on, they wait in Invoices for someone to press Send.':'Connect your mailbox under My profile first: they go out from it.'}</small></span></label></section>`}
 async function saveRemPol(){const on=$('#rm_on');if(!on)return;const after=[...new Set($('#rm_after').value.split(/[,;\s]+/).map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=120))].sort((a,b)=>a-b).slice(0,6);
  const pol={on:on.checked,before:Math.max(0,Math.min(30,Math.round(+$('#rm_before').value||0))),after,auto:$('#rm_auto').checked};const cur=remPol;
  if(pol.on===(cur.on!==false)&&pol.before===(cur.before??2)&&JSON.stringify(pol.after)===JSON.stringify(cur.after||[])&&pol.auto===!!cur.auto)return;
@@ -4057,7 +4075,7 @@ function waSetupCard(s,fold){
   <li>Make a permanent token: Business settings, System users, add one as Admin, give it the app, and generate a token with the two WhatsApp permissions.</li>
   <li>In Vercel, Settings, Environment Variables, add these, then redeploy:<dl class="waenv">${env.map(([k,d])=>`<dt><code>${k}</code>${miss.has(k)?' <span class="pill warn">missing</span>':k==='WHATSAPP_TEMPLATE'?'':' <span class="pill ok">set</span>'}</dt><dd>${esc(d)}</dd>`).join('')}</dl></li>
   <li>Under WhatsApp, <b>Configuration</b>, set the callback URL to <code>${esc(hook)}</code> and the verify token to your <code>WHATSAPP_VERIFY_TOKEN</code>, then subscribe to <b>messages</b>.</li>
-  <li>In WhatsApp Manager, <b>Message templates</b>, get an opening template approved, for example: "Hi, this is MiraiStack. Reply to this message to chat with us about your website." Put its name in <code>WHATSAPP_TEMPLATE</code>. Meta's sample <code>hello_world</code> works for test numbers meanwhile.</li>
+  <li>In WhatsApp Manager, <b>Message templates</b>, get an opening template approved, for example: "Hi, this is ${esc(WS.home?'MiraiStack':WS.name||'our company')}. Reply to this message to chat with us." Put its name in <code>WHATSAPP_TEMPLATE</code>. Meta's sample <code>hello_world</code> works for test numbers meanwhile.</li>
  </ol></${fold?'details':'div'}>`}
 function waNewCard(){const s=wa.setup||{},L=arr().filter(l=>l.kind!=='tender'&&waNum(l.wa||String(l.phone||'').split(/[,;/]/)[0])).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
  return `<div class="card wanew"><div><b>Start a conversation</b><p class="note" style="margin:2px 0 0">WhatsApp only allows your approved template (<code>${esc(s.template||'hello_world')}</code>) as the first message. When they reply, you can write freely for 24 hours.</p></div>
@@ -4369,7 +4387,7 @@ $('#papDlg').addEventListener('click',async e=>{const t=e.target,isP=papKind==='
  if(t.id==='papSave'){t.disabled=true;try{await papSaveNow();drawPaper();msg('Saved.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='papPdf'){t.disabled=true;msg('Making the PDF…');try{downloadPdf(await paperPdf(papKind,papEd));msg('Downloaded.')}catch(x){msg(x.message)}t.disabled=false;return}
  if(t.id==='papSend'){const to=String((isP?(staff.get(papEd.staff)?.email||papEd.employee?.email):papEd.client?.email)||'').trim();if(!/@/.test(to)){msg(`Add the ${isP?'employee\'s':'client\'s'} email address first${isP?' (on their details under Salaries)':''}.`);return}
-  if(!profile.mail?.ready){msg('Connect your Zoho mailbox under My profile to email from the desk. Download PDF works without it.');return}
+  if(!profile.mail?.ready){msg('Connect your mailbox under My profile to email from the desk. Download PDF works without it.');return}
   t.disabled=true;msg('Making the PDF and sending…');
   try{const co=invCo(),j=await paperPdf(papKind,papEd);if(isP&&papEd.status!=='Paid')await papSaveNow();
    const first=String(isP?papEd.employee?.name:papEd.client?.contact||'').split(' ')[0];

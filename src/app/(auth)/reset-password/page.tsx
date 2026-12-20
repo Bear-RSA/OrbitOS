@@ -182,9 +182,25 @@ function ResetPasswordForm() {
               type="button"
               size="lg"
               className="w-full text-[14px] font-medium bg-ink-strong text-on-ink hover:bg-ink hover:text-on-ink transition-all duration-500 border-0 h-14 rounded-2xl"
-              onClick={() => router.push("/login")}
+              onClick={async () => {
+                // Signed in already (the usual case: they signed up, then
+                // opened the mail): refresh the token so the workspace
+                // rules see the confirmation, and carry on setting up.
+                const current = auth.currentUser;
+                if (current) {
+                  try {
+                    await current.reload();
+                    await current.getIdToken(true);
+                  } catch {
+                    /* onboarding re-checks */
+                  }
+                  router.push("/onboarding");
+                } else {
+                  router.push("/login");
+                }
+              }}
             >
-              Continue to sign in
+              Continue
             </Button>
           </div>
         )}

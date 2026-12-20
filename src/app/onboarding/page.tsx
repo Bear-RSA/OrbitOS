@@ -16,6 +16,7 @@ import { Logo } from "@/components/brand/logo";
 import { friendlyAuthError } from "@/lib/firebase/auth-errors";
 import { GlassSurface } from "@/components/ui/glass-surface";
 import { signOut } from "@/lib/firebase/auth";
+import { sendVerifyEmailAction } from "@/app/actions/verify-email";
 
 
 export default function OnboardingPage() {
@@ -46,6 +47,62 @@ export default function OnboardingPage() {
   useEffect(() => {
     if (knownName) setValue("name", knownName, { shouldValidate: true });
   }, [knownName, setValue]);
+
+  /* A workspace opens only for a confirmed email (the Firestore rules
+     check the token's email_verified), so a sign-up cannot start trials
+     under an address it does not own. Google sign-ins arrive confirmed. */
+  const [verified, setVerified] = useState<boolean | null>(null);
+  const [verifyNote, setVerifyNote] = useState<string | null>(null);
+  const [verifyBusy, setVerifyBusy] = useState(false);
+  const [autoSent, setAutoSent] = useState(false);
+  useEffect(() => {
+    if (firebaseUser) setVerified(firebaseUser.emailVerified);
+  }, [firebaseUser]);
+
+  const sendVerify = async () => {
+    setVerifyBusy(true);
+    setVerifyNote(null);
+    const token = await firebaseUser?.getIdToken().catch(() => undefined);
+    const res = await sendVerifyEmailAction(token).catch(() => ({ ok: false as const, error: "Couldn't send the email right now. Try again shortly." }));
+    setVerifyBusy(false);
+    if (res.ok && res.alreadyVerified) {
+      await recheckVerified();
+      return;
+    }
+    setVerifyNote(res.ok ? `Sent. Check ${firebaseUser?.email ?? "your inbox"}, and the spam folder too.` : res.error);
+  };
+
+  /* After they click the link (often in another tab), pick it up and
+     refresh the token so the rules see email_verified. */
+  const recheckVerified = async (): Promise<boolean> => {
+    if (!firebaseUser) return false;
+    try {
+      await firebaseUser.reload();
+      if (firebaseUser.emailVerified) {
+        await firebaseUser.getIdToken(true);
+        setVerified(true);
+        return true;
+      }
+    } catch {
+      /* offline: leave as is */
+    }
+    return false;
+  };
+
+  const needsVerify = verified === false && !(user?.role === "MEMBER" && !startOwn);
+  useEffect(() => {
+    if (!needsVerify || autoSent) return;
+    setAutoSent(true);
+    void sendVerify();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsVerify, autoSent]);
+  useEffect(() => {
+    if (!needsVerify) return;
+    const onFocus = () => void recheckVerified();
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsVerify]);
 
   if (loading) return null;
 
@@ -128,6 +185,47 @@ export default function OnboardingPage() {
                 className="text-[13px] text-ink-muted underline-offset-4 hover:text-ink hover:underline transition-colors"
               >
                 Sign out
+              </button>
+            </div>
+          </div>
+        ) : needsVerify ? (
+          <div className="text-center">
+            <h1 className="text-2xl font-light text-ink tracking-tight">Confirm your email</h1>
+            <p className="text-[13px] text-ink-muted leading-relaxed mt-3 max-w-sm mx-auto">
+              We sent a link to <span className="text-ink">{firebaseUser.email}</span>. Click it, then come back here
+              to set up your workspace.
+            </p>
+            {verifyNote && (
+              <p role="status" className="text-[13px] text-ink-muted mt-4 max-w-sm mx-auto">{verifyNote}</p>
+            )}
+            <div className="mt-10 flex flex-col items-center gap-4">
+              <Button
+                type="button"
+                id="onboarding-verified"
+                onClick={async () => {
+                  setVerifyNote(null);
+                  if (!(await recheckVerified())) setVerifyNote("Not confirmed yet. Click the link in the email first.");
+                }}
+              >
+                I&apos;ve confirmed it
+              </Button>
+              <button
+                type="button"
+                disabled={verifyBusy}
+                onClick={() => void sendVerify()}
+                className="text-[13px] text-ink-muted underline-offset-4 hover:text-ink hover:underline transition-colors disabled:opacity-50"
+              >
+                {verifyBusy ? "Sending…" : "Send the email again"}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await signOut();
+                  window.location.assign("/login");
+                }}
+                className="text-[13px] text-ink-muted underline-offset-4 hover:text-ink hover:underline transition-colors"
+              >
+                Use a different email
               </button>
             </div>
           </div>

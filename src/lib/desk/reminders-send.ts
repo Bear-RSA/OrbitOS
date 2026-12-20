@@ -62,7 +62,7 @@ export async function sendReminders(opts: {
   if (!due.length) return run;
 
   const mailbox = await openMailbox(orgId, sender.uid);
-  if (!mailbox) throw new Error(`${sender.name || "The sender"} has not connected a Zoho mailbox under My profile.`);
+  if (!mailbox) throw new Error(`${sender.name || "The sender"} has not connected a mailbox under My profile.`);
 
   const online = await activeInvoiceProvider(orgId).catch(() => null);
   const workspace = await readSenderCompany(orgId);
@@ -84,7 +84,7 @@ export async function sendReminders(opts: {
         messageId = info.messageId || "";
       } catch (err) {
         console.error("[Reminders] Could not send", r.number, (err as Error)?.message);
-        run.failed.push({ id: r.id, number: r.number, error: explainMailError(err) });
+        run.failed.push({ id: r.id, number: r.number, error: explainMailError(err, mailbox.host) });
         continue;
       }
       run.sent.push({ id: r.id, number: r.number, to: r.to, step: r.step });

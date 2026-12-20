@@ -1,6 +1,7 @@
 import { adminDb } from "@/lib/firebase/admin";
 import { normaliseRole, RANK_LABEL } from "@/lib/members/rank";
 import type { DeskRole, DeskWho } from "./roles";
+import { isDeskOrg } from "./access-client";
 
 /* ------------------------------------------------------------------ */
 /*  The sales desk's people                                            */
@@ -59,9 +60,10 @@ export interface DeskUserFields {
 
 export const deskUsers = (orgId: string) => adminDb.collection("organizations").doc(orgId).collection("deskUsers");
 
-/* The desk is MiraiStack's alone (access.ts), so its co-founders are named here,
-   by every first name their OrbitOS profile may use. A profile holding only
-   the first name or only the surname matches too. */
+/* MiraiStack's co-founders, named by every first name their OrbitOS profile may
+   use. A profile holding only the first name or only the surname matches too.
+   Only ever applied in MiraiStack's own workspace (readDeskPeople): every
+   workspace has a desk now, and these are common surnames. */
 const FOUNDERS = [
   { first: ["masibonge", "bear"], last: "mdlalose", title: "Director of Engineering & Systems Architecture" },
   { first: ["siyanda"], last: "simelane", title: "Director of Operations" },
@@ -93,6 +95,7 @@ export function deskRole(orbitRole: unknown, chosen: unknown): DeskRole {
 
 /** Everyone in the workspace, with what the desk knows about them. No credentials. */
 export async function readDeskPeople(orgId: string): Promise<DeskPerson[]> {
+  const home = isDeskOrg(orgId);
   const [members, extras] = await Promise.all([
     adminDb.collection("users").where("orgId", "==", orgId).get(),
     deskUsers(orgId).get(),
@@ -104,7 +107,7 @@ export async function readDeskPeople(orgId: string): Promise<DeskPerson[]> {
       const member = d.data();
       const extra = byUid.get(d.id) || {};
       const rank = normaliseRole(member.role);
-      const founder = founderTitle(member.name, member.role);
+      const founder = home ? founderTitle(member.name, member.role) : null;
       return {
         uid: d.id,
         // The fallback matches requireCaller, which names the changes they make.
