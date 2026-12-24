@@ -89,7 +89,11 @@ export default function OnboardingPage() {
     return false;
   };
 
-  const needsVerify = verified === false && !(user?.role === "MEMBER" && !startOwn);
+  // Only once the profile has loaded: before that an invited member, or
+  // someone already in a workspace, would look like a new owner and be
+  // sent a confirmation email they don't need.
+  const needsVerify =
+    !loading && verified === false && !user?.orgId && !(user?.role === "MEMBER" && !startOwn);
   useEffect(() => {
     if (!needsVerify || autoSent) return;
     setAutoSent(true);

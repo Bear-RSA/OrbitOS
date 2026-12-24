@@ -29,7 +29,7 @@ import {
 } from "@/types/subscription";
 import { themeColor } from "@/lib/theme/colors";
 import { SELF_SERVE_CHECKOUT, CHECKOUT_PAUSED_NOTE } from "@/lib/billing/checkout";
-import { getUpgradeRequestAction, requestUpgradeAction } from "@/app/actions/billing";
+import { getUpgradeRequestAction, requestUpgradeAction, startPlanCheckoutAction } from "@/app/actions/billing";
 
 /* ------------------------------------------------------------------ */
 /*  Billing Panel — subscription management, inside Admin Tools        */
@@ -79,6 +79,34 @@ export function BillingPanel() {
       if (res.success) setPendingTier(res.pendingTier ?? null);
     });
   }, [orgId, subscription?.tier]);
+
+  /* The server builds and signs the whole PayFast checkout (price, plan,
+     workspace, and a reference the webhook checks), so the browser only
+     posts what it was given. */
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [checkingOut, setCheckingOut] = useState<SubscriptionTier | null>(null);
+  async function startCheckout(tier: SubscriptionTier) {
+    setCheckoutError(null);
+    setCheckingOut(tier);
+    const res = await startPlanCheckoutAction(tier, yearly).catch(() => ({ success: false as const, error: "Couldn't start the payment. Try again." }));
+    if (!res.success) {
+      setCheckingOut(null);
+      setCheckoutError(res.error);
+      return;
+    }
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = res.action;
+    for (const [name, value] of res.fields) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    }
+    document.body.appendChild(form);
+    form.submit();
+  }
 
   async function requestUpgrade(tier: SubscriptionTier) {
     setRequesting(tier);
@@ -154,39 +182,6 @@ export function BillingPanel() {
   const tierDef = TIER_DEFINITIONS[currentTier];
   const tierAccent = TIER_ACCENTS[currentTier];
   const TierIcon = TIER_ICONS[currentTier];
-
-  const isSandbox = process.env.NEXT_PUBLIC_PAYFAST_SANDBOX === "true";
-  const merchantId = process.env.NEXT_PUBLIC_PAYFAST_MERCHANT_ID || "";
-  const merchantKey = process.env.NEXT_PUBLIC_PAYFAST_MERCHANT_KEY || "";
-  const payfastBaseUrl = isSandbox
-    ? "https://sandbox.payfast.co.za/eng/process"
-    : "https://www.payfast.co.za/eng/process";
-
-  function buildPayfastFields(tier: SubscriptionTier): Record<string, string> {
-    const def = TIER_DEFINITIONS[tier];
-    const annual = yearly && def.annualPriceZAR > 0;
-    const price = annual ? def.annualPriceZAR : def.priceZAR;
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-
-    return {
-      merchant_id: merchantId,
-      merchant_key: merchantKey,
-      amount: price.toFixed(2),
-      item_name: `OrbitOS ${def.name} Plan`,
-      item_description: `${annual ? "Yearly" : "Monthly"} subscription — ${def.name}`,
-      custom_str1: orgId!,
-      custom_str2: tier,
-      subscription_type: "1",
-      billing_date: new Date().toISOString().split("T")[0],
-      recurring_amount: price.toFixed(2),
-      // Payfast frequency: 3 is monthly, 6 is annual.
-      frequency: annual ? "6" : "3",
-      cycles: "0",
-      return_url: `${origin}/admin`,
-      cancel_url: `${origin}/admin`,
-      notify_url: `${origin}/api/payfast/webhook`,
-    };
-  }
 
   return (
     <div className="space-y-20">
@@ -404,18 +399,15 @@ export function BillingPanel() {
                       )
                     ) : (
                       /* Paid tiers (Starter, Growth, Business) — Payfast POST form */
-                      <form method="POST" action={payfastBaseUrl}>
-                        {Object.entries(buildPayfastFields(def.id)).map(([key, value]) => (
-                          <input key={key} type="hidden" name={key} value={value} />
-                        ))}
-                        <button
-                          type="submit"
-                          className="flex items-center gap-2 h-9 px-5 rounded-xl text-[12px] transition-all duration-300 bg-surface-control hover:bg-surface-hover text-ink ring-1 ring-line/[0.04] hover:ring-line/[0.08] cursor-pointer"
-                        >
-                          Get Started
-                          <ArrowUpRight className="w-3 h-3 opacity-60" />
-                        </button>
-                      </form>
+                      <button
+                        type="button"
+                        onClick={() => void startCheckout(def.id)}
+                        disabled={checkingOut !== null}
+                        className="flex items-center gap-2 h-9 px-5 rounded-xl text-[12px] transition-all duration-300 bg-surface-control hover:bg-surface-hover text-ink ring-1 ring-line/[0.04] hover:ring-line/[0.08] cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                      >
+                        {checkingOut === def.id ? "Opening PayFast…" : "Get Started"}
+                        <ArrowUpRight className="w-3 h-3 opacity-60" />
+                      </button>
                     )}
                   </div>
                   {requestError?.tier === def.id && (
@@ -432,6 +424,10 @@ export function BillingPanel() {
           </div>
         </div>
       </ScrollReveal>
+
+      {checkoutError && (
+        <p role="alert" className="text-[13px] text-orbit-red">{checkoutError}</p>
+      )}
 
       {/* Payment notice */}
       <ScrollReveal delay={300}>

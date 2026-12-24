@@ -518,21 +518,40 @@ export async function createLoginAction(payload: { name: string; email: string; 
     await batch.commit();
     createdUid = null; // in the workspace now: no undoing from here
 
-    const setupLink = repointToOurHandler(await adminAuth.generatePasswordResetLink(email));
-    const { workspaceName, inviterName } = await loadInviteNames(orgId, caller.uid);
+    /* The login exists from here on, so nothing below may report it as
+       not made: a retry would only hear "already in this workspace".
+       Each step that fails is logged, and the admin is told the email
+       didn't go, which points them at "Forgot password" for the person. */
+    let setupLink: string | null = null;
+    try {
+      setupLink = repointToOurHandler(await adminAuth.generatePasswordResetLink(email));
+    } catch (err) {
+      console.error("[CreateLogin] No set-password link:", err);
+    }
+    let workspaceName = "your workspace";
+    let inviterName = "Your admin";
+    try {
+      ({ workspaceName, inviterName } = await loadInviteNames(orgId, caller.uid));
+    } catch (err) {
+      console.error("[CreateLogin] Could not read the workspace and admin names:", err);
+    }
     const sent = setupLink
       ? await sendLoginCreatedEmail({ email, name, workspaceName, creatorName: inviterName, setupLink, loginUrl: `${getAppUrl()}/login` })
       : { success: false, error: "No set-password link" };
     if (!sent.success) console.error("[CreateLogin] The set-password email didn't send:", sent.error);
 
-    await logActivity({
-      eventType: "INVITE_DISPATCHED",
-      orgId,
-      projectId: null,
-      actor: { uid: caller.uid, name: inviterName },
-      metadata: { emailSent: sent.success, loginCreated: true },
-    });
-    await announceArrival(orgId, user.uid, "Their login was made in Admin Tools.");
+    try {
+      await logActivity({
+        eventType: "INVITE_DISPATCHED",
+        orgId,
+        projectId: null,
+        actor: { uid: caller.uid, name: inviterName },
+        metadata: { emailSent: sent.success, loginCreated: true },
+      });
+      await announceArrival(orgId, user.uid, "Their login was made in Admin Tools.");
+    } catch (err) {
+      console.error("[CreateLogin] Activity or arrival notice failed:", err);
+    }
 
     return { success: true, email, emailSent: sent.success, ...(setupLink ? { setupLink } : {}) };
   } catch (error) {

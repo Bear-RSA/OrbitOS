@@ -57,6 +57,16 @@ export const PAYFAST_FIELD_ORDER = [
   "email_confirmation",
   "confirmation_address",
   "payment_method",
+  // Recurring billing, after the payment fields as the docs list them
+  // (developers.payfast.co.za/docs, "Subscriptions", read 23 Dec 2026).
+  "subscription_type",
+  "billing_date",
+  "recurring_amount",
+  "frequency",
+  "cycles",
+  "subscription_notify_email",
+  "subscription_notify_webhook",
+  "subscription_notify_buyer",
 ] as const;
 
 /** URL-encoding as PHP's urlencode does it, which is what PayFast hashes: upper-case hex, spaces as "+". */
@@ -89,6 +99,8 @@ export interface PayfastCheckout {
   email?: string;
   nameFirst?: string;
   custom?: Partial<Record<"custom_str1" | "custom_str2" | "custom_str3", string>>;
+  /** A subscription: billed again every month (3) or year (6), until cancelled. */
+  subscription?: { frequency: 3 | 6; billingDate: string; recurringAmount: number };
 }
 
 /** The checkout form's fields, in order and signed. Post them to payfastProcessUrl. */
@@ -106,6 +118,15 @@ export function payfastForm(m: PayfastMerchant, c: PayfastCheckout): [string, st
     item_name: c.itemName.slice(0, 100),
     item_description: (c.itemDescription ?? "").slice(0, 255),
     ...Object.fromEntries(Object.entries(c.custom ?? {}).map(([k, v]) => [k, String(v ?? "").slice(0, 255)])),
+    ...(c.subscription
+      ? {
+          subscription_type: "1",
+          billing_date: c.subscription.billingDate,
+          recurring_amount: c.subscription.recurringAmount.toFixed(2),
+          frequency: String(c.subscription.frequency),
+          cycles: "0",
+        }
+      : {}),
   };
   const fields = PAYFAST_FIELD_ORDER.filter((k) => String(values[k] ?? "").trim() !== "").map(
     (k) => [k, String(values[k]).trim()] as [string, string]
@@ -157,4 +178,68 @@ export async function fromPayfast(ip: string, resolve: (host: string) => Promise
   if (!ip) return false;
   const lists = await Promise.all(PAYFAST_HOSTS.map((h) => resolve(h).catch(() => [] as string[])));
   return lists.some((l) => l.includes(ip));
+}
+
+/* ------------------------------------------------------------------ */
+/*  PayFast's API (developers.payfast.co.za/api, read 23 Dec 2026)      */
+/*                                                                     */
+/*  Signed differently from the checkout: every header, body and query */
+/*  value plus the passphrase, sorted alphabetically by name, URL-     */
+/*  encoded as PHP's http_build_query does, joined with "&", MD5'd.    */
+/*  Sandbox calls go to the same host with ?testing=true, which is     */
+/*  left out of the signature.                                         */
+/* ------------------------------------------------------------------ */
+
+/** The API's signature over these values (passphrase included, sorted by name). */
+export function payfastApiSignature(values: Record<string, string>, passphrase: string): string {
+  const all: Record<string, string> = { ...values };
+  if (passphrase.trim()) all.passphrase = passphrase.trim();
+  const line = Object.keys(all)
+    .filter((k) => all[k] !== "")
+    .sort()
+    .map((k) => `${k}=${pfEncode(all[k])}`)
+    .join("&");
+  return md5(line);
+}
+
+/** "YYYY-MM-DDTHH:MM:SS+00:00", the timestamp the API asks for. */
+export const payfastTimestamp = (now = new Date()) => now.toISOString().slice(0, 19) + "+00:00";
+
+/**
+ * Stops a subscription at PayFast for good. True only when PayFast says
+ * it is cancelled; a subscription that is already cancelled counts too,
+ * since there is nothing left to bill.
+ */
+export async function cancelPayfastSubscription(
+  token: string,
+  m: PayfastMerchant,
+  f: typeof fetch = fetch,
+  now = new Date()
+): Promise<boolean> {
+  if (!/^[\w-]{1,64}$/.test(token)) return false;
+  const headers = { "merchant-id": m.merchantId, timestamp: payfastTimestamp(now), version: "v1" };
+  const url = `https://api.payfast.co.za/subscriptions/${encodeURIComponent(token)}/cancel${m.sandbox ? "?testing=true" : ""}`;
+  try {
+    const res = await f(url, {
+      method: "PUT",
+      headers: { ...headers, signature: payfastApiSignature(headers, m.passphrase) },
+      signal: AbortSignal.timeout(15_000),
+      cache: "no-store",
+    });
+    const body = (await res.json().catch(() => null)) as { status?: string; data?: { response?: unknown; message?: string } } | null;
+    if (res.ok && body?.status === "success") return true;
+    // Already cancelled: the goal (no more billing) holds.
+    return /already cancel/i.test(String(body?.data?.message ?? body?.data?.response ?? ""));
+  } catch {
+    return false;
+  }
+}
+
+/** Orbit's own merchant account, for plan subscriptions; null until it is configured. */
+export function orbitPayfast(): PayfastMerchant | null {
+  const merchantId = (process.env.PAYFAST_MERCHANT_ID || "").trim();
+  const merchantKey = (process.env.PAYFAST_MERCHANT_KEY || "").trim();
+  const passphrase = (process.env.PAYFAST_PASSPHRASE || "").trim();
+  if (!merchantId || !merchantKey || !passphrase) return null;
+  return { merchantId, merchantKey, passphrase, sandbox: process.env.PAYFAST_SANDBOX === "true" };
 }

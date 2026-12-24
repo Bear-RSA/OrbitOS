@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { resolve4 } from "node:dns/promises";
-import { fromPayfast, itnSignatureValid, parseItn, payfastConfirms } from "@/lib/payments/payfast";
+import { cancelPayfastSubscription, fromPayfast, itnSignatureValid, parseItn, payfastConfirms } from "@/lib/payments/payfast";
 import { TIER_DEFINITIONS, paymentCoversTier, type SubscriptionTier } from "@/types/subscription";
 
 /* ------------------------------------------------------------------ */
@@ -108,19 +108,27 @@ export async function POST(req: NextRequest) {
       }
       const activeTier = tierDef.id;
 
-      // custom_str1 comes from the buyer's browser. Paying for a workspace
-      // on Free or a trial only gives it a plan, but a workspace already
-      // paying under another subscription must not have that one swapped
-      // for a stranger's, which the stranger could then cancel.
+      // custom_str1 comes from the buyer's browser, so it proves nothing
+      // about who is paying. A payment changes this workspace's plan only
+      // when it renews the subscription the workspace already pays under,
+      // on the same plan, or carries a checkout reference (custom_str3)
+      // that this workspace's own billing admin made for this plan
+      // (startPlanCheckoutAction). Otherwise a stranger could pay to make
+      // their subscription the workspace's, then cancel it.
       const current = orgSnap.data()?.subscription ?? {};
-      if (
-        current.status === "active" &&
-        current.payfastSubscriptionId &&
-        payfastSubscriptionId &&
-        current.payfastSubscriptionId !== payfastSubscriptionId
-      ) {
-        console.error("[Payfast ITN] Workspace already pays under another subscription:", { orgId });
-        return new NextResponse("OK", { status: 200 });
+      const renewal =
+        Boolean(current.payfastSubscriptionId) &&
+        current.payfastSubscriptionId === payfastSubscriptionId &&
+        current.tier === activeTier;
+      if (!renewal) {
+        const checkoutRef = data.custom_str3 ?? "";
+        const checkout = /^[A-Za-z0-9]{10,40}$/.test(checkoutRef)
+          ? (await adminDb.collection("payfastCheckouts").doc(checkoutRef).get()).data()
+          : undefined;
+        if (!checkout || checkout.orgId !== orgId || checkout.tier !== activeTier) {
+          console.error("[Payfast ITN] Payment without this workspace's checkout reference:", { orgId, tier: activeTier });
+          return new NextResponse("OK", { status: 200 });
+        }
       }
 
       await orgRef.update({
@@ -134,6 +142,25 @@ export async function POST(req: NextRequest) {
       });
 
       console.log("[Payfast ITN] Subscription activated:", { orgId, tier: activeTier });
+
+      // A plan change is a new PayFast subscription: stop the old one, or
+      // the customer pays for both. Its own CANCELLED notice then arrives
+      // for a token that is no longer stored, and is ignored. If PayFast
+      // doesn't confirm, the token is kept on the org to be cancelled by
+      // hand, and the log says so.
+      const previous = typeof current.payfastSubscriptionId === "string" ? current.payfastSubscriptionId : "";
+      if (!renewal && previous && previous !== payfastSubscriptionId) {
+        const stopped = await cancelPayfastSubscription(previous, {
+          merchantId: expectedMerchantId,
+          merchantKey: "",
+          passphrase,
+          sandbox: process.env.PAYFAST_SANDBOX === "true",
+        });
+        if (!stopped) {
+          console.error("[Payfast ITN] Could not cancel the replaced subscription; cancel it in PayFast:", { orgId, token: previous });
+          await orgRef.update({ "subscription.payfastCancelPending": FieldValue.arrayUnion(previous) });
+        }
+      }
 
       // Log activity
       try {

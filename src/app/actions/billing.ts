@@ -9,9 +9,11 @@ import {
   formatRand,
 } from "@/types/subscription";
 import type { SubscriptionTier } from "@/types/subscription";
-import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { SALES_EMAIL } from "@/lib/billing/checkout";
 import { sendUpgradeRequest } from "@/lib/email/sendUpgradeRequest";
+import { cancelPayfastSubscription, orbitPayfast, payfastForm, payfastProcessUrl } from "@/lib/payments/payfast";
+import { getAppUrl } from "@/lib/utils/getAppUrl";
 
 /* ------------------------------------------------------------------ */
 /*  Billing Server Actions                                             */
@@ -132,11 +134,24 @@ export async function cancelSubscriptionAction(): Promise<{
       return { success: false, error: "Already on the Free plan." };
     }
 
-    // 3. Downgrade to exploration
+    // 3. Stop the billing at PayFast first. Moving the workspace to Free
+    //    while PayFast keeps charging the card is the worst outcome, so a
+    //    cancel PayFast doesn't confirm leaves everything as it was.
+    const token = typeof sub?.payfastSubscriptionId === "string" ? sub.payfastSubscriptionId : "";
+    if (token) {
+      const merchant = orbitPayfast();
+      if (!merchant || !(await cancelPayfastSubscription(token, merchant))) {
+        console.error("[CancelSubscription] PayFast did not confirm the cancel:", { orgId });
+        return { success: false, error: "We couldn't stop the billing at PayFast. Nothing has changed; try again or contact support." };
+      }
+    }
+
+    // 4. Downgrade to exploration
     const now = AdminTimestamp.now();
     await adminDb.collection("organizations").doc(orgId).update({
       "subscription.tier": "exploration",
       "subscription.status": "cancelled",
+      "subscription.payfastSubscriptionId": FieldValue.delete(),
       "subscription.updatedAt": now,
     });
 
@@ -294,5 +309,59 @@ export async function requestUpgradeAction(
   } catch (error) {
     console.error("[RequestUpgrade] Failed:", error);
     return { success: false, error: "Couldn't send your request. Try again in a minute." };
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  A checkout reference for PayFast                                    */
+/*                                                                     */
+/*  The checkout form is built in the browser, so the workspace it     */
+/*  names (custom_str1) is only a claim. Before the form posts, the    */
+/*  workspace's own billing admin gets a reference from here, stored   */
+/*  against the workspace and plan, and the form carries it as         */
+/*  custom_str3. The webhook changes a plan only for a payment that    */
+/*  carries a reference this workspace made (or that renews the        */
+/*  subscription it already pays under), so nobody can pay their way   */
+/*  into replacing, and then cancelling, someone else's subscription.  */
+/* ------------------------------------------------------------------ */
+
+export async function startPlanCheckoutAction(
+  tier: SubscriptionTier,
+  yearly = false
+): Promise<{ success: true; action: string; fields: [string, string][] } | { success: false; error: string }> {
+  const caller = await requireAdminTools();
+  if (!caller.ok) return { success: false, error: caller.error };
+  const def = Object.prototype.hasOwnProperty.call(TIER_DEFINITIONS, tier) ? TIER_DEFINITIONS[tier] : null;
+  if (!def || def.contactSales || def.priceZAR <= 0) return { success: false, error: "That plan isn't sold online." };
+  const merchant = orbitPayfast();
+  if (!merchant) return { success: false, error: "Online payments aren't switched on yet. Request the plan instead." };
+
+  // Price, plan and workspace are set here and signed, so the browser
+  // can post the form but not change what it buys or for whom.
+  const annual = yearly && def.annualPriceZAR > 0;
+  const price = annual ? def.annualPriceZAR : def.priceZAR;
+  try {
+    const ref = adminDb.collection("payfastCheckouts").doc();
+    await ref.set({ orgId: caller.orgId, tier, yearly: annual, uid: caller.uid, createdAt: AdminTimestamp.now() });
+    const app = getAppUrl();
+    const fields = payfastForm(merchant, {
+      amount: price,
+      itemName: `OrbitOS ${def.name} Plan`,
+      itemDescription: `${annual ? "Yearly" : "Monthly"} subscription, ${def.name}`,
+      mPaymentId: ref.id,
+      returnUrl: `${app}/admin`,
+      cancelUrl: `${app}/admin`,
+      notifyUrl: `${app}/api/payfast/webhook`,
+      custom: { custom_str1: caller.orgId, custom_str2: tier, custom_str3: ref.id },
+      subscription: {
+        frequency: annual ? 6 : 3,
+        billingDate: new Date().toISOString().slice(0, 10),
+        recurringAmount: price,
+      },
+    });
+    return { success: true, action: payfastProcessUrl(merchant.sandbox), fields };
+  } catch (err) {
+    console.error("[Billing] Could not start a checkout:", err);
+    return { success: false, error: "Couldn't start the payment. Try again." };
   }
 }
