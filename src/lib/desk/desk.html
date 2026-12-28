@@ -952,6 +952,7 @@ dialog.rec .db{padding:20px 24px 48px}
     <select id="fOwner" aria-label="Owner"><option value="">Anyone</option><option value="me">Mine</option><option value="none">Unassigned</option></select>
     <button class="btn sm" type="button" id="fMore" aria-expanded="false" aria-controls="fRegion fSector fContact fWave fSite">More filters</button>
     <button class="btn sm" type="button" id="fClear" hidden>Clear filters</button>
+    <button class="btn sm" type="button" id="fDel" hidden style="color:var(--bad)">Delete shown</button>
     <span class="count" id="lCount"></span>
   </div>
   <div id="bulkBar"></div>
@@ -1291,6 +1292,13 @@ dialog.rec .db{padding:20px 24px 48px}
   <label class="f">Notes<textarea id="evNotes" style="min-height:70px"></textarea></label>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" id="evCancel">Cancel</button><button class="btn" type="button" id="evLeadsBtn">Add people met as leads</button><button class="btn" type="button" id="evPromo">Plan promo posts</button><button class="btn sm" type="button" id="evDel" style="margin-left:auto;color:var(--bad)">Delete</button></div>
   <p class="note" id="evMsg" role="status" style="margin:0"></p>
+</form></dialog>
+<dialog id="delDlg" class="fdlg" aria-labelledby="delT" style="max-width:520px;height:fit-content;max-height:94vh;margin:auto"><form id="delForm" autocomplete="off">
+  <h2 id="delT" style="margin:0">Delete leads</h2>
+  <div id="delSum"></div>
+  <label class="f"><span>Type <b>delete</b> to confirm</span><input id="delType" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="delSum"></label>
+  <p class="note" id="delMsg" role="status" style="margin:0"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn bad" type="submit" id="delGo" disabled>Delete</button><button class="btn" type="button" id="delCancel">Cancel</button></div>
 </form></dialog>
 <dialog id="ctDlg" class="fdlg" aria-labelledby="ctT"><form id="ctForm" autocomplete="off">
   <h2 id="ctT">Plan a post</h2>
@@ -1655,6 +1663,8 @@ function renderLeads(){
  fillFilters();const A=arr();$('#lViews').innerHTML=LVIEWS.map(([k,lab,fn])=>`<button type="button" role="tab" data-lv="${k}" aria-selected="${lv===k}">${esc(lab)}<span>${A.filter(fn).length}</span></button>`).join('');
  const L=filtered(),pages=Math.max(1,Math.ceil(L.length/lPer));if(lPage>=pages)lPage=pages-1;const from=lPage*lPer,P=L.slice(from,from+lPer);
  $('#lCount').textContent=`${L.length} of ${leads.size}`;
+ /* Deleting what a filter shows: admins only, and only once something is filtered, so it is never the whole list by accident. */
+ const fd=$('#fDel'),filt=FILTER_IDS.some(id=>fv(id).trim())||lv!=='all';fd.hidden=isEmp()||!filt||!L.length;fd.textContent=`Delete ${L.length} shown`;
  el.innerHTML=`<div class="scroll"><table class="stack crm"><thead><tr><th class="bsel"><input type="checkbox" id="bAll" aria-label="Select every lead shown"></th><th>Lead</th><th>Type</th><th>Stage</th><th>Next action</th><th>Owner</th><th class="num">Score</th><th class="num">Build price</th></tr></thead><tbody>${
   P.map(l=>`<tr data-open="${esc(l.id)}" tabindex="0"><td class="bsel"><input type="checkbox" data-bsel="${esc(l.id)}" ${bSel.has(l.id)?'checked':''} aria-label="Select ${esc(l.name)}"></td><td><div class="lid">${av(l.name)}<div><b>${esc(l.name)}</b><span class="note">${esc(l.sector||l.line||'')}${l.wave?', wave '+esc(l.wave.split(' ')[0]):''}</span></div></div></td><td>${esc(kindLabel[l.kind]||l.kind)}${l.concept?' <span class="pill blue">concept</span>':''}</td><td>${stagePill(l.stage)}</td><td>${isOpenLead(l)?dueTag(l.kind==='tender'?l.closes:l.next):'<span class="due none">Closed</span>'}</td><td>${l.owner?`<span class="own">${av(nm(l.owner),'sm')}${esc(nm(l.owner))}</span>`:'<span class="due none">Unassigned</span>'}</td><td class="num">${l.score??''}</td><td class="num">${l.price?R(l.price):''}</td></tr>`).join('')||'<tr><td colspan="8"><p class="note" style="margin:8px 0">No leads match. Clear the search or pick another view.</p></td></tr>'}</tbody></table></div>
  <div class="pager"><span>${L.length?`${from+1} to ${from+P.length} of ${L.length}`:'0 leads'}</span><label>Rows<select id="lPer">${[25,50,100].map(n=>`<option ${n===lPer?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" type="button" data-pg="-1" ${lPage?'':'disabled'}>Previous</button><span class="pg">Page ${lPage+1} of ${pages}</span><button class="btn sm" type="button" data-pg="1" ${lPage<pages-1?'':'disabled'}>Next</button></div>`;
@@ -3662,13 +3672,13 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-out]');if(
 /* ---------- bulk changes on All leads ---------- */
 const bSel=new Set();
 function drawBulk(){for(const id of bSel)if(!leads.has(id))bSel.delete(id);const el=$('#bulkBar'),n=bSel.size;
- if(document.activeElement?.closest('#bulkBar')&&n&&el.innerHTML){$('#bCount').textContent=n+' selected';$('#bApply').textContent='Apply to '+n;return}
+ if(document.activeElement?.closest('#bulkBar')&&n&&el.innerHTML){$('#bCount').textContent=n+' selected';$('#bApply').textContent='Apply to '+n;const bd=$('#bDel');if(bd)bd.textContent='Delete '+n;return}
  const keep=id=>$('#'+id)?.value||'';const o=keep('bOwner'),s=keep('bStage'),d=keep('bNext');
  el.innerHTML=n?`<div class="bulk" role="region" aria-label="Change the selected leads"><b id="bCount">${n} selected</b>
   <select id="bOwner" aria-label="Owner"><option value="">Owner: no change</option>${isEmp()?`<option value="${esc(me)}">Assign to me</option>`:[...new Set(allPeople())].map(p=>`<option value="${esc(p)}">${esc(p===me?p+' (me)':p)}</option>`).join('')+'<option value="__none">Unassigned</option>'}</select>
   <select id="bStage" aria-label="Stage"><option value="">Stage: no change</option>${STAGES.map(x=>`<option>${esc(x)}</option>`).join('')}</select>
   <label class="bdate">Next follow-up<input type="date" id="bNext"></label>
-  <button class="btn sm pri" type="button" id="bApply">Apply to ${n}</button><button class="btn sm" type="button" id="bCsv">Export CSV</button><button class="btn sm" type="button" id="bClear">Clear</button><span class="note" id="bMsg" role="status"></span></div>`:'';
+  <button class="btn sm pri" type="button" id="bApply">Apply to ${n}</button><button class="btn sm" type="button" id="bCsv">Export CSV</button>${isEmp()?'':`<button class="btn sm" type="button" id="bDel" style="color:var(--bad)">Delete ${n}</button>`}<button class="btn sm" type="button" id="bClear">Clear</button><span class="note" id="bMsg" role="status"></span></div>`:'';
  if(n){$('#bOwner').value=o;$('#bStage').value=s;$('#bNext').value=d}
  const all=$('#bAll');if(all){const shown=$$('[data-bsel]').map(c=>c.dataset.bsel);all.checked=shown.length>0&&shown.every(id=>bSel.has(id));all.indeterminate=!all.checked&&shown.some(id=>bSel.has(id))}}
 async function bulkApply(){const own=$('#bOwner').value,st=$('#bStage').value,nx=$('#bNext').value,msg=$('#bMsg');
@@ -3692,7 +3702,23 @@ $('#leadsBody').addEventListener('click',e=>{const c=e.target.closest('.bsel');i
  const box=e.target.closest('input[type=checkbox]');if(!box){const i=c.querySelector('input');if(i&&e.target!==i){i.click()}return}
  if(box.id==='bAll'){$$('[data-bsel]').forEach(x=>{x.checked=box.checked;box.checked?bSel.add(x.dataset.bsel):bSel.delete(x.dataset.bsel)})}else box.checked?bSel.add(box.dataset.bsel):bSel.delete(box.dataset.bsel);drawBulk()});
 $('#leadsBody').addEventListener('keydown',e=>{if(e.target.closest('.bsel'))e.stopPropagation()});
-$('#bulkBar').addEventListener('click',e=>{if(e.target.id==='bApply')bulkApply();if(e.target.id==='bCsv')bulkCsv();if(e.target.id==='bClear'){bSel.clear();renderLeads()}});
+/* Deleting many leads at once: a popup that says what goes, and a word typed to confirm it. */
+let delIds=[];
+function askDelete(ids,what){const L=ids.map(id=>leads.get(id)).filter(Boolean);if(!L.length||isEmp())return;delIds=L.map(l=>l.id);
+ const n=L.length,pl=n===1?'':'s',won=L.filter(l=>WON.has(l.stage)).length,ten=L.filter(l=>l.kind==='tender').length,wp=L.filter(l=>[...props.values()].some(p=>p.lead===l.id)).length;
+ const warn=[won?`${won} won or a client`:'',wp?`${wp} with a proposal`:'',ten?`${ten} tender${ten===1?'':'s'}`:''].filter(Boolean);
+ $('#delT').textContent=`Delete ${n} lead${pl}?`;
+ $('#delSum').innerHTML=`<p style="margin:0 0 8px">${esc(what)}: ${L.slice(0,5).map(l=>'<b>'+esc(l.name)+'</b>').join(', ')}${n>5?` and ${n-5} more`:''}.</p>${warn.length?`<p style="margin:0 0 8px;color:var(--bad)">Includes ${esc(warn.join(', '))}.</p>`:''}<p class="note" style="margin:0">Their notes, history and messages go with them, and it can't be undone. A list you upload again brings them back as new leads; to stop working a lead but keep it, move it to Lost instead.</p>`;
+ $('#delType').value='';$('#delGo').disabled=true;$('#delGo').textContent=`Delete ${n} lead${pl}`;$('#delMsg').textContent='';$('#delDlg').showModal();$('#delType').focus()}
+const delTyped=()=>$('#delType').value.trim().toLowerCase()==='delete';
+$('#delType').addEventListener('input',()=>{$('#delGo').disabled=!delTyped()});
+$('#delCancel').addEventListener('click',()=>$('#delDlg').close());
+$('#delForm').addEventListener('submit',async e=>{e.preventDefault();if(!delTyped()||!delIds.length)return;const go=$('#delGo'),msg=$('#delMsg'),ids=delIds.filter(id=>leads.has(id));go.disabled=true;let done=0;
+ try{for(let i=0;i<ids.length;i+=50){msg.textContent=`Deleting… ${done} of ${ids.length}`;await send(ids.slice(i,i+50).map(id=>({col:'leads',id,del:true})));done=Math.min(ids.length,i+50)}
+  for(const id of ids)bSel.delete(id);delIds=[];$('#delDlg').close();renderLeads();$('#liDone').textContent=`Deleted ${done} lead${done===1?'':'s'}.`}
+ catch(x){msg.textContent=`Deleted ${done} of ${ids.length}, then: ${x.message}`;delIds=ids.slice(done);go.disabled=!delTyped()}});
+$('#fDel').addEventListener('click',()=>askDelete(filtered().map(l=>l.id),'Every lead the filters show'));
+$('#bulkBar').addEventListener('click',e=>{if(e.target.id==='bDel')askDelete([...bSel],'The leads you selected');if(e.target.id==='bApply')bulkApply();if(e.target.id==='bCsv')bulkCsv();if(e.target.id==='bClear'){bSel.clear();renderLeads()}});
 
 /* ---------- render all ---------- */
 function counts(){const L=arr();$('#nLeads').textContent=L.length||'';$('#nSites').textContent=L.filter(l=>l.concept).length||'';$('#nTenders').textContent=L.filter(l=>l.kind==='tender').length||'';$('#nProps').textContent=props.size||'';$('#nClients').textContent=arr().filter(l=>WON.has(l.stage)).length||'';$('#nMoney').textContent=money.size||'';$('#nExp').textContent=[...money.values()].filter(isRec).length||'';const td=new Date().toDateString();{const t=today();$('#nPipe').textContent=arr().filter(l=>!DEAD.has(l.stage)&&!WON.has(l.stage)&&l.next&&l.next<=t&&(l.kind!=='tender'||APPLIED.has(l.stage))).length||'';$('#nEv').textContent=evOccAll(t,addDays(t,30)).length||'';$('#nCt').textContent=[...content.values()].filter(c=>c.date>=t&&c.date<=addDays(t,7)&&c.status!=='Posted').length||''}
