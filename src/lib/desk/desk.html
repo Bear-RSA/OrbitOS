@@ -692,7 +692,9 @@ html:not(.glass) :is(.cal .d:hover,tbody tr:hover td){background:rgb(var(--o-con
 #v-leads .filters{gap:8px}
 
 #v-leads .filters input[type=search]{flex:2 1 220px;min-width:180px;min-height:38px;padding-left:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m14 14-3.2-3.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px 50%}
-#v-leads .filters select{flex:1 1 120px;width:auto;min-width:0;max-width:200px;min-height:38px;font-size:13px;padding-right:30px}
+#v-leads .filters select{flex:0 1 auto;width:auto;min-width:0;max-width:230px;min-height:38px;font-size:13px;padding-right:30px}
+#v-leads .filters .fmore{display:none}
+#v-leads .filters.fx .fmore{display:block}
 #v-leads .filters .count{flex:none;white-space:nowrap;margin-left:auto;padding-left:8px}
 
 /* The table: denser rows, a sticky head, people as faces */
@@ -937,11 +939,19 @@ dialog.rec .db{padding:20px 24px 48px}
   <div class="lviews" id="lViews" role="tablist" aria-label="Saved views"></div>
   <div class="filters">
     <input type="search" id="q" placeholder="Search name, sector, contact, notes" aria-label="Search leads">
+    <select id="fLine" aria-label="Offer"><option value="">All offers</option><option value="Web &amp; Digital">Website work</option><option value="Automations">Automations</option></select>
     <select id="fKind" aria-label="Type"><option value="">All types</option><option value="revamp">Website revamps</option><option value="down">Site down</option><option value="tender" data-admin>Tenders</option><option value="custom">Added by the team</option></select>
     <select id="fStage" aria-label="Stage"><option value="">Any stage</option></select>
-    <select id="fWave" aria-label="Wave"><option value="">Any wave</option></select>
-    <select id="fSite" aria-label="Concept website"><option value="">Any website status</option><option value="none">No concept website yet</option><option value="has">Has a concept website</option></select>
+    <select id="fOpen" aria-label="Open or closed"><option value="">Open or closed</option><option value="open">Open only</option><option value="closed">Closed only</option></select>
+    <select id="fDue" aria-label="Next action"><option value="">Any date</option><option value="late">Overdue</option><option value="today">Due today</option><option value="week">Due in the next 7 days</option><option value="month">Due in the next 30 days</option><option value="none">No date set</option></select>
+    <select id="fRegion" class="fmore" aria-label="Province"><option value="">Any province</option></select>
+    <select id="fSector" class="fmore" aria-label="Sector"><option value="">Any sector</option></select>
+    <select id="fContact" class="fmore" aria-label="Contact details"><option value="">Any contact</option><option value="phone">Has a phone number</option><option value="wa">Has WhatsApp</option><option value="email">Has an email address</option><option value="nophone">No phone number</option></select>
+    <select id="fWave" class="fmore" aria-label="Wave"><option value="">Any wave</option></select>
+    <select id="fSite" class="fmore" aria-label="Concept website"><option value="">Any concept site</option><option value="none">No concept website yet</option><option value="has">Has a concept website</option></select>
     <select id="fOwner" aria-label="Owner"><option value="">Anyone</option><option value="me">Mine</option><option value="none">Unassigned</option></select>
+    <button class="btn sm" type="button" id="fMore" aria-expanded="false" aria-controls="fRegion fSector fContact fWave fSite">More filters</button>
+    <button class="btn sm" type="button" id="fClear" hidden>Clear filters</button>
     <span class="count" id="lCount"></span>
   </div>
   <div id="bulkBar"></div>
@@ -1217,6 +1227,7 @@ dialog.rec .db{padding:20px 24px 48px}
 <dialog id="liDlg" class="fdlg wide" aria-labelledby="liT"><div class="bkr">
   <h2 id="liT">Leads list</h2>
   <p class="note" id="liSum" style="margin:0"></p>
+  <label class="f" id="liLineWrap">Offer they're for<select id="liLine"><option value="Web &amp; Digital">Website work</option><option value="Automations">Automations</option></select></label>
   <div class="grid2"><label class="f">Add new ones as<select id="liKind"><option value="auto">Decide per row (tenders when there is a closing date or reference)</option><option value="revamp">Website leads</option><option value="down">Site down</option><option value="tender" data-admin>Tenders and projects</option><option value="custom">Added by the team</option></select></label><label class="chk" style="align-self:end"><input type="checkbox" id="liUpd" checked> <span>Update the details of leads already in the list (stage, dates and notes you already have are kept)</span></label></div>
   <div><h3 style="margin:0 0 8px">Columns in your file</h3><div class="limap" id="liMap"></div></div>
   <div class="scroll bkrlist" id="liList"></div>
@@ -1429,6 +1440,8 @@ if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').fo
  /* Website revamps, sites that are down and tenders are MiraiStack's own lead types. */
  {const li=$('#leadsIntro');if(li)li.textContent='Every lead, from your lists and your team. Click a row to update it: stage, next date, owner, call notes and messages.';
   document.querySelectorAll('#fKind option[value="revamp"],#fKind option[value="down"],#fKind option[value="tender"],#liKind option[value="down"],#liKind option[value="tender"]').forEach(o=>o.remove());
+  /* Website work and Automations are MiraiStack's own two offers. */
+  document.querySelectorAll('#fLine,#liLineWrap').forEach(e=>e.remove());
   const rv=document.querySelector('#liKind option[value="revamp"]');if(rv)rv.textContent='Leads';const au=document.querySelector('#liKind option[value="auto"]');if(au)au.remove();}document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team, pipeline and branding'});
  const sp=document.querySelector('#v-settings .top p');if(sp)sp.textContent='Your team, their access, and the stages your leads move through.'}
 const PRICE=WS.home?PRICE_HOME:{...PRICE_HOME,packages:[],hosting:[],addons:[]};
@@ -1559,15 +1572,65 @@ function emptyState(){return `<div class="empty"><h2>No leads yet</h2><p>The sha
 function bindEmpty(){}
 
 /* ---------- leads table ---------- */
+/* Which of the two offers a lead is for. Leads from before the label count as website work. */
+const lineOf=l=>l.line==='Automations'?'Automations':'Web & Digital';
+/* Province, from the address: the province or a city named in it, else its postal code. */
+const REGION_NAMES=[
+ ['KwaZulu-Natal',/kwa-?zulu|\bkzn\b/i],['Gauteng',/gauteng/i],['Western Cape',/western cape/i],['Eastern Cape',/eastern cape/i],['Free State',/free state/i],['Mpumalanga',/mpumalanga/i],['North West',/north west|north-west/i],['Limpopo',/limpopo/i],['Northern Cape',/northern cape/i],
+ ['KwaZulu-Natal',/durban|pietermaritzburg|richards bay|newcastle|ladysmith|port shepstone|empangeni|umhlanga|ballito|pinetown|westville|amanzimtoti|margate|scottburgh|howick|kokstad|vryheid|dundee|eshowe|umkomaas|tongaat|verulam|shelly beach|salt rock|umdloti|kloof|hillcrest|chatsworth|phoenix|umlazi|queensburgh|kingsburgh|park rynie|umzinto|uvongo|ramsgate|port edward|mount edgecombe|la lucia|glenwood|musgrave|warner beach|mariannhill|gillitts|isipingo|anton lembede|magwaza maphalala|pixley ka ?seme/i],
+ ['Gauteng',/johannesburg|joburg|jozi|pretoria|tshwane|sandton|randburg|roodepoort|midrand|centurion|soweto|benoni|boksburg|germiston|kempton park|alberton|edenvale|fourways|rosebank|bryanston|krugersdorp|vereeniging|vanderbijlpark|melville|parktown|bedfordview|northcliff|brakpan|lenasia|tembisa|houghton|illovo|braamfontein|rivonia|hatfield|menlyn|brooklyn, pretoria/i],
+ ['Western Cape',/cape town|stellenbosch|paarl|somerset west|hermanus|george\b|knysna|mossel bay|worcester|brackenfell|kuils river|table view|strand\b|bellville|durbanville|franschhoek|plettenberg/i],
+ ['Eastern Cape',/gqeberha|port elizabeth|east london|mthatha|makhanda|grahamstown|jeffreys bay|addo|nieu-bethesda|queenstown|komani/i],
+ ['Free State',/bloemfontein|clarens|welkom|bethlehem|kroonstad|sasolburg|harrismith|parys/i],
+ ['Mpumalanga',/mbombela|nelspruit|white river|barberton|dullstroom|kaapsehoop|witbank|emalahleni|middelburg|secunda|sabie|hazyview|graskop/i],
+ ['North West',/rustenburg|hartbeespoort|potchefstroom|klerksdorp|mahikeng|mafikeng|brits/i],
+ ['Limpopo',/polokwane|louis trichardt|makhado|tzaneen|thohoyandou|bela-bela|mokopane|phalaborwa/i],
+ ['Northern Cape',/kimberley|upington|springbok|kuruman/i],
+ ['Gauteng',/\bGP\b/],['Limpopo',/\bLP\b/],['Eastern Cape',/\bEC\b/],['Western Cape',/\bWC\b/],['Mpumalanga',/\bMP\b/],['North West',/\bNW\b/],['Free State',/\bFS\b/],['Northern Cape',/\bNC\b/],
+ ['Outside South Africa',/international|remote|eswatini|swaziland|kenya|tanzania|zanzibar|malawi|zambia|botswana|namibia|lesotho|zimbabwe|mozambique|armenia|norway|spain|canada|\busa\b|united states|united kingdom|\buk\b|india|serbia|\buae\b|dubai|peru|colombia|germany|kosovo|maldives|montenegro|myanmar|uganda|thailand|saint lucia/i]];
+const pcRegion=n=>n<300?'Gauteng':n<500?'North West':n<1000?'Limpopo':n<1400?'Mpumalanga':n<2200?'Gauteng':n<2500?'Mpumalanga':n<2900?'North West':n<4731?'KwaZulu-Natal':n<6500?'Eastern Cape':n<8100?'Western Cape':n<9000?'Northern Cape':'Free State';
+function regionOf(l){if(l.region)return l.region;const a=String(l.address||l.location||'');if(!a.trim())return 'Not known';
+ for(const [r,re] of REGION_NAMES)if(re.test(a))return r;const pc=a.match(/(?:^|[\s,])(\d{4})\s*$/);return pc?pcRegion(+pc[1]):'Not known'}
+/* A short list of sectors from the free-text sector a lead was researched under. */
+const SECTORS=[['Health and medical',/dent|ophthalm|medical|doctor|\bgp\b|practitioner|physician|clinic|vet|physio|optom|chiro|psycholog|pharm|biokinetic|homeopath|aesthetic|dermat|urolog|surg|health|hospital|audiolog|dietit|occupational therap|speech therap/i],
+ ['Legal',/\blaw|attorney|lawyer|legal|conveyanc|immigration|notar/i],['Finance and insurance',/account|bookkeep|\btax|insur|broker|financ|audit|payroll/i],['Funeral services',/funeral/i],
+ ['Events and weddings',/event|wedding|d[eé]cor|\bdj\b|photograph|videograph|florist|marquee/i],['Beauty and fitness',/salon|beauty|day spa|nail|barber|hair|pilates|gym|fitness|crossfit|kickbox|yoga|martial/i],
+ ['Education and childcare',/school|creche|cr[eè]che|\becd\b|college|tutor|pre-primary|academy|training|learn|educat/i],['Motor',/automotive|\bmotor|mechanic|panel beat|towing|car hire|truck hire|bakkie|car service|auto repair|gearbox|tyre|clutch|cv joint/i],
+ ['Trades and home services',/plumb|electric|roof|pest|pool|security|armed response|air.?con|builder|renovat|carpent|paint|garage door|gate|solar|clean|handyman|waterproof|removal|hardware|cctv|fenc|geyser|steel|landscap|garden service|contractor/i],
+ ['Property',/property|body corporate|sectional|real ?estate|rental|letting/i],['Logistics and transport',/clearing|forwarding|freight|logistic|transport|shipping|carrier|courier/i],
+ ['Professional services',/recruit|architect|engineer|surveyor|interior design|consult/i],['Non-profits and churches',/\bnpo\b|\bngo\b|church|non-profit|charity|ministr/i],
+ ['Retail and wholesale',/\bstore|retail|wholesal|showroom|\bshop\b|bakery|deli\b|furniture/i],['Printing and signage',/print|\bsign|branding|embroider/i],
+ ['Hospitality and food',/guest|b&b|bed and breakfast|hotel|lodge|restaurant|caf[eé]|coffee|takeaway|food|cater|venue|self-catering|cottage|cabin|spa\b|tour|travel|dive|shuttle/i]];
+function sectorOf(l){if(l.kind==='tender')return 'Public sector (tenders)';const s=String(l.sector||'');if(!s.trim())return 'Not known';for(const [g,re] of SECTORS)if(re.test(s))return g;return 'Other'}
+const closedLead=l=>!isOpenLead(l)||DEAD_R.has(roleOf(l.stage))||WON_R.has(roleOf(l.stage));
+const dueOf=l=>l.kind==='tender'?l.closes:l.next;
+function dueMatch(l,f){const d=String(dueOf(l)||''),t=today(),has=/^\d{4}-\d\d-\d\d/.test(d);if(closedLead(l))return false;
+ return f==='none'?!has:has&&(f==='late'?d<t:f==='today'?d.slice(0,10)===t:d>=t&&d.slice(0,10)<=addDays(t,f==='week'?7:30))}
+const contactMatch=(l,f)=>f==='phone'?!!phoneOf(l):f==='wa'?!!String(l.wa||'').replace(/\D/g,''):f==='email'?/@/.test(l.email||''):!phoneOf(l);
+/* Options with how many leads each holds, rebuilt only when the counts change. */
+function fillCounted(id,groups){const s=$('#'+id);if(!s)return;const sig=groups.map(g=>g.join(':')).join('|');if(s.dataset.sig===sig)return;
+ const v=s.value;s.dataset.sig=sig;s.length=1;groups.forEach(([g,n])=>s.add(new Option(`${g} (${n})`,g)));s.value=v}
+const countBy=(A,fn,last)=>{const c=new Map();for(const l of A){const g=fn(l);c.set(g,(c.get(g)||0)+1)}return [...c].sort((a,b)=>(last.includes(a[0])?1:0)-(last.includes(b[0])?1:0)||b[1]-a[1]||a[0].localeCompare(b[0]))};
+const FILTER_IDS=['q','fLine','fKind','fStage','fOpen','fDue','fRegion','fSector','fContact','fWave','fSite','fOwner'];
+const fv=id=>{const e=$('#'+id);return e?e.value:''};
 function fillFilters(){
  const fs=$('#fStage');if(fs.options.length<2)[...STAGES,...TSTAGES.filter(s=>!STAGES.includes(s))].forEach(s=>fs.add(new Option(s,s)));
  const waves=[...new Set(arr().map(l=>l.wave).filter(Boolean))].sort();const fw=$('#fWave');
  if(fw.options.length-1!==waves.length){const v=fw.value;fw.length=1;waves.forEach(w=>fw.add(new Option(w,w)));fw.value=v}
+ const A=arr();fillCounted('fRegion',countBy(A,regionOf,['Not known']));fillCounted('fSector',countBy(A,sectorOf,['Other','Not known','Public sector (tenders)']));
+ $('#fClear').hidden=!FILTER_IDS.some(id=>fv(id).trim());
+ /* The extra filters stay open while any of them is set, and the button says how many are. */
+ const extra=[...document.querySelectorAll('#v-leads .fmore')].filter(e=>e.value).length,bar=$('#v-leads .filters');
+ if(extra)bar.classList.add('fx');const open=bar.classList.contains('fx'),fm=$('#fMore');
+ fm.textContent=open?'Fewer filters':'More filters'+(extra?` (${extra})`:'');fm.setAttribute('aria-expanded',String(open));
+ fm.disabled=open&&extra>0;fm.title=fm.disabled?'Clear the extra filters to tuck them away':'';
 }
 function filtered(){
  const q=$('#q').value.trim().toLowerCase(),k=$('#fKind').value,s=$('#fStage').value,w=$('#fWave').value,o=$('#fOwner').value,fs=$('#fSite').value;
+ const ln=fv('fLine'),op=fv('fOpen'),du=fv('fDue'),rg=fv('fRegion'),sc=fv('fSector'),ct=fv('fContact');
  const vf=(LVIEWS.find(v=>v[0]===lv)||LVIEWS[0])[2];
  return arr().filter(l=>vf(l)&&(!k||l.kind===k)&&(!fs||(l.kind!=='tender'&&(fs==='has'?!!l.concept:!l.concept)))&&(!s||l.stage===s)&&(!w||l.wave===w)&&(!o||(o==='me'?l.owner===me:!l.owner))&&
+  (!ln||lineOf(l)===ln)&&(!op||(op==='open')!==closedLead(l))&&(!du||dueMatch(l,du))&&(!rg||regionOf(l)===rg)&&(!sc||sectorOf(l)===sc)&&(!ct||contactMatch(l,ct))&&
   (!q||[l.name,l.sector,l.dm,l.contact,l.email,l.phone,l.research,l.address,l.need,l.ref,l.log&&JSON.stringify(l.log)].join(' ').toLowerCase().includes(q)))
  .sort((a,b)=>(a.next||a.closes||'9').localeCompare(b.next||b.closes||'9')||String(a.name).localeCompare(b.name));
 }
@@ -1709,7 +1772,9 @@ document.addEventListener('click',async e=>{
  const p=e.target.closest('[data-prop]');if(p){if($('#dlg').open)$('#dlg').close();startProp(p.dataset.prop);location.hash='proposals';}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-open]'))openLead(e.target.dataset.open)});
-['q','fKind','fStage','fWave','fOwner','fSite'].forEach(i=>$('#'+i).addEventListener('input',()=>{lPage=0;renderLeads()}));
+FILTER_IDS.forEach(i=>{const e=$('#'+i);if(e)e.addEventListener('input',()=>{lPage=0;renderLeads()})});
+$('#fMore').addEventListener('click',()=>{$('#v-leads .filters').classList.toggle('fx');fillFilters()});
+$('#fClear').addEventListener('click',()=>{FILTER_IDS.forEach(i=>{const e=$('#'+i);if(e)e.value=''});lPage=0;renderLeads();$('#q').focus()});
 $('#lViews').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;lv=b.dataset.lv;lPage=0;renderLeads()});
 $('#leadsBody').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;lPage=Math.max(0,lPage+ +b.dataset.pg);renderLeads();$('#v-leads').scrollIntoView({block:'start'})});
 $('#leadsBody').addEventListener('change',e=>{if(e.target.id!=='lPer')return;lPer=+e.target.value;localStorage.setItem('lPer',lPer);lPage=0;renderLeads()});
@@ -2973,6 +3038,7 @@ function liBuild(){const idx={};li.map.forEach((f,i)=>{if(f&&idx[f]==null)idx[f]
   for(const k of ['services','docsHave'])if(g(k))v[k]=g(k).split(/[;|\n]|,\s*/).map(x=>x.trim()).filter(Boolean).slice(0,40);
   const kt=g('kind').toLowerCase(),auto=/tender|rfq|rfp|bid|project/.test(kt)?'tender':/down|offline/.test(kt)?'down':/revamp|web/.test(kt)?'revamp':(v.closes||v.ref)?'tender':'revamp';
   const ex=byN.get(nk(name))||(v.site&&byD.get(v.site))||(v.email&&byE.get(v.email.toLowerCase().split(/[\s;,]/)[0]))||null,kind=ex?ex.kind:(pick==='auto'?auto:pick);
+  if(!ex&&$('#liLine'))v.line=$('#liLine').value;
   if(g('stage')){const st=(kind==='tender'?TSTAGES:STAGES).find(x=>x.toLowerCase()===g('stage').toLowerCase());if(st)v.stage=st}
   if(kind!=='tender'){delete v.closes;delete v.ref;delete v.need;delete v.budget}else{delete v.pains;delete v.price;delete v.docsHave;if(v.dm){v.contact=v.dm;delete v.dm}if(v.address){v.location=v.address;delete v.address}delete v.next}
   let ch=null;if(ex){ch={};for(const [k,x] of Object.entries(v)){if(k==='name')continue;const cur=ex[k];if(['research','pains','need','stage','next','owner'].includes(k)&&cur)continue;if(JSON.stringify(cur??'')!==JSON.stringify(x))ch[k]=x}}
