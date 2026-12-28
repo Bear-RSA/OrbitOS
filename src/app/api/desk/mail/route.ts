@@ -1,5 +1,7 @@
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
+import { toDateKeyInZone } from "@/lib/utils/dates";
+import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 import { explainMailError, openMailbox } from "@/lib/desk/mailer";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead } from "@/lib/desk/roles";
@@ -43,8 +45,8 @@ export async function POST(req: Request) {
       const subject = String(b.subject || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200);
       let text = String(b.text || "").trim().slice(0, 20_000);
       if (!subject || !text) return deskJson({ error: "Add a subject and a message" }, 400);
-      // POPIA: every outreach email carries an opt-out.
-      if (!/unsubscribe|opt[ -]out|rather not hear from us/i.test(text)) text += `\n\n${OPT_OUT}`;
+      // POPIA: every outreach email carries an opt-out. Invoices, receipts and payslips (`money`) are not marketing.
+      if (b.money !== true && !/unsubscribe|opt[ -]out|rather not hear from us/i.test(text)) text += `\n\n${OPT_OUT}`;
 
       const attach = b.attach as { name?: unknown; type?: unknown; data?: unknown } | undefined;
       const attachments = [];
@@ -86,7 +88,7 @@ export async function POST(req: Request) {
           text: `Email sent to ${to.join(", ")}: ${subject}`,
           email: { to, subject, id: info.messageId || "" },
         };
-        const lastTouch = new Date().toISOString().slice(0, 10);
+        const lastTouch = toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
         try {
           await mutateDesk(
             caller.orgId,

@@ -1,4 +1,6 @@
 import { cleanPayslip, payslipTotals } from "@/lib/desk/payslip";
+import { toDateKeyInZone } from "@/lib/utils/dates";
+import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 import {
   accountDigits,
   accountTypeOf,
@@ -104,6 +106,6 @@ export function payoutRecord(
 /** The payslip fields to set for a payout as it now stands. */
 export function slipUpdate(payout: SlipPayout): Doc {
   return payout.state === "paid"
-    ? { payout, status: "Paid", paidAt: payout.paidOn || new Date().toISOString().slice(0, 10) }
+    ? { payout, status: "Paid", paidAt: payout.paidOn || toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE) }
     : { payout };
 }

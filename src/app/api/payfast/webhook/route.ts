@@ -1,11 +1,9 @@
-"use server";
-
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase/admin";
 import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
 import { resolve4 } from "node:dns/promises";
 import { cancelPayfastSubscription, fromPayfast, itnSignatureValid, parseItn, payfastConfirms } from "@/lib/payments/payfast";
-import { TIER_DEFINITIONS, paymentCoversTier, type SubscriptionTier } from "@/types/subscription";
+import { TIER_DEFINITIONS, paidThrough, paymentCoversTier, type SubscriptionTier } from "@/types/subscription";
 
 /* ------------------------------------------------------------------ */
 /*  Payfast ITN (Instant Transaction Notification) Webhook             */
@@ -116,28 +114,83 @@ export async function POST(req: NextRequest) {
       // (startPlanCheckoutAction). Otherwise a stranger could pay to make
       // their subscription the workspace's, then cancel it.
       const current = orgSnap.data()?.subscription ?? {};
+
+      // A subscription this workspace replaced, whose cancel PayFast didn't
+      // confirm, keeps billing under its old reference. Its payments must
+      // never move the workspace back to the old plan (and cancel the new
+      // one), so they change nothing until it is cancelled by hand.
+      const pending: unknown[] = Array.isArray(current.payfastCancelPending) ? current.payfastCancelPending : [];
+      if (payfastSubscriptionId && pending.includes(payfastSubscriptionId)) {
+        console.error("[Payfast ITN] Payment under a replaced subscription that is still to be cancelled; cancel it in PayFast:", { orgId, token: payfastSubscriptionId });
+        return new NextResponse("OK", { status: 200 });
+      }
+
       const renewal =
         Boolean(current.payfastSubscriptionId) &&
         current.payfastSubscriptionId === payfastSubscriptionId &&
         current.tier === activeTier;
-      if (!renewal) {
-        const checkoutRef = data.custom_str3 ?? "";
-        const checkout = /^[A-Za-z0-9]{10,40}$/.test(checkoutRef)
-          ? (await adminDb.collection("payfastCheckouts").doc(checkoutRef).get()).data()
-          : undefined;
-        if (!checkout || checkout.orgId !== orgId || checkout.tier !== activeTier) {
-          console.error("[Payfast ITN] Payment without this workspace's checkout reference:", { orgId, tier: activeTier });
+
+      // Each checkout reference belongs to the one subscription its first
+      // payment created (the token is stored on it, below). Recurring
+      // payments carry the reference they started with, so a payment whose
+      // token differs from the stored one is another subscription reusing
+      // the reference, and changes nothing.
+      const checkoutRef = data.custom_str3 ?? "";
+      const checkoutDoc = /^[A-Za-z0-9]{10,40}$/.test(checkoutRef)
+        ? adminDb.collection("payfastCheckouts").doc(checkoutRef)
+        : null;
+      let checkout: FirebaseFirestore.DocumentData | undefined;
+      if (renewal) {
+        checkout = checkoutDoc ? (await checkoutDoc.get()).data() : undefined;
+        if (checkout?.token && checkout.token !== payfastSubscriptionId) {
+          console.error("[Payfast ITN] Checkout reference belongs to another subscription:", { orgId });
           return new NextResponse("OK", { status: 200 });
         }
+        // A reference made before tokens were stored is bound on renewal.
+        if (checkoutDoc && checkout && !checkout.token && checkout.orgId === orgId && payfastSubscriptionId) {
+          await checkoutDoc.update({ token: payfastSubscriptionId, boundAt: now });
+        }
+      } else {
+        // The first payment for a reference binds its token, in a
+        // transaction so two notices can't both claim it. A retried
+        // notice for the same token still applies.
+        const verdict = checkoutDoc
+          ? await adminDb.runTransaction(async (tx) => {
+              const snap = await tx.get(checkoutDoc);
+              const c = snap.data();
+              if (!c || c.orgId !== orgId || c.tier !== activeTier) return { ok: false as const, why: "foreign" };
+              if (c.token && c.token !== payfastSubscriptionId) return { ok: false as const, why: "bound" };
+              if (!c.token) tx.update(checkoutDoc, { token: payfastSubscriptionId, boundAt: now });
+              return { ok: true as const, checkout: c };
+            })
+          : { ok: false as const, why: "foreign" };
+        if (!verdict.ok) {
+          console.error(
+            verdict.why === "bound"
+              ? "[Payfast ITN] Checkout reference belongs to another subscription:"
+              : "[Payfast ITN] Payment without this workspace's checkout reference:",
+            { orgId, tier: activeTier }
+          );
+          return new NextResponse("OK", { status: 200 });
+        }
+        checkout = verdict.checkout;
       }
+
+      // Paid through the next billing date plus a grace; with no renewal
+      // by then the plan counts as Free (tierInForce). Yearly or monthly as
+      // the checkout was made, or by the amount for a renewal without one.
+      const yearly = checkout
+        ? checkout.yearly === true
+        : tierDef.annualPriceZAR > 0 && amountPaid >= tierDef.annualPriceZAR;
 
       await orgRef.update({
         "subscription.tier": activeTier,
         "subscription.status": "active",
-        "subscription.billing": tierDef.annualPriceZAR > 0 && amountPaid >= tierDef.annualPriceZAR ? "yearly" : "monthly",
+        "subscription.billing": yearly ? "yearly" : "monthly",
         "subscription.trialEndsAt": FieldValue.delete(),
         "subscription.payfastSubscriptionId": payfastSubscriptionId || null,
         "subscription.currentPeriodStart": now,
+        "subscription.currentPeriodEnd": AdminTimestamp.fromMillis(paidThrough(now.toMillis(), yearly)),
         "subscription.updatedAt": now,
       });
 

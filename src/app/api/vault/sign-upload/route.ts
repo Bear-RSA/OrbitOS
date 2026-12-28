@@ -9,6 +9,7 @@ import {
   vaultStorageAllowance,
 } from "@/lib/vault/ceiling";
 import { isVaultCategory, DEFAULT_VAULT_CATEGORY } from "@/types/vault";
+import { vaultFolder } from "@/lib/vault/folder";
 import { canOpenPage } from "@/lib/access/pages";
 import { pageRefusal } from "@/lib/auth/caller";
 import { isWorkspaceRole } from "@/lib/members/rank";
@@ -94,7 +95,10 @@ export async function POST(req: NextRequest) {
 
     /* ── Signature ── */
     const timestamp = Math.round(Date.now() / 1000);
-    const folder = `vault/${orgId}/${category}`;
+    /* registerVaultDocumentAction files only public_ids inside this
+       folder (isOwnVaultPublicId), and reads the size back from
+       Cloudinary: the size above is the browser's claim. */
+    const folder = vaultFolder(orgId, category);
 
     /* Vault assets are uploaded as `authenticated`, not with Cloudinary's
        default public `upload` type, and that single word is what makes

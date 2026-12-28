@@ -7,7 +7,8 @@ import { adminAuth, adminDb } from "@/lib/firebase/admin";
 import { repointToOurHandler } from "@/lib/auth/reset-link";
 import { sendLoginCreatedEmail } from "@/lib/email/sendLoginCreatedEmail";
 import type { MemberInvite } from "@/types/member";
-import { Timestamp as AdminTimestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp as AdminTimestamp } from "firebase-admin/firestore";
+import { cleanDisplayName, nameRefusal } from "@/lib/members/display-name";
 import { getAppUrl } from "@/lib/utils/getAppUrl";
 import { sendInviteEmail } from "@/lib/email/sendInviteEmail";
 import { nanoid } from "@/lib/utils/nanoid";
@@ -321,6 +322,8 @@ export async function redeemInviteAction(payload: RedeemPayload): Promise<{ succ
     }
 
     // 3. Identity Match Verification
+    //    No email_verified check here, on purpose: the token only ever travels in the email sent
+    //    to this address, so holding it is the proof that the address is theirs.
     if (invite.email !== email) {
       return { success: false, error: "This invite was sent to a different email. Sign in with that email to accept it." };
     }
@@ -366,10 +369,16 @@ export async function redeemInviteAction(payload: RedeemPayload): Promise<{ succ
       // Already in this workspace (the owner's own address, or a second
       // link to a member). Consume the invite; leave the role alone.
     } else if (userSnap.exists) {
-      // Existing user — only attach org membership
+      // Existing user — attach org membership. A department from another workspace means nothing
+      // here, and a name someone in this workspace (or its desk records) already goes by is
+      // cleared, so member onboarding asks them for one (lib/members/display-name).
+      const theirName = cleanDisplayName(userSnap.data()?.name);
+      const nameTaken = theirName !== "" && (await nameRefusal(invite.orgId, uid, theirName)) !== null;
       batch.set(userRef, {
         orgId: invite.orgId,
         role: "MEMBER",
+        departmentId: FieldValue.delete(),
+        ...(nameTaken && { name: "" }),
       }, { merge: true });
     } else {
       // First-time invited user — create a complete minimal profile
@@ -478,6 +487,8 @@ export async function createLoginAction(payload: { name: string; email: string; 
     const name = String(payload?.name ?? "").replace(/\s+/g, " ").trim();
     if (!EMAIL.test(email) || email.length > 200) return { success: false, error: "Check the email address." };
     if (name.length < 2 || name.length > 80) return { success: false, error: "Add their full name." };
+    const nameIssue = await nameRefusal(orgId, "", name);
+    if (nameIssue) return { success: false, error: nameIssue.replace("Add a surname or initial so people can tell you apart.", "Add their surname or an initial so people can tell them apart.") };
     const access = parseAccessGrant(payload?.access, hasDesk(orgId));
     if (!access) return { success: false, error: "Choose their access first." };
 

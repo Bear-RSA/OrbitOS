@@ -323,7 +323,14 @@ export interface OrgSubscription {
   /** Extras bought on top of the plan, set by sales (scripts/set-plan.js). */
   addOns?: PlanAddOns;
   payfastSubscriptionId?: string;
+  /** PayFast tokens replaced by a plan change that PayFast didn't confirm cancelling. Their payments are ignored. */
+  payfastCancelPending?: string[];
   currentPeriodStart?: Timestamp;
+  /**
+   * Set only by PayFast payments: the next billing date plus
+   * PAYMENT_GRACE_DAYS. Once it passes with no renewal the plan counts as
+   * Free (paidPeriodLapsed). Plans set by sales leave it unset.
+   */
   currentPeriodEnd?: Timestamp;
   updatedAt: Timestamp;
 }
@@ -353,8 +360,55 @@ export const TRIAL_DAYS = 14;
 export const TRIAL_TIER: SubscriptionTier = "studio_core";
 
 /**
- * The plan in force: a trial that has run out counts as Free. Pure, so
- * the resolver, the billing panel and the tests all agree.
+ * Days a plan paid through PayFast stays on after its billing date. PayFast
+ * retries a failed charge for a few days, and a renewal notice can arrive
+ * late, so a workspace is not dropped to Free the morning the card is due.
+ */
+export const PAYMENT_GRACE_DAYS = 7;
+
+/**
+ * When a PayFast payment made at `fromMs` stops covering the plan: the next
+ * billing date (a month or a year on, the day clamped to the month's end,
+ * so 31 January is paid through 28 February) plus the grace days.
+ */
+export function paidThrough(fromMs: number, yearly: boolean): number {
+  const d = new Date(fromMs);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + (yearly ? 12 : 1));
+  const lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, lastDay));
+  return d.getTime() + PAYMENT_GRACE_DAYS * 86_400_000;
+}
+
+/** Milliseconds from a Firestore Timestamp (client or admin), a number or a Date; NaN otherwise. */
+function millisOf(value: unknown): number {
+  if (typeof value === "number") return value;
+  if (value instanceof Date) return value.getTime();
+  if (value && typeof value === "object") {
+    const v = value as { toMillis?: () => number; seconds?: number; _seconds?: number };
+    if (typeof v.toMillis === "function") return v.toMillis();
+    if (typeof v.seconds === "number") return v.seconds * 1000;
+    if (typeof v._seconds === "number") return v._seconds * 1000;
+  }
+  return NaN;
+}
+
+/**
+ * A plan paid through PayFast whose paid period, grace included, has run
+ * out: the renewal never came. Plans set by sales have no PayFast
+ * subscription and no paid period, so they never lapse here.
+ */
+export function paidPeriodLapsed(sub: Partial<OrgSubscription> | null | undefined, now = Date.now()): boolean {
+  if (!sub?.payfastSubscriptionId || sub.currentPeriodEnd == null) return false;
+  const ends = millisOf(sub.currentPeriodEnd);
+  return Number.isFinite(ends) && ends <= now;
+}
+
+/**
+ * The plan in force: a trial that has run out, or a PayFast plan whose
+ * paid period has run out, counts as Free. Pure, so the resolver, the
+ * billing panel and the tests all agree.
  */
 export function tierInForce(sub: Partial<OrgSubscription> | null | undefined, now = Date.now()): SubscriptionTier {
   const tier = sub?.tier && Object.prototype.hasOwnProperty.call(TIER_DEFINITIONS, sub.tier) ? sub.tier : DEFAULT_SUBSCRIPTION_TIER;
@@ -362,6 +416,7 @@ export function tierInForce(sub: Partial<OrgSubscription> | null | undefined, no
     const ends = Number(sub.trialEndsAt);
     if (!Number.isFinite(ends) || ends <= now) return DEFAULT_SUBSCRIPTION_TIER;
   }
+  if (paidPeriodLapsed(sub, now)) return DEFAULT_SUBSCRIPTION_TIER;
   return tier;
 }
 

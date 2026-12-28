@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
 import { db } from "@/lib/firebase/client";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
+import { saveProfileAction } from "@/app/actions/profile";
 import { OrbitLoader } from "@/components/brand/orbit-loader";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -148,11 +149,17 @@ export default function MemberOnboardingPage() {
     setError(null);
 
     try {
-      await updateDoc(doc(db, "users", memberProfile.id), {
+      // Through the server: the name is checked against the workspace (lib/members/display-name).
+      const res = await saveProfileAction({
         name: name.trim(),
         ...(roleDescriptor.trim() && { roleDescriptor: roleDescriptor.trim() }),
         ...(bio.trim() && { bio: bio.trim() }),
       });
+      if (!res.success) {
+        setError(res.error);
+        setIsSubmitting(false);
+        return;
+      }
       router.push("/dashboard");
     } catch {
       setError("Couldn't save your profile. Try again.");

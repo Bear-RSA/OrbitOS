@@ -89,6 +89,8 @@ describe("cancelSubscriptionAction", () => {
     docs.set("organizations/org1", { subscription: { tier: "foundational", status: "active", payfastSubscriptionId: "tokA" } });
     const res = await cancelSubscriptionAction();
     expect(res.success).toBe(false);
+    // The billing panel shows this sentence as it is.
+    expect(res.error).toMatch(/couldn't stop the billing at PayFast/i);
     expect(updates).toHaveLength(0);
   });
 

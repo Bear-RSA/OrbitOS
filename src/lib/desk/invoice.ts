@@ -160,14 +160,18 @@ export function invoiceProblems(inv: Invoice, co: InvoiceCompany): string[] {
   return p;
 }
 
+/**
+ * Rounded to the cent at each step, as printed: each line, then VAT, the total and the deposit. The balance
+ * is the total less the deposit as printed, so a deposit and its balance always add up to the total.
+ */
 export function invoiceTotals(inv: Invoice, co: InvoiceCompany) {
-  const sub = inv.lines.reduce((s, l) => s + l.qty * l.price, 0);
-  const vat = co.vat ? sub * VAT_RATE : 0;
-  const total = sub + vat;
-  const share = total * (inv.pct / 100);
-  const due = inv.kind === "deposit" ? share : inv.kind === "balance" ? total - share : total;
-  const r2 = (n: number) => Math.round(n * 100) / 100;
-  return { sub: r2(sub), vat: r2(vat), total: r2(total), share: r2(share), due: r2(due), monthly: inv.lines.some((l) => l.monthly) };
+  const r2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+  const sub = r2(inv.lines.reduce((s, l) => s + r2(l.qty * l.price), 0));
+  const vat = co.vat ? r2(sub * VAT_RATE) : 0;
+  const total = r2(sub + vat);
+  const share = r2(total * (inv.pct / 100));
+  const due = inv.kind === "deposit" ? share : inv.kind === "balance" ? r2(total - share) : total;
+  return { sub, vat, total, share, due, monthly: inv.lines.some((l) => l.monthly) };
 }
 
 export const esc = (s: unknown) =>

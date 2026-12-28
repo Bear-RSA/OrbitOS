@@ -30,6 +30,16 @@ describe("invoiceTotals", () => {
     expect(invoiceTotals(inv({ kind: "deposit", pct: 50 }), co).due).toBe(1124.5);
     expect(invoiceTotals(inv({ kind: "balance", pct: 40 }), co).due).toBe(1349.4);
   });
+
+  it("rounds to the cent as printed, so a deposit and its balance add up to the total", () => {
+    const odd = inv({ lines: [{ name: "Hours", qty: 3, price: 333.33 }], kind: "deposit", pct: 33 });
+    const vatCo = { ...co, vat: "4000000000" };
+    const dep = invoiceTotals(odd, vatCo);
+    const bal = invoiceTotals({ ...odd, kind: "balance" }, vatCo);
+    expect(dep).toMatchObject({ sub: 999.99, vat: 150, total: 1149.99, due: 379.5 });
+    expect(bal.due).toBe(770.49);
+    expect(Math.round((dep.due + bal.due) * 100)).toBe(Math.round(dep.total * 100));
+  });
 });
 
 describe("cleanInvoice", () => {

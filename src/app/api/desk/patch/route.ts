@@ -2,12 +2,15 @@ import { cleanBusinessEmails } from "@/lib/desk/business-emails";
 import { deskJson, readJson, withDeskCaller } from "@/lib/desk/http";
 import { DeskOpError, validateOps } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
-import { viewFor } from "@/lib/desk/roles";
+import { isDeskAdmin, viewFor } from "@/lib/desk/roles";
 import { mutateDesk, readDeskCollections, readDeskState } from "@/lib/desk/store";
 import { payrollRefusal } from "@/lib/desk/plan-gates";
 import { cleanPipeline } from "@/lib/desk/pipeline";
 import { cleanBrand } from "@/lib/desk/paper-look";
 import { planLimit, resolveOrgPlan } from "@/lib/auth/permissions";
+
+/** Records whose number must be unique within the workspace, by collection. */
+const NUMBERED: Record<string, string> = { invoices: "Invoice", receipts: "Receipt", payslips: "Payslip" };
 
 /* Saves a batch of the page's changes. They are recorded under the
    caller's own OrbitOS name: a name sent by the page is ignored. */
@@ -59,8 +62,29 @@ export async function POST(req: Request) {
           if (refusal) return deskJson({ error: refusal, plan: "payroll" }, 403);
         }
       }
+      // Numbers are worked out on the page, so two people can reach for the same next number at once:
+      // a number another invoice, receipt or payslip already carries is refused (VAT invoices must be unique).
+      const numbered = ops.filter(
+        (op) => NUMBERED[op.col] && op.set && typeof op.set === "object" && typeof (op.set as Record<string, unknown>).number === "string" && (op.set as Record<string, unknown>).number
+      );
+      if (numbered.length) {
+        const cols = [...new Set(numbered.map((op) => op.col))];
+        const existing = await readDeskCollections(caller.orgId, cols);
+        for (const op of numbered) {
+          const no = String((op.set as Record<string, unknown>).number).trim();
+          // A record keeping the number it already has is fine, even where older records share it.
+          if (existing[op.col].some((d) => String(d.id) === op.id && String(d.number || "").trim() === no)) continue;
+          const clash = existing[op.col].some((d) => String(d.id) !== op.id && String(d.number || "").trim() === no) ||
+            numbered.some((o) => o !== op && o.col === op.col && o.id !== op.id && String((o.set as Record<string, unknown>).number).trim() === no);
+          if (clash) return deskJson({ error: `${NUMBERED[op.col]} number ${no} is already used. Refresh the page to get the next number.` }, 409);
+        }
+      }
       const who = await readDeskWho(caller.orgId, caller.uid);
-      await mutateDesk(caller.orgId, ops, caller.name, who);
+      const done = await mutateDesk(caller.orgId, ops, caller.name, who);
+      // An admin sees the whole desk, so the records this save touched are all the page needs to stay current:
+      // re-reading and sending every lead on each click costs thousands of reads and megabytes. An employee's
+      // view depends on which leads are theirs, which a change can alter, so they still get their whole view.
+      if (isDeskAdmin(who)) return deskJson({ changes: done.changed, history: done.history, me: caller.name, role: who.role });
       return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role });
     } catch (err) {
       if (err instanceof DeskOpError) return deskJson({ error: err.message }, err.status);

@@ -28,7 +28,31 @@ function sessionCookieOptions(maxAgeSeconds: number) {
   };
 }
 
+/**
+ * Only the app's own fetch may mint a session. A form on another site can post here but can't
+ * send JSON (that needs a CORS preflight we never answer), and a browser names the page it came
+ * from in Origin. Without both checks, another site could sign a visitor into the attacker's
+ * account (login CSRF), and whatever they typed next would land in that account.
+ *
+ * No freshness check on the token's auth_time: the auth provider re-mints this cookie from the
+ * browser's saved Firebase sign-in on every load, which can be weeks old by design.
+ */
+function fromOurOwnPage(req: NextRequest): boolean {
+  const type = req.headers.get("content-type") ?? "";
+  if (!type.toLowerCase().startsWith("application/json")) return false;
+  const origin = req.headers.get("origin");
+  if (!origin) return true; // same-origin fetches may leave it out; the JSON check still holds
+  try {
+    return new URL(origin).host === (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host);
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(req: NextRequest) {
+  if (!fromOurOwnPage(req)) {
+    return NextResponse.json({ error: "Sign in from OrbitOS itself." }, { status: 403 });
+  }
   try {
     const body = await req.json();
     const idToken = body?.idToken;

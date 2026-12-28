@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Loader } from "@/components/ui/loader";
-import { db } from "@/lib/firebase/client";
-import { doc, updateDoc } from "firebase/firestore";
+import { saveProfileAction } from "@/app/actions/profile";
 import { signOut as firebaseSignOut } from "@/lib/firebase/auth";
 import { Member } from "@/types/member";
 import { Camera, X, LogOut, Check } from "lucide-react";
@@ -26,6 +25,7 @@ export function ProfileModal({ open, onOpenChange, user }: ProfileModalProps) {
   const [name, setName] = useState(user.name);
   const [roleDescriptor, setRoleDescriptor] = useState<string>(user.roleDescriptor || "");
   const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   const handleSignOut = async () => {
@@ -44,11 +44,13 @@ export function ProfileModal({ open, onOpenChange, user }: ProfileModalProps) {
   const handleSave = async () => {
     if ((name === user.name && roleDescriptor === (user.roleDescriptor || "")) || !name.trim()) return;
     setIsSaving(true);
+    setSaveError(null);
     try {
-      await updateDoc(doc(db, "users", user.id), {
-        name: name.trim(),
-        roleDescriptor: roleDescriptor.trim()
-      });
+      const res = await saveProfileAction({ name: name.trim(), roleDescriptor: roleDescriptor.trim() });
+      if (!res.success) {
+        setSaveError(res.error);
+        return;
+      }
       onOpenChange(false);
     } catch (err) {
       console.error("Failed to update profile", err);
@@ -144,6 +146,9 @@ export function ProfileModal({ open, onOpenChange, user }: ProfileModalProps) {
             </div>
           </div>
 
+          {saveError && (
+            <p role="alert" className="px-8 pt-4 text-[12px] leading-snug text-orbit-red">{saveError}</p>
+          )}
           {/* Action Footer */}
           <div className="p-8 bg-surface-control/50 flex items-center justify-between">
             <div className="px-6 py-2 bg-surface-sunken rounded-full text-[12px] text-ink-dim">

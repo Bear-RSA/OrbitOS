@@ -8,6 +8,7 @@ import { resolveApiTokenLimit } from "@/lib/auth/permissions";
 import {
   MAX_BODY_BYTES,
   admitRequest,
+  effectiveTokenLimit,
   isAddressBlocked,
   recordAuthFailure,
   type RequestKind,
@@ -20,6 +21,7 @@ import {
   hashToken,
   isExpired,
   readBearer,
+  withinTokenAllowance,
   type StoredToken,
   type TokenScope,
 } from "./tokens";
@@ -36,7 +38,8 @@ import {
 /*    4. its owner is still in that workspace (one read)               */
 /*    5. the workspace has not switched the API off (cached)           */
 /*    6. the scope covers this route, and so do the pages its owner    */
-/*       was given; the plan allows tokens (cached)                    */
+/*       was given; the plan allows tokens (cached), and this one is   */
+/*       within the holder's plan limit (one query)                    */
 /*    7. the per-token throttle admits it (one transaction)            */
 /*    8. the body is under the size cap                                */
 /*                                                                     */
@@ -142,8 +145,25 @@ async function authenticate(headers: Headers, scope: TokenScope, kind: RequestKi
   // A token reaches no further than the person holding it.
   if (page && !canOpenPage(user, page)) return refuse(403, pageRefusal(page));
 
-  if ((await resolveApiTokenLimit(stored.orgId)) === 0) {
+  const tierLimit = await resolveApiTokenLimit(stored.orgId);
+  if (tierLimit === 0) {
     return refuse(402, "API access needs a paid plan.");
+  }
+
+  // After a downgrade a person can hold more tokens than the plan allows.
+  // Their oldest live tokens, up to the limit, keep working; the rest stop
+  // until some are revoked. -1 (no plan limit, or limits not enforced)
+  // skips the query: creation already caps tokens at the hard ceiling.
+  if (tierLimit !== -1) {
+    const limit = effectiveTokenLimit(tierLimit);
+    const heldSnap = await adminDb.collection(TOKEN_COLLECTION).where("uid", "==", stored.uid).get();
+    const held = heldSnap.docs.map((doc) => ({ id: doc.id, ...(doc.data() as StoredToken) }));
+    if (!withinTokenAllowance(held, tokenId, stored.orgId, limit, now)) {
+      return refuse(
+        402,
+        `Your plan allows ${limit} token${limit === 1 ? "" : "s"} per person, and this one is over that. Revoke one in Settings to use it, or upgrade.`
+      );
+    }
   }
 
   const throttleRef = adminDb.collection(THROTTLE_COLLECTION).doc(tokenId);

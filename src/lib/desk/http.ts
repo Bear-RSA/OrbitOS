@@ -11,8 +11,24 @@ import { readDeskWho } from "./people";
 /*  of its own.                                                        */
 /* ------------------------------------------------------------------ */
 
+/** Answers over this size are streamed: Vercel refuses a non-streamed function response over 4.5 MB. */
+const STREAM_OVER = 1_000_000;
+const CHUNK = 256 * 1024;
+
 export function deskJson(body: unknown, status = 200): NextResponse {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  const headers = { "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" };
+  const bytes = new TextEncoder().encode(JSON.stringify(body));
+  if (bytes.length <= STREAM_OVER) return new NextResponse(bytes, { status, headers });
+  // A whole desk (every lead with its notes, and the history) can pass the limit, so it goes out in pieces.
+  let at = 0;
+  const stream = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (at >= bytes.length) return controller.close();
+      controller.enqueue(bytes.subarray(at, at + CHUNK));
+      at += CHUNK;
+    },
+  });
+  return new NextResponse(stream, { status, headers });
 }
 
 type DeskCaller = Extract<Awaited<ReturnType<typeof requireDeskCaller>>, { ok: true }>;

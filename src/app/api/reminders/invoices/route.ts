@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { readReminders, sendReminders } from "@/lib/desk/reminders-send";
+import { cleanReminderPolicy } from "@/lib/desk/reminders";
+import { readDeskItem } from "@/lib/desk/store";
 import { adminDb } from "@/lib/firebase/admin";
 import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
 
@@ -19,6 +21,10 @@ import { planAllows, resolveOrgPlan } from "@/lib/auth/permissions";
 
 export const maxDuration = 60;
 
+/** Workspaces handled at once, and when to stop starting new ones so the run ends inside maxDuration. */
+const AT_ONCE = 6;
+const STOP_STARTING_MS = 48_000;
+
 export async function POST(req: NextRequest) {
   if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -34,18 +40,23 @@ export async function POST(req: NextRequest) {
   }
 
   const results: Record<string, unknown>[] = [];
-  for (const orgId of orgIds) {
+  const started = Date.now();
+  const notReached: string[] = [];
+  const runOne = async (orgId: string) => {
     try {
+      // The setting first (one read): most workspaces have no automatic sending, and need no invoices read.
+      const quick = cleanReminderPolicy(await readDeskItem(orgId, "settings", "reminders"));
+      if (!quick.on || !quick.auto || !quick.from) return;
       const book = await readReminders(orgId);
       const { policy } = book;
-      if (!policy.on || !policy.auto || !policy.from) continue;
+      if (!policy.on || !policy.auto || !policy.from) return;
       if (!planAllows(await resolveOrgPlan(orgId), "reminders")) {
         results.push({ orgId, skipped: "Not on this workspace's plan" });
-        continue;
+        return;
       }
       if (dryRun) {
         results.push({ orgId, dryRun: true, from: policy.from.email, due: book.due.map((d) => ({ number: d.number, step: d.step, to: d.to })) });
-        continue;
+        return;
       }
       const run = await sendReminders({ orgId, sender: { uid: policy.from.uid, name: policy.from.name }, auto: true });
       console.log(`[Reminders] ${orgId} ${book.today}: ${run.sent.length} sent, ${run.failed.length} failed`);
@@ -54,8 +65,23 @@ export async function POST(req: NextRequest) {
       console.error("[Reminders] Morning run failed for", orgId, err);
       results.push({ orgId, error: (err as Error)?.message || "Internal error" });
     }
-  }
-  return NextResponse.json({ workspaces: orgIds.length, runs: results });
+  };
+  // A few workspaces at a time, so one slow mailbox doesn't hold up the rest; none is started too late to finish.
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: AT_ONCE }, async () => {
+      while (next < orgIds.length) {
+        const orgId = orgIds[next++];
+        if (Date.now() - started > STOP_STARTING_MS) {
+          notReached.push(orgId);
+          continue;
+        }
+        await runOne(orgId);
+      }
+    })
+  );
+  if (notReached.length) console.error(`[Reminders] Ran out of time: ${notReached.length} workspaces not reached today`, notReached);
+  return NextResponse.json({ workspaces: orgIds.length, runs: results, notReached });
 }
 
 // Vercel cron issues a GET.

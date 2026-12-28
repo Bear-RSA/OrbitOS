@@ -3,6 +3,7 @@ import { DESK_ID, type DeskDoc } from "@/lib/desk/ops";
 import { readDeskWho } from "@/lib/desk/people";
 import { canSeeLead, type DeskWho } from "@/lib/desk/roles";
 import { mutateDesk, readDeskCollections } from "@/lib/desk/store";
+import { leadMoveOps } from "@/lib/desk/lead-moves";
 import { cleanText, templateMessage, textMessage, waNumber, waSetup, windowOpen } from "@/lib/desk/whatsapp";
 import { readOrgWa, WA_NOT_IN_PLAN, type OrgWa } from "@/lib/desk/whatsapp-config";
 import { linkChat, listChats, readChat, readThread, saveOutbound, sendWa, type WaChat } from "@/lib/desk/whatsapp-store";
@@ -149,13 +150,12 @@ export async function POST(req: Request) {
         { id: sent.id, type: "template", text: `[Template: ${cfg.template}]`, by: caller.name },
         { name: chat ? undefined : name, lead: chat ? undefined : leadId, via: from }
       );
-      if (leadId && leads.get(leadId)) {
-        await mutateDesk(
-          caller.orgId,
-          [{ col: "leads", id: leadId, push: { field: "log", item: { text: "WhatsApp: sent the opening template. Their reply lands in the WhatsApp inbox." } } }],
-          caller.name,
-          who
-        ).catch((err) => console.warn("[Desk] WhatsApp sent, but the lead log was not updated:", (err as Error).message));
+      const lead = leadId ? leads.get(leadId) : undefined;
+      if (leadId && lead) {
+        // The first message out moves a new lead to Contacted, as sending one from the lead does on the page.
+        await leadMoveOps(caller.orgId, { ...lead, id: leadId }, "contacted", "WhatsApp: sent the opening template. Their reply lands in the WhatsApp inbox", true)
+          .then((ops) => (ops.length ? mutateDesk(caller.orgId, ops, caller.name, who) : undefined))
+          .catch((err) => console.warn("[Desk] WhatsApp sent, but the lead was not updated:", (err as Error).message));
       }
       return deskJson({ ok: true, id: sent.id, chat: waId });
     } catch (err) {

@@ -100,6 +100,28 @@ export function isExpired(token: Pick<StoredToken, "expiresAt">, nowMs: number):
 }
 
 /**
+ * Whether a token is one of the `limit` oldest live tokens its holder has
+ * in the workspace (live: not revoked, not expired). The plan limit is per
+ * person and is checked when a token is made, but after a downgrade a
+ * person can hold more than the new plan allows: the oldest keep working
+ * and the rest are refused until some are revoked.
+ */
+export function withinTokenAllowance(
+  held: (Pick<StoredToken, "orgId" | "createdAt" | "revokedAt" | "expiresAt"> & { id: string })[],
+  tokenId: string,
+  orgId: string,
+  limit: number,
+  nowMs: number
+): boolean {
+  if (limit <= 0) return false;
+  const created = (t: { createdAt?: { toMillis(): number } | null }) => t.createdAt?.toMillis?.() ?? 0;
+  const live = held
+    .filter((t) => !t.revokedAt && t.orgId === orgId && !isExpired(t, nowMs))
+    .sort((a, b) => created(a) - created(b) || a.id.localeCompare(b.id));
+  return live.slice(0, limit).some((t) => t.id === tokenId);
+}
+
+/**
  * Document id for an audit entry: the uid, then the time counted
  * backwards. Listing a person's entries is then a document-id range
  * read that comes back newest first, with no composite index to deploy.

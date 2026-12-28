@@ -722,10 +722,12 @@ service cloud.firestore {
 
       /* Ordinary profile maintenance. `role` and `orgId` are deliberately
          excluded: privilege and org membership are assigned only by
-         server actions running on the Admin SDK, which bypasses rules. */
+         server actions running on the Admin SDK, which bypasses rules.
+         `name` is excluded too: the sales desk files leads, proposals and
+         commission under a person's name, so a new name is checked against
+         the workspace by `saveProfileAction` (lib/members/display-name). */
       function isProfileEdit() {
         return editedKeys().hasOnly([
-          'name',
           'roleDescriptor',
           'bio',
           'photoURL',
@@ -794,7 +796,11 @@ service cloud.firestore {
          server-side check requires a matching orgId to grant anything. */
       allow create: if isSignedIn()
         && request.auth.uid == userId
-        && request.resource.data.orgId == '';
+        && request.resource.data.orgId == ''
+        /* Exactly what the sign-up page writes. Anything else (a
+           departmentId, pageAccess, a status) would carry into the
+           workspace the person later joins. */
+        && request.resource.data.keys().hasOnly(['id', 'email', 'name', 'orgId', 'role', 'createdAt']);
 
       allow update: if isSignedIn()
         && request.auth.uid == userId
@@ -860,7 +866,7 @@ service cloud.firestore {
            start with free minutes and storage. */
         && !request.resource.data.keys().hasAny([
              'vaultUsage', 'transcriptUsage', 'chatImageUsage', 'recordingUsage', 'videoUsage',
-             'trialNotices'
+             'recapUsage', 'trialNotices'
            ]);
 
       /* What a new workspace may start on: nothing (Free), Free, or the
@@ -890,11 +896,12 @@ service cloud.firestore {
          Cloudinary storage, an unlimited monthly transcript allowance,
          or an unlimited month of pasted screenshots, by writing a zero.
          `recordingUsage` and `videoUsage` likewise: recording minutes and
-         call person-minutes are billed by Daily. */
+         call person-minutes are billed by Daily. `recapUsage` counts the
+         month's AI meeting recaps against the plan. */
       allow update: if isOwner(orgId)
         && !editedKeys().hasAny([
              'subscription', 'ownerId', 'vaultUsage', 'transcriptUsage', 'chatImageUsage',
-             'recordingUsage', 'videoUsage', 'trialNotices'
+             'recordingUsage', 'videoUsage', 'recapUsage', 'trialNotices'
            ]);
 
       /* ---- The virtual office: where everyone is standing ---- */

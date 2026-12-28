@@ -6,6 +6,10 @@ import { isDeskOrg } from "@/lib/desk/access-client";
 import { payToken } from "./pay-token";
 import type { DeskWho } from "@/lib/desk/roles";
 import type { InvoicePayProvider } from "./config";
+import { pipelineFromSettings, pipeTools } from "@/lib/desk/pipeline";
+import type { DeskOp } from "@/lib/desk/ops";
+import { toDateKeyInZone } from "@/lib/utils/dates";
+import { WORKSPACE_TIMEZONE } from "@/lib/utils/sast";
 
 export { payToken, readPayToken } from "./pay-token";
 
@@ -91,13 +95,16 @@ export async function markInvoicePaid(
 ): Promise<boolean> {
   const inv = await readPayableInvoice(orgId, invoiceId);
   if (!inv || inv.state !== "payable") return false;
-  const on = p.on || new Date().toISOString().slice(0, 10);
+  // The day in South Africa: a payment just after midnight belongs to the new day (and month).
+  const on = p.on || toDateKeyInZone(new Date(), WORKSPACE_TIMEZONE);
   const name = PROVIDER_NAME[p.provider];
   const moneyId = `m-pay-${invoiceId}`.slice(0, 80);
   const by = `${name} (online payment)`;
+  const leadOps = await depositWinsLead(orgId, inv.raw, inv.number, name, on);
   await mutateDesk(
     orgId,
     [
+      ...leadOps,
       {
         col: "money",
         id: moneyId,
@@ -132,6 +139,29 @@ export async function markInvoicePaid(
     SYSTEM
   );
   return true;
+}
+
+/**
+ * A deposit invoice paid online wins its lead, as marking it paid by hand on the desk does:
+ * the lead moves to the pipeline's won stage (when it has not reached it, and was not parked or lost)
+ * and its history says why.
+ */
+async function depositWinsLead(orgId: string, raw: Record<string, unknown>, number: string, provider: string, on: string): Promise<DeskOp[]> {
+  const leadId = typeof raw.lead === "string" ? raw.lead : "";
+  if (raw.kind !== "deposit" || !leadId) return [];
+  const [lead, cols] = await Promise.all([readDeskItem(orgId, "leads", leadId), readDeskCollections(orgId, ["settings"])]);
+  if (!lead) return [];
+  const T = pipeTools(pipelineFromSettings(cols.settings, isDeskOrg(orgId)));
+  const won = T.stageFor("won");
+  if (!won || T.isWon(lead.stage) || !T.before(lead.stage, "won")) return [];
+  return [
+    {
+      col: "leads",
+      id: leadId,
+      set: { stage: won, ...(lead.wonAt ? {} : { wonAt: on }) },
+      push: { field: "log", item: { text: `Deposit invoice ${number} paid online through ${provider}: moved to ${won}` } },
+    },
+  ];
 }
 
 /** Yoco checkouts made for an invoice, so a return or webhook can be checked against them. */

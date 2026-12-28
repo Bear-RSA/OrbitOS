@@ -102,6 +102,7 @@ export async function validateOwner(userId: string, targetUserId?: string, proje
 import {
   TIER_DEFINITIONS,
   limitsWithAddOns,
+  paidPeriodLapsed,
   tierFeatures,
   tierInForce,
 } from "@/types/subscription";
@@ -172,7 +173,8 @@ export async function resolveOrgPlan(orgId: string): Promise<OrgPlan> {
   const tier = tierInForce(sub, now);
   const plan: OrgPlan = {
     tier,
-    status: sub?.status === "trialing" && tier !== sub.tier ? "cancelled" : sub?.status || "active",
+    // A run-out trial reads as cancelled; a PayFast plan whose paid period ran out, as past due.
+    status: sub?.status === "trialing" && tier !== sub.tier ? "cancelled" : paidPeriodLapsed(sub, now) ? "past_due" : sub?.status || "active",
     trialEndsAt: sub?.status === "trialing" && Number.isFinite(Number(sub.trialEndsAt)) ? Number(sub.trialEndsAt) : null,
     billing: sub?.billing === "yearly" ? "yearly" : "monthly",
     limits: limitsWithAddOns(TIER_DEFINITIONS[tier].limits, sub?.addOns),

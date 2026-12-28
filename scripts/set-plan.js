@@ -95,6 +95,10 @@ async function main() {
     updatedAt: now,
   };
   delete sub.trialEndsAt;
+  // A paid-through date comes only from PayFast payments, and once it
+  // passes the plan counts as Free (tierInForce). A plan set by sales has
+  // none, so it doesn't lapse because of an old PayFast period.
+  delete sub.currentPeriodEnd;
   if (ADDON_ARG === "none") delete sub.addOns;
   else if (addOns) sub.addOns = addOns;
 

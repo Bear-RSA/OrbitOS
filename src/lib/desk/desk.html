@@ -1453,14 +1453,20 @@ async function api(path,body){
  if(r.status===401||(r.status===404&&j.noDesk)){showLogin(r.status===401?'Your OrbitOS session has ended.':'The sales desk is not part of this workspace.');throw new Error(j.error||'Not signed in')}
  if(!r.ok)throw new Error(j.error||('Error '+r.status));
  return j}
-function applyState(s){
+let rawState=null;
+function applyState(s){rawState=s;
  leads.clear();for(const [id,d] of Object.entries(s.leads||{}))leads.set(id,{...d,id});
  props.clear();for(const [id,d] of Object.entries(s.proposals||{}))props.set(id,{...d,id});
  money.clear();for(const [id,d] of Object.entries(s.money||{}))money.set(id,{...d,id});hist=Array.isArray(s.history)?s.history:[];events.clear();for(const [id,d] of Object.entries(s.events||{}))events.set(id,{...d,id});content.clear();for(const [id,d] of Object.entries(s.content||{}))content.set(id,{...d,id});goals.clear();for(const [id,d] of Object.entries(s.goals||{}))goals.set(id,{...d,id});services.clear();for(const [id,d] of Object.entries(s.services||{}))services.set(id,{...d,id});docs.clear();for(const [id,d] of Object.entries(s.docs||{}))docs.set(id,{...d,id});payouts.clear();for(const [id,d] of Object.entries(s.payouts||{}))payouts.set(id,{...d,id});invoices.clear();for(const [id,d] of Object.entries(s.invoices||{}))invoices.set(id,{...d,id});receipts.clear();for(const [id,d] of Object.entries(s.receipts||{}))receipts.set(id,{...d,id});staff.clear();for(const [id,d] of Object.entries(s.salaries||{}))staff.set(id,{...d,id});slips.clear();for(const [id,d] of Object.entries(s.payslips||{}))slips.set(id,{...d,id});invSet={...(s.settings?.invoicing||{})};brandSet={...(s.settings?.brand||{})};emailSet={...(s.settings?.emails||{})};logoSet=String(s.settings?.logo?.logo||'');remPol={...REM_DEFAULT,...(s.settings?.reminders||{})};applyPricing(s.settings?.pricing);applyPipeline(s.settings?.pipeline);renderAdds();fin={balance:0,asOf:today(),...(s.settings?.finance||{})};
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
-async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,ops});takeWho(r);applyState(r.state);banner('')}finally{busy--}}
+async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,ops});takeWho(r);if(r.changes)applyChanges(r);else applyState(r.state);banner('')}finally{busy--}}
+/* An admin's save answers with only the records it touched (and its history lines): they are merged into the
+   desk as last loaded, and the 45-second refresh brings in everyone else's changes. */
+function applyChanges(r){if(!rawState){pull();return}
+ for(const c of r.changes||[]){if(!c||!c.col||!c.id)continue;if(c.doc==null){if(rawState[c.col])delete rawState[c.col][c.id]}else(rawState[c.col]||(rawState[c.col]={}))[c.id]=c.doc}
+ rawState.history=[...(Array.isArray(rawState.history)?rawState.history:[]),...(r.history||[])].slice(-1500);applyState(rawState)}
 const newId=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- navigation ---------- */
@@ -2365,7 +2371,7 @@ $('#pipeBody').addEventListener('drop',e=>{const c=e.target.closest('.pcol');if(
  if(!l||l.stage===s)return;const no=moveRefused(l,s);if(no){banner(no);return}save(l.id,stagePatch(l,s),{push:{field:'log',item:{text:`Moved to ${s} on the pipeline board`}}})});
 $('#pipeBody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.presp){const p=props.get(t.dataset.presp);if(!p)return;const v=t.value,ops=[{col:'proposals',id:p.id,set:{resp:v,respAt:today(),status:v==='Accepted'||v==='Declined'?v:'Sent'}}];
-  const l=p.lead&&leads.get(p.lead);if(l&&v!=='Waiting')ops.push({col:'leads',id:l.id,set:{resp:v==='Declined'?'Not interested':v==='Accepted'?'Interested':'Responded',respAt:today(),...(v==='Accepted'&&!WON.has(l.stage)&&before(l.stage,'qualified')&&ST.qualified?{stage:ST.qualified}:{})},push:{field:'log',item:{text:`Proposal response: ${v}`}}});
+  const l=p.lead&&leads.get(p.lead);if(l&&v!=='Waiting')ops.push({col:'leads',id:l.id,set:{resp:v==='Declined'?'Not interested':v==='Accepted'?'Interested':'Responded',respAt:today(),...(v==='Accepted'&&!WON.has(l.stage)&&before(l.stage,'accepted')&&ST.accepted?stagePatch(l,ST.accepted):{})},push:{field:'log',item:{text:`Proposal response: ${v}`}}});
   send(ops).catch(x=>banner('Could not save: '+x.message))}
  if(t.dataset.tresp){const l=leads.get(t.dataset.tresp);if(!l)return;const v=t.value,st=v==='Awarded'?'Won':v==='Not awarded'?'Lost':null;save(l.id,{resp:v,respAt:today(),...(st?stagePatch(l,st):{})},{push:{field:'log',item:{text:`Response: ${v}`}}})}
  if(t.dataset.lnext){save(t.dataset.lnext,{next:t.value})}});
@@ -2473,8 +2479,14 @@ async function readStatement(file){const name=file.name,ext=(name.split('.').pop
  if(ext==='pdf'||file.type==='application/pdf'){const lines=await pdfLines(await file.arrayBuffer());text=lines.slice(0,80).join(' ');list=parsePDFLines(lines)}
  else{text=await file.text();list=/<OFX>|<STMTTRN>/i.test(text)?parseOFX(text):/^!Type:/im.test(text)?parseQIF(text):parseCSV(text)}
  const bankName=(BANKS.find(([re])=>re.test(name+' '+text.slice(0,4000)))||[])[1]||'Bank';
- const seen={};list=list.map(t=>{const base=t.date+'|'+t.amt.toFixed(2)+'|'+t.desc.toUpperCase().replace(/\s+/g,' ')+'|'+(t.bal??'');seen[base]=(seen[base]||0)+1;const id='b-'+fnv(base+'#'+seen[base])+fnv(name.length+base);
-  const c=bCat(t.desc,t.amt);return {...t,id,cat:c.cat,auto:true,unsure:!!c.unsure,learned:!!c.learned,do:DOREX.test(t.desc),who:t.amt>0?bClient(t.desc):null,dup:!!bank.txns[id],inc:!bank.txns[id]}});
+ /* A transaction is known by its date, amount, description and balance (and which of identical ones it is), never by the file:
+    the same line in a 90-day export and in a monthly statement is one transaction. Older imports had the file name in the id,
+    so they are also matched on those details. */
+ const key=t=>t.date+'|'+(+t.amt).toFixed(2)+'|'+String(t.desc||'').trim().slice(0,200).toUpperCase().replace(/\s+/g,' ')+'|'+(t.bal??'');
+ const have={};for(const x of Object.values(bank.txns||{}))have[key(x)]=(have[key(x)]||0)+1;
+ const seen={},seenK={};list=list.map(t=>{const base=t.date+'|'+t.amt.toFixed(2)+'|'+t.desc.toUpperCase().replace(/\s+/g,' ')+'|'+(t.bal??'');seen[base]=(seen[base]||0)+1;const id='b-'+fnv(base+'#'+seen[base])+fnv(base);
+  const k=key(t);seenK[k]=(seenK[k]||0)+1;const known=!!bank.txns[id]||(have[k]||0)>=seenK[k];
+  const c=bCat(t.desc,t.amt);return {...t,id,cat:c.cat,auto:true,unsure:!!c.unsure,learned:!!c.learned,do:DOREX.test(t.desc),who:t.amt>0?bClient(t.desc):null,dup:known,inc:!known}});
  return {file:name,bank:bankName,list}}
 function bMatch(t){const amt=Math.abs(t.amt),dir=t.amt<0?'out':'in',from=addDays(t.date,-6),to=addDays(t.date,4),D=t.desc.toUpperCase();let best=null;
  for(const e of money.values()){if(e.type!==dir||e.planned)continue;const ea=+e.amount||0;if(!ea)continue;const close=Math.abs(ea-amt)<=Math.max(1,ea*0.1);if(!close)continue;
@@ -2949,13 +2961,15 @@ $('#packLeads').addEventListener('click',async()=>{$('#liDone').textContent='Loa
   li={file:p.name||'Research pack',head:keys.map(k=>(LI_FIELDS.find(([x])=>x===k)||[,k])[1]),data:rows,map:keys.slice()};
   $('#liKind').value='revamp';$('#liDone').textContent='';$('#liMsg').textContent='';liRender();$('#liDlg').showModal()}
  catch(x){$('#liDone').textContent='Could not load the research pack: '+x.message}});
+/* An amount as people write it: "R 1 500,00" and "1,500.00" are both 1500 (a comma or point before the last 1 or 2 digits is the decimal mark). */
+function liMoney(s){let t=String(s||'').replace(/[^\d.,]/g,'');const m=t.match(/[.,](\d{1,2})$/);if(m){t=t.slice(0,-m[0].length).replace(/[.,]/g,'')+'.'+m[1]}else t=t.replace(/[.,]/g,'');return +t||0}
 function liBuild(){const idx={};li.map.forEach((f,i)=>{if(f&&idx[f]==null)idx[f]=i});const byN=new Map(),byD=new Map(),byE=new Map();
  for(const l of arr()){if(nk(l.name))byN.set(nk(l.name),l);if(dk(l.site))byD.set(dk(l.site),l);for(const m of String(l.email||'').toLowerCase().match(/[^\s;,]+@[^\s;,]+/g)||[])byE.set(m,l)}
  const pick=$('#liKind').value,seen=new Set(),out=[];
  for(const r of li.data){const g=k=>idx[k]==null?'':String(r[idx[k]]??'').trim();const name=g('name');if(!name||seen.has(nk(name)))continue;seen.add(nk(name));
   const v={name};for(const k of ['phone','email','wa','dm','sector','address','ref','budget','pains','need','research'])if(g(k))v[k]=g(k);
   if(g('site'))v.site=dk(g('site'));for(const k of ['closes','next']){const d=liDate(g(k));if(d)v[k]=d}
-  if(g('price')){const n=+g('price').replace(/[^\d.]/g,'');if(n>0)v.price=n}if(g('owner')){const o=allPeople().find(p=>p.toLowerCase()===g('owner').toLowerCase());if(o)v.owner=o}
+  if(g('price')){const n=liMoney(g('price'));if(n>0)v.price=n}if(g('owner')){const o=allPeople().find(p=>p.toLowerCase()===g('owner').toLowerCase());if(o)v.owner=o}
   for(const k of ['services','docsHave'])if(g(k))v[k]=g(k).split(/[;|\n]|,\s*/).map(x=>x.trim()).filter(Boolean).slice(0,40);
   const kt=g('kind').toLowerCase(),auto=/tender|rfq|rfp|bid|project/.test(kt)?'tender':/down|offline/.test(kt)?'down':/revamp|web/.test(kt)?'revamp':(v.closes||v.ref)?'tender':'revamp';
   const ex=byN.get(nk(name))||(v.site&&byD.get(v.site))||(v.email&&byE.get(v.email.toLowerCase().split(/[\s;,]/)[0]))||null,kind=ex?ex.kind:(pick==='auto'?auto:pick);
@@ -2976,10 +2990,10 @@ $('#liCancel').addEventListener('click',()=>$('#liDlg').close());
 $('#liGo').addEventListener('click',async()=>{const upd=$('#liUpd').checked,ops=[],ids=new Set(leads.keys()),now=new Date().toISOString();let a=0,u=0;
  for(const r of li.rows){if(r.ex){if(!upd||!Object.keys(r.ch).length)continue;ops.push({col:'leads',id:r.ex.id,set:r.ch,push:{field:'log',item:{text:'Details updated from the uploaded list '+li.file+': '+Object.keys(r.ch).map(hLabel).join(', ')}}});u++;continue}
   const base=({revamp:'w',down:'d',tender:'t',custom:'c'})[r.kind]+'-'+(r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,56)||'lead');let id=base,n=2;while(ids.has(id))id=base+'-'+n++;ids.add(id);
-  const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':ST.first,...(T?{list:'open',priority:'B',line:'Web & Digital'}:{next:today()}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
+  const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':ST.first,...(T?{list:'open',priority:'B',line:'Web & Digital'}:{}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
  ops.forEach(o=>{for(const k of Object.keys(o.set))if(o.set[k]===undefined)delete o.set[k]});
  $('#liGo').disabled=true;try{for(let i=0;i<ops.length;i+=40){$('#liMsg').textContent=`Saving ${Math.min(i+40,ops.length)} of ${ops.length}…`;await send(ops.slice(i,i+40))}
-  $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list.`;li=null}
+  $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list, and Today hands out the new ones 25 a day.`;li=null}
  catch(x){$('#liMsg').textContent='Could not finish: '+x.message+'. What was saved so far is kept; upload the file again to finish.';$('#liGo').disabled=false}});
 
 /* ---------- settings: pricing, services, documents ---------- */
@@ -3626,8 +3640,9 @@ const INV_KIND={full:'Full invoice',deposit:'Deposit',balance:'Balance'};
 const invCo=()=>({name:WS.home?'MiraiStack':(WS.name||''),prefix:'INV-',days:7,notes:'',...invSet,...(bizMail('accounts')?{email:bizMail('accounts')}:{})});
 const invCoOf=v=>v&&v.co?v.co:invCo();
 function invNext(){const p=invCo().prefix||'INV-';let n=0;for(const v of invoices.values()){const s=String(v.number||'');if(s.startsWith(p)){const m=s.slice(p.length).match(/^\d+/);if(m)n=Math.max(n,+m[0])}}return p+String(n+1).padStart(4,'0')}
-function invTot(v){const co=invCoOf(v),sub=(v.lines||[]).reduce((s,l)=>s+(+l.qty||0)*(+l.price||0),0),vat=co.vat?sub*.15:0,total=sub+vat,pct=v.kind==='full'?100:(+v.pct||50),share=total*pct/100;
- return {sub,vat,total,share,due:v.kind==='deposit'?share:v.kind==='balance'?total-share:total}}
+/* Rounded as the server prints it (lib/desk/invoice.ts invoiceTotals): each line, VAT, total and deposit to the cent; the balance is the total less the deposit. */
+function invTot(v){const r2=n=>Math.round((n+Number.EPSILON)*100)/100,co=invCoOf(v),sub=r2((v.lines||[]).reduce((s,l)=>s+r2((+l.qty||0)*(+l.price||0)),0)),vat=co.vat?r2(sub*.15):0,total=r2(sub+vat),pct=v.kind==='full'?100:(+v.pct||50),share=r2(total*pct/100);
+ return {sub,vat,total,share,due:v.kind==='deposit'?share:v.kind==='balance'?r2(total-share):total}}
 const rc=n=>(n<0?'-R':'R')+Math.abs(n).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\s/g,' ');
 function invState(v){if(v.status==='Paid')return 'Paid';if(v.status==='Void')return 'Void';if(v.status==='Sent')return v.due&&v.due<today()?'Overdue':'Sent';return 'Draft'}
 const INV_PILL={Paid:'ok',Sent:'blue',Overdue:'bad',Draft:'warn',Void:''};
@@ -3739,7 +3754,7 @@ $('#invDlg').addEventListener('click',async e=>{const t=e.target;const msg=s=>{$
   try{const v=invEd,tt=invTot(v),only=v.lines.every(x=>x.monthly);
    const mid=newId('m');await send([{col:'money',id:mid,set:{type:'in',title:`${v.client?.name||'Client'}, ${v.number}`,category:v.kind==='deposit'?'Deposit':only?'Hosting fees':'Website project',amount:Math.round(tt.due*100)/100,date:on,repeat:'none',end:null,how:'EFT',who:null,planned:false,notes:'Invoice '+v.number+' paid',paid:[on]}}]);
    await invSaveNow({status:'Paid',paidAt:on,money:mid,co:invCoOf(v)});
-   const l=v.lead&&leads.get(v.lead);if(l&&v.kind==='deposit'&&roleOf(l.stage)==='accepted'&&ST.won)await save(l.id,stagePatch(l,ST.won));
+   const l=v.lead&&leads.get(v.lead);if(l&&v.kind==='deposit'&&!WON.has(l.stage)&&before(l.stage,'won')&&ST.won)await save(l.id,stagePatch(l,ST.won));
    drawInv();msg('Marked as paid and added to the money calendar. Make the receipt for the client from here when you are ready.')}catch(x){msg(x.message);t.disabled=false}return}
  if(t.id==='invVoid'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Press again to void it';return}try{await invSaveNow({status:'Void'});drawInv();msg('Voided. It stays on file with its number.')}catch(x){msg(x.message)}return}
 });

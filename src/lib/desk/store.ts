@@ -95,15 +95,19 @@ export async function readLatestProposal(orgId: string, leadId: string): Promise
   return latestFirst[0] ?? null;
 }
 
+/** What one save changed: each record as it now stands (null when deleted), and the new history lines. */
+export type DeskChanges = { changed: { col: string; id: string; doc: DeskDoc | null }[]; history: DeskHistoryEntry[] };
+
 /**
  * Applies the page's operations in one transaction and records the history
  * lines. Nothing is saved if any of them is more than `who` may change.
+ * Returns what changed, so a save can answer with that instead of the whole desk.
  */
-export async function mutateDesk(orgId: string, ops: DeskOp[], by: string, who: DeskWho): Promise<void> {
+export async function mutateDesk(orgId: string, ops: DeskOp[], by: string, who: DeskWho): Promise<DeskChanges> {
   const keys = [...new Set(ops.map((op) => docKey(op.col, op.id)))];
   const refs = keys.map((k) => items(orgId).doc(k));
 
-  await adminDb.runTransaction(async (tx) => {
+  return adminDb.runTransaction(async (tx) => {
     const snaps = await tx.getAll(...refs);
     const docs = new Map<string, DeskDoc | null>();
     snaps.forEach((s, i) => docs.set(keys[i], s.exists ? parse<DeskDoc>(s.data()?.json, {}) : null));
@@ -131,6 +135,12 @@ export async function mutateDesk(orgId: string, ops: DeskOp[], by: string, who: 
       tx.set(refs[i], { col: k.slice(0, sep), id: k.slice(sep + 1), json: JSON.stringify(doc), updatedAt: now });
     });
     for (const line of lines) tx.set(history(orgId).doc(), { t: line.t, json: JSON.stringify(line) });
+
+    const changed = keys.map((k) => {
+      const sep = k.indexOf(":");
+      return { col: k.slice(0, sep), id: k.slice(sep + 1), doc: docs.get(k) ?? null };
+    });
+    return { changed, history: lines };
   });
 }
 

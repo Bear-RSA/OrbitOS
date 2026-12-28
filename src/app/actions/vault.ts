@@ -18,6 +18,7 @@ import {
   vaultStorageAllowance,
   DOWNLOAD_URL_TTL_SECONDS,
 } from "@/lib/vault/ceiling";
+import { isOwnVaultPublicId, isVaultResourceType, VAULT_RESOURCE_TYPES } from "@/lib/vault/folder";
 import {
   resolveVaultFiling,
   VAULT_CATEGORIES,
@@ -74,21 +75,68 @@ function subjectOf(doc: FirebaseFirestore.DocumentData): VaultSubject {
  */
 class VaultFullError extends Error {}
 
+/** What Cloudinary holds for an uploaded vault file. */
+interface StoredVaultAsset {
+  bytes: number;
+  resourceType: VaultResourceType;
+  format: string;
+  url: string;
+}
+
+/**
+ * Looks the upload up with Cloudinary's Admin API, among authenticated
+ * assets. The resource type isn't known for sure (the browser says which
+ * it used), so the browser's guess is tried first and then the others.
+ * null when no such asset exists; throws when Cloudinary can't be asked.
+ */
+async function lookUpVaultAsset(publicId: string, hint: unknown): Promise<StoredVaultAsset | null> {
+  const order = isVaultResourceType(hint)
+    ? [hint, ...VAULT_RESOURCE_TYPES.filter((t) => t !== hint)]
+    : [...VAULT_RESOURCE_TYPES];
+  for (const resourceType of order) {
+    try {
+      const stored = await cloudinary.api.resource(publicId, { resource_type: resourceType, type: "authenticated" });
+      const bytes = Number(stored?.bytes);
+      const storedType = stored?.resource_type;
+      if (!Number.isFinite(bytes) || bytes < 0 || !isVaultResourceType(storedType)) {
+        throw new Error("Cloudinary returned an asset without a size or type.");
+      }
+      return {
+        bytes: Math.floor(bytes),
+        resourceType: storedType,
+        format: typeof stored?.format === "string" ? stored.format : "",
+        url: typeof stored?.secure_url === "string" ? stored.secure_url : "",
+      };
+    } catch (err: unknown) {
+      const status = (err as { error?: { http_code?: number } })?.error?.http_code;
+      if (status === 404) continue;
+      throw err;
+    }
+  }
+  return null;
+}
+
 /* ------------------------------------------------------------------ */
 /*  File a document                                                    */
 /* ------------------------------------------------------------------ */
 
+/**
+ * What the browser sends after its upload. Only name, note, category,
+ * clearance, type and publicId are used; the size, resource type, format
+ * and url are read back from Cloudinary, since the browser's figures are
+ * claims (a made-up size would slip past the storage limit).
+ */
 interface RegisterVaultDocumentPayload {
   name: string;
   note?: string;
   category: VaultCategory;
   clearance?: VaultClearance;
   type: string;
-  size: number;
-  url: string;
+  size?: number;
+  url?: string;
   publicId: string;
-  resourceType: VaultResourceType;
-  /** Cloudinary's own format string, needed to build download links. */
+  /** The type the upload went up as; only a hint for the lookup. */
+  resourceType?: VaultResourceType;
   format?: string;
 }
 
@@ -104,6 +152,9 @@ interface RegisterVaultDocumentPayload {
 export async function registerVaultDocumentAction(
   payload: RegisterVaultDocumentPayload
 ): Promise<ActionResult<{ documentId: string }>> {
+  // Set once the asset is known to be this workspace's, so a refusal
+  // for room can remove it again.
+  let uploaded: { publicId: string; resourceType: VaultResourceType } | null = null;
   try {
     const caller = await requireCaller();
     if (!caller.ok) return { success: false, error: caller.error };
@@ -114,21 +165,39 @@ export async function registerVaultDocumentAction(
     }
 
     const name = (payload.name || "").trim();
-    if (!name || !payload.url || !payload.publicId) {
+    if (!name || !payload.publicId) {
       return { success: false, error: "Incomplete document metadata." };
     }
 
-    const size = Number(payload.size);
     const { category, clearance } = resolveVaultFiling(
       payload.category,
       payload.clearance
     );
 
-    const resourceType: VaultResourceType = ["image", "video", "raw"].includes(
-      payload.resourceType
-    )
-      ? payload.resourceType
-      : "raw";
+    /* Only a file uploaded into this workspace's own folder for this
+       shelf, as /api/vault/sign-upload signs it. Anything else could be
+       another company's asset, which filing would let this member open
+       (a signed download link) or destroy (deleting the document). */
+    const publicId = payload.publicId;
+    if (!isOwnVaultPublicId(publicId, orgId, category)) {
+      return { success: false, error: "That file wasn't uploaded to this vault." };
+    }
+
+    /* The size, type and format Cloudinary actually holds, never the
+       browser's. If Cloudinary can't be asked, nothing is filed. */
+    let stored: StoredVaultAsset | null;
+    try {
+      stored = await lookUpVaultAsset(publicId, payload.resourceType);
+    } catch (lookupErr) {
+      console.error("[Vault] Could not look up an upload:", lookupErr);
+      return { success: false, error: "Couldn't check the upload. Try again in a minute." };
+    }
+    if (!stored) {
+      return { success: false, error: "That file did not finish uploading." };
+    }
+    uploaded = { publicId, resourceType: stored.resourceType };
+    const size = stored.bytes;
+    const resourceType = stored.resourceType;
 
     const tier = await resolveVaultLimits(orgId);
     const maxBytes = vaultStorageAllowance(tier.maxStorageMb);
@@ -159,11 +228,11 @@ export async function registerVaultDocumentAction(
         note: (payload.note || "").trim().slice(0, 500),
         category,
         clearance,
-        url: payload.url,
-        publicId: payload.publicId,
+        url: stored.url,
+        publicId,
         resourceType,
-        format: payload.format || "",
-        size: Number.isFinite(size) && size > 0 ? Math.floor(size) : 0,
+        format: stored.format,
+        size,
         type: payload.type || "application/octet-stream",
         uploadedBy: uid,
         uploadedByName: callerName,
@@ -192,6 +261,13 @@ export async function registerVaultDocumentAction(
     return { success: true, documentId: documentRef.id };
   } catch (err) {
     if (err instanceof VaultFullError) {
+      /* Too big for the plan or the ceiling: the bytes are already in
+         Cloudinary, billed and referenced by nothing, so remove them. */
+      if (uploaded) {
+        await cloudinary.uploader
+          .destroy(uploaded.publicId, { resource_type: uploaded.resourceType, type: "authenticated" })
+          .catch((cloudErr: unknown) => console.error("[Vault] Orphaned Cloudinary asset:", uploaded?.publicId, cloudErr));
+      }
       return { success: false, error: err.message };
     }
     console.error("[Vault] Failed to file document:", err);
@@ -229,6 +305,12 @@ export async function getVaultDownloadUrlAction(payload: {
     }
 
     const doc = snap.data()!;
+    /* A record filed before registration checked the folder could name
+       another company's asset; it gets no link. */
+    if (!isOwnVaultPublicId(doc.publicId, orgId)) {
+      console.error("[Vault] Record names an asset outside this workspace's vault:", { orgId, documentId: payload.documentId });
+      return { success: false, error: "Document not found." };
+    }
     if (!canReadVaultDocument(subjectOf(doc), { uid, role })) {
       /* Deliberately the same sentence a missing document gets. Telling a
          member that a restricted document exists and they may not read it
@@ -241,7 +323,7 @@ export async function getVaultDownloadUrlAction(payload: {
       doc.publicId as string,
       (doc.format as string) || "",
       {
-        resource_type: (doc.resourceType as VaultResourceType) || "raw",
+        resource_type: isVaultResourceType(doc.resourceType) ? doc.resourceType : "raw",
         type: "authenticated",
         attachment: true,
         expires_at: Math.round(Date.now() / 1000) + DOWNLOAD_URL_TTL_SECONDS,
@@ -367,6 +449,15 @@ export async function deleteVaultDocumentAction(payload: {
       };
     }
 
+    /* The asset is destroyed only if it is in this workspace's own vault
+       folder: a record filed before registration checked the folder
+       could name another company's asset. Such a record is still
+       removed, and the asset left alone. */
+    const ownAsset = isOwnVaultPublicId(doc.publicId, orgId);
+    if (!ownAsset) {
+      console.error("[Vault] Record names an asset outside this workspace's vault; not destroying it:", { orgId, documentId: payload.documentId });
+    }
+
     /* Firestore first, Cloudinary second.
        If the index write fails the bytes are still there and the row
        still points at them, which is a retry. The other order leaves a
@@ -385,10 +476,12 @@ export async function deleteVaultDocumentAction(payload: {
     });
 
     try {
-      await cloudinary.uploader.destroy(doc.publicId as string, {
-        resource_type: (doc.resourceType as VaultResourceType) || "raw",
-        type: "authenticated",
-      });
+      if (ownAsset) {
+        await cloudinary.uploader.destroy(doc.publicId, {
+          resource_type: isVaultResourceType(doc.resourceType) ? doc.resourceType : "raw",
+          type: "authenticated",
+        });
+      }
     } catch (cloudErr) {
       /* Loud, because this is the leak: the usage counter has already
          been credited back, so the workspace can refill space that is

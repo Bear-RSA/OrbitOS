@@ -1,5 +1,7 @@
 import { adminDb } from "@/lib/firebase/admin";
-import { readDeskCollections } from "./store";
+import { mutateDesk, readDeskItem, readDeskCollections } from "./store";
+import { leadMoveOps } from "./lead-moves";
+import type { DeskWho } from "./roles";
 import {
   explainGraphError,
   msgKey,
@@ -114,9 +116,31 @@ export async function saveInbound(orgId: string, msgs: WaInbound[]): Promise<num
       );
       return true;
     });
-    if (isNew) added++;
+    if (isNew) {
+      added++;
+      if (lead) await replyMovesLead(orgId, lead, m.text);
+    }
   }
   return added;
+}
+
+/** Inbound messages are recorded with an admin's reach: WhatsApp, not a person, made the change. */
+const WA_SYSTEM: DeskWho = { role: "admin", user: null };
+
+/**
+ * A reply from a lead moves it to Replied (once: later messages in the chat leave the lead alone,
+ * so a busy conversation doesn't fill the desk's history). Never fails the webhook.
+ */
+async function replyMovesLead(orgId: string, leadId: string, text: string): Promise<void> {
+  try {
+    const lead = await readDeskItem(orgId, "leads", leadId);
+    if (!lead) return;
+    const said = String(text || "").replace(/\s+/g, " ").trim().slice(0, 140);
+    const ops = await leadMoveOps(orgId, { ...lead, id: leadId }, "replied", `WhatsApp reply${said ? `: "${said}"` : ""}`);
+    if (ops.length) await mutateDesk(orgId, ops, "WhatsApp", WA_SYSTEM);
+  } catch (err) {
+    console.warn("[WhatsApp] Reply saved, but the lead was not moved:", (err as Error).message);
+  }
 }
 
 /** Delivery receipts for messages the desk sent. Receipts for messages sent elsewhere are ignored. */

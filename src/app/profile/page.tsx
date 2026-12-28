@@ -19,9 +19,8 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { canOpenPage } from "@/lib/access/pages";
 import { getTasksByOrg } from "@/lib/queries/tasks";
 import { getProjectsByOrg } from "@/lib/queries/projects";
-import { db } from "@/lib/firebase/client";
-import { doc, updateDoc } from "firebase/firestore";
 import { signOut as firebaseSignOut } from "@/lib/firebase/auth";
+import { saveProfileAction } from "@/app/actions/profile";
 import { Task } from "@/types/task";
 import { Project } from "@/types/project";
 import { User } from "@/types/auth";
@@ -181,6 +180,7 @@ export default function ProfilePage() {
   const [bio, setBio] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   // Security state
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -232,12 +232,14 @@ export default function ProfilePage() {
 
     setIsSaving(true);
     setSaveSuccess(false);
+    setSaveError(null);
     try {
-      await updateDoc(doc(db, "users", user.id), {
-        name: name.trim(),
-        roleDescriptor: roleDescriptor.trim(),
-        bio: bio.trim(),
-      });
+      // Through the server: the name is checked against the workspace (lib/members/display-name).
+      const res = await saveProfileAction({ name: name.trim(), roleDescriptor: roleDescriptor.trim(), bio: bio.trim() });
+      if (!res.success) {
+        setSaveError(res.error);
+        return;
+      }
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 2500);
     } catch (err) {
@@ -333,7 +335,12 @@ export default function ProfilePage() {
         user={{ ...user, name: displayName }}
         actions={
           <>
-            {hasChanges && (
+            {saveError && (
+              <span role="alert" className="mr-1 max-w-[320px] text-[12px] leading-snug text-orbit-red">
+                {saveError}
+              </span>
+            )}
+            {hasChanges && !saveError && (
               <span className="mr-1 hidden items-center gap-2 text-[12px] text-ink-dim sm:inline-flex">
                 <span className="urgency-breath h-1.5 w-1.5 rounded-full bg-orbit-amber" />
                 Unsaved

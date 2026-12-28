@@ -133,6 +133,9 @@ await t("status message no expiry, ooo", updateDoc(me("sarah"), { statusMessage:
 await t("clear status message", updateDoc(me("sarah"), { statusMessage: null }), true);
 await t("too long message", updateDoc(me("sarah"), { statusMessage: { text: "x".repeat(141), expiresAt: null, outOfOffice: false } }), false);
 await t("extra key in message", updateDoc(me("sarah"), { statusMessage: { text: "a", expiresAt: null, outOfOffice: false, html: "<b>" } }), false);
+/* The desk files leads and commission under names: a new name goes through saveProfileAction. */
+await t("cannot change own name from the browser", updateDoc(me("sarah"), { name: "owner" }), false);
+await t("still edits own title and bio", updateDoc(me("sarah"), { roleDescriptor: "Designer", bio: "Hi" }), true);
 await t("cannot set someone else's status", updateDoc(doc(as("sarah"), "users", "lead"), { operationalStatus: "dnd" }), false);
 await t("still cannot change own role", updateDoc(me("sarah"), { role: "OWNER" }), false);
 await t("still cannot change own department", updateDoc(me("sarah"), { departmentId: "sales" }), false);
@@ -201,6 +204,8 @@ await t("a new workspace cannot give itself add-ons", genesis("founder5", "new5"
 await t("owner may rename the workspace", updateDoc(doc(as("owner"), "organizations", ORG), { name: "Renamed" }), true);
 await t("owner cannot reset video minutes", updateDoc(doc(as("owner"), "organizations", ORG), { videoUsage: { periodKey: "2026-12", seconds: 0 } }), false);
 await t("owner cannot reset recording minutes", updateDoc(doc(as("owner"), "organizations", ORG), { recordingUsage: { periodKey: "2026-12", minutes: 0 } }), false);
+await t("owner cannot reset AI recap count", updateDoc(doc(as("owner"), "organizations", ORG), { recapUsage: { periodKey: "2026-12", recaps: 0 } }), false);
+await t("a new workspace cannot start with its own recap count", setDoc(doc(verified("founder9"), "organizations", "new9" + RUN), { name: "New", ownerId: "founder9", createdAt: serverTimestamp(), recapUsage: { periodKey: "2026-12", recaps: -1e9 } }), false);
 await t("owner cannot mark trial reminders as sent", updateDoc(doc(as("owner"), "organizations", ORG), { trialNotices: { soon: 1, ended: 1 } }), false);
 await t("nobody reads the room map", getDoc(doc(as("owner"), "callRooms", "room1")), false);
 
@@ -220,6 +225,12 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 await t("no-workspace user cannot read another no-workspace user", getDoc(doc(as("lone1"), "users", "lone2")), false);
 await t("no-workspace user cannot list no-workspace users", getDocs(query(collection(as("lone1"), "users"), where("orgId", "==", ""))), false);
 await t("no-workspace user still reads their own profile", getDoc(doc(as("lone1"), "users", "lone1")), true);
+
+/* Sign-up writes exactly these keys; nothing else rides into the workspace joined later. */
+const signup = (uid, extra = {}) => setDoc(doc(as(uid + RUN), "users", uid + RUN), { id: uid + RUN, email: uid + "@example.com", name: "New", orgId: "", role: "MEMBER", createdAt: serverTimestamp(), ...extra });
+await t("sign-up creates the profile", signup("signup1"), true);
+await t("sign-up cannot bring a department", signup("signup2", { departmentId: "design" }), false);
+await t("sign-up cannot bring page access", signup("signup3", { pageAccess: ["desk"] }), false);
 
 console.log(`pass ${pass} fail ${fail}`);
 await env.cleanup();

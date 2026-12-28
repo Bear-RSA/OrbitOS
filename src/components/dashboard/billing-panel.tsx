@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
@@ -23,13 +24,14 @@ import { cn } from "@/lib/utils/classnames";
 import {
   TIER_DEFINITIONS,
   formatRand,
+  paidPeriodLapsed,
   tierInForce,
   type SubscriptionTier,
   type OrgSubscription,
 } from "@/types/subscription";
 import { themeColor } from "@/lib/theme/colors";
 import { SELF_SERVE_CHECKOUT, CHECKOUT_PAUSED_NOTE } from "@/lib/billing/checkout";
-import { getUpgradeRequestAction, requestUpgradeAction, startPlanCheckoutAction } from "@/app/actions/billing";
+import { cancelSubscriptionAction, getUpgradeRequestAction, requestUpgradeAction, startPlanCheckoutAction } from "@/app/actions/billing";
 
 /* ------------------------------------------------------------------ */
 /*  Billing Panel — subscription management, inside Admin Tools        */
@@ -62,6 +64,7 @@ interface UsageData {
 
 export function BillingPanel() {
   const { user } = useAuth();
+  const router = useRouter();
   const [subscription, setSubscription] = useState<Partial<OrgSubscription> | null>(null);
   const [usage, setUsage] = useState<UsageData>({ members: 0, projects: 0, owners: 0 });
   const [loading, setLoading] = useState(true);
@@ -106,6 +109,30 @@ export function BillingPanel() {
     }
     document.body.appendChild(form);
     form.submit();
+  }
+
+  /* Cancelling stops the billing at PayFast first; if PayFast refuses,
+     nothing changes and its reason is shown. Two presses, so a stray
+     click can't end a paid plan. */
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  async function cancelPlan() {
+    if (!confirmCancel) {
+      setConfirmCancel(true);
+      setCancelError(null);
+      return;
+    }
+    setCancelling(true);
+    setCancelError(null);
+    const res = await cancelSubscriptionAction().catch(() => ({ success: false as const, error: "Couldn't cancel the plan. Try again." }));
+    setCancelling(false);
+    setConfirmCancel(false);
+    if (!res.success) {
+      setCancelError(res.error || "Couldn't cancel the plan. Try again.");
+      return;
+    }
+    router.refresh();
   }
 
   async function requestUpgrade(tier: SubscriptionTier) {
@@ -173,8 +200,16 @@ export function BillingPanel() {
 
   if (!user || !orgId) return null;
 
-  // A trial that has run out shows as Free, as the server treats it.
+  // A trial, or a PayFast plan whose paid period ran out, shows as Free, as the server treats it.
   const currentTier = tierInForce(subscription);
+  const lapsed = paidPeriodLapsed(subscription);
+  const lapsedPlan = lapsed && subscription?.tier && subscription.tier in TIER_DEFINITIONS ? TIER_DEFINITIONS[subscription.tier].name : null;
+  const canCancel =
+    !lapsed &&
+    currentTier !== "exploration" &&
+    subscription?.status === "active" &&
+    typeof subscription?.payfastSubscriptionId === "string" &&
+    subscription.payfastSubscriptionId !== "";
   const trialEnds =
     subscription?.status === "trialing" && currentTier !== "exploration" && subscription.trialEndsAt
       ? new Date(subscription.trialEndsAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long" })
@@ -222,11 +257,48 @@ export function BillingPanel() {
                     <span className="text-ink-dim ml-3">•</span>
                     <span
                       className="ml-3 uppercase tracking-widest text-[11px]"
-                      style={{ color: subscription?.status === "active" ? themeColor.teal : themeColor.red }}
+                      style={{ color: subscription?.status === "active" && !lapsed ? themeColor.teal : themeColor.red }}
                     >
-                      {trialEnds ? `trial until ${trialEnds}` : subscription?.status || "active"}
+                      {trialEnds ? `trial until ${trialEnds}` : lapsed ? "payment overdue" : subscription?.status || "active"}
                     </span>
                   </p>
+                  {lapsedPlan && (
+                    <p className="text-[12px] text-ink-dim mt-2">
+                      Your {lapsedPlan} payment didn&apos;t come through, so you&apos;re on Free. Pay for a plan below to get it back.
+                    </p>
+                  )}
+                  {canCancel && (
+                    <div className="mt-3 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => void cancelPlan()}
+                        disabled={cancelling}
+                        className={cn(
+                          "h-8 px-4 rounded-xl text-[12px] transition-all duration-300 ring-1 cursor-pointer disabled:opacity-50 disabled:cursor-default",
+                          confirmCancel
+                            ? "bg-surface-control text-orbit-red ring-orbit-red/30 hover:bg-surface-hover"
+                            : "bg-surface-control text-ink-dim ring-line/[0.04] hover:bg-surface-hover hover:text-ink hover:ring-line/[0.08]"
+                        )}
+                      >
+                        {cancelling ? "Cancelling…" : confirmCancel ? "Press again to cancel" : "Cancel plan"}
+                      </button>
+                      {confirmCancel && !cancelling && (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmCancel(false)}
+                          className="text-[12px] text-ink-dim hover:text-ink cursor-pointer"
+                        >
+                          Keep plan
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  {confirmCancel && !cancelling && (
+                    <p className="text-[11px] text-ink-dim mt-2">PayFast stops billing and the workspace moves to Free now.</p>
+                  )}
+                  {cancelError && (
+                    <p role="alert" className="text-[11px] text-orbit-red mt-2">{cancelError}</p>
+                  )}
                 </div>
               </div>
 
