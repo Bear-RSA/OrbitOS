@@ -22,7 +22,9 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const admin = require(path.join(ROOT, "node_modules", "firebase-admin"));
+/* firebase-admin exports only its modular entry points (firebase-admin/app and so on). */
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getFirestore, Timestamp } = require("firebase-admin/firestore");
 
 const TIERS = ["exploration", "foundational", "studio_core", "business", "total_visibility"];
 const ADDONS = ["users", "payrollEmployees", "recaps", "recordingMinutes", "videoMinutes", "vaultGb", "whatsappNumbers"];
@@ -73,20 +75,20 @@ function loadEnv() {
 
 async function main() {
   const env = loadEnv();
-  admin.initializeApp({
-    credential: admin.credential.cert({
-      projectId: env.FIREBASE_PROJECT_ID,
+  initializeApp({
+    credential: cert({
+      projectId: env.FIREBASE_PROJECT_ID || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
       clientEmail: env.FIREBASE_CLIENT_EMAIL,
       privateKey: (env.FIREBASE_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
     }),
   });
-  const db = admin.firestore();
+  const db = getFirestore();
   const ref = db.collection("organizations").doc(ORG);
   const snap = await ref.get();
   if (!snap.exists) fail(`No workspace ${ORG}`);
 
   const before = snap.data().subscription || {};
-  const now = admin.firestore.Timestamp.now();
+  const now = Timestamp.now();
   const sub = {
     ...before,
     tier: TIER,

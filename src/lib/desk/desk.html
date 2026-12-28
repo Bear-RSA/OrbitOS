@@ -909,7 +909,7 @@ dialog.rec .db{padding:20px 24px 48px}
   <a href="#expenses" data-v="expenses" data-admin>Debit orders <small id="nExp"></small></a>
   <a href="#accounts" data-v="accounts" data-admin>Accounts</a>
   <a href="#goals" data-v="goals" data-admin>Finance goals <small id="nGoals"></small></a>
-  <span class="navh">Events and content</span>
+  <span class="navh" id="navhEv">Events and content</span>
   <a href="#events" data-v="events">Events <small id="nEv"></small></a>
   <a href="#content" data-v="content">Content calendar <small id="nCt"></small></a>
   <a href="#settings" data-v="settings" id="navSet" class="navset">Settings <small id="nSet"></small></a>
@@ -1176,7 +1176,7 @@ dialog.rec .db{padding:20px 24px 48px}
     <div style="display:grid;gap:22px;align-content:start"><div class="card"><h3 id="evDayT">Coming up</h3><div id="evSoon"></div></div><div class="card"><h3>After the event</h3><div id="evAfter"></div></div></div></div>
 </section>
 <section class="view" id="v-content">
-  <div class="top"><div><h1 id="ctTitle">Content calendar</h1><p>Every FitSocial and MiraiStack video, carousel and story by day, from idea to posted. The plan: one anchor post a day, an invitation 48 hours before every event and a recap within 48 hours after.</p></div>
+  <div class="top"><div><h1 id="ctTitle">Content calendar</h1><p id="ctIntro">Every FitSocial and MiraiStack video, carousel and story by day, from idea to posted. The plan: one anchor post a day, an invitation 48 hours before every event and a recap within 48 hours after.</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px"><span id="ctNav" style="display:flex;gap:8px"><button class="btn" type="button" id="ctPrev" aria-label="Previous month">&#8249;</button><button class="btn" type="button" id="ctToday">This month</button><button class="btn" type="button" id="ctNext" aria-label="Next month">&#8250;</button></span><button class="btn" type="button" id="ctWeek">Fill next week from the weekly plan</button><button class="btn pri" type="button" id="ctAdd">Plan a post</button></div></div>
   <div class="figs" id="ctFigs"></div>
   <div class="filters"><div class="segs sm" id="ctMode" role="group" aria-label="View"><button type="button" data-cm="cal">Calendar</button><button type="button" data-cm="board">By status</button><button type="button" data-cm="ideas">Ideas bank</button></div>
@@ -1301,9 +1301,9 @@ dialog.rec .db{padding:20px 24px 48px}
     <label class="f">Post date (leave empty for the ideas bank)<input id="ctDate" type="date"></label>
     <label class="f">Time<input id="ctTime" type="time"></label>
     <label class="f">Format<select id="ctFormat"><option>Reel or TikTok</option><option>Carousel</option><option>Faceless video</option><option>Story</option><option>Photo drop</option><option>Recap video</option><option>Long-form YouTube</option><option>Founder Log</option><option>Stranger Test</option><option>Crowd Reveal</option><option>Money Video</option><option>The Invitation</option><option>The Objection</option><option>Payday Post</option><option>Ad</option><option>Post</option></select></label>
-    <label class="f">Pillar<select id="ctPillarSel"></select></label>
+    <label class="f">Pillar<input id="ctPillarSel" list="ctPillarList" maxlength="80" placeholder="The theme it belongs to"><datalist id="ctPillarList"></datalist></label>
     <label class="f">Who makes it<input id="ctOwner"></label>
-    <label class="f">Linked event<select id="ctEvent"></select></label>
+    <label class="f" id="ctEventWrap">Linked event<select id="ctEvent"></select></label>
   </div>
   <fieldset class="f plats" id="ctPlats"><legend>Platforms</legend><label><input type="checkbox" value="TikTok"> TikTok</label><label><input type="checkbox" value="Instagram"> Instagram</label><label><input type="checkbox" value="Facebook"> Facebook</label><label><input type="checkbox" value="YouTube"> YouTube</label><label><input type="checkbox" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" value="LinkedIn"> LinkedIn</label><label><input type="checkbox" value="X"> X</label></fieldset>
   <label class="f">Caption<textarea id="ctCaption" placeholder="Hook, body, call to action, hashtags: #durbanrunclub #durbanfitness"></textarea></label>
@@ -1442,6 +1442,9 @@ if(!WS.home){document.querySelectorAll('.stHome,.stnav [data-st="services"]').fo
   document.querySelectorAll('#fKind option[value="revamp"],#fKind option[value="down"],#fKind option[value="tender"],#liKind option[value="down"],#liKind option[value="tender"]').forEach(o=>o.remove());
   /* Website work and Automations are MiraiStack's own two offers. */
   document.querySelectorAll('#fLine,#liLineWrap').forEach(e=>e.remove());
+  /* The content calendar is every workspace's: its brand is the workspace, its pillars its own. */
+  {const nh=$('#navhEv');if(nh)nh.textContent='Content';const ci=$('#ctIntro');if(ci)ci.textContent='Every post by day, from idea to posted. Plan videos, carousels and stories, move them through scripted, filmed, ready and posted, and keep the ideas you have not scheduled yet in the ideas bank.';
+   const ew=$('#ctEventWrap');if(ew)ew.hidden=true;const cn=$('#ctName');if(cn)cn.placeholder='What the post is about'}
   const rv=document.querySelector('#liKind option[value="revamp"]');if(rv)rv.textContent='Leads';const au=document.querySelector('#liKind option[value="auto"]');if(au)au.remove();}document.querySelectorAll('.stnav [data-st="settings"]').forEach(a=>{a.textContent='Team, pipeline and branding'});
  const sp=document.querySelector('#v-settings .top p');if(sp)sp.textContent='Your team, their access, and the stages your leads move through.'}
 const PRICE=WS.home?PRICE_HOME:{...PRICE_HOME,packages:[],hosting:[],addons:[]};
@@ -1491,7 +1494,7 @@ const MODE=['sales','accounting','hr'].includes(window.DESK_MODE)?window.DESK_MO
 /* Which workspace this is and what its plan opens (set by /desk/app from lib/auth/permissions).
    MiraiStack's own workspace (home) has the agency tools and everything else; any other
    workspace has the desk its plan opens, under its own name. */
-const HOME_VIEWS=['sites','tenders','proposals','events','content','goals','services'];
+const HOME_VIEWS=['sites','tenders','proposals','events','goals','services'];
 const PLAN_NEED={reports:'accounting',money:'accounting',expenses:'accounting',accounts:'accounting'};
 const PLAN_MSG={accounting:['Accounting comes with Starter','The money calendar, debit orders, accounts and reports come with Starter, Growth and Business. Invoices and receipts stay on every plan.'],payroll:['Payroll comes with Starter','Salaries and payslips come with Starter (5 employees), Growth (15) and Business (50).'],whatsapp:['WhatsApp comes with Growth','The shared WhatsApp inbox comes with Growth and Business, or as an add-on on Starter.']};
 /* What a view needs from the plan, or '' when it is open. */
@@ -2731,12 +2734,20 @@ $('#evSeed').addEventListener('click',async b=>{b.target.disabled=true;const bas
   if(pic>=today())add({title:'FitSocial picnic day',type:'Picnic day',date:pic,time:'11:00',venue:'Beach or Botanic Gardens',status:'Considering',notes:'Last Sunday of the month.'})}
  try{await send(ops);b.target.hidden=true}catch(x){b.target.disabled=false;banner('Could not add: '+x.message)}});
 /* content */
+/* The brands posts are planned for: MiraiStack's desk has its two, every other workspace its own name and any brand already used. */
+const ctBrands=()=>WS.home?['FitSocial','MiraiStack']:[...new Set([String(WS.name||'').trim()||'Our brand',...[...content.values()].map(c=>c.brand).filter(Boolean)])];
+/* FitSocial's weekly plan and ideas pack, wherever FitSocial plans its posts. */
+const fsOn=()=>ctBrands().includes('FitSocial');
+function ctFillBrands(){if(WS.home)return;const B=ctBrands(),f=$('#ctBrand'),s=$('#ctBrandSel'),sig=B.join('|');
+ if(f.dataset.sig!==sig){const v=f.dataset.sig?f.value:'';f.dataset.sig=sig;f.innerHTML='<option value="">All brands</option>'+B.map(b=>`<option>${esc(b)}</option>`).join('');f.value=B.includes(v)?v:'';
+  s.innerHTML=B.map(b=>`<option>${esc(b)}</option>`).join('')}
+ f.style.display=B.length<2?'none':'';$('#ctWeek').style.display=fsOn()?'':'none'}
 const CT_FACELESS=new Set(['Carousel','Faceless video','Photo drop','Payday Post','Money Video']);
 function ctList(){const b=$('#ctBrand').value,p=$('#ctPlat').value,pi=$('#ctPillar').value,fm=$('#ctFmt').value;return [...content.values()].filter(c=>(!b||c.brand===b)&&(!p||(c.platforms||[]).includes(p))&&(!pi||c.pillar===pi)&&(!fm||(fm==='faceless'?(CT_FACELESS.has(c.format)||c.faceless):c.format===fm)))}
 const ctChip=c=>`<span class="chip ct-${esc(String(c.status||'Idea').toLowerCase())}" data-ctedit="${esc(c.id)}"><span class="ct">${c.time?esc(c.time)+' ':''}${esc(c.title)}</span></span>`;
 function ctCard(c){return `<article class="pcard" draggable="true" data-ctid="${esc(c.id)}"><button class="link" type="button" data-ctedit="${esc(c.id)}">${esc(c.title)}</button><small>${c.date?esc(fmtD(c.date)):'No date yet'} · ${esc(c.format||'')}${(c.platforms||[]).length?' · '+esc(c.platforms.join(', ')):''}</small>${c.pillar?`<div class="prow"><span class="pill">${esc(c.pillar)}</span>${c.owner?`<span class="pill">${esc(nm(c.owner))}</span>`:''}</div>`:''}</article>`}
-function renderContent(){const L=ctList(),t=today(),b=$('#ctBrand').value;$('#ctTitle').textContent='Content calendar: '+monthName(ctMonth);$$('#ctMode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cm===ctMode));$('#ctNav').hidden=ctMode!=='cal';
- const ps=$('#ctPillar'),pv=ps.value;ps.innerHTML='<option value="">All pillars</option>'+[...new Set([...(CT_PILLAR[b]||[...CT_PILLAR.FitSocial,...CT_PILLAR.MiraiStack]),...L.map(c=>c.pillar).filter(Boolean)])].map(x=>`<option ${x===pv?'selected':''}>${esc(x)}</option>`).join('');
+function renderContent(){ctFillBrands();const L=ctList(),t=today(),b=$('#ctBrand').value;$('#ctTitle').textContent='Content calendar: '+monthName(ctMonth);$$('#ctMode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cm===ctMode));$('#ctNav').hidden=ctMode!=='cal';
+ const ps=$('#ctPillar'),pv=ps.value;ps.innerHTML='<option value="">All pillars</option>'+[...new Set([...(b?CT_PILLAR[b]||[]:ctBrands().flatMap(x=>CT_PILLAR[x]||[])),...L.map(c=>c.pillar).filter(Boolean)])].map(x=>`<option ${x===pv?'selected':''}>${esc(x)}</option>`).join('');
  const mF=iso(ctMonth),mT=monthEnd(ctMonth),inM=L.filter(c=>c.date>=mF&&c.date<=mT),w=addDays(t,7);
  $('#ctFigs').innerHTML=`<div class="fig"><b>${inM.length}</b><span>planned in ${esc(ctMonth.toLocaleDateString('en-ZA',{month:'long'}))}</span></div><div class="fig"><b class="amt-in">${inM.filter(c=>c.status==='Posted').length}</b><span>posted this month</span></div><div class="fig"><b>${L.filter(c=>c.date>=t&&c.date<=w).length}</b><span>due in the next 7 days</span></div><div class="fig"><b>${L.filter(c=>c.status==='Ready'||c.status==='Scheduled').length}</b><span>ready or scheduled</span></div><div class="fig"><b>${L.filter(c=>!c.date).length}</b><span>in the ideas bank</span></div>`;
  const el=$('#ctBody');
@@ -2744,15 +2755,16 @@ function renderContent(){const L=ctList(),t=today(),b=$('#ctBrand').value;$('#ct
   el.innerHTML=`<div class="cal" id="ctCal">${calHTML(ctMonth,by,null,'data-ctday',ctChip)}</div><div class="legend">${CT_STATUS.map(s=>`<span class="chip ct-${s.toLowerCase()}">${s}</span>`).join('')}<span class="note">Click a day to plan a post on it.</span></div>`}
  else if(ctMode==='board'){const by={};L.filter(c=>c.date||c.status!=='Idea').forEach(c=>(by[c.status||'Idea']=by[c.status||'Idea']||[]).push(c));
   el.innerHTML=`<p class="note" style="margin:0 0 10px">Drag a card to move it along. Undated ideas live in the ideas bank.</p><div class="board">${CT_STATUS.map(s=>{const c=(by[s]||[]).sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9')));return `<section class="pcol${s==='Posted'?' won':''}" data-ctstatus="${s}"><header><b>${s}</b><span>${c.length}</span></header><div class="pcards">${c.slice(0,60).map(ctCard).join('')}</div></section>`}).join('')}</div>`}
- else{const I=L.filter(c=>!c.date);el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn sm pri" type="button" data-ctnew="">Add an idea</button>${[...content.values()].some(c=>c.seed==='fs-ideas')?'':'<button class="btn sm" type="button" id="ctSeedIdeas">Load ideas from the FitSocial plan</button>'}</div>${I.length?`<div class="ideas">${I.map(ctCard).join('')}</div>`:'<p class="note">No undated ideas. Ideas without a date wait here until you schedule them.</p>'}`}}
-function openContent(id,date){ctEdit=id||null;const c=id?content.get(id):null;$('#ctForm').reset();$('#ctMsg').textContent='';const b=c?.brand||$('#ctBrand').value||'FitSocial';
- $('#ctBrandSel').value=b;ctPillars(b);const set=(i,v)=>{const el=$('#'+i);if(el)el.value=v??''};
+ else{const I=L.filter(c=>!c.date);el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn sm pri" type="button" data-ctnew="">Add an idea</button>${!fsOn()||[...content.values()].some(c=>c.seed==='fs-ideas')?'':'<button class="btn sm" type="button" id="ctSeedIdeas">Load ideas from the FitSocial plan</button>'}</div>${I.length?`<div class="ideas">${I.map(ctCard).join('')}</div>`:'<p class="note">No undated ideas. Ideas without a date wait here until you schedule them.</p>'}`}}
+function openContent(id,date){ctEdit=id||null;const c=id?content.get(id):null;$('#ctForm').reset();$('#ctMsg').textContent='';ctFillBrands();const b=c?.brand||$('#ctBrand').value||ctBrands()[0];
+ if(![...$('#ctBrandSel').options].some(o=>o.value===b))$('#ctBrandSel').add(new Option(b,b));$('#ctBrandSel').value=b;ctPillars(b);const set=(i,v)=>{const el=$('#'+i);if(el)el.value=v??''};
  $('#ctEvent').innerHTML='<option value="">None</option>'+[...events.values()].filter(e=>e.date>=addDays(today(),-60)).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<option value="${esc(e.id)}">${esc(fmtD(e.date))}: ${esc(e.title)}</option>`).join('');
- $$('#ctPlats input').forEach(x=>x.checked=c?(c.platforms||[]).includes(x.value):(b==='FitSocial'?['TikTok','Instagram'].includes(x.value):x.value==='LinkedIn'));
+ $$('#ctPlats input').forEach(x=>x.checked=c?(c.platforms||[]).includes(x.value):(b==='FitSocial'?['TikTok','Instagram'].includes(x.value):b==='MiraiStack'?x.value==='LinkedIn':x.value==='Instagram'));
  if(c){set('ctName',c.title);set('ctDate',c.date);set('ctTime',c.time);set('ctFormat',c.format);set('ctPillarSel',c.pillar);set('ctStatus',c.status||'Idea');set('ctOwner',c.owner);set('ctCaption',c.caption);set('ctAssets',c.assets);set('ctUrl',c.url);set('ctEvent',c.event);set('ctNotes',c.notes)}
  else{set('ctDate',date??'');set('ctOwner',me)}
  $('#ctT').textContent=c?c.title:'Plan a post';$('#ctDel').hidden=!c;$('#ctDel').textContent='Delete';delete $('#ctDel').dataset.sure;$('#ctDlg').showModal();$('#ctName').focus()}
-function ctPillars(b){const s=$('#ctPillarSel'),v=s.value;s.innerHTML='<option value="">None</option>'+(CT_PILLAR[b]||[]).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}
+/* Pillar suggestions: the brand's own list, then every pillar already used for it. Any other pillar can be typed. */
+function ctPillars(b){$('#ctPillarList').innerHTML=[...new Set([...(CT_PILLAR[b]||[]),...[...content.values()].filter(c=>c.brand===b).map(c=>c.pillar).filter(Boolean)])].map(x=>`<option value="${esc(x)}"></option>`).join('')}
 $('#ctBrandSel').addEventListener('change',e=>ctPillars(e.target.value));
 $('#ctForm').addEventListener('submit',async ev=>{ev.preventDefault();const v=i=>$('#'+i).value.trim();const d={title:v('ctName'),brand:v('ctBrandSel'),date:v('ctDate')||null,time:v('ctTime')||null,platforms:$$('#ctPlats input:checked').map(x=>x.value),format:v('ctFormat'),pillar:v('ctPillarSel'),status:v('ctStatus'),owner:v('ctOwner'),caption:$('#ctCaption').value.trim(),assets:v('ctAssets'),url:v('ctUrl'),event:v('ctEvent')||null,notes:$('#ctNotes').value.trim()};
  if(!d.title){$('#ctMsg').textContent='Give the post a title or hook.';return}
