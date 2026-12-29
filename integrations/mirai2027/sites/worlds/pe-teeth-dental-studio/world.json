@@ -1,0 +1,88 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.03,
+    "brightness": 1.02
+  },
+  "images": [
+    {
+      "name": "room",
+      "src": "https://www.peteeth.co.za/wp-content/uploads/peteeth_img_4.jpg",
+      "sizes": "(min-width: 900px) 62vw, 100vw",
+      "alt": "The treatment room: a yellow dental chair, white cabinets banded in turquoise and yellow, and hexagon tiles on a grey wall",
+      "source": "client site peteeth.co.za",
+      "priority": true,
+      "max": 1920
+    },
+    {
+      "name": "hexwall",
+      "src": "https://www.peteeth.co.za/wp-content/uploads/peteeth_img_4.jpg",
+      "crop": {
+        "left": 0.1,
+        "top": 0,
+        "right": 0.3,
+        "bottom": 0.42
+      },
+      "sizes": "(min-width: 900px) 62vw, 100vw",
+      "alt": "Turquoise, yellow and white hexagon tiles on the treatment room wall, beside the operating lamp",
+      "source": "client site peteeth.co.za (crop)"
+    },
+    {
+      "name": "chair",
+      "src": "https://www.peteeth.co.za/wp-content/uploads/peteeth_img_4.jpg",
+      "crop": {
+        "left": 0.3,
+        "top": 0.5,
+        "right": 0,
+        "bottom": 0
+      },
+      "sizes": "(min-width: 900px) 62vw, 100vw",
+      "alt": "The yellow dental chair and the white unit beside it",
+      "source": "client site peteeth.co.za (crop)"
+    },
+    {
+      "name": "lamp",
+      "src": "https://www.peteeth.co.za/wp-content/uploads/peteeth_img_4.jpg",
+      "crop": {
+        "left": 0.42,
+        "top": 0.18,
+        "right": 0.1,
+        "bottom": 0.25
+      },
+      "sizes": "(min-width: 900px) 62vw, 100vw",
+      "alt": "The operating lamp over the chair, with turquoise and yellow tiles behind",
+      "source": "client site peteeth.co.za (crop)"
+    },
+    {
+      "name": "brush",
+      "src": "sites/assets/stock/pe-teeth-dental-studio-brush.jpg",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "alt": "A yellow toothbrush with a strip of striped toothpaste on a white surface",
+      "mood": true,
+      "credit": {
+        "what": "Toothbrush and toothpaste",
+        "by": "Steve Buissinne",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Toothbrush,_Toothpaste,_Dental_Care_(571741).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "mug",
+      "src": "sites/assets/stock/pe-teeth-dental-studio-mug.jpg",
+      "sizes": "(min-width: 900px) 44vw, 100vw",
+      "alt": "A blue toothbrush standing in a turquoise cup against a white wall",
+      "mood": true,
+      "credit": {
+        "what": "Toothbrush in a cup",
+        "by": "Santeri Viinamäki",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Toothbrush_in_mug_20180326.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "paul-moldovanos-optometrist",
+  "name": "Paul Moldovanos Optometrist",
+  "domain": "paulmoldovanos.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-paul-moldovanos-optometrist",
+  "deployName": "moldovanos-optom-preview",
+  "family": "health",
+  "schemaType": "Optician",
+  "brand": {
+    "primary": "#0790CA",
+    "logo": "sites/assets/stock/paul-moldovanos-optometrist-logo.png",
+    "source": "#0790CA is the blue of the eye mark and 'PAUL' in the logo (3,027 px averaged with sharp). Logo: https://paulmoldovanos.co.za/wp-content/uploads/2024/04/logo-t-1.png, 600 x 79 transparent PNG, the largest copy on the site; staged locally because the site's SSL certificate expired on 11 Nov 2026 and the builder's fetch refuses it."
+  },
+  "seo": {
+    "title": "Optometrist in Roodepoort since 1990 | Paul Moldovanos",
+    "description": "Family optometrist at 313 Ontdekkers Road, Roodepoort, since 1990: eye exams, spectacles, contact lenses, scleral lenses, Ortho-K and myopia control."
+  },
+  "nav": [
+    ["#sclerals", "Scleral lenses"],
+    ["#orthok", "Ortho-K"],
+    ["#exam", "Eye exams"],
+    ["#spectacles", "Spectacles"]
+  ],
+  "hero": {
+    "headline": "Family optometrist in Roodepoort",
+    "lede": "Paul Moldovanos Optometrist has cared for Roodepoort families since 1990, from a child's first eye examination to varifocals, with a special focus on scleral lenses, myopia control and Ortho-K.",
+    "facts": [
+      { "icon": "pin", "text": "313 Ontdekkers Road, opposite the KFC and BP" },
+      { "icon": "clock", "text": "Mon to Fri 08:30 to 17:00, Sat 08:00 to 13:00" },
+      { "icon": "phone", "text": "011 472 7430, landline and WhatsApp" }
+    ]
+  },
+  "cta": {
+    "primary": "Book an eye examination",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 472 7430",
+    "formTitle": "Book an eye examination",
+    "formLead": "Leave your name and number and tell us what you need. The practice will contact you to find a time that suits you.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "What can we help with?", "type": "select", "options": [
+        "Eye examination",
+        "Scleral lenses / keratoconus",
+        "Myopia control / Ortho-K",
+        "Dry eye",
+        "Spectacles or repairs",
+        "Something else"
+      ] },
+      { "name": "when", "label": "Best time for you", "type": "select", "options": [
+        "A weekday",
+        "A Saturday morning",
+        "Any time"
+      ] }
+    ]
+  },
+  "services": {
+    "heading": "Eye care at every age",
+    "navLabel": "Services",
+    "intro": "Everything starts with a careful eye examination. From there, spectacles, contact lenses or advanced lens fitting are tailored to your eyes.",
+    "items": [
+      { "name": "Eye examinations", "line": "A full check of your vision and the health of your eyes, for children and adults, with digital refraction, slit-lamp biomicroscopy and fundus photography." },
+      { "name": "Spectacles and varifocals", "line": "Single vision, varifocal and office lenses, with coatings and tints to suit your work and hobbies." },
+      { "name": "Contact lenses", "line": "Soft, toric, multifocal and rigid lenses, fitted to the shape of your eye and your routine." },
+      { "name": "Scleral lenses", "line": "Custom-designed full scleral lenses for keratoconus, irregular corneas, corneal grafts and severe dry eye. Fitted since 2013." },
+      { "name": "Myopia control", "line": "Assessment and treatment to help slow the progression of short-sightedness in children." },
+      { "name": "Ortho-K", "line": "Lenses worn overnight that gently reshape the cornea, for clear vision during the day without lenses." }
+    ]
+  },
+  "about": {
+    "heading": "A family practice since 1990",
+    "paras": [
+      "Paul Moldovanos Optometrist has looked after families in Roodepoort and across Johannesburg since 1990, with a special focus on scleral lenses, myopia control and Ortho-K.",
+      "The practice is at 313 Ontdekkers Road, opposite the KFC and BP filling station, one block up from its previous address, with convenient parking, full wheelchair access and an on-site spectacle laboratory."
+    ]
+  },
+  "contact": {
+    "phone": "011 472 7430",
+    "whatsapp": "011 472 7430",
+    "email": "info@paulmoldovanos.co.za",
+    "address": "313 Ontdekkers Road, Ontdekkerspark, Roodepoort, 1709",
+    "mapQuery": "Paul Moldovanos Optometrist, 313 Ontdekkers Road, Roodepoort",
+    "hours": [
+      ["Monday to Friday", "08:30 to 17:00"],
+      ["Saturday", "08:00 to 13:00"],
+      ["Sunday and public holidays", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit the practice",
+    "intro": "313 Ontdekkers Road, opposite the KFC and BP filling station. Convenient parking and full wheelchair access."
+  },
+  "closing": {
+    "heading": "Book your eye examination",
+    "text": "WhatsApp is the quickest way to reach the practice. You can also call, email or book here."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "premium": true,
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Pages written for people looking for an optometrist, scleral lenses or Ortho-K in Roodepoort and Johannesburg, with local SEO",
+      "Appointment requests that reach your inbox with what the patient needs, from an eye test to a scleral fitting",
+      "Scleral lenses, myopia control and your packages explained the way you would explain them in the consulting room",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, WhatsApp messages and missed calls that arrive after 17:00 or on a Sunday go into one inbox and get a polite reply within a minute, so a parent or a scleral patient from out of town knows the practice has it.",
+      "sv-ai-agents": "Answers the everyday questions on WhatsApp and the website at any hour (hours, parking, what an eye examination includes, how to ask about packages), takes appointment requests and hands anything clinical to you and your team.",
+      "sv-whatsapp-followups": "A friendly WhatsApp follow-up when a package enquiry or an appointment request has not been answered, so fewer enquiries go cold.",
+      "sv-booking-reminders": "Patients book an eye examination from the website, Google or WhatsApp and get a confirmation and a reminder, which helps with the several visits a scleral fitting takes and with Ortho-K follow-ups.",
+      "sv-owner-report": "Every Monday one short report by email or WhatsApp: new appointment requests, bookings, package enquiries and anything still waiting for a reply.",
+      "sv-integrations": "Connects the tools you already pay for, such as your practice diary and email, so patient details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "parent in Roodepoort looking for an optometrist, or a keratoconus patient looking for scleral lenses,",
+    "scoreBefore": 64,
+    "issues": [
+      {
+        "title": "Browsers warn visitors away before the site loads",
+        "pain": "Most people who see a full-page security warning go back to Google and tap the next optometrist. It also tells Google the site is not safe, which hurts where it ranks.",
+        "now": "The SSL certificate for paulmoldovanos.co.za expired on 11 November 2026. Chrome, Edge and Safari show a 'Your connection is not private' page instead of the site, on every page.",
+        "evidence": "Certificate subject www.paulmoldovanos.co.za, issuer DigiCert Inc, valid to Nov 11 23:59:59 2026 GMT: CERT_HAS_EXPIRED (48 days on 29 Dec 2026)",
+        "fix": "The new site is served over a valid HTTPS certificate that renews itself, and the care plan keeps hosting and SSL looked after so it cannot lapse again.",
+        "target": "trust"
+      },
+      {
+        "title": "On a phone there is no Call button near the top",
+        "pain": "Many patients, especially older ones booking varifocals, would rather phone. On a phone they have to scroll most of the page to find a number they can tap.",
+        "now": "The header's phone link sits in a desktop-only container. The phone header shows only a WhatsApp icon and the menu, and the first tap-to-call link is in the closing section near the bottom.",
+        "evidence": "class=\"elementor-element ... elementor-hidden-tablet elementor-hidden-mobile pm-hdr\" holds the only header tel:+27114727430 link",
+        "fix": "Book, Call 011 472 7430 and WhatsApp are all on the first screen of a phone, and a bar with the same three stays at the bottom of the screen as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "The heading takes the whole first screen on a phone",
+        "pain": "A visitor should see what you do and where, and a button, in one glance. An eighteen-word heading pushes the buttons and the facts below the fold.",
+        "now": "The homepage heading runs to seven lines on a 390 px phone, under a spaced-out capitals line, and the buttons start below the first screen.",
+        "evidence": "<h1>Paul Moldovanos Optometrist <br> in Roodepoort - Eye care for the whole family, with clinical depth where it counts</h1>",
+        "fix": "A five-word heading, 'Family optometrist in Roodepoort', with three true facts (since 1990, sclerals since 2013, on-site lab) and the buttons on the first screen.",
+        "target": "headline"
+      },
+      {
+        "title": "Booking means leaving the site for WhatsApp",
+        "pain": "Book a Consultation leads to a form that only opens WhatsApp. Patients without WhatsApp on that device, or on a work computer, have no way to request a time from the site.",
+        "now": "Every 'Book a Consultation' button goes to the contact page, where the form opens a pre-written WhatsApp message instead of sending a request.",
+        "evidence": "Fill in the short form below and it will open in WhatsApp, ready to send.  |  <form id=\"pm-wa-form\">",
+        "fix": "A four-field appointment request (name, number, what you need and the best time) that reaches the practice directly. WhatsApp stays one tap away for those who prefer it.",
+        "target": "booking"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "313 Ontdekkers Road, Ontdekkerspark, Roodepoort, 1709",
+    "contact": {
+      "name": "Paul Moldovanos",
+      "role": "Optometrist",
+      "salutation": "Dear Mr Moldovanos"
+    },
+    "contactRoute": "info@paulmoldovanos.co.za or 011 472 7430 (landline and WhatsApp), both published on https://paulmoldovanos.co.za/contact/. The practice carries his name, and the scleral lens page links to 'Paul's answer' on the blog.",
+    "headline": "Let patients reach a practice they already trust, without a browser warning in the way",
+    "subhead": "Since 1990 in Roodepoort, sclerals fitted since 2013 and a room full of real diagnostic instruments. But the site's security certificate expired on 11 November, so browsers warn visitors away, and on a phone there is no Call button near the top.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at paulmoldovanos.co.za as a parent in Roodepoort, or a keratoconus patient looking for scleral lenses, would, on a phone.",
+      "Here is what stands between that person and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your scleral lens and equipment pages explain the clinical detail more clearly than most practices do, with your own instrument photos. That depth belongs on the first page."
+    ],
+    "plan": [
+      "A site on a valid, self-renewing HTTPS certificate, so no visitor meets a security warning again.",
+      "A first screen that says family optometrist in Roodepoort, shows since 1990 and sclerals since 2013, and has Book, Call and WhatsApp buttons.",
+      "Scleral lenses, Ortho-K and myopia control explained the way your pages do, with the lens diameters drawn to scale.",
+      "Your instruments, packages from R1,350 and the on-site lab shown in one clear section.",
+      "A four-field appointment request that reaches your inbox, plus hours, parking and directions in a designed footer."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests arrive with what the patient needs and the best time, so one call back can book them in." }
+    ]
+  }
+}

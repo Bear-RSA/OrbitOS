@@ -1,0 +1,239 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "puppy",
+      "src": "sites/assets/stock/sandown-vet-clinic-puppy.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A golden retriever puppy resting its front paws on a wooden rail",
+      "focus": "50% 42%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A golden retriever puppy",
+        "by": "MichaelMcPhee",
+        "licence": "CC BY 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg",
+        "via": "Wikimedia Commons"
+      },
+      "priority": true
+    },
+    {
+      "name": "fluffy",
+      "src": "sites/assets/stock/sandown-vet-clinic-fluffy.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A long-haired black and tan dog looking at the camera",
+      "focus": "42% 45%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A long-haired mixed-breed dog",
+        "by": "Jakub Hałun",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:20160327_pies_nierasowy_3691.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "tabby",
+      "src": "sites/assets/stock/sandown-vet-clinic-tabby.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A grey tabby cat with green eyes looking up",
+      "focus": "50% 30%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A tabby cat",
+        "by": "Юрий Д.К.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cat_in_Efremov,_Russia1.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "bengal",
+      "src": "sites/assets/stock/sandown-vet-clinic-bengal.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A Bengal kitten with amber eyes against a dark background",
+      "focus": "58% 40%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A Bengal kitten",
+        "by": "Nickolas Titkov from Moscow, Russian Federation",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:BEN_Bengalian_kitten_(4492540155).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "beagle",
+      "src": "sites/assets/stock/sandown-vet-clinic-beagle.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "An older beagle in a red harness lying on grass",
+      "focus": "70% 40%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A beagle",
+        "by": "Trougnouf (Benoit Brummer)",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Beagle_in_Viroinval_(DSC04556).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "airedale",
+      "src": "sites/assets/stock/sandown-vet-clinic-airedale.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "An Airedale terrier resting its head on a branch",
+      "focus": "45% 50%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "An Airedale terrier",
+        "by": "Amélie Tsaag Valren",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Airedale_terrier_head,_Josselin_01.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "kitten",
+      "src": "sites/assets/stock/sandown-vet-clinic-kitten.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A tabby and white kitten with blue eyes",
+      "focus": "50% 38%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A tabby kitten",
+        "by": "AdinaVoicu",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "calico",
+      "src": "sites/assets/stock/sandown-vet-clinic-calico.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A calico cat sitting on a stone step",
+      "focus": "34% 50%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A calico cat",
+        "by": "Terragio67",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Calico_cat,_-_Assisi,_Italy.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "golden",
+      "src": "sites/assets/stock/sandown-vet-clinic-golden.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A pale golden retriever in warm evening light, looking up",
+      "focus": "62% 40%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A golden retriever",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_6055.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "frenchie",
+      "src": "sites/assets/stock/sandown-vet-clinic-frenchie.jpg",
+      "sizes": "(min-width: 641px) 25vw, 34vw",
+      "alt": "A black and white French bulldog on a lead",
+      "focus": "56% 52%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A French bulldog",
+        "by": "Tsaag Valren",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:French_bulldog_head,_Josselin_02.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "ginger",
+      "src": "sites/assets/stock/sandown-vet-clinic-ginger.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A ginger and white cat lying in straw",
+      "focus": "70% 55%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A cat lying in straw",
+        "by": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_lying_on_rice_straw.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "whitepup",
+      "src": "sites/assets/stock/sandown-vet-clinic-whitepup.jpg",
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "alt": "A small white shaggy dog sitting on a wooden deck",
+      "focus": "64% 60%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A small white dog",
+        "by": "W.carter",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Dog_at_N%C3%B8rre_Vorup%C3%B8r_Strand.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "corgi",
+      "src": "sites/assets/stock/sandown-vet-clinic-corgi.jpg",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "A Welsh corgi puppy standing up on its back legs with its tongue out",
+      "focus": "50% 45%",
+      "max": 1440,
+      "mood": true,
+      "credit": {
+        "what": "A Welsh corgi puppy",
+        "by": "Huoadg5888",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "page": "https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "front",
+      "src": "https://www.sandownvet.co.za/wp-content/uploads/2024/08/practice-front-.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The clinic seen from Rivonia Road: a low white building behind a wall, with trees and a blue sky",
+      "source": "client site sandownvet.co.za",
+      "max": 709
+    }
+  ]
+}

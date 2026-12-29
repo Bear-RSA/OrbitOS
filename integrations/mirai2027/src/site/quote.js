@@ -30,7 +30,7 @@
     return { p: p, once: once, mo: mo, dep: Math.round(once / 2) };
   }
   function mailto(s, extra) {
-    var body = 'Hi MiraiStack,\n\nThis is the quote I built for the ' + biz + ' website:\n\n' +
+    var body = 'Hi MiraiStack,\n\nThis is the quote I built for the ' + biz.replace(/^the\s+/i, '') + ' website:\n\n' +
       [].map.call(lines.children, function (li) { return '- ' + li.firstChild.textContent + ': ' + li.lastChild.textContent; }).join('\n') +
       '\n\nOnce-off: ' + R(s.once) + '\nThen each month: ' + R(s.mo) + '\n\n' + (extra || 'Please get in touch.') + '\n';
     return 'mailto:' + mail + '?subject=' + encodeURIComponent(biz + ': my website quote') + '&body=' + encodeURIComponent(body);

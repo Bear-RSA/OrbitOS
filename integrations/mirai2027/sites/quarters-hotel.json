@@ -1,0 +1,184 @@
+{
+  "slug": "quarters-hotel",
+  "name": "Quarters Hotel Florida Road",
+  "domain": "quarters.co.za",
+  "date": "29 December 2026",
+  "deployName": "quarters-hotel-preview",
+  "leadId": "w-quarters-hotel-florida-road",
+  "family": "hospitality",
+  "schemaType": "Hotel",
+  "brand": {
+    "primary": "#7E6F3A",
+    "logo": "https://quarters.co.za/wp-content/uploads/2017/07/logoRetina2.png"
+  },
+  "seo": {
+    "title": "Boutique hotel on Florida Road, Durban | Quarters Hotel",
+    "description": "25 rooms in four restored Victorian homes at 101 Florida Road, Morningside, Durban. 24-hour reception, free parking. Request a room or call 031 303 5246."
+  },
+  "nav": [
+    ["#rooms", "Rooms"],
+    ["#house", "The house"],
+    ["#around", "Florida Road"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Boutique hotel on Florida Road, Durban",
+    "lede": "25 rooms in four restored Victorian homes at 101 Florida Road, Morningside. Reception is open 24 hours.",
+    "image": "https://quarters.co.za/wp-content/uploads/2016/06/HR-02-InteriorsMay16.jpg",
+    "imageAlt": "The hotel's Victorian facade at dusk, its veranda lit, behind the white gate wall on Florida Road",
+    "facts": [
+      { "icon": "pin", "text": "101 Florida Road, Morningside, Durban" },
+      { "icon": "phone", "text": "031 303 5246" },
+      { "icon": "clock", "text": "Reception open 24 hours" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 303 5246",
+    "formTitle": "Request a room",
+    "formLead": "Tell us your dates. Reception checks availability and replies with your rate.",
+    "submit": "Send my room request",
+    "dock": "Request a room",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or email", "type": "text", "auto": "tel" },
+      { "name": "arrive", "label": "Arriving", "type": "date" },
+      { "name": "depart", "label": "Leaving", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "Three kinds of room",
+    "navLabel": "Rooms",
+    "intro": "Whichever of the 25 rooms you stay in, it is air-conditioned, with a queen size bed, an LED TV with DStv, a mini fridge, a safe and tea and coffee.",
+    "items": [
+      { "name": "Standard rooms", "line": "15 rooms. Smaller in size, each with a queen bed." },
+      { "name": "Superior rooms", "line": "9 rooms. Bigger in size, each with one queen sized sleigh bed." },
+      { "name": "Family room", "line": "1 room. One queen sized bed and two single beds, sleeps 4 people." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "facilities",
+    "heading": "At the hotel",
+    "items": ["Uncapped fibre", "24-hour security", "Free on-site parking", "24-hour reception", "Major credit cards accepted", "Laundry, Monday to Saturday", "Breakfast for hotel guests"]
+  },
+  "about": {
+    "heading": "Four Victorian homes, one hotel",
+    "paras": [
+      "In 1997 Durban businessman and entrepreneur Robert Maingard set out to turn four Victorian homes on Florida Road in Morningside into a boutique hotel.",
+      "Restored by award-winning architects, the houses opened as Quarters Hotel Florida Road in 1999. Many guests return to stay with us again."
+    ]
+  },
+  "contact": {
+    "phone": "031 303 5246",
+    "email": "info@quarters.co.za",
+    "address": "101 Florida Road, Morningside, Durban 4001",
+    "mapQuery": "Quarters Hotel, 101 Florida Road, Morningside, Durban",
+    "hours": [["Reception", "24 hours"], ["Breakfast, daily", "07h00 to 10h00"], ["Breakfast, public holidays", "08h00 to 10h00"], ["Check in", "From 14h00"], ["Check out", "By 10h00"]]
+  },
+  "visit": {
+    "heading": "On the corner of Sindile Thusi and Florida Road",
+    "intro": "101 Florida Road, Morningside, Durban 4001. Free parking on site, and Durban's ICC is 3 km away."
+  },
+  "closing": {
+    "heading": "Stay at 101 Florida Road",
+    "text": "Send us your dates or call reception on 031 303 5246, any hour."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Direct room requests with dates and room type that reach your reception inbox",
+      "Every page written for guests and travel agents, with local SEO for Morningside and Florida Road",
+      "Your rooms, house and neighbourhood laid out like your brochure, with your own photographs",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Room requests from the website, WhatsApp, Instagram and Facebook messages and missed calls to reception go into one inbox and get an answer within a minute, day or night.",
+      "sv-ai-agents": "Answers guests on WhatsApp and the website at any hour about rooms, breakfast times, parking and directions, takes room requests and hands over to reception.",
+      "sv-whatsapp-followups": "Automatic follow-ups for room requests and quotes that have not been confirmed, so fewer guests book elsewhere while they wait.",
+      "sv-booking-reminders": "Room requests from the website, Google and WhatsApp, with confirmations and arrival reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: room requests, confirmed bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the booking and property systems you already pay for, so room requests flow into them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "business traveller or visitor looking for a room near Florida Road",
+    "scoreBefore": 57,
+    "issues": [
+      {
+        "title": "There is no phone number to tap",
+        "pain": "A guest who wants to ask about a room tonight has to find the Contact page, then copy the number by hand. On a phone, most will call the next hotel in the search results instead.",
+        "now": "The homepage has no phone number or address. The Contact page shows the number as a heading, not a link, so it cannot be tapped.",
+        "evidence": "/contact/: <h4 class=\"themecolor\">Telephone : +27-31-303 5246</h4> (no tel: link on any page)",
+        "fix": "031 303 5246 is a tap-to-call button in the header, in the first screen and in the dock that follows a guest down the page on a phone.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen does not say hotel, Durban or Florida Road",
+        "pain": "Someone comparing hotels near the ICC or Florida Road cannot tell in the first few seconds what this is or where it is, and Google has no main heading to read.",
+        "now": "The homepage opens on a wedding-dress photo with the line \"It's where dreams come true\". The page has no H1 heading, and the browser tab reads \"Home - Quarters Hotel Florida Road\".",
+        "evidence": "slider caption: It’s where dreams come true  |  <title>Home - Quarters Hotel Florida Road</title>  |  0 <h1> tags on the homepage",
+        "fix": "The first screen says boutique hotel on Florida Road, Durban, over your own evening photo of the facade, with 25 rooms, open since 1999 and 24-hour reception beneath it.",
+        "target": "headline"
+      },
+      {
+        "title": "A badge pop-up covers the first screen on phones",
+        "pain": "The first thing a phone visitor sees is a box of safety badges over the hotel, and they have to find the small cross before they can do anything.",
+        "now": "On a phone the homepage opens with a pop-up of the Safe Travels and TBCSA Travel Eat Safe badges covering most of the screen.",
+        "evidence": "pop-up image: /wp-content/uploads/2023/11/TBCSA-TravelSafe-EatSafe-Badge1.jpg (seen on a 390 px phone screen)",
+        "fix": "No pop-ups. The phone first screen shows the hotel moving through your own photographs, the facts, and Request a room and Call straight under the thumb.",
+        "target": "mobile"
+      },
+      {
+        "title": "Asking for a room takes eleven fields on a separate page",
+        "pain": "Every extra box loses guests, especially on a phone. A direct request that is never sent is a booking that goes to a booking site and its commission.",
+        "now": "The homepage has no form. The Booking page asks for first name, surname, email, phone, arrival, departure, room type, adults, children, rooms and a message.",
+        "evidence": "/booking/: Booking Enquiry Form: First Name, Surname, E-mail Address, Phone Number, Arrival, Departure, Room type, Adults, Children, Rooms, Message",
+        "fix": "A four-field room request on the homepage: name, phone or email, arriving and leaving. Tapping a room type fills it in for the guest.",
+        "target": "form"
+      },
+      {
+        "title": "The newest material on the site is years old",
+        "pain": "Guests and travel agents notice dates. A 2021 fact sheet and 2016 and 2020 badges make a well-run hotel look as if nobody is minding the website.",
+        "now": "The only download is a fact sheet dated December 2021. The Accommodation page shows a \"2020 Recognition of Excellence\" badge and a TripAdvisor badge, the grading badge dates from 2016, and the gallery photos are from a May 2016 shoot.",
+        "evidence": "Fact-Sheet-Quarters-Hotel-Dec-2021.pdf  |  2020 RECOGNITION OF EXCELLENCE  |  /2016/04/TGCSA-4-star.png  |  HR-04-InteriorsMay16.jpg",
+        "fix": "Only current, checkable facts on the page: rooms, times, facilities and the GDS codes travel agents need. Dated badges stay off until you confirm current ones, and your best photographs are shown large.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "101 Florida Road, Morningside, Durban 4001",
+    "contact": {
+      "name": "",
+      "role": "General manager",
+      "salutation": "Dear Quarters Hotel team"
+    },
+    "contactRoute": "No general manager is named on quarters.co.za; the homepage names founder Robert Maingard (1997). Call reception on +27 31 303 5246 or email info@quarters.co.za (https://quarters.co.za/contact/) and ask for the general manager.",
+    "headline": "More rooms booked direct from your own website",
+    "subhead": "Four restored Victorian homes on Florida Road, 25 rooms and an excellent set of photographs are a real advantage. But on a phone your site hides the phone number, opens with a badge pop-up and asks eleven questions before a guest can ask for a room.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at quarters.co.za as a business traveller or visitor looking for a room near Florida Road would, on a phone.",
+      "Here is what got between that guest and a direct booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photographs of the lit facade, the chequered entrance halls and the verandas are excellent and unmistakably yours. They belong at the top of the page, large."
+    ],
+    "plan": [
+      "A first screen that says boutique hotel on Florida Road, Durban, moving through your own photographs, with Request a room and Call reception under the thumb.",
+      "Your three room types laid out like a brochure, each with a button that starts a room request for that room.",
+      "A four-field room request on the homepage that reaches reception, plus tap-to-call and email everywhere.",
+      "Breakfast times, check-in and check-out, facilities, directions and the GDS codes for travel agents in one place.",
+      "No pop-ups and no dated badges; only current facts you confirm."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Room requests arrive at reception with the guest's dates, room type and number, ready to confirm with a rate." }
+    ]
+  }
+}

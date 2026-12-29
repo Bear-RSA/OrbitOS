@@ -1,0 +1,194 @@
+{
+  "slug": "gamula-attorneys",
+  "name": "Gamula Attorneys",
+  "domain": "gamulaattorneys.co.za",
+  "date": "29 December 2026",
+  "deployName": "gamula-attorneys-preview",
+  "leadId": "w-gamula-attorneys",
+  "family": "legal",
+  "schemaType": "Attorney",
+  "brand": {
+    "primary": "#181c49",
+    "logo": "https://www.gamulaattorneys.co.za/wp-content/uploads/2021/11/logo-gamula.jpg"
+  },
+  "seo": {
+    "title": "Attorneys in Durban, near the High Court | Gamula Attorneys",
+    "description": "Conveyancing, estates, labour, criminal, civil and commercial matters. Suite 612, Salmon Grove Chambers, Durban, 200 m from the High Court."
+  },
+  "nav": [
+    ["#services", "Practice areas"],
+    ["#director", "The Director"],
+    ["#districts", "Where we work"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Durban attorneys, 200 metres from the High Court",
+    "lede": "Gamula Attorneys was formed on 31 July 2019 by its Director, Sithembiso Lawrence Mathenjwa. Suite 612, Salmon Grove Chambers, Anton Lembede Street.",
+    "facts": [
+      { "icon": "pin", "text": "6th Floor, Suite 612, Salmon Grove Chambers, Anton Lembede Street, Durban" },
+      { "icon": "phone", "text": "031 302 0275" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 16:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 302 0275",
+    "formTitle": "Request a consultation",
+    "formLead": "Tell us briefly what the matter is about. We will phone you back to arrange a time.",
+    "submit": "Send my request",
+    "dock": "Consultation",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "matter", "label": "Your matter", "type": "select", "options": ["Conveyancing and property", "Deceased estate or will", "Labour matter", "Criminal matter", "Civil or commercial litigation", "Contracts and corporate law", "Family law or divorce", "Something else"] },
+      { "name": "message", "label": "A line about it (optional)", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Practice areas",
+    "navLabel": "Practice areas",
+    "intro": "Gamula Attorneys offers a broad range of law services, for individuals and for businesses.",
+    "items": [
+      { "name": "Conveyancing", "line": "Transferring and registering immovable property, drafting title deeds, and registering and cancelling bonds." },
+      { "name": "Administration of deceased estates", "line": "Reporting all the deceased's assets to the Master of the High Court, administering the estate and distributing monies to the rightful and legal heirs in terms of the law and wills." },
+      { "name": "Labour matters", "line": "Handling disciplinary matters for clients, presiding over and prosecuting disciplinary hearings, and conducting investigations." },
+      { "name": "Commercial litigation", "line": "Evictions, High Court and Magistrate's Court litigation, and contract management." },
+      { "name": "Civil litigation", "line": "Drafting summons, advice on litigation matters, defending clients, and helping clients negotiate a fee with counsel (advocates) in complex matters." },
+      { "name": "Criminal matters", "line": "Appearing on behalf of clients, defending them, and helping them negotiate a fee with counsel in complex matters." },
+      { "name": "Corporate law and contract management", "line": "Perusing contracts so clients are not exposed through them, opinions on corporate and labour law matters, and drafting legislation, regulations and policies." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "districts",
+    "fix": "districts",
+    "heading": "Magisterial districts covered by the firm",
+    "intro": "Based in Durban, with professional services extended to other parts of KwaZulu-Natal.",
+    "items": ["Durban and surrounding areas", "Empangeni", "Richards Bay", "Ulundi", "Vryheid", "Pietermaritzburg", "Eshowe", "Nongoma", "Mtubatuba", "Stanger", "Esikhaleni"]
+  },
+  "about": {
+    "heading": "An independent Durban firm, formed in 2019",
+    "paras": [
+      "Gamula Attorneys was formed by the Director of the firm, Sithembiso Lawrence Mathenjwa, on 31 July 2019 as a new independent firm.",
+      "The firm is based in Durban, 200 metres from the Durban High Court, and its services extend to other parts of KwaZulu-Natal, such as Richards Bay, Jozini, Vryheid, Pongola, Hlabisa and Pietermaritzburg.",
+      "Matters handled also include family law and divorce, drafting of wills, investigations on complex issues, and legal advice and opinions."
+    ],
+    "people": [
+      { "name": "Sithembiso Lawrence Mathenjwa", "role": "Director" }
+    ]
+  },
+  "contact": {
+    "phone": "031 302 0275",
+    "email": "info@gamulaattorneys.co.za",
+    "address": "6th Floor, Suite 612, Salmon Grove Chambers, Anton Lembede Street, Durban",
+    "mapQuery": "Salmon Grove Chambers, Anton Lembede Street, Durban",
+    "hours": [
+      ["Mon to Fri", "08:00 to 16:00"],
+      ["Saturday", "09:30 to 13:00, by appointment only"]
+    ]
+  },
+  "visit": {
+    "heading": "Suite 612, Salmon Grove Chambers",
+    "intro": "6th Floor, Anton Lembede Street, Durban. 200 metres from the Durban High Court."
+  },
+  "closing": {
+    "heading": "Talk to us about your matter",
+    "text": "Call 031 302 0275 or 064 538 7263, email info@gamulaattorneys.co.za, or request a consultation."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people with a legal matter, with local SEO for Durban and KZN",
+      "Consultation requests that reach your inbox with the type of matter",
+      "Your practice areas set out the way you would explain them in a consultation",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Web forms, WhatsApp, Facebook messages and missed calls to the firm go into one inbox and get a reply within a minute, day or night, so nobody with a matter waits to hear back.",
+      "sv-ai-agents": "Answers questions about the firm, its practice areas, hours and directions on WhatsApp and the website at any hour, books consultations and calls, and hands over to your team; it never gives legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for consultation requests and quotes nobody has answered yet, so fewer prospective clients go cold.",
+      "sv-booking-reminders": "Clients book a consultation, including Saturday appointments, from the website, Google and WhatsApp, with confirmations and reminders that cut missed appointments.",
+      "sv-owner-report": "Every Monday one report for the Director by email or WhatsApp: new enquiries by practice area, consultations booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice-management, accounting or diary tools the firm already pays for, so client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "person or business in Durban or KZN looking for an attorney, on a phone",
+    "scoreBefore": 52,
+    "issues": [
+      {
+        "title": "Your phone numbers cannot be tapped",
+        "pain": "Most people looking for an attorney are on a phone and want to call straight away. If the number cannot be tapped, they have to copy it by hand, and many simply call the next firm in the search results.",
+        "now": "Both numbers appear in the header, the homepage, the contact page and the footer, but none of them is a link. There is not one tap-to-call link on the site.",
+        "evidence": "Call us: 031 302 0275/064 538 7263  |  0 tel: links on the homepage, about, contact and practice areas pages",
+        "fix": "Every number on the new site is a tap-to-call link, both numbers are in the visit block and footer, and on a phone a Call button stays under the thumb.",
+        "target": "call"
+      },
+      {
+        "title": "Every 'View Practice Detail' button leads to a missing page",
+        "pain": "Someone who wants to know whether you handle their kind of matter taps the practice area and lands on an error page. It makes the firm look careless, which is the last thing a client wants from their attorney.",
+        "now": "The seven 'View Practice Detail' buttons on the homepage and practice areas page go to addresses like /?p=11024, and the footer practice links go to /practice-area/conveyancing/ and similar. Every one of them returns 'page not found'.",
+        "evidence": "href=\"https://www.gamulaattorneys.co.za/?p=11024\" (and 11027, 11028, 11030, 11032, 11033, 11034): HTTP 404  |  /practice-area/conveyancing/, /practice-area/commercial-litigation/, /practice-area/administration-of-deceased-estates/: HTTP 404",
+        "fix": "Each practice area is written out in full on the page, in your own words from the current site, with a consultation request that already knows the matter type.",
+        "target": "services"
+      },
+      {
+        "title": "'Meet Our Director' and 'Request quote' go nowhere",
+        "pain": "Clients choose an attorney they feel they know. The menu promises to introduce the Director and the footer offers a quote, but both buttons do nothing when tapped.",
+        "now": "The 'Meet Our Director' menu item and the 'Request quote' button in the footer of every page link to '#', the top of the same page.",
+        "evidence": "<a href=\"#\">Meet Our Director</a>  |  <a href=\"#\">REQUEST QUOTE</a>",
+        "fix": "The Director has his own section with his photo and the firm's story, and every 'Request a consultation' button opens a short, working form.",
+        "target": "about"
+      },
+      {
+        "title": "Template stock photos stand in for your practice",
+        "pain": "You have good photos of your own: the door sign, the Director's office and the team. Instead, the practice areas show stock gavels, and one image is an American will. Clients notice when a firm's pictures are not its own.",
+        "now": "The seven practice area images are generic stock: gavels on books labelled 'Civil law', 'Commercial law', 'Criminal law' and 'Labor law' (American spelling), and the deceased estates image is a 'Last Will and Testament' naming a resident of Santa Monica, California.",
+        "evidence": "civil-litigation.jpg, commercial-litigation.jpg, criminal-litigation.jpg, labour-matters.jpg (reads 'LABOR LAW'), deceased-estate.jpg (reads 'Last Will and Testament ... Santa Monica, California'), all 360 x 238 px",
+        "fix": "The new site uses only the firm's own photos: the Gamula Attorneys Abammeli door sign, the office, the team and the Director. No stock gavels.",
+        "target": "photos"
+      },
+      {
+        "title": "Typos, no headline and no description for Google",
+        "pain": "Spelling mistakes on a law firm's site cost trust. And with no main heading and no description, Google has little to show when someone searches for an attorney in Durban.",
+        "now": "The practice areas say 'Drafting of Tittle Deeds', the about page says 'speedy delivery of qualify service' and 'Legal advises and opinion'. The homepage has no H1 heading, an empty meta description, and the page title is 'Attorneys | Lawyers | Durban Lawyers'.",
+        "evidence": "Drafting of Tittle Deeds  |  provide speedy delivery of qualify service  |  Legal advises and opinion  |  no <h1> in the page content  |  <title>Gamula Attorneys – Attorneys | Lawyers | Durban Lawyers</title>, no meta description",
+        "fix": "A proofread page with one clear headline that says what you are and where: Durban attorneys, 200 metres from the High Court. A real title and description are written for Google.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "6th Floor, Suite 612, Salmon Grove Chambers, Anton Lembede Street, Durban",
+    "contact": {
+      "name": "Sithembiso Lawrence Mathenjwa",
+      "role": "Director",
+      "salutation": "Dear Mr Mathenjwa"
+    },
+    "contactRoute": "Named as the Director who formed the firm on https://www.gamulaattorneys.co.za/about-us/. Reach him via info@gamulaattorneys.co.za or 031 302 0275 / 064 538 7263 (https://www.gamulaattorneys.co.za/contact/).",
+    "headline": "A website that shows Gamula Attorneys as clearly as your door sign does",
+    "subhead": "You have a firm 200 metres from the Durban High Court, real photos of your office and team, and seven practice areas. But the site's practice buttons lead to missing pages, your numbers cannot be tapped and stock gavels stand in for your own photos.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at gamulaattorneys.co.za as a person or business in Durban looking for an attorney would, on a phone.",
+      "Here is what got between that visitor and a consultation, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos (the 'Gamula Attorneys Abammeli, Est 2019' door sign, your office and the team at the boardroom table) and the clear list of magisterial districts the firm covers are worth building on."
+    ],
+    "plan": [
+      "A first screen that says Durban attorneys, 200 metres from the High Court, with your own photos moving behind it and Call and Request a consultation under the thumb.",
+      "Every practice area written out in full, so nobody lands on an error page.",
+      "A section for the Director with his photo and the firm's story, from formation on 31 July 2019.",
+      "The eleven magisterial districts you cover, the address, hours and map, with every number tappable.",
+      "A short consultation request form that arrives in your inbox with the type of matter."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's name, number and type of matter, so the right person can phone back the same day." }
+    ]
+  }
+}

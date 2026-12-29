@@ -1,0 +1,194 @@
+{
+  "slug": "asnaan-dentistry",
+  "name": "Asnaan Dentistry",
+  "domain": "asnaandentistry.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-asnaan-dentistry",
+  "deployName": "asnaan-dentistry-preview",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#48c0c8",
+    "logo": "https://asnaandentistry.co.za/wp-content/uploads/2021/01/logo.png",
+    "source": "Teal #48c0c8 sampled from the largest colour area of logo.png (600x325 PNG, transparent); the logo's second colour is grey #606060."
+  },
+  "seo": {
+    "title": "Family dentists in Northcliff, Randburg | Asnaan Dentistry",
+    "description": "Dr Nawaaz Dambha and Dr M. U. Essack, family dentists at 304 Castlehill Drive, Blackheath. Open Monday to Saturday. Most medical aids supported."
+  },
+  "nav": [
+    ["#dentists", "The dentists"],
+    ["#services", "Treatments"],
+    ["#visit", "Hours and directions"],
+    ["#enquire", "Book"]
+  ],
+  "hero": {
+    "headline": "Family dentists in Northcliff, Randburg",
+    "lede": "Dr Nawaaz Dambha and Dr M. U. Essack opened Asnaan Dentistry on 1 February 2021, at 304 Castlehill Drive, Blackheath. Patients of all ages, most medical aids supported.",
+    "facts": [
+      { "icon": "pin", "text": "304 Castlehill Drive, Blackheath, Randburg" },
+      { "icon": "phone", "text": "082 572 7019, call or WhatsApp" },
+      { "icon": "clock", "text": "Monday to Friday 8am to 5pm, Saturday until 1pm" }
+    ]
+  },
+  "cta": {
+    "primary": "Book an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 572 7019",
+    "formTitle": "Book an appointment",
+    "formLead": "Tell us what it is for and the day that suits you. The practice phones or WhatsApps you back to confirm a time.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for", "type": "select", "options": ["Check-up and clean", "Filling, root canal or crown", "Veneers or whitening", "Extraction or implant", "Something else"] },
+      { "name": "day", "label": "Day that suits you", "type": "select", "options": ["Any weekday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday morning"] }
+    ]
+  },
+  "services": {
+    "heading": "What we do",
+    "navLabel": "Treatments",
+    "intro": "The four groups of treatment on the practice's own services list.",
+    "items": [
+      { "name": "Preventative dentistry", "line": "Scale and polish (dental cleaning), stain removal, fissure sealants, bite guards for grinding, sports mouth guards, diagnostics and X-rays." },
+      { "name": "Reconstructions, restorations and rehabilitations", "line": "Composite fillings, root canal therapy, biomimetic restorations, ceramic crowns and bridges, and dentures." },
+      { "name": "Cosmetic dentistry", "line": "Composite veneers, ceramic veneers and crowns, ceramic bridges, fibre composite bridges and teeth whitening." },
+      { "name": "Surgical procedures", "line": "Tooth extractions, wisdom tooth extractions and dental implant placement." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "areas",
+    "fix": "areas",
+    "heading": "Patients come to us from",
+    "intro": "The suburbs the practice names on its contact page.",
+    "items": ["Northcliff", "Linden", "Fairland", "Cresta", "Weltevreden Park", "Randpark Ridge", "Northriding", "Ferndale", "Blairgowrie", "Greenside", "Emmarentia"]
+  },
+  "about": {
+    "heading": "Two dentists, one practice",
+    "paras": [
+      "In June 2020, in the middle of the pandemic, Dr Essack phoned Dr Dambha with an idea: open a practice together. They opened the doors on 1 February 2021.",
+      "Dr Dambha has a special interest in implant and cosmetic dentistry, and was trained by Dr Howard Gluckman in Cape Town on basic implant treatment workflows. Dr Essack graduated from Wits University dental school in 2016, and has a special interest in biomimetic dentistry and dental photography."
+    ],
+    "people": [
+      { "name": "Dr Nawaaz Dambha", "role": "Dentist" },
+      { "name": "Dr M. U. Essack", "role": "Dentist" }
+    ]
+  },
+  "contact": {
+    "phone": "082 572 7019",
+    "whatsapp": "082 572 7019",
+    "email": "asnaandentistry1@gmail.com",
+    "address": "304 Castlehill Drive, Blackheath, Randburg, 2115",
+    "mapQuery": "Asnaan Dentistry Northcliff, 304 Castlehill Drive, Blackheath, Randburg",
+    "hours": [
+      ["Monday to Friday", "8am to 5pm"],
+      ["Saturday", "Until 1pm"],
+      ["Sunday", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "304 Castlehill Drive, Blackheath",
+    "intro": "Dentist in Northcliff, Randburg. Book by phone on 010 065 4593, or call or WhatsApp 082 572 7019."
+  },
+  "closing": {
+    "heading": "Book your next visit",
+    "text": "Send a booking request, call 082 572 7019 or WhatsApp the same number."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every treatment page written for patients and families, with local SEO for Northcliff and Randburg",
+      "A booking request form, with call and WhatsApp on every screen",
+      "Your dentists, hours and medical aid answers laid out the way your reception explains them",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Booking forms, WhatsApp, Instagram and Facebook messages and missed calls to the practice go into one inbox and get a first reply within a minute, even after 5pm and on Sundays.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour with your hours, address and medical aid answer, takes booking requests and hands anything clinical to your reception.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered booking requests and missed appointments, so fewer patients slip away before they are seen.",
+      "sv-booking-reminders": "Patients book from the website, Google and WhatsApp, and get confirmations and reminders before their appointment, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report to both dentists by email or WhatsApp: booking requests, appointments, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so booking requests reach your diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "parent in Northcliff looking for a family dentist",
+    "scoreBefore": 76,
+    "issues": [
+      {
+        "title": "The first screen says 'Home' and two lines of filler text",
+        "pain": "A parent searching for a dentist in Northcliff decides in a few seconds. The page's main heading is the word 'Home', and the two lines under the welcome are placeholder text from the theme, which reads as a site nobody looks after.",
+        "now": "The hero says 'A warm welcome to Asnaan Dentistry', then 'Whitening' and 'Prosthesis' with theme filler under each. The page's first H1 is 'Home'.",
+        "evidence": "<h1>Home</h1>  |  \"Completely iterate covalent strategic theme areas via accurate e-markets.\"  |  \"Holistically foster superior methodologies without market-driven best practices.\"",
+        "fix": "The first screen says 'Family dentists in Northcliff, Randburg', with the opening date, the six-day week and medical aid support as facts, and Book, Call and WhatsApp under the thumb.",
+        "target": "headline"
+      },
+      {
+        "title": "There is no booking form on any page, including 'Contact Us - Bookings'",
+        "pain": "Patients who do not want to phone or WhatsApp, often the ones browsing at night, have no way to ask for an appointment, so they book wherever they can do it in a minute.",
+        "now": "We downloaded the home page and 11 inner pages. None contains a form. Every 'Book an Appointment' button opens WhatsApp, and the contact page lists phone numbers and hours only.",
+        "evidence": "<form> elements across 12 pages: 0  |  \"Book an Appointment\" href=\"https://api.whatsapp.com/send?phone=27825727019&text=Hi, I would like to book a dentist appointment.\"",
+        "fix": "A four-field booking request (name, phone, what it is for, the day that suits you) on the page, with Call and WhatsApp beside it and in the bar at the bottom of the phone screen.",
+        "target": "form"
+      },
+      {
+        "title": "Hours and dates disagree from page to page",
+        "pain": "A patient planning a Saturday visit cannot tell whether you open at 8 or 9, and dates that do not match make a careful patient wonder what else is out of date.",
+        "now": "The home page lists Saturday 8AM-1PM; the contact page lists Saturday 9AM-1PM. The services text says the practice 'was set up in 2020', the About page says the doors opened on 1 February 2021, and the footer copyright still reads 2022.",
+        "evidence": "home: \"Saturday 8AM-1PM\"  |  /contact/: \"Saturday 9AM-1PM\"  |  \"Our dental practice was set up in 2020\"  |  \"opened the doors on the 1st of February 2021\"  |  \"Asnaan Dentistry 2022. All rights reserved.\"",
+        "fix": "One set of hours in one place, with Saturday shown as 'until 1pm' until you confirm the opening time, and the opening date stated once: 1 February 2021.",
+        "target": "hours"
+      },
+      {
+        "title": "Some claims on the site are hard to stand behind under the HPCSA's advertising rules",
+        "pain": "The HPCSA allows practitioners to advertise only if it is not untruthful, deceptive or misleading. Superlatives and 'pain free' promises are the kind of wording a complaint can be built on, and careful patients discount them anyway.",
+        "now": "The home page calls the practice 'the best dentists in Randburg' and promises a 'pain free Max-Fac service'; the About page says 'the most five star Google reviewed dentist in South Africa'. Nine patient reviews are quoted in full on the home, About and contact pages.",
+        "evidence": "\"regarded as the best dentists in Randburg\"  |  \"a comfortable, pain free Max-Fac service\"  |  \"the most five star Google reviewed dentist in South Africa\"  |  review widget: \"EXCELLENT Based on 735 reviews\"",
+        "fix": "The new site states facts only: who the dentists are, what they trained in, what the practice does, hours and medical aid. No superlatives, no promises about pain and no quoted reviews.",
+        "target": "trust"
+      },
+      {
+        "title": "Your room photo is faded almost to white, and the dentists' names lead nowhere",
+        "pain": "Patients who are nervous about the dentist want to see the room and the person before they book. A washed-out photo and portraits that are links to nothing waste the two things that reassure them most.",
+        "now": "The only photo of your treatment room is used as a pale background. The dentists' portraits are WhatsApp-compressed files, and their names on the home page link to '#'.",
+        "evidence": "bg-scaled.jpg used as a faded section background  |  WhatsApp-Image-2021-07-01-at-22.26.17.jpeg, WhatsApp-Image-2021-07-01-at-22.26.45.jpeg  |  <a href=\"#\" title=\"Dr Nawaaz Dambha - Asnaan Dentistry Northcliff Johannesburg\">",
+        "fix": "Your room photo restored to full contrast and opening the page, and each dentist with a portrait, title and training in their own words. At launch, we would ask for a fresh set of photos of the room and the team.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "304 Castlehill Drive, Blackheath, Randburg, 2115",
+    "contact": {
+      "name": "Dr Nawaaz Dambha and Dr M. U. Essack",
+      "role": "Dentists and co-founders",
+      "salutation": "Dear Dr Dambha and Dr Essack"
+    },
+    "contactRoute": "Both dentists are named on https://asnaandentistry.co.za/about-us/team/ and sign the About page story. Practice email asnaandentistry1@gmail.com; bookings 010 065 4593; call or WhatsApp 082 572 7019 (all from https://asnaandentistry.co.za/contact/).",
+    "headline": "More booked appointments from Northcliff and Randburg, straight from your website",
+    "subhead": "A young practice with a calm, modern room and two dentists patients ask for by name. But the site opens on 'Home' and theme filler, has no booking form on any page, and gives two different Saturday opening times.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at asnaandentistry.co.za as a parent in Northcliff looking for a family dentist would, on a phone.",
+      "Here is what got between that parent and a booked appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your services list, grouped into preventative, restorative, cosmetic and surgical care, and the story of how the two of you opened the practice in the middle of the pandemic. Both are worth putting front and centre."
+    ],
+    "plan": [
+      "A first screen that says family dentists in Northcliff, Randburg, with your room and both dentists moving behind it, and Book, Call and WhatsApp under the thumb.",
+      "A four-field booking request that lands with your reception, plus WhatsApp and call on every screen and in a bar at the bottom of the phone.",
+      "Both dentists with their portraits, training and special interests, stated the way the HPCSA expects: facts, no superlatives.",
+      "Your four groups of treatment written like a brochure, with a booking button on each.",
+      "One set of hours, your medical aid answer, the suburbs you serve, a map and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Booking requests arrive at reception with the patient's number, what the visit is for and the day that suits them, so the practice can confirm the same day." }
+    ]
+  }
+}

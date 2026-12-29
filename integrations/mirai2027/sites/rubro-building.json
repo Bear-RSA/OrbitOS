@@ -1,0 +1,185 @@
+{
+  "slug": "rubro-building",
+  "name": "Rubro Building (Pty) Ltd",
+  "domain": "rubrobuilding.com",
+  "date": "29 December 2026",
+  "leadId": "w-rubro-building-pty-ltd",
+  "deployName": "rubro-building-preview",
+  "family": "trade",
+  "schemaType": "GeneralContractor",
+  "sources": [
+    "https://www.rubrobuilding.com/ fetched 29 December 2026 (home: founded 2005 by brothers Charl and Gerhard Roux, 'The unity of Roux and brother', services, notable clients logos, certification documents, address, tel, fax, email, LinkedIn)",
+    "https://www.rubrobuilding.com/our-services (service descriptions; 'Since 2005, Rubro Building has produced a turnover in excess of R2,7 billion and delivered zero projects late')",
+    "https://www.rubrobuilding.com/projects (project gallery: ATLAS 2024 R43 Mil 12 months, FLM CORNUBIA 2024 R88 Mil 9 months, BEX SPRINGFIELD 2024 R40 Mil 6 months, THE KENT 2023 R95 Mil 16 months, TYNE 2023 R50 Mil 12 months, DELVILLE 2023 R25 Mil 8 months, VIDHIYA PARK 2023 R61 Mil 11 months, BELLAMONT 2021 R23 Mil 11 months, FOUNDRY PARK 2020 R55 Mil 11 months)",
+    "https://www.rubrobuilding.com/our-people (group photos: management, admin, our team, site team; 'When you make a commitment, you build hope. When you keep it, you build trust.')",
+    "Company profile 2024/25 PDF linked from the home page (history of the brothers, Charl Roux Managing Director, Gerhard Roux Director, values, health and safety statement)"
+  ],
+  "brand": {
+    "primary": "#CD2027",
+    "logo": "https://static.wixstatic.com/media/5bb50c_486aae74ab484e90a28c4695b86ccff1~mv2.png",
+    "logoOnDark": true,
+    "source": "Logo: the white lion and RUBRO BUILDING wordmark PNG from rubrobuilding.com (11179x4650, transparent). Red #CD2027 is the site's own button and accent colour (Wix theme colour and the COMPANY PROFILE button)."
+  },
+  "seo": {
+    "title": "Rubro Building | Commercial builders in Pinetown, Durban",
+    "description": "Principal contractor in Mahogany Ridge, Pinetown since 2005. Commercial, retail and industrial building, turnkey projects. Call 031 709 5600."
+  },
+  "nav": [
+    ["#projects", "Projects"],
+    ["#services", "Services"],
+    ["#about", "About"],
+    ["#enquire", "Request a quote"]
+  ],
+  "hero": {
+    "headline": "Commercial builders in Pinetown, Durban",
+    "lede": "Commercial, retail, industrial, institutional and sports projects since 2005, run hands-on by the founding Roux brothers.",
+    "facts": [
+      { "icon": "pin", "text": "46 Monte Carlo Rd, Mahogany Ridge, Pinetown" },
+      { "icon": "phone", "text": "031 709 5600" },
+      { "icon": "mail", "text": "Admin@rubro.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 709 5600",
+    "formTitle": "Tell us about your project",
+    "formLead": "Name, number and the kind of project. Charl or Gerhard's office will phone you back to talk it through.",
+    "submit": "Send my project",
+    "dock": "Quote",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "project", "label": "What are you planning?", "type": "select", "options": ["A commercial or retail building", "An industrial building or warehouse", "An institutional, sports or recreation project", "Turnkey design and build", "Cost or project management", "A property development partnership", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "What we do",
+    "navLabel": "Services",
+    "intro": "A multi-disciplinary building company with demonstrated expertise in the commercial, retail, industrial, institutional, sports and recreation sectors.",
+    "items": [
+      { "name": "Construction services", "line": "Hands-on management and a solution-driven approach that safeguards quality and performance, with long-lasting relations and repeat business." },
+      { "name": "Turnkey solutions", "line": "One contract from start to finish: Rubro takes the project through every phase and only then turns the key over to the owner." },
+      { "name": "Cost and project management", "line": "Estimating, budgets, cost control, procurement strategies and cost reporting, then planning, executing, monitoring, controlling and closing out." },
+      { "name": "Property development", "line": "Involved in numerous developments as builder and as developer, so Rubro can partner with property developers." }
+    ]
+  },
+  "about": {
+    "heading": "The unity of Roux and brother",
+    "paras": [
+      "Rubro Building (Pty) Ltd was founded in 2005 by brothers Charl and Gerhard Roux. Both started their careers as technicians at one of Southern Africa's largest construction corporations and progressed to running their own sites.",
+      "Charl was then approached to open and manage the building arm of a national roads and civil engineering contractor in Durban, where he was a director and shareholder from 2000 to 2005. Starting their own company was the natural next step.",
+      "Rubro's foundation is built on loyalty, humility, reliability, commitment and honesty, and on not being afraid to jump in and get your hands dirty."
+    ],
+    "people": [
+      { "name": "Charl Roux", "role": "Managing Director and co-founder" },
+      { "name": "Gerhard Roux", "role": "Director and co-founder" }
+    ]
+  },
+  "contact": {
+    "phone": "031 709 5600",
+    "email": "Admin@rubro.co.za",
+    "address": "46 Monte Carlo Rd, Mahogany Ridge, Pinetown",
+    "mapQuery": "46 Monte Carlo Road, Mahogany Ridge, Pinetown"
+  },
+  "visit": {
+    "heading": "Let's build together",
+    "intro": "The office is at 46 Monte Carlo Road, Mahogany Ridge, Pinetown. Post goes to P.O. Box 1024, Pinetown, 3600."
+  },
+  "closing": {
+    "heading": "Building with purpose since 2005",
+    "text": "Call 031 709 5600 or send your project, and the office will phone you back."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for developers and property owners looking for a builder in Durban, with local SEO",
+      "A project enquiry form that reaches your office with the client's number and the kind of build",
+      "Your projects with their value and months on site, and your services written like your company profile",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Project enquiries from the website, WhatsApp, Facebook and missed calls to the office land in one inbox and get an acknowledgement within a minute, even while the team is out on site.",
+      "sv-ai-agents": "Answers the first questions a developer asks (where you work, which kinds of building you take on, how to send drawings) on WhatsApp and the website at any hour, books a call with Charl or Gerhard and hands over to the office.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups on enquiries and quotes that have gone quiet, so fewer tenders and projects slip away unanswered.",
+      "sv-booking-reminders": "Site meetings and first calls booked from the website, Google and WhatsApp, with confirmations and reminders so fewer meetings are missed.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: project enquiries, calls from the website, what kinds of building people asked about and what needs attention.",
+      "sv-integrations": "Connects the estimating, accounting and CRM tools you already pay for, so a new enquiry's details are not retyped."
+    }
+  },
+  "review": {
+    "visitor": "a developer or property manager in Durban looking for a principal contractor, on a phone",
+    "scoreBefore": 51,
+    "issues": [
+      {
+        "title": "Your office number cannot be tapped",
+        "pain": "A developer who finds you on a phone has to copy 031 709 5600 by hand to call. Some will not bother, and the next builder on Google is one tap away.",
+        "now": "The number sits in the contact block as plain text, next to a fax number. There is no tel: link anywhere on the home page.",
+        "evidence": "Tel: 031 709 5600  |  Fax: 031 709 5601  |  href=\"tel: links on the home page: 0",
+        "fix": "Call 031 709 5600 is a tap-to-call button in the header, on the first screen and in the bar that stays at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The headline does not say what you build or where",
+        "pain": "BUILDING WITH PURPOSE could be any company. Google and a first-time visitor both need to see commercial building in Pinetown and Durban before they decide to read on.",
+        "now": "The only H1 on the home page is BUILDING WITH PURPOSE over a night photo of cranes, with SINCE 2005 beside it. Your services, sectors and projects come further down or on other pages.",
+        "evidence": "<h1>BUILDING<br>WITH<br>PURPOSE</h1>  |  <title>Construction | Rubro Building | Pinetown</title>",
+        "fix": "The first screen says Commercial builders in Pinetown, Durban, over your own drone shots of Atlas, Tyne, FLM Cornubia and Builders Express Springfield, with Since 2005, R2,7 billion turnover and Zero projects late beside Request a quote.",
+        "target": "headline"
+      },
+      {
+        "title": "Your project values and timelines are hidden in a gallery",
+        "pain": "A developer choosing a contractor wants to see the size of jobs you deliver and how long they take. On your site that proof only shows if someone opens each photo.",
+        "now": "The Projects page heading reads PROJECT Portfolio PROJECT LIST. Values and months on site, such as R95 Mil and 16 months for The Kent, sit in the captions of a photo gallery widget.",
+        "evidence": "\"title\":\"THE KENT\", \"description\":\"2023 R95 Mil - 16 Months\"  |  \"title\":\"FLM CORNUBIA\", \"description\":\"2024 R88 Mil - 9 Months\"",
+        "fix": "A programme board lists all nine projects with year, value and a bar drawn to the months on site. Picking a project shows your own photo of it.",
+        "target": "projects"
+      },
+      {
+        "title": "The people a client will deal with are not named",
+        "pain": "On a building contract the client is buying the team. Group photos with no names do not tell them who will run their job.",
+        "now": "The Our People page shows four group photos labelled MANAGEMENT, ADMIN, OUR TEAM and SITE TEAM, with no names or roles. The home page names Charl and Gerhard in one sentence.",
+        "evidence": "our-people: \"title\":\"MANAGEMENT\", \"title\":\"ADMIN\", \"title\":\"OUR TEAM\", \"title\":\"SITE TEAM\"  |  no names on the page",
+        "fix": "The brothers' story is told in full with their photo and roles, Managing Director and Director, and the team photos sit beside it.",
+        "target": "about"
+      },
+      {
+        "title": "Your certificates on the site have expired",
+        "pain": "Procurement teams check registrations. Clicking a certificate on your site and finding it out of date raises a question you do not want asked before the first meeting.",
+        "now": "The certification icons open PDFs that are past their dates: the NHBRC certificate expired on 23/11/2024, the B-BBEE certificate on 17 October 2024, and the CIDB register printout shows an expiry date of 2026-01-27. The footer still reads © 2020.",
+        "evidence": "NHBRC: \"Expiry Date 23/11/2024\"  |  B-BBEE: \"Expiry Date: 17 October 2024\"  |  CIDB: \"Expiry Date 2026-01-27\"  |  \"&copy; 2020 RUBRO BUILDING PTY (LTD)\"",
+        "fix": "This concept leaves registrations off until you send current certificates. At launch each is listed with its number and links to its current PDF, and the footer carries this year.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "46 Monte Carlo Rd, Mahogany Ridge, Pinetown (P.O. Box 1024, Pinetown, 3600)",
+    "contact": { "name": "Charl Roux", "role": "Managing Director", "salutation": "Dear Mr Roux" },
+    "contactRoute": "Charl and Gerhard Roux are named as founders on https://www.rubrobuilding.com/ (About) and as Managing Director and Director in the company profile 2024/25 PDF linked there. Call 031 709 5600 or email Admin@rubro.co.za and ask for Charl or Gerhard.",
+    "headline": "Let your projects make the case before the first meeting",
+    "subhead": "Twenty-one years, R2,7 billion in turnover and zero projects late, with drone photos of Atlas, Tyne and FLM Cornubia. But the site hides the numbers in gallery captions, the phone number cannot be tapped and the certificates have expired.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at rubrobuilding.com as a developer looking for a principal contractor would, on a phone.",
+      "Here is what they found, and how we would fix it."
+    ],
+    "keep": [
+      "Your drone photography of finished projects and your company profile are strong. The profile reads like a firm that knows exactly what it does, and the site should read the same way."
+    ],
+    "plan": [
+      "A first screen that says Commercial builders in Pinetown, Durban, over your own drone shots, with Request a quote and tap-to-call.",
+      "A programme board of your nine portfolio projects with year, value and months on site, each with its photo.",
+      "Your four services written the way your company profile explains them.",
+      "Charl and Gerhard's story and the team, so a client knows who runs their job.",
+      "A project enquiry form (name, phone, email, kind of build) that lands in your inbox, and current certificates linked at launch."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Project enquiries arrive with the client's number and the kind of build, so the right director can phone back." }
+    ]
+  }
+}

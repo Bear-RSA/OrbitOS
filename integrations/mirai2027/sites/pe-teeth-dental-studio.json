@@ -1,0 +1,188 @@
+{
+  "slug": "pe-teeth-dental-studio",
+  "name": "Pe'teeth Dental Studio",
+  "domain": "peteeth.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-pe-teeth-dental-studio-dr-saadia-desai",
+  "deployName": "peteeth-preview",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#82D9E1",
+    "logo": "https://www.peteeth.co.za/wp-content/uploads/2017/06/Peteeth_Dental_Logo_W.png"
+  },
+  "seo": {
+    "title": "Dental care for children in Musgrave, Durban | Pe'teeth",
+    "description": "Dr S Desai's dental practice in Musgrave Park, Durban, treats patients from infancy to young adulthood. Call 031 202 2811 or request an appointment."
+  },
+  "nav": [
+    ["#treatments", "Treatments"],
+    ["#doctor", "Dr Desai"],
+    ["#room", "The practice"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Dental care for children in Musgrave, Durban",
+    "lede": "A general dental practice that treats patients from infancy to young adulthood, in a relaxed and child-friendly environment.",
+    "image": "https://www.peteeth.co.za/wp-content/uploads/peteeth_img_4.jpg",
+    "imageAlt": "A treatment room with a yellow dental chair and turquoise, yellow and white hexagon tiles on a grey wall",
+    "facts": [
+      { "icon": "pin", "text": "Suite G02, Musgrave Park, 18 Musgrave Road, Durban" },
+      { "icon": "phone", "text": "031 202 2811" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 202 2811",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us who the appointment is for and a day that suits you. Requests are only confirmed with a call from our practice.",
+    "submit": "Send my request",
+    "dock": "Appointment",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "who", "label": "The appointment is for", "type": "select", "options": ["My child", "More than one of my children", "Me", "Me and my child"] },
+      { "name": "date", "label": "Preferred day", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "Our treatments",
+    "navLabel": "Treatments",
+    "intro": "Complete dental care begins with regular check-ups, cleanings and a good home oral hygiene routine.",
+    "items": [
+      { "name": "Scaling and polishing", "line": "A thorough examination, digital x-rays where needed, a clean with ultrasonic and hand instruments, and fluoride. Recommended every 6 months." },
+      { "name": "Fissure sealants", "line": "White or clear resins that seal the deep grooves of teeth at most risk of decay. No anaesthesia needed." },
+      { "name": "Restorations", "line": "Biocompatible tooth-coloured fillings, using scientifically developed and tested materials." },
+      { "name": "Crowns", "line": "Premade paediatric crowns in zirconia, stainless steel or resin, when a filling is not enough." },
+      { "name": "Endodontics", "line": "Pulpotomy or pulpectomy on primary teeth, and root treatment on permanent teeth, to keep a tooth working." },
+      { "name": "Extractions", "line": "When a tooth cannot be saved. Patients take the tooth home with a special note for the tooth fairy." },
+      { "name": "Space maintainers", "line": "Custom-fit appliances that hold the gap until the permanent tooth comes through." },
+      { "name": "Mouthguards", "line": "Custom-made guards that cushion teeth during sport." },
+      { "name": "General anaesthetic", "line": "When treatment under local anaesthetic is not possible, in a theatre facility where patients are carefully monitored." },
+      { "name": "Invisalign", "line": "Clear aligners for teens, and Invisalign First for younger patients." }
+    ]
+  },
+  "about": {
+    "heading": "Dr S Desai",
+    "paras": [
+      "Dr S Desai BChD (Pret) PDD (Paedo) (UWC) is the principal dentist. She completed her dental degree at the University of Pretoria, did her community service at clinics and hospitals in KZN, and then joined a private practice in Westville.",
+      "Paediatrics was always a passion. She went on to complete a post-graduate diploma in paediatric dentistry at the University of the Western Cape, and continues to attend courses to stay up to date. She is supported by a professional, well-trained team who have worked in the industry for a number of years."
+    ],
+    "people": [
+      { "name": "Dr S Desai", "role": "Principal dentist, BChD (Pret) PDD (Paedo) (UWC)" }
+    ]
+  },
+  "contact": {
+    "phone": "031 202 2811",
+    "email": "info@peteeth.co.za",
+    "address": "Suite G02, Musgrave Park, 18 Musgrave Road, Durban",
+    "mapQuery": "Pe'Teeth Dental Studio, Musgrave Park, 18 Musgrave Road, Durban"
+  },
+  "visit": {
+    "heading": "Musgrave Park, Durban",
+    "intro": "Centrally located in Musgrave, in a secure complex with ample parking."
+  },
+  "closing": {
+    "heading": "Book your child's visit",
+    "text": "Give us a call, or send a request and we will call you to arrange an appointment."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for parents, with local SEO for Musgrave and Durban",
+      "Appointment requests that reach your front desk, ready for your confirmation call",
+      "Your treatments explained the way you would explain them to a parent",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp, Instagram and Facebook messages and missed calls go into one inbox and get an answer within a minute, even after the practice has closed.",
+      "sv-ai-agents": "Answers parents on WhatsApp and the website at any hour, takes appointment requests and callbacks, and hands over to your front desk.",
+      "sv-whatsapp-followups": "Automatic follow-ups for unanswered enquiries, unconfirmed appointment requests and missed bookings, so fewer families go quiet.",
+      "sv-booking-reminders": "Booking from the website, Google and WhatsApp, with confirmations and appointment reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice tools you already pay for, so appointment requests reach them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "parent in Durban looking for a dentist for a young child",
+    "scoreBefore": 45,
+    "issues": [
+      {
+        "title": "Two different phone numbers, and neither can be tapped",
+        "pain": "A parent on a phone has to copy the number by hand, and depending on the page they read, they may dial a number that does not reach you.",
+        "now": "The homepage footer gives one number and the Contact Us page another. Neither page has a single tap-to-call or tap-to-email link.",
+        "evidence": "homepage footer: \"+27 31 202 2811 | info@peteeth.co.za\"  |  /contact-us/: \"+27 31 201 2811\"  |  tel: links on either page: 0",
+        "fix": "One number, 031 202 2811 from your homepage, as a tap-to-call button in the header, the first screen, the sticky phone dock and the footer, with tap-to-email beside it. We change it everywhere at once if 031 201 2811 is the right one.",
+        "target": "call"
+      },
+      {
+        "title": "Two different sets of opening hours",
+        "pain": "A parent who plans a Saturday morning visit, or a 4:30 pm call after school, cannot tell whether you will be there.",
+        "now": "The bar at the top of every page says weekdays until 5 pm with no Saturday. The Contact Us page says weekdays until 4 pm and Saturdays until 1 pm.",
+        "evidence": "header, every page: \"Opening Hours: Mn - Fr: 8:00am - 5:00pm\"  |  /contact-us/: \"Monday to Friday: 8:00am - 4:00pm Saturday: 8:00am - 1:00pm\"",
+        "fix": "The new site leaves hours off until you confirm one set. Then they appear in one place in the visit block and footer, and we give Google the same hours.",
+        "target": "hours"
+      },
+      {
+        "title": "Google is not told what you do or where",
+        "pain": "A parent searching for a children's dentist in Durban sees a generic snippet, and your homepage has no main heading for Google to read.",
+        "now": "The homepage has no H1 heading and no meta description. Its first heading is a welcome line that does not say what you do or where.",
+        "evidence": "<meta name=\"description\"> missing  |  H1 headings on the homepage: 0  |  first heading: \"Welcome to Pe'teeth Dental Studio\"",
+        "fix": "The first screen's heading says dental care for children in Musgrave, Durban, and the page has a title and description written for that search.",
+        "target": "headline"
+      },
+      {
+        "title": "Parents cannot zoom in on a phone",
+        "pain": "Anyone who needs to enlarge the text, a grandparent booking for a grandchild, say, is stuck with small type.",
+        "now": "The page code stops pinch-zoom on phones.",
+        "evidence": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\"/>",
+        "fix": "The new site zooms freely and is built for the phone first, with large type and Call and Request an appointment always under the thumb.",
+        "target": "mobile"
+      },
+      {
+        "title": "The site runs on 2022 software and a 2023 footer",
+        "pain": "Out-of-date WordPress needs constant patching, and a footer two years behind tells a parent the site is not looked after.",
+        "now": "The page code reports WordPress 6.1, a 2022 release line, and the footer still reads 2023.",
+        "evidence": "<meta name=\"generator\" content=\"WordPress 6.1.17\" />  |  footer: \"© 2023 | All Rights Reserved\"",
+        "fix": "A fast static site with nothing to patch, kept current on the care plan, with your qualifications and practice details in a footer that is looked after.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Suite G02, Musgrave Park, 18 Musgrave Road, Durban",
+    "contact": {
+      "name": "Dr Saadia Desai",
+      "role": "Principal dentist",
+      "salutation": "Dear Dr Desai"
+    },
+    "contactRoute": "Named as principal dentist on https://www.peteeth.co.za/ and https://www.peteeth.co.za/our-practice/. Reach her through info@peteeth.co.za or the practice line (the site shows both 031 202 2811 and 031 201 2811).",
+    "headline": "More appointment requests from Durban parents, straight from their phones",
+    "subhead": "Your practice is built around children and their parents, and your treatment room shows it. But your website cannot be tapped to call, gives two phone numbers and two sets of hours, and does not tell Google what you do.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at peteeth.co.za as a parent in Durban looking for a dentist for a young child would, on a phone.",
+      "Here is what got between that parent and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your treatments page explains each treatment clearly, in a parent's language, and your treatment room with its hexagon wall and yellow chair is instantly yours. Both are the heart of the new site."
+    ],
+    "plan": [
+      "A first screen that says dental care for children in Musgrave, Durban, with your own treatment room moving behind it and Call and Request an appointment under the thumb.",
+      "Your ten treatments laid out like a brochure for parents, grouped from prevention to repair.",
+      "Dr Desai's qualifications shown exactly as registered, and parents' place in the treatment room made clear.",
+      "A short appointment request form that reaches your front desk, plus tap-to-call and tap-to-email everywhere.",
+      "One phone number and one set of hours once you confirm them, matched on Google."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Appointment requests arrive with the parent's name, number, who the visit is for and a preferred day, so your front desk can phone back to confirm."
+      }
+    ]
+  }
+}

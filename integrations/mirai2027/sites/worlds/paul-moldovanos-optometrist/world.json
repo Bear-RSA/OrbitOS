@@ -1,0 +1,99 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "lens",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-lens.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/08/image2.jpeg (940 x 724, cropped square around the lens)",
+      "alt": "A clear scleral contact lens resting on a pale grey bench",
+      "sizes": "(min-width: 961px) 420px, 220px",
+      "priority": true,
+      "max": 600
+    },
+    {
+      "name": "placido",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-placido.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/Corneal2.jpg (500 x 500)",
+      "alt": "The black and white Placido rings inside the practice's corneal topographer",
+      "sizes": "(min-width: 961px) 420px, 220px",
+      "max": 500
+    },
+    {
+      "name": "topo",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-topo.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/C1.png (500 x 500)",
+      "alt": "A corneal topography map in green, yellow and orange",
+      "sizes": "(min-width: 961px) 420px, 220px",
+      "max": 500
+    },
+    {
+      "name": "sizes",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-sizes.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/08/image1.jpeg (928 x 949)",
+      "alt": "A scleral lens marked 17.5 mm beside a smaller RGP lens marked 9 mm",
+      "sizes": "(min-width: 961px) 420px, 220px",
+      "max": 928
+    },
+    {
+      "name": "lenswide",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-lens-wide.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/08/image2.jpeg (940 x 724)",
+      "alt": "A clear scleral contact lens on a pale grey bench, seen from the side",
+      "sizes": "(min-width: 961px) 46vw, 100vw",
+      "max": 940
+    },
+    {
+      "name": "oct",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-oct.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/Oct1.jpg (1042 x 713, cropped to the scan)",
+      "alt": "An OCT scan in grey: a thin scleral lens line arching above the cornea, with the tear layer between them",
+      "sizes": "(min-width: 961px) 40vw, 100vw",
+      "max": 840,
+      "grade": false
+    },
+    {
+      "name": "refraction",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-refraction.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/refraction-1.jpg (500 x 500)",
+      "alt": "The Nidek RT-3100 refraction unit with its digital control panel",
+      "sizes": "(min-width: 961px) 30vw, 100vw",
+      "max": 500
+    },
+    {
+      "name": "keratograph",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-keratograph.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/Corneal1.jpg (500 x 500)",
+      "alt": "The corneal topographer at the practice",
+      "sizes": "(min-width: 961px) 22vw, 50vw",
+      "max": 500
+    },
+    {
+      "name": "funduscam",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-funduscam.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/Fundus.jpg (500 x 500)",
+      "alt": "The fundus camera at the practice",
+      "sizes": "(min-width: 961px) 22vw, 50vw",
+      "max": 500
+    },
+    {
+      "name": "slitlamp",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-slitlamp.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/Slit1.jpg (500 x 500)",
+      "alt": "The slit-lamp biomicroscope beside its screen",
+      "sizes": "(min-width: 961px) 22vw, 50vw",
+      "max": 500
+    },
+    {
+      "name": "topo2",
+      "src": "sites/assets/stock/paul-moldovanos-optometrist-topo.jpg",
+      "source": "client site paulmoldovanos.co.za/wp-content/uploads/2024/06/C1.png (500 x 500)",
+      "alt": "A corneal topography map in green, yellow and orange",
+      "sizes": "(min-width: 961px) 22vw, 50vw",
+      "max": 500
+    }
+  ]
+}

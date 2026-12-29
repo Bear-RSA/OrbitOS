@@ -1,0 +1,181 @@
+{
+  "slug": "dukes-private-school",
+  "name": "Dukes Private School",
+  "domain": "dukesprivateschool.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-dukes-private-school",
+  "deployName": "dukes-school-preview",
+  "family": "services",
+  "schemaType": "School",
+  "brand": {
+    "primary": "#21489a",
+    "logo": "https://www.dukesprivateschool.co.za/wp-content/uploads/2025/12/cropped-Dukes-Private-School-Logo-photoaidcom-cropped.png",
+    "source": "Dove blue #21489a sampled from the largest saturated area of the school's logo (512x512 PNG, transparent). Navy #0b2a4a is the site's own extra-color preset, and gold #cfb53b is the background of its Enquire Now button."
+  },
+  "seo": {
+    "title": "Christian private school in Randburg | Dukes Private School",
+    "description": "Dukes Private School, 259 Kent Avenue, Randburg: a Christian private school from Grade RR to Grade 12, 15 learners per class. Book a school tour."
+  },
+  "nav": [
+    ["#phases", "Our school"],
+    ["#values", "What we stand for"],
+    ["#admissions", "Admissions"],
+    ["#tour", "Book a tour"]
+  ],
+  "hero": {
+    "headline": "Christian private school in Randburg",
+    "lede": "Grade RR to Grade 12 at 259 Kent Avenue, with 15 learners per class and a 100% matric pass rate.",
+    "facts": [
+      { "icon": "pin", "text": "259 Kent Avenue, Randburg, Johannesburg" },
+      { "icon": "phone", "text": "011 476 7558, or WhatsApp 073 250 2797" },
+      { "icon": "mail", "text": "info@dukesprivateschool.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a school tour",
+    "primaryHref": "#tour",
+    "secondary": "Call 011 476 7558",
+    "formTitle": "Book a school tour",
+    "formLead": "Tell us the grade you are looking at and a day that suits you. The school office will phone or WhatsApp you to confirm a time.",
+    "submit": "Ask for a tour",
+    "dock": "Book a tour",
+    "fields": [
+      { "name": "name", "label": "Parent or guardian name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp", "type": "tel", "auto": "tel" },
+      { "name": "grade", "label": "Grade for your child", "type": "select", "options": ["Grade RR", "Grade R", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Grade 11", "Grade 12"] },
+      { "name": "visit", "label": "What would you like", "type": "select", "options": ["A school tour", "A personal meeting", "An admissions question", "A school fees question"] }
+    ]
+  },
+  "services": {
+    "heading": "Preschool, Prep School and High School",
+    "navLabel": "Our school",
+    "intro": "One Christian school from Grade RR to Grade 12.",
+    "items": [
+      { "name": "Preschool", "line": "The nationally accredited CAPS curriculum." },
+      { "name": "Prep School", "line": "A structured, Christ-centred foundation." },
+      { "name": "High School", "line": "Through to Grade 12, with a 100% matric pass rate." },
+      { "name": "Sport and culture", "line": "Extra-mural programmes that ignite curiosity, foster creativity and build confidence." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "admissions",
+    "fix": "admissions",
+    "heading": "How to apply",
+    "intro": "The steps and documents the school's application form sets out.",
+    "items": ["Certified copies of birth certificates", "Certified copies of parents', guardians' and learners' ID documents", "One passport-size photograph", "Relevant medical or therapists' reports (vaccination card)", "Previous school report", "Proof of residential address"]
+  },
+  "about": {
+    "heading": "A loving home away from home",
+    "paras": [
+      "At Dukes we are dedicated to fostering a nurturing and secure environment where students can thrive academically, socially and emotionally. Our commitment to excellence and Christian values sets the foundation for a holistic approach to education.",
+      "The purpose of Dukes Private School is to accomplish academic excellence, spiritual maturity, leadership development and physical fitness."
+    ]
+  },
+  "contact": {
+    "phone": "011 476 7558",
+    "whatsapp": "073 250 2797",
+    "email": "info@dukesprivateschool.co.za",
+    "address": "259 Kent Avenue, Randburg, Johannesburg, 2194",
+    "mapQuery": "Dukes Private School, 259 Kent Avenue, Randburg, Johannesburg 2194"
+  },
+  "visit": {
+    "heading": "259 Kent Avenue, Randburg",
+    "intro": "Call the office on 011 476 7558, WhatsApp 073 250 2797, or email info@dukesprivateschool.co.za."
+  },
+  "closing": {
+    "heading": "Come and see the school",
+    "text": "Book a school tour, call 011 476 7558 or WhatsApp 073 250 2797."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Preschool, Prep School and High School written for parents, with local SEO for Randburg",
+      "School tour and admissions enquiry forms that reach the office inbox",
+      "Your admissions steps, documents list and application fee set out the way the office explains them",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Tour requests, admissions enquiries, WhatsApp and Facebook messages and missed calls to the office go into one inbox and get a first reply within a minute, even after school hours and in the holidays.",
+      "sv-ai-agents": "Answers parents on WhatsApp and the website at any hour with the grades offered, the admissions steps and the documents list, books tours and calls, and hands fees and placement questions to the office.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered enquiries, unfinished applications and missed tours, so fewer families go cold before they apply.",
+      "sv-booking-reminders": "Parents book a school tour or personal meeting from the website, Google and WhatsApp, and get a confirmation and a reminder, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report to the principal by email or WhatsApp: tours booked, applications in, payments in and what needs attention.",
+      "sv-integrations": "Connects the school administration and accounting tools you already pay for, so applications and enquiries reach them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "parent in Randburg looking for a private school for their child",
+    "scoreBefore": 56,
+    "issues": [
+      {
+        "title": "On a phone, the first screen has no phone number, no tour button and a headline that runs off the edge",
+        "pain": "A parent comparing schools on a phone gives each one a few seconds. Without a number to tap or a way to ask for a tour on the first screen, the easiest next step is the next school in the search results.",
+        "now": "The phone first screen is the logo, a menu button and a slider with 27 dots. The headline under it, 'Affordable Private School in Randburg', is cut off at the right edge. The page has four H1 headings, and the phone number appears only in the footer.",
+        "evidence": "H1s: \"Dukes Private School\", \"About Dukes Private School\", \"Helping you shape your child's future.\", \"Apply for Admission\"  |  footer: \"(+27) 73 250 2797 / 011 476 7558\"",
+        "fix": "The first screen says 'Christian private school in Randburg', with three facts from your site (100% matric pass rate, 15 learners per class, 300+ learners), and Book a school tour, Call and WhatsApp under the thumb.",
+        "target": "headline"
+      },
+      {
+        "title": "Booking a tour means filling in a general contact form",
+        "pain": "A tour is the moment a family decides. When it is one option in a general form on the contact page, parents cannot tell when they will hear back, and the office has to sort tours from every other message by hand.",
+        "now": "The contact page asks parents to 'fill in the enquiry form' to book a tour. The form has seven fields, and 'Book a Visit' is one of three options under 'Type of Enquiry'. There is no tour button on the home page.",
+        "evidence": "\"If you'd like to learn more about our school, join us for a personal meeting or book a tour, please fill in the enquiry form.\"  |  Type of Enquiry: \"General Enquiry Book a Visit School Fees\"",
+        "fix": "A four-field 'Book a school tour' form (name, phone, grade, tour or meeting) on the home page, with Book a tour in the header and in the bar at the bottom of the phone screen.",
+        "target": "booking"
+      },
+      {
+        "title": "The two application forms give different fees, addresses and numbers",
+        "pain": "Parents filling in an application are about to pay money. A downloadable form with an old address and a different fee makes them stop and phone the office, or worse, send documents to the wrong place.",
+        "now": "The online application says the non-refundable fee is R500. The downloadable application form on the same page says the admission fee is R300, gives the address as 39 Dukes Avenue, Windsor East, and lists cell numbers 079 583 3711 and 078 373 6682, which appear nowhere else on the site.",
+        "evidence": "online: \"A NON-REFUNDABLE FEE OF R500.00 IS PAYABLE UPON APPLICATION\"  |  PDF: \"No. 39 Dukes Avenue Windsor East\", \"Cell: 079 583 3711 / 078 373 6682\", \"the admission fee of R300 should be paid\"",
+        "fix": "One admissions section with the four steps, the documents to send, the R500 application fee as the online form states it, and one address and set of numbers. We would confirm the fee with you before launch.",
+        "target": "admissions"
+      },
+      {
+        "title": "Preschool, Prep School and High School stop mid-sentence",
+        "pain": "Parents want to know what each phase offers before they visit. Descriptions that end in '...' with nowhere to read on, and menu links that go nowhere, leave the most important questions unanswered.",
+        "now": "Each phase card on the home page ends in an ellipsis and does not open a page. In the footer, 'Prep School' and 'High School' link to '#', and the 'Our School' page has a title and no content.",
+        "evidence": "\"Offering the nationally accredited CAPS Curriculum, providing students…\"  |  \"Our educational approach is a global standard for education, recognized by…\"  |  <a href=\"#\">Prep School</a>  <a href=\"#\">High School</a>",
+        "fix": "The three phases set out in full on one page, with the 14 grades from Grade RR to Grade 12 shown as a staircase, and a tour button beside them.",
+        "target": "services"
+      },
+      {
+        "title": "'Click here' for your safety protocols is not a link",
+        "pain": "Safety is the first thing many parents ask about. A sentence that promises more detail and leads nowhere undoes the reassurance in the line before it.",
+        "now": "The About page says safety is your top priority, then 'Click here to learn more about our safety protocols.' as plain text with no link. The 'Former Parent & Student Testimonials' page is also empty.",
+        "evidence": "<p ...>At Dukes Private School, safety is our top priority. ...<br><br>Click here to learn more about our safety protocols.</p>  (no <a> tag)",
+        "fix": "Your safety commitment stands on its own beside your values, with no promise of a page that does not exist. At launch we would add your protocols in your words.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "259 Kent Avenue, Randburg, Johannesburg 2194",
+    "contact": { "name": "", "role": "Principal / school office", "salutation": "Dear Dukes Private School team" },
+    "contactRoute": "No principal is named on dukesprivateschool.co.za or in public listings we found. School office: info@dukesprivateschool.co.za and admin@dukesprivateschool.co.za, 011 476 7558, WhatsApp 073 250 2797 (https://www.dukesprivateschool.co.za/contact-us/).",
+    "headline": "More school tours and complete applications, straight from your website",
+    "subhead": "A Christian school with small classes, a 100% matric pass rate and a wall of proud class photos. But on a phone the site hides the phone number, tours go through a general form, and the two application forms disagree on the fee and address.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at dukesprivateschool.co.za as a parent in Randburg looking for a private school would, on a phone.",
+      "Here is what got between that parent and a booked tour, and how we would fix it."
+    ],
+    "keep": [
+      "Your photos. The class photos on the front steps, the soccer team and the preschool outing show real Dukes learners in uniform, and they are worth putting at the front of the site."
+    ],
+    "plan": [
+      "A first screen that says Christian private school in Randburg, with your own photos moving behind it, three facts from your site, and Book a school tour, Call and WhatsApp under the thumb.",
+      "A four-field tour request that lands with the office, with the grade and whether it is a tour, meeting or fees question.",
+      "Preschool, Prep School and High School written out in full, with the grades from RR to 12 as a staircase.",
+      "One admissions section: the steps, the documents to send and the application fee, with one address and one set of numbers.",
+      "Your values, your safety commitment and every contact as a tap link, with a map to Kent Avenue."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Tour requests reach the office with the parent's number, the grade and what they want, so the office can confirm a time the same day." }
+    ]
+  }
+}

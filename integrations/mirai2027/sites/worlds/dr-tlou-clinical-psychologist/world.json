@@ -1,0 +1,70 @@
+{
+  "kit": true,
+  "grade": { "saturation": 0.94, "contrast": 1.02 },
+  "images": [
+    {
+      "name": "dusk",
+      "src": "sites/assets/stock/dr-tlou-clinical-psychologist-dusk.jpg",
+      "alt": "Long grass in silhouette against a low evening sun",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Grass against a low evening sun (hero)",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Kakadu_(AU),_Kakadu_National_Park,_Nadap_Lookout_--_2019_--_4217.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "seed",
+      "src": "sites/assets/stock/dr-tlou-clinical-psychologist-seed.jpg",
+      "alt": "Grass seed heads in soft amber light, trees in mist behind",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "max": 1920,
+      "mood": true,
+      "credit": {
+        "what": "Grass seed heads in amber light (therapy section)",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_B%C3%B6rnste,_Feld_--_2017_--_3171.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "reeds",
+      "src": "sites/assets/stock/dr-tlou-clinical-psychologist-reeds.jpg",
+      "alt": "Reeds at the edge of still water at sunset",
+      "sizes": "100vw",
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Reeds and still water at sunset (corporate section)",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_Oedlerteich_--_2016_--_1949.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "portrait",
+      "src": "https://tloupsychologist.co.za/wp-content/uploads/2019/12/Dr-Tlou_1.jpg",
+      "alt": "Dr Emmanuel Tlou",
+      "sizes": "(min-width: 960px) 340px, 70vw",
+      "max": 400,
+      "grade": false
+    },
+    {
+      "name": "rooms",
+      "src": "https://tloupsychologist.co.za/wp-content/uploads/2020/01/Dr-Tlou-Rooms.jpg",
+      "alt": "The paved driveway and gate at 80 Phyllite Avenue, with the number 80 painted on the kerb",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "max": 1000
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.04, "contrast": 1.04 },
+  "images": [
+    {
+      "name": "room",
+      "src": "sites/assets/stock/asnaan-dentistry-room.jpg",
+      "alt": "The Asnaan Dentistry treatment room: a white dental chair beside a window with zebra blinds, the Asnaan logo on a wall screen",
+      "sizes": "100vw",
+      "max": 2400,
+      "priority": true,
+      "source": "client site https://asnaandentistry.co.za/wp-content/uploads/2021/04/bg-scaled.jpg (2560x1336, published faded; contrast restored with a levels stretch only, downscaled to 2400)"
+    },
+    {
+      "name": "dambha",
+      "src": "https://asnaandentistry.co.za/wp-content/uploads/2021/07/WhatsApp-Image-2021-07-01-at-22.26.45.jpeg",
+      "alt": "Dr Nawaaz Dambha, arms folded, in front of the Asnaan Dentistry logo on the practice wall screen",
+      "sizes": "(min-width: 900px) 42vw, 100vw",
+      "max": 1200,
+      "focus": "50% 30%",
+      "source": "client site, team page https://asnaandentistry.co.za/about-us/team/"
+    },
+    {
+      "name": "essack",
+      "src": "https://asnaandentistry.co.za/wp-content/uploads/2021/07/WhatsApp-Image-2021-07-01-at-22.26.17.jpeg",
+      "alt": "Dr Muhammad Uwais Essack in Asnaan scrubs, arms folded, beside the practice wall screen",
+      "sizes": "(min-width: 900px) 42vw, 100vw",
+      "max": 1280,
+      "focus": "54% 30%",
+      "source": "client site, team page https://asnaandentistry.co.za/about-us/team/"
+    }
+  ]
+}

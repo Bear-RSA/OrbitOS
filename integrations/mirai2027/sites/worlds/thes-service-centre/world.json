@@ -1,0 +1,54 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "workshop",
+      "src": "https://mercedesrepairs.co.za/wp-content/uploads/2025/03/The-service-centre-1.png",
+      "alt": "The Thes Service Centre workshop: a long brick building with the Mercedes-Benz Doctor banner, roller doors and customers' cars parked in front",
+      "source": "client site mercedesrepairs.co.za (homepage slider), 1280 x 623",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 1280,
+      "focus": "40% 38%"
+    },
+    {
+      "name": "wall",
+      "src": "https://mercedesrepairs.co.za/wp-content/uploads/2018/07/20161127_124437.jpg",
+      "alt": "The blue workshop wall painted with the TSC logo, the MIWA logo, five stars and the words Graded Workshop, Thes Service Centre",
+      "source": "client site mercedesrepairs.co.za media library, 4032 x 1841",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "52% 62%"
+    },
+    {
+      "name": "trophies",
+      "src": "https://mercedesrepairs.co.za/wp-content/uploads/2018/09/412626-PD51I1-519-1.jpg",
+      "alt": "A black display cabinet full of trophies, with the RMI code of conduct and the graded workshop certificate framed on the wall beside it",
+      "source": "client site mercedesrepairs.co.za (services page), 3960 x 2640",
+      "sizes": "(min-width: 900px) 58vw, 100vw",
+      "max": 2400,
+      "focus": "62% 45%"
+    },
+    {
+      "name": "reception",
+      "src": "https://mercedesrepairs.co.za/wp-content/uploads/2018/09/The-Service-Centre-new-premises-02.jpg",
+      "alt": "The reception counter with the TSC logo in brushed metal, a vase of proteas and a water cooler",
+      "source": "client site mercedesrepairs.co.za (homepage), 1366 x 400",
+      "sizes": "(min-width: 900px) 58vw, 100vw",
+      "max": 1366
+    },
+    {
+      "name": "miwa",
+      "src": "https://mercedesrepairs.co.za/wp-content/uploads/2018/09/MIWA-Logo.png",
+      "alt": "RMI and MIWA, Motor Industry Workshop Association",
+      "source": "client site mercedesrepairs.co.za (homepage, beside '5 Star Graded Workshop'), 2476 x 446",
+      "sizes": "260px",
+      "max": 768,
+      "grade": false
+    }
+  ]
+}

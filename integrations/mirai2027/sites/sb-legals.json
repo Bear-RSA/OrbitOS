@@ -1,0 +1,181 @@
+{
+  "slug": "sb-legals",
+  "name": "SB Legals",
+  "domain": "sblegals.co.za",
+  "date": "29 December 2026",
+  "deployName": "sb-legals-preview",
+  "leadId": "w-sb-legals-suretha-beeputh-attorney-conveyancer",
+  "family": "legal",
+  "schemaType": "Attorney",
+  "brand": {
+    "primary": "#d9c181",
+    "logo": "https://sblegals.co.za/sitepad-data/uploads/2021/02/logo1.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Attorney and conveyancer in Chatsworth | SB Legals",
+    "description": "Suretha Beeputh, Attorney and Conveyancer. Property transfers, consumer and constitutional matters from 53 30th Avenue, Umhlatuzana Township, Chatsworth."
+  },
+  "nav": [
+    ["#transfer", "Property transfers"],
+    ["#matters", "Other matters"],
+    ["#enquire", "Ask a question"],
+    ["#visit", "Visit"]
+  ],
+  "hero": {
+    "headline": "Attorney and conveyancer in Chatsworth",
+    "lede": "Suretha Beeputh handles property transfers, consumer and constitutional matters from Umhlatuzana Township, Chatsworth.",
+    "facts": [
+      { "icon": "pin", "text": "53 30th Avenue, Umhlatuzana Township, Chatsworth 4092" },
+      { "icon": "phone", "text": "031 401 1005" },
+      { "icon": "mail", "text": "suri@sblegals.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Ask about your matter",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 401 1005",
+    "formTitle": "Ask about your matter",
+    "formLead": "Tell us what the matter is about and how to reach you. We will phone you back.",
+    "submit": "Send my question",
+    "dock": "Ask a question",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "matter", "label": "What is it about?", "type": "select", "options": ["Buying or selling property", "Substitution of debtors", "Divorces", "Donations or trusts", "Servitudes", "A Consumer Protection Act matter", "A constitutional matter", "Something else"] },
+      { "name": "message", "label": "A line about it (optional)", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Conveyancing, consumer and constitutional matters",
+    "navLabel": "Property transfers",
+    "intro": "Conveyancing is a vast and complex area of law that requires the utmost diligence, care and skill.",
+    "items": [
+      { "name": "Property transfers", "line": "A simple transfer between a seller and a purchaser, from the signed Offer to Purchase to lodgement at the Deeds Office." },
+      { "name": "Substitution of debtors", "line": "One of the other conveyancing matters named on the firm's site." },
+      { "name": "Divorces, donations and trusts", "line": "One of the other conveyancing matters named on the firm's site." },
+      { "name": "Servitudes", "line": "One of the other conveyancing matters named on the firm's site." },
+      { "name": "Consumer Protection Act matters", "line": "Every matter engages various rights, duties and obligations, looked at in the light of all possible legal avenues." },
+      { "name": "Constitutional matters", "line": "Advice on constitutional matters, alongside property and consumer matters." }
+    ]
+  },
+  "about": {
+    "heading": "Suretha Beeputh, Attorney and Conveyancer",
+    "paras": [
+      "SB Legals is the practice of Suretha Beeputh, Attorney and Conveyancer, at 53 30th Avenue, Umhlatuzana Township, Chatsworth.",
+      "The firm focuses on conveyancing, consumer and constitutional matters. Its motto: lead without borders."
+    ],
+    "people": [
+      { "name": "Suretha Beeputh", "role": "Attorney and Conveyancer" }
+    ]
+  },
+  "contact": {
+    "phone": "031 401 1005",
+    "email": "suri@sblegals.co.za",
+    "address": "53 30th Avenue, Umhlatuzana Township, Chatsworth 4092",
+    "mapQuery": "53 30th Avenue, Umhlatuzana Township, Chatsworth, 4092"
+  },
+  "visit": {
+    "heading": "53 30th Avenue, Umhlatuzana Township",
+    "intro": "Chatsworth 4092. Phone ahead to make a time."
+  },
+  "closing": {
+    "heading": "Advice on property, consumer and constitutional matters",
+    "text": "Call 031 401 1005, email suri@sblegals.co.za, or send a question from this page."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for buyers, sellers and clients with a legal matter, with local SEO for Chatsworth and Durban",
+      "Questions and transfer instructions that reach your inbox with the type of matter",
+      "The transfer process and your practice areas set out the way you would explain them across the desk",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Web forms, WhatsApp, Facebook messages and missed calls to the firm go into one inbox and get a reply within a minute, day or night, so a buyer or seller with a question is not left waiting.",
+      "sv-ai-agents": "Answers questions about the firm, the transfer steps, the address and how to reach you on WhatsApp and the website at any hour, books calls and hands over to you; it never gives legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for questions and quotes nobody has answered yet, so fewer buyers and sellers go cold.",
+      "sv-booking-reminders": "Clients book a consultation or a signing from the website, Google and WhatsApp, with confirmations and reminders that cut missed appointments.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries by type of matter, consultations booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the conveyancing, accounting or diary tools the firm already pays for, so client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "buyer or seller of a home in Chatsworth or Durban looking for a conveyancer, on a phone",
+    "scoreBefore": 48,
+    "issues": [
+      {
+        "title": "Placeholder Latin text is live on every page",
+        "pain": "A conveyancer is trusted with a family's biggest purchase. A site with template filler, fake house listings in dollars and counters that read '1' tells a buyer nobody is minding the details.",
+        "now": "The footer of every page carries 'Lorem ipsum' filler. The About and Contact pages are almost entirely filler, the About page shows three 'Detached House For Sale $1,235632' listings, and four counters read '1 our branches', '1 our customers', '1 successful projects' and '1 experts technician'.",
+        "evidence": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin diam justo, scelerisque non felis porta... (8 times on /about/)  |  Detached House For Sale $1,235632  |  1 experts technician",
+        "fix": "Every word on the new site is about SB Legals and Suretha Beeputh, taken from your own text: the transfer process, the other matters you handle and how to reach you.",
+        "target": "about"
+      },
+      {
+        "title": "Google sees 'Built with Register Domain SA', not your name",
+        "pain": "When someone searches for a conveyancer in Chatsworth, the page title is what Google shows. Yours advertises the site builder, and the page has no headings at all to tell Google what the firm does.",
+        "now": "The page title on every page is 'www.sblegals.co.za – Built with Register Domain SA'. There is no meta description, and the homepage has no H1 or any other heading tag: 'Attorney and conveyancer' is styled text only.",
+        "evidence": "<title>www.sblegals.co.za &#8211; Built with Register Domain SA</title>  |  no <h1> to <h6> in the homepage HTML  |  no meta description",
+        "fix": "One clear headline, 'Attorney and conveyancer in Chatsworth', a real page title and description written for Google, and a proper heading for every section.",
+        "target": "headline"
+      },
+      {
+        "title": "The footer and social links belong to the site builder",
+        "pain": "A visitor who taps Facebook or Instagram to check the firm lands on the site builder's page instead. Links like 'Pricing' and 'Features' that go nowhere make the site look unfinished.",
+        "now": "The Facebook, Twitter, Instagram and Pinterest icons link to the SitePad builder's own accounts. The footer lists 'about us', 'terms & Conditions', 'user's guide', 'support center', 'press info', 'Services', 'Features' and 'Pricing', all linking to '#', plus a newsletter 'subscribe' box.",
+        "evidence": "href=\"https://www.facebook.com/sitepad\"  |  href=\"https://www.instagram.com/sitepad\"  |  <a href=\"#\">Pricing</a>  |  <a href=\"#\">Features</a>",
+        "fix": "The new footer carries only what is real: the address, a map link, the phone number and email as tap links, and the firm's name and motto.",
+        "target": "trust"
+      },
+      {
+        "title": "Your phone number and email cannot be tapped",
+        "pain": "Most people looking for a conveyancer are on a phone and want to call straight away. A number that cannot be tapped has to be copied by hand, and many simply call the next firm.",
+        "now": "0314011005 appears in the footer and on the contact page as plain text, with no spaces. The email address is plain text too. There is not one tel: or mailto: link on the site.",
+        "evidence": "53 30th Avenue Umhlatuzana Township Chatsworth 4092 0314011005 suri@sblegals.co.za  |  0 tel: and 0 mailto: links on the home, about, contact and blog pages",
+        "fix": "Every number and email on the new site is a tap link, the first screen has Call 031 401 1005, and on a phone a Call button stays under the thumb.",
+        "target": "call"
+      },
+      {
+        "title": "On a computer the logo runs into the menu",
+        "pain": "The first thing a visitor sees is the web address colliding with the menu, and the firm's name only appears as faint, widely spaced letters on a dark photo of office towers.",
+        "now": "At desktop width the 'WWW.SBLEGALS.CO.ZA' wordmark overlaps the 'HOME' menu link. 'SURETHA BEEPUTH' is set in thin, low-contrast gold over a dark stock photo, and the photos on the site are the template's own stock pictures.",
+        "evidence": "Desktop screenshot, 1440 px: logo text overlaps the HOME link  |  banner.jpg, image1.jpg, image02.jpg are the SitePad theme's stock photos",
+        "fix": "A clean header with the SB Legals name and mark, Suretha Beeputh's name in clear type, and no template stock photos passed off as the firm.",
+        "target": "logo"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "53 30th Avenue, Umhlatuzana Township, Chatsworth 4092",
+    "contact": {
+      "name": "Suretha Beeputh",
+      "role": "Attorney and Conveyancer",
+      "salutation": "Dear Ms Beeputh"
+    },
+    "contactRoute": "Named on the homepage as 'Suretha Beeputh, Attorney and Conveyancer' (https://sblegals.co.za/). Reach her on suri@sblegals.co.za or 031 401 1005 (https://sblegals.co.za/contact/).",
+    "headline": "A website that explains a transfer as clearly as you do",
+    "subhead": "Your site already sets out the seven steps of a simple transfer and the matters you handle, which most conveyancers never do. But it is buried under template filler, the page title advertises the site builder and the number cannot be tapped.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at sblegals.co.za as a buyer or seller in Chatsworth looking for a conveyancer would, on a phone.",
+      "Here is what got between that visitor and a phone call, and how we would fix it."
+    ],
+    "keep": [
+      "Your plain-language walk through a simple transfer, from the Offer to Purchase to lodgement, and your note on the Consumer Protection Act are worth building the whole site around."
+    ],
+    "plan": [
+      "A first screen that says attorney and conveyancer in Chatsworth, with your name, Call 031 401 1005 and Ask about your matter under the thumb.",
+      "The seven steps of a simple transfer drawn as a line that fills as the visitor reads, in your own words.",
+      "Your other matters (substitution of debtors, divorces, donations, trusts, servitudes) and the Consumer Protection Act set out like a brochure.",
+      "A short question form that arrives in your inbox with the type of matter.",
+      "The address, a map and every contact as a tap link, with no filler anywhere."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Questions arrive with the client's name, number and type of matter, so you can phone back the same day." }
+    ]
+  }
+}

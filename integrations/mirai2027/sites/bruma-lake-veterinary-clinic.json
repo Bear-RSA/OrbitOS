@@ -1,0 +1,189 @@
+{
+  "slug": "bruma-lake-veterinary-clinic",
+  "name": "Bruma Lake Veterinary Clinic",
+  "domain": "brumavet.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-bruma-lake-veterinary-clinic",
+  "deployName": "bruma-vet-preview",
+  "family": "health",
+  "schemaType": "VeterinaryCare",
+  "brand": {
+    "primary": "#665ba8",
+    "logo": "https://brumavet.co.za/wp-content/uploads/2017/10/Logo.png",
+    "source": "#665ba8 is the violet in the site's own CSS (11 uses on the homepage) and matches the 'veterinary' lettering of the logo (sampled #6058a8 with sharp). Logo: brumavet.co.za/wp-content/uploads/2017/10/Logo.png, 439 x 85 transparent PNG, the largest copy on the site."
+  },
+  "seo": {
+    "title": "Vet in Cyrildene, Johannesburg | Bruma Lake Vet Clinic",
+    "description": "Family vet at 1 Glanville Avenue, Cyrildene since 2002. Dogs, cats and all companion animals. Open 7 days. Call 011 622 8813 or ask for an appointment."
+  },
+  "nav": [
+    ["#services", "What we do"],
+    ["#team", "The team"],
+    ["#lost", "Lost and found"],
+    ["#visit", "Hours and directions"]
+  ],
+  "hero": {
+    "headline": "Family vet in Cyrildene, since 2002",
+    "lede": "Dr Larry Kraitzick's clinic at 1 Glanville Avenue cares for dogs and cats in particular, and every companion animal is welcome.",
+    "facts": [
+      { "icon": "pin", "text": "1 Glanville Avenue, Cyrildene" },
+      { "icon": "phone", "text": "011 622 8813" },
+      { "icon": "clock", "text": "Open 7 days" }
+    ]
+  },
+  "cta": {
+    "primary": "Ask for an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 622 8813",
+    "formTitle": "Ask for an appointment",
+    "formLead": "Tell us who is coming in and when suits you. The clinic phones you back to confirm a time.",
+    "submit": "Send my appointment request",
+    "dock": "Appointment",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for", "type": "select", "options": ["Check-up or vaccination", "Something is wrong", "Dental check", "Sterilisation or surgery", "Cat boarding", "Lost or found pet"] },
+      { "name": "date", "label": "Preferred day", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "What we do",
+    "navLabel": "What we do",
+    "intro": "Every service listed on brumavet.co.za/services, grouped the way a visit actually goes.",
+    "items": [
+      { "name": "Check-ups and prevention", "line": "Vaccinations, regular checks, primary health care advice, internal and external parasite control, microchipping and dental checks." },
+      { "name": "Finding out what is wrong", "line": "Diagnostic work-ups with digital X-rays, ultrasound, a blood pressure machine and an in-house laboratory." },
+      { "name": "Surgery", "line": "An operating theatre for surgery, sterilisations (spaying and neutering) and dentals, and referrals to veterinary specialists." },
+      { "name": "Food, the vetshop and cat boarding", "line": "Premium pet food and dietary advice, toys, accessories, chews and snacks, and cat boarding." }
+    ]
+  },
+  "about": {
+    "heading": "Part of the neighbourhood since 2002",
+    "paras": [
+      "On one of the main roads through Observatory, Cyrildene, Bezuidenhout Valley and Bruma Lake, the clinic has become part of the community for pet owners in this part of Johannesburg.",
+      "We try to make a proper diagnosis before starting treatment, and we discuss all treatment options with you before we go ahead."
+    ],
+    "people": [
+      { "name": "Dr Larry Kraitzick", "role": "Veterinarian, founded the clinic in 2002" },
+      { "name": "Sipho", "role": "Alongside Dr Larry for over 30 years" },
+      { "name": "Lucky", "role": "At the clinic since 2013" },
+      { "name": "Chanelle", "role": "Clinic team" },
+      { "name": "Lora", "role": "Clinic team" }
+    ]
+  },
+  "contact": {
+    "phone": "011 622 8813",
+    "email": "practicemanager.brumavet@gmail.com",
+    "address": "1 Glanville Avenue, Cyrildene, Johannesburg, 2198",
+    "mapQuery": "Bruma Lake Veterinary Clinic, 1 Glanville Avenue, Cyrildene, Johannesburg",
+    "hours": [
+      ["Monday to Friday", "09:00 to 12:00 and 15:00 to 18:00"],
+      ["Saturday", "09:00 to 12:00"],
+      ["Sunday", "10:00 to 12:00"],
+      ["Public holidays", "11:00 to 12:00"]
+    ]
+  },
+  "visit": {
+    "heading": "1 Glanville Avenue, Cyrildene",
+    "intro": "The white house with the round windows and the purple dogs on the wall. Parking on the cobbles in front."
+  },
+  "closing": {
+    "heading": "Bring them in",
+    "text": "Call 011 622 8813 or ask for an appointment. For emergencies, the emergency phone is 084 788 1314."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for pet owners in the east of Joburg, with local SEO",
+      "Appointment requests, today's hours and the emergency number on every page",
+      "Your services, team and lost-and-found pets laid out the way you explain them at the counter",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests from the website, Facebook messages and missed calls to 011 622 8813 go into one inbox and get an answer within a minute, even after the 18:00 close.",
+      "sv-ai-agents": "Answers pet owners on WhatsApp and the website at any hour with your hours, address and services, books appointments, and hands anything urgent over to your team and the emergency number.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for appointment requests that were never confirmed and for missed bookings, so fewer pet owners go quiet.",
+      "sv-booking-reminders": "Pet owners book check-ups, vaccinations and dental checks from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report for Dr Larry by email or WhatsApp: appointment requests, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice and booking tools you already pay for, so appointment requests reach them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "pet owner in the east of Johannesburg looking for a vet nearby",
+    "scoreBefore": 69,
+    "issues": [
+      {
+        "title": "No phone number on the site can be tapped, and a phone's first screen shows none",
+        "pain": "Most people looking for a vet are on a phone, often with a worried animal next to them. If they cannot tap to call, some will try the next clinic in the search results instead of copying a number by hand.",
+        "now": "Your three numbers (011 622 8813, 065 977 1082 and the emergency phone 084 788 1314) appear only as plain text. On a 390 px phone the first screen shows the logo, a stock photo and 'Health Care / Read More', with no number and no appointment button.",
+        "evidence": "tel: links on the home, about, services and contact pages: 0  |  top bar: \"Telephone: 011 622 8813 / 065 977 1082 | ... | Emergency Phone: 084 788 1314\" as text",
+        "fix": "Call 011 622 8813 is a tap-to-call button in the header, the first screen, the booking block and the bar at the bottom of the phone screen. The emergency phone and the second line are tap links in the first screen, the visit block and the footer.",
+        "target": "call"
+      },
+      {
+        "title": "The appointment form never asks for a phone number",
+        "pain": "Your team confirms appointments by phone, but the form only collects an email address, so every request means an email back and forth before anyone is booked. The date box is free text, so '12/1' could mean two different days.",
+        "now": "The 'Make an appointment' form on the home and contact pages has four fields: Name, E-Mail, Message and a Date box with the placeholder 'DD / MM / YY'.",
+        "evidence": "<label for=\"avia_1_1\">Name  |  <label for=\"avia_2_1\">E-Mail  |  <label ... >Message  |  <label for=\"avia_4_1\">Date  |  placeholder=\"DD / MM / YY\"",
+        "fix": "Four fields: name, phone number, what it is for (check-up, something wrong, dental check, surgery, cat boarding, lost or found pet) and a real date picker. 'Ask about this' under each service fills in the reason.",
+        "target": "form"
+      },
+      {
+        "title": "The services page is a bare list, with icons borrowed from a 2017 template demo",
+        "pain": "A pet owner comparing vets wants to know what you can do on site: X-rays, ultrasound, a lab, surgery. Twenty-one one-line bullets with no explanation read like every other clinic, and the borrowed icons can break at any time.",
+        "now": "brumavet.co.za/services lists 'Diagnostic work ups', 'Operating theatre', 'Digital X-Rays', 'Ultrasound', 'Cat Boarding' and 16 more as single lines. The two 'Quality standards' icons load from a web.archive.org copy of a template-help.com demo.",
+        "evidence": "<img src=\"https://web.archive.org/web/20170608203355im_/http://livedemo00.template-help.com/wordpress_44159/wp-content/uploads/2011/07/heart.png\">",
+        "fix": "Four chapters (check-ups and prevention, finding out what is wrong, surgery, food and cat boarding) that explain each group in plain words taken from your own site, each with an 'Ask about this' button.",
+        "target": "services"
+      },
+      {
+        "title": "Dr Larry's experience line is years out of date, and the footer has no year",
+        "pain": "Small dates are what visitors use to judge whether a business is still active. A number that no longer adds up, next to a copyright line with no year, makes a well-run practice look neglected.",
+        "now": "The home and about pages say 'Dr. Larry qualified in 1990 ... Dr. Larry has over 31 years of experience', which was true around 2021. The footer reads '© Copyright - Brumavet' with no year.",
+        "evidence": "\"Dr. Larry qualified in 1990 and worked at various clinics until he started Bruma Lake Veterinary Clinic in 2002. Dr. Larry has over 31 years of experience.\"  |  \"© Copyright - Brumavet | POPIA\"",
+        "fix": "The team section uses the facts that never go stale (qualified in 1990, started the clinic in 2002), and the footer carries the year.",
+        "target": "team"
+      },
+      {
+        "title": "Your best photos are hidden at the bottom while a stock photo leads",
+        "pain": "Your building is distinctive: the round windows, the purple dogs on the wall. People recognise it from the road. Leading with a generic cat-and-bulldog stock photo hides the one thing that says this is the place down the road.",
+        "now": "The homepage opens on '140720-Inside-Cat-Dog-ftr.jpg', a white-background stock picture. Your sharp 4000 px photos of the building and reception sit in a slider near the bottom, cropped to 1500 x 430 strips.",
+        "evidence": "hero: wp-content/uploads/2016/02/140720-Inside-Cat-Dog-ftr-1240x630.jpg  |  slider: wp-content/uploads/2021/03/20210303_165254-1500x430.jpg (original 4000 x 3000)",
+        "fix": "The first screen moves through your own photos: the front with the round windows, the purple dogs on the side wall, the reception and the front steps. Your patients' photos get their own strip lower down.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1 Glanville Avenue, Cyrildene, Johannesburg, 2198",
+    "contact": {
+      "name": "Dr Larry Kraitzick",
+      "role": "Founder and veterinarian",
+      "salutation": "Dear Dr Kraitzick"
+    },
+    "contactRoute": "Named as founder (2002) on https://brumavet.co.za/about/. Reach him through the practice: 011 622 8813 or practicemanager.brumavet@gmail.com (https://brumavet.co.za/contact/).",
+    "headline": "More pet owners calling and booking straight from your website",
+    "subhead": "Twenty-four years on Glanville Avenue, Sipho beside you for over 30 years, X-ray, ultrasound and a lab on site, and a building people recognise from the road. But on a phone your site shows no number to tap and no way to book, and your appointment form never asks for a phone number.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at brumavet.co.za as a pet owner in the east of Johannesburg looking for a vet nearby would, on a phone.",
+      "Here is what stood between that pet owner and a call to your clinic, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos of the building and reception, your team's introductions and the pet-health articles you have been writing in 2026: they are real and specific, and the new site puts them at the front."
+    ],
+    "plan": [
+      "A first screen that says family vet in Cyrildene, since 2002, moves through your own photos and puts Call and an appointment request under the thumb.",
+      "Every phone number as a tap link, with today's hours and whether you are open right now worked out from your published times.",
+      "Your services in four plain chapters, each with an 'Ask about this' button that fills in the appointment form.",
+      "An appointment form that asks for a phone number, what the visit is for and a real date.",
+      "Your team with their own photos, a strip of your patients, the lost-and-found route and your latest articles."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment and lost-or-found requests arrive with a phone number and the reason for the visit, so the front desk can call back and book in one go." }
+    ]
+  }
+}

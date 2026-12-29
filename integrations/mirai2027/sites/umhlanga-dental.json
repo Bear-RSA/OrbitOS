@@ -1,0 +1,203 @@
+{
+  "slug": "umhlanga-dental",
+  "name": "Umhlanga Dental",
+  "domain": "umhlangadental.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-umhlanga-dental-dr-david-sykes",
+  "deployName": "umhlanga-dental-preview",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#73BCD9",
+    "logo": "https://umhlangadental.co.za/images/logo.png"
+  },
+  "seo": {
+    "title": "Dentist in Umhlanga Rocks | Dr David Sykes, Umhlanga Dental",
+    "description": "Dr David Sykes, BDS (Wits): check-ups, fillings, crowns, children's dentistry and Waterlase laser dentistry at 7 Campbell Drive, Umhlanga Rocks."
+  },
+  "nav": [
+    ["#treatments", "Treatments"],
+    ["#waterlase", "Waterlase"],
+    ["#first-visit", "First visit"],
+    ["#fees", "Fees and hours"]
+  ],
+  "hero": {
+    "headline": "Your dentist in Umhlanga Rocks",
+    "lede": "Dr David Sykes, BDS (Wits), and his team at 7 Campbell Drive: check-ups and cleaning, fillings, crowns, children's dentistry and Waterlase laser dentistry.",
+    "facts": [
+      { "icon": "pin", "text": "Suite 2, 7 Campbell Drive, Umhlanga Rocks" },
+      { "icon": "phone", "text": "031 561 5520" },
+      { "icon": "clock", "text": "Mon to Thu 8am to 4pm, Fri 8am to 12 noon" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 561 5520",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us what you need and when suits you. Reception will phone you back to confirm a time.",
+    "formNote": "In pain or had an accident? Call 031 561 5520. Call before 2pm for a same-day emergency appointment.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for?", "type": "select", "options": ["Check-up and cleaning", "A new patient visit", "A child's visit", "Toothache or a broken tooth", "Waterlase or whitening", "Something else"] },
+      { "name": "date", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "What we do",
+    "navLabel": "Treatments",
+    "intro": "We would rather prevent a problem than treat it once it gets bad, so where possible treatment is kept to a minimum.",
+    "items": [
+      { "name": "Preventive care", "line": "Cleaning and check-ups, fissure sealing, fluoride treatment, decay detection and oral cancer screening." },
+      { "name": "Restorative care", "line": "Tooth-coloured composite fillings, root canal treatment and pulpotomy." },
+      { "name": "Crowns, bridges, dentures and implants", "line": "Porcelain or metal crowns, bridges and dentures through a local lab, and implants with oral surgeons we work closely with." },
+      { "name": "Surgical care", "line": "Extractions, surgical extractions, minor gum surgery and apicoectomy." },
+      { "name": "Aesthetic dentistry", "line": "Teeth whitening, composite veneers, replacing grey fillings, enamel reshaping and minor orthodontics." },
+      { "name": "Mouth guards", "line": "Night guards for grinding, and custom sports mouth guards by Max Mouthguards." },
+      { "name": "Children", "line": "A first visit by the first birthday, a kids' area to play in, and no rushing." },
+      { "name": "Dental hygienist", "line": "Cleaning, gum health and advice for home care with Vas, our hygienist." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "fees",
+    "fix": "fees",
+    "heading": "Fees and medical aid",
+    "intro": "The practice is contracted out of medical aid: you settle your account on the day and claim back from your medical aid. Starting-from fees, as published by the practice.",
+    "items": [
+      "Basic consultation from R861",
+      "Panoramic X-rays from R500",
+      "Scale and polish from R950",
+      "Fillings quoted on the day"
+    ]
+  },
+  "about": {
+    "heading": "Dr Sykes and his team",
+    "paras": [
+      "On your first visit we give you a thorough examination and talk through what we find. Our treatment recommendations tend to be conservative: we want you to know your choices before going ahead with any treatment.",
+      "Dr David Sykes, BDS (Wits), provides a full range of dental treatments. Vas, our dental hygienist, looks after cleaning, gum health and home-care advice. Shivona, our dental assistant, assists in all procedures."
+    ],
+    "people": [
+      { "name": "Dr David Sykes", "role": "Dentist, BDS (Wits)" },
+      { "name": "Vas", "role": "Dental Hygienist" },
+      { "name": "Shivona", "role": "Dental Assistant" }
+    ]
+  },
+  "contact": {
+    "phone": "031 561 5520",
+    "whatsapp": "084 651 3580",
+    "email": "reception@umhlangadental.co.za",
+    "address": "Suite 2, 7 Campbell Drive, Umhlanga Rocks, 4319",
+    "mapQuery": "Dr David Sykes Dentist, 7 Campbell Drive, Umhlanga Rocks",
+    "hours": [
+      ["Monday to Thursday", "8am to 4pm"],
+      ["Friday", "8am to 12 noon (Friday times do change)"]
+    ]
+  },
+  "visit": {
+    "heading": "Find us on Campbell Drive",
+    "intro": "Suite 2, 7 Campbell Drive, Umhlanga Rocks. We check email once a day, so if it is urgent, please phone."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "Unless it is an emergency, call at least two weeks before the date you want. We may be able to help sooner."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for your patients, with local SEO for Umhlanga",
+      "Appointment and new-patient requests that reach reception's inbox",
+      "Treatments, fees, medical aid and emergency advice, as you explain them in the chair",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApps, Facebook and Instagram messages and missed calls land in one inbox and get a reply within a minute, even after hours.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour (hours, fees, medical aid and how to book), takes appointment requests and hands anything clinical over to reception.",
+      "sv-whatsapp-followups": "Follows up by WhatsApp on appointment requests and treatment estimates that went quiet, so fewer patients drift away.",
+      "sv-booking-reminders": "Patients request a slot from the website, Google or WhatsApp, and get confirmations and reminders before their appointment, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp for Dr Sykes: new requests, appointments booked and what needs a call back.",
+      "sv-integrations": "Connects the practice's existing tools, such as the patient registration form and your practice software, so details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "patient looking for a dentist in Umhlanga",
+    "scoreBefore": 78,
+    "issues": [
+      {
+        "title": "'Call Now' doesn't call",
+        "pain": "A patient with toothache on a phone taps the big 'Call Now' button and nothing rings. They have to scroll, find the number and try again, and some will phone the next dentist instead.",
+        "now": "All three 'Call Now' buttons in the home page slider link to the footer, not to your phone number. The links that do call are in the small top bar, in a paragraph below the slider and in the footer.",
+        "evidence": "<a href=\"#footer\"><button type=\"button\" class=\"btn btn-purple\">...Call Now</button></a>  (three times)",
+        "fix": "Call 031 561 5520 is a real tap-to-call button in the first screen and the header, WhatsApp sits next to it, and on phones a Call, WhatsApp and Book bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "Nine menu items say 'Coming Soon'",
+        "pain": "Root canals, whitening and gum disease are treatments you do every week, but the menu tells patients those pages don't exist yet. It makes a busy practice look unfinished.",
+        "now": "The Dental Library menu lists nine items with a 'Coming Soon' badge, including the treatments patients search for most.",
+        "evidence": "Tooth Whitening Coming Soon | Root canal Coming Soon | X-Rays Coming Soon | Gum Disease Coming Soon | Teeth Grinding Coming Soon | The Periodontist Coming Soon | The Orthodontist Coming Soon | The Dental Technician Coming Soon | Myths & Facts Coming Soon",
+        "fix": "No 'Coming Soon' anywhere. Every treatment you offer, from root canals and whitening to mouth guards and implants, is described on the home page in plain words, with a way to book.",
+        "target": "services"
+      },
+      {
+        "title": "The practice name is misspelt on the home page",
+        "pain": "The first paragraph a new patient reads spells the practice's own name wrong. For a dentist, attention to detail is the whole point.",
+        "now": "The home page twice calls the practice 'Umhanga Dental', once in the main heading under Dr Sykes's name.",
+        "evidence": "<h3>Umhanga Dental is a modern practice equipped to the highest standards ...  |  <p>Umhanga Dental is a modern practice fully equipped ...",
+        "fix": "Proofread copy throughout, with the practice named correctly as Umhlanga Dental and Dr Sykes's qualification given exactly as BDS (Wits).",
+        "target": "about"
+      },
+      {
+        "title": "Google gets very little to go on",
+        "pain": "Someone searching 'dentist Umhlanga' sees a thin search result, and a link shared on WhatsApp shows no picture or description.",
+        "now": "The home page has no H1 heading, a 32-character meta description, and no social preview tags. It also weighs about 4.6 MB, over half of it JavaScript, which is slow on mobile data.",
+        "evidence": "<meta name=\"description\" content=\"Dr David Sykes @ Umhlanga Dental\">  |  h1 tags: 0  |  og: tags: 0  |  4,603,645 bytes, 2,431,235 of them JavaScript",
+        "fix": "A clear H1 ('Your dentist in Umhlanga Rocks'), a title and description that say dentist in Umhlanga Rocks with Dr Sykes's name, and a light page built to load fast on a phone.",
+        "target": "title"
+      },
+      {
+        "title": "Fees and the medical aid position are hidden",
+        "pain": "Being contracted out of medical aid is the first thing many patients need to know before they phone. Finding it after booking leads to awkward calls and cancellations.",
+        "now": "The home page says nothing about fees or medical aid. Both are inside a collapsed FAQ answer on another page, and the hours are only in the footer.",
+        "evidence": "faq.html: \"We are contracted OUT of medical aid ...\"  |  \"Basic consultation - R861.\" (home page: no mention)",
+        "fix": "A 'Fees and medical aid' section on the home page shows the contracted-out position, your published starting-from fees, the cards you accept and your hours, before the patient books.",
+        "target": "fees"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Suite 2, 7 Campbell Drive, Umhlanga Rocks, 4319",
+    "contact": {
+      "name": "Dr David Sykes",
+      "role": "Dentist and practice owner",
+      "salutation": "Dear Dr Sykes"
+    },
+    "contactRoute": "Dr David Sykes, BDS (Wits), is named on every page of https://umhlangadental.co.za/ (footer: 'Umhlanga Dental - Dr David Sykes. All Rights Reserved'). Reception: 031 561 5520 or reception@umhlangadental.co.za.",
+    "headline": "More patients booking straight from your website",
+    "subhead": "A well-run practice with Waterlase laser dentistry, published fees and genuinely useful patient advice. But the 'Call Now' buttons don't call, nine menu items say 'Coming Soon', and the medical aid position is hidden on the FAQ page.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at umhlangadental.co.za as a patient looking for a dentist in Umhlanga would, on a phone.",
+      "Here is what got between that patient and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your patient information is better than most practices have: the emergency advice, the first-visit and children's pages, and fees published openly. We kept all of it and moved the most useful parts onto the home page."
+    ],
+    "plan": [
+      "A first screen that says dentist in Umhlanga Rocks, names Dr Sykes, and has Request an appointment, Call and WhatsApp buttons that work.",
+      "Every treatment described in plain words, with no 'Coming Soon' pages.",
+      "Fees, the medical aid position, card payments and hours on the home page.",
+      "What to do in a dental emergency, with same-day appointments if patients call before 2pm.",
+      "A four-field appointment request (name, number, reason, date) that lands in reception's inbox."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Requests arrive with the patient's number, the reason and a preferred date, so reception can confirm in one call." }
+    ]
+  }
+}

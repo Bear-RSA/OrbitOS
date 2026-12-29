@@ -1,0 +1,182 @@
+{
+  "slug": "luseko-security-services",
+  "name": "Luseko Security Services",
+  "domain": "lusekosecurity.com",
+  "date": "29 December 2026",
+  "leadId": "w-luseko-security-services",
+  "deployName": "luseko-security-preview",
+  "family": "services",
+  "schemaType": "LocalBusiness",
+  "brand": {
+    "primary": "#e2571d",
+    "logo": "https://img1.wsimg.com/isteam/ip/09188823-3091-43a8-a28c-0f024ccd193c/Luseko%20logo.png",
+    "source": "#e2571d is the orange top arc of the keyhole logo (sharp average of the orange pixels); the lower arc is slate #38504e. Logo: img1.wsimg.com/isteam/ip/09188823-3091-43a8-a28c-0f024ccd193c/Luseko%20logo.png, 2369 x 2417 transparent PNG, the original upload on lusekosecurity.com."
+  },
+  "seo": {
+    "title": "Security company in Pinetown | Luseko Security Services",
+    "description": "PSIRA-registered guarding, armed response, CCTV, VIP protection and event security from 6 Devon Road, New Germany. 24 hours. Call 082 945 4419."
+  },
+  "nav": [
+    ["#services", "Services"],
+    ["#clock", "24 hours"],
+    ["#about", "About us"],
+    ["#get-quote", "Get a quote"]
+  ],
+  "hero": {
+    "headline": "Security services in Pinetown, 24 hours a day",
+    "lede": "Guarding, armed response, CCTV, VIP protection and event security from our office on Devon Road, New Germany.",
+    "facts": [
+      { "icon": "pin", "text": "6 Devon Road, New Germany" },
+      { "icon": "phone", "text": "082 945 4419" },
+      { "icon": "clock", "text": "24-hour service" }
+    ]
+  },
+  "cta": {
+    "primary": "Get a security quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 945 4419",
+    "formTitle": "Get a security quote",
+    "formLead": "Share your requirements and we will come back with a professional assessment and a competitive quote.",
+    "submit": "Send my quote request",
+    "dock": "Quote",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "What do you need", "type": "select", "options": ["Government security contract", "Industrial or commercial guarding", "Residential security and armed response", "CCTV and surveillance", "VIP protection or escorting", "Event security"] },
+      { "name": "area", "label": "Where is the site", "type": "text", "auto": "address-level2" }
+    ]
+  },
+  "services": {
+    "heading": "What we cover",
+    "navLabel": "Services",
+    "intro": "Six services, as listed on lusekosecurity.com, for public bodies, businesses, homes and people.",
+    "items": [
+      { "name": "Government security contracts", "line": "Trusted 24-hour security for government buildings and public facilities across KwaZulu-Natal. PSSPF compliant and tender-ready." },
+      { "name": "Industrial and commercial guarding", "line": "Trained security guards and patrol units protecting warehouses, factories, office parks and commercial properties around the clock." },
+      { "name": "Event security management", "line": "Security planning and management for corporate functions, public events and special occasions of any size." },
+      { "name": "Residential security and armed response", "line": "Armed response, alarm monitoring and guarding for your family and home, 24/7, with rapid deployment." },
+      { "name": "CCTV and surveillance systems", "line": "Camera installation and monitoring with HD recording, remote access and 24/7 surveillance oversight." },
+      { "name": "VIP protection and private escorting", "line": "Discreet protection for executives, dignitaries and high-value transport, with trained escorts and complete confidentiality." }
+    ]
+  },
+  "about": {
+    "heading": "Our foundation is the key",
+    "paras": [
+      "At Luseko Security, we are dedicated to providing security services tailored to your needs. Our team is made up of trained professionals who understand the importance of safety in your everyday life.",
+      "Luseko Security Services is registered with PSIRA, number 1874106, and works from 6 Devon Road, New Germany."
+    ]
+  },
+  "contact": {
+    "phone": "082 945 4419",
+    "whatsapp": "082 945 4419",
+    "email": "info@lusekosecurity.com",
+    "address": "6 Devon Road, New Germany, Pinetown, 3610",
+    "mapQuery": "6 Devon Road, New Germany, Pinetown, 3610",
+    "hours": [
+      ["Every day", "24 hours"]
+    ]
+  },
+  "visit": {
+    "heading": "6 Devon Road, New Germany",
+    "intro": "Our office in New Germany, Pinetown. Look for the keyhole sign and the PSIRA board out front."
+  },
+  "closing": {
+    "heading": "Talk to us about your site",
+    "text": "Call 082 945 4419, WhatsApp us or ask for a quote. We are on 24 hours."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for businesses, homeowners and tender officers in Pinetown and KZN, with local SEO",
+      "Quote requests that arrive with the service, the site's area and a phone number",
+      "Your PSIRA number, 24-hour line and six services on every screen a buyer checks",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Quote requests from the website, WhatsApp, Facebook and Instagram messages and missed calls to 082 945 4419 go into one inbox and get an answer within a minute, at any hour, to match your 24-hour service.",
+      "sv-ai-agents": "Answers businesses and homeowners on WhatsApp and the website at any hour with your services, area and PSIRA details, books a site visit or a call, and hands the conversation to your team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for quotes you have sent that have not been answered, so fewer guarding and armed-response enquiries go cold.",
+      "sv-booking-reminders": "Clients book a site assessment from the website, Google and WhatsApp, with confirmations and reminders so fewer visits are missed.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: quote requests, site visits booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the tools you already pay for, such as your accounting or rostering software, so new clients and quote requests reach them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "business owner or homeowner in Pinetown looking for a security company",
+    "scoreBefore": 54,
+    "issues": [
+      {
+        "title": "The WhatsApp button and the call link put a 0 after the 27, so they fail",
+        "pain": "Someone who needs guards or armed response wants to reach you now. If WhatsApp says the number is not on WhatsApp, or the call link dials a wrong number, many will simply try the next company.",
+        "now": "The 'Message us on WhatsApp' button opens wa.me/270829454419, and two call links dial '+27 082 945 4419'. In international format the leading 0 has to go: 27 82 945 4419.",
+        "evidence": "<a href=\"https://wa.me/270829454419\">  |  href=\"tel:+27 082 945 4419\" (twice on the homepage)",
+        "fix": "Call and WhatsApp use 27 82 945 4419, in the header, the first screen, the quote form, the footer and the bar at the bottom of the phone screen.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "Your hours read 'Open today 00:00 to 00:00'",
+        "pain": "You run a 24-hour service, but '00:00 to 00:00' reads like the hours were never filled in, or like you are closed. A buyer checking whether you answer at night gets the wrong answer.",
+        "now": "The footer of the homepage and the Private Security page shows 'Hours / Open today / 00:00 – 00:00'. Only the Private Security page also says '24-Hours Services'.",
+        "evidence": "\"Hours\" \"Open today\" \"00:00 – 00:00\"  |  private-security: \"24-Hours Services\"",
+        "fix": "'24 hours, every day' in plain words in the first screen, the 24-hour section, the visit block and the footer.",
+        "target": "hours"
+      },
+      {
+        "title": "A stock photo leads and 'Hear from our Clients' is empty",
+        "pain": "Security is bought on trust. A Getty photo of a stranger in a control room and an empty reviews heading tell a buyer nothing about your people. Your own photos of your guards in uniform beside your branded bakkies are far more convincing.",
+        "now": "The homepage opens on a Getty image (the page's share image is 'african-american-security-officer-works-in-monitoring-center-during-night-shift' from gettyimages.com). 'Hear from our Clients' is a heading with nothing under it. Your one photo of a guard beside a Luseko bakkie sits further down.",
+        "evidence": "og:image: media.gettyimages.com/id/2166733731/...  |  hero: img1.wsimg.com/isteam/getty/1155256967  |  \"Hear from our Clients\" followed by no content",
+        "fix": "The first screen moves through your own photos: your guards and bakkies, the signboard at 6 Devon Road and the office. The empty reviews heading is gone until there are real client words to show.",
+        "target": "photos"
+      },
+      {
+        "title": "Your PSIRA number is on your signboard but nowhere on your website",
+        "pain": "Businesses and tender officers check PSIRA registration before they hire a security company. If they cannot see your number, they have to phone to ask, or they move on to a company that shows it.",
+        "now": "The word PSIRA does not appear on the homepage or the Private Security page. The number (1874106) is on the signboard outside your office, in a photo on your Instagram. The page title is just 'Luseko Security' and there is no meta description.",
+        "evidence": "'PSIRA' on lusekosecurity.com: 0 matches  |  <title>Luseko Security</title>  |  meta description: none",
+        "fix": "PSIRA No 1874106 sits beside the logo in the header, in the first screen's facts, in the 'registered' block and in the footer. The page title names the service and Pinetown.",
+        "target": "trust"
+      },
+      {
+        "title": "The contact form asks for an email but not a phone number or the service",
+        "pain": "To quote for guarding or armed response you need to call the client and know what they want. A form with only a name, an email and a message means extra back and forth before you can price the job.",
+        "now": "The 'Get in Touch' form has Name, Email*, a Message box and Attach Files. There is no phone field and no way to choose a service.",
+        "evidence": "data-aid=\"CONTACT_FORM_NAME\"  |  data-aid=\"CONTACT_FORM_EMAIL\"  |  data-aid=\"CONTACT_FORM_MESSAGE\"  |  no phone input",
+        "fix": "A four-field quote form: name, phone number, which of your six services, and where the site is. 'Ask for a quote' on each service fills in the service for them.",
+        "target": "form"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "6 Devon Road, New Germany, Pinetown, 3610",
+    "contact": {
+      "name": "",
+      "role": "",
+      "salutation": "Dear Luseko Security Services team"
+    },
+    "contactRoute": "info@lusekosecurity.com or 082 945 4419 (https://lusekosecurity.com/). The site's LinkedIn icon links to linkedin.com/in/william-sikhulume-b7ba4874, but his role is not stated, so the proposal is addressed to the team.",
+    "headline": "More quote requests from buyers who can see you are registered and on duty",
+    "subhead": "You have real people in uniform, branded response bakkies, a PSIRA registration and a 24-hour service. But your website leads with a stock photo, hides the PSIRA number, shows broken hours and sends WhatsApp to a number that does not work.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at lusekosecurity.com as a business owner or homeowner in Pinetown looking for a security company would, on a phone.",
+      "Here is what stood between that buyer and a call to you, and how we would fix it."
+    ],
+    "keep": [
+      "Your six services and how you describe them, your mission statement, and the photos of your guards with the Luseko bakkies: they are specific and they are yours, and the new site leads with them."
+    ],
+    "plan": [
+      "A first screen that says security services in Pinetown, 24 hours a day, moves through your own photos, shows your PSIRA number and puts Get a quote, Call and WhatsApp under the thumb.",
+      "Working call and WhatsApp links in international format everywhere.",
+      "Your six services written out as a brochure, each with an 'Ask for a quote' button that fills in the form.",
+      "A 24-hour section and footer that state your hours plainly instead of '00:00 to 00:00'.",
+      "A four-field quote form that asks for a phone number, the service and where the site is."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Quote requests arrive with the client's phone number, the service and the area, so you can call back and price the job in one go." }
+    ]
+  }
+}

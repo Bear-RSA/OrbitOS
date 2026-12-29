@@ -1,0 +1,70 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "office",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2021/11/f723ef2e-39fa-4817-8235-4e66adca2393.png",
+      "alt": "The Director's office at Gamula Attorneys: a mahogany desk, framed certificates under a crucifix, and a court gown on its stand by the window blinds",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "priority": true,
+      "grade": {
+        "brightness": 1.02
+      },
+      "source": "client site gamulaattorneys.co.za (homepage)"
+    },
+    {
+      "name": "team",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2023/12/gamula1.jpg",
+      "alt": "Four members of the Gamula Attorneys team seated at a round boardroom table with Criminal Procedure Act and Superior Court Practice volumes",
+      "sizes": "(min-width: 1100px) 1000px, (min-width: 641px) 72vw, 100vw",
+      "grade": {
+        "brightness": 1.62,
+        "contrast": 1.02
+      },
+      "source": "client site gamulaattorneys.co.za (homepage slider)"
+    },
+    {
+      "name": "sign",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2021/11/dfd08115-be59-4e9a-8ea2-1766629f2091.png",
+      "alt": "The firm's sign: the scales-of-justice seal with the words The Law is the Public Conscience, and Gamula Attorneys, Abammeli, Est 2019",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "source": "client site gamulaattorneys.co.za (homepage)"
+    },
+    {
+      "name": "binders",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2023/12/slidegamula.jpg",
+      "alt": "Two loose-leaf volumes on a desk, one of them Erasmus Superior Court Practice",
+      "sizes": "(min-width: 900px) 24vw, 60vw",
+      "grade": {
+        "brightness": 1.72,
+        "contrast": 1.02
+      },
+      "source": "client site gamulaattorneys.co.za (homepage slider)"
+    },
+    {
+      "name": "director",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2021/11/attorney-sithembiso-mathenjwa2.jpg",
+      "alt": "Sithembiso Lawrence Mathenjwa, Director of Gamula Attorneys, in a grey check suit",
+      "sizes": "(min-width: 900px) 420px, 86vw",
+      "source": "client site gamulaattorneys.co.za (homepage)",
+      "crop": {
+        "top": 0.035,
+        "left": 0.04,
+        "right": 0.04,
+        "bottom": 0.035
+      }
+    },
+    {
+      "name": "seal",
+      "src": "https://www.gamulaattorneys.co.za/wp-content/uploads/2021/11/gamula-footer-logo2.png",
+      "alt": "Gamula Attorneys",
+      "sizes": "220px",
+      "grade": false,
+      "source": "client site gamulaattorneys.co.za (footer logo)"
+    }
+  ]
+}

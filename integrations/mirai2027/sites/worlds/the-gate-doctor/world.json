@@ -1,0 +1,43 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.04, "contrast": 1.04 },
+  "images": [
+    { "name": "r-workshop", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/02/IMG_0026-scaled.jpg", "sizes": "100vw", "priority": true, "max": 2400,
+      "alt": "A gate of timber slats with yellow inserts, finished on a steel frame and standing on the workshop floor beside a drill press" },
+    { "name": "r-install", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/WhatsApp-Image-2021-04-13-at-14.17.35.jpeg", "sizes": "100vw",
+      "alt": "Installers fitting a green mesh sliding gate beside a stone guardhouse with a timber canopy" },
+    { "name": "r-swing", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/02/IMG-20180926-WA0021.jpg", "sizes": "100vw",
+      "alt": "Arched double swing gate with timber slats above a black steel base and a scrolled top rail, between plastered pillars" },
+    { "name": "r-slide", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/WhatsApp-Image-2021-04-13-at-14.18.48-1.jpeg", "sizes": "100vw",
+      "alt": "A long green mesh sliding gate on its track across a paved estate entrance, under a timber canopy" },
+
+    { "name": "s-repair", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-19.jpg", "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "Galvanised industrial sliding gate with a stainless steel motor housing and access readers on its frame" },
+    { "name": "s-install", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/WhatsApp-Image-2021-04-13-at-14.17.37.jpeg", "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "Green mesh sliding gate installed across an estate entrance, with palm trees and new houses behind" },
+    { "name": "s-fab", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/DIVERSION-CHANEL-GATE-FABRICATION.jpg", "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A welder on a scaffold working on a tall steel grid gate in a workshop, with gas bottles and welding machines below" },
+
+    { "name": "reveal", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-47.jpg", "sizes": "(min-width: 960px) 52vw, 100vw",
+      "alt": "Sliding gate of vertical timber slats on a galvanised frame, closed across a driveway between a stone wall and a pillar" },
+    { "name": "g-wrought", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-6.jpg", "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "Black double swing gate with an arched scrolled top and a solid lower panel, between white pillars with wall lamps" },
+    { "name": "g-timber", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-46.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Double gate of horizontal timber slats in galvanised frames" },
+    { "name": "g-sunray", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-25.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Black sliding gate with scrolled top and bottom rails and a round emblem, across a sloping driveway in afternoon sun" },
+    { "name": "g-ped", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-15.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Black double pedestrian gate with a curved scrolled top between white pillars, palms behind" },
+    { "name": "g-arch", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-5.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Wide black swing gate with a raised scrolled arch and spear tops in front of a white double-storey house" },
+    { "name": "g-diag", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-45.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Dark sliding gate with diagonal slats between rendered pillars with a post box and a lamp" },
+    { "name": "g-entry", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/05/Gate-Doctor-Gallery-Image-30.jpg", "sizes": "(min-width: 960px) 30vw, 50vw",
+      "alt": "Narrow black pedestrian gate with a diagonal brace between tall white pillars with lanterns" },
+
+    { "name": "x-bridge", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/Bridge-inside-of-Dam-Wall-Kit-Form.jpg", "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Galvanised walkway with handrails running down a long concrete tunnel inside a dam wall" },
+    { "name": "x-gate", "src": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/IMG-20200219-WA0011.jpg", "sizes": "(min-width: 960px) 50vw, 100vw",
+      "alt": "Long galvanised sliding gate closed across the entrance of an industrial yard, with a guardhouse and parked trucks behind" }
+  ]
+}

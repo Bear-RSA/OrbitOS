@@ -1,0 +1,17 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.03, "brightness": 1.01 },
+  "images": [
+    { "name": "treat", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2026/06/same-day-dentistry-roodepoort-cerec-surgery.jpg", "sizes": "100vw", "alt": "A treatment room with a black dental chair, the CEREC scanner on its trolley and a forest-green feature wall beside tall windows", "source": "client site, same-day dentistry page", "priority": true, "focus": "58% 50%" },
+    { "name": "waiting", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2026/06/general-dentistry-roodepoort-waiting-area-dr-chalita.jpg", "sizes": "100vw", "alt": "The waiting area: black leather tub chairs along a white wall painted with leaves, an orchid on a side table and the reception counter", "source": "client site, general dentistry page", "focus": "45% 60%" },
+    { "name": "portrait", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2026/06/dr-chalita-le-roux-roodepoort-dentist.jpg", "sizes": "(min-width: 900px) 40vw, 100vw", "alt": "Dr Chalita le Roux in black scrubs, arms folded, seated in a dental chair in her treatment room", "source": "client site, about and treatment pages", "focus": "50% 22%" },
+    { "name": "reception", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-01.jpg", "sizes": "(min-width: 900px) 46vw, 100vw", "alt": "Reception: a fluted pale counter in front of the forest-green wall with the practice's gold logo, copper pendant lights above", "source": "client site, practice gallery" },
+    { "name": "consult", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-03.jpg", "sizes": "(min-width: 900px) 26vw, 50vw", "alt": "A consulting table with grey chairs by a tall window, a green wall behind", "source": "client site, practice gallery" },
+    { "name": "room", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-06.jpg", "sizes": "(min-width: 900px) 26vw, 50vw", "alt": "A second treatment room with a white dental unit and a window onto the garden", "source": "client site, practice gallery" },
+    { "name": "plants", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-04.jpg", "sizes": "(min-width: 900px) 26vw, 50vw", "alt": "Potted plants against the green wall beside a frosted glass door with the practice logo", "source": "client site, practice gallery" },
+    { "name": "team", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-13.jpg", "sizes": "(min-width: 900px) 46vw, 100vw", "alt": "Dr Chalita le Roux and two team members in black scrubs beside the CEREC unit", "source": "client site, team gallery" },
+    { "name": "cerec", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-08.jpg", "sizes": "(min-width: 900px) 34vw, 100vw", "alt": "Close-up of the Dentsply Sirona CEREC milling unit", "source": "client site, practice gallery" },
+    { "name": "scanner", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-09.jpg", "sizes": "(min-width: 900px) 26vw, 50vw", "alt": "The digital scanning station on its trolley", "source": "client site, practice gallery" },
+    { "name": "logowall", "src": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/10oct22-10.jpg", "sizes": "(min-width: 900px) 26vw, 50vw", "alt": "Orange lilies in front of the gold Dr Chalita le Roux sign on the green wall", "source": "client site, practice gallery" }
+  ]
+}

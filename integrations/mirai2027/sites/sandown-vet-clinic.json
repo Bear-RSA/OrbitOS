@@ -1,0 +1,204 @@
+{
+  "slug": "sandown-vet-clinic",
+  "name": "Sandown Vet Clinic",
+  "domain": "sandownvet.co.za",
+  "date": "29 December 2026",
+  "deployName": "sandown-vet-preview",
+  "leadId": "w-sandown-vet-clinic",
+  "family": "health",
+  "schemaType": "VeterinaryCare",
+  "brand": {
+    "primary": "#96C742",
+    "logo": "https://www.sandownvet.co.za/wp-content/uploads/2021/07/sandown-vet-clinic-logo.png"
+  },
+  "seo": {
+    "title": "Vet clinic in Sandton, 66 Rivonia Road | Sandown Vet Clinic",
+    "description": "Vet for dogs and cats: consultations, vaccinations, X-rays, ultrasound, in-house blood tests, surgery, dentistry, grooming and a pet store on Rivonia Road."
+  },
+  "nav": [
+    ["#services", "Services"],
+    ["#grooming", "Grooming"],
+    ["#team", "Our team"],
+    ["#visit", "Visit"]
+  ],
+  "hero": {
+    "headline": "Your vet in Sandton, on Rivonia Road",
+    "lede": "Dr Gary Landman BVSc and his team look after dogs and cats at 66 Rivonia Road: consultations, diagnostics, theatre and dentistry, a grooming parlour and a pet store.",
+    "facts": [
+      { "icon": "pin", "text": "66 Rivonia Road, Sandton" },
+      { "icon": "phone", "text": "011 783 4607" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 18:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 783 4607",
+    "formTitle": "Request an appointment",
+    "formLead": "The clinic works on a booking-first basis. Tell us who is coming in and why, and reception will phone you to confirm a time.",
+    "formNote": "Emergency during clinic hours? Phone 011 783 4607 first so we can expect you.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "pet", "label": "Your pet", "type": "select", "options": ["Dog", "Cat"] },
+      { "name": "reason", "label": "What for", "type": "select", "options": ["Consultation", "Vaccination", "Senior health screen", "Dental check", "Sterilisation or surgery", "Grooming", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "From a check-up to theatre",
+    "navLabel": "Services",
+    "intro": "Thorough consultations and comprehensive diagnostic workups. Our veterinarians combined have over 20 years of surgical experience, and geriatric health screens and dental care are part of the daily routine.",
+    "items": [
+      { "name": "Consultations and prevention", "line": "General consultations, vaccinations, nutritional advice, a weight-loss clinic and senior patient health screens." },
+      { "name": "Diagnostics", "line": "Radiology, ultrasound and in-house laboratory blood tests." },
+      { "name": "Theatre and teeth", "line": "A well-equipped theatre for general surgery, dental treatments and sterilisations." },
+      { "name": "Baths and cat grooms", "line": "Medicated baths, and cat grooms under sedation, observed by a veterinarian." },
+      { "name": "Grooming parlour", "line": "Wash and dry with the shampoo of your choice, summer and breed-specific cuts, nail clipping, bows and ribbons. Drop-off 08:00 to 11:00." },
+      { "name": "Pet store", "line": "Accessories, pet food and nutrition in store. Weekdays 07:30 to 18:00, weekends during consulting hours." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "store",
+    "fix": "store",
+    "heading": "The pet store at the clinic",
+    "intro": "Brands shown on the clinic's own site.",
+    "items": ["Hill's", "IAMS", "Royal Canin", "Rogz", "Virbac", "Bravecto"]
+  },
+  "about": {
+    "heading": "Dr Gary Landman and the team",
+    "paras": [
+      "We pride ourselves on customer service, so that clients know their pets are in safe, caring hands, and we treat our patients as if they were our own pets.",
+      "Our kennel hands and groomers have all been trained in handling patients by our veterinarians, and have over 45 years of experience between them."
+    ],
+    "people": [
+      { "name": "Dr Gary Landman BVSc", "role": "Veterinarian and owner" },
+      { "name": "Dr Esteé Mande", "role": "Veterinarian" },
+      { "name": "Sarah Kruger", "role": "Receptionist and practice manager" },
+      { "name": "Ashleigh Suffolk", "role": "Receptionist" },
+      { "name": "Themba Pondo", "role": "Senior kennel hand" },
+      { "name": "Sean Mhlanga", "role": "Kennel hand" },
+      { "name": "Mthokozisi Simango", "role": "Kennel hand" },
+      { "name": "Margaret Zwane", "role": "Groomer" }
+    ]
+  },
+  "contact": {
+    "phone": "011 783 4607",
+    "email": "reception@sandownvet.co.za",
+    "address": "66 Rivonia Road, Sandton",
+    "mapQuery": "Sandown Vet Clinic, 66 Rivonia Road, Sandton",
+    "hours": [
+      ["Mon to Fri", "08:00 to 18:00"],
+      ["Sat", "09:00 to 12:00"],
+      ["Sun and public holidays", "09:00 to 10:00"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit the clinic",
+    "intro": "66 Rivonia Road, Sandton. We see dogs and cats, strictly by booking first, so phone or send a request before you come in."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "Out of hours, the clinic refers emergencies to Fourways Veterinary Clinic on 011 705 3411 or Bryanston Emergency Vet on 011 706 6023."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for pet owners in Sandton, with local SEO",
+      "Appointment requests and after-hours vet details on every page",
+      "Clinic services, grooming and the pet store laid out like your own brochure",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, Facebook and Instagram messages, WhatsApp and missed calls to reception land in one inbox and get a reply within a minute, even after the clinic closes.",
+      "sv-ai-agents": "Answers pet owners on WhatsApp and the website at any hour about hours, vaccinations, grooming drop-off and bookings, books appointments, and hands anything medical to your vets and reception.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for appointment requests and enquiries nobody got back to, so fewer pet owners go cold.",
+      "sv-booking-reminders": "Booking from the website, Google and WhatsApp, with confirmations and reminders for consults, vaccinations and grooms that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: enquiries, bookings, cash in and what needs attention at the clinic.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so bookings and client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "pet owner in Sandton looking for a vet",
+    "scoreBefore": 67,
+    "issues": [
+      {
+        "title": "Template text is still in the menu",
+        "pain": "A pet owner who opens the menu sees a web designer's placeholder and a dummy email address. It makes a long-established clinic look unfinished, and two of the links go nowhere.",
+        "now": "The slide-out panel says 'Have a Project?' with info@website.com, and 'Want to Work With Us? Send Brief', which links to /contacts/. That page and /shop/ (behind 'Go to Shop') both return 'page not found'. On the homepage, one 'More About Us' button and the 'Find Out More' button link to '#'.",
+        "evidence": "Have a Project? <a href=\"mailto:info@website.com\">info@website.com</a> Want to Work With Us? <a href=\"https://www.sandownvet.co.za/contacts/\">Send Brief</a>  (/contacts/ and /shop/: HTTP 404)",
+        "fix": "Every contact on the new site is the clinic's own: reception@sandownvet.co.za, tap-to-call 011 783 4607, the address with a map, and the two emergency vets, in the visit block and the footer. No placeholder links.",
+        "target": "contact"
+      },
+      {
+        "title": "A newsletter pop-up covers the first screen on phones",
+        "pain": "Someone looking for a vet on a phone, often in a hurry, has to find the close button on a sign-up box before they can see the phone number.",
+        "now": "On a phone, a 'Subscribe for the latest news, tips and specials' pop-up fills the screen over the slider within seconds of the page loading.",
+        "evidence": "SUBSCRIBE FOR THE LATEST NEWS, TIPS AND SPECIALS ... SIGN ME UP!  (src=\"//static.klaviyo.com/onsite/js/klaviyo.js?company_id=...\")",
+        "fix": "The first screen on a phone says what and where, shows three facts, and has Request an appointment and Call the clinic buttons. Nothing covers it, and a Call and Book bar stays at the bottom.",
+        "target": "mobile"
+      },
+      {
+        "title": "Booking first, but no way to book online",
+        "pain": "The FAQ says the clinic works strictly on a booking-first basis, yet the site has no form at all. A pet owner reading at night has to remember to phone in the morning.",
+        "now": "There is no form on the homepage or the contact page. 'Contact Us: Let's Connect' is followed only by the footer.",
+        "evidence": "Do I need to make an appointment to be seen by a vet? Yes, we work strictly on a booking first base.  (<form> elements on / and /contact-us/: 0)",
+        "fix": "A four-field appointment request (name, phone, dog or cat, and what for) in the page and behind every Book button. 'Book a groom' fills in Grooming for you.",
+        "target": "booking"
+      },
+      {
+        "title": "Two different sets of weekday hours",
+        "pain": "A client who reads the contact page thinks the clinic is closed between 11:00 and 15:00, while the top of every page says it is open all day. Some will not call at lunchtime.",
+        "now": "The bar at the top of every page says 'Mon - Fri 08:00 - 18:00'. The contact page says 'Mon - Fri 08:00 - 11:00 // 15:00 - 18:00'.",
+        "evidence": "Mon - Fri 08:00 - 18:00 | Sat 09:00 - 12:00 | Sun & Holidays 09:00 - 10:00   vs   Mon - Fri 08:00 - 11:00 // 15:00 - 18:00",
+        "fix": "One hours table, used everywhere, with today's line marked, the groom drop-off and store hours beside it, and the after-hours emergency vets under it. We used the hours from the top bar; we will confirm them with you.",
+        "target": "hours"
+      },
+      {
+        "title": "Typos in the clinic's own description",
+        "pain": "A vet is trusted with care and precision. Spelling slips in the welcome text and the services list undercut that before a client has met the team.",
+        "now": "'Veterinay' in the welcome text on the home and about pages, 'Streilizations' in the services list, '20 year's' twice, and 'Christlehurston' in the footer address on every page.",
+        "evidence": "The Sandown Veterinay Clinic endeavours ...  |  Streilizations  |  over 20 year's surgical experience  |  66 Rivonia Road, Christlehurston, Sandton",
+        "fix": "The services read like the clinic's brochure, proofread, in four plain groups, with the grooming parlour and pet store each given their own section.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "66 Rivonia Road, Sandton",
+    "contact": {
+      "name": "Dr Gary Landman",
+      "role": "Veterinarian and owner",
+      "salutation": "Dear Dr Landman"
+    },
+    "contactRoute": "Named as 'Dr Gary Landman BVSc, Veterinarian & Owner' in the staff list on https://www.sandownvet.co.za/ and /about-us/. Reception: reception@sandownvet.co.za, 011 783 4607.",
+    "headline": "A website as settled as the clinic behind it",
+    "subhead": "A long-established Sandton clinic with a full team, a theatre, a grooming parlour and a pet store. But the site still carries template text, two sets of hours and no way to request an appointment.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at sandownvet.co.za as a pet owner in Sandton looking for a vet would, on a phone.",
+      "Here is what got between that pet owner and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your services list, the grooming drop-off rule, the staff list and the FAQ are genuinely useful. They deserve to be the first things a client reads, proofread and easy to tap."
+    ],
+    "plan": [
+      "A first screen that says vet in Sandton on Rivonia Road, with Request an appointment and Call buttons and nothing covering them.",
+      "One hours table with today marked, plus the after-hours emergency vets you already recommend.",
+      "Your services, grooming parlour and pet store written like a brochure, proofread.",
+      "An appointment request form (name, phone, dog or cat, what for) that lands with reception.",
+      "Your whole team by name, and a footer with every contact as a tap link."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Requests arrive with the client's number, the pet and the reason, so reception can confirm in one call."
+      }
+    ]
+  }
+}

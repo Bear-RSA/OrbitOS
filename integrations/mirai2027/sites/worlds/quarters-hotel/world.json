@@ -1,0 +1,150 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "facade",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-02-InteriorsMay16.jpg",
+      "alt": "The Victorian facade at dusk, its upstairs veranda lit, behind the white gate wall and palms on Florida Road",
+      "sizes": "100vw",
+      "source": "client site quarters.co.za",
+      "priority": true,
+      "max": 2400,
+      "crop": {
+        "left": 0.2
+      }
+    },
+    {
+      "name": "drive",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-06-InteriorsMay16.jpg",
+      "alt": "The brick driveway between the houses at dusk, brass lamps lit along the white walls",
+      "sizes": "100vw",
+      "source": "client site quarters.co.za",
+      "max": 2400
+    },
+    {
+      "name": "hall",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-22-InteriorsMay16.jpg",
+      "alt": "An entrance hall with a black and white chequer floor, a mahogany console, two lamps and patterned chairs",
+      "sizes": "100vw",
+      "source": "client site quarters.co.za",
+      "max": 2400
+    },
+    {
+      "name": "lounge",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-24-InteriorsMay16.jpg",
+      "alt": "A guest lounge with a leather ottoman, linen sofas and framed prints, light through tall curtains",
+      "sizes": "100vw",
+      "source": "client site quarters.co.za",
+      "max": 2400
+    },
+    {
+      "name": "hall2",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-21-InteriorsMay16.jpg",
+      "alt": "A hall with a chequer floor, a mahogany chest of drawers and an open door onto the veranda",
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "source": "client site quarters.co.za",
+      "max": 2400
+    },
+    {
+      "name": "sign",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-07-InteriorsMay16.jpg",
+      "alt": "The gatepost reading 101 and Quarters Hotel, Florida Road, in front of a Victorian veranda",
+      "sizes": "(min-width: 960px) 26vw, 56vw",
+      "source": "client site quarters.co.za",
+      "max": 1600
+    },
+    {
+      "name": "tea",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/03/HR-42-InteriorsMay16.jpg",
+      "alt": "A kettle and a cup and saucer on a dark desk by the window",
+      "sizes": "(min-width: 960px) 22vw, 46vw",
+      "source": "client site quarters.co.za",
+      "max": 1400
+    },
+    {
+      "name": "street",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-04-InteriorsMay16.jpg",
+      "alt": "Florida Road at dusk: the hotel lawn and palms, the lit houses and the street lights",
+      "sizes": "100vw",
+      "source": "client site quarters.co.za",
+      "max": 2400
+    },
+    {
+      "name": "room",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/03/Accommodation-page-room.png",
+      "alt": "A room with a mahogany sleigh bed, a leather bench, a writing desk and two sash windows",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "roomb",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/07/Web-29-InteriorsMay16.jpg",
+      "alt": "A room with a sleigh bed and its door open onto a white veranda",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "roomc",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/07/Web-40-InteriorsMay16.jpg",
+      "alt": "A room with a sage chaise and ottoman, a desk, a mini fridge and the tea tray",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "bath",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/03/Accommodation-page-bathroom.png",
+      "alt": "A white tiled bathroom with a bath and a marble floor",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "veranda",
+      "src": "https://quarters.co.za/wp-content/uploads/2019/03/HR-61-InteriorsMay16_700.jpg",
+      "alt": "A red-tiled veranda with white wicker chairs and striped cushions behind the white railings",
+      "sizes": "(min-width: 960px) 26vw, 60vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "stripes",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/07/Web-63-InteriorsMay16.jpg",
+      "alt": "A striped wicker sofa on the veranda against red brick",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "source": "client site quarters.co.za"
+    },
+    {
+      "name": "g-lounge",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-24-InteriorsMay16.jpg",
+      "alt": "A guest lounge with a leather ottoman, linen sofas and framed prints, light through tall curtains",
+      "sizes": "(min-width: 960px) 54vw, 100vw",
+      "source": "client site quarters.co.za",
+      "max": 1600
+    },
+    {
+      "name": "g-hall",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-22-InteriorsMay16.jpg",
+      "alt": "An entrance hall with a black and white chequer floor, a mahogany console, two lamps and patterned chairs",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "source": "client site quarters.co.za",
+      "max": 1200
+    },
+    {
+      "name": "g-drive",
+      "src": "https://quarters.co.za/wp-content/uploads/2016/06/HR-06-InteriorsMay16.jpg",
+      "alt": "The brick driveway between the houses at dusk, brass lamps lit along the white walls",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "source": "client site quarters.co.za",
+      "max": 1400
+    },
+    {
+      "name": "patio",
+      "src": "https://quarters.co.za/wp-content/uploads/2015/11/Facilities-page-patio.png",
+      "alt": "Wicker armchairs on a veranda against red brick, a potted tree by the railing",
+      "sizes": "(min-width: 960px) 24vw, 50vw",
+      "source": "client site quarters.co.za"
+    }
+  ]
+}

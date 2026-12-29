@@ -1,0 +1,194 @@
+{
+  "slug": "the-gate-doctor",
+  "name": "The Gate Doctor",
+  "domain": "thegatedoctor.co.za",
+  "date": "29 December 2026",
+  "deployName": "gate-doctor-preview",
+  "leadId": "w-the-gate-doctor",
+  "family": "trade",
+  "schemaType": "LocalBusiness",
+  "brand": {
+    "primary": "#F80000",
+    "logo": "https://www.thegatedoctor.co.za/wp-content/uploads/2022/04/gatedoctor-logo-294w.jpg"
+  },
+  "seo": {
+    "title": "Gate repairs, motors and new gates, Durban | The Gate Doctor",
+    "description": "Since 1995: gate motor repairs to all makes, installations of motors, intercoms and electric fencing, and gates made in our own eG8 workshop in Durban."
+  },
+  "nav": [
+    ["#services", "Repairs and installs"],
+    ["#workshop", "Gates we make"],
+    ["#breakdown", "Breakdowns"],
+    ["#enquire", "Contact"]
+  ],
+  "hero": {
+    "headline": "Gate repairs and new gates in Durban",
+    "lede": "Since 1995 we have made, supplied, installed and repaired automated gates, traffic barriers (booms), intercoms, access control and electric fencing. Our full-time customer care staff take your breakdown call and open the job card.",
+    "facts": [
+      { "icon": "phone", "text": "031 708 1509" },
+      { "icon": "mail", "text": "sales@gatedoc.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Report a breakdown",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 708 1509",
+    "formTitle": "Tell us what the gate needs",
+    "formLead": "Four quick answers. Customer care phones you back and opens a job card.",
+    "submit": "Send it to customer care",
+    "dock": "Breakdown",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "Service needed", "type": "select", "options": ["Breakdown", "Automation quote", "Manufacturing quote", "Other"] },
+      { "name": "message", "label": "Suburb and what is wrong", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Repairs, installations and gates made to order",
+    "navLabel": "Repairs and installs",
+    "intro": "Since 1995 we have been manufacturing, supplying, installing and repairing automated gates, traffic barriers (booms) and related products such as intercoms, access control systems and electric fencing.",
+    "items": [
+      { "name": "Repairs (breakdowns)", "line": "Repair and maintenance of all makes of gate and door operators: gate motors, garage door motors, intercoms, CCTV and electric fencing." },
+      { "name": "Installations", "line": "Dedicated installation crews fit gate and door operators, cabling, intercoms, cameras and electric fencing." },
+      { "name": "Fabrication (eG8)", "line": "Gates and fencing made in our own workshop, from simple designs to big industrial gates and decorative wrought iron." },
+      { "name": "Special applications", "line": "Telescopic gates, reticulated sliding gates, automated roof structures and hydraulic tilt-up doors." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "workshop",
+    "fix": "workshop",
+    "heading": "Made in our eG8 workshop",
+    "intro": "Products we make carry a welded-on eG8 logo.",
+    "items": [
+      "Basic budget gates",
+      "Balau slatted gates",
+      "Decorative gates",
+      "Commercial and industrial gates up to 12 m",
+      "Telescopic gates",
+      "Reticulated sliding gates"
+    ]
+  },
+  "about": {
+    "heading": "In business since 1995",
+    "paras": [
+      "The company has been in business since 1995, in the early years mainly installing gate motors and intercoms as East Coast Appliances. We soon moved on to fabricate our own gates, as outsourcing proved unreliable and of poor quality.",
+      "We were the first company in Durban to provide a repair service and back-up to all makes of gate systems, and The Gate Doctor was registered in 2002. Since early 2018 the manufacturing side has been marketed as e-Gate Engineering (eG8), a department within The Gate Doctor."
+    ],
+    "people": [
+      { "name": "William Payne", "role": "Customer Care" },
+      { "name": "Morne Hoole", "role": "Sales" },
+      { "name": "Kleintjie Cele", "role": "Sales" },
+      { "name": "Chynna Goswell", "role": "Accounts" }
+    ]
+  },
+  "contact": {
+    "phone": "031 708 1509",
+    "email": "sales@gatedoc.co.za",
+    "mapQuery": "-29.839080728817493,30.88551786397096"
+  },
+  "visit": {
+    "heading": "Where to find us",
+    "intro": "The pin from the map on our contact page."
+  },
+  "closing": {
+    "heading": "Gate stuck? Phone customer care",
+    "text": "Good workmanship and back-up is not the cheapest initially, but will save you money and frustration in time to come."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Repairs, installations and eG8 gate pages written for homeowners, estates and contractors, with local SEO for Durban",
+      "Breakdown reports and quote requests that reach customer care with the service already picked",
+      "Your gate designs, specs and special builds laid out the way your sales team explains them",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Breakdown reports from the website, WhatsApp, Instagram and Facebook messages and missed calls go into one inbox and get a first reply within a minute, even when a gate jams at night or over a weekend.",
+      "sv-ai-agents": "Answers clients on WhatsApp and the website at any hour, takes breakdown details and quote requests, books callbacks and hands the job to customer care.",
+      "sv-whatsapp-followups": "Automatic follow-ups on gate, motor and intercom quotes that have not been answered, so fewer quotes go cold.",
+      "sv-booking-reminders": "Clients book a technician visit or a site measure from the website, Google and WhatsApp, with confirmations and reminders so the crew is not left at a locked gate.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: breakdown calls, quotes sent, jobs booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the job card system and tools you already pay for, so website enquiries become job cards without retyping."
+    }
+  },
+  "review": {
+    "visitor": "homeowner in Durban whose electric gate has just stopped working",
+    "scoreBefore": 63,
+    "issues": [
+      {
+        "title": "No phone number on the site can be tapped",
+        "pain": "Someone stuck in the driveway with a gate that will not open is on a phone. When the number is plain text they have to copy it out by hand, or they phone the next gate company on Google.",
+        "now": "The footer shows the landline and mobile as plain text, and the contact page lists eight numbers for four desks, none of them as links. There are no tel: links on any of the nine pages we loaded.",
+        "evidence": "Footer: 'Tel: +27 31 708 1509  Mob: +27 79 284 2587' (tel: links on /, /repairs, /installations, /fabrication, /about-the-gate-doctor, /contact-the-gate-doctor, /projects, /gallery, /testimonials: 0)",
+        "fix": "Call 031 708 1509 is in the header and the first screen, every desk number is a tap link, and a Call bar stays at the bottom of a phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "Breakdown callers have no direct route",
+        "pain": "A breakdown is the most urgent job you get, but the homepage only offers 'get in touch or request a quote'. The caller lands on a page of four desks and has to guess who handles a stuck gate.",
+        "now": "The homepage's only button goes to the contact page, which lists Customer Care, two Sales contacts and Accounts with eight phone numbers, then a form at the bottom with a 'Service Needed' choice.",
+        "evidence": "Homepage: <a href=\"https://www.thegatedoctor.co.za/contact-the-gate-doctor/\"> ... get in touch or request a quote  |  Contact page: 'Service Needed (required) Breakdown Automation Quote Manufacturing Quote Other'",
+        "fix": "Report a breakdown is in the header and the first screen. It opens a four-question form with Breakdown already picked, and every service on the page fills in the right choice for the client.",
+        "target": "form"
+      },
+      {
+        "title": "There is no address anywhere on the site",
+        "pain": "Clients, architects and contractors want to know where you are before they let a crew onto their property. With no address, the business is harder to verify and harder to find on Google.",
+        "now": "No page gives a street address or suburb. The contact page has a Google map with one unlabelled pin and no text beside it.",
+        "evidence": "Contact page map marker: {\"address\":\"-29.839080728817493,30.88551786397096\",\"title\":\"\",\"description\":\"\"} (no street address in the HTML of any page)",
+        "fix": "A Find us block with your pin, a directions button and a map, ready for the street address and hours as soon as you give them to us.",
+        "target": "map"
+      },
+      {
+        "title": "An online-shop basket on a repair company's site",
+        "pain": "The header of every page shows 'R 0,00 0 items' and 'My Account'. It takes the space a breakdown caller needs for your number, and the basket link opens a page that does not exist.",
+        "now": "The shop basket and account links sit in the header and in a bar at the bottom of the phone screen. The basket link goes to ?page_id=194, which returns 'page not found'.",
+        "evidence": "<a class=\"cart-contents\" href=\"https://www.thegatedoctor.co.za/?page_id=194\" title=\"View your shopping basket\"> R 0,00 0 items  (that URL returns HTTP 404)",
+        "fix": "The header carries your logo, your number and Report a breakdown. The phone bar at the bottom is Call, Quote and Breakdown.",
+        "target": "booking"
+      },
+      {
+        "title": "Google sees 'The Gate Doctor - The Gate Doctor'",
+        "pain": "The page title is the name twice and there is no description, so a search result says nothing about gate repairs, motors or Durban.",
+        "now": "The homepage title repeats the name, there is no meta description, and the page has two H1 headings, neither of which mentions repairs or Durban.",
+        "evidence": "<title>The Gate Doctor - The Gate Doctor</title>  |  <meta name=\"description\">: none  |  <h1 class=\"entry-title\">The Gate Doctor</h1> and <h1 class=\"hf1\">The home of gate automation and manufacturing</h1>",
+        "fix": "One clear headline, 'Gate repairs and new gates in Durban', with a title and description written for the searches your clients make.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Not shown on the website; confirm on the call (directories list Yellowwood Park and Hillcrest)",
+    "contact": {
+      "name": "",
+      "role": "Owner (not named on the website)",
+      "salutation": "Dear The Gate Doctor team"
+    },
+    "contactRoute": "No owner named. The contact page lists William Payne (Customer Care, william@gatedoc.co.za, 031 702 2202) and Morne Hoole (Sales, morne@gatedoc.co.za, 031 564 2202); ask either for the owner (https://www.thegatedoctor.co.za/contact-the-gate-doctor/).",
+    "headline": "Breakdown calls and gate quotes in one tap from your website",
+    "subhead": "Repairs since 1995, your own installation crews and gates made in your own workshop are a strong story. But your numbers cannot be tapped, breakdown callers have no direct route, and the header is taken up by a shop basket.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at thegatedoctor.co.za as a homeowner with a gate that has just stopped working would, on a phone.",
+      "Here is what stood between that person and a call to your customer care desk, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words on the repairs, installations and fabrication pages are clear and honest, from the job card routine to the 130 and 150 mm U-groove wheels, and your gallery shows dozens of gates you actually made. Both are the heart of the new site."
+    ],
+    "plan": [
+      "A first screen that says gate repairs and new gates in Durban, with your own workshop and installation photos moving behind it and Call and Report a breakdown under the thumb.",
+      "Repairs, installations and eG8 fabrication laid out like a brochure, each ending in the right quote or breakdown request.",
+      "A gallery of gates from your workshop with the specs that set them apart, and a section for architects and contractors on special builds.",
+      "Every desk number as a tap link, and a four-question breakdown and quote form that reaches customer care with the service already picked.",
+      "A Find us block with your pin and directions, and a title and description Google can show."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Breakdown reports and quote requests arrive with the service, the suburb and the client's number, ready to become a job card." }
+    ]
+  }
+}

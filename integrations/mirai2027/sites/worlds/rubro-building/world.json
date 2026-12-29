@@ -1,0 +1,161 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "atlas",
+      "src": "https://static.wixstatic.com/media/5bb50c_078712e8d22a4ac186672af8e6353c32~mv2.jpg",
+      "alt": "Aerial view of Atlas, a Rubro apartment block on the coast, with the sea behind it",
+      "sizes": "100vw",
+      "source": "client site rubrobuilding.com",
+      "priority": true,
+      "max": 2400,
+      "focus": "62% 50%"
+    },
+    {
+      "name": "tyne",
+      "src": "https://static.wixstatic.com/media/5bb50c_96bbc74478c64a8e90072cd17a54f7b3~mv2.jpg",
+      "alt": "Tyne, a five-storey Rubro residential building, lit up at dusk",
+      "sizes": "100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 2400
+    },
+    {
+      "name": "cornubia",
+      "src": "https://static.wixstatic.com/media/5bb50c_9ff041be532c4acd81d85604ac8dd270~mv2.jpg",
+      "alt": "Aerial view of the FLM Cornubia warehouse beside the highway",
+      "sizes": "100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 2400
+    },
+    {
+      "name": "bex",
+      "src": "https://static.wixstatic.com/media/5bb50c_df5ffc344988455184f1e0b774ba8357~mv2.jpg",
+      "alt": "Aerial view of the Builders Express store in Springfield and its car park",
+      "sizes": "100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 2400
+    },
+    {
+      "name": "p-atlas",
+      "src": "https://static.wixstatic.com/media/5bb50c_db78f8c188da4ea6950e7c240125bfde~mv2.jpg",
+      "alt": "Atlas from the air, with the beach and coastline below",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "p-cornubia",
+      "src": "https://static.wixstatic.com/media/5bb50c_d7d78064c1274ca399f53cd7943de993~mv2.jpg",
+      "alt": "FLM Cornubia, a large white warehouse with a solar roof, from the air",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "p-bex",
+      "src": "https://static.wixstatic.com/media/5bb50c_e50868c1f8a14e6baeb6d24d1d38386f~mv2.jpg",
+      "alt": "Builders Express Springfield from the air, a long roof lined with solar panels",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "p-kent",
+      "src": "https://static.wixstatic.com/media/5bb50c_4afb8f3c1a40419c87de3cfcbb03ffdd~mv2.jpeg",
+      "alt": "The Kent during construction, a tall frame in scaffolding beside a shopping centre",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com"
+    },
+    {
+      "name": "p-tyne",
+      "src": "https://static.wixstatic.com/media/5bb50c_6d6a3336fbaa4d9ebd4c15518fcec087~mv2.jpg",
+      "alt": "Tyne at dusk, white balconies above a green slope",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "p-delville",
+      "src": "https://static.wixstatic.com/media/5bb50c_10daee5cc2ce4ad79ed01d8342aac289~mv2.jpg",
+      "alt": "Delville from the air, rows of double-storey units around a courtyard",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "p-vidhiya",
+      "src": "https://static.wixstatic.com/media/5bb50c_22917b77d194490eabc68ffa2b2efb42~mv2.jpg",
+      "alt": "Vidhiya Park, an industrial unit with roller doors",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com"
+    },
+    {
+      "name": "p-bellamont",
+      "src": "https://static.wixstatic.com/media/5bb50c_b8d722c71f98442396ad5b8eb58bac0a~mv2.jpg",
+      "alt": "Bellamont, a residential block with timber screens, at dusk",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com"
+    },
+    {
+      "name": "p-foundry",
+      "src": "https://static.wixstatic.com/media/5bb50c_885014f8903a420fbf926d8c569c2bc7~mv2.jpg",
+      "alt": "Foundry Park, a row of industrial units at dusk with car light trails",
+      "sizes": "(min-width: 960px) 52vw, 100vw",
+      "source": "client site rubrobuilding.com"
+    },
+    {
+      "name": "lobby",
+      "src": "https://static.wixstatic.com/media/5bb50c_59d6ffdf587248b98ccf021e4d219061~mv2.jpg",
+      "alt": "The entrance lobby at Tyne, with a timber feature wall and the building name",
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920
+    },
+    {
+      "name": "brothers",
+      "src": "https://static.wixstatic.com/media/5bb50c_7f992d23909347dcbd0b0842a47aa734~mv2.jpg",
+      "alt": "Charl and Gerhard Roux looking over a tablet together on site",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "max": 1920,
+      "grade": false
+    },
+    {
+      "name": "management",
+      "src": "https://static.wixstatic.com/media/5bb50c_03447369b68d48cf8ae95db3ec5969e2~mv2.jpg",
+      "alt": "The Rubro management team, seated and standing in two rows",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "grade": false
+    },
+    {
+      "name": "admin",
+      "src": "https://static.wixstatic.com/media/5bb50c_ae6c3977621c42ba91aac141df19642b~mv2.jpg",
+      "alt": "The Rubro admin team around a boardroom table",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "grade": false
+    },
+    {
+      "name": "siteteam",
+      "src": "https://static.wixstatic.com/media/5bb50c_cd5b287596a44ea692a3742a108b3f38~mv2.jpg",
+      "alt": "The Rubro site team in front of a Rubro site sign",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "source": "client site rubrobuilding.com",
+      "grade": false
+    },
+    {
+      "name": "team",
+      "src": "https://static.wixstatic.com/media/5bb50c_16aa1aea910148b3ac2a3ad154790a72~mv2.jpg",
+      "alt": "The whole Rubro team outside their offices",
+      "sizes": "100vw",
+      "source": "client site rubrobuilding.com",
+      "grade": false,
+      "max": 1984
+    }
+  ]
+}

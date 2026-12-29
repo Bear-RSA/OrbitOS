@@ -1,0 +1,107 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "videos": [
+    {
+      "name": "sea",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Rock-1013994%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm",
+      "start": 2.6,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "4:3",
+        "width": 640,
+        "x": 0.55,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "Calm blue sea under a light sky, small waves breaking on a pebble shore",
+      "credit": {
+        "what": "Calm sea and a rock off a pebble shore (video)",
+        "by": "Maoileann",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Rock-1013994,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "david",
+      "src": "https://umhlangadental.co.za/images/team/david.jpg",
+      "sizes": "(min-width: 900px) 200px, 30vw",
+      "alt": "Dr David Sykes, smiling, in dark scrubs",
+      "source": "client site umhlangadental.co.za"
+    },
+    {
+      "name": "vas",
+      "src": "https://umhlangadental.co.za/images/team/vas.jpg",
+      "sizes": "(min-width: 900px) 200px, 30vw",
+      "alt": "Vas, the practice's dental hygienist",
+      "source": "client site umhlangadental.co.za"
+    },
+    {
+      "name": "shivona",
+      "src": "https://umhlangadental.co.za/images/team/shivona.jpg",
+      "sizes": "(min-width: 900px) 200px, 30vw",
+      "alt": "Shivona, the practice's dental assistant",
+      "source": "client site umhlangadental.co.za"
+    },
+    {
+      "name": "sunrise",
+      "src": "sites/assets/stock/umhlanga-dental-sunrise.jpg",
+      "sizes": "100vw",
+      "focus": "50% 40%",
+      "alt": "Sunrise over the Indian Ocean, waves running up a wet beach",
+      "mood": true,
+      "credit": {
+        "what": "Umhlanga sunrise, waves on the beach",
+        "by": "Greg Zaal (Poly Haven)",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08476.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "surf",
+      "src": "sites/assets/stock/umhlanga-dental-surf.jpg",
+      "sizes": "(min-width: 900px) 44vw, 100vw",
+      "focus": "40% 50%",
+      "alt": "Soft surf on a sandy beach in early morning light",
+      "mood": true,
+      "credit": {
+        "what": "Umhlanga beach, early morning surf",
+        "by": "Greg Zaal (Poly Haven)",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08475_(edited).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "lighthouse",
+      "src": "sites/assets/stock/umhlanga-dental-lighthouse.jpg",
+      "sizes": "(min-width: 900px) 42vw, 100vw",
+      "focus": "70% 55%",
+      "alt": "A red and white lighthouse and beachfront hotels at dawn",
+      "mood": true,
+      "credit": {
+        "what": "Umhlanga lighthouse at dawn",
+        "by": "Greg Zaal (Poly Haven)",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08456.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

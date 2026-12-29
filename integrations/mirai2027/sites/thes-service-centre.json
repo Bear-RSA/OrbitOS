@@ -1,0 +1,188 @@
+{
+  "slug": "thes-service-centre",
+  "name": "Thes Service Centre",
+  "domain": "mercedesrepairs.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-thes-service-centre",
+  "deployName": "thes-service-preview",
+  "family": "trade",
+  "schemaType": "AutoRepair",
+  "brand": {
+    "primary": "#1c63b8",
+    "logo": "https://mercedesrepairs.co.za/wp-content/uploads/2018/07/Thes-Service-Centre.jpg",
+    "source": "#1c63b8 is the blue in the site's own CSS (15 uses on the homepage, headings and the hero caption) and matches the blue awning at the reception. Logo: mercedesrepairs.co.za/wp-content/uploads/2018/07/Thes-Service-Centre.jpg, 404 x 257 on white, the largest complete copy on the site (the 512 px favicon crop cuts the lettering)."
+  },
+  "seo": {
+    "title": "Mercedes-Benz repairs in Krugersdorp | Thes Service Centre",
+    "description": "Family-owned MIWA 5-star graded workshop, 62 Fountain Street, Krugersdorp. Mercedes-Benz service, diagnostics, ECUs, keys, gearboxes. Call 011 660 7264."
+  },
+  "nav": [
+    ["#services", "What we do"],
+    ["#job", "How a job runs"],
+    ["#guarantee", "Guarantee"],
+    ["#visit", "Hours and directions"]
+  ],
+  "hero": {
+    "headline": "Mercedes-Benz service and repairs in Krugersdorp",
+    "lede": "A family-owned, MIWA 5-star graded workshop at 62 Fountain Street. No work is done without your authorisation, and our work and parts are guaranteed for 6 months or 10 000 km.",
+    "facts": [
+      { "icon": "pin", "text": "62 Fountain Street, Krugersdorp" },
+      { "icon": "phone", "text": "011 660 7264" },
+      { "icon": "clock", "text": "Mon to Thu 08:00 to 17:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a service",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 660 7264",
+    "formTitle": "Book your car in",
+    "formLead": "Tell us the car and what it needs. The workshop phones you back to confirm a day, and no work starts without your go-ahead.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "Model and year", "type": "text" },
+      { "name": "job", "label": "What it needs", "type": "select", "options": ["A service", "A warning light or full diagnostics", "Engine control unit, steering lock, ignition or keys", "7G-Tronic gearbox", "Cat or diesel DPF", "Air shocks or air suspension", "The mobile unit at my home or work", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "What we work on",
+    "navLabel": "What we do",
+    "intro": "We specialise in Mercedes-Benz service and repairs, and we service and repair all vehicles.",
+    "items": [
+      { "name": "Service and repairs", "line": "Service and repairs of all vehicles, serviced to the highest achievable level of the manufacturer's specification, with genuine parts or parts equivalent in quality to the original." },
+      { "name": "Mercedes-Benz full diagnostics", "line": "The latest diagnostic equipment and technology, for service and repairs." },
+      { "name": "Engine control units, steering locks, ignitions and keys", "line": "Repaired, or replaced and programmed, for all Mercedes-Benz vehicles." },
+      { "name": "7G-Tronic gearbox plates", "line": "Repair and reprogramming of the 7-speed (7G-Tronic) automatic gearbox plates." },
+      { "name": "Cat and diesel DPF", "line": "Cat and diesel DPF cleaning, or full DPF removal and reprogramming." },
+      { "name": "Air shocks and air suspension", "line": "Air shock and air suspension repairs." },
+      { "name": "Mobile unit", "line": "A mobile unit that comes to you and services your vehicle at your home, office or workplace." }
+    ]
+  },
+  "about": {
+    "heading": "A family-owned, 5-star graded workshop",
+    "paras": [
+      "Thes Service Centre (PTY) LTD remains a family-owned business, run by Armand Thesner, a qualified technical specialist with complete hands-on involvement in running our fully equipped workshop.",
+      "Our technicians have more than 15 years of experience, and all our technical staff undergo continuous specialist product and procedural training and technical updates."
+    ],
+    "people": [
+      { "name": "Armand Thesner", "role": "Runs the family-owned workshop; qualified technical specialist" }
+    ]
+  },
+  "contact": {
+    "phone": "011 660 7264",
+    "whatsapp": "072 384 6062",
+    "email": "thes.service-centre@live.co.za",
+    "address": "62 Fountain Street, Krugersdorp",
+    "mapQuery": "Thes Service Centre, 62 Fountain Street, Krugersdorp",
+    "hours": [
+      ["Monday to Thursday", "08:00 to 17:00"],
+      ["Friday", "08:00 to 16:00"],
+      ["Saturday", "08:00 to 13:00, by appointment only"]
+    ]
+  },
+  "visit": {
+    "heading": "62 Fountain Street, Krugersdorp",
+    "intro": "The brick workshop with the Mercedes-Benz Doctor banner. While you wait, there is a coffee shop with free Wi-Fi and a novelty shop inside."
+  },
+  "closing": {
+    "heading": "Book your car in",
+    "text": "Call 011 660 7264 or 011 660 7159, WhatsApp 072 384 6062, or send a booking request. For emergencies, call 072 384 6062."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for Mercedes-Benz owners on the West Rand, with local SEO",
+      "Service bookings that arrive with the car, the job and a phone number",
+      "A WhatsApp button that works, with tap-to-call and the emergency number on every page",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Booking requests from the website, WhatsApp messages and missed calls to 011 660 7264 land in one inbox and get an answer within a minute, even after the 17:00 close.",
+      "sv-ai-agents": "Answers Mercedes-Benz owners on WhatsApp and the website at any hour with your hours, services and the mobile unit, books cars in, and hands repair questions over to your team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups on quotes still waiting for the owner's go-ahead and on bookings that were never confirmed, so fewer jobs stand still.",
+      "sv-booking-reminders": "Owners book a service from the website, Google and WhatsApp, with confirmations and a reminder before the day, Saturday appointments included.",
+      "sv-owner-report": "Every Monday one report for Armand by email or WhatsApp: bookings, enquiries, cash in and what needs attention.",
+      "sv-integrations": "Connects the workshop and accounting tools you already pay for, so bookings and customer details reach them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "Mercedes-Benz owner on the West Rand looking for a workshop they can trust",
+    "scoreBefore": 42,
+    "issues": [
+      {
+        "title": "The WhatsApp button on every page is broken",
+        "pain": "WhatsApp is how most people want to reach a workshop, especially with a warning light on the dash. Every tap on your green button goes nowhere useful, so the customer gives up or messages someone else.",
+        "now": "The green WhatsApp button in the corner of every page links to \"https:wa.me/27723846062\", with the two slashes missing. A phone treats it as a page on your own site and opens \"Page 27723846062 – The Service Centre\" instead of WhatsApp.",
+        "evidence": "<a class=\"elementor-icon elementor-social-icon elementor-social-icon-whatsapp ...\" href=\"https:wa.me/27723846062\" target=\"_blank\">  |  mercedesrepairs.co.za/wa.me/27723846062 returns <title>Page 27723846062 &#8211; The Service Centre",
+        "fix": "WhatsApp 072 384 6062 opens a real WhatsApp chat from the first screen, the booking block, the visit block, the footer and the bar at the bottom of the phone screen.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "Booking a car in means filling in ten required fields, VIN and engine number included",
+        "pain": "Someone who just wants a service date has to fetch the licence disc and copy two long codes before the form will send. On a phone, many stop halfway and you never hear from them.",
+        "now": "The 'Book An Appointment' button leads to /booking/, a form with ten required fields: name, contact number, email, model year, make and model, registration number, mileage, engine size, VIN number and engine number, plus an hCaptcha.",
+        "evidence": "/booking/ and /contact-us/: aria-required='true' on 10 fields  |  \"Vin Number (found on the license disk) *\"  |  \"Engine Number (found on license disk) *\"",
+        "fix": "Four fields: your name, phone number, model and year, and what it needs (service, diagnostics, ECU or keys, 7G-Tronic gearbox, DPF, air suspension, the mobile unit). 'Book this' under each service fills in the job. The workshop takes the VIN when the car arrives.",
+        "target": "form"
+      },
+      {
+        "title": "The homepage shows no phone number and no hours",
+        "pain": "A driver with a problem wants to call now. If the first page they land on shows no number and no hours, they go back to Google and call the next workshop listed.",
+        "now": "The homepage has no phone number, no tap-to-call link and no trading hours. On a 390 px phone the first screen is the logo, a menu button and the building photo. Numbers and hours appear only on the Contact Us and booking pages.",
+        "evidence": "tel: links on the homepage: 0 (contact-us and booking pages only: tel:+27116607264, tel:+27116607159, tel:+27723846062)  |  \"Trading Hours\" appears only on /contact-us/ and /booking/",
+        "fix": "Call 011 660 7264 is a tap-to-call button in the header, the first screen and the bar at the bottom of the phone screen. Today's hours, both landlines and the emergency number are in the visit block and the footer.",
+        "target": "call"
+      },
+      {
+        "title": "The site calls you 'The Service Centre', with no main heading and a 2018 footer",
+        "pain": "Google and your customers see 'The Service Centre', a name hundreds of workshops could have, instead of Thes Service Centre in Krugersdorp. With no main heading, search engines have to guess what the page is about.",
+        "now": "The browser title reads 'The Service Centre - we specialise in Mercedes-Benz service and repairs', the site's name in its code is 'The Service Centre' with the description 'Standard Template', the homepage has no H1, and the footer says '© 2018 The Service Centre'.",
+        "evidence": "<title>The Service Centre - we specialise in Mercedes-Benz service and repairs</title>  |  \"name\":\"The Service Centre\",\"description\":\"Standard Template\"  |  h1 on the homepage: none  |  \"© 2018 The Service Centre | Designed by SNX\"",
+        "fix": "One clear H1 (Mercedes-Benz service and repairs in Krugersdorp), Thes Service Centre named in full in the title, header and footer, and the footer carries the current year.",
+        "target": "headline"
+      },
+      {
+        "title": "Your services page hides the mobile unit in capitals and carries typos",
+        "pain": "Coming to the customer's home or office is a real reason to choose you, but it sits in one shouted line at the bottom. Typos in the page title and list make a precise workshop look careless.",
+        "now": "/services/ is a single list. Its page title is 'Our services range from reparing Engine Control Units, steering lock & key', it lists \"Key’s\", \"reprogamming\" and \"Mercedes-Benz full diagnostic's\", and the mobile unit is one all-capitals line.",
+        "evidence": "<title>Our services range from reparing Engine Control Units, steering lock &amp; key  |  \"Repair and reprogamming of 7 speed (7Gtronic) automatic gearbox plates\"  |  \"WE NOW ALSO OFFER A MOBILE UNIT THAT COMES TO YOU ...\"",
+        "fix": "Seven services, each explained in plain words from your own site with a 'Book this' button, and the mobile unit gets its own band with its own booking button.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "62 Fountain Street, Krugersdorp",
+    "contact": {
+      "name": "Armand Thesner",
+      "role": "Runs the family-owned business",
+      "salutation": "Dear Mr Thesner"
+    },
+    "contactRoute": "Named on https://mercedesrepairs.co.za/about/ as running the family-owned business. Reach him through the workshop: 011 660 7264 or thes.service-centre@live.co.za (https://mercedesrepairs.co.za/contact-us/).",
+    "headline": "More Mercedes-Benz owners booking in from your website and WhatsApp",
+    "subhead": "A family-owned, MIWA 5-star graded workshop with a cabinet full of trophies, specialist ECU, key and 7G-Tronic work, a mobile unit and a 6 month or 10 000 km guarantee. But the WhatsApp button on every page is broken, the homepage shows no number, and booking a car in takes ten required fields.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at mercedesrepairs.co.za as a Mercedes-Benz owner on the West Rand looking for a workshop would, on a phone.",
+      "Here is what stood between that owner and a booking at your workshop, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos of the workshop, the graded-workshop wall and the trophy cabinet, and your plain promises (no work without the customer's authorisation, 6 months or 10 000 km): they are real and specific, and the new site puts them first."
+    ],
+    "plan": [
+      "A first screen that says Mercedes-Benz service and repairs in Krugersdorp, moves through your own photos and puts Book, Call and a working WhatsApp under the thumb.",
+      "Your seven services explained in plain words, each with a 'Book this' button, and the mobile unit in its own band.",
+      "How a job runs at Thes, from booking in to the guarantee, with your customer's authorisation as a step of its own.",
+      "A four-field booking form, and every phone number, the emergency line and today's hours one tap away.",
+      "The guarantee terms set out clearly, and the trophy cabinet and graded-workshop wall as proof."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Booking requests arrive with a phone number, the car and the job, so reception can phone back and book the car in in one call." }
+    ]
+  }
+}

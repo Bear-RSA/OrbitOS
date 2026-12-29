@@ -65,6 +65,10 @@
         { duration: chip ? 560 : 700, easing: OUT, delay: t + i * 65, fill: 'backwards' });
       if (chip) countUp(e, t + i * 65 + 120);
     });
+    // proof chips that sit outside the plate (or that the world animates in itself) still count up
+    [].slice.call(hero.querySelectorAll('.k-proof li')).forEach(function (li, i) {
+      if (later.indexOf(li) < 0 && shown(li)) countUp(li, t + 300 + i * 65);
+    });
   }
 
   // a chip's number counts up once: "116 cars listed today", "4.6 on Google, 211 reviews" (the 211)
@@ -80,8 +84,12 @@
       var span = document.createElement('span'); span.textContent = raw; span.style.fontVariantNumeric = 'tabular-nums';
       var full = node.nodeValue;
       li.setAttribute('aria-label', li.textContent.trim());
-      node.nodeValue = before; node.parentNode.insertBefore(span, node.nextSibling);
-      if (after) span.parentNode.insertBefore(document.createTextNode(after), span.nextSibling);
+      // keep the text one inline run: the chip li is a flex row with a gap, so loose text/span/text siblings would each become a flex item and double the spaces
+      var run = document.createElement('span');
+      if (before) run.appendChild(document.createTextNode(before));
+      run.appendChild(span);
+      if (after) run.appendChild(document.createTextNode(after));
+      node.parentNode.replaceChild(run, node);
       var fmt = function (v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, raw.length > 3 ? sep : ''); };
       span.textContent = fmt(0);
       setTimeout(function () {
@@ -122,17 +130,23 @@
   var rv = document.querySelector('#review .ms-wrap');
   if (rv) [].forEach.call(rv.children, function (ch) { if (!ch.classList.contains('pq') && !ch.classList.contains('ms-foot')) groups.push([ch]); });
 
+  function reveal(el) {
+    io.unobserve(el);
+    if (!el.classList.contains('k-m') || el.classList.contains('k-m-in')) return;
+    el.style.transitionDelay = (+el.dataset.kmI || 0) * 75 + 'ms';
+    el.classList.add('k-m-in');
+    var done = function () { el.classList.remove('k-m', 'k-m-in'); el.style.transitionDelay = ''; delete el.dataset.kmI; };
+    setTimeout(done, 1300 + (+el.dataset.kmI || 0) * 75);
+  }
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      var el = e.target;
-      el.style.transitionDelay = (+el.dataset.kmI || 0) * 75 + 'ms';
-      el.classList.add('k-m-in');
-      var done = function () { el.classList.remove('k-m', 'k-m-in'); el.style.transitionDelay = ''; delete el.dataset.kmI; };
-      setTimeout(done, 1300 + (+el.dataset.kmI || 0) * 75);
-    });
+    es.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  // a short block flush with the end of the page can never cross the -6% line: reveal what is left once the page bottoms out
+  var atEnd = function () {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+    [].forEach.call(document.querySelectorAll('.k-m:not(.k-m-in)'), function (el) { if (el.getBoundingClientRect().top < innerHeight) reveal(el); });
+  };
+  addEventListener('scroll', atEnd, { passive: true });
   groups.forEach(function (g) {
     g.slice(0, 24).forEach(function (el, i) {
       var r = el.getBoundingClientRect();

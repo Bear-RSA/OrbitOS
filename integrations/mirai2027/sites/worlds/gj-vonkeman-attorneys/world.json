@@ -1,0 +1,34 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.02, "contrast": 1.03 },
+  "images": [
+    {
+      "name": "door",
+      "src": "https://www.attorneys.co.za/ImageUploads/GJ-Vonkeman-Attorneys-Vryheid-Pic3-21a610.jpg",
+      "max": 442,
+      "crop": { "bottom": 0.235 },
+      "sizes": "(min-width: 961px) 380px, 74vw",
+      "priority": true,
+      "alt": "The open front door of the office: a wooden frame with green leadlight tulip panes, looking down the passage to the waiting chairs",
+      "source": "firm's own upload on attorneys.co.za (CompanyID=392)"
+    },
+    {
+      "name": "gjv",
+      "src": "https://www.attorneys.co.za/ImageUploads/GJ-Vonkeman-Attorneys-Vryheid-Pic1-f8d7eb.jpg",
+      "max": 442,
+      "crop": { "bottom": 0.24 },
+      "sizes": "(min-width: 961px) 380px, 74vw",
+      "alt": "Gert-Juul Vonkeman in a light jacket and blue tie, in front of shelves of South African Law Reports",
+      "source": "firm's own upload on attorneys.co.za (CompanyID=392)"
+    },
+    {
+      "name": "office",
+      "src": "https://www.attorneys.co.za/ImageUploads/GJ-Vonkeman-Attorneys-Vryheid-Pic2-ad4919.jpg",
+      "max": 442,
+      "crop": { "bottom": 0.36 },
+      "sizes": "(min-width: 961px) 442px, 92vw",
+      "alt": "The firm's single-storey office in Mark Street: white walls, a green roof, a broekie-lace veranda and a wooden front door",
+      "source": "firm's own upload on attorneys.co.za (CompanyID=392)"
+    }
+  ]
+}

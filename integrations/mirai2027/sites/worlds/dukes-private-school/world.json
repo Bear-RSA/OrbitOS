@@ -1,0 +1,130 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "r-steps",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2026/02/IMG_0576-scaled.jpg",
+      "sizes": "100vw",
+      "alt": "High school learners in navy jerseys and blazers sitting together on the school's front steps",
+      "source": "client site dukesprivateschool.co.za",
+      "priority": true,
+      "max": 2400
+    },
+    {
+      "name": "r-huddle",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2026/02/IMG_0641-scaled.jpg",
+      "sizes": "100vw",
+      "alt": "Learners in pale blue sports shirts huddled together, looking down at the camera",
+      "source": "client site dukesprivateschool.co.za",
+      "max": 2400
+    },
+    {
+      "name": "r-outing",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2026/01/preschool3.jpg",
+      "sizes": "100vw",
+      "alt": "Preschool learners in blue tracksuits posing with their teacher on an outing beside an aircraft",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "r-team",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/510c3ccbfe21b60bd93e02f985639c4d/IMG_0647-scaled.jpg",
+      "sizes": "100vw",
+      "alt": "The soccer team in pale blue kit on the grass, with a yellow ball in front",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "r-class",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/07a751c46ba2c54c81c873a6ba3fd45c/IMG_0523-scaled.jpg",
+      "sizes": "100vw",
+      "alt": "A class photo of learners in navy and pale blue uniforms, seated in two rows",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "stairs",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/70329c2fd7b609deffe63f3e71757842/IMG-20241021-WA0068-scaled.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Learners of different ages standing on the front stairs, the youngest at the bottom",
+      "source": "client site dukesprivateschool.co.za",
+      "focus": "50% 70%"
+    },
+    {
+      "name": "p-pre",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2025/12/IMG-20241021-WA0103-scaled.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "Two young learners in navy jerseys in front of a wall of class portraits",
+      "source": "client site dukesprivateschool.co.za",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "p-prep",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2025/12/IMG-20241021-WA0091-scaled-e1767974507610.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "A group of prep school learners in navy and pale blue uniforms",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "p-high",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/b9443a4900a7043cad1d5e31f6b1b324/IMG_0651-scaled.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "High school learners in blazers and jerseys seated and standing in two rows",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "staff",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/68cb38cd270ee52489d71b540e640ae9/IMG_1063-scaled.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A learner and a member of staff smiling, arm in arm",
+      "source": "client site dukesprivateschool.co.za",
+      "focus": "50% 30%"
+    },
+    {
+      "name": "desk",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/12de3de66d2494a8a66757bc825addf3/IMG-20241021-WA0056-scaled.jpg",
+      "sizes": "(min-width: 960px) 24vw, 60vw",
+      "alt": "A learner in a blazer writing at his desk in class",
+      "source": "client site dukesprivateschool.co.za",
+      "focus": "50% 60%"
+    },
+    {
+      "name": "laptop",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2025/12/IMG-20241021-WA0134-scaled.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "A young learner working on a laptop at a small green desk",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "squad",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/343e6c5faba34c63102829418daed924/IMG_0635-scaled.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "A soccer squad in pale blue kit posing indoors with a yellow ball",
+      "source": "client site dukesprivateschool.co.za"
+    },
+    {
+      "name": "seniors",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/defde60e0f5b511e19d2d2294ff72c8b/IMG_0580-scaled.jpg",
+      "sizes": "100vw",
+      "alt": "Senior learners standing on the front steps with their hands on their hearts",
+      "source": "client site dukesprivateschool.co.za",
+      "focus": "50% 24%"
+    },
+    {
+      "name": "sp-huddle",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/2026/02/IMG_0641-scaled.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Learners in pale blue sports shirts huddled together, looking down at the camera",
+      "source": "client site dukesprivateschool.co.za",
+      "max": 2400
+    },
+    {
+      "name": "sp-team",
+      "src": "https://www.dukesprivateschool.co.za/wp-content/uploads/slider/cache/510c3ccbfe21b60bd93e02f985639c4d/IMG_0647-scaled.jpg",
+      "sizes": "(min-width: 960px) 38vw, 50vw",
+      "alt": "The soccer team in pale blue kit on the grass, with a yellow ball in front",
+      "source": "client site dukesprivateschool.co.za"
+    }
+  ]
+}

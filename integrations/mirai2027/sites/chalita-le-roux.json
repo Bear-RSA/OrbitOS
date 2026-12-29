@@ -1,0 +1,273 @@
+{
+  "slug": "chalita-le-roux",
+  "researchSlug": "dr-chalita-le-roux-inc",
+  "name": "Dr Chalita le Roux Inc.",
+  "domain": "chalitaleroux.co.za",
+  "date": "29 December 2026",
+  "deployName": "chalita-le-roux-preview",
+  "leadId": "w-dr-chalita-le-roux-inc",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#957018",
+    "logo": "https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/chalita-logo-1.png",
+    "source": "Gold sampled from the logo file chalita-logo-1.png (dominant pixels #907018 to #987010). The deep green field is their own feature wall, sampled from their reception photo 10oct22-01.jpg (#284830 to #305038)."
+  },
+  "seo": {
+    "title": "Family and cosmetic dentist, Roodepoort | Dr Chalita le Roux",
+    "description": "Family, cosmetic and children's dentistry, same-day CEREC crowns, clear aligners and implants at Amorosa Office Park, Roodepoort. Mon to Fri."
+  },
+  "nav": [
+    [
+      "#doctor",
+      "Dr Chalita"
+    ],
+    [
+      "#services",
+      "Treatments"
+    ],
+    [
+      "#first-visit",
+      "Your first visit"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Family and cosmetic dentistry in Roodepoort",
+    "lede": "Dr Chalita le Roux, BChD cum laude (Pretoria), at Amorosa Office Park. A written treatment plan and estimate before any treatment begins.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Unit 2, Amorosa Office Park, Roodepoort"
+      },
+      {
+        "icon": "phone",
+        "text": "071 884 3204"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Fri 08:00 to 17:00"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Book an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 071 884 3204",
+    "formTitle": "Book an appointment",
+    "formLead": "Tell us what the visit is for and a day that suits you. The practice phones or WhatsApps you to confirm a time, Monday to Friday.",
+    "formNote": "Nervous about the dentist? Say so in your booking and the visit is planned around you.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "visit",
+        "label": "What is the visit for?",
+        "type": "select",
+        "options": [
+          "Check-up and clean",
+          "Toothache or a broken tooth",
+          "A child's check-up",
+          "Cosmetic consultation",
+          "Clear aligners",
+          "Implants or replacing teeth",
+          "Facial aesthetics"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Preferred day",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Treatments at the practice",
+    "navLabel": "Treatments",
+    "intro": "General, children's, cosmetic and aesthetic dentistry under one roof in Amorosa.",
+    "items": [
+      {
+        "name": "General dentistry",
+        "line": "Check-ups, scale and polish, fillings and root canal treatment, for adults and families."
+      },
+      {
+        "name": "Same-day crowns",
+        "line": "CEREC crowns designed, milled and fitted in one visit in many cases."
+      },
+      {
+        "name": "Cosmetic dentistry",
+        "line": "Laser teeth whitening, composite bonding, veneers and smile makeovers."
+      },
+      {
+        "name": "Clear aligners",
+        "line": "Teeth straightening after an assessment of your bite. Cases beyond aligners are referred to a registered specialist."
+      },
+      {
+        "name": "Replacing teeth",
+        "line": "Dentures, bridges and dental implants, including All-on-4 full-arch implants."
+      },
+      {
+        "name": "Children's dentistry",
+        "line": "Check-ups and treatment for children, so the whole family is seen at one practice."
+      },
+      {
+        "name": "Facial aesthetics",
+        "line": "Anti-wrinkle injections, dermal fillers and thread lifts."
+      }
+    ]
+  },
+  "about": {
+    "heading": "Meet Dr Chalita le Roux",
+    "paras": [
+      "Dr Chalita le Roux is a dentist and aesthetic practitioner. She graduated BChD cum laude from the University of Pretoria, with academic honorary colours and the Dental Materials Prize, completed community service at Mofumahadi Manapo Mopeli Hospital in the Free State, then worked as a locum in Featherbrooke, Krugersdorp.",
+      "She has been in private practice in Roodepoort since 2022. HPCSA DP 0118702. Member of the South African Academy of Aesthetic Dentistry."
+    ],
+    "people": [
+      {
+        "name": "Dr Chalita le Roux",
+        "role": "Dentist and aesthetic practitioner, BChD cum laude (UP)"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "071 884 3204",
+    "whatsapp": "083 710 9131",
+    "email": "info@drchalitaleroux.co.za",
+    "address": "Unit 2, Amorosa Office Park, corner of Doreen Road and Lawrence Road, Amorosa, Roodepoort, 2040",
+    "mapQuery": "Dr Chalita le Roux Inc, Amorosa Office Park, Doreen Road, Roodepoort",
+    "hours": [
+      [
+        "Monday to Friday",
+        "08:00 to 17:00"
+      ],
+      [
+        "Weekends and public holidays",
+        "Closed"
+      ]
+    ],
+    "sources": "All from chalitaleroux.co.za, 29 Dec 2026: footer and /contact/ (phones 071 884 3204 and 011 568 8285, WhatsApp 083 710 9131, email, address), /blog/roodepoort-dentist-faq-what-to-expect-at-dr-chalita-le-roux-inc/ (hours, free parking, directions, languages, medical aid, first visit, emergencies, DP 0118702), /emergency-dentist-roodepoort/ (Dental Materials Prize, honorary colours, in practice since 2022), homepage (degree, community service, associations, facial aesthetics)."
+  },
+  "visit": {
+    "heading": "Find us in Amorosa",
+    "intro": "Unit 2, Amorosa Office Park, corner of Doreen Road and Lawrence Road. Free parking on the premises."
+  },
+  "closing": {
+    "heading": "Book your visit",
+    "text": "Call 071 884 3204, WhatsApp 083 710 9131 at any hour, or send a booking request."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every treatment page written for your patients, with local SEO for Roodepoort and the West Rand",
+      "Booking requests with the visit type and preferred day, straight to reception",
+      "Dr Chalita's credentials, your first-visit process and practical answers set out clearly, within HPCSA rules",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Booking requests from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even while you are with a patient.",
+      "sv-ai-agents": "Answers patients' practical questions about hours, parking, medical aid and booking on WhatsApp and the website at any hour, books appointments and hands clinical questions to your team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for booking requests nobody completed and treatment estimates waiting on a reply, so fewer patients drift away.",
+      "sv-booking-reminders": "Patients book from the website, Google and WhatsApp, with confirmations and reminders that cut empty chair time from no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new bookings, enquiries by treatment, cash in and what needs attention.",
+      "sv-integrations": "Connects your practice software and the tools you already pay for, so bookings and patient details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "West Rand parent or adult looking for a dentist they can trust, on a phone",
+    "scoreBefore": 90,
+    "issues": [
+      {
+        "title": "Your 'About Dr Chalita' page shows code instead of your story",
+        "pain": "Patients choosing a dentist want to know who will treat them. The homepage button 'Read More About Dr Chalita Le Roux' opens a page of broken code, which makes a careful practice look careless at the exact moment trust is being decided.",
+        "now": "/dr-chalita-le-roux/ has no written biography. Its only body content is a schema shortcode printed as text: credential data, an FAQ and opening hours run together with quote marks and numbers.",
+        "evidence": "[{\"@type\": 0=\"%22EducationalOccupationalCredential%22,\" 1=\"%22credentialCategory%22:\" ... 26=\"%22HPCSA\" 27=\"DP\" 28=\"0118702%22\" ... theme_builder_area=\"post_content\" /]",
+        "fix": "Dr Chalita has her own section on the page: her portrait, a short written history from Pretoria to Roodepoort, and her degree, prizes, HPCSA number and memberships set out like the plate on a door.",
+        "target": "about"
+      },
+      {
+        "title": "Your landline number dials your cellphone",
+        "pain": "Patients who prefer the landline tap 011 568 8285 and end up on the cell, which may be the one Dr Chalita has in her pocket during treatment.",
+        "now": "In the footer on every page, the number shown as 011 568 8285 is linked to the 071 cellphone number. Only the contact page body links it correctly.",
+        "evidence": "<a href=\"tel:+27718843204\">011 568 8285</a>",
+        "fix": "Every number dials what it says: 071 884 3204 and 011 568 8285 each have their own tap-to-call link, and WhatsApp opens 083 710 9131.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen shows a face, not your practice",
+        "pain": "Your rooms are new, bright and well equipped, and your own photographs prove it. A visitor on a phone instead sees a close-up of a woman's face, then a chat bubble and WhatsApp button over the headline. Nothing tells them this is a real practice in Amorosa.",
+        "now": "The homepage hero background is chalita-slider-4-dark.jpg, a close-up of a smiling woman's face. Your own photos of the reception, the treatment rooms, the CEREC unit and the team sit in galleries further down and on other pages, at 640 pixels wide.",
+        "evidence": "site stylesheet: .et_pb_section_0{background-position:center;background-image:url(https://www.chalitaleroux.co.za/wp-content/uploads/2025/08/chalita-slider-4-dark.jpg)",
+        "fix": "The first screen moves through your own photos: the treatment room with the green wall, the waiting area and Dr Chalita in the chair. The rooms get their own section further down.",
+        "target": "photos"
+      },
+      {
+        "title": "'Book Appointment' opens a general contact form",
+        "pain": "Someone ready to book has to start again on another page and type everything into a message box. Reception then has to phone back to ask what the visit is for.",
+        "now": "The homepage 'Book Appointment' button goes to /contact, a form with name, phone, email and a free-text message. It does not ask what the visit is for or when.",
+        "evidence": "<a href=\"/contact\">Book Appointment</a>  |  form fields: NAME, PHONE, EMAIL, MESSAGE",
+        "fix": "'Book an appointment' opens a four-field booking request on the same page: name, number, what the visit is for (check-up, toothache, a child's check-up, cosmetic, aligners, implants, aesthetics) and a preferred day.",
+        "target": "booking"
+      },
+      {
+        "title": "Your pages disagree about you",
+        "pain": "Small contradictions make a careful patient wonder which page to believe, and they matter more for a medical practice than for most businesses.",
+        "now": "The homepage says you obtained your degree in 2019; the FAQ and treatment pages say 'BChD cum laude (UP 2020)'. The footer calls the practice 'a team of HPCSA-registered dentists', while the emergency page calls it 'a calm, single-dentist practice'.",
+        "evidence": "\"In 2019, I obtained a Bachelor of Dental Surgery degree\"  |  \"BChD cum laude (UP 2020)\"  |  \"a team of HPCSA-registered dentists\"  |  \"a calm, single-dentist practice\"",
+        "fix": "One credential block, used everywhere on the page, with the facts that agree across your site. We ask you to confirm the year and the team before anything goes live.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Unit 2, Amorosa Office Park, corner of Doreen Road and Lawrence Road, Amorosa, Roodepoort, 2040",
+    "contact": {
+      "name": "Dr Chalita le Roux",
+      "role": "Principal dentist and owner",
+      "salutation": "Dear Dr le Roux"
+    },
+    "contactRoute": "info@drchalitaleroux.co.za or 071 884 3204 (listed as 'Emergency (Dr Chalita)'), from the footer of https://www.chalitaleroux.co.za/. Named principal dentist on /blog/roodepoort-dentist-faq-what-to-expect-at-dr-chalita-le-roux-inc/; the careers page describes a single-site, owner-run practice.",
+    "headline": "A website that looks as calm and careful as your rooms in Amorosa",
+    "subhead": "New, well-equipped rooms, a cum laude dentist and a written plan before any treatment. But the site opens on someone else's face, the About page shows code and the landline dials the cell.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at chalitaleroux.co.za as a West Rand parent or adult looking for a dentist they can trust would, on a phone.",
+      "Your content is thorough and honest. Here is what gets between that visitor and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your plain-spoken FAQ and treatment pages (hours, parking, medical aid, the written estimate before treatment) are better than most practices'. We keep every word of substance and give it a better stage."
+    ],
+    "plan": [
+      "A first screen that moves through your own rooms and Dr Chalita, with Book, Call and WhatsApp under the thumb.",
+      "A proper section on Dr Chalita: portrait, history, degree, prizes, HPCSA number and memberships.",
+      "Your treatments set out the way you would explain them in the chair, from check-ups to CEREC crowns, aligners, implants and facial aesthetics.",
+      "Your first-visit steps and practical answers (fees, medical aid, languages, children, emergencies) in one clear place.",
+      "A four-field booking request that tells reception what the visit is for, plus correct tap-to-call links for both numbers."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Booking requests arrive with the visit type, the patient's number and a preferred day, so reception can confirm a slot in one call or message."
+      }
+    ]
+  }
+}

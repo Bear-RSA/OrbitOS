@@ -1,0 +1,183 @@
+{
+  "slug": "goble-palms-guest-lodge",
+  "name": "Goble Palms Guest Lodge and Urban Retreat",
+  "domain": "goblepalms.co.za",
+  "date": "29 December 2026",
+  "deployName": "goble-palms-preview",
+  "leadId": "w-goble-palms-guest-lodge-and-urban-retreat",
+  "family": "hospitality",
+  "schemaType": "BedAndBreakfast",
+  "brand": {
+    "primary": "#909fa7",
+    "logo": "https://goblepalms.co.za/wp-content/uploads/2018/06/Goble-Palms-Logo-2018-Guest-House-Durban-copy.png",
+    "logoOnDark": true,
+    "source": "Slate #909fa7 is the top-bar colour in their own theme CSS (background-color: #909fa7) on every page of goblepalms.co.za; their header is near-black #111111. Logo files (GP palm monogram and the script wordmark) are white on transparent, from the site header."
+  },
+  "seo": {
+    "title": "Goble Palms Guest Lodge, Morningside, Durban",
+    "description": "Edwardian guest lodge on the Berea ridge, Morningside, Durban: 20 en-suite bedrooms, breakfast on the Colonial patio by the pool, 2 min from Florida Road."
+  },
+  "nav": [
+    ["#rooms", "Rooms"],
+    ["#breakfast", "Breakfast"],
+    ["#ridge", "Where we are"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Edwardian guest lodge on Durban's Berea ridge",
+    "lede": "Twenty en-suite bedrooms in Morningside, with breakfast on the Colonial patio overlooking the pool and the sea.",
+    "facts": [
+      { "icon": "pin", "text": "120 Smiso Nkwanyana Road, Morningside, Durban" },
+      { "icon": "phone", "text": "082 660 8840 (Leanne)" },
+      { "icon": "mail", "text": "info@goblepalms.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Ask for a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call Leanne",
+    "formTitle": "Ask for a room",
+    "formLead": "Tell us when you arrive and for how long. Leanne replies with the rooms free on your dates and the rate.",
+    "formNote": "Prefer to book straight away? Use the online booking page for live availability.",
+    "submit": "Send my room enquiry",
+    "dock": "Ask for a room",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or email", "type": "text", "auto": "tel" },
+      { "name": "arrive", "label": "Arrival date", "type": "date" },
+      { "name": "nights", "label": "Nights", "type": "select", "options": ["1 night", "2 nights", "3 nights", "4 to 6 nights", "A week or longer", "Not sure yet"] }
+    ]
+  },
+  "services": {
+    "heading": "Twenty en-suite bedrooms",
+    "navLabel": "Rooms",
+    "intro": "Goble Palms offers 20 fully appointed en-suite bedrooms, some with their own entrance, decorated with extra comforts.",
+    "items": [
+      { "name": "Air-conditioning", "line": "In every room." },
+      { "name": "TV including M-Net and DStv", "line": "In every room." },
+      { "name": "Complimentary wireless internet", "line": "In every room." },
+      { "name": "Tea and coffee making facilities", "line": "In every room." },
+      { "name": "Soft, fluffy bathrobes and hairdryers", "line": "In every room." },
+      { "name": "Bathroom amenities, stationery and magazines", "line": "In every room." },
+      { "name": "Airport transfers, vehicle hire, laundry, valet and porter service", "line": "Professional services on request." },
+      { "name": "Restaurants, tours and local experiences booked for you", "line": "Ask at the lodge." }
+    ]
+  },
+  "about": {
+    "heading": "A bygone era, with contemporary refinement",
+    "paras": [
+      "A charming blend of tradition, elegance and style in the gracious surroundings of Goble Palms. The Edwardian lodges are set high up on the ridge, overlooking the sea.",
+      "Guests relax with a complimentary glass of sherry in any of the several guest lounges, with brochures, maps, tourist information and the daily newspapers. There is a cosy English-style pub, and the service is attentive and unobtrusive."
+    ]
+  },
+  "contact": {
+    "phone": "082 660 8840",
+    "email": "info@goblepalms.co.za",
+    "address": "120 Smiso Nkwanyana Road, Morningside, Berea, Durban, 4001",
+    "mapQuery": "Goble Palms Guest Lodge, 120 Smiso Nkwanyana Road, Morningside, Durban",
+    "sources": "All from goblepalms.co.za, fetched 29 Dec 2026: header and footer of every page (phone +27 82 660 8840 listed for Leanne, email, address, Nightsbridge booking link bbid 17342), /accommodation/ (20 en-suite bedrooms, room features, sherry, pub, breakfast, services), homepage (Edwardian lodges on the ridge, distances), /directions/ (GPS 29 49 13.1 S, 31 01 18.1 E, routes). No opening hours, rates or WhatsApp number are published."
+  },
+  "visit": {
+    "heading": "Find us in Morningside",
+    "intro": "120 Smiso Nkwanyana Road (Goble Road), Morningside, off Lilian Ngoyi (Windermere) Road. Goble Palms is on the right-hand side."
+  },
+  "closing": {
+    "heading": "Stay at Goble Palms",
+    "text": "Ask for a room, call Leanne on 082 660 8840 or check availability online."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Your rooms, breakfast, garden and services written up like a brochure, with local SEO for Morningside and Durban",
+      "Direct room enquiries with arrival date and nights, straight to your inbox",
+      "Your own photographs of the house, rooms and garden on every page, with your online booking page one tap away",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Room enquiries from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even late at night when international guests write.",
+      "sv-ai-agents": "Answers guests' questions about rooms, breakfast, parking, transfers and directions on WhatsApp and the website at any hour, takes booking requests and hands them to Leanne.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for room enquiries and quotes nobody answered, so fewer guests book somewhere else while they wait.",
+      "sv-booking-reminders": "Guests request stays from the website, Google and WhatsApp, with confirmations and arrival reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects your Nightsbridge bookings and the tools you already pay for, so guest details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "a business traveller or holidaymaker looking for a guesthouse near Florida Road, on a phone",
+    "scoreBefore": 60,
+    "issues": [
+      {
+        "title": "Your home page never says what you are",
+        "pain": "A guest who lands from Google sees a photo and a script logo, but no words that say 'guest lodge in Morningside' until they scroll. Search engines read the same gap: the page has no main heading.",
+        "now": "The home page has no H1 at all. The first words below the photo are 'Accommodation' and 'Learn More'.",
+        "evidence": "0 <h1> elements on https://goblepalms.co.za/ (the inner pages have one: 'Accommodation', 'Contact Us')",
+        "fix": "The first screen says it plainly: 'Edwardian guest lodge on Durban's Berea ridge', with 20 en-suite bedrooms, 2 minutes to Florida Road and 10 minutes to the ICC right under it.",
+        "target": "headline"
+      },
+      {
+        "title": "Booking means leaving your website",
+        "pain": "Every 'Check Availability and Book Online' button opens a third-party page in a new tab. A guest with a simple question (is there parking, can you collect us from the airport) has no short form to ask it, so they phone another lodge or book through a portal that charges you commission.",
+        "now": "All booking buttons link to Nightsbridge. The only form is on the Contact page and needs JavaScript to appear at all.",
+        "evidence": "href=\"https://www.nightsbridge.co.za/bridge/book?bbid=17342\" target=\"_blank\"  |  contact page: \"Notice: JavaScript is required for this content.\"",
+        "fix": "'Ask for a room' opens a four-field enquiry on the same page: name, phone or email, arrival date and nights. Your online booking page stays one tap away for guests who want to book straight away.",
+        "target": "booking"
+      },
+      {
+        "title": "The site says 2018 at the bottom of every page",
+        "pain": "Guests check whether a lodge is still well run. A 2018 copyright line and a 2018 TripAdvisor certificate as the last thing on every page suggest nobody has looked after the site, or the lodge, since then.",
+        "now": "The footer reads '© 2018 | Goble Palms Guest Lodge and Urban Retreat', directly under a 2018 TripAdvisor Certificate of Excellence badge.",
+        "evidence": "© 2018 | Goble Palms Guest Lodge and Urban Retreat  |  <img ... src=\".../2018/07/2018_COE_Logos_all-white_translations_en-US-UK-300x225.png\" alt=\"Trip Advisor goble palms ...\">",
+        "fix": "A designed footer with the current year, your address and map link, Leanne's number, email and the online booking page. Only facts that are true today; dated badges are left off until you send current ones.",
+        "target": "trust"
+      },
+      {
+        "title": "Your rooms hide behind three 'Learn More' buttons",
+        "pain": "Your rooms are the reason to stay, and your photographs of them are excellent. On the home page they are three small cards with 'Learn More' buttons, and what each room has (air-conditioning, DStv, Wi-Fi, bathrobes) is only on another page.",
+        "now": "Three cards titled 'Accommodation', 'Goble Palms Gallery' and 'Contact Us', each with a 'Learn More' button. The room features list is only on /accommodation/.",
+        "evidence": "'Learn More' appears 3 times on the home page; 'Features of each room include:' appears only on /accommodation/",
+        "fix": "The rooms have their own section, written like a brochure page: large photographs of the bedrooms, what every room has, and the services you book for guests.",
+        "target": "services"
+      },
+      {
+        "title": "On a phone, your photo is a thin strip",
+        "pain": "Most guests look on their phone first. Yours opens on a grey bar of contact details, a black logo bar and a menu button, with the verandah photo squeezed into a strip below them.",
+        "now": "At 390 pixels wide the first screen is the grey top bar (phone, email, 'Check Availability and Book Online', four star icons), the black logo bar, and a 300-pixel-tall slice of the verandah photo.",
+        "evidence": "Research screenshot mobile-fold.png, 29 Dec 2026",
+        "fix": "The phone opens on your own photographs moving gently (garden and pool, stained glass, a canopy bedroom, the dining room), then the headline, three facts, 'Ask for a room' and 'Call Leanne' all within the first screen.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "120 Smiso Nkwanyana Road, Morningside, Berea, Durban, 4001",
+    "contact": {
+      "name": "Leanne",
+      "role": "Named contact for reservations on the website (surname and role not published)",
+      "salutation": "Dear Leanne"
+    },
+    "contactRoute": "info@goblepalms.co.za, or +27 82 660 8840, which goblepalms.co.za lists under Leanne's name in the header and footer of every page.",
+    "headline": "More direct room enquiries from a website as gracious as the lodge",
+    "subhead": "Goble Palms has twenty well-kept en-suite rooms, a garden and pool on the ridge and some of the best guesthouse photography in Durban. The website hides it behind 2018 badges, 'Learn More' buttons and a booking page on someone else's site.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at goblepalms.co.za as a business traveller or holidaymaker looking for a guesthouse near Florida Road would, on a phone.",
+      "Your photographs and your words are worth keeping. Here is what stands between that guest and a direct booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photography of the rooms, the stained glass, the garden and the pool is excellent, and your own words (sherry in the lounges, breakfast on the Colonial patio) say exactly what makes the lodge different. We keep both and give them a proper stage."
+    ],
+    "plan": [
+      "A first screen that moves through your own photographs, says 'Edwardian guest lodge on Durban's Berea ridge', and puts Ask for a room and Call Leanne under the thumb.",
+      "Your rooms as a brochure page: large photographs, what every room has, and a plain way to ask about rates and dates.",
+      "Breakfast, the garden and pool, and the view from the ridge, each with its own section.",
+      "A four-field room enquiry (name, phone or email, arrival date, nights), with your online booking page still one tap away.",
+      "A designed footer with the current year, address, map, Leanne's number and email."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Room enquiries arrive with the guest's dates and number of nights, so Leanne can reply with what is free and the rate in one message." }
+    ]
+  }
+}

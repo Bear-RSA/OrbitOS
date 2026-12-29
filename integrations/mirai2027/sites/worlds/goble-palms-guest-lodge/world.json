@@ -1,0 +1,195 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 1,
+  "contrast": 1.03,
+  "brightness": 1
+ },
+ "images": [
+  {
+   "name": "garden",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/06/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outdoors-contemporary-colonial-comfort-upper-morningside-tradition-elegance-style-durban-kzn.jpg",
+   "alt": "The lodge seen from above the garden: a white-railed verandah and balcony, palms and trees around a blue pool with tiled steps",
+   "sizes": "100vw",
+   "source": "client site",
+   "priority": true,
+   "focus": "62% 50%"
+  },
+  {
+   "name": "glass",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outdoors-contemporary-colonial-comfort.jpg",
+   "alt": "A stained-glass door panel framing the view from the verandah down to the pool and garden",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "50% 50%"
+  },
+  {
+   "name": "canopy",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-luxury-accommodation-contemporary-colonial-comfort-chic-lodging-Edwardian-lodges-upper-morningside-kzn.jpg",
+   "alt": "A bedroom with a white canopy over the bed, gilt mirrors, lamps on dark bedside tables and a cane bench at the foot of the bed",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "45% 55%"
+  },
+  {
+   "name": "dining",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/directions-goble-palms-guest-lodge-urban-retreat-luxury-accommodation-contemporary-colonial-comfort-chic-lodging-Edwardian-lodges-upper-morningside-kzn.jpg",
+   "alt": "The dining room laid for breakfast: tables in yellow floral cloths, framed paintings on the walls and a bay window onto the garden",
+   "sizes": "(min-width: 900px) 58vw, 100vw",
+   "source": "client site",
+   "focus": "50% 60%"
+  },
+  {
+   "name": "dusk",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outdoors-contemporary-colonial-comfort-bed-breakfast-poolside-upper-morningside-kzn.jpg",
+   "alt": "The pool at dusk, lit lanterns on the tiled edge, a stone fountain and the lit verandahs of the house behind",
+   "sizes": "(min-width: 900px) 58vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "hall",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-top-guest-house-upper-morningside-chic-lodging-kzn.jpg",
+   "alt": "An arched hallway with a purple orchid in a stone urn, a lamp on a side table and the front door open at the far end",
+   "sizes": "(min-width: 900px) 42vw, 100vw",
+   "source": "client site",
+   "focus": "50% 50%"
+  },
+  {
+   "name": "roundel",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-contemporary-colonial-comfort-bed-breakfast-stained-glass-art-morningside-kzn.jpg",
+   "alt": "Stained glass in yellow, green and amber panes around a painted flower roundel",
+   "sizes": "(min-width: 900px) 22vw, 50vw",
+   "source": "client site"
+  },
+  {
+   "name": "books",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-chic-lodging-bed-breakfast-tradition-style-luxury-upper-morningside-durban-kzn.jpg",
+   "alt": "A row of old cloth-bound books with gilt spines, Dickens and Thackeray among them",
+   "sizes": "(min-width: 900px) 30vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "sherry",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/06/accommodation-goble-palms-guest-lodge-urban-retreat-colonial-comfort-chic-lodging-luxury-hotel-upper-morningside-durban-kzn.jpg",
+   "alt": "A cut-glass decanter of sherry and upturned glasses on a silver tray",
+   "sizes": "(min-width: 900px) 24vw, 50vw",
+   "source": "client site"
+  },
+  {
+   "name": "lounge",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-contemporary-colonial-comfort-bed-breakfast-fireplace-upper-morningside-kzn.jpg",
+   "alt": "A guest lounge with a carved wooden fireplace, deep sofas with red and gold cushions and candles in glass on the coffee table",
+   "sizes": "(min-width: 900px) 30vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "room1",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/contact-goble-palms-guest-lodge-urban-retreat-main-building-chic-lodging-gracious-surroundings-luxury-hotel-accommodation-upper-morningside-kzn.jpg",
+   "alt": "A large bedroom with a canopy bed, a cream chaise and an oriental rug, a writing table and a window seat beyond",
+   "sizes": "(min-width: 900px) 56vw, 100vw",
+   "source": "client site",
+   "focus": "50% 55%"
+  },
+  {
+   "name": "room2",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outbuildings-contemporary-colonial-comfort-upper-morningside-elegance-style-durban.jpg",
+   "alt": "A bedroom with a white canopy bed, a painted chest of drawers, a carved mirror and a wooden bench",
+   "sizes": "(min-width: 900px) 22vw, 70vw",
+   "source": "client site",
+   "focus": "55% 50%"
+  },
+  {
+   "name": "room3",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-main-building-chic-lodging-gracious-surroundings-luxury-hotel-accommodation-extra-comforts-pamper-durban.jpg",
+   "alt": "A bedroom in gold stripes with a buttoned headboard, framed botanical prints and long curtains drawn back from a garden door",
+   "sizes": "(min-width: 900px) 22vw, 70vw",
+   "source": "client site",
+   "focus": "60% 50%"
+  },
+  {
+   "name": "room4",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-top-guest-house-contemporary-colonial-comfort-upper-morningside-patios-pool-durban.jpg",
+   "alt": "A twin room with striped headboards, two brass lamps and framed flower prints above the beds",
+   "sizes": "(min-width: 900px) 22vw, 70vw",
+   "source": "client site",
+   "focus": "50% 50%"
+  },
+  {
+   "name": "room5",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-contemporary-colonial-comfort-chic-lodging-pool-patios-upper-morningside-kzn.jpg",
+   "alt": "An en-suite bathroom with a claw-foot bath under a striped blind, wooden floor and an orchid by the window",
+   "sizes": "(min-width: 900px) 22vw, 70vw",
+   "source": "client site",
+   "focus": "30% 55%"
+  },
+  {
+   "name": "patio",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-top-guest-house-upper-morningside-chic-lodging-kzn-durban.jpg",
+   "alt": "A tiled patio with white wicker chairs and round tables in front of the verandah of the main house, palms behind",
+   "sizes": "(min-width: 900px) 34vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "table",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-contemporary-colonial-comfort-bed-breakfast-scenic-view-upper-morningside-kzn.jpg",
+   "alt": "A breakfast table by a sash window that looks into the garden trees, set with cups and a small topiary",
+   "sizes": "(min-width: 900px) 26vw, 60vw",
+   "source": "client site"
+  },
+  {
+   "name": "view",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/06/goble-palms-guest-lodge-urban-retreat-accommodation-outbuildings-contemporary-colonial-comfort-upper-morningside-elegance-style-durban-area.jpg",
+   "alt": "The view from the ridge over a white fretwork verandah roof to the stadium arch and the sea",
+   "sizes": "(min-width: 900px) 40vw, 100vw",
+   "source": "client site",
+   "focus": "45% 50%"
+  },
+  {
+   "name": "pool",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outdoors-contemporary-colonial-comfort-bed-breakfast-pool-views-upper-morningside-kzn.jpg",
+   "alt": "The pool and garden at dusk seen from a lit balcony through climbing plants",
+   "sizes": "(min-width: 900px) 40vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "court",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-top-guest-house-contemporary-colonial-comfort-upper-morningside-chic-lodging-kzn.jpg",
+   "alt": "A small courtyard with a white wrought-iron table set for tea in front of open shuttered doors",
+   "sizes": "(min-width: 900px) 26vw, 50vw",
+   "source": "client site"
+  },
+  {
+   "name": "poolday",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-outdoors-contemporary-colonial-comfort-gracious-surroundings-upper-morningside-durban-luxury.jpg",
+   "alt": "The pool by day with blue and white tiles, the verandah of the house and a garden cottage beyond",
+   "sizes": "(min-width: 900px) 34vw, 100vw",
+   "source": "client site"
+  },
+  {
+   "name": "staff",
+   "src": "https://goblepalms.co.za/wp-content/uploads/2018/05/gallery-goble-palms-guest-lodge-urban-retreat-accommodation-main-building-contemporary-colonial-comfort-bed-breakfast-staff-smiling-upper-morningside-kzn.jpg",
+   "alt": "A smiling member of the Goble Palms team in the entrance hall, with a stained-glass front door behind (black and white)",
+   "sizes": "(min-width: 900px) 34vw, 100vw",
+   "source": "client site",
+   "focus": "62% 40%"
+  },
+  {
+   "name": "wordmark",
+   "src": "sites/assets/stock/goble-palms-guest-lodge-wordmark.png",
+   "alt": "Goble Palms Guest Lodge and Urban Retreat",
+   "sizes": "320px",
+   "grade": false,
+   "max": 834,
+   "source": "client logo, site header"
+  },
+  {
+   "name": "mono",
+   "src": "sites/assets/stock/goble-palms-guest-lodge-monogram.png",
+   "alt": "",
+   "sizes": "96px",
+   "grade": false,
+   "max": 264,
+   "source": "client logo, site header"
+  }
+ ]
+}

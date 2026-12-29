@@ -1,0 +1,192 @@
+{
+  "slug": "dedicated-freight",
+  "name": "Dedicated Freight",
+  "domain": "dedicatedfreight.co.za",
+  "date": "29 December 2026",
+  "deployName": "dedicated-freight-preview",
+  "leadId": "w-dedicated-freight",
+  "family": "trade",
+  "schemaType": "LocalBusiness",
+  "brand": {
+    "primary": "#1c5d84",
+    "logo": "https://www.dedicatedfreight.co.za/wp-content/uploads/2018/08/logo-380.png"
+  },
+  "seo": {
+    "title": "Clearing and forwarding agents in Durban | Dedicated Freight",
+    "description": "Customs clearing and freight forwarding by sea, air, road and rail from Durban since 1993. SARS AEO accredited. Request a freight quote online."
+  },
+  "nav": [
+    ["#route", "Services"],
+    ["#freight-quote", "Get a quote"],
+    ["#people", "About us"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Durban clearing and forwarding since 1993",
+    "lede": "Customs clearing and freight forwarding by sea, air, road and rail, for clients across the SADC region. A SARS AEO accredited company, represented in 91 countries within 5 continents.",
+    "facts": [
+      { "icon": "pin", "text": "306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban" },
+      { "icon": "phone", "text": "031 312 9097" },
+      { "icon": "mail", "text": "info@dedicatedfreight.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a freight quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 312 9097",
+    "formTitle": "Request a freight quote",
+    "formLead": "Tell us where it is coming from, where it is going and how. Our team will come back to you with a detailed quote.",
+    "submit": "Send my quote request",
+    "dock": "Get a quote",
+    "fields": [
+      { "name": "mode", "label": "How is it moving?", "type": "select", "options": ["Sea, full container (FCL)", "Sea, shared container (LCL)", "Air freight", "Road, local or cross-border", "Rail", "Not sure yet"] },
+      { "name": "origin", "label": "From", "type": "text" },
+      { "name": "destination", "label": "To", "type": "text" },
+      { "name": "contact", "label": "Phone or email", "type": "text", "auto": "tel" }
+    ]
+  },
+  "services": {
+    "heading": "From quote to delivery",
+    "navLabel": "Services",
+    "intro": "From customs clearing to road transport, end-to-end freight solutions tailored to your business across the SADC region.",
+    "items": [
+      { "name": "Customs clearance", "line": "Documentation for imports and exports by sea, air, road and rail at any customs office in South Africa, including tariff classification, ITAC permits, and LOA and SADC certificates." },
+      { "name": "Freight forwarding", "line": "Sea freight, air freight and trucking, with border clearance, through partners in 91 countries within 5 continents." },
+      { "name": "Imports and exports", "line": "Approved customs software and an experienced team handling the documentation, compliance and coordination." },
+      { "name": "Cargo consolidation", "line": "Smaller shipments consolidated by air, sea or road through approved service providers, the cost-effective way to move them." },
+      { "name": "Road bond facility", "line": "Customs-bonded road transport, so duties and taxes are only payable once goods leave the bonded system." },
+      { "name": "In-transit handling and cargo distribution", "line": "Cargo arriving in South Africa for neighbouring countries, moved on at cost-effective rates." },
+      { "name": "Registrations and permits", "line": "Importer and exporter registrations with SARS Customs, SARS bond and rebate stores, ITAC permits and NRCS certificates." },
+      { "name": "Warehousing and road transport", "line": "Bond and free warehousing, and road transport from collection to final delivery." },
+      { "name": "Consultancy", "line": "Audits of import and export shipments, HS code determinations and SARS Customs refunds." }
+    ]
+  },
+  "about": {
+    "heading": "Founded in 1993, still run by its founders",
+    "paras": [
+      "Dedicated Freight is a freight forwarding company and customs clearing agent. Founding directors Ravi Govindasami and Maxi Kistan established the company in 1993 through their shared passion for the industry, and have headed it since.",
+      "Most of the Dedicated staff have been with the company for between 10 and 20 years. Integrity, transparency and communication form the Dedicated Freight ethos."
+    ],
+    "people": [
+      { "name": "Ravi Govindasami", "role": "Managing Director" },
+      { "name": "Max Kistan", "role": "Operations Director" },
+      { "name": "Logan Nair", "role": "Admin Manager" },
+      { "name": "Leslie Moodley", "role": "Imports / Exports" },
+      { "name": "Clive Govender", "role": "Controller" },
+      { "name": "Theresh Pillay", "role": "Assistant Controller" },
+      { "name": "Kathigan Chetty", "role": "Assistant Controller" },
+      { "name": "Priscilla Munien", "role": "Receptionist" },
+      { "name": "David Mpulo", "role": "Accounts Admin" },
+      { "name": "Nicholas Govindasami", "role": "Sales & Marketing" }
+    ]
+  },
+  "contact": {
+    "phone": "031 312 9097",
+    "email": "info@dedicatedfreight.co.za",
+    "address": "306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban, 4001",
+    "mapQuery": "306 Mathews Meyiwa Road, Windermere, Durban"
+  },
+  "visit": {
+    "heading": "Sutton Square, Windermere",
+    "intro": "306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban, 4001. GPS -29.820391, 31.028329."
+  },
+  "closing": {
+    "heading": "Tell us what you are moving",
+    "text": "Call 031 312 9097, email info@dedicatedfreight.co.za, or request a freight quote online."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for importers and exporters, with local SEO for clearing and forwarding in Durban",
+      "Freight quote requests that reach your inbox with origin, destination and mode",
+      "Your services set out the way you would walk a client through a shipment",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Quote requests from the website, WhatsApp and Facebook messages and missed calls to the office go into one inbox and get a reply within a minute, day or night, so an importer with cargo on the way is never left waiting.",
+      "sv-ai-agents": "Answers importers and exporters on WhatsApp and the website at any hour about your services, the documents customs asks for and how to reach you, takes the quote details and books calls, then hands over to your team; it never quotes rates or duties itself.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups on freight quotes and enquiries nobody has answered yet, so fewer shipments go to another forwarder.",
+      "sv-booking-reminders": "Clients book a call or a meeting with your team from the website, Google and WhatsApp, with confirmations and reminders that cut missed appointments.",
+      "sv-owner-report": "Every Monday one report for the directors by email or WhatsApp: new quote requests by mode and route, enquiries answered, cash in and what needs attention.",
+      "sv-integrations": "Connects the accounting, CRM and email tools you already pay for, so client and shipment details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "importer, exporter or manufacturer looking for a clearing and forwarding agent in Durban",
+    "scoreBefore": 75,
+    "issues": [
+      {
+        "title": "Your homepage answers with a server error",
+        "pain": "Search engines, link previews and some company firewalls treat a page that reports an error as broken, so the very page a new client lands on may not be trusted or shown. It also has three headlines and a typo in the description Google shows.",
+        "now": "The page content loads, but the server reports status 500 (internal server error) for the homepage, every time we requested it on 29 December 2026. The contact page answers normally. The homepage has three H1 headlines, and its meta description reads 'invaluable frieght solutions'.",
+        "evidence": "GET https://www.dedicatedfreight.co.za/ : HTTP 500 (LiteSpeed, PHP/7.4.33)  |  /contact-us/ : HTTP 200  |  3 x <h1 class=\"wp-block-heading ... banner-title\">  |  content=\"... dedicated to providing invaluable frieght solutions to clients across the SADC region.\"",
+        "fix": "A fast static site that answers cleanly, with one headline that says what you do and where (Durban clearing and forwarding since 1993), and a proofread title and description written for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "No phone number can be tapped",
+        "pain": "Importers chasing a container usually want to talk to someone. On a phone, a number that cannot be tapped means copying it by hand, and many will simply call the next agent in the search results.",
+        "now": "The number +27 31 312 9097 sits in the header and footer of every page, and on the contact page, but it is plain text. There is not one tap-to-call link on the homepage or the contact page.",
+        "evidence": "+27 31 312 9097 in the header  |  Telephone : +27 (0)31 312 9097 on /contact-us/  |  0 href=\"tel:\" links on either page",
+        "fix": "Every number on the new site is a tap-to-call link: in the header, the first screen, the quote section, the visit block and the footer, and on phones a Call button stays under the thumb.",
+        "target": "call"
+      },
+      {
+        "title": "There is no way to ask for a quote",
+        "pain": "Your FAQ says you provide detailed quotations upfront, but nothing on the site collects what a quote needs. A shipper who wants a price has to phone or write a cold email, and many will not.",
+        "now": "The only form on the homepage is a newsletter sign-up (email, first name, last name, phone). The 'get In Touch' button leads to a general contact form that asks for a name, numbers, email and a comment, with no field for where the cargo is coming from, where it is going or how it should move.",
+        "evidence": "<form id=\"mc4wp-form-1\" class=\"mc4wp-form ...\"> (newsletter, the only form on the homepage)  |  /contact-us/: Select note: Comment, Name, Numbers, Email, Comment or Message, Sign up to our newsletter?",
+        "fix": "A freight quote request is the main action on every screen: pick the mode (sea FCL or LCL, air, road or rail), type where from and where to, and leave a phone number or email. Next to it is the list of documents to have ready, from your own FAQ.",
+        "target": "form"
+      },
+      {
+        "title": "On a phone, the first screen is a list of links",
+        "pain": "Most first visits happen on a phone. The first thing a visitor sees is the logo and twelve service links in capitals, with no phone number, no quote button and only the top of the headline at the very bottom.",
+        "now": "At 390 px wide the logo and an open block of twelve underlined, all-caps service links (IMPORTS, REGISTRATIONS, ROAD BOND FACILITY and so on) fill the screen. The headline 'Fast, Smart & Flexible' only starts about 750 px down, at the bottom edge of the screen, and no phone number or quote button is in view.",
+        "evidence": "Phone screenshot, 390 x 844: logo, then IMPORTS / REGISTRATIONS / ROAD BOND FACILITY / WAREHOUSING / EXPORTS / CONSULTANCY / INTRANSIT HANDLING / ROAD TRANSPORT / PERMIT APPLICATIONS / CUSTOMS CLEARING / FREIGHT FORWARDING / CARGO CONSOLIDATION before any headline",
+        "fix": "On a phone the first screen shows the port in motion, the headline, three true facts (since 1993, SARS AEO accredited, 91 countries) and the Request a freight quote and Call buttons.",
+        "target": "mobile"
+      },
+      {
+        "title": "Twelve 'Learn More' buttons, thin pages and a dead link",
+        "pain": "A shipper comparing agents wants to know what you actually do. Generic buttons, near-empty service pages and an error page make a firm with 30 years behind it look careless.",
+        "now": "The homepage service grid repeats 'Learn More' twelve times. The warehousing page says only 'We've got you covered.' and road transport has one sentence. Four menu items use raw ?page_id= addresses, the FAQs link in the footer (?page_id=1836) returns 'page not found', and the Instagram, YouTube, Facebook, LinkedIn and X icons in the header all link back to the homepage.",
+        "evidence": "12 x 'Learn More' on the homepage  |  /warehousing/: \"We've got you covered.\"  |  href=\"https://www.dedicatedfreight.co.za/?page_id=1441\" (and 1444, 1445, 1446)  |  ?page_id=1836 (FAQs): HTTP 404  |  5 x class=\"wp-block-social-link-anchor\" href=\"https://www.dedicatedfreight.co.za/\"",
+        "fix": "Your services are written out in full along one route, from paperwork to delivery, in your own words from the current site, each with a quote button that already knows the service.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban, 4001",
+    "contact": {
+      "name": "Ravi Govindasami",
+      "role": "Managing Director",
+      "salutation": "Dear Mr Govindasami"
+    },
+    "contactRoute": "Named as Managing Director and founding director on https://www.dedicatedfreight.co.za/about-us/. Reach him via info@dedicatedfreight.co.za or 031 312 9097 (https://www.dedicatedfreight.co.za/contact-us/).",
+    "headline": "More freight quote requests straight from your website",
+    "subhead": "Dedicated Freight has 33 years behind it, SARS AEO accreditation and a team that has stayed for decades. But the homepage reports a server error, no number can be tapped and there is nowhere to ask for a quote.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at dedicatedfreight.co.za as an importer or exporter looking for a clearing and forwarding agent in Durban would, on a phone.",
+      "Here is what got between that visitor and a quote request, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words about the firm (founded in 1993 by Ravi Govindasami and Maxi Kistan, staff who have stayed 10 to 20 years), the detailed customs clearance page and the useful FAQ on documents and clearance times are worth building on."
+    ],
+    "plan": [
+      "A first screen that says Durban clearing and forwarding since 1993, with the port in motion behind it and Request a freight quote and Call under the thumb.",
+      "A quote request that asks what a quote needs: mode, from, to and a phone number or email, with the documents to have ready beside it.",
+      "Your services written out along one route from paperwork to delivery, so nobody meets a 'Learn More' button or an error page.",
+      "The directors, the named team, your SARS AEO accreditation and SAFFA, DCCI and JCCI memberships, and the SAPESI mobile library work.",
+      "Tap-to-call everywhere, the address and map, and a fast site that answers without a server error."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Quote requests arrive with the mode, origin, destination and contact details, so your team can price and reply the same day." }
+    ]
+  }
+}

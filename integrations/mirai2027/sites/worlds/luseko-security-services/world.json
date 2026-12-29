@@ -1,0 +1,50 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.04 },
+  "images": [
+    {
+      "name": "guard",
+      "src": "https://img1.wsimg.com/isteam/ip/09188823-3091-43a8-a28c-0f024ccd193c/IMG-20240216-WA0008.jpg",
+      "sizes": "(min-width: 900px) 60vw, 100vw",
+      "alt": "A Luseko guard in green uniform and black cap, arms folded, beside a white Luseko Security Services bakkie with the keyhole logo on the door",
+      "source": "client site lusekosecurity.com (homepage)",
+      "priority": true,
+      "focus": "30% 45%"
+    },
+    {
+      "name": "guard2",
+      "src": "sites/assets/own/luseko-security-services-guard-bakkie.jpg",
+      "sizes": "(min-width: 900px) 60vw, 100vw",
+      "alt": "A Luseko guard in green shirt and black waistcoat standing beside a white Luseko car with the logo and tagline on the door",
+      "source": "client Instagram instagram.com/luseko.security (post of 5 April 2024), linked from lusekosecurity.com"
+    },
+    {
+      "name": "bakkie",
+      "src": "sites/assets/own/luseko-security-services-bakkie.jpg",
+      "sizes": "(min-width: 900px) 46vw, 100vw",
+      "alt": "A white Luseko Security Services double-cab bakkie parked outside a white building",
+      "source": "client Instagram instagram.com/luseko.security (post of 5 April 2024), linked from lusekosecurity.com"
+    },
+    {
+      "name": "portrait",
+      "src": "sites/assets/own/luseko-security-services-guard-portrait.jpg",
+      "sizes": "(min-width: 900px) 30vw, 70vw",
+      "alt": "A Luseko guard in green uniform and cap, arms folded, in front of a white Luseko bakkie",
+      "source": "client Instagram instagram.com/luseko.security (post of 5 April 2024), linked from lusekosecurity.com"
+    },
+    {
+      "name": "sign",
+      "src": "sites/assets/own/luseko-security-services-signboard.jpg",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "alt": "The Luseko Security Services signboard at 6 Devon Road, New Germany, showing the keyhole logo, the tagline and PSIRA No 1874106",
+      "source": "client Instagram instagram.com/luseko.security (post of 5 April 2024), linked from lusekosecurity.com"
+    },
+    {
+      "name": "office",
+      "src": "https://img1.wsimg.com/isteam/ip/09188823-3091-43a8-a28c-0f024ccd193c/IMG_1274.jpg",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "alt": "The Luseko office reception: a grey desk, framed certificates on a white wall and the keyhole logo on the wall behind",
+      "source": "client site lusekosecurity.com (Private Security page)"
+    }
+  ]
+}

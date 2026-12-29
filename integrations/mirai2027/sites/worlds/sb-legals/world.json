@@ -1,0 +1,43 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "keys",
+      "max": 1920,
+      "src": "sites/assets/stock/sb-legals-keys.jpg",
+      "alt": "Four antique skeleton keys laid out on a grey-blue cloth",
+      "sizes": "100vw",
+      "mood": true,
+      "credit": {
+        "what": "Four antique keys (hero and transfer section)",
+        "by": "Cindy Shebley",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Four_Skeleton_Keys_on_a_blue_background_(51865175725).jpg",
+        "via": "Wikimedia Commons"
+      },
+      "priority": true
+    },
+    {
+      "name": "pen",
+      "src": "sites/assets/stock/sb-legals-pen.jpg",
+      "alt": "A black and gold fountain pen resting on a handwritten page",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "max": 2400,
+      "focus": "40% 55%",
+      "mood": true,
+      "credit": {
+        "what": "Fountain pen on a handwritten page (hero and consumer section)",
+        "by": "Antonio Litterio",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stipula_fountain_pen.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

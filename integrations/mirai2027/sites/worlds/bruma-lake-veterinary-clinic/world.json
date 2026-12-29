@@ -1,0 +1,30 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.03 },
+  "images": [
+    { "name": "r-front", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165230-1.jpg", "sizes": "100vw", "priority": true, "max": 2400, "focus": "50% 62%",
+      "alt": "The clinic from the cobbled forecourt: a white house with a lime-green roof, round barred windows and a bronze elephant beside the entrance", "source": "client site brumavet.co.za" },
+    { "name": "r-side", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165254.jpg", "sizes": "100vw", "max": 2400,
+      "alt": "The side of the clinic, with two leaping purple dogs painted on the white wall under the windows", "source": "client site brumavet.co.za" },
+    { "name": "r-reception", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165509.jpg", "sizes": "100vw", "max": 2400,
+      "alt": "Reception with periwinkle walls, a porthole window, the front counter and shelves of pet food, leads and toys", "source": "client site brumavet.co.za" },
+    { "name": "r-steps", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165415.jpg", "sizes": "100vw", "max": 1920,
+      "alt": "Red brick steps up to the clinic's front door, between planters, beside a round window", "source": "client site brumavet.co.za" },
+    { "name": "shop", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165704.jpg", "sizes": "(min-width: 960px) 34vw, 80vw", "max": 1440, "crop": { "top": 0.08, "bottom": 0.12 },
+      "alt": "Shelves of pet food and treats in the clinic's vetshop", "source": "client site brumavet.co.za" },
+    { "name": "dogs", "src": "https://brumavet.co.za/wp-content/uploads/2021/03/20210303_165254.jpg", "sizes": "(min-width: 960px) 30vw, 90vw", "max": 1440, "crop": { "left": 0.3, "right": 0.34, "top": 0.33, "bottom": 0.4 },
+      "alt": "Two purple dogs painted mid-leap on the clinic's side wall, under a barred window", "source": "client site brumavet.co.za" },
+    { "name": "larry", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/10628198_746155065457460_3541654105478097861_n-e1421319926579.png", "sizes": "(min-width: 960px) 360px, 70vw",
+      "alt": "Dr Larry Kraitzick holding a fluffy brown puppy", "source": "client site brumavet.co.za" },
+    { "name": "sipho", "src": "https://brumavet.co.za/wp-content/uploads/2018/05/Sipho-260x300.jpg", "sizes": "200px", "alt": "Sipho", "source": "client site brumavet.co.za" },
+    { "name": "lucky", "src": "https://brumavet.co.za/wp-content/uploads/2018/05/Lucky-260x300.jpg", "sizes": "200px", "alt": "Lucky", "source": "client site brumavet.co.za" },
+    { "name": "chanelle", "src": "https://brumavet.co.za/wp-content/uploads/2025/10/1759850035759.jpg", "sizes": "200px", "max": 800, "crop": { "bottom": 0.18 }, "alt": "Chanelle", "source": "client site brumavet.co.za" },
+    { "name": "lora", "src": "https://brumavet.co.za/wp-content/uploads/2022/07/IMG-20220705-WA0006.jpg", "sizes": "200px", "alt": "Lora holding a ginger cat", "source": "client site brumavet.co.za" },
+    { "name": "p1", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner7-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A white kitten and a black and white kitten held together", "source": "client site brumavet.co.za" },
+    { "name": "p2", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner10-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A black, white and tan puppy resting in a pair of hands", "source": "client site brumavet.co.za" },
+    { "name": "p3", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner6-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A ginger kitten looking up", "source": "client site brumavet.co.za" },
+    { "name": "p4", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner11-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A smiling Pomeranian", "source": "client site brumavet.co.za" },
+    { "name": "p5", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner5-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A tabby kitten and a tortoiseshell kitten", "source": "client site brumavet.co.za" },
+    { "name": "p6", "src": "https://brumavet.co.za/wp-content/uploads/2016/02/banner1-1265x482.jpg", "sizes": "(min-width: 960px) 240px, 44vw", "alt": "A young tan dog with a black muzzle lying on a bench", "source": "client site brumavet.co.za" }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "videos": [
+    {
+      "name": "port",
+      "src": "https://cdn.pixabay.com/video/2019/05/17/23759-337232393_large.mp4",
+      "start": 0.3,
+      "duration": 6,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "crf": 29,
+      "crfM": 30,
+      "focus": "50% 50%",
+      "mobile": {
+        "aspect": "4:3",
+        "width": 720,
+        "x": 0.42,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "A container terminal at night seen from the air: lit gantry cranes working a container ship along the quay",
+      "credit": {
+        "what": "Container terminal at night (video)",
+        "by": "bellergy",
+        "licence": "Pixabay Content License",
+        "licenceUrl": "https://pixabay.com/service/license-summary/",
+        "page": "https://pixabay.com/videos/id-23759/",
+        "via": "Pixabay"
+      },
+      "aspect": "3:2",
+      "x": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "aerial",
+      "src": "sites/assets/stock/dedicated-freight-aerial.jpg",
+      "sizes": "100vw",
+      "focus": "50% 50%",
+      "mood": true,
+      "alt": "The Durban container terminal from the air: rows of stacked containers, gantry cranes and a ship alongside the quay",
+      "credit": {
+        "what": "Durban container port, aerial view (cropped)",
+        "by": "Media Club",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_container_port_(24747434937).jpg",
+        "via": "Wikimedia Commons"
+      },
+      "grade": {
+        "brightness": 0.78,
+        "saturation": 0.9,
+        "contrast": 1.02
+      }
+    },
+    {
+      "name": "ravi",
+      "src": "https://www.dedicatedfreight.co.za/wp-content/uploads/2025/08/ravi-dedicated-freight-480x480-1.jpg",
+      "alt": "Ravi Govindasami, Managing Director of Dedicated Freight",
+      "sizes": "(min-width: 900px) 240px, 40vw",
+      "max": 480,
+      "source": "client site dedicatedfreight.co.za (about us)"
+    },
+    {
+      "name": "library",
+      "src": "https://www.dedicatedfreight.co.za/wp-content/uploads/2018/11/KZN-ML.jpg",
+      "alt": "A green mobile library bus from the SAPESI Mobile Library Project parked outside a school building",
+      "sizes": "(min-width: 900px) 560px, 92vw",
+      "max": 677,
+      "source": "client site dedicatedfreight.co.za (social responsibility)"
+    }
+  ]
+}

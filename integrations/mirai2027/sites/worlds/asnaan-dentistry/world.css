@@ -1,0 +1,253 @@
+/* Asnaan Dentistry (round 4, R20K brief). The world: their own treatment room on Castlehill Drive,
+   white chair, zebra blinds with garden light between the slats, the Asnaan tooth in teal and grey.
+   Idea: the page opens like those blinds. Slats are the one recurring shape (the hero and room
+   reveal, the dentists' band, the "Before you book" rows, the hours). Calm, light, plain-spoken.
+   Commissioner (display) + Readex Pro (text). Logo teal #48c0c8 is the single accent; ink is a
+   teal-tinted near-black, used as a committed field only for the hero plate, the story and the footer. */
+
+#site {
+  --ink: #12302f;
+  --ink-2: #1a3d3c;
+  --text: #1c2a2b;
+  --text-2: #4a5c5d;
+  --teal: #48c0c8;            /* logo teal: fills with ink text (7.6:1) */
+  --teal-ink: #1d757c;        /* teal for text on light grounds (5.1:1) */
+  --teal-soft: #dff1f1;
+  --grey: #606060;            /* logo grey */
+  --page: #f5f8f7;
+  --paper: #ffffff;
+  --line: #d4e2e1;
+  --focus: #1d757c;
+  --disp: "Commissioner", "Segoe UI", system-ui, sans-serif;
+  --sans: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+  position: relative;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.07rem/1.66 var(--sans);
+}
+:where(#site) :is(h1, h2, h3) { font-family: var(--disp); font-weight: 650; line-height: 1.04; letter-spacing: -0.032em; margin: 0; text-wrap: balance; }
+:where(#site) p { margin: 0; text-wrap: pretty; }
+:where(#site) a { color: inherit; }
+:where(#site) figure { margin: 0; }
+:where(#site) img { display: block; max-width: 100%; }
+:where(#site) :is(ul, ol, dl, dd) { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- buttons ---------- */
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 1rem/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; box-sizing: border-box; }
+.b-fill { background: var(--teal); color: var(--ink); }
+.b-line { background: transparent; color: inherit; border-color: currentColor; }
+.b-ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .55); }
+@media (hover: hover) {
+  .b-fill:hover { background: #6fd0d6; }
+  .b-line:hover { background: var(--text); color: #fff; border-color: var(--text); }
+  .b-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+}
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- header: a plain white bar, the logo as their site has it ---------- */
+.top { background: var(--paper); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+.top-in { display: flex; align-items: center; gap: 32px; min-height: 84px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand img { width: auto; height: 50px; }
+.top nav { display: flex; gap: 28px; margin-left: auto; }
+.top nav a { text-decoration: none; font-weight: 500; font-size: .98rem; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color var(--k-ui) var(--k-out); }
+@media (hover: hover) { .top nav a:hover { border-bottom-color: var(--teal); } }
+.top-call { font-weight: 600; text-decoration: none; padding: 8px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.top-book { min-height: 46px; padding: 0 20px; font-size: .95rem; }
+
+/* ---------- hero: Plate. Their room and their dentists in a reel, the blinds open over it ---------- */
+.hero { --ink: #12302f; --k-poster-h: clamp(640px, calc(100svh - var(--bar-h, 52px) - 84px), 900px); --k-vt-bg: rgb(18 48 47 / .6); --k-rb-top: 22px; --k-rb-bottom: auto; --k-rb-x: var(--k-gutter); --k-rt-bottom: 18px; --k-vt-right: var(--k-gutter); background: var(--ink); }
+.hero .k-bg img { object-position: 70% 50%; }
+.hero .k-bg .k-pic:nth-child(2) img { object-position: 50% 26%; }
+.hero .k-bg .k-pic:nth-child(3) img { object-position: 54% 26%; }
+.hero-in { align-self: end; }
+.plate { max-width: 700px; background: var(--ink); color: #fff; padding: 46px 48px 44px; border-radius: 20px 20px 0 0; box-sizing: border-box; }
+.hero h1 { font-size: clamp(3rem, 4.7vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; }
+.hero-fact { margin-top: 20px; max-width: 48ch; font-size: 1.12rem; line-height: 1.55; color: #cfe1e0; }
+.hero-proof { margin-top: 22px; --k-proof-bg: rgb(255 255 255 / .06); --k-proof-line: rgb(255 255 255 / .2); --k-proof-dot: var(--teal); }
+.hero-acts { margin-top: 28px; }
+.hero-acts .b-line { color: #fff; border-color: rgb(255 255 255 / .5); }
+@media (hover: hover) { .hero-acts .b-line:hover { background: #fff; color: var(--ink); border-color: #fff; } }
+
+/* the signature: nine slats, like the zebra blinds in their room, open top to bottom once */
+.blinds { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
+.blinds i { flex: 1; display: block; transform: scaleY(0); transform-origin: 50% 0; }
+.hero > .blinds { z-index: -1; }
+.hero > .blinds i { background: var(--ink); }
+.js .hero > .blinds i { animation: slat-open 1000ms var(--k-inout) both; animation-delay: calc(var(--i) * 70ms + 160ms); }
+@keyframes slat-open { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+/* ---------- story: the ink field carries on from the plate ---------- */
+.story { background: var(--ink); color: #fff; padding: clamp(80px, 9vw, 136px) 0 clamp(96px, 10vw, 156px); }
+.story-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.story-date { font: 600 clamp(2.6rem, 4.6vw, 4.4rem)/1 var(--disp); letter-spacing: -0.035em; color: var(--teal); font-variant-numeric: tabular-nums; }
+.story-slats { display: block; margin-top: 44px; width: min(100%, 360px); height: 150px; background: repeating-linear-gradient(180deg, rgb(72 192 200 / .2) 0 10px, transparent 10px 17px); border-radius: 4px; }
+.story-date span { display: block; font: 500 1rem/1.4 var(--sans); letter-spacing: 0; color: #b9cfce; margin-bottom: 14px; }
+.story-t h2 { font-size: clamp(2.5rem, 4.4vw, 4.1rem); max-width: 12em; }
+.story-t p { margin-top: 22px; max-width: 58ch; font-size: 1.14rem; color: #d3e3e2; }
+.story-t h2 + p { margin-top: 30px; }
+
+/* ---------- the dentists: a name on the door, over a band of slats ---------- */
+.docs { position: relative; padding: clamp(104px, 10vw, 168px) 0 clamp(96px, 9vw, 144px); overflow: clip; }
+.slatband { position: absolute; left: 0; right: 0; top: clamp(300px, 30vw, 420px); height: clamp(240px, 26vw, 380px); z-index: 0;
+  background: repeating-linear-gradient(180deg, var(--teal-soft) 0 26px, transparent 26px 40px); }
+.docs .k-wrap { position: relative; z-index: 1; }
+.docs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 64px; margin-bottom: clamp(48px, 5vw, 72px); }
+.docs-head h2 { font-size: clamp(3rem, 6vw, 5.6rem); }
+.docs-head p { color: var(--text-2); font-size: 1.12rem; max-width: 40ch; }
+.docs-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.doc { grid-column: 1 / 7; background: var(--paper); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+.doc-b { grid-column: 7 / 13; margin-top: clamp(64px, 8vw, 128px); }
+.doc-ph { background: #e8eeed; }
+.doc-ph img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 28%; }
+.doc-t { padding: 32px 36px 36px; }
+.doc-t h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.doc-role { margin-top: 8px; font-weight: 600; color: var(--teal-ink); }
+.doc-int { margin: 22px 0 14px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 500 1.16rem/1.45 var(--disp); color: var(--text); letter-spacing: -0.01em; }
+.doc-t p:not(.doc-role):not(.doc-int) { color: var(--text-2); max-width: 46ch; }
+.doc-li { display: inline-block; margin-top: 18px; font-weight: 600; font-size: .96rem; color: var(--teal-ink); text-underline-offset: 4px; padding: 6px 0; }
+
+/* ---------- the room ---------- */
+.room { padding: 0 0 clamp(104px, 10vw, 160px); }
+.room .k-wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 4vw, 64px); align-items: end; }
+.room-fig { position: relative; border-radius: 20px; overflow: hidden; background: #dfe6e5; }
+.room-fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; }
+.room-fig .blinds i { background: var(--page); transform: scaleY(0); transition: transform 900ms var(--k-inout); transition-delay: calc(var(--i) * 60ms); }
+.js .room-fig:not(.is-open) .blinds i { transform: scaleY(1); }
+.room-t h2 { font-size: clamp(2.4rem, 3.8vw, 3.6rem); }
+.room-t p { margin-top: 20px; color: var(--text-2); font-size: 1.1rem; max-width: 36ch; }
+
+/* ---------- treatments: brochure rows ---------- */
+.treat { background: var(--paper); padding: clamp(104px, 10vw, 168px) 0; border-top: 1px solid var(--line); }
+.treat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 64px; margin-bottom: clamp(40px, 5vw, 64px); }
+.treat-head h2 { font-size: clamp(3rem, 6vw, 5.6rem); }
+.treat-head p { color: var(--text-2); font-size: 1.12rem; max-width: 40ch; }
+.tl { border-top: 2px solid var(--ink); }
+.tl li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 230px; gap: 16px 48px; align-items: start; padding: 40px 0 42px; border-bottom: 1px solid var(--line); }
+.tl h3 { font-size: clamp(1.7rem, 2.5vw, 2.35rem); max-width: 13em; }
+.tl-t p { color: var(--text); font-size: 1.08rem; max-width: 52ch; }
+.tl-t .tl-items { margin-top: 14px; color: var(--text-2); font-size: 1rem; padding-left: 16px; border-left: 3px solid var(--teal); }
+.tl-go { align-self: center; justify-self: end; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 600; font-size: .96rem; white-space: nowrap; }
+@media (hover: hover) { .tl-go:hover { background: var(--ink); color: #fff; } }
+
+/* ---------- before you book: answers as slats ---------- */
+.practical { padding: clamp(104px, 10vw, 160px) 0; }
+.prac-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(40px, 6vw, 96px); }
+.prac-in h2 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); grid-row: 1 / 3; align-self: start; position: sticky; top: calc(var(--bar-h, 52px) + 32px); }
+.slats > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 8px 32px; padding: 26px 28px; border-radius: 14px; }
+.slats > div:nth-child(odd) { background: var(--teal-soft); }
+.slats dt { font: 650 1.3rem/1.2 var(--disp); letter-spacing: -0.02em; }
+.slats dd { color: var(--text); }
+.slats dd a { font-weight: 600; color: var(--teal-ink); white-space: nowrap; }
+.areas { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.areas h3 { font-size: 1.3rem; letter-spacing: -0.015em; }
+.areas ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.areas li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font-size: .95rem; }
+
+/* ---------- book and visit ---------- */
+.req { background: var(--paper); padding: clamp(96px, 9vw, 144px) 0; border-top: 1px solid var(--line); }
+.req-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(48px, 6vw, 104px); align-items: start; }
+.book { background: var(--ink); color: #fff; border-radius: 20px; padding: clamp(32px, 4vw, 52px); display: grid; gap: 18px; }
+.book h2 { font-size: clamp(2.3rem, 3.6vw, 3.3rem); }
+.book-lead { color: #c9dcdb; max-width: 48ch; margin-bottom: 6px; }
+.book label { display: grid; gap: 8px; font-weight: 500; font-size: .98rem; }
+.book .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.book :is(input, select) { box-sizing: border-box; width: 100%; min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid rgb(255 255 255 / .25); background: rgb(255 255 255 / .07); color: #fff; font: 400 1rem/1.2 var(--sans); }
+.book select option { color: var(--text); background: #fff; }
+.book :is(input, select):focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.book button { margin-top: 6px; justify-self: start; }
+.book-note { font-size: .95rem; color: #b9cfce; }
+.book-note a { color: #fff; font-weight: 600; white-space: nowrap; }
+.book.flash { animation: book-flash 900ms var(--k-out); }
+@keyframes book-flash { from { box-shadow: 0 0 0 6px var(--teal); } to { box-shadow: 0 0 0 0 transparent; } }
+.visit h2 { font-size: clamp(2.2rem, 3.4vw, 3.1rem); max-width: 11em; }
+.visit-lead { margin-top: 16px; color: var(--text-2); }
+.hours { width: 100%; margin-top: 32px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours caption { text-align: left; font: 650 1.2rem/1.2 var(--disp); letter-spacing: -0.015em; margin-bottom: 12px; }
+.hours th, .hours td { padding: 15px 18px; text-align: left; font-weight: 400; }
+.hours td { text-align: right; font-weight: 600; }
+.hours tr:nth-child(odd) { background: var(--teal-soft); }
+.hours tr:nth-child(odd) th { border-radius: 10px 0 0 10px; }
+.hours tr:nth-child(odd) td { border-radius: 0 10px 10px 0; }
+.lines { margin-top: 28px; border-top: 1px solid var(--line); }
+.lines li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lines span { color: var(--text-2); }
+.lines a { font-weight: 600; color: var(--teal-ink); text-underline-offset: 3px; }
+.map-acts { margin-top: 28px; }
+.map-acts iframe { width: 100%; height: 340px; border: 0; border-radius: 16px; }
+
+/* ---------- footer: a designed close ---------- */
+.foot { background: var(--ink); color: #cbdcdb; padding: clamp(80px, 8vw, 120px) 0 44px; }
+.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px 64px; padding-bottom: 56px; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.foot-logo { display: inline-block; background: #fff; border-radius: 14px; padding: 12px 16px; margin-bottom: 28px; }
+.foot-logo img { height: 46px; width: auto; }
+.foot-h { font: 650 clamp(2.4rem, 4.4vw, 4rem)/1.02 var(--disp); letter-spacing: -0.035em; color: #fff; margin-bottom: 14px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 48px 0; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.foot-cols h3 { font: 600 1.05rem/1.3 var(--disp); color: #fff; letter-spacing: -0.01em; margin-bottom: 12px; }
+.foot-cols p { font-size: .98rem; }
+.foot-cols p + p { margin-top: 6px; }
+.foot-cols a { color: #fff; text-underline-offset: 3px; }
+.social { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.foot-base { padding-top: 28px; display: grid; gap: 10px; font-size: .92rem; }
+.dock { grid-template-columns: 1fr 1fr 1.6fr; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--ink); }
+.dock a { display: grid; place-items: center; min-height: 50px; border-radius: 999px; font: 600 1rem/1 var(--sans); text-decoration: none; color: #fff; background: rgb(255 255 255 / .1); }
+#site .dock a.dock-book { background: var(--teal); color: var(--ink); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) {
+  .top nav { display: none; }
+  .top-call { margin-left: auto; }
+}
+@media (max-width: 960px) {
+  .story-in, .room .k-wrap, .prac-in, .req-in { grid-template-columns: 1fr; }
+  .prac-in h2 { position: static; grid-row: auto; }
+  .docs-grid { grid-template-columns: 1fr; gap: 28px; }
+  .doc, .doc-b { grid-column: 1; margin-top: 0; }
+  .tl li { grid-template-columns: 1fr; gap: 14px; }
+  .tl-go { justify-self: start; }
+  .story-slats { height: 70px; margin-top: 28px; }
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+  .foot { padding-bottom: 110px; }
+}
+@media (max-width: 640px) {
+  .top-in { min-height: 62px; gap: 10px; }
+  .brand img { height: 38px; }
+  .top-book { display: none; }
+  .top-call { font-size: .98rem; padding: 9px 15px; border: 1.5px solid var(--text); border-radius: 999px; }
+  /* P14 Phone Stage: the reel of the room and the dentists on top, the blinds open over it, and an
+     ink card with the headline, three true facts and the actions under the thumb */
+  .hero.k-stage { --k-stage-media: 30svh; --k-stage-mh: max(228px, 30svh); --k-stage-bg: var(--ink); --k-stage-ink: #fff; --k-stage-overlap: 36px; --k-stage-radius: 18px; --k-rb-x: 14px; background: var(--ink); padding-bottom: 14px; }
+  .hero.k-stage > .k-bg { min-height: 228px; }
+  .hero.k-stage > .blinds { inset: 0 0 auto; height: var(--k-stage-mh); z-index: 2; }
+  .hero.k-stage > .hero-in { padding: 22px 20px 20px; }
+  .plate { background: transparent; padding: 0; border-radius: 0; max-width: none; }
+  .hero h1 { font-size: clamp(2.05rem, 9vw, 2.3rem); }
+  .hero-fact { display: none; }
+  .hero-proof { margin-top: 14px; gap: 6px; }
+  .hero-proof li { font-size: .84rem; min-height: 31px; padding: 0 10px; }
+  .hero-acts { margin-top: 18px; gap: 8px; }
+  .hero-acts .b { flex: 1 1 calc(50% - 4px); min-height: 50px; padding: 0 12px; font-size: .95rem; }
+  .hero-acts .b-wide { flex-basis: 100%; }
+  .story { padding: 64px 0 80px; }
+  .story-t p { font-size: 1.05rem; }
+  .docs { padding: 80px 0 72px; }
+  .slatband { top: 220px; height: 260px; }
+  .doc-t { padding: 24px 22px 26px; }
+  .room { padding-bottom: 80px; }
+  .room-fig img { aspect-ratio: 4 / 3; }
+  .treat { padding: 80px 0; }
+  .tl li { padding: 28px 0 30px; }
+  .practical { padding: 80px 0; }
+  .slats > div { grid-template-columns: 1fr; padding: 20px 18px; }
+  .book .two { grid-template-columns: 1fr; }
+  .book button { justify-self: stretch; }
+  .req { padding: 72px 0; }
+  .hours th, .hours td { padding: 13px 14px; }
+  .foot-cols { grid-template-columns: 1fr; gap: 24px; }
+  .foot-acts .b { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blinds { display: none; }
+  .book.flash { animation: none; }
+}

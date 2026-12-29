@@ -1,0 +1,194 @@
+{
+  "slug": "hasmita-gokal-physiotherapy",
+  "name": "Hasmita Gokal Physiotherapy",
+  "domain": "durbanphysiotherapy.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-hasmita-gokal-physiotherapy",
+  "deployName": "gokal-physio-preview",
+  "family": "health",
+  "schemaType": "Physiotherapy",
+  "brand": {
+    "primary": "#453c92",
+    "logo": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/03/Hasmita_Gokal_Logo.png",
+    "source": "Indigo #453c92 is the site's own heading and hero colour in its CSS; the logo PNG (500x500, transparent) samples a slightly deeper indigo around #302888."
+  },
+  "seo": {
+    "title": "Physiotherapist in Morningside, Durban | Hasmita Gokal",
+    "description": "Hasmita Gokal Physiotherapy, 42 Lilian Ngoyi Road, Morningside. Sport injuries, joint and muscle pain, headaches, TMD, rehab. Call 031 309 1247."
+  },
+  "nav": [
+    ["#conditions", "What we treat"],
+    ["#physios", "The physios"],
+    ["#first-visit", "Your first visit"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Physiotherapy in Morningside, Durban",
+    "lede": "Hasmita Gokal and Mamta Bhagwandas assess and treat sport injuries, joint and muscle pain, headaches, jaw pain and recovery before and after surgery, at 42 Lilian Ngoyi Road.",
+    "facts": [
+      { "icon": "pin", "text": "42 Lilian Ngoyi Road (Windermere Road), Morningside" },
+      { "icon": "phone", "text": "031 309 1247 or 073 360 7745" },
+      { "icon": "mail", "text": "info@durbanphysiotherapy.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 309 1247",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us what it is for and when to reach you. The practice will phone you back to find a time.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for", "type": "select", "options": ["Sport or gym injury", "Joint or muscle pain", "Before or after an operation", "Headaches", "Jaw pain (TMD)", "Sinusitis", "Chest or breathing", "Neurological condition", "Something else"] },
+      { "name": "when", "label": "Best time to call you", "type": "select", "options": ["Any time", "Morning", "Afternoon"] }
+    ]
+  },
+  "services": {
+    "heading": "What we treat",
+    "navLabel": "What we treat",
+    "intro": "The nine conditions on the practice's own list, grouped by where it hurts.",
+    "items": [
+      { "name": "Sport or gym injuries", "line": "Injuries sustained during or following any sport, assessed and then managed with physiotherapy." },
+      { "name": "Acute and chronic joint or muscular pain", "line": "Any joint or muscle discomfort after a recent injury, from overuse, or when you are not quite sure of the cause." },
+      { "name": "Headaches", "line": "Tension headaches, with manual therapy and the right exercises to do." },
+      { "name": "Temporomandibular disorder (TMD)", "line": "Jaw pain and stiffness from grinding and clenching, by loosening the muscles around the jaw." },
+      { "name": "Sinusitis", "line": "Facial pain and congestion, treated early to help drainage, reduce swelling and manage pain." },
+      { "name": "Pre and post-operative care", "line": "Rehabilitation after surgery, and physiotherapy before it to prevent muscle wasting." },
+      { "name": "Geriatric conditions", "line": "Joints and muscles that make everyday movement harder and sometimes painful with age." },
+      { "name": "Respiratory conditions", "line": "Chest physiotherapy after bronchitis, pneumonia or asthma, to help lung function." },
+      { "name": "Neurological conditions", "line": "Muscle weakness and impaired movement, with a specific exercise programme after a detailed assessment." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "treatments",
+    "fix": "treatments",
+    "heading": "Treatments we use",
+    "intro": "The eight treatments the practice lists.",
+    "items": ["Myofascial release", "Joint mobilisation", "Soft tissue massage", "Electrotherapy", "Dry needling", "Specific exercise programmes", "Rehabilitation", "K tape strapping"]
+  },
+  "about": {
+    "heading": "Two physiotherapists",
+    "paras": [
+      "Hasmita Gokal is the physiotherapist and owner of the practice. She graduated with a Bachelor of Physiotherapy from the University of KwaZulu-Natal in 2011, did community service at Christ the King Hospital in Ixopo, and from 2013 to 2019 worked at Freese, Clark and Storrar physiotherapists in Pietermaritzburg. She completed dry needling courses and her Diploma in Orthopaedic Manipulation Therapy in 2016, and moved to Durban in June 2019 to start her own private practice. Her keen interest is neuro-musculoskeletal conditions.",
+      "Mamta Bhagwandas joined the practice in January 2024. She qualified at Wits in 2003, did her community service at Chris Hani Baragwanath Hospital, and has since worked in private in-patient and outpatient facilities. Her interests are musculoskeletal, orthopaedic, neurological and chest conditions."
+    ],
+    "people": [
+      { "name": "Hasmita Gokal", "role": "Physiotherapist and owner" },
+      { "name": "Mamta Bhagwandas", "role": "Physiotherapist" }
+    ]
+  },
+  "contact": {
+    "phone": "031 309 1247",
+    "whatsapp": "073 360 7745",
+    "email": "info@durbanphysiotherapy.co.za",
+    "address": "42 Lilian Ngoyi Road (Windermere Road), Morningside, Durban, 4001",
+    "mapQuery": "Hasmita Gokal Physiotherapy, 42 Lilian Ngoyi Road, Morningside, Durban"
+  },
+  "visit": {
+    "heading": "42 Lilian Ngoyi Road, Morningside",
+    "intro": "Lilian Ngoyi Road is the old Windermere Road. Call 031 309 1247, or call or WhatsApp 073 360 7745."
+  },
+  "closing": {
+    "heading": "Book your first visit",
+    "text": "Send a request, call 031 309 1247 or WhatsApp 073 360 7745."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every condition and treatment written for patients, with local SEO for Morningside and Durban",
+      "An appointment request form, with call and WhatsApp on every screen",
+      "Both physios, their training and what a first visit involves, laid out the way you explain it in the room",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp, Instagram and Facebook messages and missed calls to the practice go into one inbox and get a first reply within a minute, even while you are with a patient.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour with your address, what you treat and how to book, takes appointment requests and hands anything clinical to you.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered appointment requests and missed sessions, so fewer patients drop off halfway through a course of treatment.",
+      "sv-booking-reminders": "Patients book from the website, Google and WhatsApp, and get confirmations and reminders before each session, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests, sessions booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so appointment requests reach your diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "office worker in Morningside with a stiff neck and headaches, looking for a physio nearby",
+    "scoreBefore": 76,
+    "issues": [
+      {
+        "title": "The WhatsApp button goes to a number that does not exist",
+        "pain": "Patients who would rather message than phone, often during work hours, tap WhatsApp and get an error, and there is no second try. Every one of them is a booking that goes to the next physio on Google.",
+        "now": "The WhatsApp link on every page is missing South Africa's country code, so WhatsApp reads it as +733 607 745, an invalid number, instead of 073 360 7745.",
+        "evidence": "<a href=\"https://wa.me/733607745\">  (home, About, Contact and every treatment page)",
+        "fix": "WhatsApp links to 27733607745, so it opens a chat with 073 360 7745 on the first screen, in the footer and in the bar at the bottom of the phone.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "No phone number on the first phone screen",
+        "pain": "Someone in pain who wants to speak to a physio today has to scroll past the conditions and the 'Why choose' section to find a number. On a phone, that is where most give up.",
+        "now": "The first screen has two buttons, 'Make Appointment' (to the form further down) and 'Book A Consult' (to the contact page). The first tap-to-call link sits below the conditions and the 'Your Well-Being, Our Priority' section.",
+        "evidence": "\"Make Appointment\" href=\"#appointment\"  |  \"Book A Consult\" href=\"/contact-hasmita-gokal-physiotherapy-durban/\"  |  first <a href=\"tel://0313091247\"> after \"Experienced Physio\"",
+        "fix": "Call 031 309 1247, WhatsApp and Request an appointment are all on the first screen, and stay in a bar at the bottom of the phone as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "The headline does not say what you treat",
+        "pain": "A patient searching 'physio for headaches Durban' lands on 'The Caring Hands You Deserve' and has to scroll to find out whether you treat their problem.",
+        "now": "The first screen says 'Welcome to Hasmita Gokal Physiotherapy Durban' in capitals above 'The Caring Hands You Deserve'. The nine conditions start a full screen lower.",
+        "evidence": "<h1>Welcome to Hasmita Gokal Physiotherapy Durban</h1>  |  <h2>The Caring Hands You Deserve</h2>",
+        "fix": "The first screen says 'Physiotherapy in Morningside, Durban' and names the conditions you treat, and the conditions are grouped by where it hurts, each with a button that asks about it.",
+        "target": "headline"
+      },
+      {
+        "title": "Some wording is hard to stand behind under the HPCSA's advertising rules",
+        "pain": "The HPCSA allows practitioners to advertise only if it is not untruthful, deceptive or misleading, and it frowns on testimonials and claims of superiority. A complaint can be built on wording like this, and careful patients discount it anyway.",
+        "now": "The home page quotes a patient calling you 'Literally the best Physiotherapist I have been to' and promises 'State-of-the-Art Facilities' with 'the latest technology'. The joint mobilisation page says 'we specialize in Joint Mobilisation'. The FAQ is written for another country: 'depending on your country/health system' and 'copays'.",
+        "evidence": "\"Literally the best Physiotherapist I have been to.\"  |  \"State-of-the-Art Facilities\"  |  \"equipped with the latest technology\"  |  \"we specialize in Joint Mobilisation\"  |  \"depending on your country/health system\"",
+        "fix": "The new site states facts only: who the two physios are, where they trained, what you treat and what a first visit involves. No quoted reviews, no superlatives, no promises about results.",
+        "target": "trust"
+      },
+      {
+        "title": "Your 28 photos of the rooms are hidden on a Gallery page",
+        "pain": "Patients want to see the room and the person before they book. The home page shows a cut-out portrait and nine clip-art icons, and the real photos of you at work sit on a page most visitors never open.",
+        "now": "The home page uses one portrait (Hasmita_Gokal_Physiotherapist_-_Durban.png, 400x600) and nine condition icons. The Gallery page holds 28 photos of the treatment room, waiting area and sessions.",
+        "evidence": "home: Hasmita_Gokal_Physiotherapist_-_Durban.png + *_icon.png x 9  |  /gallery-hasmita-gokal-durban-physiotherapy/: 28 photos, Hasmita-Gokal-Physiotherapy-Room.jpeg and others",
+        "fix": "Your own photos move behind the first screen, sit beside each group of conditions and fill a section on the rooms. At launch we would ask for a fresh set shot in daylight.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "42 Lilian Ngoyi Road (Windermere Road), Morningside, Durban, 4001",
+    "contact": {
+      "name": "Hasmita Gokal",
+      "role": "Physiotherapist and owner",
+      "salutation": "Dear Ms Gokal"
+    },
+    "contactRoute": "Named as physiotherapist and owner on https://durbanphysiotherapy.co.za/ and https://durbanphysiotherapy.co.za/about-hasmita-gokal-durban-physiotherapist/. Practice phone 031 309 1247, cell 073 360 7745, info@durbanphysiotherapy.co.za (all from the site footer).",
+    "headline": "More appointments from Morningside and Durban, straight from your website",
+    "subhead": "A practice with two experienced physiotherapists and real photos of a calm, well-kept room. But the WhatsApp button goes to an invalid number, the first phone screen has no phone number, and the photos are hidden on a Gallery page.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at durbanphysiotherapy.co.za as someone in Morningside with a stiff neck and headaches would, on a phone.",
+      "Here is what got between that patient and a booked appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your list of nine conditions and eight treatments, your own four steps for a first visit, and the photos of the rooms. All of it is worth putting on the front page."
+    ],
+    "plan": [
+      "A first screen that says physiotherapy in Morningside, Durban, with your own photos moving behind it, and Request an appointment, Call and WhatsApp under the thumb.",
+      "Your conditions grouped by where it hurts, each with a button that fills in the appointment request.",
+      "Both physios with their training in their own words, stated the way the HPCSA expects: facts, no superlatives, no quoted reviews.",
+      "Your four steps for a first visit, what to wear and whether you need a referral, before the patient has to ask.",
+      "A working WhatsApp link, every number as a tap link, a map and a footer with the address, email and socials."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests reach the practice with the patient's number, what it is for and when to call, so you can phone back between sessions." }
+    ]
+  }
+}

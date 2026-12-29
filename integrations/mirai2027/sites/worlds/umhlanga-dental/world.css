@@ -1,0 +1,297 @@
+/* Umhlanga Dental, Dr David Sykes (round 4, R20K brief).
+   The idea: water and light. Umhlanga's sea a block from Campbell Drive outside, Waterlase's laser and
+   water spray inside, and the logo's pale sea-blue tooth. One drawn waterline in the logo blue runs
+   through the page: it travels along the hero card twice and rests, then returns as the divider
+   between treatments and in the footer.
+   Gelasio (display) + Sarabun (text). Brand #73BCD9 (their CSS and logo) is the single accent;
+   the deep sea ink and every neutral are tinted toward it. */
+
+#site {
+  --ink: #12303c;            /* deep sea: darkest ink, tinted to the brand hue */
+  --ink-2: #0d2630;
+  --ink-3: #1b4252;
+  --sea: #73bcd9;            /* brand blue: waterline, chips, primary on dark */
+  --sea-d: #2a6f8b;          /* brand blue darkened for text on light (5.4:1) */
+  --sea-l: #d6ebf3;
+  --paper: #f3f7f8;
+  --white: #fcfdfd;
+  --mist: #e4eff3;
+  --text: #15262d;
+  --text-2: #475960;
+  --line: #cddde3;
+  --focus: #2a6f8b;
+  --serif: "Gelasio", Georgia, "Times New Roman", serif;
+  --sans: "Sarabun", "Segoe UI", system-ui, sans-serif;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M0 7 C 30 1, 50 1, 80 7 S 130 13, 160 7' fill='none' stroke='%2373bcd9' stroke-width='2'/%3E%3C/svg%3E");
+  position: relative;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.1rem/1.65 var(--sans);
+}
+:where(#site) :is(h1, h2, h3) { font-family: var(--serif); font-weight: 600; line-height: 1.06; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+:where(#site) h3 { font-size: 1.42rem; line-height: 1.2; }
+:where(#site) p { margin: 0; text-wrap: pretty; }
+:where(#site) a { color: inherit; }
+:where(#site) figure { margin: 0; }
+:where(#site) img { display: block; max-width: 100%; }
+:where(#site) :is(ul, ol, dl, dd) { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- buttons ---------- */
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 999px; border: 1.5px solid transparent;
+  font: 600 1.02rem/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; box-sizing: border-box; }
+.b-sea { background: var(--sea); color: var(--ink); }
+.b-ink { background: var(--ink); color: #fff; }
+.b-line { background: transparent; color: #fff; border-color: rgb(255 255 255 / .5); }
+.b-line-ink { background: transparent; color: var(--ink); border-color: var(--ink); }
+@media (hover: hover) {
+  .b-sea:hover { background: #fff; }
+  .b-ink:hover { background: var(--ink-3); }
+  .b-line:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .b-line-ink:hover { background: var(--ink); color: #fff; }
+}
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- the waterline ---------- */
+.tide { position: relative; height: 14px; overflow: hidden; }
+.tide svg { position: absolute; left: 0; top: 0; width: 200%; height: 14px; }
+.tide path { fill: none; stroke: var(--sea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* the signature: the wave travels along the line twice, then rests (transform only) */
+@keyframes tide-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.js .hero .tide-svg { animation: tide-run 5200ms linear 2 both; animation-delay: 900ms; }
+
+/* ---------- header ---------- */
+.top { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 30px; min-height: 84px; }
+.brand { display: flex; align-items: center; text-decoration: none; flex: none; }
+.brand img { width: auto; height: 50px; }
+.top-nav { display: flex; gap: 28px; margin-left: auto; }
+.top-nav a { text-decoration: none; font-weight: 500; font-size: 1rem; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color var(--k-ui) var(--k-out); }
+@media (hover: hover) { .top-nav a:hover { border-bottom-color: var(--sea); } }
+.top-call { font-weight: 600; text-decoration: none; padding: 8px 0; white-space: nowrap; color: var(--sea-d); }
+.top-book { min-height: 46px; padding: 0 20px; font-size: .97rem; }
+
+/* ---------- hero: the sea, with all type on one solid deep-sea card ---------- */
+.hero.k-poster { --k-poster-h: clamp(640px, calc(100svh - 140px), 860px); --ink: #12303c; --scrim: .38; --k-scrim-end: 60%; background-color: var(--ink); }
+.hero-in { align-self: end; padding-top: 48px; padding-bottom: 48px; }
+.card { max-width: 740px; padding: 38px 46px 34px; border-radius: 20px; background: var(--ink); color: #fff; box-shadow: 0 30px 60px -34px rgb(5 20 28 / .7); }
+.card .tide { width: 168px; margin-bottom: 22px; }
+.hero h1 { font-size: clamp(2.9rem, 4.7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 600; }
+.lede { margin-top: 18px; max-width: 52ch; font-size: 1.14rem; color: rgb(255 255 255 / .84); }
+.hero-proof { margin-top: 22px; --k-proof-bg: rgb(115 188 217 / .1); --k-proof-line: rgb(115 188 217 / .45); --k-proof-dot: var(--sea); }
+.hero .acts { margin-top: 26px; flex-wrap: nowrap; }
+.hero .acts .b { padding: 0 22px; }
+.hero-where { margin-top: 20px; font-size: .95rem; color: rgb(255 255 255 / .7); }
+.hero .k-vtoggle { --k-vt-top: auto; --k-vt-bottom: 24px; --k-vt-right: 24px; }
+
+/* ---------- practice and team ---------- */
+.practice { padding-top: 128px; padding-bottom: 112px; background: var(--paper); }
+.big { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.3vw, 3.1rem); line-height: 1.16; letter-spacing: -0.015em; max-width: 26ch; color: var(--ink); text-wrap: balance; }
+.practice-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; margin-top: 88px; align-items: start; }
+.practice-t h2 { font-size: clamp(2.3rem, 3.6vw, 3.3rem); color: var(--ink); }
+.practice-t p { margin-top: 18px; max-width: 54ch; color: var(--text-2); }
+.practice-t p:first-of-type { margin-top: 24px; }
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.person .ph { aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--mist); }
+.person .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.person h3 { margin-top: 18px; font-size: 1.5rem; color: var(--ink); }
+.role { margin-top: 4px; font-weight: 600; font-size: .98rem; color: var(--sea-d); }
+.person p:not(.role) { margin-top: 10px; font-size: 1rem; color: var(--text-2); }
+.refer { margin-top: 88px; padding-top: 34px; background: var(--wave) repeat-x left top / 160px 14px; display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+.refer h3 { font-size: 1.6rem; color: var(--ink); }
+.refer-l li { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.refer-l li:first-child { padding-top: 0; }
+.refer-l span { color: var(--text-2); font-size: 1rem; }
+.refer-l b { font-weight: 600; }
+.refer-l a { font-weight: 600; color: var(--sea-d); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .refer-l a:hover { text-decoration: underline; } }
+
+/* ---------- treatments: a brochure, not a grid ---------- */
+.treat { padding-top: 120px; padding-bottom: 128px; background: var(--white); }
+.treat-in { display: grid; grid-template-columns: 4fr 7fr; gap: 72px; align-items: start; }
+.treat-head { position: sticky; top: 32px; }
+.treat-head h2 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); color: var(--ink); }
+.treat-head p { margin-top: 20px; max-width: 34ch; color: var(--text-2); }
+.treat-head .b { margin-top: 32px; }
+.treat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.tr { padding: 34px 0 38px; background: var(--wave) repeat-x left top / 160px 14px; }
+.tr h3 { color: var(--ink); }
+.tr p { margin-top: 12px; color: var(--text-2); font-size: 1.04rem; }
+
+/* ---------- Waterlase: water and light ---------- */
+.laser { position: relative; background: var(--ink); color: #fff; padding-bottom: 112px; }
+.laser-ph { height: min(78svh, 760px); overflow: hidden; }
+.laser-ph img { width: 100%; height: 100%; object-fit: cover; }
+.laser-in { position: relative; margin-top: -240px; display: grid; grid-template-columns: 1fr minmax(0, 760px); gap: 64px; align-items: end; }
+.laser-side { padding-bottom: 8px; }
+.laser-side .tide { width: 168px; }
+.laser-side p { margin-top: 22px; font: 500 clamp(1.6rem, 2.4vw, 2.2rem)/1.2 var(--serif); max-width: 18ch; }
+.laser-side .b { margin-top: 28px; }
+.laser-plate { width: min(100%, 760px); box-sizing: border-box; padding: 52px 56px 48px; border-radius: 20px; background: var(--ink); }
+.laser-plate h2 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); }
+.laser-lead { margin-top: 18px; font-size: 1.2rem; color: rgb(255 255 255 / .86); max-width: 44ch; }
+.laser-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.laser-cols > div { padding-top: 26px; background: var(--wave) repeat-x left top / 160px 14px; }
+.laser-cols h3 { color: var(--sea); }
+.laser-cols p { margin-top: 12px; color: rgb(255 255 255 / .8); font-size: 1.03rem; }
+.laser-ask { margin-top: 36px; font-weight: 600; color: #fff; }
+
+/* ---------- first visit ---------- */
+.visit1 { padding-top: 136px; padding-bottom: 128px; background: var(--paper); }
+.fv-in { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.fv-ph { position: sticky; top: 32px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--mist); }
+.fv-ph img { width: 100%; height: 100%; object-fit: cover; }
+.fv-t h2 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); color: var(--ink); }
+.steps { margin-top: 44px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; gap: 4px 20px; padding: 26px 0; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); grid-row: span 2; font: 600 2.6rem/1 var(--serif); color: var(--sea-d); }
+.steps h3 { color: var(--ink); }
+.steps p { margin-top: 6px; color: var(--text-2); max-width: 56ch; }
+.steps a { color: var(--sea-d); font-weight: 600; }
+.nervous { margin-top: 40px; padding: 32px 36px; border-radius: 18px; background: var(--mist); }
+.nervous h3 { color: var(--ink); }
+.nervous p { margin-top: 10px; color: var(--text); max-width: 60ch; }
+
+/* ---------- fees and hours ---------- */
+.fees { padding-top: 128px; padding-bottom: 128px; background: var(--mist); }
+.fees-in { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; gap: 48px 72px; }
+.fees-head h2 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); color: var(--ink); }
+.fees-head p { margin-top: 20px; font-size: 1.18rem; max-width: 40ch; color: var(--text); }
+.fees-board { grid-column: 2; grid-row: 1 / span 2; align-self: start; padding: 44px 48px 40px; border-radius: 20px; background: var(--white); box-shadow: 0 1px 0 var(--line); }
+.fee-l li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0 24px; background: var(--wave) repeat-x left bottom / 160px 14px; }
+.fee-l li:last-child { background: none; padding-bottom: 8px; }
+.fee-l span { font-size: 1.16rem; font-weight: 500; }
+.fee-l b { font: 600 clamp(2rem, 3.2vw, 2.9rem)/1 var(--serif); color: var(--ink); white-space: nowrap; }
+.fee-l small { font: 500 1rem/1 var(--sans); color: var(--text-2); margin-right: 6px; }
+.fee-l .fee-q { font-size: 1.5rem; }
+.fee-note { margin-top: 24px; font-size: .96rem; color: var(--text-2); max-width: 60ch; }
+.fees-side { display: grid; gap: 36px; align-content: start; }
+.fees-side h3 { color: var(--ink); }
+.pay p { margin-top: 10px; color: var(--text-2); max-width: 44ch; }
+.hrs dl { margin-top: 12px; }
+.hrs dl div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); max-width: 420px; }
+.hrs dt { color: var(--text-2); }
+.hrs dd { font-weight: 600; }
+.hrs-note { margin-top: 10px; font-size: .96rem; color: var(--text-2); }
+
+/* ---------- emergencies ---------- */
+.sos { padding-top: 120px; padding-bottom: 120px; background: var(--ink); color: #fff; }
+.sos-in { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.sos-head h2 { font-size: clamp(2.4rem, 3.8vw, 3.6rem); }
+.sos-head p { margin-top: 20px; font-size: 1.18rem; color: rgb(255 255 255 / .86); max-width: 40ch; }
+.sos-head .acts { margin-top: 32px; }
+.sos-l li { padding: 28px 0; border-top: 1px solid rgb(255 255 255 / .18); }
+.sos-l li:first-child { border-top: 0; padding-top: 0; }
+.sos-l h3 { color: var(--sea); }
+.sos-l p { margin-top: 10px; color: rgb(255 255 255 / .82); max-width: 60ch; }
+
+/* ---------- request and visit ---------- */
+.req { padding-top: 128px; padding-bottom: 128px; background: var(--paper); }
+.req-in { display: grid; grid-template-columns: 6fr 5fr; gap: 64px; align-items: start; }
+.book { display: grid; gap: 18px; padding: 48px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); }
+.book h2 { font-size: clamp(2.3rem, 3.6vw, 3.3rem); color: var(--ink); }
+.book-lead { color: var(--text-2); margin-bottom: 6px; }
+.book label { display: grid; gap: 8px; font-weight: 600; font-size: 1rem; }
+.book :is(input, select) { box-sizing: border-box; width: 100%; min-height: 54px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper);
+  font: 400 1.05rem/1.2 var(--sans); color: var(--text); }
+.book :is(input, select):focus-visible { border-color: var(--sea-d); }
+.book button { justify-self: start; margin-top: 6px; }
+.book-note { font-size: .98rem; color: var(--text-2); }
+.book-note a { color: var(--sea-d); font-weight: 600; }
+.where-ph { aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: var(--mist); }
+.where-ph img { width: 100%; height: 100%; object-fit: cover; }
+.where h2 { margin-top: 36px; font-size: clamp(2.2rem, 3.4vw, 3.1rem); color: var(--ink); }
+.addr { margin-top: 14px; font-size: 1.2rem; }
+.ways { margin-top: 22px; }
+.ways li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ways span { color: var(--text-2); }
+.ways a { font-weight: 600; color: var(--sea-d); text-decoration: none; overflow-wrap: anywhere; text-align: right; }
+.mail-note { margin-top: 14px; font-size: .96rem; color: var(--text-2); }
+.where .acts { margin-top: 24px; }
+.where iframe { width: 100%; min-height: 320px; border: 0; border-radius: 16px; margin-top: 20px; }
+
+/* ---------- footer ---------- */
+.foot { padding-top: 96px; padding-bottom: 40px; background: var(--ink-2); color: #fff; }
+.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; }
+.foot-h { font: 600 clamp(2.3rem, 4vw, 3.8rem)/1.05 var(--serif); max-width: 16ch; }
+.foot .tide { margin-top: 56px; }
+.foot .tide svg { width: 100%; }
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 48px; }
+.foot-grid h3 { font: 600 1.05rem/1.3 var(--sans); color: var(--sea); }
+.foot-grid p { margin-top: 12px; color: rgb(255 255 255 / .82); font-size: 1rem; }
+.foot-grid a { text-decoration: none; }
+@media (hover: hover) { .foot-grid a:hover { text-decoration: underline; } }
+.social { display: flex; gap: 18px; }
+.foot-base { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .14); display: grid; gap: 10px; font-size: .94rem; color: rgb(255 255 255 / .7); }
+
+/* ---------- dock (phones) ---------- */
+.dock { grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--ink); }
+.dock a { display: grid; place-items: center; min-height: 50px; border-radius: 999px; font: 600 1rem/1 var(--sans); text-decoration: none; color: #fff; background: rgb(255 255 255 / .1); }
+#site .dock a.dock-book { background: var(--sea); color: var(--ink); }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  .top-nav { display: none; }
+  .top-call { margin-left: auto; }
+  .practice-grid, .refer, .treat-in, .fv-in, .fees-in, .sos-in, .req-in { grid-template-columns: 1fr; gap: 48px; }
+  .treat-head, .fv-ph { position: static; }
+  .fv-ph { aspect-ratio: 16 / 10; }
+  .fees-board { grid-column: auto; grid-row: auto; }
+  .laser-in { grid-template-columns: 1fr; gap: 0; }
+  .laser-side { order: 2; padding: 40px 0 0; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- phone (P14 Phone Stage) ---------- */
+@media (max-width: 640px) {
+  #site { font-size: 1.06rem; }
+  .top-in { min-height: 64px; gap: 10px; }
+  .brand img { height: 40px; }
+  .top-book { display: none; }
+  .top-call { font-size: .98rem; padding: 9px 15px; border: 1.5px solid var(--sea-d); border-radius: 999px; }
+  .hero.k-stage { --k-stage-media: 25svh; --k-stage-bg: var(--ink); --k-stage-ink: #fff; --k-stage-overlap: 34px; --k-stage-radius: 18px; background: var(--paper); padding-bottom: 8px; }
+  .hero-in { padding: 20px 20px 20px; }
+  .card { max-width: none; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .card .tide { width: 120px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(2.25rem, 10vw, 2.6rem); line-height: 1.04; }
+  .lede, .hero-where { display: none; }
+  .hero-proof { margin-top: 14px; gap: 6px; }
+  .hero-proof li { font-size: .82rem; min-height: 30px; padding: 0 10px; }
+  .hero .acts { flex-wrap: wrap; }
+  .hero .acts { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero .acts .b { min-height: 50px; padding: 0 12px; font-size: .98rem; }
+  .hero .acts .act-main { grid-column: 1 / -1; }
+  .practice { padding-top: 88px; padding-bottom: 80px; }
+  .practice-grid { margin-top: 56px; }
+  .team { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .team .person:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 42% 1fr; gap: 0 18px; align-items: end; }
+  .team .person:first-child .ph { grid-row: span 3; }
+  .person h3 { font-size: 1.3rem; }
+  .refer { margin-top: 64px; }
+  .refer-l li { grid-template-columns: 1fr auto; gap: 2px 16px; }
+  .refer-l span { grid-column: 1 / -1; font-size: .94rem; }
+  .treat, .visit1, .fees, .sos, .req { padding-top: 88px; padding-bottom: 88px; }
+  .treat-list { grid-template-columns: 1fr; }
+  .tr { padding: 28px 0 30px; }
+  .laser { padding-bottom: 72px; }
+  .laser-ph { height: 62vw; min-height: 240px; }
+  .laser-in { margin-top: -48px; }
+  .laser-plate { padding: 32px 24px 30px; }
+  .laser-cols { grid-template-columns: 1fr; gap: 28px; margin-top: 30px; }
+  .steps li { grid-template-columns: 44px 1fr; gap: 4px 14px; }
+  .steps li::before { font-size: 2rem; }
+  .nervous { padding: 26px 22px; }
+  .fees-board { padding: 26px 22px 24px; }
+  .fee-l li { flex-wrap: wrap; gap: 4px 16px; padding: 18px 0 22px; }
+  .fee-l span { font-size: 1.05rem; }
+  .sos-head .acts .b { flex: 1 1 100%; }
+  .book { padding: 30px 22px; }
+  .book button { justify-self: stretch; }
+  .where .acts .b { flex: 1 1 auto; }
+  .foot { padding-top: 72px; padding-bottom: 96px; }
+  .foot-top .acts .b { flex: 1 1 100%; }
+  .foot-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero .tide-svg { animation: none; }
+}

@@ -1,0 +1,254 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Dedicated Freight, to the top">{{logo}}</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#route">Services</a><a href="#freight-quote">Get a quote</a><a href="#people">About us</a><a href="#visit">Contact</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone"><span class="call-num">{{phone}}</span><span class="call-short">Call</span></a>
+    <a class="b b-blue b-sm k-press top-quote" href="#enquire">Request a quote</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="none" data-hero data-fix="headline value-prop title mobile" aria-labelledby="h1">
+  <div class="k-bg">{{video:port}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="plate">
+      <h1 id="h1">Durban clearing and forwarding since 1993</h1>
+      <p class="hero-fact">Customs clearing and freight forwarding by sea, air, road and rail, for clients across the SADC region.</p>
+      <ul class="k-proof hero-proof">
+        <li>Since 1993</li>
+        <li>SARS AEO accredited</li>
+        <li>91 countries, 5 continents</li>
+      </ul>
+      <div class="acts">
+        <a class="b b-sky k-press" href="#enquire">Request a freight quote</a>
+        <a class="b b-ghost k-press hero-call" href="{{tel}}" data-fix="call phone"><span class="cl-full">Call {{phone}}</span><span class="cl-short">Call</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="freight-quote" aria-labelledby="quote-h">
+  <div class="k-wrap quote-in">
+    <div class="quote-main">
+      <h2 id="quote-h">Where is it going?</h2>
+      <p class="quote-lead">Tell us how it is moving, where it is coming from and where it is going. Our team will come back to you with a detailed quote.</p>
+      <form class="qform" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="quote-h">
+        <fieldset class="modes">
+          <legend>How is it moving?</legend>
+          <label class="mode"><input type="radio" name="mode" value="Sea, full container (FCL)" checked><span>Sea, FCL</span></label>
+          <label class="mode"><input type="radio" name="mode" value="Sea, shared container (LCL)"><span>Sea, LCL</span></label>
+          <label class="mode"><input type="radio" name="mode" value="Air freight"><span>Air</span></label>
+          <label class="mode"><input type="radio" name="mode" value="Road, local or cross-border"><span>Road</span></label>
+          <label class="mode"><input type="radio" name="mode" value="Rail"><span>Rail</span></label>
+          <label class="mode"><input type="radio" name="mode" value="Not sure yet"><span>Not sure</span></label>
+        </fieldset>
+        <div class="legs">
+          <label class="leg">From<input type="text" name="origin" placeholder="e.g. Shanghai or Mumbai" required></label>
+          <span class="leg-line" aria-hidden="true"><i></i></span>
+          <label class="leg">To<input type="text" name="destination" placeholder="e.g. Durban or Lusaka" required></label>
+        </div>
+        <label class="who">Phone or email<input type="text" name="contact" autocomplete="tel" inputmode="email" placeholder="So we can send the quote" required></label>
+        <input type="hidden" name="service" value="">
+        <p class="picked" data-picked hidden></p>
+        <button class="b b-blue k-press" type="submit">Send my quote request</button>
+        {{formmsg}}
+      </form>
+    </div>
+    <aside class="prep" aria-labelledby="prep-h">
+      <h3 id="prep-h">Have these ready</h3>
+      <ul class="docs">
+        <li>Commercial invoice</li>
+        <li>Packing list</li>
+        <li>Bill of lading (sea), air waybill (air) or CMR (road and rail)</li>
+        <li>Import or export permits, and certificates of origin</li>
+      </ul>
+      <p class="prep-note">Not sure what applies? Our team assists in preparing and submitting all the paperwork.</p>
+      <div class="times">
+        <div class="time"><b>1 to 2 days</b><span>Airfreight generally clears within</span></div>
+        <div class="time"><b>3 to 5 days</b><span>Seafreight, after the vessel arrives</span></div>
+      </div>
+      <p class="times-note">Clearance time depends on the cargo, the accuracy of the documents and the customs workload.</p>
+      <p class="prep-call">Rather talk it through? <a href="{{tel}}" data-fix="call phone">Call {{phone}}</a></p>
+    </aside>
+  </div>
+</section>
+
+<section class="route" id="route" data-fix="services pages seo" aria-labelledby="route-h">
+  <div class="k-wrap route-in">
+    <div class="route-side">
+      <h2 id="route-h">From quote to delivery</h2>
+      <p class="route-lead">From customs clearing to road transport, we manage the whole process: documentation, clearance and final delivery, by sea, air, road and rail.</p>
+      <a class="b b-sky k-press" href="#enquire">Request a freight quote</a>
+    </div>
+    <div class="stops-wrap" data-route>
+    <span class="rl-track" aria-hidden="true"><span class="rl-fill"></span><span class="rl-dot"></span></span>
+    <ol class="stops">
+      <li class="stop">
+        <h3>Before it moves</h3>
+        <p>We explain the regulations and procedures, define the tariff classification of your goods and determine HS codes, so the duties payable are known up front. We also audit import and export shipments free of charge: if we find a discrepancy, we advise you and help resolve it.</p>
+        <p class="tags">Consultancy, shipment audits, HS codes, SARS Customs refunds</p>
+        <button type="button" class="pick k-press" data-pick="Consultancy or an audit">Ask about an audit</button>
+      </li>
+      <li class="stop">
+        <h3>Paperwork and permits</h3>
+        <p>We register importers and exporters with SARS Customs, including the importer or exporter code, and register you with SARS bond stores and rebate stores. We apply for ITAC permits, LOA and SADC certificates, and NRCS certificates. Let us do the paperwork.</p>
+        <p class="tags">Registrations, ITAC permits, NRCS, LOA and SADC certificates</p>
+        <button type="button" class="pick k-press" data-pick="Registrations and permits">Ask about registrations</button>
+      </li>
+      <li class="stop">
+        <h3>Customs clearance</h3>
+        <p>As an accredited customs clearing agent, we process documentation for imports and exports by sea, air, road and rail at any customs office in South Africa, with electronic clearances, packing and unpacking under customs supervision, and post-shipment formalities.</p>
+        <p class="tags">Customs clearing, imports, exports</p>
+        <button type="button" class="pick k-press" data-pick="Customs clearance">Quote for clearance</button>
+      </li>
+      <li class="stop">
+        <h3>Forwarding by sea, air, road and rail</h3>
+        <p>Sea freight (full and shared containers), air freight and trucking, with border clearance. Smaller shipments go together by air, sea or road through our approved service providers, the most cost-effective way to move them, from just about anywhere in the world to South Africa.</p>
+        <p class="tags">Freight forwarding, cargo consolidation, FCL and LCL</p>
+        <button type="button" class="pick k-press" data-pick="Freight forwarding">Quote for forwarding</button>
+      </li>
+      <li class="stop">
+        <h3>Through South Africa and beyond</h3>
+        <p>Cargo arriving in South Africa for neighbouring countries is moved on at cost-effective rates. Our road bond facility carries goods across borders under customs control, so duties and taxes are only payable once they leave the bonded system.</p>
+        <p class="tags">Road bond facility, in-transit handling, cargo distribution</p>
+        <button type="button" class="pick k-press" data-pick="Road bond or in-transit cargo">Quote for in-transit cargo</button>
+      </li>
+      <li class="stop">
+        <h3>Storage and delivery</h3>
+        <p>Bond and free warehousing, and road transport that moves your cargo from collection to final delivery, with regular shipment updates from dispatch to delivery.</p>
+        <p class="tags">Warehousing, road transport</p>
+        <button type="button" class="pick k-press" data-pick="Warehousing or road transport">Quote for storage or transport</button>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="reach k-poster" data-scrim="left" aria-labelledby="reach-h">
+  <div class="k-bg">{{pic:aerial}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap reach-in">
+    <h2 id="reach-h">Represented in 91 countries, within 5 continents</h2>
+    <p>Strong partnerships with shipping lines, airlines, network partners and road carriers worldwide, and clients across the SADC region. Coordinated from our office in Windermere, Durban.</p>
+  </div>
+</section>
+
+<section class="people" id="people" data-fix="about team trust" aria-labelledby="people-h">
+  <div class="k-wrap people-in">
+    <div class="people-t">
+      <h2 id="people-h">Founded in 1993, still run by its founders</h2>
+      <p class="people-lead">Founding directors Ravi Govindasami and Maxi Kistan established Dedicated Freight in 1993 through their shared passion for the industry, and have headed the company since.</p>
+      <p>Most of our staff have been with us for between 10 and 20 years. Integrity, transparency and communication form the Dedicated Freight ethos.</p>
+      <figure class="md">
+        {{pic:ravi}}
+        <figcaption><b>Ravi Govindasami</b>Managing Director. Leads logistics and trading operations: supply chains, partnerships, compliance and global market expansion.</figcaption>
+      </figure>
+    </div>
+    <div class="crew">
+      <h3>The team</h3>
+      <ul class="manifest">
+        <li><b>Ravi Govindasami</b><span>Managing Director</span></li>
+        <li><b>Max Kistan</b><span>Operations Director</span></li>
+        <li><b>Logan Nair</b><span>Admin Manager</span></li>
+        <li><b>Leslie Moodley</b><span>Imports and exports</span></li>
+        <li><b>Clive Govender</b><span>Controller</span></li>
+        <li><b>Theresh Pillay</b><span>Assistant Controller</span></li>
+        <li><b>Kathigan Chetty</b><span>Assistant Controller</span></li>
+        <li><b>Priscilla Munien</b><span>Receptionist</span></li>
+        <li><b>David Mpulo</b><span>Accounts Admin</span></li>
+        <li><b>Nicholas Govindasami</b><span>Sales and marketing</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="k-wrap">
+    <ul class="creds" aria-label="Accreditation and associations">
+      <li><b>SARS AEO</b>Accredited company</li>
+      <li><b>SAFFA</b>South African Freight Forwarders Association</li>
+      <li><b>DCCI</b>Durban Chamber of Commerce and Industry</li>
+      <li><b>JCCI</b>Johannesburg Chamber of Commerce and Industry</li>
+      <li><b>SARS and Transnet</b>Fully credited with both, and other compliance authorities</li>
+    </ul>
+  </div>
+</section>
+
+<section class="legacy" id="legacy" data-fix="photos" aria-labelledby="legacy-h">
+  <div class="k-wrap legacy-in">
+    <figure class="lib k-curtain">{{pic:library}}<figcaption>A SAPESI mobile library bus, from dedicatedfreight.co.za.</figcaption></figure>
+    <div class="legacy-t">
+      <h2 id="legacy-h">The freight behind a mobile library</h2>
+      <p class="legacy-lead">We are the logistics and clearing partner of SAPESI, the South African Primary Education Support Initiative, whose Mobile Library Project serves rural and semi-rural areas with no library services.</p>
+      <p>We handle the mobile library buses coming into South Africa from Japan, and the English books donated and collected by Sony staff worldwide.</p>
+    </div>
+  </div>
+  <div class="k-wrap">
+    <ul class="words" aria-label="What clients say, from dedicatedfreight.co.za">
+      <li><blockquote><p>Dedicated Freight is our shipping department</p></blockquote><span>Glenn Staples</span></li>
+      <li><blockquote><p>Dedicated Freight is our partners from inception of the Mobile Library Project</p></blockquote><span>Tadashi Hasunuma</span></li>
+      <li><blockquote><p>Excellent Service and wonderful team of staff</p></blockquote><span>Kelly Dobrowski</span></li>
+    </ul>
+    <p class="words-src">Client words as published on dedicatedfreight.co.za.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Sutton Square, Windermere</h2>
+      <p class="visit-addr">306 Mathews Meyiwa Road, Sutton Square, Windermere, Durban, 4001.</p>
+      <div class="acts">
+        <a class="b b-blue k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=-29.820391%2C31.028329" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="306 Mathews Meyiwa Road, Windermere, Durban">Show the map</button>
+      </div>
+    </div>
+    <dl class="ways">
+      <div><dt>Phone</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      <div><dt>GPS</dt><dd>-29.820391, 31.028329</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-top">
+    <div class="foot-brand">
+      <span class="foot-logo">{{logo}}</span>
+      <p class="foot-h">Tell us what you are moving.</p>
+      <div class="acts">
+        <a class="b b-sky k-press" href="#enquire">Request a freight quote</a>
+        <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h3>Contact</h3>
+        <p><a href="{{tel}}">{{phone}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>306 Mathews Meyiwa Road<br>Sutton Square, Windermere<br>Durban, 4001</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=-29.820391%2C31.028329" rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <p><a href="#route">Customs clearance</a><br><a href="#route">Freight forwarding</a><br><a href="#route">Road bond and in-transit</a><br><a href="#route">Registrations and permits</a><br><a href="#route">Warehousing and road transport</a></p>
+      </div>
+      <div>
+        <h3>Accredited</h3>
+        <p>SARS AEO accredited company<br>Member of SAFFA, DCCI and JCCI</p>
+      </div>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Dedicated Freight and Trading (Pty) Ltd, clearing and forwarding from Durban since 1993.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="#enquire" class="dock-quote">Get a freight quote</a>
+</nav>

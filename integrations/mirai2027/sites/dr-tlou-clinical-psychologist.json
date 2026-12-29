@@ -1,0 +1,210 @@
+{
+  "slug": "dr-tlou-clinical-psychologist",
+  "name": "Dr Tlou Clinical Psychologist",
+  "domain": "tloupsychologist.co.za",
+  "date": "29 December 2026",
+  "leadId": "w-dr-tlou-clinical-psychologist",
+  "deployName": "tlou-psychologist-preview",
+  "family": "health",
+  "schemaType": "MedicalBusiness",
+  "brand": {
+    "primary": "#543822",
+    "logo": "https://tloupsychologist.co.za/wp-content/uploads/2019/12/Dr-Tlou-Logo.png"
+  },
+  "seo": {
+    "title": "Clinical psychologist in Centurion | Dr Emmanuel Tlou",
+    "description": "Dr Emmanuel Tlou, clinical psychologist in Zwartkop, Centurion. Individual, couples, pre-marital and family therapy. Mondays to Thursdays from 17:00."
+  },
+  "nav": [
+    ["#services", "Therapy"],
+    ["#corporate", "Corporate"],
+    ["#about", "About Dr Tlou"],
+    ["#fees", "Fees"]
+  ],
+  "hero": {
+    "headline": "Clinical psychologist in Centurion",
+    "lede": "Dr Emmanuel Tlou sees adults and adolescents at his practice in Zwartkop, Centurion, Monday to Thursday from 17:00. He qualified as a clinical psychologist in 1992 and has been in private practice since 2006.",
+    "facts": [
+      { "icon": "pin", "text": "80 Phyllite Avenue, Zwartkop Ext 5, Centurion" },
+      { "icon": "clock", "text": "Mondays to Thursdays from 17:00" },
+      { "icon": "phone", "text": "071 450 7972" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 071 450 7972",
+    "formTitle": "Request an appointment",
+    "formLead": "Leave your name and number and say what you would like to book. The practice will contact you to arrange a time.",
+    "formNote": "Please keep the details of what you are going through for your first session.",
+    "submit": "Send my request",
+    "dock": "Request",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "What you would like to book", "type": "select", "options": [
+        "Individual psychotherapy or counselling",
+        "Couples or marital therapy",
+        "Pre-marital counselling",
+        "Family therapy",
+        "HIV and AIDS counselling",
+        "Corporate consulting"
+      ] },
+      { "name": "pay", "label": "Paying by", "type": "select", "options": [
+        "Medical aid",
+        "Cash or card",
+        "My employer (corporate)"
+      ] }
+    ]
+  },
+  "services": {
+    "heading": "Therapeutic services",
+    "navLabel": "Therapy",
+    "intro": "Dr Tlou works brief term, usually between 4 and 8 sessions of 50 minutes, with adults and adolescents from 13 years.",
+    "items": [
+      { "name": "Individual psychotherapy and counselling", "line": "Stress and adjustment, anxiety, depression, trauma and other emotional problems." },
+      { "name": "Couples and marital therapy", "line": "For two people in a love relationship at any stage, married or not, gay or straight. Usually 4 to 8 sessions." },
+      { "name": "Pre-marital counselling", "line": "Typically four sessions, ending with a relationship contract the couple draw up together." },
+      { "name": "Family therapy", "line": "A 2-hour assessment with the whole family, a feedback session, then four to eight sessions." },
+      { "name": "HIV and AIDS counselling", "line": "Pre-test and post-test counselling, supportive psychotherapy and bereavement counselling for survivors." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "corporate",
+    "fix": "corporate",
+    "heading": "Corporate consulting",
+    "intro": "Services for organisations, as listed on the practice's own site.",
+    "items": [
+      "Managing the Employee Wellness Programme",
+      "HIV/AIDS management",
+      "Coaching",
+      "Trauma debriefing",
+      "Team building and group facilitation"
+    ]
+  },
+  "about": {
+    "heading": "About Dr Tlou",
+    "paras": [
+      "Dr Tlou qualified as a clinical psychologist in 1992 and has been in private practice since 2006. Before that he was a clinical psychologist and Manager: Employee Wellness in the public service, a student counsellor at the University of the North, a human resources consultant at Arivia.com (a business unit of Transnet), and a clinical psychologist at Chris Hani Baragwanath and Tara H. Moross Centre hospitals.",
+      "He is past chairperson (2004 to 2006) of the South African Society for Clinical Psychology, a Member of Executive of PsySSA since 2007, past President of PsySSA (2010 to 2011), and an International Affiliate member of the American Psychological Association since 2005."
+    ],
+    "people": [
+      { "name": "Dr Emmanuel Tlou", "role": "Clinical Psychologist" }
+    ]
+  },
+  "contact": {
+    "phone": "071 450 7972",
+    "email": "drtlou@tloupsychologist.co.za",
+    "address": "80 Phyllite Avenue, Zwartkop Ext 5, Centurion",
+    "mapQuery": "80 Phyllite Avenue, Zwartkop, Centurion",
+    "hours": [
+      ["Mondays to Thursdays", "From 17:00"],
+      ["Saturdays", "By special arrangement"],
+      ["Public holidays", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "The rooms in Zwartkop",
+    "intro": "The practice is in Zwartkop, Centurion, and is accessible to clients from the wider Tshwane area and Midrand."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "Consulting hours are Mondays to Thursdays from 17:00, and Saturdays by special arrangement."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "premium": true,
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people looking for a psychologist in Centurion, with local SEO",
+      "Private appointment requests that reach your inbox, with the service and how the client pays",
+      "Your therapies, fees and intake forms explained the way you would in a first phone call",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, messages and missed calls from people who reach out after hours go into one inbox and get a polite acknowledgement within a minute, so nobody is left wondering whether you saw it.",
+      "sv-ai-agents": "Answers practical questions on WhatsApp and the website at any hour (hours, fees, medical aid, forms, directions), books appointment requests and hands anything personal over to you.",
+      "sv-whatsapp-followups": "A gentle WhatsApp follow-up when an appointment request or an enquiry has not been answered, so fewer people who took the step of asking drift away.",
+      "sv-booking-reminders": "Clients request a session from the website, Google or WhatsApp and get a confirmation and a reminder, which helps with the 24-hour cancellation rule.",
+      "sv-owner-report": "Every Monday one short report by email or WhatsApp: new appointment requests, sessions booked and anything waiting for your reply.",
+      "sv-integrations": "Connects the tools you already use, such as your diary and your claims administrators' system, so details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "adult in Centurion looking for a psychologist, often after work hours",
+    "scoreBefore": 55,
+    "issues": [
+      {
+        "title": "The phone number can't be tapped",
+        "pain": "Someone who has finally decided to phone a psychologist is usually on a phone. If the number is plain text, every extra step is a chance to put it off again.",
+        "now": "071 450 7972 is shown in the footer of every page, but as plain text. There is no tap-to-call link anywhere on the homepage.",
+        "evidence": "tel: links on the homepage: 0  |  Call  071 450 7972",
+        "fix": "Call 071 450 7972 is a tap-to-call button in the header and on the first screen, and on phones a Call and Request bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "No way to request an appointment, only a general message form",
+        "pain": "A message box asks the visitor to work out what to write. Requests arrive without the service or how the client will pay, which means more back and forth before a first session.",
+        "now": "The only way in online is a 'Get In Touch' form (name, email, number, message) and a 'Contact Me Today!' button.",
+        "evidence": "Get In Touch  Name  Email Address  Contact Number  Message  Submit  |  >Contact Me Today!<",
+        "fix": "A four-field appointment request (name, number, which service and how you will pay), reachable from the first screen. Corporate enquiries are picked in the same form.",
+        "target": "booking"
+      },
+      {
+        "title": "The Facebook and X icons go nowhere",
+        "pain": "A visitor checking whether the practice is current taps a social icon and nothing happens. It makes a careful practice look unfinished.",
+        "now": "Both social icons in the footer link to '#', on every page.",
+        "evidence": "<a href=\"#\" class=\"icon\"> ... Facebook  |  <a href=\"#\" class=\"icon\"> ... X",
+        "fix": "The new footer carries only links that work: call, email, directions, and the practice's intake forms. Social links can be added once the profiles exist.",
+        "target": "contact"
+      },
+      {
+        "title": "A typo in the qualifications heading",
+        "pain": "Qualifications are where a new client decides to trust a psychologist. A misspelt heading there is the one place it costs the most.",
+        "now": "The About page lists the DPhil, MPhil and MA under a misspelt heading.",
+        "evidence": "Academic Qialifications",
+        "fix": "Dr Tlou's qualifications and professional roles are set out in a proofread timeline on the homepage, from 1987 to his PsySSA presidency.",
+        "target": "about"
+      },
+      {
+        "title": "Evening hours and fees are hard to find",
+        "pain": "Working people need to know you see clients after work, and what a session costs, before they call. Both are on the site but easy to miss.",
+        "now": "The consulting hours sit halfway down the homepage under the service lists, and the fees are a separate page. The page has no meta description for Google to show.",
+        "evidence": "Consulting Hours  Mondays to Thursdays: From 17:00  |  <title>Dr Tlou|Clinical Psychologist  (no meta description)",
+        "fix": "Mondays to Thursdays from 17:00 is on the first screen, and the 2027 tariffs, medical aid and cancellation rules have their own section on the homepage.",
+        "target": "hours"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "80 Phyllite Avenue, Zwartkop Ext 5, Centurion",
+    "contact": {
+      "name": "Dr Emmanuel Tlou",
+      "role": "Clinical Psychologist",
+      "salutation": "Dear Dr Tlou"
+    },
+    "contactRoute": "drtlou@tloupsychologist.co.za or 071 450 7972, both published on https://tloupsychologist.co.za/contact-us/. The footer reads 'Designed for Dr Emmanuel Tlou'.",
+    "headline": "Make it easy for people to take the first step after work",
+    "subhead": "More than 30 years as a clinical psychologist, a past presidency of PsySSA and evening hours that suit working clients. But the number can't be tapped, there is no way to request an appointment, and the hours and fees are easy to miss.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at tloupsychologist.co.za as an adult in Centurion looking for a psychologist would, on a phone.",
+      "Here is what stands between that person and a first appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your service pages explain how each therapy runs, session by session, more clearly than most practices do. That writing belongs on the homepage."
+    ],
+    "plan": [
+      "A first screen that says clinical psychologist in Centurion, shows your evening hours and has Request an appointment and Call buttons.",
+      "Each therapy explained the way your service pages do, including how the first session runs.",
+      "Your 2027 tariffs, medical aid and cancellation rules in one clear section, with the intake forms beside them.",
+      "A private appointment request (name, number, service, how you pay) that lands in your inbox.",
+      "Your qualifications and professional roles as a proofread timeline, and a footer where every link works."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests arrive with the service and how the client pays, so one call back can set up the first session." }
+    ]
+  }
+}

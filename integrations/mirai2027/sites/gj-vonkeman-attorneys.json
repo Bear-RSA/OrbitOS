@@ -1,0 +1,188 @@
+{
+  "slug": "gj-vonkeman-attorneys",
+  "name": "GJ Vonkeman Attorneys",
+  "domain": "vonkeman.co.za",
+  "date": "29 December 2026",
+  "leadId": "d-gj-vonkeman-attorneys",
+  "deployName": "vonkeman-preview",
+  "family": "legal",
+  "schemaType": "LegalService",
+  "sources": [
+    "https://www.attorneys.co.za/CompanyHomePage.asp?CompanyID=392 (firm profile, last updated 24 December 2026: phone, email, Docex, hours, languages, areas of practice, LPC number, address, postal address, directions, description)",
+    "https://www.attorneys.co.za/AttorneyHomePage.asp?AttorneyID=1047&CompanyID=392 (Gert-Juul Vonkeman: qualifications, history, cell number, LPC number)",
+    "vonkeman.co.za fetched 29 December 2026: LiteSpeed 'Index of /' listing only"
+  ],
+  "brand": {
+    "primary": "#1f3a2f",
+    "logo": "https://www.attorneys.co.za/ImageUploads/GJ-Vonkeman-Attorneys-Vryheid-Logo-6bb905.jpg",
+    "source": "Logo: the firm's own upload on its attorneys.co.za profile (600x139 JPG, black on white; the builder knocks out the white). The logo is pure black (#0d0d0d sampled), so the green is taken from the firm's own leadlight front door in its uploaded photo (#627c6a sampled) and deepened to #1f3a2f for the plate and footer."
+  },
+  "seo": {
+    "title": "GJ Vonkeman Attorneys | Attorneys in Vryheid since 1998",
+    "description": "Vryheid attorneys since 1998 at 211 Mark Street, behind the Magistrates Court. General practice, conveyancing and debt collections. Call 034 980 7545."
+  },
+  "nav": [
+    ["#firm", "The firm"],
+    ["#practice", "Practice"],
+    ["#visit", "Find us"],
+    ["#enquire", "Consultation"]
+  ],
+  "hero": {
+    "headline": "Attorneys in Vryheid since 1998",
+    "lede": "A small, hands-on practice at 211 Mark Street, directly behind the Vryheid Magistrates Court. General practice, conveyancing and debt collections.",
+    "facts": [
+      { "icon": "pin", "text": "211 Mark Street, Vryheid" },
+      { "icon": "phone", "text": "034 980 7545" },
+      { "icon": "clock", "text": "Monday to Friday, 08:00 to 17:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 034 980 7545",
+    "formTitle": "Request a consultation",
+    "formLead": "Tell us who you are and what the matter is about. The office will phone you to arrange a consultation at 211 Mark Street.",
+    "formNote": "Please do not send documents or case details here. We will ask for what we need when we call.",
+    "submit": "Send my request",
+    "dock": "Consult",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "matter", "label": "What is it about?", "type": "select", "options": ["Buying or selling property", "Divorce, maintenance or family", "A will or a deceased estate", "Collecting a debt", "Business or contracts", "A court matter or a claim", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "Practice",
+    "navLabel": "Practice",
+    "intro": "From its general practice the firm has grown a conveyancing department and a debt-collections department, serving individuals and businesses.",
+    "items": [
+      { "name": "General practice", "line": "Family matters, wills and estates, contracts and litigation in the magistrates' courts and the High Court." },
+      { "name": "Conveyancing", "line": "Property transfers, sectional title, servitudes and leases." },
+      { "name": "Debt collections", "line": "A dedicated department, run by a full-time paralegal since 2000." },
+      { "name": "Family law", "line": "Divorce, divorce mediation, maintenance, custody, access to children, adoption, antenuptial contracts and domestic violence." },
+      { "name": "Wills and estates", "line": "Wills, deceased estates, trusts and curatorship." },
+      { "name": "Business and contracts", "line": "Company law and registrations, shareholders and partnership agreements, sale of a business, leases, insolvency, liquidations and sequestrations." },
+      { "name": "Litigation and claims", "line": "Civil, criminal and labour matters, personal injury and Road Accident Fund claims." },
+      { "name": "Agriculture and land", "line": "Agriculture, land claims, land rights, water law and forestry." }
+    ]
+  },
+  "about": {
+    "heading": "A small, hands-on firm",
+    "paras": [
+      "GJ Vonkeman Attorneys commenced business on 25 May 1998. From its general practice it developed a conveyancing department and a debt-collections department.",
+      "The legal work is personally undertaken by the professional staff, supported by skilled support staff. The firm comprises 2 attorneys, 2 paralegals, an articled clerk, secretarial staff and an office manager.",
+      "Gert-Juul Vonkeman obtained the degrees B Proc and LLB in 1991 and 1993 and finalised his articles of clerkship in 1993, in Bloemfontein. He served his compulsory military service as a military legal adviser, began practising in Vryheid in 1995 and, after three years as a professional assistant and in partnership, started the firm. He is its proprietor."
+    ],
+    "people": [
+      { "name": "Gert-Juul Vonkeman", "role": "Director and proprietor, B Proc, LLB" },
+      { "name": "Kathleen O'Halloran", "role": "Paralegal, running the debt-collection department since 2000" }
+    ]
+  },
+  "contact": {
+    "phone": "034 980 7545",
+    "email": "gjv@vonkeman.co.za",
+    "address": "211 Mark Street, Vryheid, 3100",
+    "mapQuery": "211 Mark Street, Vryheid",
+    "hours": [["Monday to Friday", "08:00 to 17:00"], ["Saturday, Sunday and public holidays", "Closed"]]
+  },
+  "visit": {
+    "heading": "Directly behind the Magistrates Court",
+    "intro": "We are in Mark Street, directly behind the Vryheid Magistrates Court and next to the Vryheid Info Centre."
+  },
+  "closing": {
+    "heading": "Talk to an attorney in Vryheid",
+    "text": "Call 034 980 7545 or request a consultation, and the office will phone you back."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people looking for an attorney in Vryheid, with local SEO",
+      "A consultation request form that reaches your inbox with the client's number and the kind of matter",
+      "Your practice areas, people, languages and directions laid out the way you would explain them at reception",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, WhatsApp and Facebook messages and missed calls to the office go into one inbox and get an acknowledgement within a minute, even after 17:00 and over the year-end closure.",
+      "sv-ai-agents": "Answers the first questions clients ask (where you are, your hours, the languages you consult in, whether you handle their kind of matter) on WhatsApp and the website at any hour, books consultation calls and hands over to your staff. It gives no legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for consultation requests that were not answered or confirmed, so fewer people who asked for help go elsewhere.",
+      "sv-booking-reminders": "Consultation bookings from the website, Google and WhatsApp, with confirmations and reminders so fewer appointments at Mark Street are missed.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: consultation requests, calls from the website, which practice areas people asked about and what needs attention.",
+      "sv-integrations": "Connects the practice-management and accounting tools you already pay for, so a new client's details are not retyped."
+    }
+  },
+  "review": {
+    "visitor": "someone in Vryheid looking for an attorney, on a phone",
+    "scoreBefore": 0,
+    "issues": [
+      {
+        "title": "vonkeman.co.za shows a server file listing, not a website",
+        "pain": "Anyone who types your address, or clicks the website link on your attorneys.co.za profile, sees a bare list of server files with no firm name, no phone number and no reason to stay. A client choosing between Vryheid attorneys goes to the next name on the list.",
+        "now": "On 29 December 2026, http://vonkeman.co.za and https://vonkeman.co.za both returned a page titled 'Index of /' listing two items, cgi-bin and php.ini, above 'Proudly Served by LiteSpeed Web Server'.",
+        "evidence": "<title>Index of /</title>  |  <h1 style=\"color: #555;\">Index of /</h1>  |  cgi-bin 2026-09-04 10:46  |  php.ini 2026-09-04 10:47 1k  |  \"Proudly Served by LiteSpeed Web Server at vonkeman.co.za Port 80\"",
+        "fix": "The first screen says Attorneys in Vryheid since 1998, with your address behind the Magistrates Court, Request a consultation and Call 034 980 7545 on one green plate, and your own office photos moving in an arched window.",
+        "target": "headline"
+      },
+      {
+        "title": "A server settings file is listed for anyone to open",
+        "pain": "A php.ini file holds the server's PHP settings. Listing it publicly tells visitors nothing about the firm and tells anyone probing the server how it is set up. For a law firm that holds client information, it is not the first impression you want.",
+        "now": "The directory listing on vonkeman.co.za links to /php.ini, last modified 4 September 2026, size 1k. The listing has been live since at least our first check on 14 December 2026.",
+        "evidence": "<a href=\"/php.ini\"><img class=\"icon\" src=\"/_autoindex/assets/icons/file.svg\" alt=\"File\">php.ini</a>",
+        "fix": "A finished site replaces the listing, with nothing but the pages a client should see. At launch, directory listing is switched off and the php.ini file is removed from public view.",
+        "target": "trust"
+      },
+      {
+        "title": "Your phone number, address and hours are nowhere on your own domain",
+        "pain": "Someone who finds your domain on a letterhead or an email signature and wants to call cannot. They have to go back to Google or a directory, where other firms are listed beside you.",
+        "now": "The page on vonkeman.co.za has no phone number, no tel: link, no email address, no street address and no hours. Those details are only on your attorneys.co.za profile.",
+        "evidence": "vonkeman.co.za: 0 tel: links, 0 mailto: links, no '034', no 'Mark Street'  |  attorneys.co.za: \"034 980 7545\", \"211 Mark Street, Vryheid\", \"Monday – Friday: 08:00 – 17:00\"",
+        "fix": "Tap-to-call 034 980 7545 in the header, the first screen and the bar at the bottom of every phone screen, with your email, cell, Docex, postal address and hours in the footer.",
+        "target": "call"
+      },
+      {
+        "title": "No way to ask for a consultation online",
+        "pain": "People often look for an attorney after hours, when the office is closed. Without a form they have to remember to call the next day, and many never do.",
+        "now": "There is no form of any kind on vonkeman.co.za. Your attorneys.co.za profile lists consultations 'In person at the office' and a phone number, with no way to leave a request.",
+        "evidence": "<form> elements on vonkeman.co.za: 0  |  attorneys.co.za: \"Consultation options\": \"In person at the office\"",
+        "fix": "Request a consultation opens a four-field form: name, phone, email and the kind of matter. Each practice area has its own button that picks the matter for you.",
+        "target": "form"
+      },
+      {
+        "title": "Your practice areas are a list of 98 tags on someone else's site",
+        "pain": "A client cannot tell from a long list of tags what the firm actually does day to day, and Google has nothing on your own domain to show for 'conveyancing Vryheid' or 'attorney Vryheid'.",
+        "now": "Your practice is described only on attorneys.co.za, as 'Show all practice areas (98)', from Access to Children to Wills, in one run-on paragraph. Your own domain has no text at all.",
+        "evidence": "attorneys.co.za: \"Areas Of Practice: Access to Children, Administrative Law, Adoption, Agriculture, ... Water Law, Wills\"  \"Show all practice areas (98)\"",
+        "fix": "Your three departments (general practice, conveyancing, debt collections) come first, then the matters you take on grouped the way a client thinks: property, family, wills and estates, business, litigation and claims, agriculture and land.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "211 Mark Street, Vryheid, 3100 (PO Box 2282, Vryheid, 3100; Docex 2 Vryheid)",
+    "contact": { "name": "Gert-Juul Vonkeman", "role": "Director and proprietor", "salutation": "Dear Mr Vonkeman" },
+    "contactRoute": "Named as director, contact person and proprietor on https://www.attorneys.co.za/CompanyHomePage.asp?CompanyID=392 and https://www.attorneys.co.za/AttorneyHomePage.asp?AttorneyID=1047&CompanyID=392. Reach him on 034 980 7545, gjv@vonkeman.co.za or the cell number on his profile, 082 893 0113. The office is closed from 23 December 2026 to 4 January 2027 (profile closure dates).",
+    "headline": "Put your practice back on your own address",
+    "subhead": "Twenty-eight years in Vryheid, a heritage office behind the Magistrates Court and five consulting languages. But vonkeman.co.za shows a server file listing, including a php.ini file, and nothing about the firm.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at vonkeman.co.za as someone in Vryheid looking for an attorney would, on a phone.",
+      "Here is what they found instead of your firm, and how we would fix it."
+    ],
+    "keep": [
+      "Your attorneys.co.za profile is thorough and current, and your photos of the office, the leadlight front door and Mr Vonkeman at the law reports are exactly what a new client wants to see. They belong on your own site."
+    ],
+    "plan": [
+      "A first screen that says Attorneys in Vryheid since 1998, with your address behind the Magistrates Court, a consultation button and tap-to-call.",
+      "Your three departments and the matters you take on, written as you would explain them at reception.",
+      "Mr Vonkeman's qualifications and the firm's story, with your five consulting languages.",
+      "Directions to 211 Mark Street, your hours, Docex and a map.",
+      "A consultation request form (name, phone, email, matter) that lands in your inbox, and the server listing taken down."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's number and the kind of matter, so the right person can phone back." }
+    ]
+  }
+}

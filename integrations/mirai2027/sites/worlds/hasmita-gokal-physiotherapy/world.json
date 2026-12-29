@@ -1,0 +1,101 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.05,
+    "brightness": 1.01
+  },
+  "images": [
+    {
+      "name": "ankle",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-attending-patient.jpeg",
+      "alt": "Hasmita Gokal, in the practice's black tunic, treating a patient's ankle on the treatment bed beside the electrotherapy trolley",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "priority": true,
+      "source": "client site, gallery page https://durbanphysiotherapy.co.za/gallery-hasmita-gokal-durban-physiotherapy/ (1280x960)"
+    },
+    {
+      "name": "room",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-Room.jpeg",
+      "alt": "The treatment room: a grey treatment bed with blue pillows, the electrotherapy trolley and anatomy charts on the counter",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "wait",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-in-waiting-area.jpeg",
+      "alt": "Hasmita Gokal seated in an armchair in the waiting area, beside a salt lamp on a small round table",
+      "sizes": "(min-width: 900px) 44vw, 100vw",
+      "focus": "62% 40%",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "dumbbells",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-exercise-demonstration-1.jpeg",
+      "alt": "A physiotherapist and a patient each raising a purple dumbbell overhead in the treatment room",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "focus": "50% 30%",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "legraise",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-in-physiotherapy-session-with-patient.jpeg",
+      "alt": "Hasmita Gokal supporting a patient's straightened leg during a session on the treatment bed",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "massage",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-massage-treatment.jpeg",
+      "alt": "A physiotherapist working on a patient's neck and shoulders, an anatomy chart on the counter behind",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "focus": "50% 35%",
+      "source": "client site, gallery page (960x1280)"
+    },
+    {
+      "name": "band",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-exercise-demonstration.jpeg",
+      "alt": "A physiotherapist guiding a seated patient through a leg exercise with a yellow resistance band",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "focus": "50% 45%",
+      "source": "client site, gallery page (1200x1600)"
+    },
+    {
+      "name": "ultrasound",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-treating-patient.jpeg",
+      "alt": "Hasmita Gokal treating a patient's foot with a handheld therapy head connected to the electrotherapy unit",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "focus": "45% 40%",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "goniometer",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-physio-attending-patient-with-tool.jpeg",
+      "alt": "A physiotherapist measuring how far a seated patient's knee bends with a goniometer",
+      "sizes": "(min-width: 900px) 46vw, 100vw",
+      "focus": "40% 55%",
+      "source": "client site, gallery page (1600x1200)"
+    },
+    {
+      "name": "lounge",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-practice-waiting-area.jpeg",
+      "alt": "The waiting room: a grey sofa, armchairs and a framed print, in black and white",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "chairs",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-waiting-area.jpeg",
+      "alt": "Two woven armchairs either side of a salt lamp in the waiting area",
+      "sizes": "(min-width: 900px) 30vw, 60vw",
+      "source": "client site, gallery page (1280x960)"
+    },
+    {
+      "name": "trolley",
+      "src": "https://durbanphysiotherapy.co.za/wp-content/uploads/2025/04/Hasmita-Gokal-Physiotherapy-equipment.jpeg",
+      "alt": "The electrotherapy unit on its trolley, with ultrasound gel, aqueous cream and tape",
+      "sizes": "(min-width: 900px) 30vw, 60vw",
+      "source": "client site, gallery page (1280x960)"
+    }
+  ]
+}
