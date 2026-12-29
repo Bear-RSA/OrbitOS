@@ -8,6 +8,7 @@ import { payrollRefusal } from "@/lib/desk/plan-gates";
 import { cleanPipeline } from "@/lib/desk/pipeline";
 import { cleanBrand } from "@/lib/desk/paper-look";
 import { cleanTargets } from "@/lib/desk/targets";
+import { paidPortalOf } from "@/lib/desk/paid-portals";
 import { planLimit, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /** Records whose number must be unique within the workspace, by collection. */
@@ -87,13 +88,24 @@ export async function POST(req: Request) {
           if (clash) return deskJson({ error: `${NUMBERED[op.col]} number ${no} is already used. Refresh the page to get the next number.` }, 409);
         }
       }
+      // A new tender that applies through a paid portal is never added (lib/desk/paid-portals). It is left
+      // out of the save, so one in an uploaded list does not stop the rest, and the page is told which.
+      const refused: { id: string; name: string; portal: string }[] = [];
+      const keep = ops.filter((op) => {
+        if (op.col !== "leads" || op.del || !op.set || typeof op.set !== "object") return true;
+        const portal = paidPortalOf(op.set);
+        if (!portal) return true;
+        refused.push({ id: op.id, name: String(op.set.name || op.id).slice(0, 90), portal });
+        return false;
+      });
       const who = await readDeskWho(caller.orgId, caller.uid);
-      const done = await mutateDesk(caller.orgId, ops, caller.name, who);
+      const done = keep.length ? await mutateDesk(caller.orgId, keep, caller.name, who) : { changed: [], history: [] };
+      const extra = refused.length ? { refused } : {};
       // An admin sees the whole desk, so the records this save touched are all the page needs to stay current:
       // re-reading and sending every lead on each click costs thousands of reads and megabytes. An employee's
       // view depends on which leads are theirs, which a change can alter, so they still get their whole view.
-      if (isDeskAdmin(who)) return deskJson({ changes: done.changed, history: done.history, me: caller.name, role: who.role });
-      return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role });
+      if (isDeskAdmin(who)) return deskJson({ changes: done.changed, history: done.history, me: caller.name, role: who.role, ...extra });
+      return deskJson({ state: viewFor(await readDeskState(caller.orgId), who), me: caller.name, role: who.role, ...extra });
     } catch (err) {
       if (err instanceof DeskOpError) return deskJson({ error: err.message }, err.status);
       console.error("[Desk] Could not save:", err);

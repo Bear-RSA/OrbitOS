@@ -1506,7 +1506,9 @@ function applyState(s){rawState=s;
  leadsReady=true;render()}
 let busy=0,hist=[];
 async function pull(){if(!key||busy)return;try{const r=await api('/api/desk/state');if(Array.isArray(r.team))team=r.team;takeWho(r);applyState(r.state);banner('')}catch(e){if(key)banner('Could not refresh: '+e.message)}}
-async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,ops});takeWho(r);if(r.changes)applyChanges(r);else applyState(r.state);banner('')}finally{busy--}}
+/* The server leaves out a new tender that applies through a paid portal (lib/desk/paid-portals) and names it here. */
+const refusedNote=R=>R&&R.length?`Not added: ${R.length===1?String(R[0].name).slice(0,60):R.length+' tenders'}, because applying goes through a paid portal (${[...new Set(R.map(x=>x.portal))].join(', ')}). We only keep tenders that are free to bid on.`:'';
+async function send(ops){busy++;try{const r=await api('/api/desk/patch',{by:me,ops});takeWho(r);if(r.changes)applyChanges(r);else applyState(r.state);banner(refusedNote(r.refused));return r}finally{busy--}}
 /* An admin's save answers with only the records it touched (and its history lines): they are merged into the
    desk as last loaded, and the 45-second refresh brings in everyone else's changes. */
 function applyChanges(r){if(!rawState){pull();return}
@@ -3112,8 +3114,8 @@ $('#liGo').addEventListener('click',async()=>{const upd=$('#liUpd').checked,ops=
   const base=({revamp:'w',down:'d',tender:'t',custom:'c'})[r.kind]+'-'+(r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,56)||'lead');let id=base,n=2;while(ids.has(id))id=base+'-'+n++;ids.add(id);
   const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':ST.first,...(T?{list:'open',priority:'B',line:'Web & Digital'}:{}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
  ops.forEach(o=>{for(const k of Object.keys(o.set))if(o.set[k]===undefined)delete o.set[k]});
- $('#liGo').disabled=true;try{for(let i=0;i<ops.length;i+=40){$('#liMsg').textContent=`Saving ${Math.min(i+40,ops.length)} of ${ops.length}…`;await send(ops.slice(i,i+40))}
-  $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list, and Today hands out the new ones 45 a day.`;li=null}
+ $('#liGo').disabled=true;const R=[];try{for(let i=0;i<ops.length;i+=40){$('#liMsg').textContent=`Saving ${Math.min(i+40,ops.length)} of ${ops.length}…`;const r=await send(ops.slice(i,i+40));R.push(...((r&&r.refused)||[]))}
+  a-=R.length;$('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list, and Today hands out the new ones 45 a day.${R.length?' '+refusedNote(R):''}`;banner(refusedNote(R));li=null}
  catch(x){$('#liMsg').textContent='Could not finish: '+x.message+'. What was saved so far is kept; upload the file again to finish.';$('#liGo').disabled=false}});
 
 /* ---------- settings: pricing, services, documents ---------- */
