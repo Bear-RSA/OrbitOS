@@ -2,14 +2,17 @@ import { NextResponse } from "next/server";
 import { cloudinary } from "@/lib/cloudinary";
 import { deskJson, readJson, withDeskAdmin, withDeskCaller } from "@/lib/desk/http";
 import { DESK_ID } from "@/lib/desk/ops";
+import { fileDeskDocument, readableDeskVaultFile } from "@/lib/vault/desk-file";
 
 /* ------------------------------------------------------------------ */
 /*  Company documents                                                  */
 /*                                                                     */
-/*  The CSD report, tax PIN, B-BBEE affidavit and the like. Stored in  */
-/*  Cloudinary as authenticated raw files under the workspace's own    */
-/*  folder, so no public URL exists for any of them. POST stores one;  */
-/*  GET fetches it on the server and hands the bytes to a member.      */
+/*  The CSD report, tax PIN, B-BBEE affidavit and the like. POST files */
+/*  one in the workspace's Vault, on the shelf it belongs to (see      */
+/*  lib/vault/desk-file); GET fetches it on the server and hands the   */
+/*  bytes to a member the Vault record lets read it. Files stored      */
+/*  before the Vault took them, under orbitos/desk/{org}/docs, still   */
+/*  open. No public URL exists for any of them.                        */
 /*                                                                     */
 /*  The page keeps the returned `path` on the document's record and    */
 /*  sends it back to open the file. It is checked against the caller's */
@@ -50,19 +53,19 @@ export async function POST(req: Request) {
     if (!buf.length) return deskJson({ error: "Empty file" }, 400);
     if (buf.length > MAX) return deskJson({ error: "Files must be under 3 MB" }, 413);
 
-    const publicId = `${folderFor(caller.orgId)}/${body.id}/${Date.now().toString(36)}-${safe(body.name)}`;
-    try {
-      await cloudinary.uploader.upload(`data:${type};base64,${buf.toString("base64")}`, {
-        resource_type: "raw",
-        type: "authenticated",
-        public_id: publicId,
-        overwrite: true,
-      });
-      return deskJson({ path: publicId, size: buf.length, type });
-    } catch (err) {
-      console.error("[Desk] Could not store a document:", err);
-      return deskJson({ error: "Could not store the file" }, 500);
-    }
+    const filed = await fileDeskDocument({
+      orgId: caller.orgId,
+      uid: caller.uid,
+      callerName: caller.name,
+      docId: String(body.id),
+      docName: String(body.docName || body.name || "Document").slice(0, 120),
+      deskCategory: body.cat,
+      fileName: safe(body.name),
+      type,
+      data: buf,
+    });
+    if (!filed.ok) return deskJson({ error: filed.error }, filed.status);
+    return deskJson({ path: filed.path, size: filed.size, type, vaultId: filed.vaultId, shelf: filed.shelf });
   });
 }
 
@@ -70,13 +73,21 @@ export async function GET(req: Request) {
   return withDeskCaller(async (caller) => {
     const path = new URL(req.url).searchParams.get("path") || "";
     const folder = folderFor(caller.orgId) + "/";
-    if (!path.startsWith(folder) || !/^[\w-]{1,80}\/[\w.\- ]{1,120}$/.test(path.slice(folder.length))) {
+    let resourceType = "raw";
+    let format = "";
+    if (path.startsWith("vault/")) {
+      // Filed in the Vault: its record decides, so a document purged there, or kept RESTRICTED, opens nothing here.
+      const rec = await readableDeskVaultFile(caller.orgId, { uid: caller.uid, role: caller.role }, path);
+      if (!rec) return deskJson({ error: "File not found. It may have been removed from the Vault." }, 404);
+      resourceType = rec.resourceType;
+      format = rec.format;
+    } else if (!path.startsWith(folder) || !/^[\w-]{1,80}\/[\w.\- ]{1,120}$/.test(path.slice(folder.length))) {
       return deskJson({ error: "Bad path" }, 400);
     }
 
     try {
-      const url = cloudinary.utils.private_download_url(path, "", {
-        resource_type: "raw",
+      const url = cloudinary.utils.private_download_url(path, format, {
+        resource_type: resourceType,
         type: "authenticated",
         expires_at: Math.round(Date.now() / 1000) + 60,
       });
