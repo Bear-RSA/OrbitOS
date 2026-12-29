@@ -7,6 +7,7 @@ import { mutateDesk, readDeskCollections, readDeskState } from "@/lib/desk/store
 import { payrollRefusal } from "@/lib/desk/plan-gates";
 import { cleanPipeline } from "@/lib/desk/pipeline";
 import { cleanBrand } from "@/lib/desk/paper-look";
+import { cleanTargets } from "@/lib/desk/targets";
 import { planLimit, resolveOrgPlan } from "@/lib/auth/permissions";
 
 /** Records whose number must be unique within the workspace, by collection. */
@@ -52,6 +53,13 @@ export async function POST(req: Request) {
         const e = cleanBusinessEmails(op.set);
         if ("error" in e) return deskJson({ error: e.error }, 400);
         op.set = { name: "Business emails", ...e };
+      }
+      // Sales targets, saved whole as whole numbers (lib/desk/targets).
+      for (const op of ops) {
+        if (op.col !== "settings" || op.id !== "targets") continue;
+        if (op.del) continue;
+        if (op.push || !op.set) return deskJson({ error: "Save the targets from the overview, Set targets" }, 400);
+        op.set = { name: "Sales targets", ...cleanTargets(op.set) };
       }
       // The plan's payroll: none on Free, and a headcount on the others.
       if (ops.some((op) => op.col === "salaries" || op.col === "payslips")) {

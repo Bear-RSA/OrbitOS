@@ -336,6 +336,11 @@ select.stin{min-width:176px}
 .nodial #dialFab,.nodial [data-dial],.nodial a[href="#dialer"],.nodial .stsec:has(#stPhone),.nodial [data-dialonly]{display:none!important}
 .mailnudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}
 .teamwide{margin:0 0 28px}.teamwide table{width:100%}
+.tgtcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 40px;margin-top:16px}
+.tgtcol{display:grid;gap:18px;align-content:start}.tgtcol h4{margin:0}
+.tgtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 40px}
+.tgt{display:grid;gap:6px}.tgth{display:flex;justify-content:space-between;align-items:center;gap:10px}.tgtn{font-size:24px;line-height:1.2}.tgtn small{font-size:14px;font-weight:400;color:var(--ink2)}
+#tReps input{width:100%;max-width:130px}
 .bsel{width:44px;text-align:center}.bsel input{width:18px;height:18px;margin:0;cursor:pointer}
 .bulk{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .bulk select,.bulk input[type=date]{min-height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px}
@@ -1300,6 +1305,20 @@ dialog.rec .db{padding:20px 24px 48px}
   <p class="note" id="delMsg" role="status" style="margin:0"></p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn bad" type="submit" id="delGo" disabled>Delete</button><button class="btn" type="button" id="delCancel">Cancel</button></div>
 </form></dialog>
+<dialog id="tgtDlg" class="fdlg" aria-labelledby="tgtT" style="max-width:640px;height:fit-content;max-height:94vh;margin:auto"><form id="tgtForm" autocomplete="off">
+  <h2 id="tgtT" style="margin:0">Sales targets</h2>
+  <p class="note" style="margin:0">Targets repeat every week (Monday to Sunday) and every calendar month. Revenue counts each client won in the period at their once-off price plus their first month of monthly fees. Employees see only their own number of clients to close, never the money.</p>
+  <div class="grid2">
+   <label class="f">Revenue a month (R)<input id="tMonthRev" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 50000"></label>
+   <label class="f">Revenue a week (R)<input id="tWeekRev" type="number" min="0" step="100" inputmode="numeric"></label>
+   <label class="f">Team clients to close a month<input id="tMonthCl" type="number" min="0" step="1" inputmode="numeric"></label>
+   <label class="f">Team clients to close a week<input id="tWeekCl" type="number" min="0" step="1" inputmode="numeric"></label>
+  </div>
+  <p class="note" id="tHint" style="margin:0"></p>
+  <div style="display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Each person's clients to close</h3><button class="btn sm" type="button" id="tSplit">Split the team target evenly</button></div><div id="tReps"></div></div>
+  <p class="note" id="tMsg" role="status" style="margin:0"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn pri" type="submit" id="tSave">Save targets</button><button class="btn" type="button" id="tCancel">Cancel</button></div>
+</form></dialog>
 <dialog id="ctDlg" class="fdlg" aria-labelledby="ctT"><form id="ctForm" autocomplete="off">
   <h2 id="ctT">Plan a post</h2>
   <label class="f">Title or hook<input id="ctName" required placeholder="I invited 40 strangers to run in Durban at 5am"></label>
@@ -1572,6 +1591,7 @@ function renderOverview(){
   <div class="fig"><b>${won.length}</b><span>won (${R(won.reduce((s,l)=>s+(+l.price||0),0))})</span></div>
   <div class="fig"><b>${R(hostWon)}</b><span>hosting a month, signed</span></div>
   <div class="fig"><b>${props.size}</b><span>proposals saved</span></div></div>
+ <div class="teamwide">${targetsCard()}</div>
  <div class="teamwide">${teamCard()}</div>
  <div class="cols"><div class="card"><h3>Calls and sends due this week</h3><div class="agenda">${agenda}</div></div>
  <div style="display:grid;gap:28px;align-content:start">${moneyCard()}<div class="card"><h3>Website leads by stage</h3><div class="bars">${bars}</div></div>
@@ -2340,7 +2360,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-xtpl]');if
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-medit]'))openMoney(e.target.dataset.medit)});
 
 /* ---------- history ---------- */
-const HF={valid:'Valid until',where:'Where it is kept',cat:'Category',reqDocs:'Documents this bid needs',docsHave:'Documents on hand',pk:'Package prices',host:'Hosting prices',ad:'Add-on prices',days:'Delivery times',briefing:'Briefing',services:'Services they need',unit:'Pricing',includes:'Included',who:'Good for',line:'Service line',term:'Term',target:'Target',deadline:'Needed by',saved:'Saved',start:'Started saving',archived:'Archived',planId:'Saving plan',goal:'Goal',resp:'Response',respAt:'Response date',fuCount:'Follow-ups done',lastTouch:'Last contact',contactedAt:'Contacted on',appliedAt:'Applied on',wonAt:'Won on',sentAt:'Sent on',sentTo:'Sent to',brand:'Brand',role:'Our role',time:'Time',endTime:'Ends',venue:'Venue',link:'Link',cost:'Cost',people:'Who is going',goal:'Goal',met:'People met',metDone:'People added as leads',platforms:'Platforms',format:'Format',pillar:'Pillar',caption:'Caption',url:'Post link',assets:'Assets',event:'Linked event',source:'Source',capacity:'Capacity',rsvps:'RSVPs',stage:'Stage',next:'Next action date',closes:'Closes',owner:'Owner',contact:'Contact person',phone:'Phone',email:'Email',notes:'Notes',name:'Name',site:'Website',concept:'Concept site',review:'Review tab',gen:'Generated website',sector:'Sector',wave:'Wave',kind:'Type',price:'Build price',quote:'Quote',status:'Status',client:'Client',pkg:'Package',hosting:'Hosting plan',html:'Proposal wording',type:'Money in or out',title:'Name',category:'Category',amount:'Amount',date:'Date',repeat:'Repeats',end:'Ends',how:'Paid by',who:'Linked client',planned:'Planned only',paid:'Paid',balance:'Bank balance',asOf:'Balance date',log:'Call log'};
+const HF={valid:'Valid until',where:'Where it is kept',cat:'Category',reqDocs:'Documents this bid needs',docsHave:'Documents on hand',pk:'Package prices',host:'Hosting prices',ad:'Add-on prices',days:'Delivery times',briefing:'Briefing',services:'Services they need',unit:'Pricing',includes:'Included',who:'Good for',line:'Service line',term:'Term',target:'Target',monthRev:'Revenue a month',weekRev:'Revenue a week',monthClients:'Team clients a month',weekClients:'Team clients a week',reps:'Clients by person',deadline:'Needed by',saved:'Saved',start:'Started saving',archived:'Archived',planId:'Saving plan',goal:'Goal',resp:'Response',respAt:'Response date',fuCount:'Follow-ups done',lastTouch:'Last contact',contactedAt:'Contacted on',appliedAt:'Applied on',wonAt:'Won on',sentAt:'Sent on',sentTo:'Sent to',brand:'Brand',role:'Our role',time:'Time',endTime:'Ends',venue:'Venue',link:'Link',cost:'Cost',people:'Who is going',goal:'Goal',met:'People met',metDone:'People added as leads',platforms:'Platforms',format:'Format',pillar:'Pillar',caption:'Caption',url:'Post link',assets:'Assets',event:'Linked event',source:'Source',capacity:'Capacity',rsvps:'RSVPs',stage:'Stage',next:'Next action date',closes:'Closes',owner:'Owner',contact:'Contact person',phone:'Phone',email:'Email',notes:'Notes',name:'Name',site:'Website',concept:'Concept site',review:'Review tab',gen:'Generated website',sector:'Sector',wave:'Wave',kind:'Type',price:'Build price',quote:'Quote',status:'Status',client:'Client',pkg:'Package',hosting:'Hosting plan',html:'Proposal wording',type:'Money in or out',title:'Name',category:'Category',amount:'Amount',date:'Date',repeat:'Repeats',end:'Ends',how:'Paid by',who:'Linked client',planned:'Planned only',paid:'Paid',balance:'Bank balance',asOf:'Balance date',log:'Call log'};
 const HCOL={leads:'lead',proposals:'proposal',money:'money item',settings:'setting',events:'event',content:'post',goals:'money goal',services:'service',docs:'document'};
 const hLabel=k=>HF[k]||k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());
 const hVal=(k,v)=>{if(v===''||v==null)return 'empty';if(/^\d{4}-\d\d-\d\d$/.test(v))return fmtD(v);if(k==='amount'||k==='balance'||k==='price')return R(v);if(v==='true')return 'yes';if(v==='false')return 'no';return v};
@@ -3031,6 +3051,9 @@ const LI_FIELDS=[['name','Business or organisation',/^((business|company|client|
  ['next','Next action date',/next|follow/],['stage','Stage',/stage|status/],['price','Build price',/price|quote|value|amount/],['owner','Assigned to',/assigned|lead owner|\brep\b/],
  ['services','Services they need',/service|interest|product/],['docsHave','Documents on hand',/document|docs|paperwork/],['pains','Pain points',/pain|problem|issue/],
  ['need','What they need (tenders)',/need|scope|requirement/],['research','Notes',/note|comment|research|remark|descri|detail/],['kind','Type',/^(type|kind|lead type)$/]];
+/* Pages on a shared host (a Facebook page, a free Google Site) say nothing about whose lead it is, so they never match one lead to
+   another, and the page itself is kept, not just the host. */
+const SHARED_HOST=/^(m\.)?(facebook\.com|instagram\.com|sites\.google\.com|google\.com|maps\.app\.goo\.gl|goo\.gl|linktr\.ee|wa\.me|tiktok\.com|x\.com|twitter\.com|linkedin\.com|youtube\.com|business\.site)$/;
 const nk=x=>String(x||'').toLowerCase().replace(/\b(pty|ltd|cc|inc|the)\b/g,'').replace(/[^a-z0-9]/g,''),dk=x=>String(x||'').toLowerCase().trim().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[\/?#].*$/,'');
 let li=null;
 $('#upLeads').addEventListener('click',()=>{$('#liFile').value='';$('#liFile').click()});
@@ -3051,15 +3074,15 @@ $('#packLeads').addEventListener('click',async()=>{$('#liDone').textContent='Loa
 /* An amount as people write it: "R 1 500,00" and "1,500.00" are both 1500 (a comma or point before the last 1 or 2 digits is the decimal mark). */
 function liMoney(s){let t=String(s||'').replace(/[^\d.,]/g,'');const m=t.match(/[.,](\d{1,2})$/);if(m){t=t.slice(0,-m[0].length).replace(/[.,]/g,'')+'.'+m[1]}else t=t.replace(/[.,]/g,'');return +t||0}
 function liBuild(){const idx={};li.map.forEach((f,i)=>{if(f&&idx[f]==null)idx[f]=i});const byN=new Map(),byD=new Map(),byE=new Map();
- for(const l of arr()){if(nk(l.name))byN.set(nk(l.name),l);if(dk(l.site))byD.set(dk(l.site),l);for(const m of String(l.email||'').toLowerCase().match(/[^\s;,]+@[^\s;,]+/g)||[])byE.set(m,l)}
+ for(const l of arr()){if(nk(l.name))byN.set(nk(l.name),l);if(dk(l.site)&&!SHARED_HOST.test(dk(l.site)))byD.set(dk(l.site),l);for(const m of String(l.email||'').toLowerCase().match(/[^\s;,]+@[^\s;,]+/g)||[])byE.set(m,l)}
  const pick=$('#liKind').value,seen=new Set(),out=[];
  for(const r of li.data){const g=k=>idx[k]==null?'':String(r[idx[k]]??'').trim();const name=g('name');if(!name||seen.has(nk(name)))continue;seen.add(nk(name));
   const v={name};for(const k of ['phone','email','wa','dm','sector','address','ref','budget','pains','need','research'])if(g(k))v[k]=g(k);
-  if(g('site'))v.site=dk(g('site'));for(const k of ['closes','next']){const d=liDate(g(k));if(d)v[k]=d}
+  if(g('site')){const d=dk(g('site'));v.site=SHARED_HOST.test(d)?g('site').toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/+$/,''):d}for(const k of ['closes','next']){const d=liDate(g(k));if(d)v[k]=d}
   if(g('price')){const n=liMoney(g('price'));if(n>0)v.price=n}if(g('owner')){const o=allPeople().find(p=>p.toLowerCase()===g('owner').toLowerCase());if(o)v.owner=o}
   for(const k of ['services','docsHave'])if(g(k))v[k]=g(k).split(/[;|\n]|,\s*/).map(x=>x.trim()).filter(Boolean).slice(0,40);
   const kt=g('kind').toLowerCase(),auto=/tender|rfq|rfp|bid|project/.test(kt)?'tender':/down|offline/.test(kt)?'down':/revamp|web/.test(kt)?'revamp':(v.closes||v.ref)?'tender':'revamp';
-  const ex=byN.get(nk(name))||(v.site&&byD.get(v.site))||(v.email&&byE.get(v.email.toLowerCase().split(/[\s;,]/)[0]))||null,kind=ex?ex.kind:(pick==='auto'?auto:pick);
+  const ex=byN.get(nk(name))||(v.site&&!SHARED_HOST.test(dk(v.site))&&byD.get(v.site))||(v.email&&byE.get(v.email.toLowerCase().split(/[\s;,]/)[0]))||null,kind=ex?ex.kind:(pick==='auto'?auto:pick);
   if(!ex&&$('#liLine'))v.line=$('#liLine').value;
   if(g('stage')){const st=(kind==='tender'?TSTAGES:STAGES).find(x=>x.toLowerCase()===g('stage').toLowerCase());if(st)v.stage=st}
   if(kind!=='tender'){delete v.closes;delete v.ref;delete v.need;delete v.budget}else{delete v.pains;delete v.price;delete v.docsHave;if(v.dm){v.contact=v.dm;delete v.dm}if(v.address){v.location=v.address;delete v.address}delete v.next}
@@ -3073,7 +3096,7 @@ function liRender(){const sel=$('#liMap');sel.innerHTML=li.head.map((c,i)=>c||li
  $('#liList').innerHTML=`<table class="stack"><thead><tr><th>What happens</th><th>Name</th>${cols.map(([,lab])=>`<th>${esc(lab)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,60).map(r=>`<tr><td>${r.ex?(Object.keys(r.ch).length?`<span class="pill warn">Updates ${Object.keys(r.ch).length} detail${Object.keys(r.ch).length>1?'s':''}</span>`:'<span class="pill">No change</span>'):`<span class="pill ok">New ${esc((kindLabel[r.kind]||'lead').toLowerCase())}</span>`}</td><td><b>${esc(r.name)}</b></td>${cols.map(([k])=>{const key=r.kind==='tender'?({dm:'contact',address:'location'})[k]||k:k;const x=r.v[key];return `<td>${esc(Array.isArray(x)?x.join(', '):String(x??'').slice(0,80))}</td>`}).join('')}</tr>`).join('')}</tbody></table>${rows.length>60?`<p class="note">Showing the first 60 of ${rows.length}.</p>`:''}`;
  $('#liGo').disabled=!(nw.length||up.length);$('#liGo').textContent=nw.length||up.length?`Import ${nw.length+($('#liUpd').checked?up.length:0)} lead${nw.length+($('#liUpd').checked?up.length:0)===1?'':'s'}`:'Nothing to import'}
 $('#liMap').addEventListener('change',e=>{const i=e.target.dataset.lim;if(i==null)return;const v=e.target.value;if(v)li.map=li.map.map((x,j)=>j!==+i&&x===v?'':x);li.map[+i]=v;liRender()});
-$('#liKind').addEventListener('change',()=>li&&liRender());$('#liUpd').addEventListener('change',()=>li&&liRender());
+$('#liKind').addEventListener('change',()=>li&&liRender());$('#liLine')?.addEventListener('change',()=>li&&liRender());$('#liUpd').addEventListener('change',()=>li&&liRender());
 $('#liCancel').addEventListener('click',()=>$('#liDlg').close());
 $('#liGo').addEventListener('click',async()=>{const upd=$('#liUpd').checked,ops=[],ids=new Set(leads.keys()),now=new Date().toISOString();let a=0,u=0;
  for(const r of li.rows){if(r.ex){if(!upd||!Object.keys(r.ch).length)continue;ops.push({col:'leads',id:r.ex.id,set:r.ch,push:{field:'log',item:{text:'Details updated from the uploaded list '+li.file+': '+Object.keys(r.ch).map(hLabel).join(', ')}}});u++;continue}
@@ -3081,7 +3104,7 @@ $('#liGo').addEventListener('click',async()=>{const upd=$('#liUpd').checked,ops=
   const T=r.kind==='tender';ops.push({col:'leads',id,set:{kind:r.kind,stage:T?'Not started':ST.first,...(T?{list:'open',priority:'B',line:'Web & Digital'}:{}),...r.v,source:T?(r.v.source||'Uploaded list: '+li.file):undefined,log:[{text:'Added from the uploaded list '+li.file,t:now,by:me}],createdAt:now,createdBy:me}});a++}
  ops.forEach(o=>{for(const k of Object.keys(o.set))if(o.set[k]===undefined)delete o.set[k]});
  $('#liGo').disabled=true;try{for(let i=0;i<ops.length;i+=40){$('#liMsg').textContent=`Saving ${Math.min(i+40,ops.length)} of ${ops.length}…`;await send(ops.slice(i,i+40))}
-  $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list, and Today hands out the new ones 25 a day.`;li=null}
+  $('#liDlg').close();$('#liDone').textContent=`Added ${a} new lead${a===1?'':'s'} and updated ${u} from ${li.file}. They are on the pipeline board and in this list, and Today hands out the new ones 45 a day.`;li=null}
  catch(x){$('#liMsg').textContent='Could not finish: '+x.message+'. What was saved so far is kept; upload the file again to finish.';$('#liGo').disabled=false}});
 
 /* ---------- settings: pricing, services, documents ---------- */
@@ -3262,6 +3285,7 @@ function renderMyOverview(){const el=$('#ovBody');
   <div class="fig"><b>${S.wonP.length}</b><span>clients won this month</span></div>
   <div class="fig"><b>${S.contacted.length?Math.round(S.conv*100)+'%':'-'}</b><span>of contacted leads won</span></div>
   <div class="fig"><b>${R(earnM)}</b><span>commission this month${owed?', '+R(owed)+' owed':''}</span></div></div>
+ <div class="teamwide">${myTargetsCard()}</div>
  <div class="cols"><div class="card"><h3>Calls and follow-ups due</h3><div class="agenda">${due.length?due.slice(0,30).map(l=>`<div class="item"><div><button class="link" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${l.next<t?'Overdue, ':l.next===t?'Today, ':''}${esc(fmtD(l.next))}${phoneOf(l)?' · '+esc(phoneOf(l)):''}</small></div>${stagePill(l.stage)}</div>`).join(''):'<p class="note">Nothing due in the next seven days.</p>'}</div>
   <p style="margin:14px 0 0"><a class="btn pri" href="#dialer">Open the dialer</a></p></div>
  <div style="display:grid;gap:28px;align-content:start">
@@ -3281,6 +3305,63 @@ function teamCard(){needTeam();const m=startOf('month');
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3>Team this month</h3><a href="#settings" data-team-edit>Manage the team</a></div><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th class="num">Open leads</th><th class="num">Calls</th><th class="num">Conversations</th><th class="num">Proposals sent</th><th class="num">Won</th><th class="num">Win rate</th><th class="num">Commission owed</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="note">No team members yet.</td></tr>'}</tbody></table></div>
  ${stray.length?`<p class="note" style="margin:12px 0 0">Open leads are also assigned to ${esc(stray.join(', '))}, who ${stray.length===1?'is':'are'} not in this workspace under that name. Reassign those leads, or invite them in OrbitOS.</p>`:''}
  <p style="margin:12px 0 0"><a href="#commission">Commission</a></p></div>`}
+
+/* ---------- sales targets ---------- */
+/* Admins set them in settings/targets; the server checks them (lib/desk/targets). Revenue counts each
+   client won in the period at their once-off price plus their first month of monthly fees. Employees get
+   only their own client count from the server, so their card never shows money. */
+const tgtOf=()=>rawState?.settings?.targets||{};
+const periodEnd=p=>{if(p==='week')return addDays(startOf('week'),6);const d=new Date();return iso(new Date(d.getFullYear(),d.getMonth()+1,0))};
+function wonValue(l){if(l.kind==='tender')return +l.budget||+l.price||0;const q=quoteSplit(l);return (q.once||dealValue(l))+(q.monthly||(+l.host||0))}
+const wonIn=(p,who)=>{const a=startOf(p),b=periodEnd(p);return arr().filter(l=>WON.has(l.stage)&&l.wonAt&&dayOf(l.wonAt)>=a&&dayOf(l.wonAt)<=b&&(!who||l.owner===who))};
+/* Days left in the period, and how much of the target should be in by the end of yesterday. Behind pace
+   means at least one whole client short of that: for revenue, one average client's worth. */
+function tgtPace(p){const a=Dt(startOf(p)),b=Dt(periodEnd(p)),t=Dt(today()),all=Math.round((b-a)/864e5)+1,gone=Math.round((t-a)/864e5);return {left:Math.max(0,all-gone),due:Math.max(0,gone)/all}}
+function tgtPill(have,goal,p,money){if(!goal)return '';if(have>=goal)return '<span class="pill ok">Reached</span>';const due=goal*tgtPace(p).due;return (money?due-have>=avgDeal().v:have<Math.floor(due))?'<span class="pill warn">Behind pace</span>':'<span class="pill blue">On pace</span>'}
+function tgtBar(label,have,goal,p,money){const f=money?R:String,pc=goal?Math.min(100,have/goal*100):0,{left}=tgtPace(p),gap=goal-have;
+ const sub=gap<=0?'Target reached.':`${money?R(gap):gap+' more client'+(gap===1?'':'s')} to go · ${left} day${left===1?'':'s'} left`;
+ return `<div class="tgt"><div class="tgth"><span>${esc(label)}</span>${tgtPill(have,goal,p,money)}</div><b class="tgtn">${f(have)} <small>of ${f(goal)}</small></b><div class="gbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc)}" aria-label="${esc(label)}"><i style="width:${pc}%"></i></div><small class="note">${sub}</small></div>`}
+const sd=s=>Dt(s).toLocaleDateString('en-ZA',{day:'numeric',month:'short'});
+function targetsCard(){const T=tgtOf(),reps=Object.entries(T.reps||{}).filter(([,r])=>r&&(r.week||r.month)).sort((a,b)=>a[0].localeCompare(b[0]));
+ const has=T.monthRev||T.weekRev||T.monthClients||T.weekClients||reps.length;
+ const head=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Targets</h3><button class="btn sm" type="button" data-tgt-edit>${has?'Change targets':'Set targets'}</button></div>`;
+ if(!has)return `<div class="card">${head}<p class="note" style="margin:10px 0 0">No targets yet. Set the revenue to bring in each month and each week, such as R50,000 a month, and how many clients the team and each person should close. Employees see only their own number of clients, never the money.</p></div>`;
+ const col=(p,name,rev,cl)=>{const W=wonIn(p),v=W.reduce((s,l)=>s+wonValue(l),0),bars=[rev?tgtBar('Revenue',v,rev,p,1):'',cl?tgtBar('Clients closed',W.length,cl,p):''].join('');
+  return `<div class="tgtcol"><h4>${name} <small class="note">${esc(sd(startOf(p)))} to ${esc(sd(periodEnd(p)))}</small></h4>${bars||`<p class="note" style="margin:0">No ${p==='week'?'weekly':'monthly'} team target set.</p>`}<small class="note">${W.length} client${W.length===1?'':'s'} won so far, worth ${R(v)}.</small></div>`};
+ const sumM=reps.reduce((s,[,r])=>s+(+r.month||0),0);
+ const rows=reps.map(([n,r])=>{const w=wonIn('week',n).length,m=wonIn('month',n).length;return `<tr><td data-l="Person"><b>${esc(n)}</b>${n===me?' (you)':''}</td><td data-l="This week" class="num">${r.week?w+' of '+r.week:'–'}</td><td data-l="This month" class="num">${r.month?m+' of '+r.month:'–'}</td><td data-l="Month">${r.month?tgtPill(m,r.month,'month'):r.week?tgtPill(w,r.week,'week'):''}</td></tr>`}).join('');
+ return `<div class="card">${head}<div class="tgtcols">${col('week','This week',T.weekRev,T.weekClients)}${col('month',new Date().toLocaleDateString('en-ZA',{month:'long'}),T.monthRev,T.monthClients)}</div>
+ ${reps.length?`<h4 style="margin:22px 0 6px">Clients to close, by person</h4><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th class="num">This week</th><th class="num">This month</th><th>Pace</th></tr></thead><tbody>${rows}</tbody></table></div>${T.monthClients&&sumM<T.monthClients?`<p class="note" style="margin:8px 0 0">Each person's monthly targets add up to ${sumM}, short of the team's ${T.monthClients}.</p>`:''}`:''}</div>`}
+function myTargetsCard(){const r=tgtOf().reps?.[me];
+ if(!r||(!r.week&&!r.month))return '<div class="card"><h3 style="margin:0 0 6px">Your targets</h3><p class="note" style="margin:0">No target set for you yet. Your admin sets how many clients you aim to close each week and each month.</p></div>';
+ const bars=[r.week?tgtBar('Clients to close this week',wonIn('week',me).length,r.week,'week'):'',r.month?tgtBar('Clients to close in '+new Date().toLocaleDateString('en-ZA',{month:'long'}),wonIn('month',me).length,r.month,'month'):''].join('');
+ return `<div class="card"><h3 style="margin:0 0 4px">Your targets</h3><p class="note" style="margin:0 0 16px">A client counts when a lead you own is marked won.</p><div class="tgtgrid">${bars}</div></div>`}
+function tgtPeople(){const U=(teamInfo?.users||[]).filter(u=>u.active).map(u=>u.name);return [...new Set([...(U.length?U:allPeople()),...Object.keys(tgtOf().reps||{})])].filter(Boolean).sort((a,b)=>a.localeCompare(b))}
+function avgDeal(){const W=arr().filter(l=>WON.has(l.stage)&&l.kind!=='tender').map(wonValue).filter(v=>v>0);
+ if(W.length>=3)return {v:W.reduce((s,v)=>s+v,0)/W.length,from:'the average of the '+W.length+' clients won so far'};
+ const pk=PRICE.packages[1]||PRICE.packages[0],h=PRICE.hosting[1]||PRICE.hosting[0];return {v:(+pk?.price||2000)+(+h?.price||0),from:'a '+(pk?.name||'Business')+' website and its first month of hosting'}}
+function tHint(){const m=+$('#tMonthRev').value||0;if(!m){$('#tHint').textContent='';return}const a=avgDeal(),n=Math.max(1,Math.ceil(m/a.v));
+ $('#tHint').innerHTML=`At about ${R(a.v)} a client (${esc(a.from)}), ${R(m)} a month is about <b>${n} client${n===1?'':'s'}</b>. <button class="link" type="button" id="tUse" data-n="${n}">Use ${n} as the team's monthly clients</button>`}
+function openTargets(){needTeam();const T=tgtOf(),set=(i,v)=>{const el=$('#'+i);el.value=v?String(v):'';if(v)el.dataset.touched=1;else delete el.dataset.touched};
+ set('tMonthRev',T.monthRev);set('tWeekRev',T.weekRev);set('tMonthCl',T.monthClients);set('tWeekCl',T.weekClients);
+ const P=tgtPeople(),inp=(n,p,v)=>`<input type="number" min="0" step="1" inputmode="numeric" data-tr="${esc(n)}" data-tp="${p}" value="${v||''}" aria-label="${esc(n)}: clients a ${p}">`;
+ $('#tReps').innerHTML=P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Clients a week</th><th>Clients a month</th></tr></thead><tbody>${P.map(n=>{const r=T.reps?.[n]||{};return `<tr><td data-l="Person"><b>${esc(n)}</b></td><td data-l="A week">${inp(n,'week',r.week)}</td><td data-l="A month">${inp(n,'month',r.month)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="note" style="margin:0">No one on the team yet. Add people under Settings, Team and access.</p>';
+ $('#tSplit').hidden=!P.length;$('#tMsg').textContent='';tHint();$('#tgtDlg').showModal()}
+/* The weekly figure follows the monthly one (12 months over 52 weeks) until it is typed in. */
+$('#tMonthRev').addEventListener('input',()=>{const w=$('#tWeekRev');if(!w.dataset.touched){const m=+$('#tMonthRev').value||0;w.value=m?Math.round(m*12/52/100)*100:''}tHint()});
+$('#tMonthCl').addEventListener('input',()=>{const w=$('#tWeekCl');if(!w.dataset.touched){const m=+$('#tMonthCl').value||0;w.value=m?Math.ceil(m*12/52):''}});
+['tWeekRev','tWeekCl'].forEach(i=>$('#'+i).addEventListener('input',e=>{e.target.dataset.touched=1}));
+$('#tHint').addEventListener('click',e=>{const b=e.target.closest('#tUse');if(!b)return;const m=$('#tMonthCl');m.value=b.dataset.n;m.dispatchEvent(new Event('input'))});
+$('#tSplit').addEventListener('click',()=>{const I=$$('#tReps input'),P=[...new Set(I.map(i=>i.dataset.tr))];let did=0;
+ for(const per of ['week','month']){const tot=Math.round(+$(per==='week'?'#tWeekCl':'#tMonthCl').value||0);if(!tot)continue;did++;P.forEach((n,k)=>{const v=Math.floor(tot/P.length)+(k<tot%P.length?1:0),el=I.find(i=>i.dataset.tr===n&&i.dataset.tp===per);if(el)el.value=v||''})}
+ $('#tMsg').textContent=did?`Split between ${P.length} ${P.length===1?'person':'people'}. Change anyone's number before saving.`:'Fill in the team clients a week or a month first.'});
+$('#tCancel').addEventListener('click',()=>$('#tgtDlg').close());
+$('#tgtForm').addEventListener('submit',async e=>{e.preventDefault();const n=i=>Math.max(0,Math.round(+$('#'+i).value||0)),reps={};
+ $$('#tReps input').forEach(i=>{const v=Math.max(0,Math.round(+i.value||0));if(!v)return;(reps[i.dataset.tr]=reps[i.dataset.tr]||{week:0,month:0})[i.dataset.tp]=v});
+ $('#tSave').disabled=true;$('#tMsg').textContent='Saving…';
+ try{await send([{col:'settings',id:'targets',set:{name:'Sales targets',monthRev:n('tMonthRev'),weekRev:n('tWeekRev'),monthClients:n('tMonthCl'),weekClients:n('tWeekCl'),reps}}]);$('#tgtDlg').close();render()}
+ catch(x){$('#tMsg').textContent='Could not save: '+x.message}finally{$('#tSave').disabled=false}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-tgt-edit]'))openTargets()});
 
 /* commission view */
 function renderCommission(){if(!leadsReady){$('#cmBody').innerHTML='<p class="note">Loading…</p>';return}needTeam();
@@ -3554,7 +3635,7 @@ function tyList(){const t=today(),cbs=new Map();
  for(const e of events.values())if(e&&e.type==='Callback'&&e.lead&&e.date===t&&e.status!=='Cancelled'&&(!e.host||e.host===me||!isEmp()))cbs.set(e.lead,e);
  const mine=l=>tyScope==='all'&&!isEmp()?true:tyScope==='free'?!l.owner:tyScope==='mine'?l.owner===me:(l.owner===me||!l.owner);
  const out=[];for(const l of arr()){if(!isOpenLead(l)||(l.kind==='tender'&&!APPLIED.has(l.stage)))continue;if(!mine(l)&&!cbs.has(l.id))continue;const r=tyReason(l,t,cbs);if(r)out.push({l,...r})}
- const fresh=out.filter(x=>x.p===4).sort((a,b)=>String(a.l.wave||'9').localeCompare(String(b.l.wave||'9'))||(+b.l.score||0)-(+a.l.score||0)).slice(0,25);
+ const fresh=out.filter(x=>x.p===4).sort((a,b)=>String(a.l.wave||'9').localeCompare(String(b.l.wave||'9'))||(+b.l.score||0)-(+a.l.score||0)).slice(0,45);
  return [...out.filter(x=>x.p<4).sort((a,b)=>a.p-b.p||String(a.l.next||'').localeCompare(String(b.l.next||''))||String(a.l.name).localeCompare(String(b.l.name))),...fresh]
   .sort((a,b)=>(tySkip.has(a.l.id)?1:0)-(tySkip.has(b.l.id)?1:0))}
 const touchedToday=()=>{const t=today();return arr().filter(l=>(l.log||[]).some(x=>x&&x.by===me&&!x.web&&x.t&&iso(new Date(x.t))===t)).length};

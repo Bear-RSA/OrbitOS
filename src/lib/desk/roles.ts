@@ -1,5 +1,6 @@
 import { docKey, DeskOpError, type DeskDoc, type DeskOp } from "./ops";
 import type { DeskState } from "./store";
+import { targetsFor } from "./targets";
 
 /* ------------------------------------------------------------------ */
 /*  What each desk role may read and change                            */
@@ -59,6 +60,8 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
   // Proposals carry the company's logo and colours, and employees write proposals.
   // Their messages to leads sign off with the outreach address.
   const { brand, logo, emails } = state.settings || {};
+  // Sales targets: only their own client count, never the revenue targets or anyone else's.
+  const targets = targetsFor(state.settings?.targets, who.user);
 
   const view = {
     leads,
@@ -68,7 +71,7 @@ export function viewFor(state: DeskState, who: DeskWho): DeskState {
     content: state.content || {},
     services: state.services || {},
     docs: state.docs || {},
-    settings: { ...(pricing ? { pricing } : {}), ...(pipeline ? { pipeline } : {}), ...(brand ? { brand } : {}), ...(logo ? { logo } : {}), ...(emails ? { emails } : {}) },
+    settings: { ...(pricing ? { pricing } : {}), ...(pipeline ? { pipeline } : {}), ...(brand ? { brand } : {}), ...(logo ? { logo } : {}), ...(emails ? { emails } : {}), ...(targets ? { targets } : {}) },
   } as DeskState;
   view.history = (state.history || []).filter(
     (h) =>
