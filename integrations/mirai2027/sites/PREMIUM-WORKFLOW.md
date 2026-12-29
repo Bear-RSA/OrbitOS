@@ -249,6 +249,15 @@ Banned: the 95% dark blanket, centred white type on a busy frame, a split hero w
   - P11 Pinned Story (GSAP, desktop, one per site)
   - P12 Live Loop (the client's own video, desktop only, ≤ 1.5 MB)
   - P12b Background Loop: a looped video from the client's own trade behind the hero (owner decision 5). `{{video:name}}`, see section 2.
+  - P13 Story Reel: 3–6 of the client's OWN photos cross-fade behind the hero with a slow push (people and work first: the team, the owner at work, finished jobs). Two passes while on screen, then it rests on the first photo; pause button and stories-style progress bar are added by kit.js. Markup: `<div class="k-bg k-reel" data-k-reel>{{pic:a}}{{pic:b sizes="100vw" data-pos-m="40% 30%"}}…</div>`. The first picture is the priority image. `data-pos-m` is the phone crop. Do not combine with `k-settle`.
+  - P14 Phone Stage: add `k-stage` to the `.k-poster` hero. On phones the media (reel or video) fills the top ~40svh and a solid brand card overlaps it with the H1, a `.k-proof` row of 2–3 true facts (chips) and both actions. Tokens: `--k-stage-media`, `--k-stage-bg`, `--k-stage-ink`, `--k-stage-overlap`, `--k-stage-radius`.
+
+**Phone first screen (owner request 29 Dec 2026: "the mobile view is not converting; make it visually engaging, add video or motion"):** every site, on a 390×760 phone:
+  1. **Motion in the hero:** a P12b background video of the trade where a clean, licensed clip exists (Commons is keyless; no faces or brands mid-frame), otherwise a P13 reel of the client's own photos. Never a still photo alone.
+  2. **Type on a solid card, never over a busy photo** (P14). H1 38–46 px, at most two lines of supporting text, or drop the supporting paragraph on phones and let the proof chips carry it.
+  3. **Proof before the button:** 2–3 `.k-proof` chips of verifiable facts (years trading, qualifications, branches, a real Google rating with its count). Invented numbers stay banned.
+  4. **Both actions inside the first screen:** primary (book, quote, appointment) full width, then Call and WhatsApp (when the pack has one). The dock carries them once the hero scrolls away.
+  5. Check with qa.js plus frames over time (`node <scratchpad>/mobile/frames.js <slug> <outdir>` writes a 4-frame contact sheet at 0.6 s, 4.2 s, 7 s and 12.5 s) to prove the motion runs on a phone.
 - **Personality by sector:**
   - legal, medical, finance: crisp and still, no overshoot
   - food, beauty, venues: softer, 400–600 ms
@@ -297,6 +306,7 @@ Banned: the 95% dark blanket, centred white type on a busy frame, a split hero w
 - preloaders
 - infinite Ken Burns
 - (a P12b background video is not an "ambient loop": it shows the trade itself, is pausable and stays within budget)
+- (a P13 reel is not "infinite Ken Burns": the client's own photos, two passes, then it rests; pausable)
 
 **Honesty:** invented hours, prices, reviews, stats, staff or credentials; AI or stock imagery passed off as the client's premises, team, food or work.
 

@@ -1,0 +1,100 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "hero",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/281851413_4985773128144315_917296708978445428_n.jpg",
+      "crop": { "bottom": 0.07 },
+      "sizes": "100vw",
+      "focus": "58% 45%",
+      "priority": true,
+      "alt": "A ragged-tooth shark swimming under a rock overhang, its teeth showing, with blue water behind",
+      "source": "client site agulhashouse.com (photo: Cyril Di Bisceglie Photography)"
+    },
+    {
+      "name": "descent",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/WhatsApp-Image-2024-11-10-at-14.31.57.jpeg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "focus": "50% 55%",
+      "alt": "Two divers descending through blue water towards a drum on a line, with sharks and fish circling above",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "tiger",
+      "src": "https://agulhashouse.com/wp-content/uploads/2017/01/DSC_5356-2_web.jpg",
+      "crop": { "top": 0.17, "bottom": 0.09, "left": 0.012, "right": 0.012 },
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "A tiger shark swimming through open blue water",
+      "source": "client site agulhashouse.com (photo: Brett Louw Photography)"
+    },
+    {
+      "name": "reef",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/WhatsApp-Image-2024-09-22-at-06.03.52.jpeg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "A ragged-tooth shark gliding over a rocky reef covered in coral and sponges",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "fish",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/IMG_1034.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "A diver behind a dense school of yellow and blue striped fish",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "garden",
+      "src": "https://agulhashouse.com/wp-content/uploads/2023/09/IMG_1026.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "focus": "45% 60%",
+      "alt": "The garden path under palm trees, with the dive boats on their trailers outside the dive centre",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "centre",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/Dive-Centre.jpeg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "The dive centre under a blue awning, with two dive boats parked on the lawn",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "boat",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/12/Out-At-Sea.jpg",
+      "sizes": "100vw",
+      "focus": "50% 52%",
+      "alt": "Divers waving from the boat Agulhas 2 out at sea under a grey sky",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "pool",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/01/Agulhas-House-Pool.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "alt": "Loungers with folded yellow towels beside the pool, a thatched lapa and the lodge rooms behind",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "room",
+      "src": "https://agulhashouse.com/wp-content/uploads/2024/08/Room-10.jpg",
+      "sizes": "(min-width: 960px) 30vw, 60vw",
+      "alt": "A double bed made up with yellow towels, under wall lettering that reads: To go to sleep I count sharks, not sheep",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "twin",
+      "src": "https://agulhashouse.com/wp-content/uploads/2020/03/20200314_174735.jpg",
+      "sizes": "(min-width: 960px) 30vw, 60vw",
+      "alt": "A twin room with air conditioning, a ceiling fan and an en-suite bathroom",
+      "source": "client site agulhashouse.com"
+    },
+    {
+      "name": "lodge",
+      "src": "https://agulhashouse.com/wp-content/uploads/2020/03/20200314_173558.jpg",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "The two-storey lodge wing with balconies, behind outdoor tables under the trees",
+      "source": "client site agulhashouse.com"
+    }
+  ]
+}

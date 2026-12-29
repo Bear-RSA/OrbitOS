@@ -72,4 +72,69 @@
     var later = function () { setTimeout(startVideos, 250); };
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
   }
+
+  // P13 Story Reel: the client's own photos cross-fade with a slow push. Two passes while on
+  // screen, then it rests on the first photo (no endless loop). Pause button for WCAG 2.2.2.
+  // Static first photo under reduced motion, Save-Data and 2G/3G.
+  var reels = document.querySelectorAll('[data-k-reel]');
+  if (reels.length && !reduce && !lowData && 'IntersectionObserver' in window) {
+    var ICON2 = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="k-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="k-play" d="M4 2l10 6-10 6z"/></svg>';
+    var ORIGINS = ['50% 40%', '30% 60%', '70% 35%', '40% 70%', '60% 50%', '35% 30%'];
+    var startReels = function () {
+      reels.forEach(function (box) {
+        var imgs = [].slice.call(box.querySelectorAll('img'));
+        if (imgs.length < 2) return;
+        var mobile = matchMedia('(max-width: 760px)').matches;
+        imgs.forEach(function (im, i) {
+          im.loading = 'eager';
+          im.style.setProperty('--k-o', im.getAttribute('data-origin') || ORIGINS[i % ORIGINS.length]);
+          if (mobile && im.getAttribute('data-pos-m')) im.style.objectPosition = im.getAttribute('data-pos-m');
+        });
+        var dur = parseFloat(getComputedStyle(box).getPropertyValue('--k-reel-dur')) || 5600;
+        var bg = box.parentElement && box.parentElement.classList.contains('k-poster') ? box.parentElement : box;
+        var bar = document.createElement('div'); bar.className = 'k-reel-bar'; bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = imgs.map(function () { return '<i></i>'; }).join('');
+        bg.appendChild(bar);
+        var segs = bar.children;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'k-vtoggle k-reel-toggle'; b.innerHTML = ICON2;
+        b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Pause the photo reel');
+        bg.appendChild(b);
+        var at = 0, shown = 0, total = imgs.length * 2, timer = null, left = dur, started = 0, held = false, visible = false, done = false;
+        var paint = function () {
+          imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === at); im.classList.toggle('is-held', held && i === at); });
+          [].forEach.call(segs, function (s, i) { s.classList.toggle('is-on', i === at && !done); s.classList.toggle('is-done', i < at || done); });
+          bar.classList.toggle('is-held', held);
+        };
+        var next = function () {
+          timer = null; shown++;
+          if (shown >= total) { done = true; at = 0; paint(); b.hidden = true; bar.hidden = true; return; }
+          var n = (at + 1) % imgs.length, tries = 0;
+          while (!(imgs[n].complete && imgs[n].naturalWidth) && tries++ < imgs.length) n = (n + 1) % imgs.length;   // skip photos still loading
+          if (n === at && imgs.length > 1) { shown--; }
+          at = n;
+          // replay the push and the bar segment from the start
+          imgs[at].style.animation = 'none'; void imgs[at].offsetWidth; imgs[at].style.animation = '';
+          if (at === 0) [].forEach.call(segs, function (s) { s.classList.remove('is-done'); });
+          paint(); left = dur; run();
+        };
+        var run = function () {
+          if (done || held || !visible || document.hidden || timer) return;
+          started = Date.now(); timer = setTimeout(next, left);
+        };
+        var stop = function () { if (timer) { clearTimeout(timer); timer = null; left = Math.max(400, left - (Date.now() - started)); } };
+        var sync = function () { if (visible && !held && !document.hidden) run(); else stop(); };
+        b.addEventListener('click', function () {
+          held = !held;
+          b.setAttribute('aria-pressed', String(held));
+          b.setAttribute('aria-label', held ? 'Play the photo reel' : 'Pause the photo reel');
+          paint(); sync();
+        });
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(box);
+        document.addEventListener('visibilitychange', sync);
+        box.classList.add('is-run'); paint();
+      });
+    };
+    if (document.readyState === 'complete') setTimeout(startReels, 150); else addEventListener('load', function () { setTimeout(startReels, 150); });
+  }
 })();

@@ -1,0 +1,233 @@
+/* Duma Attorneys Inc, premium concept (sites/PREMIUM-WORKFLOW.md).
+   World: the Durban CBD at sunrise seen across the harbour, the 10th floor of Durban Club Chambers,
+   bound law reports, and the logo's three colours. Crisp and still: no overshoot, no decoration.
+   Signature: the indigo record plate (the founder's cut-out portrait on the logo's indigo, her
+   credentials set as a ruled record) and the building-directory block in the visit section.
+   Literata for display, Public Sans for reading. Indigo #30186c is the committed field; the
+   logo's orange is the single action accent; the logo red stays in the logo. */
+
+#site {
+  --indigo: #30186c;          /* logo circle */
+  --ink: #1c1240;             /* darkest indigo: kit scrim ink, footer, directory */
+  --act: #df7a22;             /* logo crescent orange, toned; ink text on it is 5.8:1 */
+  --act-h: #c96a17;
+  --paper: #f6f5f9;
+  --text: #1b1530;
+  --text-2: #4f4866;
+  --line: #dcd8e6;
+  --on-dark: #dcd5ee;
+  --focus: #df7a22;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  position: relative;
+  background: #fff;
+  color: var(--text);
+  font: 400 1.125rem/1.62 var(--sans);
+}
+:where(#site) :is(h1, h2, h3, h4) { font-family: var(--serif); font-weight: 500; line-height: 1.06; letter-spacing: -0.018em; margin: 0; text-wrap: balance; font-optical-sizing: auto; }
+:where(#site) p { margin: 0; text-wrap: pretty; }
+:where(#site) a { color: inherit; }
+:where(#site) figure { margin: 0; }
+:where(#site) img { display: block; max-width: 100%; }
+:where(#site) ul { list-style: none; margin: 0; padding: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* buttons */
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 3px; border: 1.5px solid transparent;
+  font: 650 1.02rem/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.b-sm { min-height: 46px; padding: 0 20px; font-size: .96rem; }
+.b-act { background: var(--act); color: var(--ink); }
+.b-ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .62); }
+.b-ink { background: var(--indigo); color: #fff; }
+.b-line { background: transparent; color: var(--text); border-color: var(--text); }
+@media (hover: hover) {
+  .b-act:hover { background: var(--act-h); }
+  .b-ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .b-ink:hover { background: var(--ink); }
+  .b-line:hover { background: var(--text); color: #fff; }
+}
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- header: a plain white bar, the logo mark and the firm's name ---------- */
+.top { position: relative; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 32px; min-height: 84px; }
+.brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { width: auto; height: 46px; }
+.brand-name { font: 600 1.32rem/1 var(--serif); letter-spacing: -0.01em; color: var(--text); }
+.top-nav { display: flex; gap: 28px; margin-left: auto; }
+.top-nav a { text-decoration: none; font-weight: 600; font-size: .98rem; padding: 8px 0; border-bottom: 1.5px solid transparent; color: var(--text-2); }
+@media (hover: hover) { .top-nav a:hover { color: var(--text); border-bottom-color: var(--act); } }
+.call-short { display: none; }
+.top-call { font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; color: var(--indigo); padding: 8px 0; }
+@media (hover: hover) { .top-call:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* ---------- hero: Poster, type on the dark harbour water, bottom-left ---------- */
+.hero { --scrim: .92; --k-scrim-end: 72%; --k-poster-h: clamp(620px, calc(100svh - var(--bar-h, 52px) - 84px), 940px); --k-settle-origin: 30% 40%; background: var(--ink); }
+.hero .k-bg img { object-position: 38% 42%; }
+.hero .k-scrim::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 12% 88%, rgb(28 18 64 / .6), transparent 70%); }
+.hero-in { align-self: end; padding-top: 140px; padding-bottom: clamp(56px, 7vw, 104px); }
+.hero h1 { font-size: clamp(2.7rem, 5.3vw, 5.4rem); line-height: 1.03; letter-spacing: -0.022em; max-width: 12.2em; color: #fff; }
+.hero-fact { margin-top: 26px; max-width: 48ch; font-size: clamp(1.08rem, 1.25vw, 1.2rem); color: #e8e3f3; }
+.hero-proof { margin-top: 26px; --k-proof-bg: rgb(255 255 255 / .1); --k-proof-line: rgb(255 255 255 / .3); --k-proof-dot: var(--act); color: #fff; }
+.hero .acts { margin-top: 32px; }
+
+/* ---------- practice areas: a ruled index, private clients first ---------- */
+.areas { padding: clamp(112px, 11vw, 176px) 0 clamp(96px, 9vw, 144px); }
+.areas-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 96px; align-items: start; }
+.areas-head { position: sticky; top: calc(var(--bar-h, 52px) + 40px); }
+.areas-head h2 { font-size: clamp(3rem, 5.2vw, 4.75rem); }
+.areas-head p { margin-top: 24px; color: var(--text-2); font-size: 1.1rem; max-width: 40ch; }
+.areas-head .areas-cta { margin-top: 28px; color: var(--text); font-weight: 600; }
+.areas-cta a { color: var(--indigo); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.group { font: 700 1rem/1.3 var(--sans); letter-spacing: 0; color: var(--text); padding-bottom: 14px; border-bottom: 2px solid var(--text); }
+.group ~ .group { margin-top: 80px; }
+.index li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 36px; align-items: start; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.index h4 { font-size: clamp(1.55rem, 2.3vw, 2.05rem); line-height: 1.12; }
+.index li p { margin-top: 10px; color: var(--text-2); max-width: 60ch; font-size: 1.04rem; }
+.pick { min-height: 44px; margin-top: 2px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 3px; background: #fff; color: var(--text);
+  font: 650 .95rem/1 var(--sans); cursor: pointer; white-space: nowrap; }
+@media (hover: hover) {
+  .index li:hover .pick { border-color: var(--text); }
+  .pick:hover { background: var(--indigo); border-color: var(--indigo) !important; color: #fff; }
+}
+.also { margin-top: 36px; color: var(--text-2); max-width: 62ch; }
+
+/* ---------- founder: the indigo record plate ---------- */
+.founder { background: var(--indigo); color: #fff; padding-top: clamp(96px, 10vw, 160px); overflow: hidden; }
+.founder-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "head record" "pic record"; gap: 40px 96px; }
+.founder-head { grid-area: head; }
+.founder .record { grid-area: record; align-self: start; margin-top: 10px; margin-bottom: clamp(96px, 10vw, 150px); }
+.portrait { grid-area: pic; position: relative; align-self: end; justify-self: start; width: min(100%, 400px); }
+.portrait img { width: 100%; height: auto; }
+.portrait figcaption { position: absolute; left: 0; bottom: 28px; padding: 9px 14px; background: var(--ink); color: #fff; font-size: .92rem; font-weight: 600; }
+.founder-head h2 { font-size: clamp(2.6rem, 4.4vw, 4rem); max-width: 12em; }
+.founder-lede { margin: 26px 0 0; color: var(--on-dark); font-size: 1.14rem; max-width: 54ch; }
+.record { margin: 0; border-top: 2px solid var(--act); }
+.record div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 4px 28px; padding: 15px 0; border-bottom: 1px solid rgb(255 255 255 / .16); }
+.record dt { font-weight: 650; font-size: .95rem; color: #c9bfe6; padding-top: 2px; }
+.record dd { margin: 0; color: #fff; font-size: 1.05rem; }
+
+/* ---------- team ---------- */
+.team { background: var(--paper); padding: clamp(96px, 9vw, 144px) 0; }
+.team-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 96px; align-items: start; }
+.team-head h2 { font-size: clamp(2.4rem, 4vw, 3.6rem); max-width: 10em; }
+.team-head p { margin-top: 20px; color: var(--text-2); max-width: 36ch; }
+.people { border-top: 2px solid var(--text); }
+.people li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.people .face { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: #fff; }
+.people h3 { font-size: 1.6rem; }
+.people .role { margin-top: 4px; font-weight: 650; font-size: .96rem; color: var(--indigo); }
+.people li p:last-child { margin-top: 8px; color: var(--text-2); font-size: 1.02rem; max-width: 56ch; }
+
+/* ---------- purpose band over the law reports ---------- */
+.purpose { --scrim: .94; --k-scrim-end: 78%; --k-poster-h: clamp(460px, 42vw, 640px); background: var(--ink); }
+.purpose .k-bg img { object-position: 30% 60%; }
+.purpose-in { align-self: center; display: grid; justify-items: end; padding-block: 96px; }
+.purpose-line { max-width: 15em; font: 500 clamp(2rem, 3.5vw, 3.25rem)/1.12 var(--serif); letter-spacing: -0.015em; color: #fff; text-wrap: balance; }
+.purpose-sub { margin-top: 24px; max-width: 46ch; color: var(--on-dark); justify-self: end; }
+
+/* ---------- consultation ---------- */
+.consult { padding: clamp(110px, 10vw, 168px) 0; }
+.consult-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 96px; align-items: start; }
+.form { display: grid; gap: 18px; scroll-margin-top: calc(var(--bar-h, 52px) + 24px); }
+.form h2 { font-size: clamp(2.6rem, 4.6vw, 4.25rem); }
+.form-lead { color: var(--text-2); margin-bottom: 10px; max-width: 48ch; }
+.form label { display: grid; gap: 8px; font-weight: 650; font-size: .98rem; }
+.form :is(input, select) { box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 14px; border: 1.5px solid #c4bdd6; border-radius: 3px; font: 400 1.05rem var(--sans); color: var(--text); background: #fff; }
+.form :is(input, select):focus-visible { border-color: var(--indigo); outline-offset: 1px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form .b { margin-top: 10px; justify-self: start; min-width: 260px; }
+.form-note { color: var(--text-2); font-size: .96rem; max-width: 52ch; }
+.form.flash { animation: duma-flash 1200ms var(--k-out) 1; }
+@keyframes duma-flash { 0% { box-shadow: 0 0 0 0 transparent; } 30% { box-shadow: 0 0 0 14px rgb(223 122 34 / .22); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.direct { margin-top: 12px; padding: 40px 40px 32px; background: var(--paper); border-top: 3px solid var(--indigo); }
+.direct-h { font: 500 1.6rem/1.15 var(--serif); }
+.direct-tel { display: block; margin: 14px 0 30px; font: 500 clamp(2.2rem, 3.4vw, 3rem)/1 var(--serif); color: var(--indigo); text-decoration: none; font-variant-numeric: lining-nums tabular-nums; }
+@media (hover: hover) { .direct-tel:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } }
+.lines { margin: 0; }
+.lines div { padding: 14px 0; border-top: 1px solid var(--line); }
+.lines dt { font-weight: 650; font-size: .92rem; color: var(--text-2); }
+.lines dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+/* ---------- visit: the building directory ---------- */
+.visit { background: var(--paper); padding: clamp(96px, 9vw, 150px) 0; }
+.visit-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px 96px; align-items: center; }
+.visit h2 { font-size: clamp(2.4rem, 4.2vw, 3.8rem); max-width: 11em; }
+.visit-copy > p { margin: 22px 0 34px; color: var(--text-2); max-width: 42ch; }
+.visit .acts iframe { flex-basis: 100%; width: 100%; height: 340px; border: 0; }
+.directory { background: var(--ink); color: #fff; padding: 44px 44px 40px; border-radius: 4px; }
+.dir-building { font: 600 clamp(1.7rem, 2.4vw, 2.1rem)/1.1 var(--serif); }
+.dir-street { margin-top: 8px; color: #cfc7e6; }
+.dir-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgb(255 255 255 / .2); }
+.dir-floor { font: 500 clamp(4rem, 6vw, 5.4rem)/.9 var(--serif); color: var(--act); font-variant-numeric: lining-nums; }
+.dir-name { font: 500 1.6rem/1.15 var(--serif); }
+.dir-name small { display: block; margin-top: 6px; font: 400 .95rem/1.4 var(--sans); color: #cfc7e6; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ink); color: var(--on-dark); padding: clamp(80px, 8vw, 120px) 0 44px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-bottom: 56px; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.foot-h { font: 500 clamp(2.2rem, 3.8vw, 3.4rem)/1.06 var(--serif); letter-spacing: -0.015em; color: #fff; margin-bottom: 14px; max-width: 14em; text-wrap: balance; }
+.foot-base { padding-top: 28px; display: grid; gap: 14px; font-size: .95rem; }
+.dock { grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--ink); }
+.dock a { display: grid; place-items: center; min-height: 50px; border-radius: 3px; font: 650 1rem/1 var(--sans); text-decoration: none; color: #fff; background: rgb(255 255 255 / .1); }
+#site .dock a.dock-main { background: var(--act); color: var(--ink); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .top-nav { display: none; }
+  .top-call { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .areas-grid, .founder-grid, .team-grid, .consult-grid, .visit-grid { grid-template-columns: 1fr; gap: 32px; }
+  .areas-head { position: static; }
+  .founder-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "record" "pic"; }
+  .founder .record { margin-bottom: 16px; }
+  .portrait { width: min(78%, 340px); display: flex; flex-direction: column-reverse; }
+  .portrait figcaption { position: static; background: none; padding: 0 0 14px; color: var(--on-dark); }
+  .purpose-in { justify-items: start; }
+  .purpose-sub { justify-self: start; }
+  .purpose { --k-scrim-dir: 0deg; --k-scrim-end: 100%; }
+  .foot { padding-bottom: 104px; }
+}
+@media (max-width: 640px) {
+  .top-in { min-height: 64px; gap: 10px; }
+  .brand { gap: 10px; }
+  .brand img { height: 36px; }
+  .brand-name { font-size: 1.06rem; }
+  .top-consult { display: none; }
+  .call-num { display: none; }
+  .call-short { display: inline; }
+  .top-call { margin-left: auto; padding: 11px 22px; border: 1.5px solid var(--line); border-radius: 3px; font-size: .95rem; }
+  /* phone (P14 Phone Stage): the reel (the city, the founder, the law reports) on top; an ink card with
+     the headline, three true facts and both actions inside the first screen */
+  .hero.k-stage { --k-stage-media: clamp(206px, 28svh, 300px); --k-stage-mh: var(--k-stage-media); --k-stage-bg: var(--ink); --k-stage-ink: #fff;
+    --k-stage-overlap: 36px; --k-stage-radius: 4px; background: var(--paper); padding-bottom: 8px; }
+  .hero.k-poster.k-stage > .k-bg, .hero.k-poster.k-stage > .k-scrim { min-height: 0; }
+  .hero .k-scrim::after { display: none; }
+  .hero-in { padding: 22px 20px 22px; }
+  .hero h1 { font-size: clamp(2.2rem, 9.6vw, 2.4rem); line-height: 1.04; }
+  .hero-fact { display: none; }
+  .hero-proof { margin-top: 14px; gap: 6px; --k-proof-bg: rgb(255 255 255 / .08); --k-proof-line: rgb(255 255 255 / .24); }
+  .hero-proof li { font-size: .86rem; min-height: 32px; padding: 0 11px; }
+  .hero .acts { margin-top: 18px; gap: 10px; }
+  .hero .acts .b { flex: 1 1 100%; min-height: 52px; }
+  .purpose { --k-poster-h: 680px; }
+  .purpose > .k-scrim { background: linear-gradient(180deg, rgb(28 18 64 / .92) 0%, rgb(28 18 64 / .86) 60%, transparent 92%); }
+  .purpose-in { align-self: start; padding-block: 72px 40px; }
+  .areas { padding-top: 88px; }
+  .index li { grid-template-columns: 1fr; padding: 24px 0; }
+  .pick { justify-self: start; margin-top: 8px; }
+  .record div { grid-template-columns: 1fr; gap: 2px; }
+  .people li { grid-template-columns: 80px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .people .face { width: 80px; height: 80px; }
+  .people h3 { font-size: 1.4rem; }
+  .pair { grid-template-columns: 1fr; }
+  .form .b { width: 100%; min-width: 0; }
+  .direct { padding: 28px 22px 22px; }
+  .directory { padding: 30px 24px 28px; }
+  .foot-in .acts .b { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form.flash { animation: none; }
+}

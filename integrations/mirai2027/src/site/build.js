@@ -172,7 +172,9 @@ async function stageSet(img, dir, grade) {
 }
 function picture(a, name, attrs = '') {
   const x = a[name]; if (!x || !x.set) return `<!-- missing image ${name} -->`;
-  const m = x.meta, sizes = m.sizes || '100vw';
+  // sizes="..." in the placeholder overrides world.json (a photo reused full-bleed in a P13 reel)
+  const so = attrs.match(/\ssizes="([^"]*)"/); if (so) attrs = attrs.replace(so[0], '');
+  const m = x.meta, sizes = so ? so[1] : (m.sizes || '100vw');
   const ss = ext => x.set.map(s => `assets/${name}-${s.w}.${ext} ${s.w}w`).join(', ');
   const mid = x.set.find(s => s.w >= 1080) || x.set[x.set.length - 1];
   const load = m.priority ? ' fetchpriority="high" loading="eager"' : ' loading="lazy"';

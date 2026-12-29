@@ -1,0 +1,88 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "room",
+      "src": "https://static.wixstatic.com/media/c42305_654923aa883c4cf4a13c8c40290112c8~mv2.jpg",
+      "sizes": "100vw",
+      "alt": "A bright consulting room: a white desk with an eye model and a lensmeter, two grey chairs, and shelves of ophthalmology books with a reading chart",
+      "source": "client site mn-eyespecialists.co.za",
+      "priority": true,
+      "max": 2400
+    },
+    {
+      "name": "majola",
+      "src": "https://static.wixstatic.com/media/c42305_91c0d3ebb8854a7480fbf16498b16eed~mv2.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Dr Nonhlanhla Majola in theatre scrubs, arms folded, beside a cataract surgery system",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "ndlovu",
+      "src": "https://static.wixstatic.com/media/c42305_49d6581201544cfb9086fc56be442940~mv2.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Dr Lungile T Ndlovu in a white coat, seated at a slit lamp",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "theatre",
+      "src": "https://static.wixstatic.com/media/c42305_bdfcba71ec004a1bb61d8972760d5f56~mv2.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "An ophthalmologist in blue scrubs and a theatre cap adjusting an operating microscope",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "surgery",
+      "src": "https://static.wixstatic.com/media/c42305_d3196fed5e074c62b7fd7d00452fd4e2~mv2.jpg",
+      "sizes": "(min-width: 960px) 22vw, 60vw",
+      "alt": "An ophthalmologist operating through a surgical microscope",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "slitlamp",
+      "src": "https://static.wixstatic.com/media/c42305_43209e7cdd6646ae812f905591dda9a5~mv2.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "An examination room with a slit lamp, an examination couch and a basin",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "oct",
+      "src": "https://static.wixstatic.com/media/c42305_1487f4528b3b4f87b87affd09621d900~mv2.jpg",
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "The optical coherence tomography (OCT) scanner",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "field",
+      "src": "https://static.wixstatic.com/media/c42305_80abfcb3fa7e4a76ae28e9e0beb86e8c~mv2.jpg",
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "The Humphrey visual field analyser",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "autoref",
+      "src": "https://static.wixstatic.com/media/c42305_e5ae511881f74a0a8311a2ddb92070b0~mv2.jpg",
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "The autorefractor",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "exam",
+      "src": "https://static.wixstatic.com/media/c42305_e40cfc9e6f8540778c714ef251a09936~mv2.jpg",
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "An examination room with an eye-testing instrument and two blue chairs",
+      "source": "client site mn-eyespecialists.co.za"
+    },
+    {
+      "name": "team",
+      "src": "https://static.wixstatic.com/media/c42305_a61cda6c8fd0453fa369c1422e554760~mv2.jpg",
+      "sizes": "100vw",
+      "alt": "Dr Majola and Dr Ndlovu laughing with three members of the practice team",
+      "source": "client site mn-eyespecialists.co.za"
+    }
+  ]
+}

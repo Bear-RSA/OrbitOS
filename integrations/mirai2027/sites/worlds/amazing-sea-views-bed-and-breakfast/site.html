@@ -1,0 +1,240 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}<span class="brand-word">Amazing Sea Views<small>Bed &amp; Breakfast</small></span></a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#rooms">Rooms and rates</a><a href="#house">The house</a><a href="#meetings">Conferences</a><a href="#visit">Find us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone"><span class="vh">Call </span>{{phone}}</a>
+    <a class="b b-gold b-sm k-press top-book" href="#enquire">Check dates</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-settle">{{video:sunrise}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="hero-copy">
+      <h1 data-enter style="--d:0">Sea-view bed and breakfast in Amanzimtoti</h1>
+      <p class="hero-fact" data-enter style="--d:90">Six double en-suite rooms, a single room and a self-catering cottage in Athlone Park, with a full English breakfast every day. Doubles from R850 a night, ex VAT.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:130">
+        <li>Breakfast daily</li>
+        <li>Doubles from R850 ex VAT</li>
+        <li>100% Black female owned</li>
+      </ul>
+      <div class="acts" data-enter style="--d:160">
+        <a class="b b-gold k-press" href="#enquire">Check your dates</a>
+        <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      </div>
+    </div>
+    <figure class="hero-view" data-enter style="--d:300">
+      {{pic:balcony}}
+      <figcaption>Breakfast for two, with the beach below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stay-bar" aria-labelledby="ask-h">
+  <div class="k-wrap">
+    <form class="ask" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="ask-h">
+      <div class="ask-head">
+        <h2 id="ask-h">Ask for your dates</h2>
+        <p>We reply with availability and the rate.</p>
+      </div>
+      <label class="f">Arriving<input type="date" name="arrive" required></label>
+      <label class="f">Leaving<input type="date" name="leave" required></label>
+      <label class="f">Guests
+        <select name="guests" required>
+          <option>1 guest</option>
+          <option selected>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5 to 8 guests</option>
+          <option>9 to 16 guests</option>
+          <option>A conference or meeting</option>
+        </select>
+      </label>
+      <label class="f">Phone number or email<input type="text" name="contact" autocomplete="tel" inputmode="text" required></label>
+      <input type="hidden" name="room" value="">
+      <button class="b b-gold k-press ask-go" type="submit">Ask about my dates</button>
+      <p class="ask-room" hidden>You are asking about: <b></b></p>
+      <p class="ask-note">Rather talk? Call <a href="{{tel}}">{{phone}}</a> or email <a href="mailto:{{email}}">{{email}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="day" aria-labelledby="day-h">
+  <div class="k-wrap">
+    <h2 id="day-h">A day at the guest house</h2>
+    <ol class="day-line">
+      <li><span class="t">14:00 to 19:00</span><span class="w">Check in, and park inside the secured premises.</span></li>
+      <li class="sun"><span class="t">Breakfast</span><span class="w">A full English breakfast every day, with views of the Indian Ocean as each new day dawns.</span></li>
+      <li><span class="t">By the pool</span><span class="w">The furnished, thatched pool area and the braai are open to all residents.</span></li>
+      <li><span class="t">Dinner</span><span class="w">Dinner on request. Restaurants at the Galleria and Arbour Crossing are close by.</span></li>
+      <li><span class="t">10:00</span><span class="w">Check out. Short or long-term stays.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rooms" id="rooms" data-fix="services pages seo rooms">
+  <div class="k-wrap">
+    <div class="rooms-head">
+      <h2>Rooms and rates</h2>
+      <p>Six double rooms, a single room and a cottage, for up to 16 guests. Rates are from, per night, excluding VAT.</p>
+    </div>
+
+    <article class="room room-double">
+      <div class="room-pics">
+        <figure class="rp-main">{{pic:double}}</figure>
+        <figure class="rp-side">{{pic:double2}}</figure>
+      </div>
+      <div class="room-copy">
+        <h3>Double en-suite room</h3>
+        <p class="rate"><b>R850</b> <span>from, a night ex VAT, bed and breakfast</span></p>
+        <dl class="room-facts">
+          <div><dt>Sleeps</dt><dd>2</dd></div>
+          <div><dt>Includes</dt><dd>Bed and breakfast</dd></div>
+          <div><dt>Rooms</dt><dd>6</dd></div>
+        </dl>
+        <p>En-suite, with tea and coffee-making facilities and a bar fridge. Hairdryers on request.</p>
+        <button type="button" class="b b-navy k-press" data-room="Double en-suite room" data-guests="2 guests">Ask about a double room</button>
+      </div>
+    </article>
+
+    <div class="room-pair">
+      <article class="room room-single">
+        <figure class="rp-one">{{pic:bath}}</figure>
+        <div class="room-copy">
+          <h3>Single room</h3>
+          <p class="rate"><b>R650</b> <span>from, a night ex VAT</span></p>
+          <dl class="room-facts">
+            <div><dt>Sleeps</dt><dd>1</dd></div>
+            <div><dt>Includes</dt><dd>Bed and breakfast</dd></div>
+          </dl>
+          <p>En-suite, with a three-quarter bed, tea and coffee-making facilities and a stocked bar fridge.</p>
+          <button type="button" class="b b-navy k-press" data-room="Single room" data-guests="1 guest">Ask about the single room</button>
+        </div>
+      </article>
+      <article class="room room-cottage">
+        <figure class="rp-one">{{pic:cottage}}</figure>
+        <div class="room-copy">
+          <h3>Cottage</h3>
+          <p class="rate"><b>R1500</b> <span>from, a night ex VAT, self-catering</span></p>
+          <dl class="room-facts">
+            <div><dt>Bedroom</dt><dd>Queen and double beds</dd></div>
+            <div><dt>Lounge</dt><dd>Double sleeper</dd></div>
+          </dl>
+          <p>A fully contained stand-alone cottage with an entertainment area, with the shared pool and braai.</p>
+          <button type="button" class="b b-navy k-press" data-room="Cottage" data-guests="4 guests">Ask about the cottage</button>
+        </div>
+      </article>
+    </div>
+    <p class="rooms-small">Executive rooms have DStv and standard rooms have OpenView HD. Five rooms have a shower and two have a shower and a bath. Irons and ironing boards on request.</p>
+  </div>
+</section>
+
+<section class="house" id="house" data-fix="photos house">
+  <div class="k-wrap house-head">
+    <h2>The house, the pool and the view</h2>
+    <p>A furnished, thatched pool area for residents, braai facilities and secured parking on the property, in a quiet area of Athlone Park.</p>
+  </div>
+  <div class="k-wrap bento">
+    <figure class="g g-sea k-curtain">{{pic:poolsea}}<figcaption>Over the pool to the beach</figcaption></figure>
+    <figure class="g g-lounge">{{pic:lounge}}<figcaption>The lounge</figcaption></figure>
+    <figure class="g g-garden">{{pic:garden}}<figcaption>Garden, pool and braai</figcaption></figure>
+    <figure class="g g-front">{{pic:front}}<figcaption>The front of the house</figcaption></figure>
+    <figure class="g g-rec">{{pic:rec}}<figcaption>Reception</figcaption></figure>
+  </div>
+</section>
+
+<section class="meet" id="meetings" data-fix="cta closing">
+  <div class="k-wrap meet-in">
+    <figure class="meet-pic k-curtain">{{pic:conf}}</figure>
+    <div class="meet-copy">
+      <h2>Conferences and business stays</h2>
+      <p>Amazing Sea Views has small conference and business meeting facilities, and our host will help with your arrangements and menus for your function.</p>
+      <p>Travelling for work? We are in a quiet, serene area that is good for studying and for a sound night's sleep before a productive day, and easy to reach from the N2 or the Prospecton route.</p>
+      <div class="acts">
+        <button type="button" class="b b-navy k-press" data-room="Conference or meeting" data-guests="A conference or meeting">Ask about a meeting date</button>
+        <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="owned" data-fix="about team trust" aria-labelledby="own-h">
+  <div class="k-wrap owned-in">
+    <h2 id="own-h">100% Black female owned, with BBBEE accreditation agency</h2>
+    <div class="owned-list">
+      <p><b>Our staff</b>100% of our staff are Black women.</p>
+      <p><b>Security</b>The premises are monitored 24 hours a day by Blue Security, with a live-in supervisor on the property.</p>
+      <p><b>Your hosts</b>Val and Morgan are happy to assist you, with warm and friendly smiles. Gugu Valerie Mthembu is your contact.</p>
+    </div>
+  </div>
+</section>
+
+<section class="words" aria-labelledby="words-h">
+  <div class="k-wrap words-in">
+    <h2 id="words-h">What guests wrote</h2>
+    <div class="quotes">
+      <blockquote>
+        <p>Place has friendly staff and very clean. The place is well located, affordable and secure.</p>
+        <footer>Dr T Mabagoane, South Africa<span>04 January 2017</span></footer>
+      </blockquote>
+      <blockquote>
+        <p>Everything was okay. The standard is super.</p>
+        <footer>Thembakhazi Ngqambi, South Africa<span>29 September 2014</span></footer>
+      </blockquote>
+    </div>
+    <p class="words-src">Guest reviews as published on amazingseaviews.com.</p>
+  </div>
+</section>
+
+<section class="where k-poster" aria-labelledby="where-h">
+  <div class="k-bg">{{pic:toti}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap where-in">
+    <h2 id="where-h">Twenty to thirty minutes&#39; drive from central Durban</h2>
+    <p>Easily reached from the N2 freeway or the Prospecton route, depending on traffic. Close to King Shaka International Airport, the International Convention Centre and golf.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours">
+  <div class="k-wrap visit-in">
+    <div class="visit-copy">
+      <h2>Find us in Athlone Park</h2>
+      <p class="visit-lead">Off the N2 or the Prospecton route. Restaurants at the Galleria and Arbour Crossing are close by.</p>
+      <dl class="facts">
+        <dt>Address</dt><dd>{{address}}</dd>
+        <dt>Check in</dt><dd>14:00 to 19:00</dd>
+        <dt>Check out</dt><dd>10:00</dd>
+        <dt>Phone</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+      </dl>
+      <div class="acts">
+        <a class="b b-navy k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=5%20Radar%20Cres%2C%20Athlone%20Park%2C%20Amanzimtoti%2C%204126" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="5 Radar Cres, Athlone Park, Amanzimtoti, 4126">Show the map</button>
+      </div>
+    </div>
+    <div class="visit-card">
+      <p class="vc-line">Ready to come down the coast?</p>
+      <p>Send us your dates and we will come back to you with availability and the rate.</p>
+      <a class="b b-gold k-press" href="#enquire">Check your dates</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="k-wrap foot-in">
+    <div class="foot-brand">{{logo}}<p><strong>Amazing Sea Views Bed &amp; Breakfast</strong><br>{{address}}</p></div>
+    <p><a href="{{tel}}">{{phone}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+  </div>
+  <div class="k-wrap">{{credits}}</div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="#enquire" class="dock-book">Book</a>
+</nav>

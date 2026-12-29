@@ -1,0 +1,140 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "videos": [
+    {
+      "name": "saw",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Carpentry_03.ogv",
+      "start": 3.5,
+      "duration": 8,
+      "fade": 1,
+      "width": 1600,
+      "fps": 25,
+      "crf": 25,
+      "crfM": 27,
+      "focus": "62% 50%",
+      "mobile": {
+        "aspect": "4:3",
+        "width": 640,
+        "x": 0.6,
+        "focus": "50% 50%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "A length of timber fed past a table-saw blade, gloved hands guiding it along the fence",
+      "credit": {
+        "what": "Timber cut on a table saw (video)",
+        "by": "Mostafameraji",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Carpentry_03.ogv",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "materials",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Building-Materials-1.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A trowel spreading mortar over a course of red clay bricks",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "timber",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Boards-Timber-2.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "Planed timber lengths stacked end-on",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "doors",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Doors-Windows-3.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "The frame of an aluminium sliding door opening onto a timber deck",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "tools",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Tools-3.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "Hand tools laid out on a workbench: a saw, spanners, a hammer, pliers and a tape measure",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "plumbing",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Plumbing-1.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "Brass and chrome plumbing fittings and a tap",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "tiles",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Tiles-Flooring-1.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "A tiler pressing a floor tile into adhesive with a spirit level beside it",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "ppe",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Personal-protection-equipment1.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "A yellow hard hat, safety glasses and work gloves",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "paint",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Paint-3.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "Paint brushes, a roller and a fan of colour swatches",
+      "source": "client site electrahw.co.za"
+    },
+    {
+      "name": "electrical",
+      "src": "https://electrahw.co.za/wp-content/uploads/2020/02/Electrical-1.jpg",
+      "crop": {
+        "bottom": 0.255
+      },
+      "max": 1080,
+      "sizes": "(min-width: 960px) 34vw, 88px",
+      "alt": "An electrician's tool pouch with screwdrivers and a tester, worn with blue gloves",
+      "source": "client site electrahw.co.za"
+    }
+  ]
+}

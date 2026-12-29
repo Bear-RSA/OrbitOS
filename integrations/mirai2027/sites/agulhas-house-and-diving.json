@@ -1,0 +1,176 @@
+{
+  "slug": "agulhas-house-and-diving",
+  "name": "Agulhas House and Diving",
+  "domain": "agulhashouse.com",
+  "date": "29 December 2026",
+  "family": "hospitality",
+  "schemaType": "LodgingBusiness",
+  "brand": {
+    "primary": "#f26122",
+    "logo": "https://agulhashouse.com/wp-content/uploads/2020/03/cropped-cropped-AH-top.jpg",
+    "logoCrop": { "left": 0.19, "right": 0.47 }
+  },
+  "seo": {
+    "title": "Agulhas House and Diving | Aliwal Shoal dives, Umkomaas",
+    "description": "Dive lodge in Umkomaas with an on-site dive centre: Aliwal Shoal reef, wreck and shark dives, RAID courses, free nitrox and full-board rooms for up to 43."
+  },
+  "nav": [
+    ["#dives", "Dives and courses"],
+    ["#shoal", "The shoal"],
+    ["#stay", "Stay"],
+    ["#enquire", "Book"]
+  ],
+  "hero": {
+    "headline": "Dive Aliwal Shoal, stay in Umkomaas",
+    "lede": "A guest house and dive lodge with its own dive centre in the garden. Full-board rooms for up to 43 guests, and free nitrox.",
+    "image": "https://agulhashouse.com/wp-content/uploads/2024/12/281851413_4985773128144315_917296708978445428_n.jpg",
+    "imageAlt": "A ragged-tooth shark swimming under a rock overhang on Aliwal Shoal",
+    "facts": [
+      { "icon": "pin", "text": "30 Barrow Street, Umkomaas" },
+      { "icon": "phone", "text": "039 973 1640" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a dive or a stay",
+    "primaryHref": "#enquire",
+    "secondary": "Call 039 973 1640",
+    "formTitle": "Book a dive or a stay",
+    "formLead": "Tell us when you are coming and what you would like to do. We reply with availability and prices.",
+    "formNote": "We reply by phone or email with availability and prices.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "date", "label": "Arrival date", "type": "date" },
+      { "name": "want", "label": "What would you like?", "type": "select", "options": [
+        "Dives and a room",
+        "Dives only",
+        "A room only",
+        "Baited shark dive",
+        "Learn to dive (RAID Open Water 20)",
+        "Freediving course",
+        "Sardine Run trip"
+      ] }
+    ]
+  },
+  "services": {
+    "heading": "Dives and courses",
+    "intro": "Our full-time Dive Masters guide every dive on Aliwal Shoal, for divers from entry level to technical.",
+    "navLabel": "Dives",
+    "items": [
+      { "name": "Aliwal Shoal reef and wrecks", "line": "One reef about 3 km long, with dive sites at different depths, plus the Produce and Nebo wrecks." },
+      { "name": "Baited shark dives, all year", "line": "Plan for 2 to 3 hours. All our Dive Masters are qualified and registered shark dive guides." },
+      { "name": "Tiger shark dives, December to March", "line": "When the water is warmest you are most likely to see tiger sharks." },
+      { "name": "Deep reefs and rebreather dives", "line": "Our dive centre and boats are equipped for rebreather, twin-set and open circuit divers." },
+      { "name": "RAID Open Water 20", "line": "The entry-level course. Study online, then do your water skills with your instructor. From 10 years old." },
+      { "name": "RAID Advanced 35", "line": "Online theory, then at least 6 open water dives with your instructor. From 15 years old." },
+      { "name": "RAID freediving", "line": "Discover Freediving from 10 years old, then the Freediver and Advanced Freediver courses." },
+      { "name": "Sardine Run, 8 days", "line": "Run from Wavecrest in the Eastern Cape, usually in June and July. Mostly on snorkel, so non-divers can come too." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "shoal",
+    "fix": "sites shoal",
+    "heading": "Six dives on one reef",
+    "intro": "Aliwal Shoal is one reef with sites at different depths, so there is something for every level of diver.",
+    "items": ["Raggie Cave, 17 m", "Cathedral, 27 m", "Northern Pinnacles, 18 m", "South Sands, 17 m", "The Produce wreck, 32 m", "The Nebo wreck, 27 m"]
+  },
+  "about": {
+    "heading": "A doctor's house from the early 1900s",
+    "paras": [
+      "The original house was designed by an Italian architect in the early 1900s as a home and surgery for a doctor. We bought the property in 2002, the first owners who are not doctors, and have been turning it into a guest house and dive lodge ever since.",
+      "The dive centre sits at the front of the property, so the house is a one-stop shop for your stay and your diving. We bring 25-plus years of running a dive operation to it."
+    ]
+  },
+  "contact": {
+    "phone": "039 973 1640",
+    "email": "info@agulhashouse.com",
+    "address": "30 Barrow Street, Umkomaas",
+    "mapQuery": "Agulhas House, 30 Barrow Street, Umkomaas"
+  },
+  "visit": {
+    "heading": "Find us in Umkomaas",
+    "intro": "Restaurants, shops and banks are within walking distance. Durban city centre is about a 30-minute drive."
+  },
+  "closing": {
+    "heading": "Coming with a group?",
+    "text": "The lodge sleeps up to 43 in double, twin and family suites. Call us and we will plan the dives and the rooms together."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "diver planning a trip to Aliwal Shoal",
+    "scoreBefore": 65,
+    "issues": [
+      {
+        "title": "The home page has no phone number",
+        "pain": "A diver comparing lodges on a phone wants to ring and ask about dates. If the number is not on the first page, many go back to the search results and ring the next operator.",
+        "now": "The home page shows no phone number at all, and no page on the site has a tap-to-call link. The numbers appear only as plain text on the Contact Us and Accommodation pages, with an invitation to send an SMS.",
+        "evidence": "tel: links on 17 pages: 0. Contact Us: \"You can also CALL +27 (0) 39 9731640 or send a Text Message [SMS] to + 27 84 653 1972\"",
+        "fix": "039 973 1640 is a tap-to-call button in the header, on the first screen and in the bar at the bottom of every phone screen. The cell number takes a tap to call or to send an SMS.",
+        "target": "call"
+      },
+      {
+        "title": "The contact page promises a form that is not there",
+        "pain": "Visitors who want to ask about a dive and a room are told to fill something in, find nothing, and have to switch to email or the phone. Some will not bother.",
+        "now": "The Contact Us page says to complete the information below, but the only form on the page is the site search box.",
+        "evidence": "<p>To contact us please complete the information below.You can also CALL ...</p> followed by no form; the only <form> is role=\"search\"",
+        "fix": "A four-field booking request on the first screen's button and on every dive and course: name, phone, arrival date and what they would like. It reaches info@agulhashouse.com.",
+        "target": "booking"
+      },
+      {
+        "title": "Hidden links to pill sellers sit in the dive pages",
+        "pain": "Google reads these links even though visitors cannot see them. Pages that link to pill sellers can be treated as spam, which pulls down searches like 'Aliwal Shoal diving'. It also means someone has been able to add code to the site.",
+        "now": "The Dive Centre, Dive Sites, three course pages and the DAN page each contain a block of links to pill-selling pages, wrapped in a span that a script then hides.",
+        "evidence": "<span id=\"e60eed91f9a\"><a href=\"http://icks.org/n/data/ijks/1482467285_add_file_4.pdf\">viagra canada deliver</a> ...",
+        "fix": "The new site is plain pages with no plugins to break into. The dive and course sections carry only your own words about your dives.",
+        "target": "services"
+      },
+      {
+        "title": "The directions link opens a 403 error",
+        "pain": "A guest driving down from Durban taps 'click here' for directions and lands on an error page, just when they need to find the lodge.",
+        "now": "On the Contact Us page, 'For directions to Agulhas House, please click here' links to an old address that returns '403 Forbidden'.",
+        "evidence": "<a href=\"http://agulhashouse.com/site/?page_id=123\">click here</a> returns HTTP 403 Forbidden",
+        "fix": "The address, a Get directions button that opens Google Maps, and a map that loads on the page.",
+        "target": "map"
+      },
+      {
+        "title": "The plain http address does not switch to the secure one",
+        "pain": "Someone who types agulhashouse.com into an older browser or follows an old link gets the unsecured version, and some browsers mark it 'Not secure', which puts people off before they book.",
+        "now": "http://agulhashouse.com answers directly instead of sending visitors to https://agulhashouse.com.",
+        "evidence": "curl -I http://agulhashouse.com/ : HTTP/1.1 200 OK, no Location header",
+        "fix": "The new site only answers on the secure https address, and sends every http visit there.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "30 Barrow Street, Umkomaas",
+    "contact": { "name": "", "role": "", "salutation": "Dear Agulhas House team" },
+    "contactRoute": "info@agulhashouse.com or 039 973 1640, from https://agulhashouse.com/contact-us/. No owner or manager is named on the site.",
+    "headline": "More dive and room bookings straight from your website",
+    "subhead": "Agulhas House has what divers look for: a lodge and a dive centre on one property, free nitrox, full board and superb photos of the shoal. The website hides the phone number, promises a form that is not there, and carries hidden spam links on the dive pages.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at agulhashouse.com as a diver planning a trip to Aliwal Shoal would, on a phone.",
+      "We found five things that cost you bookings, and we have built a working concept site that fixes each one."
+    ],
+    "keep": [
+      "Your shark and reef photography, the marine calendar and the story of the house are excellent. The new site leads with them."
+    ],
+    "plan": [
+      "A four-field request for dives, a room or a course, sent to info@agulhashouse.com",
+      "Tap-to-call 039 973 1640 on every screen, and tap to call or SMS the cell",
+      "Your marine calendar as a month picker: what is on the shoal and how warm the water is",
+      "The six dive sites with their depths, and the rooms, meals and dive centre facts in one place",
+      "Clean pages with no hidden spam links, on a secure https address"
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "The booking request sends each enquiry to info@agulhashouse.com with the arrival date and the dive or room already filled in." }
+    ]
+  }
+}

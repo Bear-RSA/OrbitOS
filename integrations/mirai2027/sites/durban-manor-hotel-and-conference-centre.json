@@ -1,0 +1,258 @@
+{
+  "slug": "durban-manor-hotel-and-conference-centre",
+  "name": "Durban Manor Hotel & Conference Centre",
+  "domain": "durbanmanorhotel.com",
+  "date": "29 December 2026",
+  "family": "hospitality",
+  "schemaType": "Hotel",
+  "brand": {
+    "primary": "#b0880c",
+    "logo": "https://durbanmanorhotel.com/wp-content/uploads/2023/06/logo-2022-02-09_110150-1.jpg"
+  },
+  "seo": {
+    "title": "Durban Manor Hotel | Rooms and conferences in Durban",
+    "description": "A post-Edwardian hotel and conference centre at 92-96 Margaret Mncadi Avenue, Durban. Free Wi-Fi, secure parking, 24-hour front desk. 031 366 0700."
+  },
+  "nav": [
+    [
+      "#rooms",
+      "Rooms"
+    ],
+    [
+      "#conference",
+      "Conferences"
+    ],
+    [
+      "#enquire",
+      "Book"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "A post-Edwardian hotel and conference centre in Durban",
+    "lede": "Double and twin rooms with city, bay and courtyard views, a restaurant and bar, and conference and banquet facilities, at 92-96 Margaret Mncadi Avenue. Free Wi-Fi in every room, free secure parking and a 24-hour front desk.",
+    "image": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/2.jpg",
+    "imageAlt": "The domed sandstone facade of Durban Manor behind its 92-96 gate and palm trees",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "92-96 Margaret Mncadi Avenue, Durban"
+      },
+      {
+        "icon": "clock",
+        "text": "Front desk open 24 hours"
+      },
+      {
+        "icon": "phone",
+        "text": "031 366 0700"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Book a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 366 0700",
+    "formTitle": "Ask for a room or a conference date",
+    "formLead": "Tell us your dates and how many people. Reservations will come back to you to confirm availability and the rate.",
+    "formNote": "Reservations confirms by phone or email.",
+    "submit": "Send my room request",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "arrive",
+        "label": "Arrival",
+        "type": "date"
+      },
+      {
+        "name": "depart",
+        "label": "Departure",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "Guests",
+        "type": "select",
+        "options": [
+          "1 guest",
+          "2 guests",
+          "3 guests",
+          "4 guests",
+          "5 or more"
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Rooms",
+    "navLabel": "Rooms",
+    "intro": "Twin rooms and double rooms, each with free Wi-Fi, air conditioning, a television, a safety box and a hair dryer. Check in from 14:00, check out by 12:00.",
+    "items": [
+      {
+        "name": "Double room, city views",
+        "line": "One double bed, sleeps 2."
+      },
+      {
+        "name": "Double room, bay views",
+        "line": "One double bed, looking over the bay."
+      },
+      {
+        "name": "Twin room, bay views",
+        "line": "Two single beds, sleeps 2."
+      },
+      {
+        "name": "Standard double room, city views",
+        "line": "One double bed, sleeps 2."
+      },
+      {
+        "name": "Double room, courtyard views"
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "conference",
+    "fix": "conference rooms",
+    "heading": "Conferences, banquets and social events",
+    "intro": "Durban Manor is a hotel and a conference centre at one address, with banquet facilities, a restaurant and bar, and family accommodation.",
+    "items": [
+      {
+        "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/20.jpg",
+        "alt": "A conference room laid out in a U, under two chandeliers"
+      },
+      {
+        "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/19.jpg",
+        "alt": "The dining room, with a carved wooden fireplace and tables laid with red and white cloths"
+      }
+    ]
+  },
+  "about": {
+    "heading": "A classic house from the post-Edwardian era",
+    "paras": [
+      "The Durban Manor Hotel is an accommodation venue and conference centre designed with a classic theme reminiscent of the post-Edwardian era, from its antique furniture to its architecture.",
+      "It is close to the Suncoast Casino, uShaka Marine World and the Victoria Street Market.",
+      "Breakfast is served in-house, the coffee shop brews fresh coffee every morning, and the restaurant offers a full a la carte menu and a buffet. There is a bar, and BBQ facilities for guests who like to cook their own meals."
+    ]
+  },
+  "contact": {
+    "phone": "031 366 0700",
+    "email": "reservations@durbanmanor.co.za",
+    "address": "92-96 Margaret Mncadi Avenue, Durban",
+    "mapQuery": "Durban Manor Hotel, 92-96 Margaret Mncadi Avenue, Durban",
+    "hours": [
+      [
+        "Front desk",
+        "24 hours"
+      ],
+      [
+        "Check-in",
+        "from 14:00"
+      ],
+      [
+        "Check-out",
+        "by 12:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "On Margaret Mncadi Avenue",
+    "intro": "We are at 92-96 Margaret Mncadi Avenue, close to the Suncoast Casino, uShaka Marine World and the Victoria Street Market. Parking on site is free and secure."
+  },
+  "closing": {
+    "heading": "Planning a conference or a function?",
+    "text": "Send us the date and the number of people, or call reservations on 031 366 0700."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "traveller or event organiser looking for a room or a conference venue in Durban",
+    "scoreBefore": 58,
+    "issues": [
+      {
+        "title": "The first screen says 'Welcome to', and on phones the words collide",
+        "pain": "A traveller comparing hotels sees a greeting, not what you offer or where, and Google gets no main heading or description to show in search results.",
+        "now": "The homepage slider reads 'Welcome to Durban Manor Hotel and Conference Centre'. On a phone the words 'Welcome to' are printed on top of the hotel's name. The homepage has no H1 heading and no meta description.",
+        "evidence": "Welcome To / Durban Manor Hotel / AND / Conference / CENTRE  (homepage: no <h1>, no <meta name=\"description\">)",
+        "fix": "The first screen says post-Edwardian hotel and conference centre in Durban, with the address, the 24-hour front desk, a Book a room button and tap-to-call. The page has a clear title and description for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "Template placeholder text is still live",
+        "pain": "Guests judge a hotel by the care it takes. Latin filler and a room at 'ZAR76.50' make the whole site look unfinished, and a guest may doubt the real rates and the free parking.",
+        "now": "The homepage video section is headed 'Sollicitudin Sit Inceptos'. The Double Room, Courtyard Views page is in placeholder Latin, priced 'ZAR76.50 / Night', and lists parking at '$20 / Car / Night', while every other room says parking is free.",
+        "evidence": "<h4 class=\"gdlr-video-content-title\" >Sollicitudin Sit Inceptos</h4>  |  Donec sed odio dui.  |  ZAR76.50 / Night  |  $35/round  |  Parking: $20 / Car / Night",
+        "fix": "Every room type is described from your own room pages, with its beds, its view and the amenities each room has, and a Book this room button that fills in the request form.",
+        "target": "rooms"
+      },
+      {
+        "title": "A 'Hello world!' post and news that stopped in 2023",
+        "pain": "Old news and default posts suggest nobody is minding the site, and a guest can wonder whether the hotel is still trading.",
+        "now": "The Recent News list on every page shows 'Hello world!', 'Sem Porta Mollis Parturient' and 'Nullam Lorem Mattis Purus'. The newest real story is from August 2023, the footer reads 'Copyright 2023', and 'Read All News' links to http://blog-3-columns/, an address with no website in it.",
+        "evidence": "Hello world! | Sem Porta Mollis Parturient | Nullam Lorem Mattis Purus | Copyright 2023 | <a class=\"gdlr-item-title-link\" href=\"http://blog-3-columns/\" >Read All News",
+        "fix": "No dated news feed. Instead, the page shows what does not go out of date: your building, rooms, dining, amenities and what your guests say about the staff.",
+        "target": "trust"
+      },
+      {
+        "title": "Conferences are named, but there is nowhere to ask about one",
+        "pain": "An organiser with a date and a head count wants to ask right away. With no conference section and only a general contact form, they move on to the next venue.",
+        "now": "Conference Centre is in your name, but on the About page 'Conferences' is a single word under 'Story About US'. There is no conference page among the site's 20 pages, and the contact form asks only for a name, email, subject and message.",
+        "evidence": "Social Events / Conferences / Family Accommodation  (about-us; contact form fields: Your Name, Your Email, Subject, Your Message)",
+        "fix": "A conference and events section with your boardroom and dining-room photos, and a conference request in the same form: event date, number of people, kind of event and a phone number.",
+        "target": "conference"
+      },
+      {
+        "title": "The reservations email can't be tapped",
+        "pain": "A guest on a phone who wants to write to reservations has to copy the address by hand, and many won't.",
+        "now": "reservations@durbanmanor.co.za appears as plain text in the footer of every page. There is no mailto: link anywhere on the homepage or the Contact page.",
+        "evidence": "reservations@durbanmanor.co.za  (mailto: links on home and contact pages: 0)",
+        "fix": "The email address and phone number are tap-to-use links in the visit section and the footer, next to a map, the 24-hour front desk and the check-in and check-out times.",
+        "target": "contact"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "92-96 Margaret Mncadi Avenue, Durban",
+    "contact": {
+      "name": "",
+      "role": "General Manager",
+      "salutation": "Dear Durban Manor team"
+    },
+    "contactRoute": "No owner or manager is named on durbanmanorhotel.com. Call the switchboard on 031 366 0700 and ask for the General Manager, or email reservations@durbanmanor.co.za (https://durbanmanorhotel.com/contact-page-2/). Bizcommunity lists Tino Chihombori as a contact, role unknown: confirm on the call.",
+    "headline": "More room and conference bookings straight from your website",
+    "subhead": "Durban Manor has something chain hotels can't copy: a post-Edwardian building with antique furniture, a carved atrium and a conference centre under one roof. But the site still shows template Latin, a 'Hello world!' post and a room priced at ZAR76.50.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at durbanmanorhotel.com as a traveller or event organiser looking for a room or a conference venue in Durban would, on a phone.",
+      "Here is what got between them and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photos of the facade, the atrium, the lounge and the conference room show a building with real character. They belong at the top of the page, and your online booking link should stay."
+    ],
+    "plan": [
+      "A first screen that says post-Edwardian hotel and conference centre in Durban, with your facade, the 24-hour front desk and a Book a room button.",
+      "A room request form with arrival, departure and guests, and a conference request with date and head count, landing in the reservations inbox.",
+      "Every room type described from your own room pages, with no placeholder text or stray prices.",
+      "A conference and events section with your boardroom and dining-room photos.",
+      "Tap-to-call and tap-to-email on every phone screen, a map, and what your guests say about the staff."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Room and conference requests arrive with dates, head count and a phone number, so reservations can confirm in one call."
+      }
+    ]
+  },
+  "deployName": "durban-manor-hotel-preview"
+}

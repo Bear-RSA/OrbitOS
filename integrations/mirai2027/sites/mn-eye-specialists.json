@@ -1,0 +1,239 @@
+{
+  "slug": "mn-eye-specialists",
+  "name": "MN Eye Specialists",
+  "domain": "mn-eyespecialists.co.za",
+  "date": "29 December 2026",
+  "family": "health",
+  "schemaType": "Physician",
+  "brand": {
+    "primary": "#558599",
+    "logo": "https://static.wixstatic.com/media/c42305_c23ed979d21843b9a15f354a99ac36f1~mv2.png"
+  },
+  "seo": {
+    "title": "Eye specialists in Durban | Dr N Majola and Dr L T Ndlovu",
+    "description": "Ophthalmologists Dr N Majola and Dr L T Ndlovu: eye conditions, eye surgery and laser treatment. Durdoc Centre, Durban, plus Bulwer, Kokstad and Matatiele."
+  },
+  "nav": [
+    [
+      "#doctors",
+      "The doctors"
+    ],
+    [
+      "#services",
+      "What we treat"
+    ],
+    [
+      "#before",
+      "Before your visit"
+    ],
+    [
+      "#rooms",
+      "Our rooms"
+    ]
+  ],
+  "hero": {
+    "headline": "Eye specialists in Durban",
+    "lede": "Specialist ophthalmologists Dr N Majola and Dr L T Ndlovu diagnose and treat eye conditions, operate and do laser treatment. Rooms at the Durdoc Centre and Netcare St Augustine's in Durban, and in Kokstad and Matatiele.",
+    "image": "https://static.wixstatic.com/media/c42305_654923aa883c4cf4a13c8c40290112c8~mv2.jpg",
+    "imageAlt": "A consulting room with a desk, two chairs, an eye model and shelves of ophthalmology books",
+    "focus": "30% 50%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Suite 1020, 10th Floor, Durdoc Centre, 460 Anton Lembede Street"
+      },
+      {
+        "icon": "phone",
+        "text": "031 304 5834"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 304 5834",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us which rooms suit you and a day you would like. The practice will phone you to confirm a time.",
+    "formNote": "Kokstad and Matatiele work mainly on a first come, first served basis.",
+    "submit": "Request my appointment",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "rooms",
+        "label": "Rooms",
+        "type": "select",
+        "options": [
+          "Durban, Durdoc Centre",
+          "Bulwer, Netcare St Augustine's",
+          "Kokstad Wellness Centre",
+          "Matatiele, High Street"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Preferred date",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "What we treat",
+    "navLabel": "What we treat",
+    "intro": "Dr Majola and Dr Ndlovu are ophthalmologists offering diagnosis and treatment of eye conditions, eye surgery and laser treatment.",
+    "items": [
+      {
+        "name": "Diagnose and treat eye conditions",
+        "line": "Glaucoma, ocular infections and inflammation, trauma, diabetic retinopathy and more."
+      },
+      {
+        "name": "Eye surgery",
+        "line": "Cataract surgery, glaucoma surgery, oculoplastic surgery, squint surgery and more."
+      },
+      {
+        "name": "Laser treatment",
+        "line": "Argon laser and YAG laser."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "equipment",
+    "heading": "Our equipment",
+    "intro": "Equipment in the rooms, as named on the practice's own site.",
+    "items": [
+      "Optical Coherence Tomography (OCT)",
+      "Humphrey Visual Field Analyser",
+      "Slit lamp",
+      "Autorefractor"
+    ]
+  },
+  "about": {
+    "heading": "Two specialist ophthalmologists",
+    "paras": [
+      "Our specialist ophthalmologists have over 20 years of combined experience in private practice.",
+      "Dr Nonhlanhla Majola is an ophthalmologist with a special interest in oculoplastic surgery. MBChB (Stellenbosch), Dip Ophth (SA), FC Ophth (SA), MMed (UKZN). She is a current OSSA Executive Board member and Women In Ophthalmology South Africa (WOSA) president.",
+      "Dr Lungile T Ndlovu is a general ophthalmologist with a special interest in the anterior segment. MBChB (UCT), MMed (UKZN), FC Ophth (SA). She is a member of the Ophthalmological Society of South Africa (OSSA) and the South African Medical Association."
+    ],
+    "people": [
+      {
+        "name": "Dr Nonhlanhla Majola",
+        "role": "Specialist Ophthalmologist"
+      },
+      {
+        "name": "Dr Lungile T Ndlovu",
+        "role": "Specialist Ophthalmologist"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 304 5834",
+    "email": "",
+    "address": "Suite 1020, 10th Floor, Durdoc Centre, 460 Anton Lembede Street, Durban",
+    "mapQuery": "Durdoc Centre, 460 Anton Lembede Street, Durban"
+  },
+  "visit": {
+    "heading": "Our rooms",
+    "intro": "Four rooms: two in Durban, one in Kokstad and one in Matatiele. Paid undercover parking at the Durdoc Medical Centre."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "We accept all major medical aids and cash. Most patients do not need a referral, but check with your medical aid first."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "patient looking for an eye specialist in Durban",
+    "scoreBefore": 45,
+    "issues": [
+      {
+        "title": "Google is told not to list the site",
+        "pain": "A patient who searches for an eye specialist in Durban will not find the practice, however good the site is. Referrals that search your names may not find it either.",
+        "now": "Every page we checked, the homepage and 12 inner pages, carries a robots tag asking search engines not to index it. robots.txt also sets 'Content-Signal: search=no'.",
+        "evidence": "<meta name=\"robots\" content=\"noindex\"/>  (homepage, /about, /drmajola, /drndlovu, /services, /faq, /appointment and the rest)",
+        "fix": "The new site has a title and description that say eye specialists in Durban with both doctors' names, and it is built to be listed. Only this concept preview is hidden from Google.",
+        "target": "title"
+      },
+      {
+        "title": "'Contact' goes back to the homepage, and the numbers can't be tapped",
+        "pain": "A patient on a phone wants to call. When the numbers are plain text, many will not copy them, and there is no email address to fall back on.",
+        "now": "'Contact' and 'Testimonials' in the menu both link to the homepage; there is no contact page, and /contact gives a page-not-found error. The numbers are written without spaces as plain text, with no tel: links, and no email address appears anywhere.",
+        "evidence": "<a ... href=\"https://www.mn-eyespecialists.co.za\">CONTACT  |  0313045834  0313057540  (tel: links: 0, mailto: links: 0)",
+        "fix": "Call 031 304 5834 is in the header and the first screen, each of the four rooms has its own tap-to-call number, and on phones a Call and Book bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "The appointment form doesn't ask which rooms you want",
+        "pain": "The practice has four rooms. A request with no room and no phone number needs an email back and forth before it becomes a booking.",
+        "now": "Every room on the homepage has a 'Make an appointment' button, but all of them open the same form, which asks for first name, last name, email, a message and a date.",
+        "evidence": "First Name / Last Name / Email / Write a message / Select a date / Submit",
+        "fix": "A four-field request form: name, phone number, which rooms and a preferred date. 'Request at these rooms' on each room fills in the choice for you.",
+        "target": "booking"
+      },
+      {
+        "title": "The first screen doesn't say what you do or where",
+        "pain": "A new patient landing on the site sees a slogan and a logo, not 'eye specialists in Durban'. The doctors and their qualifications are two clicks away.",
+        "now": "The only heading on the homepage is 'Your vision is our mission', over a grey photo of plaster face fragments, with 'MAKE AN APPOINTMENT' in an outlined box.",
+        "evidence": "<h1> Your vision is our mission  |  alt=\"3D Eye\"",
+        "fix": "The first screen says eye specialists in Durban, names both doctors and the rooms, and has Request an appointment and Call buttons. The doctors' qualifications follow straight after.",
+        "target": "headline"
+      },
+      {
+        "title": "An FAQ answer is copied into the wrong question",
+        "pain": "Patients read the FAQ to know what to expect. A wrong answer and typos make a careful practice look careless.",
+        "now": "Under 'Will there be a waiting time to see the Doctor?' the FAQ repeats the answer about dilating drops and dark rooms. Elsewhere: 'Is an Optometrist the same than an Ophthalmologist?', 'undergaduate' on Dr Ndlovu's page, and 'Kokstad and Matatie'.",
+        "evidence": "Will there be a waiting time to see the Doctor? ... We put dilating drops in patients eyes and the light ... thus the reason why we dim lights.",
+        "fix": "A 'Before your visit' section answers the real questions (medical aid, referrals, drops, parking, children, prescriptions) in proofread copy, and leaves out the waiting-time question the site never answered.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Suite 1020, 10th Floor, Durdoc Centre, 460 Anton Lembede Street, Durban",
+    "contact": {
+      "name": "Dr Nonhlanhla Majola and Dr Lungile T Ndlovu",
+      "role": "Specialist Ophthalmologists",
+      "salutation": "Dear Dr Majola and Dr Ndlovu"
+    },
+    "contactRoute": "Both doctors are named with their qualifications on https://www.mn-eyespecialists.co.za/drmajola and https://www.mn-eyespecialists.co.za/drndlovu. No email is published; call the practice on 031 304 5834 and ask for the practice manager.",
+    "headline": "Patients who search for an eye specialist in Durban should find you",
+    "subhead": "Two specialist ophthalmologists, four rooms and genuinely good photographs. But the site tells Google not to list it, the numbers can't be tapped, and the appointment form doesn't ask which rooms.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at mn-eyespecialists.co.za as a patient looking for an eye specialist in Durban would, on a phone.",
+      "Here is what got between that patient and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your professional photographs of both doctors, the team, the consulting room and theatre are better than most practices have. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says eye specialists in Durban, names both doctors and has Request an appointment and Call buttons.",
+      "Both doctors' qualifications and special interests on the homepage, with your own photographs.",
+      "An appointment request form (name, number, rooms, date) that lands in your inbox.",
+      "All four rooms with tap-to-call numbers, directions and a map.",
+      "A proofread 'Before your visit' section, and a site that Google is allowed to list."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Requests arrive with the patient's number, rooms and preferred date, so reception can confirm in one call."
+      }
+    ]
+  }
+}

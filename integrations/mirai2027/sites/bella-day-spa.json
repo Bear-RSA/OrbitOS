@@ -1,0 +1,173 @@
+{
+  "slug": "bella-day-spa",
+  "name": "Bella Day Spa",
+  "domain": "belladayspa.co.za",
+  "date": "29 December 2026",
+  "family": "hospitality",
+  "schemaType": "DaySpa",
+  "brand": {
+    "primary": "#54c5d0",
+    "logo": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/06/BELLALOGO100.png"
+  },
+  "seo": {
+    "title": "Bella Day Spa | Day spa on Lucas Drive, Hillcrest",
+    "description": "Facials, massage, nails, waxing and spa days at 2 Lucas Drive, off Old Main Road, Hillcrest. Gift vouchers online. Call 031 765 3385."
+  },
+  "nav": [
+    ["#menu", "Treatments"],
+    ["#packages", "Spa days"],
+    ["#vouchers", "Vouchers"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "The day spa on Lucas Drive, Hillcrest",
+    "lede": "Facials, massage, nails, waxing and half or full spa days, with a hydrotherapy spa bath. Open Monday to Saturday from 08h00.",
+    "image": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2026/10/IMG_0883.jpg",
+    "imageAlt": "The jet spa bath at Bella Day Spa, with tea-lights along its edge under palm-leaf wallpaper and a white flower canvas",
+    "facts": [
+      { "icon": "pin", "text": "2 Lucas Drive, off Old Main Road, Hillcrest" },
+      { "icon": "clock", "text": "Mon to Fri 08h00 to 17h00, Sat 08h00 to 15h00" },
+      { "icon": "phone", "text": "031 765 3385" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a booking",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 765 3385",
+    "formTitle": "Request a booking",
+    "formLead": "Tell us the treatment and a day that suits you. The spa will phone you to confirm a time.",
+    "formNote": "The spa confirms every booking by phone.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "treatment", "label": "Treatment", "type": "select", "options": ["Facial", "Massage or reflexology", "Body polish, wrap or spa bath", "Hands and feet", "Waxing", "Tinting, tanning or make-up", "A spa day package", "A group, party or bridal booking", "A gift voucher", "Something else"] },
+      { "name": "date", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "The treatment menu",
+    "navLabel": "Treatments",
+    "intro": "Every treatment and price as listed on our treatments page.",
+    "items": [
+      { "name": "Facials", "line": "From the Student Deep Cleanse at R380 to the 90-minute Bella Pure Delux Indulgent Facial at R825." },
+      { "name": "Massage and reflexology", "line": "Indian head, Swedish, aromatherapy, hot stone, pregnancy and deep tissue massage, and relaxing reflexology." },
+      { "name": "Body polish, wraps and spa bath", "line": "Lemongrass body polish, back cleanse, wraps and a 30-minute hydrotherapy spa bath." },
+      { "name": "Hands and feet", "line": "Manicures, pedicures, Gelish, tips and acrylic fills." },
+      { "name": "Waxing" },
+      { "name": "Tinting, tanning and make-up", "line": "Brow and lash tints, Caribbean airbrush tanning, and bridal and special-occasion make-up." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "packages",
+    "fix": "packages",
+    "heading": "Spa days and packages",
+    "intro": "Half and full spa days, couples packages and group bookings.",
+    "items": ["Queen for the day", "Full day spoil", "Half day spoil", "Top to toe", "Bella couple package", "His and hers", "De-stress package", "Alternative package"]
+  },
+  "about": {
+    "heading": "The spa on Lucas Drive",
+    "paras": [
+      "Bella Day Spa is at 2 Lucas Drive, off Old Main Road in Hillcrest. Whether it's a getaway or just a day to relax, we will cater for all your needs.",
+      "Respected dermatologist Dr Len Nel performs botox and fillers at Bella Day Spa. To book with Dr Nel, call the spa on 031 765 3385."
+    ],
+    "people": [
+      { "name": "Dr Len Nel", "role": "Dermatologist: botox and fillers" }
+    ]
+  },
+  "contact": {
+    "phone": "031 765 3385",
+    "email": "info@belladayspa.co.za",
+    "address": "2 Lucas Drive (off Old Main Road), Hillcrest, Durban, KwaZulu-Natal",
+    "mapQuery": "Bella Day Spa, 2 Lucas Drive, Hillcrest",
+    "hours": [
+      ["Monday to Friday", "08h00 to 17h00"],
+      ["Saturday", "08h00 to 15h00"]
+    ]
+  },
+  "visit": {
+    "heading": "Find us off Old Main Road",
+    "intro": "We are at 2 Lucas Drive, just off Old Main Road in Hillcrest."
+  },
+  "closing": {
+    "heading": "Give someone a spa day",
+    "text": "Gift vouchers are available in the spa or online, for a treatment, a package or an amount you choose."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "someone in Hillcrest looking to book a spa treatment or buy a voucher",
+    "scoreBefore": 59,
+    "issues": [
+      {
+        "title": "There is no way to ask for a booking on the home page",
+        "pain": "A visitor who has picked a facial or a spa day wants to book there and then. If the only route is a phone call during trading hours, evening browsers put it off and many never call.",
+        "now": "The home page has no form at all. The only booking instruction is under Dr Len Nel: 'please call the Spa on 031 765 3385'. The Contact page form shows 'Notice: JavaScript is required for this content' until its script loads, and asks for a subject and message rather than a treatment and date.",
+        "evidence": "home page: <form> count 0  |  'If you would like to make a booking to see Dr Nel at Bella Day Spa please call the Spa on 031 765 3385'  |  contact-us: 'Make an Enquiry! ... Notice: JavaScript is required for this content.'",
+        "fix": "'Request a booking' sits in the header and the first screen and opens a four-field form: name, number, treatment and preferred date. Every tab of the treatment menu has its own Request button that fills in the treatment, and on phones Call and Book stay at the bottom of the screen.",
+        "target": "booking"
+      },
+      {
+        "title": "Every spa package is priced 'per month'",
+        "pain": "Queen for the Day is a one-off treat, but the price reads like a subscription. A visitor weighing up a R2,500 spa day has to stop and wonder what they would be signing up for.",
+        "now": "On the Packages page all 14 prices carry a '/mo' label from the page template, for example 'Queen For The Day (6.5hrs) R 2500.00 /mo' and 'Little Princess Menu R 280.00 /mo'.",
+        "evidence": "<span class='price'>2500.00</span><span class='mark'>/mo</span>  (14 '/mo' labels on /packages/)",
+        "fix": "Each spa day shows its length, what is included and a one-off price, with your note on the 5% gratuity and the 50% deposit beside them.",
+        "target": "packages"
+      },
+      {
+        "title": "Google and first-time visitors aren't told what or where you are",
+        "pain": "Someone searching for a day spa in Hillcrest sees no description of you in the results, and the page headings don't say spa, treatments or Hillcrest.",
+        "now": "The page's two H1 headings are 'Dr. Len Nel' and 'Proud partner'. There is no meta description. The first screen says 'Welcome to Bella Day Spa' with no mention of Hillcrest, treatments or hours.",
+        "evidence": "<h1>Dr. Len Nel  |  <h1 style=\"text-align: center;\">PROUD PARTNER  |  no <meta name=\"description\">",
+        "fix": "The first screen says 'The day spa on Lucas Drive, Hillcrest', with your treatments, hours and a booking button. The page has one clear heading and a description written for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "A 2018 footer and mismatched copy make the site look unattended",
+        "pain": "Spa clients judge the care they'll get by the care they can see. An old date and a tile that says the wrong thing suggest nobody looks after the site.",
+        "now": "The footer on every page reads '© 2018 Bella Day Spa'. On the home page the Laser hair removal tile says 'Read reviews and get tips on our wide range of skin care products' and links to the Products page. The Packages page offers 'Champaign, Tea or Coffee'.",
+        "evidence": "© 2018 Bella Day Spa. Website designed and hosted by  |  LASER HAIR REMOVAL ... Read reviews and get tips on our wide range of skin care products.  |  Champaign, Tea or Coffee",
+        "fix": "Proofread copy, a current footer, and your recent photo of the spa bath at the top of the page, with the rooms on Lucas Drive further down.",
+        "target": "about"
+      },
+      {
+        "title": "Your bank account details are printed on every page",
+        "pain": "Full banking details on a public page can be copied into a fake voucher offer, and they push buyers towards a manual EFT when you already have an online voucher shop.",
+        "now": "The footer of every page lists 'Banking Details: Account Holder ... Account Number ... Bank: FNB, Branch HILLCREST, Branch Code ...'. Your online shop at bella.shopspa.co.za sells vouchers and packages by card, but the home page only reaches it through a 'Find out more' button.",
+        "evidence": "Banking Details: Account Holder: LE LEAGAS  Account Number: 6257…  Bank: FNB  Branch HILLCREST  Branch Code: 2237…",
+        "fix": "A gift voucher section with a 'Buy a voucher online' button that goes straight to your voucher shop. Bank details are no longer printed on the page.",
+        "target": "vouchers"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "2 Lucas Drive (off Old Main Road), Hillcrest, Durban, KwaZulu-Natal",
+    "contact": { "name": "", "role": "Owner", "salutation": "Dear Bella Day Spa team" },
+    "contactRoute": "No owner is named on the site. Tel 031 765 3385, cell 082 920 7379 and info@belladayspa.co.za (https://www.belladayspa.co.za/contact-us/).",
+    "headline": "More booked treatments and spa days straight from your website",
+    "subhead": "Bella Day Spa has a full priced menu, half and full spa days, an online voucher shop and a lovely recent photo of the spa bath. But the home page can't take a booking, the packages read as monthly prices and the footer still says 2018.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at belladayspa.co.za as someone in Hillcrest looking to book a spa treatment or buy a voucher would, on a phone.",
+      "Here is what got between them and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your full treatment price list and your recent photo of the spa bath are exactly what a visitor wants to see. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says day spa on Lucas Drive, Hillcrest, with your spa bath photo, hours and a booking button.",
+      "Your whole treatment menu with prices in six tabs, each with a button that starts a booking request.",
+      "A booking request form (name, number, treatment, date) that lands in your inbox, plus tap-to-call on every phone screen.",
+      "Spa days shown as one-off prices with their length and inclusions, and a voucher section that goes straight to your online shop.",
+      "Proofread copy, a current footer, a map and your trading hours, and no bank details on the page."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Booking requests arrive with the client's number, treatment and date, so the spa can confirm the time in one call." }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#customs">Customs</a><a href="#about">About</a><a href="#visit">Contact</a>
+    </nav>
+    <a class="top-call k-press" href="{{tel}}" data-fix="call phone"><span class="top-call-l">Call </span>{{phone}}</a>
+    <a class="b b-gold top-quote k-press" href="#enquire">Request a quote</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="left" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-reel" data-k-reel>{{pic:ship data-pos-m="84% 50%"}}{{pic:port sizes="100vw" data-pos-m="50% 50%"}}{{pic:truck sizes="100vw" data-pos-m="45% 50%"}}{{pic:bay sizes="100vw" data-pos-m="56% 50%"}}{{pic:yard sizes="100vw" data-pos-m="50% 45%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 data-enter style="--d:0">Clearing and forwarding from the Bluff, Durban</h1>
+    <p class="hero-fact" data-enter style="--d:90">Launched in 2009 by shipping people with over 30 years of collective experience. Imports and exports by sea and air, customs clearing via SARS EDI, and road freight to all provinces.</p>
+    <ul class="k-proof hero-proof" data-enter style="--d:120">
+      <li>Since 2009</li>
+      <li>Access to 50 trucks</li>
+      <li>Customs clearing via SARS EDI</li>
+    </ul>
+    <div class="acts" data-enter style="--d:160">
+      <a class="b b-gold k-press" href="#enquire">Request a quote</a>
+      <a class="b b-line-w k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+    </div>
+    <p class="hero-hours" data-enter style="--d:230">Open Monday to Saturday, 9:00 to 18:00</p>
+  </div>
+</section>
+
+<section class="docket-sec" aria-labelledby="q-h">
+  <div class="k-wrap">
+    <form class="docket" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="q-h">
+      <div class="dk-head">
+        <h2 id="q-h">Request a quote</h2>
+        <p>Tell us what is moving and from where to where. Our agents will get back to you as soon as possible.</p>
+      </div>
+      <div class="dk-body">
+        <label class="dk-cell dk-ship"><span>Shipment</span>
+          <select name="shipment" required>
+            <option>Import by sea</option>
+            <option>Import by air</option>
+            <option>Export by sea</option>
+            <option>Export by air</option>
+            <option>Road transport</option>
+            <option>Warehousing</option>
+            <option>Cargo inspection</option>
+            <option>Customs permit or application</option>
+            <option>My first import</option>
+          </select>
+        </label>
+        <label class="dk-cell dk-route"><span>Route (from and to)</span><input type="text" name="route" placeholder="e.g. Ningbo to Durban" required></label>
+        <label class="dk-cell"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="dk-cell"><span>Phone number</span><input type="tel" name="phone" autocomplete="tel" required></label>
+        <button class="b b-gold dk-send k-press" type="submit">Send my quote request</button>
+      </div>
+      <p class="dk-note">We reply by phone. Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="tel:+27318220997">031 822 0997</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="svc" id="services" data-fix="services pages seo">
+  <div class="k-wrap">
+    <div class="svc-head">
+      <h2>What we move, clear and store</h2>
+      <p>Forwarding and clearing in both directions, with the trucks, warehouses and inspectors to finish the job. Pick a service to start a quote for it.</p>
+    </div>
+    <ul class="svc-list">
+      <li>
+        <figure class="svc-pic">{{pic:stacks}}</figure>
+        <div class="svc-txt">
+          <h3>Imports by sea and air</h3>
+          <p>Consolidations from worldwide origins, complete import documentation, pre-clearance and clearance via SARS EDI, and door to door from ex-works to your warehouse. We can bond your dutiable cargo, deferring VAT and duties until you draw it.</p>
+        </div>
+        <button type="button" class="pick k-press" data-pick="Import by sea">Quote an import</button>
+      </li>
+      <li>
+        <figure class="svc-pic">{{pic:bay class="pic-bay"}}</figure>
+        <div class="svc-txt">
+          <h3>Exports by sea and air</h3>
+          <p>FCL, LCL, consolidation and break-bulk, export packing and export pre-clearance, with every export submitted to SARS by EDI. Our airfreight team secures space on daily line flights, scheduled freighters and chartered aircraft.</p>
+        </div>
+        <button type="button" class="pick k-press" data-pick="Export by sea">Quote an export</button>
+      </li>
+      <li>
+        <figure class="svc-pic">{{pic:truck}}</figure>
+        <div class="svc-txt">
+          <h3>Road transport</h3>
+          <p>Access to a fleet of 50 trucks with daily service to all provinces and over-border. Full loads to parcels, break-bulk, 20' and 40' container handling, satellite tracking, 24 hour contact with drivers and approved Goods in Transit insurance.</p>
+        </div>
+        <button type="button" class="pick k-press" data-pick="Road transport">Quote transport</button>
+      </li>
+      <li>
+        <figure class="svc-pic">{{pic:warehouse}}</figure>
+        <div class="svc-txt">
+          <h3>Warehousing</h3>
+          <p>Small to large volumes, consolidation for export, and packing and unpacking of general and hazardous cargo. 24-hour security on secured premises, with fully bonded facilities on request.</p>
+        </div>
+        <button type="button" class="pick k-press" data-pick="Warehousing">Ask about storage</button>
+      </li>
+      <li>
+        <figure class="svc-pic">{{pic:yard}}</figure>
+        <div class="svc-txt">
+          <h3>Cargo inspection</h3>
+          <p>A trained employee on site for the inspections your cargo needs. You get a full report on the unpacking of containers, with all damages and the total tally, and we attend customs examinations and arrange the release of detained goods.</p>
+        </div>
+        <button type="button" class="pick k-press" data-pick="Cargo inspection">Book an inspection</button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="bay k-poster" data-scrim="bottom" aria-label="The Port of Durban">
+  <div class="k-bg k-window">{{pic:bay}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap bay-in">
+    <p class="bay-line">From ex-works to your warehouse, door to door.</p>
+  </div>
+</section>
+
+<section class="customs" id="customs" data-fix="customs">
+  <div class="k-wrap customs-in">
+    <div class="customs-head">
+      <h2>The paperwork, handled</h2>
+      <p>Applications and services we take care of for importers and exporters. Tell us which one you need and we will advise.</p>
+      <button type="button" class="b b-gold k-press" data-pick="Customs permit or application">Ask about a permit</button>
+    </div>
+    <ul class="forms">
+      <li>Licensing of importers and exporters</li>
+      <li>Import permit applications</li>
+      <li>NRCS applications</li>
+      <li>Tariff determinations</li>
+      <li>Bond store applications</li>
+      <li>Rebate applications</li>
+      <li>Customs duty refunds</li>
+      <li>Packaging, crating, strapping and lashing</li>
+      <li>Marine insurance</li>
+      <li>Warehousing, logistics and distribution</li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about" data-fix="about team trust">
+  <div class="k-wrap about-in">
+    <p class="about-line">Launched in 2009 by shipping people with over 30 years of experience between them.</p>
+    <div class="about-body">
+      <p>Afrimed Shipping was launched in 2009 by highly experienced shipping personnel. We work as your forwarding and clearing agent, and our freight specialists look at what you need and get your cargo there safely and as quickly as possible, while keeping the cost down.</p>
+      <p>We are fully equipped to advise an importer or exporter on every detail, from indenting, finance, tariff classification, marine insurance and overseas forwarding to the cost of clearing and delivery to a local or inland destination.</p>
+    </div>
+    <figure class="about-pic k-curtain">{{pic:port}}</figure>
+    <div class="first">
+      <h2>First time importing?</h2>
+      <p>We welcome first time importers. Many of our clients started off that way. We guide you through the process and advise you on how to save costs, so your products arrive in time with the least possible freight costs.</p>
+      <button type="button" class="b b-navy k-press" data-pick="My first import">Ask about your first import</button>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours">
+  <div class="k-wrap visit-in">
+    <div class="visit-main">
+      <h2>Head office on the Bluff</h2>
+      <p class="visit-lead">156 Gray Park Road, Bluff, Durban. Call either number, email the operations desk, or send a quote request.</p>
+      <div class="acts">
+        <a class="b b-navy k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=156%20Gray%20Park%20Road%2C%20Bluff%2C%20Durban" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="156 Gray Park Road, Bluff, Durban">Show the map</button>
+      </div>
+    </div>
+    <div class="visit-facts">
+      <table class="hours">
+        <caption>Office hours</caption>
+        <tbody>
+          <tr><th scope="row">Monday to Saturday</th><td>9:00 to 18:00</td></tr>
+        </tbody>
+      </table>
+      <dl class="facts">
+        <dt>Address</dt><dd>{{address}}</dd>
+        <dt>Phone</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a><br><a href="tel:+27318220997">031 822 0997</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Cargo on the way?</p>
+      <p>Call either number, or send a quote request with the shipment and the route.</p>
+    </div>
+    <div class="acts">
+      <a class="b b-gold k-press" href="#enquire">Request a quote</a>
+      <a class="b b-line-w k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>{{name}}, {{address}}. <a href="mailto:{{email}}">{{email}}</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="mailto:{{email}}">Email</a>
+  <a href="#enquire" class="dock-main">Quote</a>
+</nav>

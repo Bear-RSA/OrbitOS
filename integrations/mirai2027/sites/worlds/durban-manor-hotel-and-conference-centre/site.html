@@ -1,0 +1,294 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#rooms">Rooms</a><a href="#conference">Conferences</a><a href="#dining">Dining</a><a href="#visit">Find us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-gold top-book k-press" href="#enquire">Book a room</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-h" data-enter style="--d:0">A <span class="nw">post-Edwardian</span> hotel and conference centre in Durban</h1>
+      <p class="hero-fact" data-enter style="--d:90">Free Wi-Fi in every room, free secure parking and a front desk that never closes, at 92-96 Margaret Mncadi Avenue.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:120">
+        <li>24-hour front desk</li>
+        <li>Free secure parking</li>
+      </ul>
+      <div class="acts" data-enter style="--d:160">
+        <a class="b b-gold k-press" href="#enquire">Book a room</a>
+        <a class="b b-line hero-conf k-press" href="#enquire" data-mode="event">Ask about a conference</a>
+        <a class="b b-ghost hero-callb k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      </div>
+      <p class="hero-call" data-enter style="--d:230">Reservations <a href="{{tel}}" data-fix="call phone">Call {{phone}}</a></p>
+    </div>
+    <figure class="hero-arch arch">
+      <div class="arch-in k-reel" data-k-reel>{{pic:facade}}{{pic:lounge sizes="(min-width: 960px) 40vw, 100vw" data-pos-m="50% 60%"}}{{pic:rbay sizes="(min-width: 960px) 40vw, 100vw" data-pos-m="50% 55%"}}{{pic:boardroom sizes="(min-width: 960px) 40vw, 100vw" data-pos-m="50% 50%"}}{{pic:dining sizes="(min-width: 960px) 40vw, 100vw" data-pos-m="40% 45%"}}</div>
+      <figcaption>Durban Manor at 92-96 Margaret Mncadi Avenue: the facade, the lounge, a bay-view room, the boardroom and the dining room.</figcaption>
+    </figure>
+    <figure class="hero-atrium k-drift">
+      {{pic:atrium}}
+      <figcaption>Inside: a carved wooden gallery and a crystal chandelier.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="story" id="about" data-fix="about">
+  <div class="k-wrap story-in">
+    <p class="story-line">Antique furniture, beautiful architecture <span class="inl">{{pic:court}}</span> and a feeling of travelling back in time.</p>
+    <div class="story-grid">
+      <figure class="story-lounge">
+        {{pic:lounge}}
+        <figcaption>Antique carved chairs, a chaise longue and a fireplace.</figcaption>
+      </figure>
+      <div class="story-copy">
+        <h2>A classic house in the city</h2>
+        <p>Durban Manor is an accommodation venue and conference centre designed with a classic theme reminiscent of the post-Edwardian era. From the antique furniture to the architecture, the hotel holds its history dear.</p>
+        <p>We are close to the Suncoast Casino, uShaka Marine World and the Victoria Street Market, with free secure parking on site for guests who arrive by car.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms" data-fix="services pages seo rooms" aria-labelledby="rooms-h">
+  <div class="k-wrap">
+    <div class="rooms-head">
+      <h2 id="rooms-h">Rooms</h2>
+      <p>Twin rooms and double rooms, each with free Wi-Fi, air conditioning, a television, a safety box and a hair dryer. Check in from 14:00, check out by 12:00.</p>
+    </div>
+    <div class="rooms-body">
+      <div class="room-tabs" role="tablist" aria-label="Room types" aria-orientation="vertical">
+        <button type="button" role="tab" id="t-city" aria-controls="p-city" aria-selected="true">Double room, city views</button>
+        <button type="button" role="tab" id="t-bay" aria-controls="p-bay" aria-selected="false" tabindex="-1">Double room, bay views</button>
+        <button type="button" role="tab" id="t-twin" aria-controls="p-twin" aria-selected="false" tabindex="-1">Twin room, bay views</button>
+        <button type="button" role="tab" id="t-std" aria-controls="p-std" aria-selected="false" tabindex="-1">Standard double room, city views</button>
+        <button type="button" role="tab" id="t-court" aria-controls="p-court" aria-selected="false" tabindex="-1">Double room, courtyard views</button>
+      </div>
+      <div class="room-stage">
+        <article class="room on" role="tabpanel" id="p-city" aria-labelledby="t-city">
+          <figure class="room-ph">{{pic:rcity}}</figure>
+          <div class="room-info">
+            <h3>Double room, city views</h3>
+            <dl class="specs"><dt>Beds</dt><dd>One double bed</dd><dt>Sleeps</dt><dd>2</dd><dt>View</dt><dd>The city</dd></dl>
+            <button type="button" class="b b-gold k-press" data-room="Double room, city views">Book this room</button>
+          </div>
+        </article>
+        <article class="room" role="tabpanel" id="p-bay" aria-labelledby="t-bay">
+          <figure class="room-ph">{{pic:rbay}}</figure>
+          <div class="room-info">
+            <h3>Double room, bay views</h3>
+            <dl class="specs"><dt>Beds</dt><dd>One double bed</dd><dt>View</dt><dd>The bay</dd></dl>
+            <button type="button" class="b b-gold k-press" data-room="Double room, bay views">Book this room</button>
+          </div>
+        </article>
+        <article class="room" role="tabpanel" id="p-twin" aria-labelledby="t-twin">
+          <figure class="room-ph">{{pic:rtwin}}</figure>
+          <div class="room-info">
+            <h3>Twin room, bay views</h3>
+            <dl class="specs"><dt>Beds</dt><dd>Two single beds</dd><dt>Sleeps</dt><dd>2</dd><dt>View</dt><dd>The bay and the harbour</dd></dl>
+            <button type="button" class="b b-gold k-press" data-room="Twin room, bay views">Book this room</button>
+          </div>
+        </article>
+        <article class="room" role="tabpanel" id="p-std" aria-labelledby="t-std">
+          <figure class="room-ph">{{pic:rstd}}</figure>
+          <div class="room-info">
+            <h3>Standard double room, city views</h3>
+            <dl class="specs"><dt>Beds</dt><dd>One double bed</dd><dt>Sleeps</dt><dd>2</dd><dt>View</dt><dd>The city</dd></dl>
+            <button type="button" class="b b-gold k-press" data-room="Standard double room, city views">Book this room</button>
+          </div>
+        </article>
+        <article class="room" role="tabpanel" id="p-court" aria-labelledby="t-court">
+          <figure class="room-ph">{{pic:rcourt}}</figure>
+          <div class="room-info">
+            <h3>Double room, courtyard views</h3>
+            <dl class="specs"><dt>View</dt><dd>The courtyard</dd><dt>Details</dt><dd>Ask reservations about beds and rates</dd></dl>
+            <button type="button" class="b b-gold k-press" data-room="Double room, courtyard views">Book this room</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="conf" id="conference" data-fix="conference" aria-labelledby="conf-h">
+  <div class="k-wrap conf-in">
+    <figure class="conf-ph k-curtain">
+      {{pic:boardroom}}
+      <figcaption>A conference room set out in a U, under two chandeliers.</figcaption>
+    </figure>
+    <div class="conf-copy">
+      <h2 id="conf-h">Conferences, banquets and social events</h2>
+      <p>Durban Manor is a hotel and a conference centre at one address: the meeting, the banquet and a night's stay for delegates or family.</p>
+      <ul class="conf-list">
+        <li>Conferences and meetings</li>
+        <li>Banquet facilities</li>
+        <li>Social events</li>
+        <li>Family accommodation</li>
+        <li>Restaurant and bar</li>
+      </ul>
+      <a class="b b-gold k-press" href="#enquire" data-mode="event">Ask about a conference date</a>
+    </div>
+  </div>
+</section>
+
+<section class="dine" id="dining" aria-labelledby="dine-h">
+  <div class="k-wrap dine-in">
+    <div class="dine-copy">
+      <h2 id="dine-h">Breakfast in, a drink at the bar</h2>
+      <p>Breakfast is served in-house, and the coffee shop brews real coffee every morning or any time you feel like a cup. The restaurant is open to guests with a full a la carte menu and a buffet, and a night in at the bar can be as good as a night out.</p>
+      <p>Guests who prefer to cook their own meals can use the BBQ facilities.</p>
+      <h3 class="amen-h">At the hotel</h3>
+      <ul class="amen">
+        <li>Free Wi-Fi in every room</li>
+        <li>Free secure parking on site</li>
+        <li>24-hour front desk</li>
+        <li>Concierge and luggage storage</li>
+        <li>Safety deposit boxes</li>
+        <li>Daily housekeeping</li>
+        <li>Laundry service</li>
+        <li>Coffee shop</li>
+        <li>BBQ facilities</li>
+        <li>Smoke-free, with designated smoking areas</li>
+      </ul>
+    </div>
+    <figure class="dine-ph arch k-curtain">
+      <div class="arch-in">{{pic:dining}}</div>
+      <figcaption>The dining room and its carved wooden fireplace.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bay k-poster" data-scrim="left" aria-labelledby="bay-h">
+  <div class="k-bg">{{pic:harbour}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap bay-in">
+    <h2 id="bay-h">Rooms that look out over the bay</h2>
+    <p>Our bay-view rooms look out over the harbour. The Suncoast Casino, uShaka Marine World and the Victoria Street Market are all close by.</p>
+  </div>
+  <p class="bay-cap k-wrap">Durban harbour. Mood photo, not taken at the hotel.</p>
+</section>
+
+<section class="guests" id="guests" data-fix="trust" aria-labelledby="guests-h">
+  <div class="k-wrap guests-in">
+    <h2 id="guests-h" class="vh">What guests say</h2>
+    <figure class="quote-main">
+      <blockquote><p>The receptionist, the bar staff, the cleaners are all absolutely amazing. Always super friendly, kind, helpful and it's a great experience when the staff are awesome.</p></blockquote>
+      <figcaption>Brandon Lorenzo, Google review</figcaption>
+    </figure>
+    <figure class="quote-side">
+      <blockquote><p>Good quiet place in town.</p></blockquote>
+      <figcaption>Belekazi "Mazondi" S Vellem, Google review</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="book-sec" id="book" aria-labelledby="book-h">
+  <div class="k-wrap book-in">
+    <figure class="book-ph arch k-curtain">
+      <div class="arch-in">{{pic:lobby}}</div>
+      <figcaption>Columns, arched windows and a chequered floor inside the hotel.</figcaption>
+    </figure>
+    <form class="book" id="enquire" data-preview data-fix="form enquiry booking conference" aria-labelledby="book-h">
+      <h2 id="book-h">Ask for a room or a conference date</h2>
+      <p class="book-lead">Tell us your dates and how many people. Reservations will come back to you to confirm availability and the rate.</p>
+      <fieldset class="mode">
+        <legend>I am asking about</legend>
+        <label><input type="radio" name="kind" value="Room" checked> A room</label>
+        <label><input type="radio" name="kind" value="Conference or event"> A conference or event</label>
+      </fieldset>
+      <div class="panes">
+        <div class="pane pane-room">
+          <p class="picked" hidden>Room: <strong></strong></p>
+          <input type="hidden" name="room" value="">
+          <div class="row2">
+            <label>Arrival<input type="date" name="arrive" required></label>
+            <label>Departure<input type="date" name="depart" required></label>
+          </div>
+          <label>Guests
+            <select name="guests" required>
+              <option>1 guest</option>
+              <option selected>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5 or more</option>
+            </select>
+          </label>
+        </div>
+        <div class="pane pane-event">
+          <div class="row2">
+            <label>Event date<input type="date" name="event_date" required disabled></label>
+            <label>Number of people<input type="number" name="people" min="1" inputmode="numeric" required disabled></label>
+          </div>
+          <label>Kind of event
+            <select name="event" required disabled>
+              <option>Conference or meeting</option>
+              <option>Banquet or function</option>
+              <option>Social event</option>
+              <option>Something else</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <button class="b b-gold k-press" type="submit"><span class="s-room">Send my room request</span><span class="s-event">Send my conference request</span></button>
+      <p class="book-note">Reservations confirms by phone or email. Rather talk now? Call <a href="{{tel}}">{{phone}}</a>. Prefer to book online? Use our <a href="https://live.ipms247.com/booking/book-rooms-durbanmanorhotelandconferencecentre" rel="noopener">online booking page</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div>
+      <h2 id="visit-h">On Margaret Mncadi Avenue</h2>
+      <p class="visit-lead">We are at 92-96 Margaret Mncadi Avenue, close to the Suncoast Casino, uShaka Marine World and the Victoria Street Market. Parking on site is free and secure.</p>
+      <div class="acts">
+        <a class="b b-gold k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=Durban%20Manor%20Hotel%2C%2092-96%20Margaret%20Mncadi%20Avenue%2C%20Durban" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="Durban Manor Hotel, 92-96 Margaret Mncadi Avenue, Durban">Show the map</button>
+      </div>
+    </div>
+    <div class="visit-facts">
+      <table class="hours">
+        <caption>Times</caption>
+        <tbody>
+          <tr><th scope="row">Front desk</th><td>Open 24 hours</td></tr>
+          <tr><th scope="row">Check-in</th><td>From 14:00</td></tr>
+          <tr><th scope="row">Check-out</th><td>By 12:00</td></tr>
+        </tbody>
+      </table>
+      <dl class="facts">
+        <dt>Address</dt><dd>{{address}}</dd>
+        <dt>Phone</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd>
+        <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Planning a conference or a function?</p>
+      <p>Send us the date and the number of people, or call reservations on {{phone}}.</p>
+    </div>
+    <div class="acts">
+      <a class="b b-gold k-press" href="#enquire" data-mode="event">Ask about a date</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>{{name}}, {{address}}. <a href="mailto:{{email}}">{{email}}</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="mailto:{{email}}">Email</a>
+  <a href="#enquire" class="dock-book">Book a room</a>
+</nav>

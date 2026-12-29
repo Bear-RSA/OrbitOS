@@ -1,0 +1,86 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "ship",
+      "src": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/shipping-containers-3.jpeg",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "74% 50%",
+      "alt": "A laden container ship at sea, seen from above",
+      "source": "client site"
+    },
+    {
+      "name": "yard",
+      "src": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/cargo-inspection.jpg",
+      "sizes": "(min-width: 960px) 300px, 100vw",
+      "alt": "A reach stacker lifting a container in a stacked container yard",
+      "source": "client site"
+    },
+    {
+      "name": "warehouse",
+      "src": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/warehousing.jpg",
+      "sizes": "(min-width: 960px) 300px, 100vw",
+      "alt": "Warehouse racking stacked with boxed and palletised cargo",
+      "source": "client site"
+    },
+    {
+      "name": "truck",
+      "src": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/Container-Transport.jpg",
+      "sizes": "(min-width: 960px) 300px, 100vw",
+      "alt": "A truck carrying a container past stacked containers",
+      "source": "client site"
+    },
+    {
+      "name": "stacks",
+      "src": "sites/assets/stock/afrimed-shipping-stacks.jpg",
+      "crop": { "top": 0.3, "bottom": 0.12 },
+      "sizes": "(min-width: 960px) 300px, 100vw",
+      "mood": true,
+      "alt": "Container stacks and gantry cranes on a quay in the Port of Durban",
+      "credit": {
+        "what": "Port of Durban containers",
+        "by": "Christophe Badoux",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Port_of_Durban_containers.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "bay",
+      "src": "sites/assets/stock/afrimed-shipping-bay.jpg",
+      "sizes": "100vw",
+      "focus": "52% 45%",
+      "mood": true,
+      "alt": "Container ships under lit gantry cranes across Durban's bay at dusk",
+      "credit": {
+        "what": "eThekwini, the Bay, panorama",
+        "by": "Axel Bührmann",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:EThekwini_-_the_Bay_-_Panorama.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "port",
+      "src": "sites/assets/stock/afrimed-shipping-port.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "mood": true,
+      "alt": "The Durban container terminal from the air, with ships alongside the quay",
+      "credit": {
+        "what": "Durban container port",
+        "by": "Media Club",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_container_port_(24747434937).jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

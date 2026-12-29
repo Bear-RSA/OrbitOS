@@ -1,0 +1,129 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "hero",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2026/10/IMG_0883.jpg",
+      "crop": {
+        "bottom": 0.05
+      },
+      "max": 1920,
+      "priority": true,
+      "sizes": "100vw",
+      "alt": "The jet spa bath at Bella Day Spa, with tea-lights along its edge, rolled towels, palm-leaf wallpaper and a white flower canvas",
+      "source": "client site"
+    },
+    {
+      "name": "flower",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2026/10/IMG_0883.jpg",
+      "crop": {
+        "bottom": 0.5
+      },
+      "max": 1600,
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "Palm-leaf wallpaper, stacked towels and a white flower canvas above the spa bath",
+      "source": "client site"
+    },
+    {
+      "name": "room",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/058.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "A treatment room with a white bed, blue floral cushions and a wall lamp",
+      "source": "client site"
+    },
+    {
+      "name": "massage",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/bella074.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "A therapist in a grey tunic giving a back massage in a dimly lit room",
+      "source": "client site"
+    },
+    {
+      "name": "team",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2021/12/IMG_2944-2.jpg",
+      "sizes": "100vw",
+      "focus": "50% 6%",
+      "alt": "Six women in matching floral tops and a white tunic at the spa reception desk, with Christmas tinsel on the mirrors",
+      "source": "client site"
+    },
+    {
+      "name": "couple",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/bella073.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Two treatment beds side by side next to a jet bath, with rolled towels and a candle",
+      "source": "client site"
+    },
+    {
+      "name": "nails",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/08c19418-a25b-4693-942b-3f21121d163c-1.jpg",
+      "crop": {
+        "top": 0.08,
+        "bottom": 0.12
+      },
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "A hand with pink French-tip nails resting on a teal towel",
+      "source": "client site"
+    },
+    {
+      "name": "twin",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/10/IMG_5179.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Two made-up treatment beds with grey towels and bolsters against damask wallpaper",
+      "source": "client site"
+    },
+    {
+      "name": "beds",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/10/IMG_5184.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "Two treatment beds with rolled towels and bolsters by a window with lace curtains",
+      "source": "client site"
+    },
+    {
+      "name": "dresser",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/10/IMG_5180.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "A dark wooden dresser with two lamps, rolled towels and a towel warmer",
+      "source": "client site"
+    },
+    {
+      "name": "reception",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/041.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "The reception desk with yellow flowers, a chandelier and shelves of skincare products",
+      "source": "client site"
+    },
+    {
+      "name": "lounge",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/017.jpg",
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "The waiting lounge with a wicker sofa, white cushions and a product shelf",
+      "source": "client site"
+    },
+    {
+      "name": "party",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2021/12/659a9cb4-599a-44cc-853e-23ac31ab205f.jpg",
+      "crop": {
+        "left": 0.12,
+        "right": 0.15,
+        "top": 0.04
+      },
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "alt": "A party table laid with a pink cake, snacks and drinks against a stone wall strung with fairy lights",
+      "source": "client site"
+    },
+    {
+      "name": "street",
+      "src": "https://b3852792.assetcdn.net/3852792/wp-content/uploads/2018/07/001.jpg",
+      "crop": {
+        "top": 0.12
+      },
+      "sizes": "(min-width: 960px) 54vw, 100vw",
+      "alt": "The front of the spa on Lucas Drive, with the Bella sign above the veranda",
+      "source": "client site"
+    }
+  ]
+}

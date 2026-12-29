@@ -1,0 +1,167 @@
+{
+  "slug": "duma-attorneys-inc",
+  "name": "Duma Attorneys Inc",
+  "domain": "dumaattorneysinc.co.za",
+  "date": "29 December 2026",
+  "family": "legal",
+  "schemaType": "LegalService",
+  "brand": {
+    "primary": "#30186c",
+    "logo": "https://dumaattorneysinc.co.za/wp-content/uploads/2019/03/cropped-output-onlinepngtools1.png"
+  },
+  "seo": {
+    "title": "Duma Attorneys Inc | Property, commercial and labour law",
+    "description": "Durban law firm founded in 2013 by Prudence Nokuphiwa Duma. Conveyancing, commercial, employment, litigation and land rights. Call 031 301 0216."
+  },
+  "nav": [
+    ["#services", "Practice areas"],
+    ["#about", "The firm"],
+    ["#enquire", "Consultation"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Durban attorneys for property, commercial and labour law",
+    "lede": "A 100% black-owned law firm, established in 2013 and founded by Ms Prudence Nokuphiwa Duma. We act for corporations, property developers, government and private individuals from the 10th floor of Durban Club Chambers.",
+    "facts": [
+      { "icon": "pin", "text": "10th Floor, Durban Club Chambers, 303 Anton Lembede Street, Durban" },
+      { "icon": "phone", "text": "031 301 0216" },
+      { "icon": "mail", "text": "info@dumaattorneysinc.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 301 0216",
+    "formTitle": "Request a consultation",
+    "formLead": "Tell us who you are and what the matter is about. The firm will contact you to arrange a consultation.",
+    "formNote": "Please do not send documents or case details here. We will ask for what we need when we contact you.",
+    "submit": "Send my request",
+    "dock": "Consult",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "matter", "label": "What is it about?", "type": "select", "options": ["Property or conveyancing", "Business or commercial", "Employment or labour", "Litigation or debt collection", "Land rights or mediation", "Municipal or administrative law", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "Practice areas",
+    "navLabel": "Practice areas",
+    "intro": "We offer planning, employment, commercial, municipal, compliance, administrative, corporate governance and property law to corporations, property developers, government and private individuals.",
+    "items": [
+      { "name": "Property law and conveyancing", "line": "Contracts of sale, transfers, mortgage bonds, sectional title, township establishment, subdivisions, rezoning, leases and servitudes." },
+      { "name": "Commercial law", "line": "Due diligence, trusts, partnerships, company secretarial work, commercial contracts, mergers and acquisitions, insolvency, liquidations and joint ventures." },
+      { "name": "Employment and labour law", "line": "Employment contracts and policies, staff training on new legislation, disciplinary hearings, unfair labour practice disputes and representing employers at arbitration." },
+      { "name": "Litigation", "line": "Commercial, civil, property and labour litigation: summonses, judgments, warrants and sales in execution." },
+      { "name": "Land rights and mediation", "line": "Mediation between farm owners, farm workers and farm dwellers under the Extension of Security of Tenure Act, restitution matters and Communal Property Associations." },
+      { "name": "Corporate governance", "line": "Running your business in line with the Companies Act and the King III recommendations." },
+      { "name": "Municipal, compliance and administrative law", "line": "Opinions and advice on the PFMA, MFMA, Municipal Systems Act, PAJA and procurement law, plus drafting and vetting agreements." },
+      { "name": "Planning law", "line": "Spatial development and land use, and legal opinions on planning matters." },
+      { "name": "Forensic investigations, arbitration and legal research" }
+    ]
+  },
+  "about": {
+    "heading": "Founded in 2013 by Prudence Nokuphiwa Duma",
+    "paras": [
+      "Duma Attorneys Inc is a 100% black-owned law firm, established in 2013 and founded by Ms Prudence Nokuphiwa Duma.",
+      "Ms Duma holds an LLB from UKZN and is an admitted attorney of the High Court of South Africa. She is a trained mediator on farm and land matters, a certified Commercial Law Practitioner, and has been a panelist with the Land Rights Management Facility of the Department of Rural Development and Land Reform since 2009.",
+      "The firm was founded to build a multi-skilled legal practice and to open opportunities for black lawyers."
+    ],
+    "people": [
+      { "name": "Prudence Nokuphiwa Duma", "role": "Founder and CEO" },
+      { "name": "Siyamukela Nzuza", "role": "Attorney" },
+      { "name": "Thulani Nxumalo", "role": "Consultant" },
+      { "name": "Nonhlanhla Zikalala", "role": "Office manager" },
+      { "name": "Thami Mabaso", "role": "Admitted conveyancer, Pietermaritzburg" }
+    ]
+  },
+  "contact": {
+    "phone": "031 301 0216",
+    "email": "info@dumaattorneysinc.co.za",
+    "address": "10th Floor, Durban Club Chambers, 303 Anton Lembede Street, Durban 4001",
+    "mapQuery": "Durban Club Chambers, 303 Anton Lembede Street, Durban"
+  },
+  "visit": {
+    "heading": "Find us at Durban Club Chambers",
+    "intro": "We are on the 10th floor of Durban Club Chambers, 303 Anton Lembede Street, in the Durban city centre."
+  },
+  "closing": {
+    "heading": "Talk to an attorney about your matter",
+    "text": "Call 031 301 0216 or request a consultation, and the firm will contact you."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "business owner or home buyer looking for an attorney in Durban",
+    "scoreBefore": 42,
+    "issues": [
+      {
+        "title": "The first screen says nothing about what the firm does",
+        "pain": "Someone who needs a conveyancer or a labour lawyer sees a name and a glass building, not a reason to stay. Google gets no description of the firm either.",
+        "now": "The first screen shows 'Duma Attorneys' and the word 'durban' over a stock photo of a glass tower. The page has two identical H1 headings, no meta description, and the browser tab reads 'A Better Legal System'.",
+        "evidence": "<h1 ...>Duma Attorneys</h1> (twice)  <h2 ...>durban</h2>  (no <meta name=\"description\">)  <title>Duma Attorneys Inc. – A Better Legal System",
+        "fix": "The first screen says Durban attorneys for property, commercial and labour law, with the founding year, the address and a Request a consultation button. The page has one clear heading, a title and a description for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "Your phone number and address are not on the homepage",
+        "pain": "A client ready to call has to find the Contact page first. On a phone, every extra tap loses people.",
+        "now": "The homepage has no phone number, no tel: link and no street address anywhere. The only contact detail is an envelope icon in the footer. The number (031) 301-0216 appears only on the Contact page.",
+        "evidence": "homepage: 0 tel: links, 0 mentions of '301' or 'Anton Lembede'; contact-us: <a href=\"tel:+27313010216\"> Phone </a>",
+        "fix": "Tap-to-call 031 301 0216 in the header and the first screen, and Call, Email and Consult buttons fixed to the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "No way to ask for a consultation from the homepage",
+        "pain": "A visitor who has decided to get advice wants to ask there and then. Without a phone field, the firm also cannot call them back.",
+        "now": "There is no form on the homepage. The Contact page form asks for name, email, subject and message, with no phone number field.",
+        "evidence": "<form action=\"/contact-us/#wpcf7-f447-p15-o1\" ...>  Your Name (required) / Your Email (required) / Subject / Your Message",
+        "fix": "Request a consultation opens a four-field form: name, phone number, email and the kind of matter. Each practice area has its own button that picks the matter for you.",
+        "target": "form"
+      },
+      {
+        "title": "Your founder's credentials are two clicks away",
+        "pain": "Clients choosing an attorney look for qualifications and experience first. Hidden on an inner page, they do no work for the firm.",
+        "now": "The homepage About section says the firm was founded by Ms Duma in 2013 and ends in 'Read More'. Her LLB, High Court admission, mediation training and Land Rights panel work are listed only on the Meet our team page.",
+        "evidence": "Founded by Ms. Prudence Nokuphiwa Duma. ... Read More  |  meet-our-team: LLB (UKZN) / Admitted attorney of the high court of South Africa",
+        "fix": "Ms Duma's photo and credentials sit on the homepage, with the team beside them.",
+        "target": "trust"
+      },
+      {
+        "title": "Services are listed without saying what they cover",
+        "pain": "A visitor cannot tell whether the firm handles their kind of matter, so they keep looking elsewhere.",
+        "now": "The homepage shows five clip-art tiles, including a detective silhouette for Forensic Investigation. The Services page lists 15 headings with no descriptions, and its only button, 'More Info', goes to another page.",
+        "evidence": "Crime-Scene-Investigator-Job-Description.png  |  services: Forensic Investigations / Employment and Labour Law / ... / Arbitrations  More Info",
+        "fix": "Every practice area is on the homepage with a line on what it covers and a button to request a consultation about it.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "303 Anton Lembede Street, Durban Club Chambers Suite, 10th Floor, Durban, 4001",
+    "contact": { "name": "Prudence Nokuphiwa Duma", "role": "Founder and CEO", "salutation": "Dear Ms Duma" },
+    "contactRoute": "Named as founder on the homepage ('Founded by Ms. Prudence Nokuphiwa Duma', https://dumaattorneysinc.co.za/) and as Founder & CEO on https://dumaattorneysinc.co.za/meet-our-team/. Reach her through info@dumaattorneysinc.co.za or 031 301 0216 (https://dumaattorneysinc.co.za/contact-us/).",
+    "headline": "More consultation requests straight from your website",
+    "subhead": "Duma Attorneys has a founder with real credentials, a broad practice and an address in the heart of Durban. But the homepage shows only a name over a stock photo, with no phone number and no way to ask for a consultation.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at dumaattorneysinc.co.za as a business owner or home buyer looking for an attorney would, on a phone.",
+      "Here is what got between them and a consultation, and how we would fix it."
+    ],
+    "keep": [
+      "Your Practice Areas page is detailed and specific. That depth belongs on the homepage, in plain sight."
+    ],
+    "plan": [
+      "A first screen that says Durban attorneys for property, commercial and labour law, with your address and a consultation button.",
+      "A consultation request form (name, phone, email, matter) that lands in your inbox.",
+      "Tap-to-call on every phone screen, and a map to Durban Club Chambers.",
+      "Every practice area on one page, each with a line on what it covers.",
+      "Ms Duma's photo and credentials, and the team, on the homepage."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's number and the kind of matter, so the right person can call back." }
+    ]
+  }
+}

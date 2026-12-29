@@ -1,0 +1,271 @@
+{
+  "slug": "amazing-sea-views-bed-and-breakfast",
+  "name": "Amazing Sea Views Bed & Breakfast",
+  "domain": "amazingseaviews.com",
+  "date": "29 December 2026",
+  "family": "hospitality",
+  "schemaType": "BedAndBreakfast",
+  "brand": {
+    "primary": "#0f2453",
+    "accent": "#ffce14",
+    "logo": "sites/assets/stock/amazing-sea-views-bed-and-breakfast-logo.png",
+    "logoNote": "There is no separate logo file on amazingseaviews.com. The oval AV monogram is baked into the site's own banner (https://amazingseaviews.com/images/1.jpg); this PNG is that oval cut out of the banner with an elliptical mask. Navy #0f2453 is the site's nav bar (css/style.css .w3_navigation) and gold #ffce14 is the 'Sea Views' part of its wordmark (.navbar-brand span)."
+  },
+  "seo": {
+    "title": "Amazing Sea Views B&B | Sea-view rooms in Amanzimtoti",
+    "description": "Bed and breakfast with sea views in Athlone Park, Amanzimtoti: six double en-suite rooms, a single room and a cottage, plus a small conference room."
+  },
+  "nav": [
+    [
+      "#rooms",
+      "Rooms and rates"
+    ],
+    [
+      "#house",
+      "The house"
+    ],
+    [
+      "#meetings",
+      "Conferences"
+    ],
+    [
+      "#visit",
+      "Find us"
+    ]
+  ],
+  "hero": {
+    "headline": "Sea-view bed and breakfast in Amanzimtoti",
+    "lede": "Six double en-suite rooms, a single room and a self-catering cottage in Athlone Park, with a full English breakfast every day. Double rooms from R850 a night, ex VAT.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Athlone Park, Amanzimtoti"
+      },
+      {
+        "icon": "clock",
+        "text": "Check in 14:00 to 19:00, check out 10:00"
+      },
+      {
+        "icon": "phone",
+        "text": "072 834 0777"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Check your dates",
+    "primaryHref": "#enquire",
+    "secondary": "Call 072 834 0777",
+    "formTitle": "Ask for your dates",
+    "formLead": "Tell us when you are coming and how many of you there are. Val will come back to you with availability and the rate.",
+    "formNote": "We reply by phone or email.",
+    "submit": "Ask about my dates",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "arrive",
+        "label": "Arriving",
+        "type": "date"
+      },
+      {
+        "name": "leave",
+        "label": "Leaving",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "Guests",
+        "type": "select",
+        "options": [
+          "1 guest",
+          "2 guests",
+          "3 guests",
+          "4 guests",
+          "5 to 8 guests",
+          "9 to 16 guests",
+          "A conference or meeting"
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone number or email",
+        "type": "text",
+        "auto": "tel"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Rooms and rates",
+    "navLabel": "Rooms",
+    "intro": "Rates are from, per night, excluding VAT. Short or long-term stays.",
+    "items": [
+      {
+        "name": "Double en-suite room",
+        "line": "Sleeps 2, bed and breakfast. Tea and coffee-making facilities and a bar fridge; hairdryers on request. Six rooms. From R850 a night ex VAT."
+      },
+      {
+        "name": "Single room",
+        "line": "Sleeps 1, bed and breakfast. En-suite, with a three-quarter bed, tea and coffee-making facilities and a stocked bar fridge. From R650 a night ex VAT."
+      },
+      {
+        "name": "Cottage",
+        "line": "Self-catering. One bedroom with a queen and a double bed, a double sleeper in the lounge and an entertainment area, with the shared pool and braai. From R1500 a night ex VAT."
+      },
+      {
+        "name": "Small conferences and business meetings",
+        "line": "Our host will help with your arrangements and menus for your function."
+      }
+    ]
+  },
+  "extra": {
+    "type": "gallery",
+    "id": "house",
+    "fix": "photos house",
+    "heading": "The house, the pool and the view",
+    "intro": "A furnished, thatched pool area for residents, braai facilities and secured parking on the property.",
+    "items": [
+      {
+        "src": "https://amazingseaviews.com/images/about.jpg",
+        "crop": {
+          "right": 0.52
+        },
+        "alt": "The pool from above, with the beach and the sea beyond"
+      },
+      {
+        "src": "https://amazingseaviews.com/images/g6int.jpg",
+        "alt": "The lounge, with an arched doorway, a couch and a coffee table"
+      },
+      {
+        "src": "https://amazingseaviews.com/images/g12view.jpg",
+        "alt": "The garden, pool and braai area with the sea in the distance"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Black female owned, in a quiet part of Amanzimtoti",
+    "paras": [
+      "Amazing Sea Views is in Athlone Park in Amanzimtoti, with a live-in supervisor. It is easily reached from the N2 freeway or the Prospecton route, about twenty to thirty minutes' drive from central Durban depending on traffic.",
+      "This is a 100% Black female owned establishment, with BBBEE accreditation agency, and 100% of the staff are Black women.",
+      "The area is quiet and serene, good for studying and for a sound night's sleep before a productive day. The premises are monitored 24 hours a day by Blue Security."
+    ],
+    "people": [
+      {
+        "name": "Gugu Valerie Mthembu",
+        "role": "Host and contact"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "072 834 0777",
+    "email": "val@amazingseaviews.com",
+    "address": "5 Radar Crescent, Athlone Park, Amanzimtoti 4126",
+    "mapQuery": "5 Radar Cres, Athlone Park, Amanzimtoti, 4126",
+    "hours": [
+      [
+        "Check in",
+        "14:00 to 19:00"
+      ],
+      [
+        "Check out",
+        "10:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find us in Athlone Park",
+    "intro": "Off the N2 or the Prospecton route, about twenty to thirty minutes from central Durban. Restaurants at the Galleria and Arbour Crossing are close by."
+  },
+  "closing": {
+    "heading": "Coming for work?",
+    "text": "Book a quiet room for the week, or the conference room for a meeting. Our host will help with arrangements and menus."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration",
+      "Professional Photos"
+    ]
+  },
+  "review": {
+    "visitor": "guest looking for a sea-view room near Durban",
+    "scoreBefore": 53,
+    "issues": [
+      {
+        "title": "The newest review is from December 2017",
+        "pain": "A guest choosing a B&B checks that it is still open and still looked after. A 2017 footer and nine-year-old reviews make them wonder, and they book somewhere that looks current.",
+        "now": "The footer reads '© 2017 Amazing Sea Views . All Rights Reserved'. The newest of the four guest reviews is dated 28 December 2017; the others are from 2014 and January 2017. The reviews sit beside a photo of a concert crowd.",
+        "evidence": "© 2017 Amazing Sea Views . All Rights Reserved | Design by W3layouts  |  newest review: 28 December 2017  |  <img src=\"images/5.jpg\"> (a concert crowd) behind every review",
+        "fix": "Your guests' words, quoted exactly with their dates and the source, next to your real photos. The page is ready for new reviews as they come in.",
+        "target": "trust"
+      },
+      {
+        "title": "Rates are shown, but there is no way to book",
+        "pain": "A guest who has found a room at the right price wants to ask for their dates there and then. With no button and no form, many leave to book a room they can reserve.",
+        "now": "Each room shows a rate, but its 'Book Now' button is commented out in the HTML, and the page has no enquiry or booking form. The 'Learn More' buttons open a popup.",
+        "evidence": "FROM R850/NIGHT EX VAT BED AND BREAKFAST <!--<a href=\"#availability-agileits\" class=\"scroll\" >Book Now</a> -->",
+        "fix": "'Check your dates' in the header and the first screen opens a four-field form: arriving, leaving, guests and a phone number or email. Every room has its own 'Ask about' button that fills in the room for you.",
+        "target": "booking"
+      },
+      {
+        "title": "The phone number can't be tapped",
+        "pain": "Most guests look for a B&B on their phone. If the number can't be tapped, some won't copy it and will call the next place instead.",
+        "now": "'+27 72 834 0777' appears once, as plain text in the contact block at the bottom of the page. There is no tel: link anywhere.",
+        "evidence": "<strong>Phone :</strong> <br> +27 72 834 0777  (tel: links: 0)",
+        "fix": "Tap-to-call in the header and the first screen, and Call and Book buttons fixed to the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen doesn't say where you are",
+        "pain": "A visitor sees 'Exclusive & Affordable' but not 'bed and breakfast in Amanzimtoti'. Google gets no description of the page either, so you are harder to find for a search like 'B&B Amanzimtoti'.",
+        "now": "The first screen is a slider reading 'Exclusive & Affordable / Bed & Breakfast'. The page has no meta description, and Amanzimtoti first appears in the About paragraph further down.",
+        "evidence": "<h3>Exclusive & Affordable</h3> <p>Bed & Breakfast</p>  (<meta name=\"description\">: none)",
+        "fix": "The first screen says 'Sea-view bed and breakfast in Amanzimtoti', with the rooms, the rate and the check-in times. The page has a clear title and description for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "Template leftovers in the rooms and photos",
+        "pain": "Small mistakes make a careful guest doubt the rest of the information, including the rates.",
+        "now": "The single room is listed as 'Room/Units: Entire property'. The two photos in the About section are labelled 'Hair Salon' for screen readers and Google, and the gallery photos are 600 pixels wide.",
+        "evidence": "<div>Room/Units: Entire property</div>  |  <img src=\"images/about.jpg\" class=\"img-responsive\" alt=\"Hair Salon\">",
+        "fix": "Each room listed with what it really includes, and every photo described as what it shows.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "5 Radar Crescent, Athlone Park, Amanzimtoti 4126",
+    "contact": {
+      "name": "Gugu Valerie Mthembu",
+      "role": "Host and contact person",
+      "salutation": "Dear Ms Mthembu"
+    },
+    "contactRoute": "Named as the contact in the 'Connect With Us' block at the bottom of https://amazingseaviews.com/, with +27 72 834 0777 and val@amazingseaviews.com (also morgan@amazingseaviews.com). The site says 'Val and Morgan are happy to assist you'. The site does not state who the owner is.",
+    "headline": "More booked rooms straight from your website",
+    "subhead": "Amazing Sea Views has sea views, a pool, seven en-suite rooms, a cottage and a conference room, and it is 100% Black female owned. But the site still says 2017, and a guest who likes a room has no way to ask for their dates.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at amazingseaviews.com as a guest looking for a sea-view room near Durban would, on a phone.",
+      "Here is what got between them and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photo of breakfast on the balcony with the sea below, and the pool photo looking down to the beach, sell the stay better than any words. They belong near the top of the page."
+    ],
+    "plan": [
+      "A first screen that says sea-view bed and breakfast in Amanzimtoti, with the rate, the check-in times and a 'Check your dates' button.",
+      "A four-field booking enquiry (arriving, leaving, guests, phone or email) that lands in your inbox, with an 'Ask about' button on every room.",
+      "Tap-to-call on every screen, a map, and your check-in and check-out times.",
+      "Your rooms, rates and conference room set out clearly, with your Black female ownership and Blue Security monitoring up front for business bookers.",
+      "Your guests' reviews quoted exactly, and your own photos instead of the 2017 template."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Date enquiries arrive with the guest's dates, number of guests and contact details, so you can reply with availability in one message."
+      },
+      {
+        "name": "Professional Photos",
+        "why": "Your photos are 600 pixels wide. One morning of photos of the rooms, the balcony view and the pool would let them fill the screen."
+      }
+    ]
+  },
+  "deployName": "amazing-sea-views-preview"
+}

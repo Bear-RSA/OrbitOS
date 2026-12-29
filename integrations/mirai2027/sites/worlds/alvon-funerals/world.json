@@ -1,0 +1,77 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.94,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "dusk",
+      "src": "sites/assets/stock/alvon-funerals-dusk.jpg",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "47% 42%",
+      "mood": true,
+      "alt": "Dusk over the Valley of a Thousand Hills, with the last light on the horizon and trees in silhouette",
+      "credit": {
+        "what": "Evening over the Mdloti River valley",
+        "by": "Michael Wittwer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Abendblick_ins_Tal_des_Mdloti_River_(LM25819).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "lilies",
+      "src": "sites/assets/stock/alvon-funerals-lilies.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "focus": "50% 45%",
+      "grade": false,
+      "mood": true,
+      "alt": "Three arum lilies in black and white",
+      "credit": {
+        "what": "Arum lilies",
+        "by": "Karumar",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Calas.JPG",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "morning",
+      "src": "sites/assets/stock/alvon-funerals-morning.jpg",
+      "sizes": "100vw",
+      "focus": "50% 40%",
+      "mood": true,
+      "alt": "Morning mist in the Valley of a Thousand Hills, seen across dry grass and trees",
+      "credit": {
+        "what": "Morning over the Mdloti River valley",
+        "by": "Michael Wittwer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Blick_am_Morgen_ins_Tal_des_Mdloti_River_(LM25802).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "alf",
+      "src": "https://alvonfunerals.co.za/wp-content/uploads/2025/09/Untitled-design-81.png",
+      "sizes": "(min-width: 960px) 380px, 80vw",
+      "max": 820,
+      "grade": false,
+      "alt": "Alf Henery, owner, in a white shirt and blue tie",
+      "source": "client site"
+    },
+    {
+      "name": "lotus",
+      "src": "https://alvonfunerals.co.za/wp-content/uploads/2025/08/cropped-Untitled-design-80.png",
+      "sizes": "56px",
+      "max": 512,
+      "grade": false,
+      "alt": "",
+      "source": "client site"
+    }
+  ]
+}

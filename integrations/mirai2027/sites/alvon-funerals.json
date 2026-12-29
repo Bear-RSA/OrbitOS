@@ -1,0 +1,164 @@
+{
+  "slug": "alvon-funerals",
+  "name": "Alvon Funerals",
+  "domain": "alvonfunerals.co.za",
+  "date": "29 December 2026",
+  "family": "services",
+  "schemaType": "FuneralHome",
+  "brand": {
+    "primary": "#d5a021",
+    "logo": "https://alvonfunerals.co.za/wp-content/uploads/2025/08/Untitled-design-79-e1756473106630.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Alvon Funerals | Funeral and cremation services in Durban",
+    "description": "Funerals, cremations and repatriations from Essenwood, Durban and Hillcrest. Open 24/7 with a round-the-clock removal service. Call 071 447 7796.",
+    "sources": ["https://alvonfunerals.co.za/", "https://alvonfunerals.co.za/services/", "https://alvonfunerals.co.za/about-us/", "https://alvonfunerals.co.za/contact-us/"]
+  },
+  "nav": [
+    ["#services", "Services"],
+    ["#about", "About us"],
+    ["#enquire", "Arrange a funeral"],
+    ["#visit", "Our branches"]
+  ],
+  "hero": {
+    "headline": "Funeral and cremation services in Durban",
+    "lede": "We are here for you 24/7. Our removal service is available around the clock, from our branches in Essenwood and Hillcrest. Led by Alf Henery, our team handles funerals, cremations and repatriations with dignity, respect and care.",
+    "facts": [
+      { "icon": "clock", "text": "Open 24/7, with a round-the-clock removal service" },
+      { "icon": "phone", "text": "071 447 7796 or 083 979 1555" },
+      { "icon": "pin", "text": "Essenwood, Durban and Ridge Office Park, Hillcrest" }
+    ]
+  },
+  "cta": {
+    "primary": "Arrange a funeral",
+    "primaryHref": "#enquire",
+    "secondary": "Call 071 447 7796",
+    "formTitle": "Start the arrangements",
+    "formLead": "Leave your name and number and tell us what you need. We will call you back to talk it through and give you a detailed quote.",
+    "formNote": "If someone has just passed away, please phone us now on 071 447 7796. We answer day and night.",
+    "submit": "Ask us to call me back",
+    "dock": "Arrange",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "service", "label": "What you need", "type": "select", "options": ["A funeral", "A cremation", "Repatriation", "Memorial keepsakes", "Planning ahead", "Something else"] },
+      { "name": "branch", "label": "Nearest branch", "type": "select", "options": ["Essenwood, Durban", "Hillcrest"] }
+    ]
+  },
+  "services": {
+    "heading": "How we can help",
+    "navLabel": "Services",
+    "intro": "Our services are designed to ease the burden during difficult times, giving families peace of mind and meaningful ways to say goodbye.",
+    "items": [
+      { "name": "24/7 removal service", "line": "Available around the clock, providing timely and respectful support whenever you need us most." },
+      { "name": "Funeral arrangements", "line": "From chapel hire and service coordination to funeral policy support, we take care of the important details." },
+      { "name": "Cremations", "line": "Attended or non-attended. Our cremation packages cover documentation, a cremation coffin and certified copies." },
+      { "name": "Repatriations", "line": "We manage the logistics and legal documentation to bring your loved one home, no matter the distance." },
+      { "name": "Memorial keepsakes", "line": "Cremation jewellery and keepsakes that let families hold on to precious memories." }
+    ]
+  },
+  "about": {
+    "heading": "Led by Alf Henery",
+    "paras": [
+      "Founded with compassion at its core, Alvon Funerals is dedicated to providing families with affordable, respectful and meaningful funeral and cremation services.",
+      "Led by Alf Henery, our team combines professionalism with empathy so that every family feels supported, every detail is taken care of, and every farewell is carried out with care.",
+      "We believe in clear, upfront pricing with no hidden costs. Every family receives a detailed quote."
+    ],
+    "people": [
+      { "name": "Alf Henery", "role": "Owner" }
+    ]
+  },
+  "contact": {
+    "phone": "071 447 7796",
+    "email": "alvonmanager@outlook.com",
+    "address": "90 Problem Mkhize Road (Old Cowey Road), Essenwood, Durban",
+    "mapQuery": "90 Problem Mkhize Road, Essenwood, Durban",
+    "hours": [
+      ["Every day", "Open 24 hours"]
+    ]
+  },
+  "visit": {
+    "heading": "Two branches, one number",
+    "intro": "Essenwood in Durban and Ridge Office Park in Hillcrest. We are here for you 24/7."
+  },
+  "closing": {
+    "heading": "We are here for you 24/7",
+    "text": "Whether you need immediate assistance or wish to discuss planning ahead, call us at any hour."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "family member who has just lost someone and is looking for help on a phone",
+    "scoreBefore": 44,
+    "issues": [
+      {
+        "title": "Your phone numbers can't be tapped",
+        "pain": "Families phone a funeral home in distress, often late at night. If the number can't be tapped, they have to copy it by hand, and some will call the next result instead.",
+        "now": "Both numbers sit in the header and footer of every page as plain text. There is no tel: link anywhere on the homepage, the Services page or the Contact page.",
+        "evidence": "<span class=\"elementor-icon-list-text\">+27 71 447 7796</span>  (tel: links on the homepage: 0)",
+        "fix": "A large 'Call 071 447 7796' button in the first screen, the second number one tap below it, tap-to-call in the header, and a Call button fixed to the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The phone menu shows another company's logo",
+        "pain": "A family that opens the menu on a phone sees the name 'Virtuary' instead of Alvon Funerals. At a time when trust matters most, it looks like the wrong business.",
+        "now": "The logo inside the phone menu is still the website template's demo logo, a file called logo-black.png that reads 'Virtuary'.",
+        "evidence": "<a aria-label=\"Home Link\" class=\"jkit-nav-logo\" ...><img ... src=\".../2025/08/logo-black.png\">  (the image reads 'Virtuary')",
+        "fix": "Your gold Alvon Funerals wordmark in the header on every screen size, with no template leftovers.",
+        "target": "logo"
+      },
+      {
+        "title": "The first screen doesn't say funerals or Durban",
+        "pain": "A visitor, and Google, should know in one glance that this is a funeral home in Durban that answers 24/7. A slogan makes them read on to find out.",
+        "now": "The only H1 on the homepage is 'A Helping Hand When You Need It Most'. The page has no meta description, and the title does not mention Durban.",
+        "evidence": "<h1 ...>A Helping Hand When You Need It Most</h1>  (no <meta name=\"description\">)",
+        "fix": "The first screen says 'Funeral and cremation services in Durban', with open 24/7, your two branches and the call button. The page has a clear title and description for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "Free Outlook.com email addresses",
+        "pain": "An address like alvonmanager@outlook.com looks less established than one on your own domain, and families sending documents may hesitate.",
+        "now": "Both branches use free Outlook.com mailboxes, and they are printed as plain text rather than links.",
+        "evidence": "alvonmanager@outlook.com  |  alvonhillcrest@outlook.com  (mailto: links: 0)",
+        "fix": "Each branch email is a tap-to-email link, and the arrangements form lands in your inbox. Business hosting includes 10 mailboxes, so both branches can move to addresses on alvonfunerals.co.za.",
+        "target": "contact"
+      },
+      {
+        "title": "A service description stops mid-sentence and links go nowhere",
+        "pain": "A family reading about funeral arrangements is left guessing at the end of the sentence, and tapping a service in the footer does nothing. Small gaps like these feel careless.",
+        "now": "On the Services page, Funeral Arrangements ends 'From chapel hire and service coordination to funeral policy' and stops. The footer's five service links all point to '#'.",
+        "evidence": "<p class=\"icon-box-description\">... From chapel hire and service coordination to funeral policy</p>  |  <a href=\"#\">Cremations</a>",
+        "fix": "Every service is on the homepage with a complete, plain description and a button that starts the arrangements for that service.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "90 Problem Mkhize Road (Old Cowey Road), Essenwood, Durban",
+    "contact": { "name": "Alf Henery", "role": "Owner", "salutation": "Dear Mr Henery" },
+    "contactRoute": "The About page names 'Alf Henery, Owner' and says the team is led by him (https://alvonfunerals.co.za/about-us/). Reach him through 071 447 7796 or 083 979 1555, or alvonmanager@outlook.com (https://alvonfunerals.co.za/contact-us/).",
+    "headline": "Make it easy for a family to reach you in one tap",
+    "subhead": "Alvon Funerals offers funerals, cremations, repatriations and a 24/7 removal service from two branches. But on a phone the numbers can't be tapped, the menu shows a template's logo, and the first screen never says funerals or Durban.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at alvonfunerals.co.za as a family member who has just lost someone would, on a phone.",
+      "Here is what got between them and your phone, and how we would fix it."
+    ],
+    "keep": [
+      "Your warm, plain words about walking with families every step of the way, your gold-on-navy colours and your clear FAQ are worth keeping."
+    ],
+    "plan": [
+      "A first screen that says funeral and cremation services in Durban, open 24/7, with a large call button and your second number one tap away.",
+      "A short form to start the arrangements (name, number, service, branch) that lands in your inbox.",
+      "Every service explained in full, from the 24/7 removal service to memorial keepsakes, with no broken links.",
+      "Both branches with maps and tap-to-email links, and your own logo on every screen.",
+      "Business hosting with mailboxes on alvonfunerals.co.za to replace the Outlook.com addresses."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Arrangement requests arrive with the family's number, the service they need and their nearest branch, so you can call back ready." }
+    ]
+  }
+}

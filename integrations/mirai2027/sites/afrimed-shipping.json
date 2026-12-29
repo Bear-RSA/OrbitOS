@@ -1,0 +1,258 @@
+{
+  "slug": "afrimed-shipping",
+  "name": "Afrimed Shipping",
+  "domain": "afrimedshipping.com",
+  "date": "29 December 2026",
+  "family": "trade",
+  "schemaType": "LocalBusiness",
+  "brand": {
+    "primary": "#0a3a5b",
+    "logo": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/afrimed-logo-1.png"
+  },
+  "seo": {
+    "title": "Afrimed Shipping | Clearing and forwarding, Bluff, Durban",
+    "description": "Durban clearing and forwarding agents since 2009: imports and exports by sea and air, customs permits, road transport, warehousing and cargo inspection."
+  },
+  "nav": [
+    [
+      "#services",
+      "Services"
+    ],
+    [
+      "#customs",
+      "Customs"
+    ],
+    [
+      "#about",
+      "About"
+    ],
+    [
+      "#visit",
+      "Contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Clearing and forwarding from the Bluff, Durban",
+    "lede": "Launched in 2009 by shipping people with over 30 years of collective experience. Imports and exports by sea and air, customs clearing, road transport, warehousing and cargo inspection.",
+    "image": "https://www.afrimedshipping.com/wp-content/uploads/2020/11/shipping-containers-3.jpeg",
+    "imageAlt": "A laden container ship at sea, seen from above",
+    "focus": "78% 50%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "156 Gray Park Road, Bluff, Durban"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Sat 9:00 to 18:00"
+      },
+      {
+        "icon": "phone",
+        "text": "031 825 2878"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request a quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 825 2878",
+    "formTitle": "Request a quote",
+    "formLead": "Tell us what is moving and from where to where. Our agents will get back to you as soon as possible.",
+    "formNote": "We reply by phone, usually with the questions we need to price it.",
+    "submit": "Send my quote request",
+    "dock": "Quote",
+    "fields": [
+      {
+        "name": "shipment",
+        "label": "Shipment",
+        "type": "select",
+        "options": [
+          "Import by sea",
+          "Import by air",
+          "Export by sea",
+          "Export by air",
+          "Road transport",
+          "Warehousing",
+          "Cargo inspection",
+          "Customs permit or application",
+          "My first import"
+        ]
+      },
+      {
+        "name": "route",
+        "label": "Route (from and to)",
+        "type": "text"
+      },
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      }
+    ]
+  },
+  "services": {
+    "heading": "What we move, clear and store",
+    "navLabel": "Services",
+    "intro": "Forwarding and clearing in both directions, with the trucks, warehouses and inspectors to finish the job.",
+    "items": [
+      {
+        "name": "Imports by sea and air",
+        "line": "Consolidations from worldwide origins, complete import documentation, pre-clearance and clearance via SARS EDI, door to door from ex-works to your warehouse."
+      },
+      {
+        "name": "Exports by sea and air",
+        "line": "FCL, LCL, consolidation and break-bulk. Export packing, export pre-clearance and airfreight capacity on daily line flights, scheduled freighters and chartered aircraft."
+      },
+      {
+        "name": "Road transport",
+        "line": "Access to a fleet of 50 trucks with daily service to all provinces, full loads to parcels, satellite tracking and approved Goods in Transit insurance."
+      },
+      {
+        "name": "Warehousing",
+        "line": "Small to large volumes, consolidation for export, packing and unpacking of general and hazardous cargo, 24-hour security and bonded facilities on request."
+      },
+      {
+        "name": "Cargo inspection",
+        "line": "A trained employee on site, a full report on the unpacking of containers, and examinations with a customs officer for the release of detained goods."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "customs",
+    "fix": "customs",
+    "heading": "The paperwork, handled",
+    "intro": "Applications and services we take care of for importers and exporters.",
+    "items": [
+      "Licensing of importers and exporters",
+      "Import permit applications",
+      "NRCS applications",
+      "Tariff determinations",
+      "Bond store applications",
+      "Rebate applications",
+      "Customs duty refunds",
+      "Packaging, crating, strapping and lashing",
+      "Marine insurance",
+      "Warehousing, logistics and distribution"
+    ]
+  },
+  "about": {
+    "heading": "Launched in 2009",
+    "paras": [
+      "Afrimed Shipping was launched in 2009 by highly experienced shipping personnel with total collective experience in the shipping industry spanning over 30 years.",
+      "We are fully equipped to advise an importer or exporter on every detail, from indenting, finance, tariff classification, marine insurance and overseas forwarding to the cost of clearing and delivery to a local or inland destination.",
+      "We welcome first time importers. Many of our clients started off as first time importers: we guide you through the process and advise you on how to save costs."
+    ]
+  },
+  "contact": {
+    "phone": "031 825 2878",
+    "email": "ops1@afrimedshipping.com",
+    "address": "156 Gray Park Road, Bluff, Durban",
+    "mapQuery": "156 Gray Park Road, Bluff, Durban",
+    "hours": [
+      [
+        "Mon to Sat",
+        "9:00 to 18:00"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Head office on the Bluff",
+    "intro": "156 Gray Park Road, Bluff, Durban. Open Monday to Saturday, 9:00 to 18:00."
+  },
+  "closing": {
+    "heading": "Cargo on the way?",
+    "text": "Call 031 825 2878 or 031 822 0997, or send a quote request with the shipment and route."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ]
+  },
+  "review": {
+    "visitor": "importer or exporter looking for a clearing agent in Durban",
+    "scoreBefore": 44,
+    "issues": [
+      {
+        "title": "The site runs on an old WordPress",
+        "pain": "Old WordPress versions and plugins are the most common way small business sites get hacked or defaced. A clearing agent's site that breaks or redirects to spam costs trust with exactly the companies that hand you their cargo and their customs papers.",
+        "now": "Every page announces WordPress 6.2, a release line from 2023, with Slider Revolution 6.6.7, and the xmlrpc.php login endpoint is still advertised.",
+        "evidence": "<meta name=\"generator\" content=\"WordPress 6.2.16\" />  |  Powered by Slider Revolution 6.6.7  |  <link rel=\"EditURI\" ... href=\"https://www.afrimedshipping.com/xmlrpc.php?rsd\" />",
+        "fix": "The new site is fast static pages with no WordPress, plugins or login page to patch or attack, served over https.",
+        "target": "headline"
+      },
+      {
+        "title": "On a phone, your number is hidden",
+        "pain": "Importers often call from the quayside or the road. If the first screen on a phone shows no number, many will call the next agent instead.",
+        "now": "The top bar with your phone numbers, hours and email is hidden on phones and tablets, so a phone visitor sees only the logo, a menu icon and the ship photo.",
+        "evidence": "<div class=\"col-md-9 hidden-xs hidden-sm\"> ... 031 825 2878 / 031 822 0997 ... Mon - Sat: 9:00 - 18:00 ... ops1@afrimedshipping.com",
+        "fix": "Call 031 825 2878 is in the header and the first screen on every phone, and a Call, Email and Quote bar stays at the bottom of the screen.",
+        "target": "mobile"
+      },
+      {
+        "title": "None of the phone numbers can be tapped",
+        "pain": "A visitor has to remember or copy 031 825 2878 into the dialler. Every extra step loses some of the people who were ready to call.",
+        "now": "The numbers appear on the home and contact pages as plain text. There is not one tap-to-call link on either page.",
+        "evidence": "home page: 0 'tel:' links; contact page: 0 'tel:' links; '+27 31 825 2878' and '+27 31 822 0997' as text",
+        "fix": "Both numbers are tap-to-call links, in the header, the first screen, the contact block and the phone bar.",
+        "target": "call"
+      },
+      {
+        "title": "The quote form doesn't ask about the cargo",
+        "pain": "Your agents have to email or phone back just to find out whether it is an import or an export, by sea or air, and from where. Slow first replies lose quotes to agents who answer first.",
+        "now": "'Contact Us Now for a free quote' leads to a general form asking for name, email, phone, subject and message. Nothing asks for the shipment type, origin or destination.",
+        "evidence": "name=\"your-name\" | name=\"your-email\" | name=\"your-phone\" | name=\"your-subject\" | name=\"your-message\"",
+        "fix": "A four-field quote docket: shipment type, route from and to, name and phone. It sits in the first screen on desktop, and each service can pre-fill the shipment type.",
+        "target": "form"
+      },
+      {
+        "title": "Google gets no headline and no description",
+        "pain": "Search results for clearing agents in Durban show whatever Google guesses. The page never says 'clearing and forwarding' or 'Durban' in a heading.",
+        "now": "The home page has no <h1> heading and no meta description. Its title is a long sentence that never mentions Durban or clearing.",
+        "evidence": "<title>Afrimed Shipping &#8211; We are professional importers and exporters with vast experience in the shipping industry</title>  |  <h1>: none  |  <meta name=\"description\">: none",
+        "fix": "One clear headline, 'Clearing and forwarding from the Bluff, Durban', a matching title and description, and business details Google can read directly.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "156 Gray Park Road, Bluff, Durban",
+    "contact": {
+      "name": "",
+      "role": "Owner",
+      "salutation": "Dear Afrimed Shipping team"
+    },
+    "contactRoute": "No owner or director is named on afrimedshipping.com (Home, Services, the five service pages, About Us and Contact checked 29 December 2026). Reach the business on 031 825 2878 or 031 822 0997, or ops1@afrimedshipping.com (https://www.afrimedshipping.com/contact/).",
+    "headline": "More quote requests from importers and exporters who already need an agent",
+    "subhead": "Afrimed Shipping has cleared and forwarded cargo since 2009, with access to 50 trucks and its own list of customs services. But the site runs an old WordPress, hides your number on phones and has a quote form that never asks about the cargo.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at afrimedshipping.com as an importer or exporter looking for a clearing agent in Durban would, on a phone.",
+      "Here is what stands between that customer and a quote request to you, and how the concept fixes each one."
+    ],
+    "keep": [
+      "Your service pages are detailed and specific: SARS EDI clearing, bonding to defer VAT and duties, 50 trucks to all provinces, bonded warehousing and cargo inspection. That depth belongs on the first page, where customers decide."
+    ],
+    "plan": [
+      "A secure static site with no WordPress or plugins to patch.",
+      "A first screen that says clearing and forwarding from the Bluff, Durban, with tap-to-call and a quote button on every phone.",
+      "A four-field quote docket (shipment, route, name, phone) that lands in your inbox, pre-filled from each service.",
+      "Your customs paperwork, your services and a first-time importer section, all on one page.",
+      "Your hours, both numbers, email and a map in one contact block."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Quote requests arrive with the shipment type, route and a phone number, so your agents can call back with a price rather than a list of questions."
+      }
+    ]
+  }
+}

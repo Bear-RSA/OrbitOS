@@ -1,0 +1,113 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "facade",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/2.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The domed sandstone facade of Durban Manor behind its 92-96 gate, with palm trees in front",
+      "focus": "62% 60%",
+      "priority": true,
+      "source": "client site"
+    },
+    {
+      "name": "atrium",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/10/13346_20181207101222_0046903001544177542_138_31.jpeg",
+      "sizes": "(min-width: 960px) 26vw, 60vw",
+      "alt": "A crystal chandelier hanging below a carved wooden gallery, with white columns and arched windows",
+      "source": "client site"
+    },
+    {
+      "name": "court",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/72687453-300x300-1.jpg",
+      "sizes": "120px",
+      "alt": "A paved courtyard with palms, ringed by balconies",
+      "source": "client site"
+    },
+    {
+      "name": "lounge",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/299617_120529140944117.jpg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "A sitting room with a gold chaise longue, a carved high-backed chair, a fireplace and a red rug",
+      "source": "client site"
+    },
+    {
+      "name": "rcity",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2015/03/72687139.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "A double bed with white linen and red cushions between two lit bedside lamps",
+      "source": "client site"
+    },
+    {
+      "name": "rbay",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2015/03/72686753.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "A double room with a blue bedspread, parquet floor, green armchairs and tall windows",
+      "source": "client site"
+    },
+    {
+      "name": "rtwin",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2015/03/299617_120627182338667.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "Two beds with red patterned covers, a leather armchair and long red curtains",
+      "source": "client site"
+    },
+    {
+      "name": "rstd",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/07/double-room-1.png",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "A double bed with a gold bedspread, a leather wingback chair and sunny windows",
+      "source": "client site"
+    },
+    {
+      "name": "rcourt",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2015/03/72686877.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "A double bed with a red and gold striped cover, a timber headboard and red curtains",
+      "source": "client site"
+    },
+    {
+      "name": "boardroom",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/20.jpg",
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "alt": "A conference room with tables in a U, red runners, a projector screen and two chandeliers",
+      "source": "client site"
+    },
+    {
+      "name": "dining",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/19.jpg",
+      "sizes": "(min-width: 960px) 38vw, 100vw",
+      "alt": "A dining room with a tall carved wooden fireplace, a chandelier and tables with red and white cloths",
+      "focus": "40% 50%",
+      "source": "client site"
+    },
+    {
+      "name": "lobby",
+      "src": "https://durbanmanorhotel.com/wp-content/uploads/2023/08/72686389-600x768-1.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "White columns, arched windows, leather chairs and a black and white chequered floor",
+      "source": "client site"
+    },
+    {
+      "name": "harbour",
+      "src": "sites/assets/stock/durban-manor-hotel-and-conference-centre-harbour.jpg",
+      "max": 2400,
+      "sizes": "100vw",
+      "mood": true,
+      "focus": "70% 50%",
+      "alt": "A harbour on a still morning, with city towers reflected in the water",
+      "credit": {
+        "what": "Durban harbour view",
+        "by": "RishHans",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Harbour_View.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

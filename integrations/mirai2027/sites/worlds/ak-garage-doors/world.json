@@ -1,0 +1,114 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.04, "contrast": 1.04 },
+  "images": [
+    {
+      "name": "hero",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/Solid%20slatts.jpg",
+      "sizes": "100vw",
+      "focus": "64% 62%",
+      "priority": true,
+      "alt": "A solid slatted timber double garage door and a matching single door under a balcony, on a paved driveway",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "meranti",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/Meranti%205x4.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Two raised-panel meranti garage doors, a single and a double, set in a tiled surround",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "fibre",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/%281%29Double%20Teak%20Fibreglass.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "A double garage door in teak-look fibreglass with raised panels, in a face-brick wall",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "aluzinc",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/%281%29Tripple%20Alu-zinc.jpg",
+      "crop": { "right": 0.4 },
+      "max": 1600,
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "Three white ribbed alu-zinc garage doors in a red brick garage",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "steelgate",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/steel%203.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "A black steel driveway gate with scrollwork across a paved driveway",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "timbergate",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/steel%201.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "A sliding gate with a galvanised steel frame and vertical timber boards, on a track",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "carport",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/20181114_114027.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 960px) 66vw, 100vw",
+      "alt": "Wide timber slatted garage doors and a matching pedestrian gate under a carport",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "pair",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/%281%2920170627_100542.jpg",
+      "max": 1440,
+      "sizes": "(min-width: 960px) 33vw, 100vw",
+      "alt": "Two raised-panel timber garage doors side by side between white columns",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "slatt",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/Narrow%20Horizontal%20Slatt.jpg",
+      "max": 1440,
+      "sizes": "(min-width: 960px) 33vw, 100vw",
+      "alt": "Two narrow horizontal slatted timber garage doors on a beige house",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "charcoal",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/20190221_123715.jpg",
+      "max": 1440,
+      "sizes": "(min-width: 960px) 33vw, 100vw",
+      "alt": "Two charcoal sectional garage doors with horizontal ribs",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "shutter",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/Perforated.jpg",
+      "max": 1440,
+      "sizes": "(min-width: 960px) 33vw, 100vw",
+      "alt": "A perforated roller shutter across a garage opening, beside a front door",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "fitting",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/installation.jpg",
+      "max": 1600,
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "focus": "90% 60%",
+      "alt": "Installers on ladders fitting a timber sectional garage door inside a double-volume garage",
+      "source": "client site (Gallery page)"
+    },
+    {
+      "name": "bakkie",
+      "src": "http://akgaragedoors.co.za/_webmoduledata/images/raw/%281%29Tripple%20Alu-zinc.jpg",
+      "max": 1920,
+      "sizes": "(min-width: 960px) 58vw, 100vw",
+      "focus": "82% 50%",
+      "alt": "The AK Garage Doors bakkie, signed Gates and Automation, parked beside three new alu-zinc garage doors",
+      "source": "client site (Gallery page)"
+    }
+  ]
+}

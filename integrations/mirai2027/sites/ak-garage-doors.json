@@ -1,0 +1,285 @@
+{
+  "slug": "ak-garage-doors",
+  "researchSlug": "ak-garage-doors-http",
+  "name": "AK Garage Doors",
+  "domain": "akgaragedoors.co.za",
+  "date": "29 December 2026",
+  "family": "trade",
+  "schemaType": "HomeAndConstructionBusiness",
+  "brand": {
+    "primary": "#1a188c",
+    "logo": "http://akgaragedoors.co.za/_WebmoduleData/Images/used/_CompanyLogo.png"
+  },
+  "seo": {
+    "title": "AK Garage Doors | Garage doors, gates and automation, KZN",
+    "description": "Garage doors in hardwood, fibreglass, steel and aluminium, driveway gates and burglar guards, made and fitted across KZN from Westville since 2011."
+  },
+  "nav": [
+    [
+      "#services",
+      "Services"
+    ],
+    [
+      "#work",
+      "Our work"
+    ],
+    [
+      "#areas",
+      "Areas"
+    ],
+    [
+      "#visit",
+      "Contact"
+    ]
+  ],
+  "hero": {
+    "headline": "Garage doors, gates and automation across KZN",
+    "lede": "AK Garage Doors makes and fits garage doors, driveway gates and burglar guards, and services door and gate motors. Established in 2011 and now a preferred sub-contractor to garage door companies.",
+    "image": "http://akgaragedoors.co.za/_webmoduledata/images/raw/Solid%20slatts.jpg",
+    "imageAlt": "A solid slatted timber double garage door and a matching single door under a balcony",
+    "focus": "62% 60%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "2 Pitlochry Road, Westville"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Fri 7:30 to 16:30, weekends on request"
+      },
+      {
+        "icon": "phone",
+        "text": "072 216 1390"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request a quote",
+    "primaryHref": "#enquire",
+    "secondary": "Call 072 216 1390",
+    "formTitle": "Request a quote",
+    "formLead": "Tell us what you need and where, and we will get back to you as soon as possible.",
+    "formNote": "We reply by phone or WhatsApp.",
+    "submit": "Send my quote request",
+    "dock": "Quote",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "need",
+        "label": "What do you need?",
+        "type": "select",
+        "options": [
+          "A hardwood garage door",
+          "A fibreglass garage door",
+          "A steel or aluminium garage door",
+          "A driveway gate",
+          "Burglar guards",
+          "A service or repair",
+          "Something else"
+        ]
+      },
+      {
+        "name": "area",
+        "label": "Suburb or town",
+        "type": "text",
+        "auto": "address-level2"
+      }
+    ]
+  },
+  "services": {
+    "heading": "We make, fit and fix",
+    "navLabel": "Services",
+    "intro": "Doors, gates and guards made by us, fitted with or without automation, and serviced when they need it.",
+    "items": [
+      {
+        "name": "Garage doors made to order",
+        "line": "Hardwood, fibreglass, steel and aluminium, in sectional and tilt-up doors."
+      },
+      {
+        "name": "Driveway gates and burglar guards",
+        "line": "Manufactured by us."
+      },
+      {
+        "name": "Garage door installation",
+        "line": "With or without automation."
+      },
+      {
+        "name": "Driveway gate installation",
+        "line": "With or without automation."
+      },
+      {
+        "name": "Gate motor service and repairs"
+      },
+      {
+        "name": "Garage door and motor service and repairs",
+        "line": "For all domestic garage doors and motors."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "areas",
+    "fix": "areas",
+    "heading": "Based in Westville, working across KZN",
+    "intro": "We cater for all areas in and around KwaZulu-Natal.",
+    "items": [
+      "Ballito",
+      "Stanger",
+      "Eshowe",
+      "Richards Bay",
+      "Pongola",
+      "Port Shepstone",
+      "Margate",
+      "Port Edward",
+      "Bizana",
+      "Kokstad",
+      "Umtata",
+      "Pietermaritzburg",
+      "Estcourt",
+      "Mooi River",
+      "Ladysmith",
+      "Dundee",
+      "Newcastle"
+    ]
+  },
+  "about": {
+    "heading": "Fitting garage doors since 2011",
+    "paras": [
+      "AK Garage Doors was established in 2011. We learned the trade working for one of the top three companies in the garage door industry.",
+      "Today we are a preferred sub-contractor to garage door companies, and we make and fit doors and gates for homeowners across KZN."
+    ]
+  },
+  "contact": {
+    "phone": "072 216 1390",
+    "whatsapp": "072 216 1390",
+    "email": "info@akgaragedoors.co.za",
+    "address": "2 Pitlochry Road, Westville, Durban",
+    "mapQuery": "2 Pitlochry Road, Westville, Durban",
+    "hours": [
+      [
+        "Mon to Fri",
+        "07:30 to 16:30"
+      ],
+      [
+        "Saturday",
+        "On request"
+      ],
+      [
+        "Sunday",
+        "On request"
+      ],
+      [
+        "Public holidays",
+        "On request"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find us in Westville",
+    "intro": "2 Pitlochry Road, Westville. Monday to Friday 7:30 to 16:30, weekends and public holidays on request."
+  },
+  "closing": {
+    "heading": "Need a new door, a gate or a repair?",
+    "text": "Call or WhatsApp 072 216 1390, or send a quote request and we will get back to you."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration",
+      "Content Writing"
+    ]
+  },
+  "review": {
+    "visitor": "homeowner looking for a new garage door, gate or a repair",
+    "scoreBefore": 35,
+    "issues": [
+      {
+        "title": "Secure visits get a warning, then 'Not Found'",
+        "pain": "Browsers and Google prefer the secure https address. A homeowner who lands there sees a security warning, and if they click through, an error page. Most will assume the business has closed and call the next company.",
+        "now": "The https address presents a security certificate issued for a different website, not akgaragedoors.co.za, and the page behind it is an error. The site only works over plain http, which browsers mark 'Not secure'.",
+        "evidence": "https://akgaragedoors.co.za/ certificate subject CN=bettacfreight.co.za (ERR_TLS_CERT_ALTNAME_INVALID); page body: 'HTTP Error 404. The requested resource is not found.'",
+        "fix": "The new site is served over https with a valid certificate, so it opens with the padlock and no warning, on any address a visitor uses.",
+        "target": "headline"
+      },
+      {
+        "title": "No phone number on the home page",
+        "pain": "Someone with a gate that won't open wants to call now. If the number isn't on the first page, many give up before they find the Contact page.",
+        "now": "The home page has no phone number and no tap-to-call link. 072 216 1390 appears only on the Contact page.",
+        "evidence": "home page: 0 'tel:' links, no '072 216 1390' anywhere in the HTML; Contact page: href=\"tel:072 216 1390\"",
+        "fix": "Call 072 216 1390 sits in the header and in the first screen, and on phones a Call, WhatsApp and Quote bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "The WhatsApp icon shows as a broken box",
+        "pain": "Many homeowners would rather send a photo of the door on WhatsApp than call. A broken icon that does nothing loses them.",
+        "now": "On the Contact page the second copy of your number has a WhatsApp icon after it, but the icon renders as an empty box and is not a WhatsApp link.",
+        "evidence": "072 216 1390</a>&nbsp;<i class=\"fa fa-whatsapp\"  saria-hidden=\"true\"></i>  (wa.me links: 0)",
+        "fix": "A WhatsApp button in the first screen and in the phone bar opens a chat with 072 216 1390 straight away.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "Your real jobs are hidden behind stock pictures",
+        "pain": "A homeowner choosing a door wants to see doors you made. Stock pictures and a 'futuristic tech' video say nothing about your work, while your best photos sit on a page few people open.",
+        "now": "The home page uses stock pictures (a row of garages, a toolbox, a wallpaper) and a stock video. Over 30 photos of your own jobs only load on the Gallery page, whose browser title reads 'Our Imagaes'.",
+        "evidence": "home page: garages-428636_1920.jpg, tools-toolbox-ss-1920.jpg, wp2035062.jpg, FreeStockVideo44Futuristictech; Gallery page: <title>Our Imagaes At Ak Garage Doors",
+        "fix": "Your own doors and gates lead the page: the slatted timber doors in the first screen, a door picker by material, and a set of recent jobs.",
+        "target": "photos"
+      },
+      {
+        "title": "The quote form asks for seven things, and the tab says 'Welcome'",
+        "pain": "Long forms lose trade enquiries, and an email-first form means you can't just phone the customer back. A tab called 'Welcome' tells Google nothing about garage doors.",
+        "now": "The Contact form asks for name, email (required), number, company name, subject and message, then a code from an image. The home page title is just 'Welcome', and its description reads 'while for working one the top three companies'.",
+        "evidence": "<title>Welcome  |  placeholder=\"Company Name\"  |  placeholder=\"Enter The Code In The Image\"  |  content=\"...gained its knowledge while for working one the top three companies...\"",
+        "fix": "A four-field quote form (name, number, what you need, suburb) on the home page, and a proofread page titled 'Garage doors, gates and automation, KZN'.",
+        "target": "form"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "2 Pitlochry Road, Westville",
+    "contact": {
+      "name": "",
+      "role": "Owner",
+      "salutation": "Dear AK Garage Doors team"
+    },
+    "contactRoute": "No owner or director is named on akgaragedoors.co.za (Home, About Us, Services, Gallery and Contact pages checked 29 December 2026). Reach the business on 072 216 1390 or info@akgaragedoors.co.za (http://akgaragedoors.co.za/Pages/Contact-Us.asp); akgaragedoors@gmail.com is also listed.",
+    "headline": "More quote requests from homeowners who already want a new door",
+    "subhead": "AK Garage Doors has 15 years in the trade, sub-contracts for other garage door companies and has over 30 photos of its own jobs. But secure visits hit a warning and an error page, and the home page has no phone number.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at akgaragedoors.co.za as a homeowner looking for a new garage door, gate or a repair would, on a phone.",
+      "Here is what stands between that homeowner and a call to you, and how the concept fixes each one."
+    ],
+    "keep": [
+      "Your own job photos are the best thing on the site: hardwood, fibreglass and steel doors and gates, shot on real driveways. They belong on the first page, not behind the Gallery link."
+    ],
+    "plan": [
+      "A secure site with a valid certificate, so https visits open with the padlock instead of a warning and an error page.",
+      "A first screen that says garage doors, gates and automation across KZN, with call, WhatsApp and a quote button.",
+      "A door picker by material from your own jobs that sets up the quote request in one tap.",
+      "A four-field quote form (name, number, what you need, suburb) that lands in your inbox.",
+      "Your services, your areas from Pongola to Umtata, your hours and a map, all on one page."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Quote requests arrive with the customer's number, the door or gate they want and their suburb, so you can call back with the right questions."
+      },
+      {
+        "name": "Content Writing",
+        "why": "Your current text is a few sentences with typos; the new pages need plain, proofread copy about your doors, gates and areas."
+      }
+    ]
+  }
+}

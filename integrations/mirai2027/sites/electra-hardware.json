@@ -1,0 +1,171 @@
+{
+  "slug": "electra-hardware",
+  "name": "Electra Hardware",
+  "domain": "electrahw.co.za",
+  "date": "29 December 2026",
+  "family": "trade",
+  "schemaType": "HardwareStore",
+  "brand": {
+    "primary": "#e95410",
+    "logo": "https://electrahw.co.za/wp-content/uploads/2020/01/logo.jpg"
+  },
+  "seo": {
+    "title": "Electra Hardware | Building supplies in Durban Central",
+    "description": "Building materials, timber, doors, windows, tools, plumbing, tiles, paint and electrical at 36 Bertha Mkhize Street, Durban. Send us your list for a quote."
+  },
+  "nav": [
+    ["#departments", "What we stock"],
+    ["#list", "Send us your list"],
+    ["#trade", "Trade accounts"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Hardware and building supplies in Durban Central",
+    "lede": "More than 50 years of supplying DIY enthusiasts, home owners, small businesses and large contractors, with all your building requirements under one roof. We also deliver to your door.",
+    "facts": [
+      { "icon": "pin", "text": "36 Bertha Mkhize Street, Durban Central" },
+      { "icon": "phone", "text": "031 306 2386" }
+    ]
+  },
+  "cta": {
+    "primary": "Send us your list",
+    "primaryHref": "#list",
+    "secondary": "Call 031 306 2386",
+    "formTitle": "Send us your list",
+    "formLead": "Write down what you need, the way you would hand it over the counter. We price it and come back to you on the number you leave.",
+    "formNote": "Rather talk it through? Call 031 306 2386 or WhatsApp 074 052 9455.",
+    "submit": "Send my list",
+    "dock": "Send list",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "for", "label": "What is it for?", "type": "select", "options": ["Click and collect", "Delivery to my door", "Trade account enquiry"] },
+      { "name": "list", "label": "Your list", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Nine departments under one roof",
+    "navLabel": "What we stock",
+    "intro": "A full range of DIY and building materials, for the DIY enthusiast, the home owner, the small business and the large contractor.",
+    "items": [
+      { "name": "Building materials" },
+      { "name": "Boards and timber" },
+      { "name": "Doors and windows" },
+      { "name": "Tools" },
+      { "name": "Plumbing" },
+      { "name": "Tiles and flooring" },
+      { "name": "Personal protection equipment" },
+      { "name": "Paint" },
+      { "name": "Electrical" }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "specials",
+    "fix": "specials",
+    "heading": "This month's specials",
+    "intro": "Our latest deals go up on Facebook and Instagram first. Ask on WhatsApp for this month's in-store promotions.",
+    "items": ["Facebook", "Instagram", "WhatsApp 074 052 9455"]
+  },
+  "about": {
+    "heading": "No job too big or too small",
+    "paras": [
+      "Welcome to the home of hardware, home improvement and building materials. Electra Hardware has more than 50 years of providing solutions, and stocks a full range of building materials, making us the perfect one-stop for everyone.",
+      "Contractors with ongoing needs can open an account with us for bulk offers and low rates on larger quantities."
+    ]
+  },
+  "contact": {
+    "phone": "031 306 2386",
+    "whatsapp": "074 052 9455",
+    "address": "36 Bertha Mkhize Street, Durban Central, Durban 4001",
+    "mapQuery": "Electra Hardware, 36 Bertha Mkhize Street, Durban"
+  },
+  "visit": {
+    "heading": "Find us on Bertha Mkhize Street",
+    "intro": "36 Bertha Mkhize Street, Durban Central. Call 031 306 2386 or WhatsApp 074 052 9455."
+  },
+  "closing": {
+    "heading": "Got a list?",
+    "text": "Send it to us, collect it at the counter or have it delivered to your door."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration", "Professional Photos"]
+  },
+  "review": {
+    "visitor": "contractor or home owner on a phone who needs a quote for a list of materials",
+    "scoreBefore": 42,
+    "issues": [
+      {
+        "title": "The home page weighs about 11 MB",
+        "pain": "Contractors check prices on a phone, often on site and on mobile data. A page that heavy is slow to appear and expensive to open, and many people back out before they see what you stock.",
+        "now": "Opening the home page downloads about 11 MB over 89 requests, 8.3 MB of it pictures. Each of the nine department tiles is a full 1080 px photo of up to 1.2 MB. The server takes about 1.4 seconds to start answering.",
+        "evidence": "Measured 29 Dec 2026: 11,107,756 bytes, 89 requests, images 8,323,445 bytes; Tools-3.jpg 1,208,787 bytes, Building-Materials-1.jpg 921,762 bytes; time to first byte 1,437 ms",
+        "fix": "The new first screen draws a small poster image first, every photo is resized for the screen it lands on in AVIF or WebP, and the background video only loads after the page, never on slow connections or with Save-Data on.",
+        "target": "mobile"
+      },
+      {
+        "title": "The promotions are from Black Friday 2024",
+        "pain": "Promotions bring people in when they are current. Two-year-old deals tell a visitor the site is not looked after, and they may assume the prices on it are stale too.",
+        "now": "The heading 'Check This Month In-Store Promotions' sits above an empty column. The only deals on the page are four Instagram posts for Black Friday, dated 13 November 2024.",
+        "evidence": "<h3>Check This Month<br /> In-Store Promotions</h3> ... et_pb_column_empty; Instagram feed: 'BLACK FRIDAY DEALS ... #blackfriday2024', data-date=\"1731508430\" (13 Nov 2024)",
+        "fix": "A specials band that is easy to keep current, sending people to your Facebook and Instagram for the latest deals and to WhatsApp to ask for this month's in-store promotions.",
+        "target": "specials"
+      },
+      {
+        "title": "Click and collect only jumps to a general form",
+        "pain": "Someone with a list of materials wants to send it once and get a price back. A general form without a phone number field means you have to reply by email and wait.",
+        "now": "The 'Click and collect' button scrolls to the general enquiry form. That form asks for a name, an email, one product category and a message, then a sum to solve. There is no field for a phone number, and nowhere to choose collection or delivery.",
+        "evidence": "<a class=\"et_pb_button et_pb_button_2 ...\" href=\"#enquire-now\">CLICK AND COLLECT</a>; fields: Name, Email Address, Product Selection, Message, '15 + 13 ='",
+        "fix": "A 'Send us your list' form with four fields: name, phone or WhatsApp number, collect, delivery or trade account, and the list itself. Tapping a department adds it to the list, and the same list can be sent on WhatsApp in one tap.",
+        "target": "form"
+      },
+      {
+        "title": "The phone numbers cannot be tapped",
+        "pain": "On a phone, a number that is only text has to be remembered and retyped. People in a hurry for stock call the next hardware store instead.",
+        "now": "Your landline and WhatsApp number appear only as plain text near the bottom of the page. There is no tap-to-call link and no email link anywhere on the page.",
+        "evidence": "<p>Phone: 031 306 2386<br /> WhatsApp: 074 052 9455</p>; tel: links 0; mailto links 0 (outside the chat plugin settings)",
+        "fix": "Call 031 306 2386 is in the header and the first screen, WhatsApp sits next to it, and on phones a Call, WhatsApp and Send list bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "On a phone the first screen splits a word in half",
+        "pain": "The first screen is where a visitor decides to stay. A texture photo with a word broken across two lines looks unfinished and says nothing about what you sell or where you are.",
+        "now": "On a phone the first screen is a grey plaster texture, the logo, and 'All your building requirements' in huge capitals that break as 'BUILDI' and 'NG'. The address and number are far below. Pinch-zoom is switched off.",
+        "evidence": "<h3>all your building requirements under one roof</h3> set in capitals at full width; viewport: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0'",
+        "fix": "The first screen says hardware and building supplies in Durban Central, shows three true facts and puts Send us your list, Call and WhatsApp under the thumb. Visitors can zoom.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "36 Bertha Mkhize Street, Durban Central, Durban 4001",
+    "contact": {
+      "name": "",
+      "role": "Owner",
+      "salutation": "Dear Electra Hardware team"
+    },
+    "contactRoute": "No owner or manager is named on electrahw.co.za (the one-page home site checked 29 December 2026). Ask for the decision maker on 031 306 2386; WhatsApp 074 052 9455 is listed on the same page.",
+    "headline": "More priced lists and click-and-collect orders from your own website",
+    "subhead": "Electra Hardware has more than 50 years behind it, nine departments under one roof and delivery to the door. But the home page is about 11 MB, its promotions are from Black Friday 2024 and the click-and-collect button only leads to a general form.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at electrahw.co.za as a contractor or home owner would, on a phone, needing a quote for a list of materials.",
+      "Here is what stands between that customer and an order with you, and how the concept fixes each one."
+    ],
+    "keep": [
+      "Your offer is the right one for a city hardware store: everything under one roof, a quote on request, click and collect, delivery and trade accounts for contractors. The new site puts each of those in the first few screens instead of hiding them."
+    ],
+    "plan": [
+      "A light first screen that says hardware and building supplies in Durban Central, with Send us your list, Call and WhatsApp under the thumb.",
+      "Your nine departments, each one tap away from being added to a customer's list.",
+      "A four-field 'Send us your list' form for click and collect, delivery or a trade account, which can also go straight to WhatsApp.",
+      "A specials band that points to your Facebook and Instagram deals instead of two-year-old posts.",
+      "Your address, phone, WhatsApp and a map on Bertha Mkhize Street, all tappable on a phone."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Lists arrive with the customer's number, the items and whether they want to collect, have it delivered or open a trade account, so you can price and call back." },
+      { "name": "Professional Photos", "why": "Your current pictures are stock images. Photos of your own counter, timber racks and aisles would show customers the real shop before they come in." }
+    ]
+  }
+}

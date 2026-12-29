@@ -1,0 +1,224 @@
+/* Afrimed Shipping (sites/PREMIUM-WORKFLOW.md, round 3).
+   World: the bill of lading and the customs docket, with the Port of Durban across the bay from the Bluff.
+   Signature: the shipment docket, a boxed consignment-note quote form rising out of the hero photo,
+   and the customs paperwork set as ticked docket boxes on the navy field.
+   Sora only. Navy #0a3a5b from the logo wordmark is the committed field; the anchor's gold #ce8d2a
+   is the single action colour, always with navy type on it. */
+
+#site {
+  --navy: #0a3a5b;            /* brand: logo wordmark */
+  --navy-d: #072a42;          /* deeper navy for type on gold, footer */
+  --ink: #06233a;             /* kit scrim ink */
+  --gold: #ce8d2a;            /* anchor gold: actions only */
+  --gold-h: #dba04c;
+  --paper: #ffffff;
+  --mist: #f1f5f8;            /* neutral tinted to the navy */
+  --line: #d3dde5;
+  --text: #0d2233;
+  --text-2: #475b6b;
+  --focus: #ce8d2a;
+  --sans: "Sora", "Segoe UI", system-ui, sans-serif;
+  --top-h: 84px;
+  position: relative;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 var(--sans);
+}
+:where(#site) :is(h1, h2, h3) { font-family: var(--sans); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+:where(#site) p { margin: 0; text-wrap: pretty; }
+:where(#site) a { color: inherit; }
+:where(#site) figure { margin: 0; }
+:where(#site) img { display: block; max-width: 100%; }
+:where(#site) ul { margin: 0; padding: 0; list-style: none; }
+
+/* buttons */
+.b { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 3px; border: 1.5px solid transparent;
+  font: 600 1rem/1 var(--sans); letter-spacing: -0.005em; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.b-gold { background: var(--gold); color: var(--navy-d); }
+.b-navy { background: var(--navy); color: #fff; }
+.b-line { background: transparent; color: var(--navy); border-color: var(--navy); }
+.b-line-w { background: rgb(6 35 58 / .28); color: #fff; border-color: rgb(255 255 255 / .6); }
+@media (hover: hover) {
+  .b-gold:hover { background: var(--gold-h); }
+  .b-navy:hover { background: var(--navy-d); }
+  .b-line:hover { background: var(--navy); color: #fff; }
+  .b-line-w:hover { background: #fff; color: var(--navy-d); border-color: #fff; }
+}
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- header: white, so the navy wordmark reads as it does on their letterhead ---------- */
+.top { background: var(--paper); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+.top-in { display: flex; align-items: center; gap: 28px; min-height: var(--top-h); }
+.brand { display: block; flex: none; }
+.brand img { width: auto; height: 36px; }
+.top-nav { display: flex; gap: 28px; margin-left: auto; }
+.top-nav a { text-decoration: none; font-weight: 500; font-size: .97rem; padding: 8px 0; border-bottom: 2px solid transparent; color: var(--text); }
+@media (hover: hover) { .top-nav a:hover { border-bottom-color: var(--gold); } }
+.top-call { display: inline-flex; align-items: center; gap: .3em; min-height: 48px; padding: 0 18px; font-weight: 600; text-decoration: none; color: var(--navy); border: 1.5px solid var(--line); border-radius: 3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .top-call:hover { border-color: var(--navy); } }
+.top-quote { min-height: 48px; padding: 0 20px; }
+
+/* ---------- hero: Poster on their own ship photo, type on the open sea, docket rising over the edge ---------- */
+.hero { --scrim: .82; --k-scrim-end: 64%; --k-poster-h: max(560px, calc(100svh - var(--bar-h, 52px) - var(--top-h) - 136px)); background: var(--ink);
+  /* P13 reel of the port: controls sit top right, clear of the docket that overlaps the hero's foot */
+  --k-reel-dur: 5600ms; --k-push: 1.05; --k-rb-top: 22px; --k-rb-bottom: auto; --k-rb-x: max(16px, calc((100% - var(--k-wrap)) / 2)); --k-rt-bottom: calc(100% - 70px); }
+.hero .k-bg { overflow: hidden; }
+.hero-proof { display: none; }
+.hero .k-scrim::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 18% 46%, rgb(6 35 58 / .42), transparent 70%); }
+.hero-in { align-self: center; padding: 56px 0 150px; }
+.hero h1 { font-size: clamp(2.5rem, 4.9vw, 5rem); max-width: 12.5em; line-height: 1.03; letter-spacing: -0.035em; text-shadow: 0 1px 2px rgb(6 35 58 / .4); }
+.hero-fact { margin-top: 24px; max-width: 50ch; font-size: clamp(1.04rem, 1.2vw, 1.16rem); color: #dce7ef; }
+.hero .acts { margin-top: 32px; }
+.hero-hours { margin-top: 18px; font-size: .95rem; color: #b9cbd8; font-variant-numeric: tabular-nums; }
+
+/* ---------- the docket: a consignment note in four boxes ---------- */
+.docket-sec { position: relative; z-index: 3; margin-top: -118px; }
+.docket { background: #fff; border-radius: 3px; box-shadow: 0 40px 80px -36px rgb(6 35 58 / .55), 0 0 0 1px rgb(6 35 58 / .08); scroll-margin-top: calc(var(--bar-h, 52px) + 20px); overflow: hidden; }
+.dk-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 20px 28px; background: var(--navy); color: #fff; }
+.dk-head h2 { font-size: clamp(1.45rem, 1.9vw, 1.8rem); letter-spacing: -0.02em; }
+.dk-head p { color: #c9d8e3; font-size: .98rem; max-width: 62ch; }
+.dk-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+.dk-cell { display: grid; align-content: start; gap: 4px; padding: 14px 20px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: text; transition: box-shadow var(--k-ui) var(--k-out); }
+.dk-cell > span { font-size: .84rem; font-weight: 600; color: var(--text-2); }
+.dk-cell :is(input, select) { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0; border: 0; background: transparent; font: 500 1.06rem var(--sans); color: var(--text); }
+.dk-cell select { cursor: pointer; }
+.dk-cell input::placeholder { color: #8a9aa7; }
+.dk-cell :is(input, select):focus-visible { outline: none; }
+.dk-cell:focus-within { box-shadow: inset 0 -3px 0 var(--gold); background: #fbfcfd; }
+.dk-send { margin: 14px 18px; min-height: 58px; align-self: center; }
+.dk-note { padding: 14px 28px 16px; font-size: .95rem; color: var(--text-2); }
+.dk-note a { color: var(--navy); font-weight: 600; }
+.docket.flash { animation: afr-flash 1400ms var(--k-out) 1; }
+@keyframes afr-flash { 0% { box-shadow: 0 0 0 0 var(--gold); } 30% { box-shadow: 0 0 0 10px rgb(206 141 42 / .28); } 100% { box-shadow: 0 40px 80px -36px rgb(6 35 58 / .55), 0 0 0 1px rgb(6 35 58 / .08); } }
+
+/* ---------- services: a ledger, each line with its photo and its own quote ---------- */
+.svc { padding: clamp(104px, 10vw, 152px) 0 clamp(96px, 9vw, 136px); }
+.svc-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 80px; align-items: end; padding-bottom: 48px; }
+.svc-head h2 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); max-width: 12em; }
+.svc-head p { color: var(--text-2); font-size: 1.1rem; max-width: 44ch; }
+.svc-list { border-top: 2px solid var(--navy); }
+.svc-list li { display: grid; grid-template-columns: clamp(220px, 22vw, 300px) minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.svc-pic { overflow: hidden; border-radius: 2px; background: var(--mist); }
+.svc-pic img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.svc-pic .pic-bay { object-position: 58% 50%; }
+.svc-txt h3 { font-size: clamp(1.55rem, 2.3vw, 2.1rem); letter-spacing: -0.025em; }
+.svc-txt p { margin-top: 10px; color: var(--text-2); max-width: 64ch; }
+.pick { min-height: 48px; padding: 0 20px; border: 1.5px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); font: 600 .97rem/1 var(--sans); cursor: pointer; white-space: nowrap; }
+@media (hover: hover) { .pick:hover { background: var(--navy); color: #fff; } }
+
+/* ---------- the bay: one wide picture of the port, opening as it scrolls in ---------- */
+.bay { --k-poster-h: clamp(400px, 44vw, 660px); --scrim: .8; --k-scrim-end: 58%; background: var(--ink); }
+.bay-in { align-self: end; padding-bottom: clamp(40px, 5vw, 72px); }
+.bay-line { font: 600 clamp(2rem, 3.8vw, 3.6rem)/1.06 var(--sans); letter-spacing: -0.03em; max-width: 15em; color: #fff; text-wrap: balance; text-shadow: 0 1px 2px rgb(6 35 58 / .5); }
+
+/* ---------- customs paperwork: ticked docket boxes on the navy field ---------- */
+.customs { background: var(--navy); color: #fff; padding: clamp(104px, 10vw, 160px) 0; }
+.customs-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 80px; align-items: start; }
+.customs-head { position: sticky; top: calc(var(--bar-h, 52px) + 32px); }
+.customs-head h2 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); max-width: 8em; }
+.customs-head p { margin: 22px 0 32px; color: #c9d8e3; font-size: 1.1rem; max-width: 38ch; }
+.forms { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgb(255 255 255 / .2); border: 1px solid rgb(255 255 255 / .2); }
+.forms li { position: relative; display: flex; align-items: center; gap: 18px; min-height: 96px; padding: 20px 24px; background: var(--navy); font-size: 1.1rem; font-weight: 500; line-height: 1.35; }
+.forms li::before { content: ""; flex: none; width: 22px; height: 22px; border: 2px solid var(--gold); border-radius: 2px; }
+.forms li::after { content: ""; position: absolute; left: 31px; top: 50%; width: 6px; height: 12px; margin-top: -8px; border: solid var(--gold); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+/* ---------- about and first-time importers ---------- */
+.about { background: var(--mist); padding: clamp(112px, 11vw, 176px) 0 clamp(96px, 10vw, 150px); }
+.about-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 32px; align-items: start; }
+.about-line { grid-column: 1 / 8; font: 600 clamp(2.3rem, 4.2vw, 4rem)/1.06 var(--sans); letter-spacing: -0.035em; color: var(--navy); text-wrap: balance; }
+.about-body { grid-column: 8 / 13; padding-top: 10px; color: var(--text-2); }
+.about-body p + p { margin-top: 16px; }
+.about-pic { grid-column: 1 / 9; overflow: hidden; border-radius: 2px; background: var(--ink); }
+.about-pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.first { grid-column: 9 / 13; align-self: end; background: #fff; padding: 32px 30px 34px; border-top: 6px solid var(--gold); box-shadow: 0 30px 60px -40px rgb(6 35 58 / .45); margin-left: -96px; position: relative; }
+.first h2 { font-size: clamp(1.7rem, 2.4vw, 2.3rem); color: var(--navy); }
+.first p { margin: 14px 0 24px; color: var(--text-2); }
+
+/* ---------- visit ---------- */
+.visit { padding: clamp(104px, 10vw, 150px) 0; }
+.visit-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px 96px; align-items: start; }
+.visit h2 { font-size: clamp(2.5rem, 4.6vw, 4.3rem); max-width: 9em; }
+.visit-lead { margin: 22px 0 32px; color: var(--text-2); font-size: 1.1rem; max-width: 42ch; }
+.visit .acts iframe { flex-basis: 100%; width: 100%; height: 340px; border: 0; margin-top: 8px; }
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours caption { text-align: left; font: 600 1.4rem/1.1 var(--sans); letter-spacing: -0.02em; padding-bottom: 14px; color: var(--navy); }
+.hours th, .hours td { text-align: left; padding: 16px 0; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line); font-weight: 500; }
+.hours td { text-align: right; font-weight: 600; }
+.facts { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 14px 24px; margin: 36px 0 0; }
+.facts dt { font-weight: 600; color: var(--text-2); }
+.facts dd { margin: 0; overflow-wrap: anywhere; font-weight: 500; }
+.facts a { color: var(--navy); font-variant-numeric: tabular-nums; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--navy-d); color: #c9d8e3; padding: clamp(80px, 8vw, 120px) 0 44px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-bottom: 56px; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.foot-h { font: 600 clamp(2.4rem, 4.4vw, 4rem)/1.04 var(--sans); letter-spacing: -0.035em; color: #fff; margin-bottom: 14px; }
+.foot-base { padding-top: 28px; display: grid; gap: 14px; font-size: .95rem; }
+.dock { grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--navy-d); }
+.dock a { display: grid; place-items: center; min-height: 50px; border-radius: 3px; font: 600 1rem/1 var(--sans); text-decoration: none; color: #fff; background: rgb(255 255 255 / .1); }
+#site .dock a.dock-main { background: var(--gold); color: var(--navy-d); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1180px) {
+  .top-nav { display: none; }
+  .top-call { margin-left: auto; }
+  .dk-body { grid-template-columns: 1fr 1fr; }
+  .dk-send { grid-column: 1 / -1; justify-self: start; min-width: 300px; }
+}
+@media (max-width: 900px) {
+  .svc-head, .customs-in, .visit-in { grid-template-columns: 1fr; gap: 24px; }
+  .customs-head { position: static; }
+  .about-in { grid-template-columns: 1fr; gap: 28px; }
+  .about-line, .about-body, .about-pic, .first { grid-column: 1; }
+  .first { margin: -72px 16px 0; }
+  .svc-list li { grid-template-columns: 180px minmax(0, 1fr); }
+  .svc-list .pick { grid-column: 2; justify-self: start; }
+  .foot { padding-bottom: 104px; }
+}
+@media (max-width: 640px) {
+  #site { --top-h: 64px; }
+  .top-in { gap: 10px; }
+  .brand img { height: 23px; }
+  .top-quote, .top-call-l { display: none; }
+  .top-call { min-height: 44px; padding: 0 12px; font-size: .92rem; }
+  /* phone (P14 Phone Stage): the port reel on top (their ship, the Durban terminal, their truck, the bay
+     at dusk, their yard), then a solid navy card with the headline, three true facts and both actions */
+  #site .hero.k-stage { --k-stage-media: clamp(190px, calc(100svh - 524px), 330px); --k-stage-mh: var(--k-stage-media); --k-stage-bg: var(--navy); --k-stage-ink: #fff;
+    --k-stage-overlap: 30px; --k-stage-radius: 6px; --k-rb-top: auto; --k-rb-x: 14px; --k-reel-dur: 4400ms; --k-push: 1.06; background: var(--paper); padding-bottom: 12px; }
+  #site .hero.k-stage > :is(.k-bg, .k-scrim) { min-height: 0; }
+  .hero .k-scrim::after { display: none; }
+  #site .hero-in { padding: 22px 20px 20px; width: calc(100% - 20px); }
+  .hero h1 { font-size: clamp(2.2rem, 9.6vw, 2.4rem); line-height: 1.04; text-shadow: none; }
+  .hero-fact, .hero-hours { display: none; }
+  .hero-proof { display: flex; margin-top: 16px; gap: 6px; --k-proof-bg: rgb(255 255 255 / .07); --k-proof-line: rgb(255 255 255 / .24); --k-proof-dot: var(--gold); color: #fff; }
+  .hero-proof li { font-size: .84rem; min-height: 32px; padding: 0 10px; gap: 6px; border-radius: 3px; }
+  .hero .acts { margin-top: 18px; gap: 10px; }
+  .hero .acts .b { flex: 1 1 100%; min-height: 52px; }
+  .hero .acts .b-line-w { background: transparent; }
+  .docket-sec { margin-top: 0; }
+  .docket-sec .k-wrap { width: 100%; }
+  .docket { border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+  .dk-head { padding: 24px var(--k-gutter) 20px; }
+  .dk-body { grid-template-columns: 1fr; }
+  .dk-cell { padding: 14px var(--k-gutter) 12px; border-right: 0; }
+  .dk-send { margin: 18px var(--k-gutter) 4px; min-width: 0; justify-self: stretch; }
+  .dk-note { padding: 12px var(--k-gutter) 24px; }
+  .svc { padding-top: 88px; }
+  .svc-head { padding-bottom: 32px; }
+  .svc-list li { grid-template-columns: 1fr; gap: 16px; padding: 24px 0 28px; }
+  .svc-list .pick { grid-column: 1; }
+  .svc-pic img { aspect-ratio: 16 / 9; }
+  .bay { --k-poster-h: 440px; }
+  .bay .k-bg img { object-position: 52% 50% !important; }
+  .forms { grid-template-columns: 1fr; }
+  .forms li { min-height: 76px; }
+  .first { margin: -48px 12px 0; padding: 26px 22px 28px; }
+  .first .b, .visit .acts .b { flex: 1 1 100%; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd { margin-bottom: 12px; }
+  .foot-in .acts .b { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docket.flash { animation: none; }
+  .dk-cell { transition: none; }
+}

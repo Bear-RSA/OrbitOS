@@ -93,6 +93,50 @@
 .k-vtoggle:active { transform: scale(0.94); }
 @media (hover: hover) { .k-vtoggle:hover { background: color-mix(in oklab, var(--ink, #111) 80%, transparent); } }
 
+/* P13 Story Reel (owner request 29 Dec 2026: phones need motion). 3-6 of the client's OWN photos
+   cross-fade behind the hero, each with a slow push. kit.js runs it: two passes while on screen,
+   then it rests on the first frame; a pause button; never under reduced motion or Save-Data.
+   <div class="k-bg k-reel" data-k-reel>{{pic:a}}{{pic:b sizes="100vw" data-pos-m="30% 50%"}}...</div>
+   The first picture is the priority (LCP) image; the rest are lazy and join once loaded. */
+.k-reel { overflow: hidden; }
+.k-reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transform-origin: var(--k-o, 50% 50%);
+  transition: opacity 1200ms var(--k-out); }
+.k-reel:not(.is-run) > .k-pic:first-child img { opacity: 1; }
+.k-reel.is-run img.is-on { opacity: 1; animation: k-push var(--k-reel-dur, 5600ms) cubic-bezier(.25, .1, .25, 1) both; }
+.k-reel.is-run img.is-on.is-held { animation-play-state: paused; }
+@keyframes k-push { from { transform: scale(1.0); } to { transform: scale(var(--k-push, 1.07)); } }
+/* stories-style progress: one segment per photo, filled as it plays (decorative) */
+.k-reel-bar { position: absolute; z-index: 4; left: var(--k-rb-x, 16px); right: calc(var(--k-rb-x, 16px) + 56px); top: var(--k-rb-top, auto); bottom: var(--k-rb-bottom, 34px);
+  display: flex; gap: 5px; pointer-events: none; }
+.k-reel-bar i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .38); overflow: hidden; }
+.k-reel-bar i::after { content: ""; display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.k-reel-bar i.is-done::after { transform: none; }
+.k-reel-bar i.is-on::after { animation: k-fill var(--k-reel-dur, 5600ms) linear both; }
+.k-reel-bar.is-held i.is-on::after { animation-play-state: paused; }
+@keyframes k-fill { to { transform: none; } }
+.k-reel-toggle { top: auto; bottom: var(--k-rt-bottom, 14px); }
+
+/* P14 Phone Stage: on phones a poster hero becomes moving media on top and a solid brand card
+   overlapping it (type is never set over a busy photo on a phone). Tokens:
+   --k-stage-media (height of the media, default 50svh), --k-stage-bg / --k-stage-ink (card colours),
+   --k-stage-overlap (default 44px), --k-stage-radius (default 14px). */
+.k-proof { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.k-proof li { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; line-height: 1.15;
+  background: var(--k-proof-bg, rgb(255 255 255 / .14)); color: inherit; border: 1px solid var(--k-proof-line, rgb(255 255 255 / .28)); }
+.k-proof li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--k-proof-dot, currentColor); flex: none; }
+@media (max-width: 640px) {
+  .k-poster.k-stage { display: block; min-height: 0; overflow: visible; color: var(--k-stage-ink, #fff); background: var(--k-stage-page, transparent); }
+  .k-poster.k-stage > .k-bg { position: relative; inset: auto; z-index: 0; height: var(--k-stage-media, 50svh); min-height: 300px; overflow: hidden; }
+  .k-poster.k-stage > .k-scrim { inset: 0 0 auto; height: var(--k-stage-media, 50svh); min-height: 300px; z-index: 1;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--ink, #111) 55%, transparent) 0, transparent 30%, transparent 70%, color-mix(in oklab, var(--ink, #111) 35%, transparent)); }
+  .k-poster.k-stage > .k-wrap { position: relative; z-index: 3; margin-top: calc(var(--k-stage-overlap, 44px) * -1); padding: 26px 22px 24px; box-sizing: border-box;
+    width: calc(100% - 24px); border-radius: var(--k-stage-radius, 14px); background: var(--k-stage-bg, var(--ink, #111)); box-shadow: 0 18px 40px -22px rgb(0 0 0 / .5); }
+  /* controls sit on the media, just above the card's overlap */
+  .k-poster.k-stage { --k-stage-mh: max(300px, var(--k-stage-media, 50svh)); --k-reel-dur: 4400ms; }
+  .k-poster.k-stage .k-vtoggle { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - 54px); bottom: auto; right: 12px; z-index: 4; }
+  .k-poster.k-stage .k-reel-bar { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - 34px); bottom: auto; --k-rb-x: 14px; }
+}
+
 /* Credits line for mood stock */
 .k-credits { font-size: 13px; line-height: 1.5; opacity: .78; max-width: 90ch; }
 .k-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -109,4 +153,6 @@
   .js .k-curtain:not(.is-in) img { clip-path: none; transform: none; }
   .k-window, .k-drift { animation: none !important; clip-path: none !important; transform: none !important; }
   .k-press:active { transform: none; }
+  .k-reel.is-run img.is-on { animation: none; }
+  .k-reel-bar { display: none; }
 }

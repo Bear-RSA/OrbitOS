@@ -1,0 +1,83 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "skyline",
+      "src": "sites/assets/stock/duma-attorneys-inc-skyline.jpg",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "38% 42%",
+      "mood": true,
+      "alt": "The Durban city skyline in silhouette at sunrise, reflected in the still water of the harbour",
+      "credit": {
+        "what": "Durban skyline at sunrise",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Rising_(3740464392).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "founder",
+      "src": "https://dumaattorneysinc.co.za/wp-content/uploads/2019/07/Untitled-1-removebg.png",
+      "sizes": "(min-width: 960px) 360px, 80vw",
+      "grade": false,
+      "alt": "Prudence Nokuphiwa Duma, founder and CEO, standing with her arms folded",
+      "source": "client site"
+    },
+    {
+      "name": "standing",
+      "src": "sites/assets/stock/duma-attorneys-inc-founder-indigo.jpg",
+      "sizes": "100vw",
+      "focus": "84% 40%",
+      "grade": false,
+      "alt": "Prudence Nokuphiwa Duma, founder and CEO, with her arms folded, set on the indigo of the firm's logo",
+      "source": "client site: her cut-out portrait from dumaattorneysinc.co.za placed on the logo indigo #30186c, nothing else added"
+    },
+    {
+      "name": "siya",
+      "src": "https://dumaattorneysinc.co.za/wp-content/uploads/2021/05/Untitled-1.png",
+      "sizes": "112px",
+      "grade": false,
+      "alt": "Siyamukela Nzuza, attorney",
+      "source": "client site"
+    },
+    {
+      "name": "thulani",
+      "src": "https://dumaattorneysinc.co.za/wp-content/uploads/2019/07/Untitled-1-1.png",
+      "sizes": "112px",
+      "grade": false,
+      "alt": "Thulani Nxumalo, consultant",
+      "source": "client site"
+    },
+    {
+      "name": "nhle",
+      "src": "https://dumaattorneysinc.co.za/wp-content/uploads/2019/07/Untitled-1.png",
+      "sizes": "112px",
+      "grade": false,
+      "alt": "Nonhlanhla Zikalala, office manager",
+      "source": "client site"
+    },
+    {
+      "name": "reports",
+      "src": "sites/assets/stock/duma-attorneys-inc-lawreports.jpg",
+      "sizes": "100vw",
+      "focus": "30% 60%",
+      "mood": true,
+      "alt": "Leather-bound volumes of law reports on a dark bookshelf",
+      "credit": {
+        "what": "Law reports on a bookshelf",
+        "by": "A S M Jobaer",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Law_books_and_Dhaka_Law_Reports_volumes_on_a_bookshelf_02.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

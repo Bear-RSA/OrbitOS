@@ -1,0 +1,151 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "balcony",
+      "src": "https://amazingseaviews.com/images/a1.jpg",
+      "sizes": "(min-width: 1100px) 300px, (min-width: 700px) 40vw, 64vw",
+      "alt": "Two cushioned chairs on a balcony with fruit and sparkling wine, looking down over the beach to the sea",
+      "source": "client site"
+    },
+    {
+      "name": "double",
+      "src": "https://amazingseaviews.com/images/g5dbl3.jpg",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "A double room with a white bed, bedside lamps and an orange painting above the headboard",
+      "source": "client site"
+    },
+    {
+      "name": "double2",
+      "src": "https://amazingseaviews.com/images/g2dbl.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "A double room with two dark headboards, a kettle and folded towels on the bed",
+      "source": "client site"
+    },
+    {
+      "name": "bath",
+      "src": "https://amazingseaviews.com/images/envirosecure.jpg",
+      "crop": {
+        "right": 0.505,
+        "top": 0.506
+      },
+      "sizes": "(min-width: 960px) 30vw, 100vw",
+      "alt": "An en-suite bath with rose petals, candles and dark green tiles",
+      "source": "client site"
+    },
+    {
+      "name": "cottage",
+      "src": "https://amazingseaviews.com/images/g4cottage.jpg",
+      "sizes": "(min-width: 960px) 34vw, 100vw",
+      "alt": "The cottage beside the pool, with the thatched pool area on the right",
+      "source": "client site"
+    },
+    {
+      "name": "poolsea",
+      "src": "https://amazingseaviews.com/images/about.jpg",
+      "crop": {
+        "right": 0.52
+      },
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "alt": "The pool and thatched roofs from above, with the beach and the sea beyond",
+      "source": "client site"
+    },
+    {
+      "name": "lounge",
+      "src": "https://amazingseaviews.com/images/g6int.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "The lounge, with an arched doorway, a couch, a coffee table and a television cabinet",
+      "source": "client site"
+    },
+    {
+      "name": "rec",
+      "src": "https://amazingseaviews.com/images/g11rec.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "Reception, with an arched glass door, a couch and fruit on the coffee table",
+      "source": "client site"
+    },
+    {
+      "name": "garden",
+      "src": "https://amazingseaviews.com/images/g12view.jpg",
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "The garden, pool and braai with the sea in the distance",
+      "source": "client site"
+    },
+    {
+      "name": "front",
+      "src": "https://amazingseaviews.com/images/envirosecure.jpg",
+      "crop": {
+        "left": 0.5,
+        "top": 0.506
+      },
+      "sizes": "(min-width: 960px) 26vw, 50vw",
+      "alt": "The front of the house, with a red tile roof, stone walls and two tall pots by the door",
+      "source": "client site"
+    },
+    {
+      "name": "conf",
+      "src": "https://amazingseaviews.com/images/g10conf.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "The conference room, with tables laid in white cloths and light from tall windows",
+      "source": "client site"
+    },
+    {
+      "name": "toti",
+      "src": "sites/assets/stock/amazing-sea-views-bed-and-breakfast-toti.jpg",
+      "crop": {
+        "top": 0.3,
+        "bottom": 0.07
+      },
+      "sizes": "100vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "alt": "Amanzimtoti's main beach from the air, with the tidal pool on the rocks and flats along the shore",
+      "credit": {
+        "what": "Amanzimtoti Main Beach",
+        "by": "Beachbumology",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Amanzimtoti_Main_Beach.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "name": "sunrise",
+      "src": "sites/assets/stock/amazing-sea-views-bed-and-breakfast-sunrise-src.mp4",
+      "start": 0,
+      "duration": 10.6,
+      "fade": 0.8,
+      "width": 1357,
+      "aspect": "4:3",
+      "x": 0.2,
+      "fps": 25,
+      "crf": 26,
+      "crfM": 26,
+      "focus": "50% 85%",
+      "mobile": {
+        "aspect": "4:3",
+        "width": 800,
+        "x": 0.5,
+        "focus": "50% 60%"
+      },
+      "priority": true,
+      "sizes": "100vw",
+      "mood": true,
+      "alt": "The sun coming up over the sea at dawn, a gull flying past",
+      "credit": {
+        "what": "Morning in Tuzly Lagoons National Nature Park (video, two shots joined)",
+        "by": "Serhii Kovalov (Сергій Ковальов)",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%BD%D0%BE%D0%BA_%D0%B2_%D1%82%D1%83%D0%B7%D0%BB%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D1%85_%D0%BB%D0%B8%D0%BC%D0%B0%D0%BD%D0%B0%D1%85.webm",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}
