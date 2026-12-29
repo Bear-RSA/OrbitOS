@@ -1,0 +1,168 @@
+{
+  "slug": "dh-car-sales",
+  "name": "DH Car Sales",
+  "domain": "dhcarsales.co.za",
+  "date": "29 December 2026",
+  "deployName": "dh-car-sales-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#0c0ce1",
+    "logo": "https://dhcarsales.co.za/_WebmoduleData/Images/used/_CompanyLogo.png"
+  },
+  "seo": {
+    "title": "Used cars in Durban | DH Car Sales, 157 West Street",
+    "description": "Used cars, SUVs and bakkies at DH Car Sales, 157 West Street, Durban CBD. Cash and finance welcome. Call 076 690 8203 or WhatsApp 067 040 6984."
+  },
+  "nav": [
+    ["#stock", "Our cars"],
+    ["#enquire", "Finance"],
+    ["#trade", "Trade-in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars on West Street, Durban",
+    "lede": "68 cars on our Cars.co.za listings today, from hatchbacks to double-cab bakkies, photographed at our door. Cash and finance welcome.",
+    "facts": [
+      { "icon": "pin", "text": "157 West Street, Durban Central" },
+      { "icon": "phone", "text": "076 690 8203" },
+      { "icon": "clock", "text": "Mon to Fri 08:30 to 16:00, Sat 08:30 to 13:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 076 690 8203",
+    "formTitle": "Apply for finance",
+    "formLead": "Pick a car, or tell us what you are after. We hold direct lines with the largest vehicle finance providers.",
+    "formNote": "No ID number or bank details on this form.",
+    "submit": "Send my finance request",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "text" },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Up to R20 000", "R20 000 to R50 000", "R50 000 to R100 000", "More than R100 000"] },
+      { "name": "income", "label": "Gross monthly income", "type": "select", "options": ["Under R10 000", "R10 000 to R20 000", "R20 000 to R35 000", "R35 000 to R50 000", "More than R50 000"] },
+      { "name": "employment", "label": "Employment", "type": "select", "options": ["Employed", "Self-employed", "Pensioner"] }
+    ]
+  },
+  "services": {
+    "heading": "Why buy from us",
+    "navLabel": "Why us",
+    "intro": "What DH Car Sales says about its own cars and service, on dhcarsales.co.za.",
+    "items": [
+      { "name": "Every car inspected", "line": "All vehicles are certified and thoroughly inspected before they are listed for sale." },
+      { "name": "Cash and finance welcome", "line": "Direct lines with the largest vehicle finance providers, with finance packages to suit each buyer." },
+      { "name": "Test drive first", "line": "We encourage you to always test drive a vehicle before you commit to buying it." },
+      { "name": "We buy cars", "line": "Our plates say it: We Buy & Sell Cars. Ask for an offer on yours." },
+      { "name": "Sell and source", "line": "From affordable mid-priced cars, SUVs and bakkies to luxury brands." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Cars in stock",
+    "intro": "A sample of the 68 cars on DH Car Sales' Cars.co.za listings on 29 December 2026.",
+    "items": ["Toyota", "Volkswagen", "Hyundai", "Suzuki", "Mercedes-Benz", "BMW", "MINI", "Ford", "Changan", "Nissan", "Kia", "Haval", "Renault"]
+  },
+  "about": {
+    "heading": "Making your dream car a reality",
+    "paras": [
+      "At DH Car Sales, we believe finding and driving your dream car should be simple and hassle-free. Specialising in high-quality used vehicles, we ensure that every car on our lot meets our strict certification standards before it is listed for sale.",
+      "Our dealership is in Durban, KwaZulu-Natal. Cash and finance welcome."
+    ]
+  },
+  "contact": {
+    "phone": "076 690 8203",
+    "whatsapp": "067 040 6984",
+    "email": "dh1carsales@gmail.com",
+    "address": "157 West Street, Durban Central, Durban",
+    "mapQuery": "DH Car Sales, 157 West Street, Durban",
+    "hours": [["Mon to Fri", "08:30 to 16:00"], ["Saturday", "08:30 to 13:00"], ["Sunday", "Closed"]]
+  },
+  "visit": {
+    "heading": "Come and see the cars",
+    "intro": "The showroom is at 157 West Street in the Durban CBD. Trading hours as shown on our Cars.co.za dealer page."
+  },
+  "closing": {
+    "heading": "Seen one you like?",
+    "text": "WhatsApp us about the car, book a test drive or apply for finance. Cash and finance welcome."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "Durban car buyer looking for a used car on finance",
+    "scoreBefore": 64,
+    "issues": [
+      {
+        "title": "Another dealer's name is on your homepage",
+        "pain": "A buyer deciding whether to trust you with R150 000 reads a promise made in someone else's name. It makes the whole site look copied, and it raises the question of which business they are dealing with.",
+        "now": "Under 'Our vehicles' on the homepage, the paragraph about vehicle inspections promises peace of mind when you buy from St Mona Cars. It is template text left over from another dealer's site.",
+        "evidence": "We guarantee you peace of mind when you purchase a vehicle from St Mona Cars, we carry out a comprehensive vehicle inspection, including a detailed check on the functionality and cosmetic components of all our vehicles.",
+        "fix": "Every line on the new site is about DH Car Sales: your inspection promise in your own name, your rating with its source, and your own photos.",
+        "target": "trust"
+      },
+      {
+        "title": "The homepage is titled 'Welcome'",
+        "pain": "Someone who searches 'used cars Durban' sees 'Welcome' as your result's headline, and the page never says used cars on West Street. Google has little to rank you on.",
+        "now": "The browser tab and the Google title of the homepage are just 'Welcome'. The only main heading is 'Welcome to DH Car Sales', in capitals, with no mention of used cars or Durban.",
+        "evidence": "<title>Welcome</title>  |  <h1 style=\"text-align:center\">WELCOME TO DH CAR SALES</h1>",
+        "fix": "The page title is 'Used cars in Durban | DH Car Sales, 157 West Street', and the first screen says 'Used cars on West Street, Durban' with a real car and its price.",
+        "target": "title"
+      },
+      {
+        "title": "Your online showroom shows 20 cars; Cars.co.za shows 68",
+        "pain": "A buyer looking for a bakkie or an SUV on your own site finds none and leaves for a portal, where your cars sit next to every other dealer's.",
+        "now": "The Showroom page lists 20 cars, all hatchbacks and sedans. Your Cars.co.za dealer page lists 68 today, including 5 bakkies and 16 SUVs. A car on your site opens through a script, so it has no link of its own to send on WhatsApp.",
+        "evidence": "Select Brand: BAIC (1) Hyundai (4) Kia (1) Mercedes-Benz (1) Renault (2) Toyota (3) Volkswagen (8)  |  $.ajax({ url: '/webmodules/ProductShowroom/onsite/' + SingleProductView, type: 'post', data: { 'id': id ...",
+        "fix": "A stock grid of your real cars with year, km, gearbox, fuel and price, filters for make, price and body type, and 'WhatsApp about this car' on every car. On the live site the cars feed in from your Cars.co.za listings.",
+        "target": "stock"
+      },
+      {
+        "title": "'Online application' for finance is a PDF to download",
+        "pain": "Most buyers apply for finance on a phone. A PDF they must print, fill in and send back, along with an ID copy and bank details, is where many stop.",
+        "now": "The Application For Finance page is headed 'Online Application', but it only lists documents to attach (barcoded ID, licence, payslip, proof of address, banking details, marriage certificate) and a 'Download Document' button for a PDF form.",
+        "evidence": "<h1>Online Application</h1> ... <button class=\"down-doc-btn\">Download Document</button> ... data-src=\"/_webmoduledata/Documents/APPLICATION FOR FINANCE.pdf\"",
+        "fix": "A six-field finance request on the page (name, number, car, deposit, income band, employment), with no ID number or bank details. 'Apply for finance on this car' on every car fills the car in for you. The documents list stays, for later.",
+        "target": "form"
+      },
+      {
+        "title": "No trading hours anywhere on the site",
+        "pain": "A buyer planning a Saturday visit cannot tell whether you are open, so they phone a dealer who says, or do not come.",
+        "now": "None of the five pages (Home, Showroom, Application For Finance, About Us, Contact Us) gives trading hours. The address appears only as '157 West street, Durban' in the footer and behind a map icon.",
+        "evidence": "Searched all five pages for hours, Monday, Saturday, 8:30 and opening: 0 matches.",
+        "fix": "A visit block with the address, Monday to Saturday trading hours, a map, and every number as a tap link: call, WhatsApp and the second line.",
+        "target": "hours"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "157 West Street, Durban Central, Durban",
+    "contact": { "name": "", "role": "Owner", "salutation": "Dear DH Car Sales team" },
+    "contactRoute": "No owner or director is named on dhcarsales.co.za or the Cars.co.za dealer page. Phone 076 690 8203 (dhcarsales.co.za, every page) or email dh1carsales@gmail.com (the email link on dhcarsales.co.za) and ask for the owner.",
+    "headline": "Sell more of your 68 cars from your own website",
+    "subhead": "You photograph every car properly at your door and you list 68 of them on Cars.co.za. Your own site shows 20, carries another dealer's name, and sends finance buyers to a PDF.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at dhcarsales.co.za as a Durban buyer looking for a used car on finance would, on a phone.",
+      "Here is what got between that buyer and a test drive, and how we would fix it."
+    ],
+    "keep": [
+      "Your stock photos: every car shot the same way, facing the camera at your West Street door with your plate on. They make a consistent, honest showroom and they lead the new site."
+    ],
+    "plan": [
+      "A first screen that says used cars on West Street, Durban, with your real cars rolling past with their prices, and Call and WhatsApp buttons.",
+      "A stock grid of real cars with make, price and body-type filters, fed from your Cars.co.za listings so sold cars drop off.",
+      "'WhatsApp about this car' on every car, with the car and price already in the message.",
+      "A short finance request on the page, with no ID or bank details, plus trade-in and test-drive requests.",
+      "Your address, trading hours, map and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test-drive requests arrive with the buyer's number and the car, so a salesperson can call back the same day." }
+    ]
+  }
+}

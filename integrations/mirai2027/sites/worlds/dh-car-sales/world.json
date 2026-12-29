@@ -1,0 +1,123 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04,
+    "brightness": 1.02
+  },
+  "images": [
+    {
+      "name": "bmw",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11131416/2022-BMW-3-Series-320i-M-Sport-Auto.jpg?v=518210567&tr=w-1600,q-90",
+      "alt": "The grey 2022 BMW 320i M Sport parked nose-in at the kerb outside the DH Car Sales showroom on West Street",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1600,
+      "priority": true,
+      "source": "https://www.cars.co.za/for-sale/used/2022-BMW-3-Series-320i-M-Sport-Auto-Kwazulu-Natal-Durban/11131416/"
+    },
+    {
+      "name": "hilux",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11363276/2026-Toyota-Hilux-24GD-6-4x4-Raider-X-Auto-Double-Cab.jpg?v=1662351811&tr=w-1600,q-90",
+      "alt": "A white 2026 Toyota Hilux Raider X double cab on the tiled showroom floor, other cars on either side",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2026-Toyota-Hilux-2.4GD-6-4x4-Raider-X-Auto-Double-Cab-Kwazulu-Natal-Durban/11363276/"
+    },
+    {
+      "name": "cruiser",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11258456/2021-Toyota-Urban-Cruiser-15-Xr-Auto.jpg?v=240339335&tr=w-1600,q-90",
+      "alt": "An orange 2021 Toyota Urban Cruiser facing the camera at the kerb outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2021-Toyota-Urban-Cruiser-1.5-Xr-Auto-Kwazulu-Natal-Durban/11258456/"
+    },
+    {
+      "name": "ccross",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11269169/2022-Toyota-Corolla-Cross-18-XS.jpg?v=1540776440&tr=w-1600,q-90",
+      "alt": "A silver 2022 Toyota Corolla Cross facing the camera at the kerb on West Street",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2022-Toyota-Corolla-Cross-1.8-XS-Kwazulu-Natal-Durban/11269169/"
+    },
+    {
+      "name": "mini",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11044146/2023-MINI-Hatch-Cooper-S-5-dr-Auto.jpg?v=738037038&tr=w-1600,q-90",
+      "alt": "A grey 2023 MINI Cooper S five-door facing the camera outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2023-MINI-Hatch-Cooper-S-5-dr-Auto-Kwazulu-Natal-Durban/11044146/"
+    },
+    {
+      "name": "hunter",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11344763/2026-Changan-Hunter-20D-CE-4x4-Double-Cab-Auto.jpg?v=47951882&tr=w-1600,q-90",
+      "alt": "A silver 2026 Changan Hunter double cab facing the camera at the kerb outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2026-Changan-Hunter-2.0D-CE-4x4-Double-Cab-Auto-Kwazulu-Natal-Durban/11344763/"
+    },
+    {
+      "name": "ranger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11404580/2019-Ford-Ranger-22-TDCi-XLS-Single-Cab.jpg?v=120793885&tr=w-1600,q-90",
+      "alt": "A white 2019 Ford Ranger single cab facing the camera outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2019-Ford-Ranger-2.2-TDCi-XLS-Single-Cab-Kwazulu-Natal-Durban/11404580/"
+    },
+    {
+      "name": "kiger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10796807/2022-Renault-Kiger-10T-Intens.jpg?v=957634818&tr=w-1600,q-90",
+      "alt": "A brown 2022 Renault Kiger facing the camera outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2022-Renault-Kiger-1.0T-Intens-Kwazulu-Natal-Durban/10796807/"
+    },
+    {
+      "name": "vivo",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11358538/2024-Volkswagen-Polo-Vivo-14-Life.jpg?v=1966045844&tr=w-1600,q-90",
+      "alt": "A grey 2024 Volkswagen Polo Vivo on the showroom floor",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2024-Volkswagen-Polo-Vivo-1.4-Life-Kwazulu-Natal-Durban/11358538/"
+    },
+    {
+      "name": "i10",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11384365/2021-Hyundai-Grand-i10-10-Motion-Auto.jpg?v=774673659&tr=w-1600,q-90",
+      "alt": "A red 2021 Hyundai Grand i10 facing the camera at the kerb",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2021-Hyundai-Grand-i10-1.0-Motion-Auto-Kwazulu-Natal-Durban/11384365/"
+    },
+    {
+      "name": "corolla",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11065356/2023-Toyota-Corolla-18-XS-Auto.jpg?v=4078853124&tr=w-1600,q-90",
+      "alt": "A white 2023 Toyota Corolla sedan facing the camera outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2023-Toyota-Corolla-1.8-XS-Auto-Kwazulu-Natal-Durban/11065356/"
+    },
+    {
+      "name": "c200",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11375654/2017-Mercedes-Benz-C-Class-C-200-Exclusive-Auto.jpg?v=2687476957&tr=w-1600,q-90",
+      "alt": "A white 2017 Mercedes-Benz C 200 facing the camera at the kerb outside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "max": 1080,
+      "source": "https://www.cars.co.za/for-sale/used/2017-Mercedes-Benz-C-Class-C-200-Exclusive-Auto-Kwazulu-Natal-Durban/11375654/"
+    },
+    {
+      "name": "showroom",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11363276_6/2026-Toyota-Hilux-24GD-6-4x4-Raider-X-Auto-Double-Cab.jpg?v=1662351811&tr=w-1600,q-90",
+      "alt": "Inside the showroom: the back of a white Hilux Raider with a DH Car Sales plate reading We Buy & Sell Cars",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2026-Toyota-Hilux-2.4GD-6-4x4-Raider-X-Auto-Double-Cab-Kwazulu-Natal-Durban/11363276/ (photo 6)"
+    },
+    {
+      "name": "street",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11258456_3/2021-Toyota-Urban-Cruiser-15-Xr-Auto.jpg?v=240339335&tr=w-1600,q-90",
+      "alt": "An orange Urban Cruiser parked on West Street, with the shops across the road behind it",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "max": 1600,
+      "source": "https://www.cars.co.za/for-sale/used/2021-Toyota-Urban-Cruiser-1.5-Xr-Auto-Kwazulu-Natal-Durban/11258456/ (photo 3)"
+    }
+  ]
+}

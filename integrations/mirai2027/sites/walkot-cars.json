@@ -1,0 +1,177 @@
+{
+  "slug": "walkot-cars",
+  "name": "Walkot Cars",
+  "domain": "walkot.co.za",
+  "date": "29 December 2026",
+  "deployName": "walkot-cars-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#C5161D",
+    "logo": "https://walkot.co.za/wp-content/uploads/2026/01/solid-logo-2.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars and bakkies in Newcastle, KZN | Walkot Cars",
+    "description": "Family-owned for over 30 years. 107 used and new cars on two Newcastle floors, finance with all the major banks, trade-ins and delivery nationwide."
+  },
+  "nav": [
+    ["#stock", "The cars"],
+    ["#finance", "Finance"],
+    ["#tradein", "Trade-in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars and bakkies in Newcastle",
+    "lede": "Family-owned for over 30 years, with 107 cars listed today across two Newcastle showrooms. Approved with all the major banks and finance houses, trade-ins accepted and delivery nationwide.",
+    "image": "https://walkot.co.za/wp-content/uploads/2023/01/c2477603-350d-4e9a-967e-2bfa201219b9.jpg",
+    "imageAlt": "The Walkot Cars glass showroom lit up at dusk, rows of cars on both floors",
+    "focus": "40% 60%",
+    "facts": [
+      { "icon": "pin", "text": "87 Harding Street and 27 Murchison Street, Newcastle" },
+      { "icon": "phone", "text": "034 312 7861" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 034 312 7861",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. A finance consultant phones or WhatsApps you back.",
+    "formNote": "A minimum salary of R6,500 is required. To apply you need your driver's licence, latest payslip and 3 months' bank statements.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "text" },
+      { "name": "income", "label": "Gross monthly income", "type": "select", "options": ["Under R6,500", "R6,500 to R10,000", "R10,000 to R20,000", "R20,000 to R35,000", "Over R35,000"] }
+    ]
+  },
+  "services": {
+    "heading": "Buying a car from Walkot",
+    "navLabel": "Why buy here",
+    "intro": "What the dealership offers, as written on walkot.co.za and its listings.",
+    "items": [
+      { "name": "Finance with all the major banks", "line": "Approved dealer with all the major banks and finance houses; remote finance applications and approvals." },
+      { "name": "Trade-ins accepted", "line": "Bring your current car in part exchange." },
+      { "name": "Delivery nationwide", "line": "Ts and Cs apply; the rate depends on distance. Local same-day delivery if all goes smoothly." },
+      { "name": "2-year warranties available", "line": "Most cars still have the manufacturer warranty; 2-year unlimited km warranties and service plans are offered." },
+      { "name": "RMI multipoint check on request", "line": "Plus detailed videos of a car on request if you buy from another city." },
+      { "name": "Cars sourced for you", "line": "If the car you want is not on the site, the team will look for one." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Cars on the floor now",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": ["Bakkies", "SUVs", "Hatchbacks", "Sedans", "New GAC and JMC"]
+  },
+  "about": {
+    "heading": "Family-owned for over 30 years",
+    "paras": [
+      "Walkot Cars is a family-owned dealership of new and pre-owned vehicles in Newcastle, in business for over 30 years, with showrooms at 87 Harding Street and 27 Murchison Street.",
+      "Six salespeople take calls directly: Themba, Saki, Dawood, Abdullah, Rinesh and Yusuf."
+    ],
+    "people": [
+      { "name": "Themba", "role": "Sales" },
+      { "name": "Saki", "role": "Sales" },
+      { "name": "Dawood", "role": "Sales" },
+      { "name": "Abdullah", "role": "Sales" },
+      { "name": "Rinesh", "role": "Sales" },
+      { "name": "Yusuf", "role": "Sales" }
+    ]
+  },
+  "contact": {
+    "phone": "034 312 7861",
+    "whatsapp": "076 037 8630",
+    "email": "info@walkotcars.com",
+    "address": "87 Harding Street, Newcastle, 2940, KwaZulu-Natal",
+    "mapQuery": "Walkot Cars, 87 Harding Street, Newcastle, KwaZulu-Natal"
+  },
+  "visit": {
+    "heading": "Two showrooms in Newcastle",
+    "intro": "87 Harding Street and 27 Murchison Street, Newcastle, 2940."
+  },
+  "closing": {
+    "heading": "Found a car you like?",
+    "text": "WhatsApp us about it, apply for finance from the car, or call 034 312 7861."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer in northern KZN looking for a used bakkie or SUV on finance",
+    "scoreBefore": 62,
+    "issues": [
+      {
+        "title": "The homepage shows 5 of your 107 cars",
+        "pain": "Your stock is what sells. A buyer who lands on the homepage sees five cars and a search form; most will not dig further on a phone, and the other 102 cars might as well not be there.",
+        "now": "'Recent Listings' on the homepage holds five cars (the Fortuner card appears twice in the code), then a 'View 107 Used' button. The hero is a stock video of someone else's car interior.",
+        "evidence": "Recent Listings: Toyota Fortuner 2.8GD-6 4x4 Auto 2017, Volkswagen Polo Hatch 1.0TSI Comfortline 2018, JMC Grand Avenue 2.5TD double cab LX 2026, Isuzu D-Max 1.9TD Double Cab LS Auto 2023, Toyota Hilux 2.8GD-6 Double Cab Raider Dakar 2018  |  background video: pexels-taryn-elliott-5309435.mp4",
+        "fix": "The first scroll is your stock floor: twelve real cars from today's listings with year, km, gearbox, fuel and price, filterable by body, make and price on a phone. On the live site every car feeds in from your listings and sold cars drop off.",
+        "target": "stock"
+      },
+      {
+        "title": "Every listing says 'WhatsApp us 24/7', but no car has a WhatsApp button",
+        "pain": "Car buyers in KZN shop on WhatsApp. A buyer who has to copy a number and retype the car's name often doesn't, and you lose the lead to the next dealer.",
+        "now": "The listing pages we checked end with '- WHATSAPP US 24/7', yet none has a WhatsApp link. The only WhatsApp link on the whole site is one wa.link near the bottom of the homepage, and it goes to Yusuf's number, 076 037 8630.",
+        "evidence": "listing description: \"- WHATSAPP US 24/7\"  |  WhatsApp links on a listing page: 0  |  homepage: href=\"https://wa.link/wyivj3\" (redirects to api.whatsapp.com/send?phone=27760378630)",
+        "fix": "Every car has 'WhatsApp about this car', which opens WhatsApp with the car and its price already typed. WhatsApp sits in the header area, the first screen and the bar at the bottom of the phone screen.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "There's no way to apply for finance from a car",
+        "pain": "Most buyers need finance before they need a test drive. If the only option is a general message, the buyer who is ready to apply tonight waits, or applies somewhere else.",
+        "now": "The homepage promises 'Remote finance applications, approvals and online signups', but the only forms on the site are a general contact form (Name, Email*, Phone, Message*) and the same form under each car. Email is compulsory, the phone number is not.",
+        "evidence": "Remote finance applications, approvals and online signups with FREE NATIONWIDE DELIVERY  |  form fields: your-name, your-email (required), your-phone, your-message (required)",
+        "fix": "A pre-approval form asks for name, phone or WhatsApp, the car, deposit, gross monthly income and employment, and nothing POPIA-sensitive. 'Apply for finance on this car' fills the car in for the buyer.",
+        "target": "form"
+      },
+      {
+        "title": "Free delivery, or a rate by distance?",
+        "pain": "A buyer in another province who reads 'free' and then hears a delivery fee feels misled, at the moment they are about to sign.",
+        "now": "The homepage says delivery is free nationwide. The FAQ says the rate depends on distance, and the listings say 'T's & C's apply'.",
+        "evidence": "homepage: \"FREE NATIONWIDE DELIVERY to your door\"  |  FAQ: \"Do you deliver and how much does it cost? Rate to be discussed depending on distance.\"  |  listing: \"DELIVERY NATIONWIDE (T'S & C'S APPLY)\"",
+        "fix": "Delivery is described once, the way your FAQ and listings put it: nationwide, Ts and Cs apply, with the rate depending on distance.",
+        "target": "trust"
+      },
+      {
+        "title": "The homepage still advertises an app that is 'Coming soon'",
+        "pain": "A red 'Coming Soon' block with iOS and Android buttons that go nowhere tells a buyer the site is unfinished, and it takes a whole screen that could show cars.",
+        "now": "A full-width red block reads 'Coming Soon' with 'For iOS' and 'For Android' buttons and a phone mock-up. Neither button links to an app store.",
+        "evidence": "<h2 class=\"elementor-heading-title elementor-size-default\">Coming<br> Soon  |  For iOS  |  For Android  |  links to apps.apple.com or play.google.com: 0",
+        "fix": "No app needed: the phone site does what the app was meant to do, with stock, WhatsApp on every car, finance and trade-in on one page that loads fast on mobile data.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "87 Harding Street, Newcastle, 2940, KwaZulu-Natal",
+    "contact": { "name": "", "role": "Owner / Dealer principal", "salutation": "Dear Walkot Cars team" },
+    "contactRoute": "No owner or dealer principal is named on walkot.co.za. The site lists info@walkotcars.com and 034 312 7861 (https://walkot.co.za/contact-us/); ask for the dealer principal.",
+    "headline": "Put all 107 cars in front of buyers, with WhatsApp and finance on every one",
+    "subhead": "Thirty years in Newcastle, a striking glass showroom and well-photographed stock. But the homepage shows five cars, no car has a WhatsApp button, and there is no way to apply for finance.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at walkot.co.za as a buyer in northern KZN looking for a used bakkie or SUV on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your listing photos, shot in your own photo bay and showroom, and the handover photos with the red bow are better than most dealers have. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars and bakkies in Newcastle, with your showroom and stock moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, fed in from your listings, filterable by body, make and price on a phone.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing.",
+      "A finance pre-approval form, a trade-in valuation request and a test-drive booking that land with your sales team.",
+      "Both showrooms, all six salespeople's numbers and a map, with delivery and warranty described the way your FAQ states them."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so a consultant can call back the same day." }
+    ]
+  }
+}

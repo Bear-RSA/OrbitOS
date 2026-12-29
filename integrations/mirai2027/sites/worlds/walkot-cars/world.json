@@ -1,0 +1,202 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "showroom",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/c2477603-350d-4e9a-967e-2bfa201219b9.jpg",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 1600,
+      "alt": "The double-storey glass showroom lit up at dusk, with rows of cars on both floors and the red Walkot Cars sign",
+      "source": "client site walkot.co.za (home page)"
+    },
+    {
+      "name": "sold-g63",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/Screenshot-2022-10-31-at-1.41.16-PM.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "A black Mercedes-AMG G63 with a red satin bow and a Sorry, SOLD sunshade, parked outside the showroom",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "floor-dakar",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52712315.jpeg",
+      "sizes": "100vw",
+      "max": 1440,
+      "alt": "A white Toyota Hilux Raider Dakar double cab on the showroom floor under the GAC and JMC service centre sign",
+      "source": "listing https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-raider-dakar-2018/"
+    },
+    {
+      "name": "floor-fortuner",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035167.jpeg",
+      "sizes": "100vw",
+      "max": 1440,
+      "alt": "A white Toyota Fortuner with a nudge bar on the showroom floor",
+      "source": "listing https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/"
+    },
+    {
+      "name": "floor-jolion",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365642.jpeg",
+      "sizes": "100vw",
+      "max": 1440,
+      "alt": "A red Haval Jolion on the showroom floor",
+      "source": "listing https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/"
+    },
+    {
+      "name": "h-hilux",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/Screenshot-2022-10-31-at-1.41.23-PM.jpg",
+      "sizes": "(min-width: 900px) 30vw, 50vw",
+      "max": 1200,
+      "alt": "A customer beside her white Toyota Hilux, wrapped in a red bow outside the showroom",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "h-bmw",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/Screenshot-2022-10-31-at-1.41.20-PM.jpg",
+      "sizes": "(min-width: 900px) 30vw, 50vw",
+      "max": 1200,
+      "alt": "A customer giving a thumbs up beside his silver BMW 1 Series with a red bow",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "h-ranger",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/WhatsApp-Image-2022-10-31-at-1.22.27-PM-2.jpg",
+      "sizes": "(min-width: 900px) 22vw, 50vw",
+      "max": 1080,
+      "alt": "Two customers shaking hands beside a white Ford Ranger with a bow on the bonnet",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "h-kia",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/WhatsApp-Image-2022-10-31-at-1.22.31-PM.jpg",
+      "sizes": "(min-width: 900px) 22vw, 50vw",
+      "max": 1080,
+      "alt": "A family of three beside their white Kia Sportage with a bow on the bonnet",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "h-rav",
+      "src": "https://walkot.co.za/wp-content/uploads/2023/01/WhatsApp-Image-2022-10-31-at-1.22.29-PM.jpg",
+      "sizes": "(min-width: 900px) 22vw, 50vw",
+      "max": 1080,
+      "alt": "A customer in a patterned dress beside a blue Toyota RAV4 with a red bow",
+      "source": "client site walkot.co.za (about page)"
+    },
+    {
+      "name": "n-emkoo",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/03/45951290.jpeg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "max": 960,
+      "alt": "A black GAC Emkoo SUV in the Walkot photo bay",
+      "source": "listing https://walkot.co.za/listing/ (GAC Emkoo 1.5T Executive Plus 2026, cover photo on /search/ page 8)"
+    },
+    {
+      "name": "n-vigus",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48509412.jpeg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "max": 960,
+      "alt": "A dark green JMC Vigus double cab with a nudge bar in the Walkot photo bay",
+      "source": "listing JMC Vigus 2.5TD Double Cab 4WD 2026, cover photo on walkot.co.za/search/"
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52122072.jpeg",
+      "alt": "A bronze Toyota Hilux Legend double cab with a bull bar and black wheels, in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/"
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50211519.jpeg",
+      "alt": "A grey Ford Ranger Wildtrak double cab, front three-quarter view, in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/"
+    },
+    {
+      "name": "c-dmax",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52768499.jpeg",
+      "alt": "A white Isuzu D-Max double cab on the showroom floor",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/"
+    },
+    {
+      "name": "c-fortuner",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035167.jpeg",
+      "alt": "A white Toyota Fortuner with a nudge bar on the showroom floor",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/"
+    },
+    {
+      "name": "c-x3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058376.jpeg",
+      "alt": "A white BMW X3 M Sport, front three-quarter view, in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/"
+    },
+    {
+      "name": "c-tiguan",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724400.jpeg",
+      "alt": "A silver Volkswagen Tiguan in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/"
+    },
+    {
+      "name": "c-jolion",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365642.jpeg",
+      "alt": "A red Haval Jolion on the showroom floor",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/"
+    },
+    {
+      "name": "c-polo",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034397.jpeg",
+      "alt": "A Volkswagen Polo hatch with black wheels on the showroom floor",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/"
+    },
+    {
+      "name": "c-vivo",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762914.jpeg",
+      "alt": "A grey Volkswagen Polo Vivo hatch in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/"
+    },
+    {
+      "name": "c-ignis",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002280.jpeg",
+      "alt": "An orange Suzuki Ignis with a black roof in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/"
+    },
+    {
+      "name": "c-c200",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853743.jpeg",
+      "alt": "A white Mercedes-Benz C200 AMG Line sedan in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/"
+    },
+    {
+      "name": "c-bmw320",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675476.jpeg",
+      "alt": "A dark grey BMW 320i Edition M Sport Shadow sedan in the Walkot photo bay",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/"
+    }
+  ]
+}

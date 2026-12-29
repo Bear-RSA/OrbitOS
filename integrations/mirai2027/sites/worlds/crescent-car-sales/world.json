@@ -1,0 +1,164 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "logo-h",
+      "src": "sites/assets/stock/crescent-car-sales-logo-h.png",
+      "alt": "Crescent Car Sales",
+      "sizes": "240px",
+      "grade": false,
+      "max": 921,
+      "quality": 90,
+      "source": "composed from the client logo https://crescentcars.co.za/rec/general/CrescentLogo1.png (mark beside the wordmark, as in their header logo)"
+    },
+    {
+      "name": "yard",
+      "src": "https://crescentcars.co.za/rec/home/0/0.jpg",
+      "crop": {
+        "left": 0.565
+      },
+      "priority": true,
+      "sizes": "(min-width: 641px) 58vw, 100vw",
+      "alt": "The Crescent Car Sales canopy on Langalibalele Street, with Est 1975 on the sign and cars parked underneath",
+      "source": "client site crescentcars.co.za (homepage slider, cropped)"
+    },
+    {
+      "name": "car-11338",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11338/11338-LG1.JPG",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2022 Nissan Navara 2.5D SE Plus Double Cab in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2022-Nissan-Navara-2-5D-SE-Plus-Double-Cab-11338"
+    },
+    {
+      "name": "car-11381",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11381/11381-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2020 Isuzu D-Max 250 HO Hi-Ride Double Cab in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2020-Isuzu-D-Max-250-HO-Hi-Ride-Double-Cab-11381"
+    },
+    {
+      "name": "car-11482",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11482/11482-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2017 Toyota Hilux 2.0 VVTi A/C Single Cab in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2017-Toyota-Hilux-2-0-VVTi-A-C-Single-Cab-11482"
+    },
+    {
+      "name": "car-11411",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11411/11411-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2017 Toyota Fortuner 2.8 GD-6 Raised Body Auto in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2017-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-11411"
+    },
+    {
+      "name": "car-11136",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11136/11136-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2019 Land Rover Range Rover Sport 3.0D HSE (190KW) in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2019-Land-Rover-Range-Rover-Sport-3-0D-HSE--190KW--11136"
+    },
+    {
+      "name": "car-11174",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11174/11174-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Blue 2020 Volkswagen T-Cross 1.0 Comfortline DSG in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2020-Volkswagen-T-Cross-1-0-Comfortline-DSG-11174"
+    },
+    {
+      "name": "car-11471",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11471/11471-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2021 Volkswagen Polo 2.0 GTI DSG (147KW) in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2021-Volkswagen-Polo-2-0-GTI-DSG--147KW--11471"
+    },
+    {
+      "name": "car-11526",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11526/11526-LG16.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Grey 2023 Volkswagen Polo Vivo 1.4 Comfortline 5 Door in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-Vivo-1-4-Comfortline-5-Door-11526"
+    },
+    {
+      "name": "car-11551",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11551/11551-LG14.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2022 Suzuki Swift 1.2 GL in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2022-Suzuki-Swift-1-2-GL-11551"
+    },
+    {
+      "name": "car-11502",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11502/11502-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Silver 2019 Toyota Corolla 1.4D Esteem in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2019-Toyota-Corolla-1-4D-Esteem-11502"
+    },
+    {
+      "name": "car-11548",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/c220d/c220d-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2015 Mercedes-Benz C Class C220 Bluetec AMG Line Auto in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2015-Mercedes-Benz-C-Class-C220-Bluetec-AMG-Line-Auto-11548"
+    },
+    {
+      "name": "car-9991",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/9991/9991-LG1.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 1200px) 25vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Silver 1983 Mercedes-Benz E Class 230 E Auto A/C (W123) in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=1983-Mercedes-Benz-E-Class-230-E-Auto-A-C--W123----CASH-ONLY--9991"
+    },
+    {
+      "name": "reel-11338",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11338/11338-LG3.JPG",
+      "max": 1024,
+      "sizes": "(min-width: 641px) 58vw, 100vw",
+      "alt": "White 2022 Nissan Navara 2.5D SE Plus Double Cab, side view, in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2022-Nissan-Navara-2-5D-SE-Plus-Double-Cab-11338"
+    },
+    {
+      "name": "reel-11174",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11174/11174-LG3.jpg",
+      "max": 1024,
+      "sizes": "(min-width: 641px) 58vw, 100vw",
+      "alt": "Blue 2020 Volkswagen T-Cross 1.0 Comfortline DSG, side view, in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2020-Volkswagen-T-Cross-1-0-Comfortline-DSG-11174"
+    },
+    {
+      "name": "reel-11136",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/11136/11136-LG3.jpg",
+      "crop": {
+        "bottom": 0.12
+      },
+      "max": 1024,
+      "sizes": "(min-width: 641px) 58vw, 100vw",
+      "alt": "White 2019 Land Rover Range Rover Sport 3.0D HSE (190KW), side view, in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=2019-Land-Rover-Range-Rover-Sport-3-0D-HSE--190KW--11136"
+    },
+    {
+      "name": "reel-9991",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/4156/9991/9991-LG3.jpg",
+      "crop": {
+        "bottom": 0.15
+      },
+      "max": 1024,
+      "sizes": "(min-width: 641px) 58vw, 100vw",
+      "alt": "Silver 1983 Mercedes-Benz E Class 230 E Auto A/C (W123), side view, in the showroom",
+      "source": "client listing https://crescentcars.co.za/index.html?displayusedvehicledetails=1983-Mercedes-Benz-E-Class-230-E-Auto-A-C--W123----CASH-ONLY--9991"
+    }
+  ]
+}

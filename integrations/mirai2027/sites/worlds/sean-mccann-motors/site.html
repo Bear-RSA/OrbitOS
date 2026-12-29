@@ -1,0 +1,471 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#stock">Our cars</a><a href="#finance">Finance</a><a href="#trade-in">Trade-in</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-white top-book k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="top" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-merc data-pos-m="56% 62%"}}{{pic:r-micra data-pos-m="56% 64%"}}{{pic:r-ranger data-pos-m="54% 60%"}}{{pic:r-discovery data-pos-m="60% 62%"}}{{pic:r-magnite data-pos-m="52% 62%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="plate">
+      <h1 id="hero-h" data-enter style="--d:0">Pre-owned cars in Durban North</h1>
+      <p class="hero-fact" data-enter style="--d:90">21 cars on the stock list today, at 118 Adelaide Tambo Drive. Independently family-owned.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="At a glance">
+        <li>Family-owned dealer</li>
+        <li>21 cars listed today</li>
+        <li>Finance applications</li>
+      </ul>
+      <div class="acts hero-acts" data-enter style="--d:230">
+        <a class="b b-white k-press hero-see" href="#stock">See our cars</a>
+        <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock enquiry photos" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">On the forecourt today</h2>
+      <p>Every car here is for sale today. Pick one to call about it or to start a finance application with it already filled in.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="chips" role="group" aria-label="Body type">
+        <button type="button" class="chip k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="chip k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="chip k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="chip k-press" data-body="hatch" aria-pressed="false">Hatches</button>
+        <button type="button" class="chip k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+        <button type="button" class="chip k-press" data-body="people" aria-pressed="false">People carriers</button>
+      </div>
+      <div class="sels">
+        <label class="sel">Make
+          <select id="f-make"><option value="all">All makes</option><option>Audi</option><option>Ford</option><option>JAC</option><option>Land Rover</option><option>Mahindra</option><option>Mercedes-Benz</option><option>Nissan</option><option>Opel</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label class="sel">Price
+          <select id="f-price">
+            <option value="all">Any price</option>
+            <option value="0-200000">Under R200,000</option>
+            <option value="200000-300000">R200,000 to R300,000</option>
+            <option value="300000-450000">R300,000 to R450,000</option>
+            <option value="450000-9999999">Over R450,000</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="grid" id="grid">
+      <li class="car" data-make="Mercedes-Benz" data-body="sedan" data-price="559990">
+        <article class="car-in" aria-labelledby="car-merc">
+          <figure class="car-ph">{{pic:c-merc}}<span class="car-body">Sedan</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R559,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-merc">2022 Mercedes-Benz C200 Avantgarde AT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>56,500 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>White</dd></div>
+            </dl>
+            <p class="car-note">One owner from new. Balance of 5 year / 100,000 km warranty and maintenance plan.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2022 Mercedes-Benz C200 Avantgarde AT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2022 Mercedes-Benz C200 Avantgarde AT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Audi" data-body="hatch" data-price="429990">
+        <article class="car-in" aria-labelledby="car-audi">
+          <figure class="car-ph">{{pic:c-audi}}<span class="car-body">Hatch</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R429,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-audi">2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>19,000 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>Silver</dd></div>
+            </dl>
+            <p class="car-note">Balance of 5 years Audi Freeway Plan. Front and rear parking sensors.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Toyota" data-body="hatch" data-price="192500">
+        <article class="car-in" aria-labelledby="car-starlet">
+          <figure class="car-ph">{{pic:c-starlet}}<span class="car-body">Hatch</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R192,500<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-starlet">2024 Toyota Starlet 1.5 XI MT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>78,500 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Manual</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>White</dd></div>
+            </dl>
+            <p class="car-note">Full service history with Toyota. Balance of 3 year / 100,000 km warranty.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2024 Toyota Starlet 1.5 XI MT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2024 Toyota Starlet 1.5 XI MT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Nissan" data-body="hatch" data-price="129990">
+        <article class="car-in" aria-labelledby="car-micra">
+          <figure class="car-ph">{{pic:c-micra}}<span class="car-body">Hatch</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R129,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-micra">2019 Nissan Micra 900T Visia</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>137,000 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Manual</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>Orange</dd></div>
+            </dl>
+            <p class="car-note">Full service history with Nissan. Bluetooth radio with AUX and USB.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2019 Nissan Micra 900T Visia">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2019 Nissan Micra 900T Visia">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Opel" data-body="suv" data-price="294990">
+        <article class="car-in" aria-labelledby="car-grandland">
+          <figure class="car-ph">{{pic:c-grandland}}<span class="car-body">SUV</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R294,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-grandland">2024 Opel Grandland 1.6T Edition AT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>60,800 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>White</dd></div>
+            </dl>
+            <p class="car-note">Full service history with Opel. Balance of 5 year / 100,000 km warranty and service plan.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2024 Opel Grandland 1.6T Edition AT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2024 Opel Grandland 1.6T Edition AT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Mahindra" data-body="suv" data-price="269990">
+        <article class="car-in" aria-labelledby="car-xuv700">
+          <figure class="car-ph">{{pic:c-xuv700}}<span class="car-body">SUV</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R269,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-xuv700">2023 Mahindra XUV700 2.0 AX5 AT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>131,800 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>Silver</dd></div>
+            </dl>
+            <p class="car-note">Panoramic sunroof. Full service history with Mahindra. Balance of 5-year / 150,000 km warranty.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2023 Mahindra XUV700 2.0 AX5 AT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2023 Mahindra XUV700 2.0 AX5 AT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Nissan" data-body="suv" data-price="214990">
+        <article class="car-in" aria-labelledby="car-magnite">
+          <figure class="car-ph">{{pic:c-magnite}}<span class="car-body">SUV</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R214,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-magnite">2024 Nissan Magnite Kuro 1.0T MT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>53,000 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Manual</dd></div>
+              <div><dt>Fuel</dt><dd>Petrol</dd></div>
+              <div><dt>Colour</dt><dd>Black</dd></div>
+            </dl>
+            <p class="car-note">Full service history with Nissan. Balance of 6 year / 150,000 km warranty. Reverse camera.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2024 Nissan Magnite Kuro 1.0T MT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2024 Nissan Magnite Kuro 1.0T MT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Land Rover" data-body="suv" data-price="429990">
+        <article class="car-in" aria-labelledby="car-discovery">
+          <figure class="car-ph">{{pic:c-discovery}}<span class="car-body">SUV</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R429,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-discovery">2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>108,700 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Diesel</dd></div>
+              <div><dt>Colour</dt><dd>Silver</dd></div>
+            </dl>
+            <p class="car-note">Full service history with Land Rover. Meridian sound system, reverse camera.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="bakkie" data-price="435000">
+        <article class="car-in" aria-labelledby="car-amarok">
+          <figure class="car-ph">{{pic:c-amarok}}<span class="car-body">Bakkie</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R435,000<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-amarok">2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>220,500 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Diesel</dd></div>
+              <div><dt>Colour</dt><dd>Grey</dd></div>
+            </dl>
+            <p class="car-note">Full service history with VW. Bin lining, roller shutter and towbar.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="299990">
+        <article class="car-in" aria-labelledby="car-ranger">
+          <figure class="car-ph">{{pic:c-ranger}}<span class="car-body">Bakkie</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R299,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-ranger">2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4×2 AT</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>247,400 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Diesel</dd></div>
+              <div><dt>Colour</dt><dd>Silver</dd></div>
+            </dl>
+            <p class="car-note">Full service history. Canopy, bin lining and towbar.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4×2 AT">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4×2 AT">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="JAC" data-body="bakkie" data-price="299990">
+        <article class="car-in" aria-labelledby="car-jac">
+          <figure class="car-ph">{{pic:c-jac}}<span class="car-body">Bakkie</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R299,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-jac">2026 JAC X200 2.8D 68kW Dropside 4×2</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>9,600 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Manual</dd></div>
+              <div><dt>Fuel</dt><dd>Diesel</dd></div>
+              <div><dt>Colour</dt><dd>White</dd></div>
+            </dl>
+            <p class="car-note">1.5-tonne payload capacity. Balance of 7-year / 200,000 km warranty.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2026 JAC X200 2.8D 68kW Dropside 4×2">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2026 JAC X200 2.8D 68kW Dropside 4×2">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="people" data-price="749990">
+        <article class="car-in" aria-labelledby="car-caravelle">
+          <figure class="car-ph">{{pic:c-caravelle}}<span class="car-body">People carrier</span></figure>
+          <div class="car-t">
+            <p class="car-price"><span class="vh">Price </span>R749,990<span class="car-ast" aria-hidden="true">*</span></p>
+            <h3 id="car-caravelle">2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)</h3>
+            <dl class="car-spec">
+              <div><dt>Odometer</dt><dd>153,000 km</dd></div>
+              <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+              <div><dt>Fuel</dt><dd>Diesel</dd></div>
+              <div><dt>Colour</dt><dd>White</dd></div>
+            </dl>
+            <p class="car-note">Full service history with VW. Navigation, reverse camera and towbar.</p>
+            <div class="car-acts">
+              <a class="b b-dark k-press" href="{{tel}}">Call about this car</a>
+              <button class="b b-line k-press" type="button" data-finance="2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)">Apply for finance on this car</button>
+            </div>
+            <button class="car-td" type="button" data-td="2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)">Book a test drive in this car</button>
+          </div>
+        </article>
+      </li>
+    </ul>
+    <div class="empty" id="f-empty" hidden>
+      <p>No car on today's list matches all three. New stock comes in often, so call Sean on <a href="{{tel}}">{{phone}}</a> and ask, or</p>
+      <button type="button" class="b b-dark k-press" id="f-clear">Clear the filters</button>
+    </div>
+
+    <p class="dated">A sample of the cars listed on 29 December 2026: 12 of the 21 for sale that day. On the live site every car feeds in automatically from your stock list, and sold cars drop off by themselves, so a buyer only ever sees cars they can still buy. <span>*Prices do not include licence and registration or the administration fee. E&amp;OE.</span></p>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="services about trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <figure class="why-ph k-curtain">{{pic:why}}<figcaption>2016 VW Caravelle T6 2.0 BiTDI Highline 4Motion AT, R399,990, on the stock list today</figcaption></figure>
+    <div class="why-t">
+      <h2 id="why-h">Family-owned, in the heart of Durban North</h2>
+      <p class="why-lead">An independently family-owned pre-owned dealer with years of experience in the motor industry. Ask for Sean McCann.</p>
+      <ul class="why-l">
+        <li><h3>Salvage free</h3><p>Clean and verified service history.</p></li>
+        <li><h3>Finance assistance</h3><p>Finance applications available.</p></li>
+        <li><h3>Warranty and service plans</h3><p>Extended warranty and service plans available.</p></li>
+        <li><h3>Dealer support</h3><p>Honest service. Strong relationships. Better deals.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Apply for finance</h2>
+      <p class="fin-lead">Six quick answers and the dealership phones you back to take your application further.</p>
+      <ul class="fin-l">
+        <li><b>What we ask:</b> the car, your deposit, a band for your gross monthly income and how you earn it.</li>
+        <li><b>What we never ask on this form:</b> your ID number or bank details.</li>
+        <li><b>Rather talk it through?</b> Call <a href="{{tel}}" data-fix="call phone">{{phone}}</a>.</li>
+      </ul>
+    </div>
+    <form class="form" id="enquire" data-preview data-fix="form enquiry booking finance" aria-labelledby="fin-form-h">
+      <h3 id="fin-form-h">Finance pre-approval</h3>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Phone or WhatsApp number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>The car
+        <select name="car" id="fin-car"><option>Not sure yet</option><option>2022 Mercedes-Benz C200 Avantgarde AT</option><option>2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic</option><option>2024 Toyota Starlet 1.5 XI MT</option><option>2019 Nissan Micra 900T Visia</option><option>2024 Opel Grandland 1.6T Edition AT</option><option>2023 Mahindra XUV700 2.0 AX5 AT</option><option>2024 Nissan Magnite Kuro 1.0T MT</option><option>2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180</option><option>2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T</option><option>2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4×2 AT</option><option>2026 JAC X200 2.8D 68kW Dropside 4×2</option><option>2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)</option><option>Another car on the stock list</option></select>
+      </label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit"><option>No deposit</option><option>Under R20,000</option><option>R20,000 to R50,000</option><option>R50,000 to R100,000</option><option>Over R100,000</option></select>
+        </label>
+        <label>Gross monthly income
+          <select name="income"><option>Under R10,000</option><option>R10,000 to R20,000</option><option>R20,000 to R35,000</option><option>R35,000 to R50,000</option><option>Over R50,000</option></select>
+        </label>
+      </div>
+      <fieldset class="radios">
+        <legend>Employment</legend>
+        <label><input type="radio" name="employment" value="Employed" checked> Employed</label>
+        <label><input type="radio" name="employment" value="Self-employed"> Self-employed</label>
+        <label><input type="radio" name="employment" value="Pensioner"> Pensioner</label>
+      </fieldset>
+      <button class="b b-dark k-press" type="submit">Send my finance application</button>
+      <p class="form-note">Preview form. Nothing here is a credit check or an offer of finance.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="more" id="trade-in" data-fix="tradein testdrive" aria-label="Trade-in and test drive">
+  <div class="k-wrap more-in">
+    <form class="form form-light" data-preview aria-labelledby="ti-h">
+      <h2 id="ti-h">Trade in your car</h2>
+      <p class="form-lead">Tell us what you drive now and we will come back to you with a figure.</p>
+      <div class="two">
+        <label>Make<input type="text" name="make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="model" placeholder="e.g. Corolla 1.8"></label>
+      </div>
+      <div class="two">
+        <label>Year<input type="number" name="year" inputmode="numeric" min="1980" max="2027" placeholder="e.g. 2019"></label>
+        <label>Kilometres<input type="text" name="km" inputmode="numeric" placeholder="e.g. 85,000"></label>
+      </div>
+      <div class="two">
+        <label>Condition
+          <select name="condition"><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs work</option></select>
+        </label>
+        <label>Your phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label class="file">Photos of your car (optional)<input type="file" name="photos" accept="image/*" multiple></label>
+      <button class="b b-dark k-press" type="submit">Ask for a trade-in figure</button>
+      {{formmsg}}
+    </form>
+
+    <form class="form form-light" id="test-drive" data-preview aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="form-lead">Pick the car and a time that suits you. We phone to confirm.</p>
+      <label>The car
+        <select name="car" id="td-car"><option>2022 Mercedes-Benz C200 Avantgarde AT</option><option>2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic</option><option>2024 Toyota Starlet 1.5 XI MT</option><option>2019 Nissan Micra 900T Visia</option><option>2024 Opel Grandland 1.6T Edition AT</option><option>2023 Mahindra XUV700 2.0 AX5 AT</option><option>2024 Nissan Magnite Kuro 1.0T MT</option><option>2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180</option><option>2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T</option><option>2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4×2 AT</option><option>2026 JAC X200 2.8D 68kW Dropside 4×2</option><option>2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)</option></select>
+      </label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="day"></label>
+        <label>Preferred time
+          <select name="time"><option>Morning</option><option>Midday</option><option>Afternoon</option></select>
+        </label>
+      </div>
+      <label>Your phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <button class="b b-dark k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <figure class="visit-ph k-curtain">{{pic:visit}}<figcaption>2025 Hyundai H100 Bakkie 2.6D Dropside, R309,990, on the stock list today</figcaption></figure>
+    <div class="visit-card">
+      <h2 id="visit-h">Visit the forecourt</h2>
+      <p class="visit-addr">118 Adelaide Tambo Drive<br>Durban North, 4051</p>
+      <ul class="visit-l">
+        <li><span>Sean McCann</span><a href="{{tel}}" data-fix="call phone">{{phone}}</a></li>
+        <li><span>Email</span><a href="mailto:{{email}}">{{email}}</a></li>
+        <li><span>Facebook</span><a href="https://www.facebook.com/SeanMcCannMotors" rel="noopener">SeanMcCannMotors</a></li>
+      </ul>
+      <p class="visit-note">Phone Sean before you come through, so the car you want is ready to drive.</p>
+      <div class="acts map-acts">
+        <a class="b b-dark k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=118%20Adelaide%20Tambo%20Drive%2C%20Durban%20North%2C%204051" rel="noopener">Get directions</a>
+        <button class="b b-line k-press" type="button" data-map="118 Adelaide Tambo Drive, Durban North, 4051">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Found the car? Apply for finance on it.</p>
+      <p>Finance available. Extended warranty and service plan options available.</p>
+    </div>
+    <div class="acts">
+      <a class="b b-white k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <a class="foot-logo" href="#main">{{logo}}</a>
+    <p>Sean McCann Motors (Pty) Ltd, 118 Adelaide Tambo Drive, Durban North, 4051. All photos are of cars on the stock list at seanmccannmotors.co.za.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="#stock">Our cars</a>
+  <a href="#enquire" class="dock-main">Apply for finance</a>
+</nav>

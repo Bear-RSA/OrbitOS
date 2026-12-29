@@ -1,0 +1,183 @@
+{
+  "slug": "just-cars",
+  "name": "Just Cars",
+  "domain": "justcarsonline.co.za",
+  "date": "29 December 2026",
+  "deployName": "just-cars-kzn-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#137EC2",
+    "logo": "https://img.autotrader.co.za/1902123",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars in Umhlanga and Durban | Just Cars",
+    "description": "Family run used car dealer since 1989. Bakkies, SUVs, hatches and sedans at 1 Millennium Boulevard, Umhlanga and 170 West Street, Durban. Finance arranged."
+  },
+  "nav": [
+    ["#cars", "Our cars"],
+    ["#finance", "Finance"],
+    ["#trade", "Trade in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars in Umhlanga and Durban",
+    "lede": "Family run since December 1989. 96 cars listed today across our Umhlanga showroom and our West Street branch in Durban, with finance arranged through all major banks.",
+    "facts": [
+      { "icon": "pin", "text": "1 Millennium Boulevard, Umhlanga, and 170 West Street, Durban" },
+      { "icon": "phone", "text": "031 943 6170" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 943 6170",
+    "formTitle": "Apply for finance",
+    "formLead": "Tell us the car and your budget. We arrange finance through the banks and phone you back.",
+    "formNote": "No ID number or bank details at this stage.",
+    "submit": "Send my finance application",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "text" },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Under R20 000", "R20 000 to R50 000", "R50 000 to R100 000", "Over R100 000"] },
+      { "name": "income", "label": "Gross monthly income", "type": "select", "options": ["Under R10 000", "R10 000 to R20 000", "R20 000 to R35 000", "R35 000 to R50 000", "Over R50 000"] },
+      { "name": "employment", "label": "Employment", "type": "select", "options": ["Employed", "Self-employed", "Pensioner"] }
+    ]
+  },
+  "services": {
+    "heading": "Cars on the floor today",
+    "navLabel": "Our cars",
+    "intro": "A sample of the 96 cars listed on 29 December 2026, with the price, year and kilometres exactly as listed.",
+    "items": [
+      { "name": "2022 Toyota Fortuner 2.4GD-6 Auto", "line": "R 499 990, 48 000 km, automatic, diesel" },
+      { "name": "2023 Toyota Hilux 2.4GD-6 Double Cab Raider", "line": "R 499 990, 36 000 km, manual, diesel" },
+      { "name": "2022 Volkswagen Polo Vivo Hatch 1.4 Comfortline", "line": "R 219 990, 19 000 km, manual, petrol" },
+      { "name": "2024 Toyota Corolla Cross 1.8 Hybrid XS", "line": "R 349 990, 80 000 km, automatic, hybrid" },
+      { "name": "2021 Hyundai H-100 Bakkie 2.6D Deck (Aircon)", "line": "R 269 990, 62 000 km, manual, diesel" },
+      { "name": "2018 Mercedes-Benz C-Class C220d AMG Line", "line": "R 339 990, 140 000 km, automatic, diesel" },
+      { "name": "2025 Chery Tiggo 4 Pro 1.5T Elite DCT Auto", "line": "R 289 990, 19 000 km, automatic, petrol" },
+      { "name": "2022 Toyota Starlet 1.4 Xi", "line": "R 184 990, 56 000 km, manual, petrol" },
+      { "name": "2021 Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Wildtrak", "line": "R 389 990, 147 000 km, automatic, diesel" },
+      { "name": "2022 Volkswagen Polo Sedan 1.4 Trendline", "line": "R 219 990, 60 000 km, manual, petrol" },
+      { "name": "2019 BMW X5 xDrive30d M Sport", "line": "R 679 990, 116 000 km, automatic, diesel" },
+      { "name": "2023 Nissan NP200 1.6i (Aircon) Safety Pack", "line": "R 179 990, 139 000 km, manual, petrol" }
+    ]
+  },
+  "extra": {
+    "type": "branches",
+    "id": "visit",
+    "fix": "stock",
+    "heading": "Two showrooms",
+    "items": [
+      { "name": "Umhlanga", "address": "1 Millennium Boulevard, Umhlanga, Durban, 4319", "phone": "031 943 6170" },
+      { "name": "Durban branch", "address": "170 West Street, Durban", "phone": "031 943 6170" }
+    ]
+  },
+  "about": {
+    "heading": "Family run since 1989",
+    "paras": [
+      "Just Cars is a family run business. It opened its doors in December 1989 at 70 Smith Street, and owner and founder Mike Sacks has built it up ever since.",
+      "Just Cars supplies in-house finance through all major banks, and arranges the finance for you. We are affiliated with leading warranty companies that offer a variety of packages, and trade-ins are accepted."
+    ],
+    "people": [
+      { "name": "Mike Sacks", "role": "Owner and founder" }
+    ]
+  },
+  "contact": {
+    "phone": "031 943 6170",
+    "email": "calvin@justcarskzn.co.za",
+    "address": "1 Millennium Boulevard, Umhlanga, Durban, 4319",
+    "mapQuery": "1 Millennium Boulevard, Umhlanga, Durban 4319",
+    "hours": [["Monday to Friday", "09:00 to 16:30"], ["Saturday", "09:00 to 12:30"]]
+  },
+  "visit": {
+    "heading": "Visit us",
+    "intro": "Our Umhlanga showroom is at 1 Millennium Boulevard. Our Durban branch is at 170 West Street; each car says where you can view it."
+  },
+  "closing": {
+    "heading": "Found the car? Let us sort the finance.",
+    "text": "Finance arranged through all major banks, and trade-ins accepted. Call 031 943 6170 or apply online."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer looking for a used car on finance in Durban",
+    "scoreBefore": 46,
+    "issues": [
+      {
+        "title": "Every car says 'Finance facilities available', but there is no way to apply",
+        "pain": "Many buyers at these prices need finance. A buyer who is ready to apply at 21:00 on a phone has nowhere to do it, so they apply with the next dealer whose site has a form.",
+        "now": "All 96 listings on the site say 'Finance facilities available.' The About text says 'Just Cars supplies in house finance through all major banks.' There is no form anywhere on the site: not on the homepage and not on any of the five stock pages.",
+        "evidence": "Finance facilities available. (in all 96 car descriptions)  |  <form> tags on / and /page/1 to /page/5: 0",
+        "fix": "A short finance pre-approval form (name, phone, the car, deposit band, income band, employment) sits in its own section, and 'Apply for finance on this car' on every car fills the car in for you. No ID number or bank details are asked for.",
+        "target": "form"
+      },
+      {
+        "title": "96 cars, five pages and no way to narrow them down",
+        "pain": "Someone looking for a bakkie under R300 000 has to scroll through five pages of mixed cars. On a phone, most give up before page two.",
+        "now": "The only control is a sort dropdown (Default, Price low to high, Price high to low, Most recent). There is no filter for make, price or body type, and the cards show only the title, price and mileage, not the gearbox or fuel. The only button on a car is '11 Images'; there is no call or enquiry button.",
+        "evidence": "<select id=\"pageSort\" ...> Default / Price - low to high / Price - high to low / Most recent  |  Mileage: 62 000 km  |  11 Images",
+        "fix": "The stock grid filters by body type (bakkie, SUV, hatch, sedan), make and price band, and works with a thumb. Each card shows year, km, gearbox, fuel and the price as listed, with 'Apply for finance on this car', 'Call about this car' and 'Book a test drive'.",
+        "target": "stock"
+      },
+      {
+        "title": "Without 'www' the address shows an error page, and the title doesn't say used cars",
+        "pain": "Anyone who types justcarsonline.co.za, as many people do, gets a security warning and then a Microsoft '404 Web Site not found' page. Those who do arrive see 'Welcome to Just Cars Online', which tells Google and buyers nothing about used cars in Umhlanga or Durban.",
+        "now": "https://justcarsonline.co.za serves a certificate for *.azurewebsites.net and a 404 page. On www.justcarsonline.co.za the page title is 'Just Cars | South Africa', there is no meta description, and the only heading is 'Welcome to Just Cars Online'.",
+        "evidence": "justcarsonline.co.za: <title>Microsoft Azure Web App - Error 404  |  www: <title>Just Cars | South Africa</title>  <h1 class=\"e-title\">Welcome to Just Cars Online",
+        "fix": "The new site's title and first screen say used cars in Umhlanga and Durban, with the years trading, the cars in stock and both showrooms. At launch, both justcarsonline.co.za and www.justcarsonline.co.za open it on a valid certificate.",
+        "target": "title"
+      },
+      {
+        "title": "The About text is out of date and has typos",
+        "pain": "Buyers read the About to decide whether to trust a dealer with a big purchase. Numbers that don't match the stock and spelling slips make a 37-year-old family business look careless.",
+        "now": "The About still says 'over the last 34 years' (December 1989 is 37 years ago) and 'a vast range of over 150 vehicles', while 96 are listed. It also reads 'boosting a vast range', 'warranty companies whom offers' and 'packages to suite your motoring needs'. It is cut off behind a 'Read More' link at the very bottom of each page.",
+        "evidence": "Mike Sacks has (owner and founder) built Just Cars over the last 34 years ... boosting a vast range of over 150 vehicles ... whom offers a variety of packages to suite your motoring needs.",
+        "fix": "A 'Family run since 1989' section tells the real story in proofread copy: opened December 1989 at 70 Smith Street, Mike Sacks, two showrooms, finance through all major banks and trade-ins, plus the AutoTrader rating with its source.",
+        "target": "trust"
+      },
+      {
+        "title": "The West Street branch, the hours and a map are missing",
+        "pain": "50 of the 96 listings say the car is at the Durban branch, but a buyer can't find that address until they open a car's description, and nothing says when you are open. Some will drive to the wrong showroom, or not come at all.",
+        "now": "The footer lists only 1 Millennium Boulevard, Umhlanga. The West Street branch appears only inside car descriptions. No hours and no map appear on the site; the hours are published only on the AutoTrader dealer page.",
+        "evidence": "**Vehicle can be viewed at our Durban Branch, 170 West Street.**  (inside car descriptions only)  |  footer: 1 Millennium Boulevard / Umhlanga / Durban / KwaZulu-Natal / 4319",
+        "fix": "'Visit us' shows both showrooms with photos, addresses, directions and a map, the trading hours, and tap-to-call. Cars that are at West Street say so on the card.",
+        "target": "contact"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1 Millennium Boulevard, Umhlanga, Durban, 4319",
+    "contact": {
+      "name": "Mike Sacks",
+      "role": "Owner and founder",
+      "salutation": "Dear Mr Sacks"
+    },
+    "contactRoute": "Mike Sacks is named as owner and founder in the About text on https://www.justcarsonline.co.za and on the AutoTrader dealer page https://www.autotrader.co.za/dealer/just-cars/2377. The only published email is calvin@justcarskzn.co.za (role not stated); phone 031 943 6170.",
+    "headline": "Turn 'Finance facilities available' into finance applications",
+    "subhead": "Thirty-seven years, two showrooms and 96 well photographed cars. But the site has no finance form, no filters and no call button on a car, and the address without 'www' shows an error page.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at justcarsonline.co.za as a buyer looking for a used car on finance would, on a phone.",
+      "Here is what stands between that buyer and a finance application, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photographs of every car on your showroom floors, with the Just Cars plate on each, are better than most dealers manage. The new site puts them first."
+    ],
+    "plan": [
+      "A first screen that says used cars in Umhlanga and Durban, with your years trading, cars in stock and both showrooms, and Apply for finance and Call buttons.",
+      "A stock grid that filters by body type, make and price, fed from your AutoTrader listings, with Apply for finance and Call on every car.",
+      "A finance pre-approval form, plus trade-in and test drive requests, that land in your inbox.",
+      "Both showrooms with directions, a map, trading hours and tap-to-call.",
+      "One address that works with and without 'www', and a title Google can rank for used cars in Durban."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test drive requests arrive with the buyer's number and the car, so a salesperson can call back the same day." }
+    ]
+  }
+}

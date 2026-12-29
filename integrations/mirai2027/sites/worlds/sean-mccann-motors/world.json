@@ -1,0 +1,155 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "r-merc",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/1-1.jpeg",
+      "sizes": "100vw",
+      "alt": "White 2022 Mercedes-Benz C200 sedan, front three-quarter view, parked on tar in front of a white single-storey building",
+      "priority": true,
+      "source": "https://seanmccannmotors.co.za/2022mercedesbenzc200white/"
+    },
+    {
+      "name": "r-micra",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-4.jpg",
+      "sizes": "100vw",
+      "alt": "Orange 2019 Nissan Micra hatchback, front three-quarter view, under a blue sky",
+      "source": "https://seanmccannmotors.co.za/2019nissanmicraorange/"
+    },
+    {
+      "name": "r-ranger",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1.jpeg",
+      "sizes": "100vw",
+      "alt": "Silver 2019 Ford Ranger Wildtrak double cab bakkie with a canopy and dark alloy wheels",
+      "source": "https://seanmccannmotors.co.za/2019fordrangerdcsilver/"
+    },
+    {
+      "name": "r-discovery",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-3.jpeg",
+      "sizes": "100vw",
+      "alt": "Silver 2020 Land Rover Discovery Sport SUV, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2020landroverdiscoverysilver/"
+    },
+    {
+      "name": "r-magnite",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-1.jpeg",
+      "sizes": "100vw",
+      "alt": "Black 2024 Nissan Magnite Kuro compact SUV with black alloy wheels, on gravel",
+      "source": "https://seanmccannmotors.co.za/2024nissanmagniteblack/"
+    },
+    {
+      "name": "c-merc",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/1-1.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2022 Mercedes-Benz C200 sedan, front three-quarter view, parked on tar in front of a white single-storey building",
+      "source": "https://seanmccannmotors.co.za/2022mercedesbenzc200white/"
+    },
+    {
+      "name": "c-audi",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-3.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Pale silver 2025 Audi A1 Sportback hatchback, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2025audia1silver/"
+    },
+    {
+      "name": "c-starlet",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/1-3.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2024 Toyota Starlet hatchback, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2024toyotastarletwhite/"
+    },
+    {
+      "name": "c-micra",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-4.jpg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Orange 2019 Nissan Micra hatchback, front three-quarter view, under a blue sky",
+      "source": "https://seanmccannmotors.co.za/2019nissanmicraorange/"
+    },
+    {
+      "name": "c-grandland",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/1.jpg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2024 Opel Grandland SUV with a black roof, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2024opelgrandlandwhite/"
+    },
+    {
+      "name": "c-xuv700",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-4.jpg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Silver 2023 Mahindra XUV700 SUV, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2023mahindraxuv700silver/"
+    },
+    {
+      "name": "c-magnite",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-1.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Black 2024 Nissan Magnite Kuro compact SUV with black alloy wheels, on gravel",
+      "source": "https://seanmccannmotors.co.za/2024nissanmagniteblack/"
+    },
+    {
+      "name": "c-discovery",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-3.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Silver 2020 Land Rover Discovery Sport SUV, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2020landroverdiscoverysilver/"
+    },
+    {
+      "name": "c-amarok",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-7.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Grey 2022 Volkswagen Amarok double cab bakkie, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2022vwamarokgrey/"
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1.jpeg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "Silver 2019 Ford Ranger Wildtrak double cab bakkie with a canopy and dark alloy wheels",
+      "source": "https://seanmccannmotors.co.za/2019fordrangerdcsilver/"
+    },
+    {
+      "name": "c-jac",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-6.jpg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2026 JAC X200 dropside truck, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2026jacx200white/"
+    },
+    {
+      "name": "c-caravelle",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/0-1.jpg",
+      "max": 960,
+      "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
+      "alt": "White 2021 Volkswagen T6.1 Caravelle people carrier, front three-quarter view",
+      "source": "https://seanmccannmotors.co.za/2021vwcaravellewhite/"
+    },
+    {
+      "name": "why",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/08/1.jpeg",
+      "sizes": "(min-width: 960px) 56vw, 100vw",
+      "alt": "White 2016 Volkswagen Caravelle T6 people carrier parked in front of a white single-storey building, with other cars alongside",
+      "source": "https://seanmccannmotors.co.za/2016vwcaravellewhite/"
+    },
+    {
+      "name": "visit",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/1.jpg",
+      "sizes": "(min-width: 980px) 56vw, 100vw",
+      "alt": "White 2025 Hyundai H100 dropside bakkie with a canopy, parked on tar in front of a white single-storey building under a blue sky",
+      "source": "https://seanmccannmotors.co.za/2025hyundaih100white/"
+    }
+  ]
+}

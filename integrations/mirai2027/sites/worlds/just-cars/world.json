@@ -1,0 +1,162 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "floor",
+      "src": "https://img.autotrader.co.za/32609567",
+      "alt": "A bright Just Cars showroom floor: rows of white cars under strip lights, small South African flags on their mirrors",
+      "sizes": "100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "priority": true,
+      "max": 1920
+    },
+    {
+      "name": "building",
+      "src": "https://img.autotrader.co.za/32607342",
+      "alt": "The Just Cars Umhlanga building: four storeys of glass and white walls, the blue Just Cars sign over the showroom windows and a palm in front",
+      "sizes": "100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1920
+    },
+    {
+      "name": "floor2",
+      "src": "https://img.autotrader.co.za/32609639",
+      "alt": "Showroom floor with a white Mercedes-Benz, a silver Audi and a white Mini at the front",
+      "sizes": "100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1920
+    },
+    {
+      "name": "r-fortuner",
+      "src": "https://img.autotrader.co.za/51628095",
+      "alt": "The grey 2022 Toyota Fortuner on the showroom floor",
+      "sizes": "100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1440
+    },
+    {
+      "name": "r-hilux",
+      "src": "https://img.autotrader.co.za/51019183",
+      "alt": "The white 2023 Toyota Hilux Raider double cab on the showroom floor",
+      "sizes": "100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1440
+    },
+    {
+      "name": "sign",
+      "src": "https://img.autotrader.co.za/32609578",
+      "alt": "The Just Cars sign above the glass showroom front in Umhlanga, aloes in the bed below",
+      "sizes": "(min-width: 960px) 44vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1619
+    },
+    {
+      "name": "west",
+      "src": "https://img.autotrader.co.za/38958838",
+      "alt": "The Just Cars Durban branch on West Street: an arched glass hall with the blue Just Cars sign and cars parked inside",
+      "sizes": "(min-width: 960px) 50vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 1920
+    },
+    {
+      "name": "c-fortuner",
+      "src": "https://img.autotrader.co.za/51628095",
+      "alt": "The grey 2022 Toyota Fortuner on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://img.autotrader.co.za/51019183",
+      "alt": "The white 2023 Toyota Hilux on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-vivo",
+      "src": "https://img.autotrader.co.za/49470698",
+      "alt": "The silver 2022 Volkswagen Polo Vivo Hatch on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-cross",
+      "src": "https://img.autotrader.co.za/50061827",
+      "alt": "The white 2024 Toyota Corolla Cross on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-h100",
+      "src": "https://img.autotrader.co.za/53037377",
+      "alt": "The white 2021 Hyundai H-100 Bakkie on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-c220d",
+      "src": "https://img.autotrader.co.za/52858682",
+      "alt": "The grey 2018 Mercedes-Benz C-Class on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-tiggo",
+      "src": "https://img.autotrader.co.za/52740284",
+      "alt": "The silver 2025 Chery Tiggo 4 Pro on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-starlet",
+      "src": "https://img.autotrader.co.za/43684273",
+      "alt": "The white 2022 Toyota Starlet on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://img.autotrader.co.za/45653220",
+      "alt": "The white 2021 Ford Ranger on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-polo",
+      "src": "https://img.autotrader.co.za/51749886",
+      "alt": "The white 2022 Volkswagen Polo Sedan on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-x5",
+      "src": "https://img.autotrader.co.za/50786963",
+      "alt": "The white 2019 BMW X5 on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    },
+    {
+      "name": "c-np200",
+      "src": "https://img.autotrader.co.za/52948761",
+      "alt": "The white 2023 Nissan NP200 on the showroom floor, with the Just Cars plate on the front",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 100vw",
+      "source": "Just Cars dealer gallery / listing photo, served from img.autotrader.co.za (also on www.justcarsonline.co.za)",
+      "max": 960
+    }
+  ]
+}

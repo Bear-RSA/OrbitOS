@@ -1,0 +1,155 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "floor",
+      "src": "https://ezeecars.co.za/rec/home/0/0.jpg",
+      "sizes": "(max-width: 640px) 160vw, 150vw",
+      "max": 1920,
+      "priority": true,
+      "focus": "42% 40%",
+      "alt": "The showroom floor: white cars with red bows in front of the brushed-steel Ezee Cars logo wall",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "bows",
+      "src": "https://ezeecars.co.za/rec/home/0/1.jpg",
+      "sizes": "(min-width: 900px) 58vw, 100vw",
+      "max": 1920,
+      "alt": "A white Polo and a BMW 3 Series with red bows on the showroom floor",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "bmw",
+      "src": "https://ezeecars.co.za/rec/general/6.jpg",
+      "sizes": "(max-width: 640px) 160vw, 150vw",
+      "max": 1920,
+      "alt": "A white BMW 3 Series with a red bow and grey satin on the bonnet",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "line",
+      "src": "https://ezeecars.co.za/rec/general/5.jpg",
+      "sizes": "(max-width: 640px) 160vw, 150vw",
+      "max": 1920,
+      "alt": "A line of cars with red bows on the white tiled showroom floor, under the Ezee Cars sign",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "wall",
+      "src": "https://ezeecars.co.za/rec/home/0/3.jpg",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 1920,
+      "alt": "The brushed-steel Ezee Cars logo on a timber-slatted wall",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "cabin",
+      "src": "https://ezeecars.co.za/rec/general/7.jpg",
+      "sizes": "(min-width: 900px) 30vw, 70vw",
+      "max": 1920,
+      "alt": "The cabin of a BMW on the floor: leather steering wheel, gear selector and dashboard",
+      "source": "client site ezeecars.co.za (home page slider and banners)"
+    },
+    {
+      "name": "car-rav4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG1.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598"
+    },
+    {
+      "name": "car-hilux",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG23.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602"
+    },
+    {
+      "name": "car-dmax",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG47.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2021 Isuzu D-Max 300 LX Auto Extended Cab, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445"
+    },
+    {
+      "name": "car-np200",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG17.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2024 Nissan NP200 1.6 A/C Safety Pack, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545"
+    },
+    {
+      "name": "car-vivo",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG18.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369"
+    },
+    {
+      "name": "car-i20",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG18.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2024 Hyundai i20 1.4 Premium Auto, silver, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548"
+    },
+    {
+      "name": "car-gti",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG15.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136"
+    },
+    {
+      "name": "car-polo-gp",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG1.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2021 Volkswagen Polo GP 1.6 Comfortline, white, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594"
+    },
+    {
+      "name": "car-c200",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG37.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2018 Mercedes-Benz C-Class C200 Auto, silver, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19"
+    },
+    {
+      "name": "car-brezza",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG1.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2022 Suzuki Vitara Brezza 1.5 GL, blue, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482"
+    },
+    {
+      "name": "car-xtrail",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG2.JPG",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2019 Nissan X-Trail 1.6 Tekna 4x4, orange, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595"
+    },
+    {
+      "name": "car-x3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG1.jpg",
+      "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
+      "max": 1024,
+      "alt": "2023 BMW X3 xDrive20d M Sport (G01), black, photographed in the Ezee Cars showroom",
+      "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457"
+    }
+  ]
+}

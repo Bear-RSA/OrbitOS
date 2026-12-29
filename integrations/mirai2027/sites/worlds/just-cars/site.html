@@ -1,0 +1,430 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#cars">Our cars</a><a href="#finance">Finance</a><a href="#trade">Trade in</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-white top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="left" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-reel" data-k-reel>{{pic:floor data-pos-m="50% 62%"}}{{pic:building data-pos-m="38% 60%"}}{{pic:floor2 data-pos-m="40% 66%"}}{{pic:r-fortuner data-pos-m="50% 58%"}}{{pic:r-hilux data-pos-m="46% 58%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 data-enter style="--d:0">Used cars in Umhlanga and Durban</h1>
+    <p class="hero-fact" data-enter style="--d:90">Family run since December 1989. 96 cars listed today across our Umhlanga showroom and our West Street branch, with finance arranged through all major banks.</p>
+    <ul class="k-proof hero-proof" data-enter style="--d:130" aria-label="About Just Cars">
+      <li>Family run since 1989</li>
+      <li>96 cars listed<span class="d-only">today</span></li>
+      <li>Umhlanga and West Street</li>
+    </ul>
+    <div class="acts hero-acts" data-enter style="--d:160">
+      <a class="b b-white b-main k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      <a class="b b-ghost b-cars k-press" href="#cars">See our cars</a>
+    </div>
+  </div>
+  <div class="finder" aria-label="Jump to a body type">
+    <div class="k-wrap finder-in">
+      <p class="finder-q">What are you looking for?</p>
+      <div class="finder-b">
+        <button type="button" class="fb k-press" data-go="bakkie">Bakkies</button>
+        <button type="button" class="fb k-press" data-go="suv">SUVs</button>
+        <button type="button" class="fb k-press" data-go="hatch">Hatches</button>
+        <button type="button" class="fb k-press" data-go="sedan">Sedans</button>
+        <button type="button" class="fb fb-all k-press" data-go="all">All the cars</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="cars" data-fix="stock services pages seo" aria-labelledby="cars-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="cars-h">Cars on the floor today</h2>
+      <p>Real cars from our two showrooms, with the price, year and kilometres exactly as listed. Every one can be bought on finance, and we take trade-ins.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" data-body="all" aria-pressed="true">All</button>
+        <button type="button" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" data-body="hatch" aria-pressed="false">Hatches</button>
+        <button type="button" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <label class="sel">Make
+        <select id="f-make">
+          <option value="all">All makes</option>
+          <option>BMW</option><option>Chery</option><option>Ford</option><option>Hyundai</option><option>Mercedes-Benz</option><option>Nissan</option><option>Toyota</option><option>Volkswagen</option>
+        </select>
+      </label>
+      <label class="sel">Price
+        <select id="f-band">
+          <option value="all">Any price</option>
+          <option value="u200">Under R200 000</option>
+          <option value="200-300">R200 000 to R300 000</option>
+          <option value="300-450">R300 000 to R450 000</option>
+          <option value="o450">Over R450 000</option>
+        </select>
+      </label>
+      <p class="count" aria-live="polite"><b id="f-n">12</b> of 12 shown</p>
+    </div>
+
+    <div class="grid">
+      <article class="car" data-body="suv" data-make="Toyota" data-band="o450" data-price="499990">
+        <figure class="car-ph">{{pic:c-fortuner}}<p class="plate"><span class="vh">Price </span>R 499 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Toyota Fortuner</h3>
+          <p class="car-var">2.4GD-6 Auto</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>48 000 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2022 Toyota Fortuner 2.4GD-6 Auto, R 499 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2022 Toyota Fortuner">Call about this car</a>
+            <button type="button" class="car-td" data-td="2022 Toyota Fortuner 2.4GD-6 Auto">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="bakkie" data-make="Toyota" data-band="o450" data-price="499990">
+        <figure class="car-ph">{{pic:c-hilux}}<p class="plate"><span class="vh">Price </span>R 499 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2023</span> Toyota Hilux</h3>
+          <p class="car-var">2.4GD-6 Double Cab Raider</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>36 000 km</li><li>Manual</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2023 Toyota Hilux 2.4GD-6 Double Cab Raider, R 499 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2023 Toyota Hilux">Call about this car</a>
+            <button type="button" class="car-td" data-td="2023 Toyota Hilux 2.4GD-6 Double Cab Raider">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="hatch" data-make="Volkswagen" data-band="200-300" data-price="219990">
+        <figure class="car-ph">{{pic:c-vivo}}<p class="plate"><span class="vh">Price </span>R 219 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Volkswagen Polo Vivo Hatch</h3>
+          <p class="car-var">1.4 Comfortline</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>19 000 km</li><li>Manual</li><li>Petrol</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2022 Volkswagen Polo Vivo Hatch 1.4 Comfortline, R 219 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2022 Volkswagen Polo Vivo Hatch">Call about this car</a>
+            <button type="button" class="car-td" data-td="2022 Volkswagen Polo Vivo Hatch 1.4 Comfortline">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="suv" data-make="Toyota" data-band="300-450" data-price="349990">
+        <figure class="car-ph">{{pic:c-cross}}<p class="plate"><span class="vh">Price </span>R 349 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2024</span> Toyota Corolla Cross</h3>
+          <p class="car-var">1.8 Hybrid XS</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>80 000 km</li><li>Automatic</li><li>Hybrid</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2024 Toyota Corolla Cross 1.8 Hybrid XS, R 349 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2024 Toyota Corolla Cross">Call about this car</a>
+            <button type="button" class="car-td" data-td="2024 Toyota Corolla Cross 1.8 Hybrid XS">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="bakkie" data-make="Hyundai" data-band="200-300" data-price="269990">
+        <figure class="car-ph">{{pic:c-h100}}<span class="car-at">At West Street</span><p class="plate"><span class="vh">Price </span>R 269 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2021</span> Hyundai H-100 Bakkie</h3>
+          <p class="car-var">2.6D Deck (Aircon)</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>62 000 km</li><li>Manual</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2021 Hyundai H-100 Bakkie 2.6D Deck (Aircon), R 269 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2021 Hyundai H-100 Bakkie">Call about this car</a>
+            <button type="button" class="car-td" data-td="2021 Hyundai H-100 Bakkie 2.6D Deck (Aircon)">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="sedan" data-make="Mercedes-Benz" data-band="300-450" data-price="339990">
+        <figure class="car-ph">{{pic:c-c220d}}<p class="plate"><span class="vh">Price </span>R 339 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2018</span> Mercedes-Benz C-Class</h3>
+          <p class="car-var">C220d AMG Line</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>140 000 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2018 Mercedes-Benz C-Class C220d AMG Line, R 339 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2018 Mercedes-Benz C-Class">Call about this car</a>
+            <button type="button" class="car-td" data-td="2018 Mercedes-Benz C-Class C220d AMG Line">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="suv" data-make="Chery" data-band="200-300" data-price="289990">
+        <figure class="car-ph">{{pic:c-tiggo}}<p class="plate"><span class="vh">Price </span>R 289 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2025</span> Chery Tiggo 4 Pro</h3>
+          <p class="car-var">1.5T Elite DCT Auto</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>19 000 km</li><li>Automatic</li><li>Petrol</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2025 Chery Tiggo 4 Pro 1.5T Elite DCT Auto, R 289 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2025 Chery Tiggo 4 Pro">Call about this car</a>
+            <button type="button" class="car-td" data-td="2025 Chery Tiggo 4 Pro 1.5T Elite DCT Auto">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="hatch" data-make="Toyota" data-band="u200" data-price="184990">
+        <figure class="car-ph">{{pic:c-starlet}}<span class="car-at">At West Street</span><p class="plate"><span class="vh">Price </span>R 184 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Toyota Starlet</h3>
+          <p class="car-var">1.4 Xi</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>56 000 km</li><li>Manual</li><li>Petrol</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2022 Toyota Starlet 1.4 Xi, R 184 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2022 Toyota Starlet">Call about this car</a>
+            <button type="button" class="car-td" data-td="2022 Toyota Starlet 1.4 Xi">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="bakkie" data-make="Ford" data-band="300-450" data-price="389990">
+        <figure class="car-ph">{{pic:c-ranger}}<p class="plate"><span class="vh">Price </span>R 389 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2021</span> Ford Ranger</h3>
+          <p class="car-var">2.0Bi-Turbo Double Cab Hi-Rider Wildtrak</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>147 000 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2021 Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Wildtrak, R 389 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2021 Ford Ranger">Call about this car</a>
+            <button type="button" class="car-td" data-td="2021 Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Wildtrak">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="sedan" data-make="Volkswagen" data-band="200-300" data-price="219990">
+        <figure class="car-ph">{{pic:c-polo}}<span class="car-at">At West Street</span><p class="plate"><span class="vh">Price </span>R 219 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Volkswagen Polo Sedan</h3>
+          <p class="car-var">1.4 Trendline</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>60 000 km</li><li>Manual</li><li>Petrol</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2022 Volkswagen Polo Sedan 1.4 Trendline, R 219 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2022 Volkswagen Polo Sedan">Call about this car</a>
+            <button type="button" class="car-td" data-td="2022 Volkswagen Polo Sedan 1.4 Trendline">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="suv" data-make="BMW" data-band="o450" data-price="679990">
+        <figure class="car-ph">{{pic:c-x5}}<p class="plate"><span class="vh">Price </span>R 679 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2019</span> BMW X5</h3>
+          <p class="car-var">xDrive30d M Sport</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>116 000 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2019 BMW X5 xDrive30d M Sport, R 679 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2019 BMW X5">Call about this car</a>
+            <button type="button" class="car-td" data-td="2019 BMW X5 xDrive30d M Sport">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+      <article class="car" data-body="bakkie" data-make="Nissan" data-band="u200" data-price="179990">
+        <figure class="car-ph">{{pic:c-np200}}<span class="car-at">At West Street</span><p class="plate"><span class="vh">Price </span>R 179 990</p></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2023</span> Nissan NP200</h3>
+          <p class="car-var">1.6i (Aircon) Safety Pack</p>
+          <ul class="car-spec" aria-label="Kilometres, gearbox and fuel"><li>139 000 km</li><li>Manual</li><li>Petrol</li></ul>
+          <div class="car-acts">
+            <button type="button" class="b b-fill k-press" data-fin="2023 Nissan NP200 1.6i (Aircon) Safety Pack, R 179 990">Apply for finance on this car</button>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone" aria-label="Call about the 2023 Nissan NP200">Call about this car</a>
+            <button type="button" class="car-td" data-td="2023 Nissan NP200 1.6i (Aircon) Safety Pack">Book a test drive</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="none" hidden>
+      <p>None of the cars on this page match. Clear the filters, or call <a href="{{tel}}">{{phone}}</a>: we have 96 cars listed.</p>
+      <button type="button" class="b b-line k-press" data-clear>Clear the filters</button>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your AutoTrader listings, and sold cars drop off.</p>
+      <a class="b b-line k-press" href="https://www.autotrader.co.za/dealer/just-cars/2377?category=Cars" rel="noopener">See all 96 cars on AutoTrader</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" data-fix="form enquiry booking finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance through all major banks</h2>
+      <p class="fin-lead">Just Cars supplies in-house finance through all major banks. Tell us the car and your budget, and we arrange the finance through the banks, saving you the time and effort.</p>
+      <ul class="fin-pts">
+        <li><b>Pick a car</b><span>Tap 'Apply for finance on this car' on any car and it fills in here. Or type what you're after.</span></li>
+        <li><b>Give us two bands</b><span>Your deposit and gross monthly income. No ID number or bank details at this stage.</span></li>
+        <li><b>We go to the banks</b><span>We take your application to the banks for you, and phone you back.</span></li>
+      </ul>
+
+      <div class="est" role="group" aria-labelledby="est-h">
+        <h3 id="est-h">Estimate a repayment</h3>
+        <div class="est-f">
+          <label>Car price (R)<input type="number" id="e-price" inputmode="numeric" min="0" step="1000" placeholder="e.g. 219990"></label>
+          <label>Deposit (R)<input type="number" id="e-dep" inputmode="numeric" min="0" step="1000" placeholder="e.g. 20000"></label>
+          <label>Interest rate (%)<input type="number" id="e-rate" inputmode="decimal" min="0" max="40" step="0.25" placeholder="e.g. 13%"></label>
+          <label>Term
+            <select id="e-term"><option value="48">48 months</option><option value="60">60 months</option><option value="72" selected>72 months</option></select>
+          </label>
+        </div>
+        <p class="est-out" aria-live="polite"><span id="e-out">Enter a price and a rate to see an estimate.</span></p>
+        <p class="est-note">Estimate only. Your bank sets the rate and term.</p>
+      </div>
+    </div>
+
+    <form class="form fin-form" id="enquire" data-preview aria-labelledby="enq-h">
+      <h3 id="enq-h">Apply for finance</h3>
+      <p class="form-lead">Six quick answers. We phone you back.</p>
+      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Phone or WhatsApp number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>The car<input type="text" name="car" placeholder="Pick a car above, or type e.g. a bakkie under R300 000"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit" required><option value="">Choose</option><option>No deposit</option><option>Under R20 000</option><option>R20 000 to R50 000</option><option>R50 000 to R100 000</option><option>Over R100 000</option></select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required><option value="">Choose</option><option>Under R10 000</option><option>R10 000 to R20 000</option><option>R20 000 to R35 000</option><option>R35 000 to R50 000</option><option>Over R50 000</option></select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label><input type="radio" name="employment" value="Employed" required> Employed</label>
+        <label><input type="radio" name="employment" value="Self-employed"> Self-employed</label>
+        <label><input type="radio" name="employment" value="Pensioner"> Pensioner</label>
+      </fieldset>
+      <button class="b b-fill k-press" type="submit">Send my finance application</button>
+      <p class="form-note">We never ask for your ID number or bank details on this form. Rather talk now? Call <a href="{{tel}}">{{phone}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="more" id="trade" aria-labelledby="trade-h">
+  <figure class="more-ph">{{pic:west}}</figure>
+  <div class="k-wrap more-in">
+    <form class="form trade" id="trade-in" data-preview data-fix="trade" aria-labelledby="trade-h">
+      <h2 id="trade-h">Trade in your car</h2>
+      <p class="form-lead">Trade-ins are accepted. Tell us about your car and we phone you with a valuation.</p>
+      <div class="two">
+        <label>Make<input type="text" name="make" placeholder="e.g. Toyota" required></label>
+        <label>Model<input type="text" name="model" placeholder="e.g. Corolla 1.6" required></label>
+      </div>
+      <div class="two">
+        <label>Year<input type="number" name="year" inputmode="numeric" min="1980" max="2027" placeholder="e.g. 2018" required></label>
+        <label>Kilometres<input type="number" name="km" inputmode="numeric" min="0" step="1000" placeholder="e.g. 98000" required></label>
+      </div>
+      <div class="two">
+        <label>Condition
+          <select name="condition" required><option value="">Choose</option><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs work</option></select>
+        </label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label class="file">Photos (optional)<input type="file" name="photos" accept="image/*" multiple></label>
+      <button class="b b-fill k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="form drive" id="drive" data-preview data-fix="booking" aria-labelledby="drive-h">
+      <h2 id="drive-h">Book a test drive</h2>
+      <p class="form-lead">Pick the car and a time. We phone you to confirm.</p>
+      <label>The car
+        <select name="car" required><option value="">Choose a car</option><option>2022 Toyota Fortuner 2.4GD-6 Auto</option><option>2023 Toyota Hilux 2.4GD-6 Double Cab Raider</option><option>2022 Volkswagen Polo Vivo Hatch 1.4 Comfortline</option><option>2024 Toyota Corolla Cross 1.8 Hybrid XS</option><option>2021 Hyundai H-100 Bakkie 2.6D Deck (Aircon)</option><option>2018 Mercedes-Benz C-Class C220d AMG Line</option><option>2025 Chery Tiggo 4 Pro 1.5T Elite DCT Auto</option><option>2022 Toyota Starlet 1.4 Xi</option><option>2021 Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Wildtrak</option><option>2022 Volkswagen Polo Sedan 1.4 Trendline</option><option>2019 BMW X5 xDrive30d M Sport</option><option>2023 Nissan NP200 1.6i (Aircon) Safety Pack</option><option>Another car from your stock</option></select>
+      </label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="day" required></label>
+        <label>Time
+          <select name="time" required><option value="">Choose</option><option>09:00 to 11:00</option><option>11:00 to 13:00</option><option>13:00 to 15:00</option><option>15:00 to 16:30</option></select>
+        </label>
+      </div>
+      <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+      <button class="b b-fill k-press" type="submit">Book my test drive</button>
+      <p class="form-note">Saturdays we are open 09:00 to 12:30.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <figure class="why-ph k-curtain">{{pic:building sizes="(min-width: 960px) 52vw, 100vw"}}<figcaption>Just Cars, 1 Millennium Boulevard, Umhlanga</figcaption></figure>
+    <div class="why-t">
+      <h2 id="why-h">Family run since 1989</h2>
+      <p class="why-lead">Just Cars opened its doors in December 1989 at 70 Smith Street. Owner and founder Mike Sacks has built it up ever since, with a strong sales team and admin staff across two showrooms.</p>
+      <dl class="facts">
+        <div><dt>December 1989</dt><dd>Opened at 70 Smith Street</dd></div>
+        <div><dt>Two showrooms</dt><dd>1 Millennium Boulevard, Umhlanga, and 170 West Street, Durban</dd></div>
+        <div><dt>Finance</dt><dd>In-house finance through all major banks</dd></div>
+        <div><dt>Warranty</dt><dd>Affiliated with leading warranty companies, with a variety of packages</dd></div>
+        <div><dt>Trade-ins</dt><dd>Accepted</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="k-wrap">
+    <div class="rate">
+      <p class="rate-n"><b>3.9</b><span>stars from 35 reviewers on AutoTrader</span></p>
+      <blockquote class="rate-q">
+        <p>"Great Service, helpful Staff."</p>
+        <footer>AutoTrader Customer, 5 stars, 7 January 2026</footer>
+      </blockquote>
+      <a class="rate-l" href="https://www.autotrader.co.za/dealer/just-cars/2377?category=Cars#Reviews" rel="noopener">Read the reviews on AutoTrader</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap">
+    <div class="visit-head">
+      <h2 id="visit-h">Visit us</h2>
+      <div class="hours">
+        <h3>Trading hours</h3>
+        <dl><div><dt>Monday to Friday</dt><dd>09:00 to 16:30</dd></div><div><dt>Saturday</dt><dd>09:00 to 12:30</dd></div></dl>
+      </div>
+    </div>
+    <div class="br">
+      <article class="br-c">
+        <figure class="br-ph">{{pic:sign}}</figure>
+        <h3>Umhlanga</h3>
+        <p>1 Millennium Boulevard, Umhlanga, Durban, 4319</p>
+        <p class="br-tel"><a href="{{tel}}" data-fix="call phone">{{phone}}</a><a href="mailto:{{email}}">{{email}}</a></p>
+        <div class="acts br-acts">
+          <a class="b b-line k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=1%20Millennium%20Boulevard%2C%20Umhlanga%2C%20Durban%204319" rel="noopener">Directions</a>
+          <button class="b b-line k-press" type="button" data-map="1 Millennium Boulevard, Umhlanga, Durban 4319">Show the map</button>
+        </div>
+      </article>
+      <article class="br-c">
+        <figure class="br-ph br-west">{{pic:west sizes="(min-width: 960px) 44vw, 100vw"}}</figure>
+        <h3>Durban branch</h3>
+        <p>170 West Street, Durban. Cars marked 'At West Street' are here.</p>
+        <p class="br-tel"><a href="{{tel}}">{{phone}}</a></p>
+        <div class="acts br-acts">
+          <a class="b b-line k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=170%20West%20Street%2C%20Durban" rel="noopener">Directions</a>
+          <button class="b b-line k-press" type="button" data-map="170 West Street, Durban">Show the map</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Found the car? Let us sort the finance.</p>
+      <p>Finance arranged through all major banks, and trade-ins accepted.</p>
+    </div>
+    <div class="acts">
+      <a class="b b-white k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <a class="foot-logo" href="#main">{{logo}}</a>
+    <p>Just Cars. 1 Millennium Boulevard, Umhlanga, Durban, 4319, and 170 West Street, Durban. <a href="mailto:{{email}}">{{email}}</a></p>
+    <p class="foot-src">Car and showroom photos are Just Cars' own, from their listings.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="#cars">Cars</a>
+  <a href="#enquire" class="dock-book">Apply for finance</a>
+</nav>

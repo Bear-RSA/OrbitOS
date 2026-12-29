@@ -1,0 +1,176 @@
+{
+  "slug": "crescent-car-sales",
+  "name": "Crescent Car Sales",
+  "domain": "crescentcars.co.za",
+  "date": "29 December 2026",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "deployName": "crescent-cars-preview",
+  "brand": {
+    "primary": "#ff6c0a",
+    "logo": "https://crescentcars.co.za/rec/general/CrescentLogo1.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars in Pietermaritzburg | Crescent Car Sales",
+    "description": "Used cars, bakkies and SUVs at 111 Langalibalele Street, Pietermaritzburg. Finance with all major banks, trade-ins welcome. Call 033 345 5570."
+  },
+  "nav": [
+    ["#stock", "Our cars"],
+    ["#finance", "Finance"],
+    ["#trade", "Trade-in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars in Pietermaritzburg",
+    "lede": "139 cars listed today at 111 Langalibalele Street. Finance is available with all major banks, trade-ins are welcome and we deliver country-wide.",
+    "image": "https://crescentcars.co.za/rec/home/0/0.jpg",
+    "crop": { "left": 0.565 },
+    "imageAlt": "The Crescent Car Sales forecourt on Langalibalele Street, cars parked under the canopy",
+    "facts": [
+      { "icon": "pin", "text": "111 / 458 Langalibalele Street, Pietermaritzburg" },
+      { "icon": "phone", "text": "033 345 5570" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 17:00, Sat 09:00 to 14:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 033 345 5570",
+    "formTitle": "Check your finance first",
+    "formLead": "Tell us the car and a rough budget. We phone you back about finance before you come in.",
+    "formNote": "No ID number or bank details on this form.",
+    "submit": "Send my finance request",
+    "dock": "Our cars",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "text" },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Under R20,000", "R20,000 to R50,000", "R50,000 to R100,000", "Over R100,000"] }
+    ]
+  },
+  "services": {
+    "heading": "Why buy here",
+    "navLabel": "Why buy here",
+    "intro": "Crescent Car Sales has served Pietermaritzburg for over 40 years.",
+    "items": [
+      { "name": "Used cars, bakkies and SUVs", "line": "139 cars listed on crescentcars.co.za on 29 December 2026, from a 1960 Mercedes-Benz Ponton to a 2026 Polo Vivo." },
+      { "name": "Finance", "line": "Available with all major banks." },
+      { "name": "Trade-ins", "line": "Trade-ins are welcome, and you can sell your car to us." },
+      { "name": "Delivery", "line": "We deliver vehicles country-wide." },
+      { "name": "Test drives", "line": "Book a test drive on any car on the list." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Makes on the list today",
+    "intro": "139 cars listed on crescentcars.co.za on 29 December 2026.",
+    "items": ["Toyota", "Volkswagen", "Mercedes-Benz", "BMW", "Land Rover", "Nissan", "Isuzu", "Ford", "Suzuki", "Hyundai", "Porsche", "Jaguar", "Renault", "Audi", "Lexus", "Subaru"]
+  },
+  "about": {
+    "heading": "Over 40 years in Pietermaritzburg",
+    "paras": [
+      "We are your local used car dealership, serving the community for over 40 years. The sign on our canopy says Est. 1975.",
+      "Gone are the days of pushy salespeople pressuring you into rushed decisions for the sake of commission."
+    ],
+    "people": [
+      { "name": "Imraan Aboobaker", "role": "Dealer Principal" },
+      { "name": "Nadeem Khan", "role": "Used Vehicle Sales Executive" },
+      { "name": "Pretty Nomonde", "role": "Used Vehicle Sales Executive" },
+      { "name": "Rithik Mahabeer", "role": "Used Vehicle Sales Executive" }
+    ]
+  },
+  "contact": {
+    "phone": "033 345 5570",
+    "whatsapp": "083 578 6324",
+    "email": "imraan@crescentcars.co.za",
+    "address": "111 / 458 Langalibalele Street, Pietermaritzburg, 3201",
+    "mapQuery": "Crescent Car Sales, 111 Langalibalele Street, Pietermaritzburg",
+    "hours": [["Monday to Friday", "08:00 to 17:00"], ["Saturday", "09:00 to 14:00"], ["Sunday", "Closed"]]
+  },
+  "visit": {
+    "heading": "Visit the yard",
+    "intro": "111 / 458 Langalibalele Street, Pietermaritzburg. Look for the Crescent canopy."
+  },
+  "closing": {
+    "heading": "See a car you like?",
+    "text": "WhatsApp us about it, or start your finance request before you come in."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer in Pietermaritzburg looking for a used car on a phone",
+    "scoreBefore": 50,
+    "issues": [
+      {
+        "title": "The page Google reads has no title, no description and blank contact details",
+        "pain": "Google, Facebook and WhatsApp read the page as it arrives. They find no title, no description and no phone number, so a shared link shows a blank preview and searches for a used car dealer in Pietermaritzburg have little to go on.",
+        "now": "The homepage arrives with an empty title and empty description, share and preview tags. The phone number, address, email and trading hours are empty boxes that a script fills in later, after loading the stock list. When the script sets the title it repeats the name: 'Contact Us | Crescent Car Sales | Crescent Car Sales'.",
+        "evidence": "<title></title>  <meta name='title' />  <meta name='description' />  <meta property=\"og:title\" />  ...  <b> Tel: </b> <a data-delcon=\"0\"></a>",
+        "fix": "The new site's title and description say used cars in Pietermaritzburg, and the phone number, WhatsApp, address and trading hours are written into the page itself, so search engines and link previews see them straight away.",
+        "target": "title"
+      },
+      {
+        "title": "Contact details only appear once a script runs",
+        "pain": "On a weak signal, or when the script stalls, a buyer sees 'Tel:' and 'Address:' with nothing next to them, and the contact page shows Name, Tel, Website, Email and Address labels with blanks under them.",
+        "now": "In the page HTML every contact field is empty: the header's 'Tel:' and 'Address:', and the contact page's Name, Tel, Fax, Website, Email, Address and Trading Hours. They are filled from a separate data request. The Fax line has no number at all, and Sundays read 'Closed - Closed'.",
+        "evidence": "<td> <b> Tel </b> <div data-delcon=\"0\"></div> </td>  |  \"faxNumber\":\"\"  |  Sundays : Closed - Closed",
+        "fix": "Call 033 345 5570, WhatsApp 083 578 6324, the email address, the full address and the trading hours are plain text and tap links in the header, the first screen, the visit section and the footer. Nothing waits for a script.",
+        "target": "contact"
+      },
+      {
+        "title": "Two of the three slider photos are not cars you sell",
+        "pain": "A buyer who sees a new Ford Everest and a new VW Amarok on the homepage expects to find them in stock. Neither is on the list, and the showroom photos of your real cars are buried a scroll further down.",
+        "now": "The homepage slider shows your forecourt, then two brochure-style photos of current-model cars: a Ford Everest by a lake and a VW Amarok in the dust. The stock list holds a 2017 Ford Everest and no Amarok at all.",
+        "evidence": "rec/home/0/1.jpg (Ford Everest, 1920x700)  |  rec/home/0/2.jpg (VW Amarok, 1920x700)  |  stock feed: 139 cars, 0 Amarok",
+        "fix": "The moving first screen and the stock grid use your own showroom photos of cars listed today, each with its year, kilometres and price exactly as listed.",
+        "target": "photos"
+      },
+      {
+        "title": "Finance means a full credit application up front",
+        "pain": "Someone browsing on a phone who only wants to know whether they can afford a car meets a form that asks for their ID number, marital contract and bank account number. Most will close the page rather than fill it in.",
+        "now": "The Finance page is a single long credit application: title, full names, sex, ID number, dependants, marital status and contract, date of marriage, employer, banking details with account and branch numbers, then income and expenses.",
+        "evidence": "ID Number  |  Marital Contract  |  Bank Account Number?  |  Bank Branch Number?  |  Total Income Before Deductions",
+        "fix": "A six-question finance check on every car: name, number, the car, deposit, monthly income band and employment. 'Apply for finance on this car' fills in the car for you. No ID number or bank details on the form.",
+        "target": "form"
+      },
+      {
+        "title": "The homepage weighs over 10 MB",
+        "pain": "On prepaid mobile data a buyer pays for every megabyte, and on a slow connection the page stalls before the cars appear.",
+        "now": "Loading the homepage pulled 10.6 MB over 133 requests, 9 MB of it images. Each of the three slider photos is a 1920 pixel JPEG between 0.8 and 1.1 MB, sent to phones as well.",
+        "evidence": "rec/home/0/0.jpg 840 KB  |  rec/home/0/1.jpg 1,133 KB  |  rec/home/0/2.jpg 1,019 KB  |  total 10,600,331 bytes",
+        "fix": "Photos are served as AVIF and WebP at the size each screen needs, and the stock photos load only as you scroll to them. In our test the first phone screen, moving reel included, loaded about 0.7 MB.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "111 / 458 Langalibalele Street, Pietermaritzburg, 3201",
+    "contact": { "name": "Imraan Aboobaker", "role": "Dealer Principal", "salutation": "Dear Mr Aboobaker" },
+    "contactRoute": "imraan@crescentcars.co.za is the email on the contact page of https://crescentcars.co.za/index.html?contactpage; the site's staff data lists Imraan Aboobaker as Dealer Principal. Main line 033 345 5570.",
+    "headline": "Your real cars and prices, one tap from a WhatsApp",
+    "subhead": "Over 40 years in Pietermaritzburg, a 4.1 Google rating and 139 cars photographed in your own showroom. But the page search engines read is blank, the slider shows cars you don't sell, and finance starts with a full credit application.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at crescentcars.co.za as a buyer in Pietermaritzburg looking for a used car would, on a phone.",
+      "Here is what stands between that buyer and a WhatsApp to your sales team, and how we would fix it."
+    ],
+    "keep": [
+      "Your stock photos: every car shot in the same showroom against the Crescent wall. They are better than most dealers have, and they belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars in Pietermaritzburg, moves through your own stock photos and names the car on screen with its price.",
+      "Your stock as a filterable grid with a WhatsApp and a finance button on every car, fed from your listings so sold cars drop off.",
+      "A six-question finance check, a trade-in request and a test drive booking, each landing in your inbox.",
+      "Phone, WhatsApp, address, hours and a map written into the page, so Google and link previews see them.",
+      "Light, fast pages on mobile data."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test drive requests arrive with the buyer's number and the car, so a salesperson can call back in one go." }
+    ]
+  }
+}

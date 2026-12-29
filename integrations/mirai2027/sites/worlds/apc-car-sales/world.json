@@ -1,0 +1,188 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "c5889",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A silver 2025 Toyota Hilux 2.8 GD-6 Legend 55 Auto Double Cab in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      },
+      "priority": true
+    },
+    {
+      "name": "c5573",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2024 Ford Ranger Raptor 3.0 Bi-Turbo Ecoboost Double Cab 4WD 10AT in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5898",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2023 Isuzu D-Max 3.0 Ddi V-Cross HR 4X4 Auto Double Cab in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5753",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2023 Toyota Hilux 2.4 GD-6 Raider 4x4 Single Cab in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5964",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A grey 2023 Toyota Fortuner 2.8 GD-6 Raised Body Auto in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5857",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2024 Toyota Corolla Cross 1.8 XS in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c4098",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2024 Haval Jolion 1.5 Hybrid Luxury DHT in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5422",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A black 2023 Volkswagen Polo 2.0 GTI DSG (147KW) in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5859",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2024 Hyundai i10 Grand 1.0 Motion in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5785",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2024 Toyota Corolla Quest 1.8 in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c5906",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2025 Kia Pegas 1.4 EX in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "c4972",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG1.jpg",
+      "sizes": "(min-width: 1100px) 24vw, (min-width: 700px) 46vw, 100vw",
+      "alt": "A white 2023 BMW 3 Series 320D M-Sport Auto (G20) in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "crop": {
+        "left": 0.02,
+        "right": 0.02
+      }
+    },
+    {
+      "name": "d-side",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG2.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "The silver 2025 Toyota Hilux Legend 55 from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889"
+    },
+    {
+      "name": "d-dash",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG6.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "The Hilux Legend 55 dashboard, steering wheel and touchscreen",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889"
+    },
+    {
+      "name": "d-odo",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG8.jpg",
+      "sizes": "(min-width: 960px) 36vw, 100vw",
+      "alt": "The Hilux Legend 55 instrument cluster, its odometer reading 14332 km",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889"
+    },
+    {
+      "name": "d-engine",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG9.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "The Hilux Legend 55 2.8 GD-6 diesel engine bay",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889"
+    },
+    {
+      "name": "d-wheel",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG10.jpg",
+      "sizes": "(min-width: 960px) 22vw, 50vw",
+      "alt": "A Hilux Legend 55 alloy wheel and tyre",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889"
+    },
+    {
+      "name": "v-rear",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG5.jpg",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "alt": "The white 2024 Ford Ranger Raptor from behind, under the APC Cars sign in the showroom",
+      "crop": {
+        "left": 0.06,
+        "right": 0.06
+      },
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573"
+    }
+  ]
+}

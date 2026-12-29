@@ -1,0 +1,240 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "r-ranger",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG19.JPG",
+      "alt": "A white 2024 Ford Ranger double cab seen from the rear three-quarter in the photo bay, the gold eagle on the wall behind",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "priority": true,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "r-a5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG19.JPG",
+      "alt": "A red 2018 Audi A5 Sportback from the rear three-quarter on the polished bay floor",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "r-cross",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG19.JPG",
+      "alt": "A white 2025 Toyota Corolla Cross from the rear three-quarter in the photo bay",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "r-tcross",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG6.JPG",
+      "alt": "A 2025 Volkswagen T-Cross R-Line with its headlights and light bar on, in the dimmed photo bay",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "r-glc",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1055/1055-LG3.JPG",
+      "alt": "A blue 2017 Mercedes-Benz GLC 250d AMG from the rear three-quarter in the photo bay",
+      "sizes": "(min-width: 641px) 72vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG2.JPG",
+      "alt": "Front view of the white 2025 Toyota Hilux 2.4 GD S single cab",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG17.JPG",
+      "alt": "Front view of the white 2024 Ford Ranger XLT double cab",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-dmax",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG2.JPG",
+      "alt": "Front view of the white 2021 Isuzu D-Max Hi-Ride double cab with a nudge bar",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-cross",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG18.JPG",
+      "alt": "Front view of the white 2025 Toyota Corolla Cross XR",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-tcross",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG2.JPG",
+      "alt": "Front view of the white 2025 Volkswagen T-Cross R-Line",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-creta",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG2.JPG",
+      "alt": "Front view of the silver 2022 Hyundai Grand Creta Executive",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-glc",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1055/1055-LG2.JPG",
+      "alt": "Front view of the blue 2017 Mercedes-Benz GLC 250d AMG",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-polo",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG40.JPG",
+      "alt": "Front view of the grey 2024 Volkswagen Polo 1.0 TSI Life",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-swift",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG3.JPG",
+      "alt": "Front view of the 2025 Suzuki Swift 1.2 GL+",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-vivo",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG2.JPG",
+      "alt": "Front view of the red 2015 Volkswagen Polo Vivo Conceptline",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-corolla",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG2.JPG",
+      "alt": "Front view of the silver 2019 Toyota Corolla 1.6 Prestige",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-a5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG18.JPG",
+      "alt": "Front view of the red 2018 Audi A5 Sportback",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "d-lights",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG5.JPG",
+      "alt": "The T-Cross light bar and tail lights glowing in the dark photo bay",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "d-cabin",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG23.JPG",
+      "alt": "The Corolla Cross XR cabin: leather seats, the gear lever and the touchscreen",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "source": "listing photo, eagleautosales.co.za stock feed"
+    },
+    {
+      "name": "yugen",
+      "src": "https://eagleautosales.co.za/rec/general/Yugen.png",
+      "alt": "Yugen Naidoo, Dealer Principal, in a checked shirt with his arms folded",
+      "sizes": "(min-width: 900px) 320px, 60vw",
+      "crop": {
+        "top": 0.025,
+        "left": 0.03,
+        "right": 0.03,
+        "bottom": 0.2
+      },
+      "source": "client site eagleautosales.co.za/rec/general/Yugen.png"
+    }
+  ]
+}

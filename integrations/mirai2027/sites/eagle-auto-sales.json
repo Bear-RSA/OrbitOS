@@ -1,0 +1,191 @@
+{
+  "slug": "eagle-auto-sales",
+  "deployName": "eagle-auto-sales-preview",
+  "name": "Eagle Auto Sales",
+  "domain": "eagleautosales.co.za",
+  "date": "29 December 2026",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#e1bc42",
+    "logo": "https://eagleautosales.co.za/rec/general/Eagle_Auto_Logo_TR.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars in Pietermaritzburg | Eagle Auto Sales",
+    "description": "Used cars, bakkies and SUVs at 360 Prince Alfred Street, Pietermaritzburg. See the stock, ask about a car on WhatsApp and apply for finance."
+  },
+  "nav": [
+    ["#cars", "Our cars"],
+    ["#finance", "Finance"],
+    ["#trade", "Trade in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars in Pietermaritzburg",
+    "lede": "41 cars listed today, from R119,999 hatchbacks to double-cab bakkies, at two yards in Pietermaritzburg. Apply for finance on the car you want, or ask about it on WhatsApp.",
+    "image": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG19.JPG",
+    "imageAlt": "A white 2024 Ford Ranger double cab in the Eagle Auto Sales photo bay",
+    "facts": [
+      { "icon": "pin", "text": "360 Prince Alfred Street, Pietermaritzburg" },
+      { "icon": "phone", "text": "033 342 8264" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 17:00, Sat 08:00 to 13:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 033 342 8264",
+    "formTitle": "Get pre-approved for finance",
+    "formLead": "Six quick answers. No ID number or bank details at this stage. The finance team phones you back.",
+    "submit": "Send my finance request",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car you want", "type": "text" },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Under 10%", "10% to 20%", "More than 20%"] }
+    ]
+  },
+  "services": {
+    "heading": "On the floor today",
+    "navLabel": "Our cars",
+    "intro": "A sample of the 41 cars listed on eagleautosales.co.za on 29 December 2026, with prices, kilometres and specs exactly as listed.",
+    "items": [
+      { "name": "2025 Toyota Hilux 2.4 GD S A/C Single Cab", "line": "100 km, manual, diesel. R379,999" },
+      { "name": "2024 Ford Ranger 2.0D XLT HR Double Cab 4X2 6AT", "line": "24,000 km, automatic, diesel. R554,000" },
+      { "name": "2021 Isuzu D-Max 250 HO Hi-Ride Double Cab", "line": "109,248 km, manual, diesel. R339,999" },
+      { "name": "2025 Toyota Corolla Cross 1.8 XR", "line": "23,000 km, automatic, petrol. R394,500" },
+      { "name": "2025 Volkswagen T-Cross 1.0 TSI R-Line DSG", "line": "21,000 km, automatic, petrol. R442,999" },
+      { "name": "2022 Hyundai Grand Creta 2.0 Executive Auto", "line": "28,000 km, automatic, petrol. R319,999" },
+      { "name": "2017 Mercedes-Benz GLC Class GLC 250d AMG", "line": "118,000 km, automatic, diesel. R399,999" },
+      { "name": "2024 Volkswagen Polo 1.0 TSI Life DSG", "line": "14,590 km, automatic, petrol. R379,999" },
+      { "name": "2025 Suzuki Swift 1.2 GL+", "line": "19,903 km, manual, petrol. R219,999" },
+      { "name": "2015 Volkswagen Polo Vivo 1.4 Conceptline 5 Door", "line": "79,144 km, manual, petrol. R145,999" },
+      { "name": "2019 Toyota Corolla 1.6 Prestige", "line": "87,551 km, manual, petrol. R209,999" },
+      { "name": "2018 Audi A5 Sportback 2.0 TDi S-Tronic Quattro", "line": "54,000 km, automatic, diesel. R439,999" }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "stock",
+    "heading": "Finance partners",
+    "intro": "Banks and finance houses named on the finance banner on eagleautosales.co.za.",
+    "items": ["Absa", "WesBank", "MFC", "Marquis Finance"]
+  },
+  "about": {
+    "heading": "Why buy here",
+    "paras": [
+      "Our principal dealer Yugeshan Naidoo has in excess of thirty years of first-hand experience in sales and marketing.",
+      "Every vehicle in our display area has been through our 120 point eagle-eyed test. Vehicles carry the balance of warranty and we offer warranty plans at prices to suit you.",
+      "If you live outside Pietermaritzburg, in another province or a neighbouring country, our nationwide links with dealers make your car a reality, and we do the administrative work for you.",
+      "Eagle Auto Sales is your first stop off the N3, with ample safe parking. We have close links with all major financial institutions, and you can apply for finance at our premises."
+    ],
+    "people": [
+      { "name": "Yugen Naidoo", "role": "Dealer Principal" },
+      { "name": "LLoyd Naidoo", "role": "Used Vehicle Sales Manager" },
+      { "name": "Reante Padaychee", "role": "Used Vehicle Sales Executive" },
+      { "name": "Theo Jubber", "role": "Used Vehicle Sales Executive" }
+    ]
+  },
+  "contact": {
+    "phone": "033 342 8264",
+    "whatsapp": "083 231 7264",
+    "email": "yugen@eagleautosales.co.za",
+    "address": "360 Prince Alfred Street, Pietermaritzburg, 3201",
+    "mapQuery": "360 Prince Alfred Street, Pietermaritzburg, 3201",
+    "hours": [
+      ["Monday to Friday", "08:00 to 17:00"],
+      ["Saturday", "08:00 to 13:00"],
+      ["Sunday and public holidays", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit the yards",
+    "intro": "360 Prince Alfred Street, and 270 Hoosen Haffejee Street (Berg Street), Pietermaritzburg. Ample safe parking while you look around."
+  },
+  "closing": {
+    "heading": "Found the car? Start the finance",
+    "text": "Apply from your phone, or at our premises. We have close links with all major financial institutions."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer in KwaZulu-Natal looking for a used car or bakkie in Pietermaritzburg",
+    "scoreBefore": 57,
+    "issues": [
+      {
+        "title": "Google gets a blank page title and 'Welcome to Eagle Auto Sales'",
+        "pain": "Someone searching for used cars or bakkies in Pietermaritzburg is shown dealers whose pages say so. Yours says 'Home' and 'Welcome', so Google has little reason to rank it for what you sell.",
+        "now": "The page title in the HTML is empty. A script fills it in later with 'Home | Eagle Auto Sales', and the description with 'Welcome to Eagle Auto Sales'. The homepage has no H1 heading at all; the welcome line is a plain div.",
+        "evidence": "<title></title>  |  MD_description = \"Welcome to \" + MD_userfriendlyname  |  <div class=\"intro_heading_a\"> WELCOME TO EAGLE AUTO SALES </div>",
+        "fix": "The new page is titled 'Used cars in Pietermaritzburg | Eagle Auto Sales', has a real description of the stock and the address, and its one H1 says used cars in Pietermaritzburg.",
+        "target": "title"
+      },
+      {
+        "title": "On a phone there is no number or button in the first screen",
+        "pain": "Most car buyers browse on their phones. If the first screen is a logo and a picture, the quickest way to reach a salesperson is hidden.",
+        "now": "Below 1120 px wide the top bar that holds the phone number is switched off, so a phone shows the logo, a menu icon and a banner whose words are baked into the image: 'Eagle Auto Sales Welcome's you'.",
+        "evidence": "@media(max-width:1120px){ header section:nth-of-type(1){ display:none; } }  (that section holds <a href=\"tel:033 342 8264 \">)",
+        "fix": "The phone first screen shows the stock moving, three true facts, Apply for finance, Call and WhatsApp. Once you scroll, a Call, WhatsApp and Finance bar stays at the bottom of the screen.",
+        "target": "mobile"
+      },
+      {
+        "title": "The WhatsApp buttons don't go to you",
+        "pain": "Your Cars.co.za and AutoTrader listings both offer buyers a WhatsApp button. On your own site the WhatsApp button opens WhatsApp with no number, so the buyer has to pick a contact and the enquiry never reaches the yard.",
+        "now": "The dealership's WhatsApp number is blank in the site's settings, and every WhatsApp button builds a link with no number in it.",
+        "evidence": "\"whatsAppNumber\":\"\"  |  var whatsapplinkstring = \"https://wa.me/?text=\" + window.location.href;",
+        "fix": "WhatsApp 083 231 7264 (the number on your Cars.co.za listings) sits in the first screen, the dock and on every car, with a message that already names the car and its price.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "Asking about a car takes a seven-field form",
+        "pain": "A buyer who likes a car wants to ask one question. A long form with a title drop-down and three phone fields loses many of them before they press send.",
+        "now": "Each car's enquiry form asks for Title, First Name, Surname, Email Address, Mobile, Tel.Home and Tel.Work, all marked required, plus a consent tick box and a reCAPTCHA.",
+        "evidence": "Title * / First Name * / Surname * / Email Address * / Mobile * / Tel.Home * / Tel.Work *",
+        "fix": "Every car on the new site has 'WhatsApp about this car' and 'Apply for finance on this car' on its card. Finance opens a short form with the car already filled in.",
+        "target": "stock"
+      },
+      {
+        "title": "The finance page links to another dealer's application forms",
+        "pain": "Finance is how most of your cars are bought. A buyer who wants to apply finds a document checklist but no form to fill in, and the links that should hold the forms point at a different dealership.",
+        "now": "The checklist items 'Completed Juristic Finance Application Form' and 'Completed Finance Application Form' link to PDFs on atterburymotors.co.za, and those links are hidden, so the items show as plain text.",
+        "evidence": "<strong style=\"display:none;\" > <a href=\"https://atterburymotors.co.za/wp-content/uploads/2021/04/application.pdf\" ...></a>",
+        "fix": "A pre-approval form on the page: name, number, the car, deposit, monthly income band and employment. No ID number or bank details. The checklist of what to bring stays, in plain words.",
+        "target": "form"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "360 Prince Alfred Street, Pietermaritzburg, 3201",
+    "contact": {
+      "name": "Yugeshan (Yugen) Naidoo",
+      "role": "Dealer Principal",
+      "salutation": "Dear Mr Naidoo"
+    },
+    "contactRoute": "Named as principal dealer on https://eagleautosales.co.za/index.html?aboutus and as Dealer Principal on the contact page (https://eagleautosales.co.za/index.html?contactpage), email yugen@eagleautosales.co.za, cell 083 231 7264.",
+    "headline": "Turn your 41 cars into WhatsApp and finance enquiries",
+    "subhead": "Every car is photographed properly in your own eagle photo bay, and Cars.co.za shows 4.8 from 529 reviews. But on a phone your site hides the number, its WhatsApp buttons go nowhere, and asking about a car takes a seven-field form.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at eagleautosales.co.za as a buyer in KZN looking for a used car or bakkie would, on a phone.",
+      "Here is what stood between that buyer and a call, a WhatsApp or a finance application, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos of every car in the eagle photo bay, and the live stock feed: the new site keeps both and puts them first."
+    ],
+    "plan": [
+      "A phone first screen that moves through your real stock, with Apply for finance, Call and WhatsApp under the thumb.",
+      "Your stock as a filterable lineup (make, price, bakkie, SUV, hatch, sedan), each car with WhatsApp and finance buttons.",
+      "A pre-approval form with the car filled in, plus trade-in and test-drive requests.",
+      "Both yards, opening hours, the sales team's numbers and a map.",
+      "A page title and heading that say used cars in Pietermaritzburg."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test-drive requests arrive with the car, the number and the details the finance team needs to call back." }
+    ]
+  }
+}

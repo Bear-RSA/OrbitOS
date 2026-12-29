@@ -1,0 +1,453 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Walkot Cars, home">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#tradein">Trade-in</a><a href="#why">Why buy here</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-red top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="left" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:showroom data-pos-m="38% 62%"}}{{pic:sold-g63 data-pos-m="62% 60%"}}{{pic:floor-dakar data-pos-m="50% 62%"}}{{pic:floor-fortuner data-pos-m="52% 62%"}}{{pic:floor-jolion data-pos-m="48% 64%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <h1 id="hero-h" data-enter style="--d:0">Used cars and bakkies in Newcastle</h1>
+    <p class="hero-fact" data-enter style="--d:90">Family-owned for over 30 years, with 107 cars listed today across two showrooms on Harding and Murchison Street.</p>
+    <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+      <li>Family-owned, 30+ years</li>
+      <li>107 cars listed today</li>
+      <li>Approved with all major banks</li>
+    </ul>
+    <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+      <a class="b b-red b-wide k-press" href="#stock">See the cars</a>
+      <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      <a class="b b-line b-wa-line k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">Cars on the floor now</h2>
+      <p>Bakkies, SUVs, hatches and sedans from today's listings, priced as listed. Tap WhatsApp to ask about a car, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>BMW</option><option>Ford</option><option>Haval</option><option>Isuzu</option><option>Mercedes-Benz</option><option>Suzuki</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-249999">Under R250,000</option>
+            <option value="250000-399999">R250,000 to R400,000</option>
+            <option value="400000-549999">R400,000 to R550,000</option>
+            <option value="550000-99999999">R550,000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Toyota" data-body="bakkie" data-price="699900">
+        <figure class="car-ph">{{pic:c-hilux}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3>Toyota Hilux <span class="nw">2.8GD-6</span> Double Cab Legend Auto</h3>
+          <p class="car-spec"><span>54,600 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R699,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Toyota%20Hilux%202.8GD-6%20Double%20Cab%20Legend%20Auto%202023%20at%20R699%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Toyota Hilux 2.8GD-6 Double Cab Legend Auto 2023, R699,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="739900">
+        <figure class="car-ph">{{pic:c-ranger}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3>Ford Ranger <span class="nw">2.0Bi-Turbo</span> Double Cab 4x4 Wildtrak</h3>
+          <p class="car-spec"><span>47,000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R739,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Ford%20Ranger%202.0Bi-Turbo%20Double%20Cab%204x4%20Wildtrak%202023%20at%20R739%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Ford Ranger 2.0Bi-Turbo Double Cab 4x4 Wildtrak 2023, R739,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Isuzu" data-body="bakkie" data-price="459900">
+        <figure class="car-ph">{{pic:c-dmax}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3>Isuzu D-Max 1.9TD Double Cab LS Auto</h3>
+          <p class="car-spec"><span>95,900 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R459,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Isuzu%20D-Max%201.9TD%20Double%20Cab%20LS%20Auto%202023%20at%20R459%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Isuzu D-Max 1.9TD Double Cab LS Auto 2023, R459,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="399900">
+        <figure class="car-ph">{{pic:c-fortuner}}<span class="car-yr">2017</span></figure>
+        <div class="car-t">
+          <h3>Toyota Fortuner <span class="nw">2.8GD-6</span> 4x4 Auto</h3>
+          <p class="car-spec"><span>205,400 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R399,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Toyota%20Fortuner%202.8GD-6%204x4%20Auto%202017%20at%20R399%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Toyota Fortuner 2.8GD-6 4x4 Auto 2017, R399,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="suv" data-price="549900">
+        <figure class="car-ph">{{pic:c-x3}}<span class="car-yr">2021</span></figure>
+        <div class="car-t">
+          <h3>BMW X3 xDrive20d M Sport</h3>
+          <p class="car-spec"><span>77,100 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R549,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20BMW%20X3%20xDrive20d%20M%20Sport%202021%20at%20R549%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="BMW X3 xDrive20d M Sport 2021, R549,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="suv" data-price="279900">
+        <figure class="car-ph">{{pic:c-tiguan}}<span class="car-yr">2019</span></figure>
+        <div class="car-t">
+          <h3>Volkswagen Tiguan 1.4TSI Trendline Auto</h3>
+          <p class="car-spec"><span>70,600 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R279,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Volkswagen%20Tiguan%201.4TSI%20Trendline%20Auto%202019%20at%20R279%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Tiguan 1.4TSI Trendline Auto 2019, R279,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Haval" data-body="suv" data-price="239900">
+        <figure class="car-ph">{{pic:c-jolion}}<span class="car-yr">2022</span></figure>
+        <div class="car-t">
+          <h3>Haval Jolion 1.5T City</h3>
+          <p class="car-spec"><span>61,600 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R239,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Haval%20Jolion%201.5T%20City%202022%20at%20R239%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Haval Jolion 1.5T City 2022, R239,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="259900">
+        <figure class="car-ph">{{pic:c-polo}}<span class="car-yr">2018</span></figure>
+        <div class="car-t">
+          <h3>Volkswagen Polo Hatch 1.0TSI Comfortline</h3>
+          <p class="car-spec"><span>33,400 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R259,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Volkswagen%20Polo%20Hatch%201.0TSI%20Comfortline%202018%20at%20R259%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Polo Hatch 1.0TSI Comfortline 2018, R259,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="229900">
+        <figure class="car-ph">{{pic:c-vivo}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3>Volkswagen Polo Vivo Hatch 1.4 Trendline</h3>
+          <p class="car-spec"><span>60,000 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R229,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Volkswagen%20Polo%20Vivo%20Hatch%201.4%20Trendline%202023%20at%20R229%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Polo Vivo Hatch 1.4 Trendline 2023, R229,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="hatch" data-price="209900">
+        <figure class="car-ph">{{pic:c-ignis}}<span class="car-yr">2018</span></figure>
+        <div class="car-t">
+          <h3>Suzuki Ignis 1.2 GLX Auto</h3>
+          <p class="car-spec"><span>43,600 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R209,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Suzuki%20Ignis%201.2%20GLX%20Auto%202018%20at%20R209%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Suzuki Ignis 1.2 GLX Auto 2018, R209,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="sedan" data-price="449900">
+        <figure class="car-ph">{{pic:c-c200}}<span class="car-yr">2020</span></figure>
+        <div class="car-t">
+          <h3>Mercedes-Benz C-Class C200 AMG Line</h3>
+          <p class="car-spec"><span>131,400 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R449,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20Mercedes-Benz%20C-Class%20C200%20AMG%20Line%202020%20at%20R449%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Mercedes-Benz C-Class C200 AMG Line 2020, R449,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="sedan" data-price="329900">
+        <figure class="car-ph">{{pic:c-bmw320}}<span class="car-yr">2018</span></figure>
+        <div class="car-t">
+          <h3>BMW 3 Series 320i Edition M Sport Shadow</h3>
+          <p class="car-spec"><span>107,800 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R329,900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27760378630?text=Hi%20Walkot%20Cars%2C%20I'm%20interested%20in%20the%20BMW%203%20Series%20320i%20Edition%20M%20Sport%20Shadow%202018%20at%20R329%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="BMW 3 Series 320i Edition M Sport Shadow 2018, R329,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>We have 107 cars listed, and if the one you want is not there, we will look for it. <a href="{{wa}}">WhatsApp us what you are after</a>.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your listings, and sold cars drop off.</p>
+      <a class="b b-dark k-press" href="https://walkot.co.za/search/" rel="noopener">See all 107 cars</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance, sorted before you visit</h2>
+      <p class="fin-lead">We are an approved dealer with all the major banks and finance houses, and we do finance applications and approvals remotely. Send the form and a consultant comes back to you.</p>
+      <h3 class="fin-sub">What you need to apply</h3>
+      <ul class="need">
+        <li><b>Driver's licence</b></li>
+        <li><b>Latest payslip</b></li>
+        <li><b>3 months' bank statements</b></li>
+      </ul>
+      <dl class="terms">
+        <div><dt>Minimum salary</dt><dd>R6,500 a month</dd></div>
+        <div><dt>Deposit</dt><dd>Not needed, unless the finance house asks for one</dd></div>
+        <div><dt>First payment</dt><dd>60 days until your first instalment (Ts and Cs apply)</dd></div>
+      </dl>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Six quick answers. No ID number or bank details here: the consultant asks for those when you apply.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. Toyota Hilux 2.8GD-6 Double Cab Legend Auto 2023"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20,000</option>
+            <option>R20,000 to R50,000</option>
+            <option>R50,000 to R100,000</option>
+            <option>Over R100,000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R6,500</option>
+            <option>R6,500 to R10,000</option>
+            <option>R10,000 to R20,000</option>
+            <option>R20,000 to R35,000</option>
+            <option>Over R35,000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-red k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="keys" id="keys" data-fix="photos reviews" aria-labelledby="keys-h">
+  <div class="k-wrap">
+    <div class="keys-head">
+      <h2 id="keys-h">Keys handed over in Newcastle</h2>
+      <p>Handover day at our showroom: a red bow on the bonnet and a SOLD sunshade on the windscreen. A few of our customers, from our own photos.</p>
+    </div>
+    <div class="bento">
+      <figure class="bx bx-a">{{pic:sold-g63 sizes="(min-width: 900px) 50vw, 100vw"}}</figure>
+      <figure class="bx bx-b k-curtain">{{pic:h-hilux}}</figure>
+      <figure class="bx bx-c k-curtain">{{pic:h-bmw}}</figure>
+      <figure class="bx bx-d">{{pic:h-ranger}}</figure>
+      <figure class="bx bx-e">{{pic:h-kia}}</figure>
+      <figure class="bx bx-f">{{pic:h-rav}}</figure>
+    </div>
+    <div class="quotes">
+      <blockquote class="q">
+        <p>"Visited the shop quite a few times, window shopping and I received proper welcoming from the staff. Themba and the crew know what they are doing. They have proper cars which are always appealing,reliable and safe. Thank you Themba and Walkot cars."</p>
+        <footer>Sandile Mkhwanazi, Google review shown on walkot.co.za</footer>
+      </blockquote>
+      <blockquote class="q">
+        <p>"Excellent service received and the patience you guys had with me is amazing thank you walkot cars and my salesman Saki well done"</p>
+        <footer>Phumlani Buthelezi, Google review shown on walkot.co.za</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <div class="why-t">
+      <h2 id="why-h">Family-owned for over 30 years</h2>
+      <p class="why-lead">A family-owned dealership of new and pre-owned vehicles in Newcastle, with two showrooms in town. What we offer, as it stands on our listings and FAQ:</p>
+      <ul class="facts">
+        <li><h3>Finance with all the major banks</h3><p>Approved dealer with all the major banks and finance houses. Applications and approvals can be done remotely.</p></li>
+        <li><h3>Trade-ins accepted</h3><p>Bring your current car in part exchange. <a href="#tradein">Ask for a valuation</a>.</p></li>
+        <li><h3>Delivery nationwide</h3><p>Ts and Cs apply, and the rate depends on distance. Locally, we can deliver the same day if all goes smoothly.</p></li>
+        <li><h3>Warranty options</h3><p>Most of our cars still have the manufacturer warranty. We also offer 2-year unlimited km warranties and service plans.</p></li>
+        <li><h3>Buying from another city</h3><p>Detailed videos of a car on request, an RMI multipoint check on request, and we point out any defects or blemishes before you sign.</p></li>
+        <li><h3>Not on the site?</h3><p>Tell us the car you want and we will source it for you.</p></li>
+      </ul>
+    </div>
+    <aside class="team" aria-labelledby="team-h">
+      <h2 id="team-h">Ask for someone by name</h2>
+      <p class="team-lead">Our sales team, each on their own number.</p>
+      <ul class="people">
+        <li><b>Themba</b><a href="tel:+27343127861" data-fix="call phone">034 312 7861</a></li>
+        <li><b>Saki</b><a href="tel:+27738116436">073 811 6436</a></li>
+        <li><b>Dawood</b><a href="tel:+27761226888">076 122 6888</a></li>
+        <li><b>Abdullah</b><a href="tel:+27764347866">076 434 7866</a></li>
+        <li><b>Rinesh</b><a href="tel:+27826543920">082 654 3920</a></li>
+        <li><b>Yusuf</b><a href="tel:+27760378630">076 037 8630</a><span>also our WhatsApp line</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="new" id="new" aria-labelledby="new-h">
+  <div class="k-wrap new-in">
+    <div class="new-t">
+    <h2 id="new-h">New GAC and JMC on the floor too</h2>
+    <p>31 GAC and JMC vehicles are listed today, from the GS3 Emzoom and Emkoo SUVs to the JMC Vigus double cab and the Carrying Plus.</p>
+    <ul class="models">
+      <li><a href="https://walkot.co.za/gac-emkoo/" rel="noopener">GAC Emkoo</a></li>
+      <li><a href="https://walkot.co.za/gac-gs3-emzoom/" rel="noopener">GAC GS3 Emzoom</a></li>
+      <li><a href="https://walkot.co.za/vigus-plus/" rel="noopener">JMC Vigus Plus</a></li>
+      <li><a href="https://walkot.co.za/jmc-vigus-dc/" rel="noopener">JMC Vigus SC</a></li>
+      <li><a href="https://walkot.co.za/carrying-plus/" rel="noopener">JMC Carrying Plus</a></li>
+    </ul>
+    </div>
+    <div class="new-ph">
+      <figure>{{pic:n-emkoo}}<figcaption>GAC Emkoo 1.5T Executive Plus 2026</figcaption></figure>
+      <figure>{{pic:n-vigus}}<figcaption>JMC Vigus 2.5TD Double Cab 4WD 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">What's your car worth?</h2>
+      <p class="formc-lead">Trade-ins accepted. Tell us about your car and we will come back with a valuation.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Corolla Quest"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2019"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 85,000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-red k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you. We will confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. BMW X3 xDrive20d M Sport 2021"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-dark k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Two showrooms in Newcastle</h2>
+      <ul class="sites">
+        <li><h3>87 Harding Street</h3><p>Newcastle, 2940, KwaZulu-Natal</p>
+          <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=87%20Harding%20Street%2C%20Newcastle%2C%20KwaZulu-Natal" rel="noopener">Directions to Harding Street</a></li>
+        <li><h3>27 Murchison Street</h3><p>Newcastle, 2940, KwaZulu-Natal</p>
+          <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=27%20Murchison%20Street%2C%20Newcastle%2C%20KwaZulu-Natal" rel="noopener">Directions to Murchison Street</a></li>
+      </ul>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:showroom sizes="(min-width: 900px) 52vw, 100vw"}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Our showroom at dusk</p>
+        <button class="mapb k-press" type="button" data-map="Walkot Cars, 87 Harding Street, Newcastle, KwaZulu-Natal">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Found a car you like?</p>
+    <div class="acts">
+      <a class="b b-red k-press" href="{{wa}}">WhatsApp us about it</a>
+      <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Walkot Cars, 87 Harding Street and 27 Murchison Street, Newcastle, 2940.</p>
+    <p class="social"><a href="http://www.facebook.com/walkotcars" rel="noopener">Facebook</a><a href="https://www.instagram.com/walkot_cars/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@walkotcars" rel="noopener">TikTok</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

@@ -1,0 +1,146 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "r-hilux",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-10.27.45-14-1.jpeg",
+      "sizes": "(min-width: 1100px) 52vw, 100vw",
+      "alt": "A white 2022 Toyota Hilux Raider double cab on the showroom floor, front three-quarter view",
+      "source": "client listing mrcar.co.za/cars/2022-toyota-hilux-2-4-gd-6-raider-4x4-auto-double-cab/",
+      "priority": true,
+      "max": 1280
+    },
+    {
+      "name": "r-yaris",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-11.07.24-13.jpeg",
+      "sizes": "(min-width: 1100px) 52vw, 100vw",
+      "alt": "A red 2018 Toyota Yaris XS hatchback on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 1280
+    },
+    {
+      "name": "r-fortuner",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-12.49.37-5.jpeg",
+      "sizes": "(min-width: 1100px) 52vw, 100vw",
+      "alt": "A grey 2019 Toyota Fortuner with a nudge bar on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 1280
+    },
+    {
+      "name": "r-prado",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-13.10.06-4.jpeg",
+      "sizes": "(min-width: 1100px) 52vw, 100vw",
+      "alt": "A grey 2006 Toyota Land Cruiser Prado VX on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 1280
+    },
+    {
+      "name": "r-everest",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-15.27.12-16.jpeg",
+      "sizes": "(min-width: 1100px) 52vw, 100vw",
+      "alt": "A white 2020 Ford Everest XLT on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 1280
+    },
+    {
+      "name": "hilux-dc",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-09-at-10.27.45-14-1.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2022 Toyota Hilux Raider double cab on the showroom floor, front three-quarter view",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "hilux-sc",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-05-at-14.11.06-7.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2022 Toyota Hilux Raider single cab on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "dmax",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/09/1-3-1.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2020 Isuzu D-Max Hi-Rider double cab with a canopy on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "kb250",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-05-at-15.31.30-5.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2014 Isuzu KB 250 extended cab on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "fortuner",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-12.49.37-5.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A grey 2019 Toyota Fortuner with a nudge bar on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "everest",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-15.27.12-16.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2020 Ford Everest XLT on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "ccross",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-13.42.28-17.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2023 Toyota Corolla Cross XS on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "prado",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-10-at-13.10.06-4.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A grey 2006 Toyota Land Cruiser Prado VX on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "figo",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-13.18.19-6.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A white 2020 Ford Figo Trend hatchback on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "yaris",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-15-at-11.07.24-13.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A red 2018 Toyota Yaris XS hatchback on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "s350",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-20-at-13.46.33-1.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A silver 2009 Mercedes-Benz S 350 sedan on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    },
+    {
+      "name": "quest",
+      "src": "https://mrcar.co.za/wp-content/uploads/2026/09/1-3-3.jpeg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw",
+      "alt": "A light blue 2017 Toyota Corolla Quest sedan on the showroom floor",
+      "source": "client listing mrcar.co.za",
+      "max": 960
+    }
+  ]
+}

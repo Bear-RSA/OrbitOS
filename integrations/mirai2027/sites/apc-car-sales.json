@@ -1,0 +1,176 @@
+{
+  "slug": "apc-car-sales",
+  "name": "APC Car Sales",
+  "domain": "apccarsales.co.za",
+  "date": "29 December 2026",
+  "deployName": "apc-car-sales-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#1b439b",
+    "logo": "https://apccarsales.co.za/rec/general/APCLogo.png"
+  },
+  "seo": {
+    "title": "Used cars in Pietermaritzburg | APC Car Sales, Retief Street",
+    "description": "213 used cars and bakkies at 21 Retief Street, Pietermaritzburg. Finance through six banks, trade-ins welcome, delivery country-wide. Call 033 492 0584."
+  },
+  "nav": [
+    ["#stock", "Our cars"],
+    ["#enquire", "Finance"],
+    ["#trade", "Trade-in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars and bakkies in Pietermaritzburg",
+    "lede": "213 cars listed today at 21 Retief Street, from R149,990. Finance through ABSA, Standard Bank, Alphera, Marquis Finance, MFC and WesBank. Trade-ins welcome, delivery country-wide.",
+    "image": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG1.jpg",
+    "imageAlt": "A silver 2025 Toyota Hilux Legend 55 double cab in the APC Cars showroom",
+    "facts": [
+      { "icon": "pin", "text": "21 Retief Street, Pietermaritzburg" },
+      { "icon": "phone", "text": "033 492 0584" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 17:00, Sat 08:00 to 13:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 033 492 0584",
+    "formTitle": "Apply for finance",
+    "formLead": "Pick a car, or tell us what you are after. Our finance consultant phones you back with what the banks can do.",
+    "formNote": "We work with ABSA, Standard Bank, Alphera, Marquis Finance, MFC and WesBank. We never ask for your ID or bank details on this form.",
+    "submit": "Send my finance request",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "text" },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Up to R20,000", "R20,000 to R50,000", "R50,000 to R100,000", "More than R100,000"] },
+      { "name": "income", "label": "Gross monthly income", "type": "select", "options": ["Under R10,000", "R10,000 to R20,000", "R20,000 to R35,000", "R35,000 to R50,000", "More than R50,000"] },
+      { "name": "employment", "label": "Employment", "type": "select", "options": ["Employed", "Self-employed", "Pensioner"] }
+    ]
+  },
+  "services": {
+    "heading": "Why buy here",
+    "navLabel": "Why buy here",
+    "intro": "What we offer on every car, as written on our listings.",
+    "items": [
+      { "name": "Finance with quick approvals", "line": "Through ABSA, Standard Bank, Alphera, Marquis Finance, MFC and WesBank." },
+      { "name": "Trade-ins welcome", "line": "Tell us about your car and we will make you an offer." },
+      { "name": "Delivery country-wide", "line": "We are based in Pietermaritzburg and buy and sell across South Africa." },
+      { "name": "Optional 2-year warranty", "line": "An optional 2 year, unlimited km warranty can be added to all vehicles. T&Cs apply." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Makes in stock today",
+    "intro": "213 cars listed on apccarsales.co.za on 29 December 2026.",
+    "items": ["Toyota", "Volkswagen", "Hyundai", "Isuzu", "Ford", "Renault", "Kia", "Haval", "Chery", "Mercedes-Benz", "BMW", "Audi", "Mazda", "Nissan", "Suzuki", "Mahindra", "Honda", "Omoda", "Jaecoo"]
+  },
+  "about": {
+    "heading": "A Pietermaritzburg dealership since 2017",
+    "paras": [
+      "APC Car Sales is a business established in 2017 and is located in Pietermaritzburg. We are based in the capital city of KwaZulu-Natal but buy and sell across the whole of South Africa.",
+      "We provide a wide variety of vehicles, competitive on price and quality, with attentive customer care and a customer-friendly after-sales approach."
+    ]
+  },
+  "contact": {
+    "phone": "033 492 0584",
+    "email": "info@apccarsales.co.za",
+    "address": "21 Retief Street, Pietermaritzburg, 3201",
+    "mapQuery": "APC Car Sales, 21 Retief Street, Pietermaritzburg",
+    "hours": [
+      ["Mon to Fri", "08:00 to 17:00"],
+      ["Saturday", "08:00 to 13:00"],
+      ["Sunday", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit us on Retief Street",
+    "intro": "21 Retief Street in Pietermaritzburg. Come and see a car, book a test drive or bring your trade-in."
+  },
+  "closing": {
+    "heading": "Found a car you like?",
+    "text": "Apply for finance on it, book a test drive, or call us on 033 492 0584."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer looking for a used car or bakkie in Pietermaritzburg",
+    "scoreBefore": 54,
+    "issues": [
+      {
+        "title": "On a phone there is no number to tap",
+        "pain": "Most car buyers browse stock on their phones and want to call about a car there and then. If the number takes digging for, many call the next dealer on Cars.co.za instead.",
+        "now": "The phone number and address sit in a bar at the top of the page that is hidden on screens narrower than 850 px, so phones never see it. Even on a computer the number is plain text, not a link. In the page as sent, the TEL and ADDRESS fields are empty: a script fills them in after the page loads, and the page carries no tap-to-call links at all.",
+        "evidence": "<b>TEL :</b> <i data-delcon=\"0\"></i>  <b>ADDRESS :</b> <i data-deladdress=\"0\"></i>  |  @media(max-width:850px) { .hdrTopBar { display: none; } }",
+        "fix": "Call 033 492 0584 is in the header and the first screen, every car has its own Call about this car button, and on phones a Call, Our cars and Finance bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen shows cars you don't sell",
+        "pain": "Buyers judge a dealer by its stock. Catalogue photos tell them nothing about what is on your floor, and your own showroom photos are far better.",
+        "now": "The homepage slider shows manufacturer-style photos: a grey Ford F-150 on rocks, a red Ford Ranger FX4, a red Volkswagen sedan and two BMW 5 Series. None of these is in your 213-car stock list. Your own photos, every car under the APC Cars sign, only appear further down in the stock list.",
+        "evidence": "<img data-src=\"rec/home/0/0.jpg\" alt=\"intro banner\">  (also 1.jpg, 2.jpg and rec/general/Slider1.jpg on the inner pages)",
+        "fix": "The first screen is a reel of five real cars from today's stock, photographed in your showroom, and the stock grid below uses your own listing photos.",
+        "target": "photos"
+      },
+      {
+        "title": "The heading doesn't say used cars in Pietermaritzburg",
+        "pain": "A buyer searching for a used car or bakkie in Pietermaritzburg needs to see that you are exactly that within a second. Google reads the same heading.",
+        "now": "The main heading reads Welcome to APC Cars, high-quality pre-owned vehicles, set in capitals. The page has 17 separate main headings, one for every hidden section, and none of them names Pietermaritzburg.",
+        "evidence": "<h1> WELCOME TO APC CARS ... HIGH-QUALITY PRE-OWNED VEHICLES  (17 h1 elements in total: New Vehicles, USED CARS, Parts, Service, FINANCE APPLICATION ...)",
+        "fix": "One heading, Used cars and bakkies in Pietermaritzburg, with today's stock count, your Google rating and your years trading straight under it.",
+        "target": "headline"
+      },
+      {
+        "title": "The tab title reads 'Home | APC Cars | APC Cars'",
+        "pain": "The title is what shows in Google results and on a browser tab. It is the first thing a searcher reads, and right now it repeats the name and says nothing about cars or the town.",
+        "now": "The page is sent with an empty title and no description. A script then sets the title to Home | APC Cars | APC Cars and the description to Welcome to | APC Cars | APC Cars.",
+        "evidence": "<title></title>  |  MetaData.js: let MD_clientname = \" | APC Cars | APC Cars\"; ... MD_maintitle = \"Home\" + MD_clientname; MD_description = \"Welcome to \" + MD_userfriendlyname;",
+        "fix": "A real title and description in the page itself: Used cars in Pietermaritzburg, APC Car Sales on Retief Street, with the stock, the finance banks and the number.",
+        "target": "title"
+      },
+      {
+        "title": "No WhatsApp number, and a leftover Suzuki Swift link",
+        "pain": "Buyers like to ask about a car on WhatsApp. When there is no number behind the button, the enquiry never reaches you.",
+        "now": "The WhatsApp number in your site settings is blank and every car's WhatsApp link is empty, so the WhatsApp enquiry box on each car is hidden. The only wa.me link in the page has no number at all and asks about a 2025 Suzuki Swift, a car that is not in your stock.",
+        "evidence": "\"whatsAppNumber\":\"\"  |  <a href=\"https://wa.me/?text=Im%20interested%20in%20the%202025 Suzuki Swift 1.2 Gl+ Cvt\">",
+        "fix": "Every car card names the car and its price and has its own Call about this car and Apply for finance buttons. Give us your WhatsApp number and the same card opens WhatsApp with the car filled in.",
+        "target": "stock"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "21 Retief Street, Pietermaritzburg, 3201",
+    "contact": {
+      "name": "Mikash Beharie",
+      "role": "Founder and director",
+      "salutation": "Dear Mr Beharie"
+    },
+    "contactRoute": "Named as founder and director, with his wife Caylin, in the Dealer Floor article 'Worthy achievement in first year for APC' (11 August 2021): https://dealerfloor.co.za/dealer-news/worthy-achievement-in-first-year-for-apc. Reach him through the dealership on 033 492 0584 or info@apccarsales.co.za.",
+    "headline": "Buyers who find your cars on their phone should be able to call you in one tap",
+    "subhead": "213 cars listed, photographed in your own showroom under the APC Cars sign, and a 4.6 Google rating from 222 reviews. But on a phone there is no number to tap, the first screen shows catalogue cars you don't stock, and the page title reads Home | APC Cars | APC Cars.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at apccarsales.co.za as a buyer looking for a used car or bakkie in Pietermaritzburg would, on a phone.",
+      "Here is what got between that buyer and a call to your sales team, and how we would fix it."
+    ],
+    "keep": [
+      "Your stock photography is the best thing on the site: the cars shot in your showroom under the APC Cars sign, outside, inside, engine bay and odometer. It belongs at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars and bakkies in Pietermaritzburg, with a reel of real cars from your floor and a Call button.",
+      "Your stock as a grid with filters by make, price and body type, each car with Call and Apply for finance buttons.",
+      "A short finance pre-approval form that names your six banks and never asks for ID or bank details.",
+      "Trade-in and test drive requests that land in your inbox with the car already named.",
+      "Address, trading hours, map and tap-to-call on every screen, and a page title Google can use."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test drive requests arrive with the car, the buyer's number and the details your F&I consultant needs for the first call." }
+    ]
+  }
+}

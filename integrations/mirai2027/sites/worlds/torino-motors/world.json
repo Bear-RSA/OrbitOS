@@ -1,0 +1,139 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "hilux-raider",
+      "src": "https://img.autotrader.co.za/52967898",
+      "alt": "The white 2022 Toyota Hilux 2.4GD-6 Double Cab 4x4 Raider on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967898)",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "priority": true,
+      "max": 1440,
+      "focus": "50% 56%"
+    },
+    {
+      "name": "ranger-sit",
+      "src": "https://img.autotrader.co.za/52659900",
+      "alt": "The white 2023 Ford Ranger 2.0 Sit Double Cab XL 4x4 Manual on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659900)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "dmax-ls",
+      "src": "https://img.autotrader.co.za/52659689",
+      "alt": "The white 2022 Isuzu D-Max 1.9TD Double Cab LS (Auto) on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659689)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "hilux-srx",
+      "src": "https://img.autotrader.co.za/53032629",
+      "alt": "The white 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032629)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "dmax-sc",
+      "src": "https://img.autotrader.co.za/53038776",
+      "alt": "The white 2023 Isuzu D-Max 1.9TD Single Cab on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038776)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "ranger-hr",
+      "src": "https://img.autotrader.co.za/52068841",
+      "alt": "The white 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL Auto on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068841)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "landcruiser",
+      "src": "https://img.autotrader.co.za/38529439",
+      "alt": "The maroon 2001 Toyota Land Cruiser 100 GX D on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529439)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "ranger-sc",
+      "src": "https://img.autotrader.co.za/53032816",
+      "alt": "The white 2022 Ford Ranger 2.2TDCi on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032816)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "polo",
+      "src": "https://img.autotrader.co.za/51785087",
+      "alt": "The silver 2021 Volkswagen Polo Sedan 1.6 Comfortline Auto on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785087)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "venue",
+      "src": "https://img.autotrader.co.za/48643080",
+      "alt": "The white 2021 Hyundai Venue 1.0T Fluid on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643080)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "starlet",
+      "src": "https://img.autotrader.co.za/52620876",
+      "alt": "The white 2022 Toyota Starlet 1.4 XS on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52620876)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "kwid",
+      "src": "https://img.autotrader.co.za/51776657",
+      "alt": "The white 2023 Renault Kwid 1.0 Zen on the showroom floor",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776657)",
+      "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960
+    },
+    {
+      "name": "reel-ranger",
+      "src": "https://img.autotrader.co.za/52659893",
+      "alt": "The white 2023 Ford Ranger 2.0 SiT double cab XL 4x4 from the front right",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659893)",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "reel-dmax",
+      "src": "https://img.autotrader.co.za/52659671",
+      "alt": "The white 2022 Isuzu D-Max 1.9TD double cab LS from the front left",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659671)",
+      "sizes": "(min-width: 641px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "front-hilux",
+      "src": "https://img.autotrader.co.za/52967907",
+      "alt": "The 2022 Toyota Hilux Raider head on, with the Torino Motors plate on its bumper",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967907)",
+      "sizes": "(min-width: 900px) 30vw, 60vw",
+      "max": 1080
+    },
+    {
+      "name": "front-dmax",
+      "src": "https://img.autotrader.co.za/52659682",
+      "alt": "The 2022 Isuzu D-Max LS head on, with the Torino Motors plate on its bumper",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659682)",
+      "sizes": "(min-width: 900px) 24vw, 50vw",
+      "max": 960
+    }
+  ]
+}

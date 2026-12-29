@@ -1,0 +1,190 @@
+{
+  "slug": "ezee-cars",
+  "name": "Ezee Cars",
+  "domain": "ezeecars.co.za",
+  "date": "29 December 2026",
+  "deployName": "ezee-cars-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#cb2a28",
+    "logo": "https://ezeecars.co.za/rec/general/EzeeCarsHeaderLogo.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars in Pinetown | Ezee Cars",
+    "description": "Hand-picked used cars at 16 School Road, Pinetown. AA-approved dealer, finance with all major banks, and we buy cars. Call 031 023 0430."
+  },
+  "nav": [
+    ["#cars", "Our cars"],
+    ["#finance", "Finance"],
+    ["#trade-in", "Sell or trade in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Used cars in Pinetown",
+    "lede": "Hand-selected, quality-checked pre-owned cars, with finance through all major banks, extended 1 and 2 year mechanical warranties with unlimited kilometres, and nationwide delivery (T&Cs apply).",
+    "image": "https://ezeecars.co.za/rec/home/0/0.jpg",
+    "imageAlt": "The Ezee Cars showroom: white cars with red bows in front of the brushed-steel logo wall",
+    "facts": [
+      { "icon": "pin", "text": "16 School Road, Pinetown" },
+      { "icon": "phone", "text": "031 023 0430" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 17:00, Sat 08:00 to 13:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 023 0430",
+    "formTitle": "Apply for finance",
+    "formLead": "A quick pre-approval check. Our finance team works with all major banks and will call you back.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car you want", "type": "text" },
+      { "name": "employment", "label": "Employment", "type": "select", "options": ["Employed", "Self-employed", "Pensioner"] }
+    ]
+  },
+  "services": {
+    "heading": "Cars in stock",
+    "navLabel": "Our cars",
+    "intro": "A sample of the cars listed on ezeecars.co.za on 29 December 2026.",
+    "items": [
+      { "name": "2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four", "line": "R 629 990, 32 100 km, automatic, hybrid" },
+      { "name": "2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab", "line": "R 399 990, 43 000 km, manual, diesel" },
+      { "name": "2021 Isuzu D-Max 300 LX Auto Extended Cab", "line": "R 405 990, 40 200 km, automatic, diesel" },
+      { "name": "2024 Nissan NP200 1.6 A/C Safety Pack", "line": "R 199 990, 74 000 km, manual, petrol" },
+      { "name": "2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door", "line": "R 249 990, 30 600 km, automatic, petrol" },
+      { "name": "2024 Hyundai i20 1.4 Premium Auto", "line": "R 274 990, 42 961 km, automatic, petrol" },
+      { "name": "2016 Volkswagen Golf 7 GTI 2.0 TSI DSG", "line": "R 328 990, 130 000 km, automatic, petrol" },
+      { "name": "2021 Volkswagen Polo GP 1.6 Comfortline", "line": "R 209 990, 139 050 km, manual, petrol" },
+      { "name": "2018 Mercedes-Benz C-Class C200 Auto", "line": "R 329 990, 110 000 km, automatic, petrol" },
+      { "name": "2022 Suzuki Vitara Brezza 1.5 GL", "line": "R 189 990, 105 989 km, manual, petrol" },
+      { "name": "2019 Nissan X-Trail 1.6 Tekna 4x4", "line": "R 249 990, 80 600 km, manual, diesel" },
+      { "name": "2023 BMW X3 xDrive20d M Sport (G01)", "line": "R 779 990, 52 423 km, automatic, diesel" }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "more",
+    "fix": "stock",
+    "heading": "Why buy here",
+    "intro": "What Ezee Cars says about itself on ezeecars.co.za.",
+    "items": [
+      "AA-approved dealership",
+      "Finance with all major banks",
+      "Extended 1 and 2 year mechanical warranties with unlimited kilometres",
+      "Nationwide delivery to your door (T&Cs apply)",
+      "Every vehicle hand-selected and quality-checked"
+    ]
+  },
+  "about": {
+    "heading": "Why buy here",
+    "paras": [
+      "At Ezee Cars, buying or selling a car should be smooth, transparent and built on trust. We are a proudly AA-approved dealership, working closely with all major banks to offer vehicle finance.",
+      "We offer nationwide delivery right to your doorstep (T&Cs apply) and extended 1 and 2 year mechanical warranties with unlimited kilometres. Every vehicle on our floor is hand-selected and quality-checked."
+    ],
+    "people": [
+      { "name": "Ashen Govender", "role": "Used Vehicle Sales Manager and F&I Consultant" },
+      { "name": "Dewald De Waal", "role": "Used Vehicle Sales Manager and F&I Consultant" },
+      { "name": "Kiethan Naidoo", "role": "Used Vehicle Sales Executive" },
+      { "name": "Mitchell Naicker", "role": "Used Vehicle Sales Executive" },
+      { "name": "Riaan Pretorius", "role": "Used Vehicle Sales Executive" },
+      { "name": "Vernon Chetty", "role": "F&I Consultant" }
+    ]
+  },
+  "contact": {
+    "phone": "031 023 0430",
+    "whatsapp": "083 280 1100",
+    "email": "ashen@ezeecars.co.za",
+    "address": "16 School Road, Pinetown",
+    "mapQuery": "Ezee Cars, 16 School Road, Pinetown",
+    "hours": [["Mon to Fri", "08:00 to 17:00"], ["Saturday", "08:00 to 13:00"], ["Sunday and public holidays", "Closed"]]
+  },
+  "visit": {
+    "heading": "Visit the showroom",
+    "intro": "16 School Road, Pinetown. Open Monday to Friday 08:00 to 17:00 and Saturday 08:00 to 13:00."
+  },
+  "closing": {
+    "heading": "Found the one?",
+    "text": "WhatsApp us about any car, apply for finance, or come and drive it."
+  },
+  "offer": {
+    "package": "professional",
+    "hosting": "business",
+    "addOns": ["E-commerce Setup", "Form Integration"]
+  },
+  "review": {
+    "visitor": "buyer looking for a used car in Pinetown, on a phone",
+    "scoreBefore": 51,
+    "issues": [
+      {
+        "title": "On a phone there is no number to call",
+        "pain": "Most car buyers browse on a phone and want to ring about a car before they drive out. If they cannot find a number, many go back to the listing site and call the next dealer.",
+        "now": "Below 1100px wide the strip that holds your phone number, email and address is switched off, so a phone visitor sees no number on the home page or on a car's page. The only contact in sight is a floating WhatsApp button that sends 'General Enquiries'.",
+        "evidence": "@media(max-width:1100px) { ... [data-navstripe=\"20\"] { display: none; } }   (that strip holds <b>TEL: </b><a data-delcon=\"0\">, which a script fills with 031 023 0430. At 390px: tel: links visible 0)",
+        "fix": "Call 031 023 0430 and WhatsApp 083 280 1100 sit in the first screen on a phone and in a bar that stays at the bottom of the screen, and every car has its own WhatsApp button.",
+        "target": "call"
+      },
+      {
+        "title": "The car pages have no WhatsApp button and a seven-field form",
+        "pain": "A buyer who likes a car wants to ask one quick question. A long form with a title dropdown and three phone fields loses most of them.",
+        "now": "Every one of the 67 cars in your stock feed has an empty WhatsApp link, so the 'enquire on WhatsApp' box on each car page is hidden. What is left is a form asking for title, first name, surname, email, mobile, home number and work number.",
+        "evidence": "if (SetWhatsAppQrCode0 === \"\" || SetWhatsAppLink0 === \"\") { document.querySelector(`[data-whatleadlink=\"1\"]`).style.display = \"none\"; }   (\"u_whatsapplink\":\"\" on 67 of 67 cars in 0000.ashx?info=6)",
+        "fix": "Every car has 'WhatsApp about this car', which opens WhatsApp to 083 280 1100 with the car and its price already typed, plus 'Apply for finance on this car', which fills the car into a short pre-approval form.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "Two different addresses",
+        "pain": "A buyer who drives to the wrong road on a Saturday morning may not come back, and Google trusts a business less when its address does not match across sites.",
+        "now": "Your site's header (shown on desktop only) gives the address as '158 Joshia Gumede Road, Pinetown, 3600', with Josiah misspelt. Your Cars.co.za dealer page gives 16 School Road, Pinetown.",
+        "evidence": "ADDRESS: 158 JOSHIA GUMEDE ROAD, PINETOWN, 3600  (ezeecars.co.za header)  |  \"address\":\"16 School Road, Durban, Pinetown, Kwazulu Natal\"  (cars.co.za/groups/Individual-Dealers/Ezee-Cars/7102/)",
+        "fix": "One address, 16 School Road, Pinetown, as on your Cars.co.za page, with your trading hours, a map and directions. We will confirm the address with you before anything goes live.",
+        "target": "contact"
+      },
+      {
+        "title": "The first screen doesn't say used cars in Pinetown",
+        "pain": "Someone who searches for a used car in Pinetown, or lands on the page from an ad, should see in a second that they are in the right place. Google reads the same signals.",
+        "now": "The main heading is 'Welcome to Ezee Cars', then 'Quality pre-owned cars'. The page has 68 top-level headings, one for every car card. There is no meta description, and the title tag in the page's HTML is empty until a script fills it in.",
+        "evidence": "<title></title>   |   <h1> WELCOME TO EZEE CARS   |   68 visible <h1> tags (67 car cards plus the welcome)   |   meta description: none",
+        "fix": "The first screen says 'Used cars in Pinetown' with your Cars.co.za rating, your AA approval and how many cars you have listed. The page has one main heading and a title and description that name used cars in Pinetown.",
+        "target": "headline"
+      },
+      {
+        "title": "A car's description contradicts its price",
+        "pain": "When the write-up and the price disagree, buyers either distrust the price or arrive expecting the other number. Both cost the sale.",
+        "now": "The 2013 Mercedes-Benz ML 350 Bluetec is listed at R 299,990 with 144,000 km, but its description says it is available 'For R379990' and has 'Covered Just 126,000 Km'.",
+        "evidence": "R 299,990 ... Vehicle Comments: \"... Now Available At Ezee Cars In Kwazulu-Natal For R379990. This Silver Suv ... Has Covered Just 126,000 Km\"  (?displayusedvehicledetails=2013-Mercedes-Benz-ML-Class-350-Bluetec-8362; feed: \"u_price\":\"299990.000\",\"u_mileage\":\"144000\")",
+        "fix": "Each car card shows year, model, variant, km, gearbox, fuel and price straight from the listing fields, with no free text that can drift from the price. On the live site every car feeds in from your stock system and sold cars drop off.",
+        "target": "stock"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "16 School Road, Pinetown",
+    "contact": { "name": "", "role": "", "salutation": "Dear Ezee Cars team" },
+    "contactRoute": "No owner or director is named on ezeecars.co.za. The site's staff list names Ashen Govender as Used Vehicle Sales Manager and F&I Consultant (ashen@ezeecars.co.za, also the dealership email in the site settings). Main line 031 023 0430.",
+    "headline": "Turn your 4.8-star reputation into calls and finance applications from your own site",
+    "subhead": "A real showroom, good studio photos of every car and a 4.8 rating from 181 reviews on Cars.co.za. But on a phone your site shows no number, no car has a WhatsApp button, and the address doesn't match your Cars.co.za page.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at ezeecars.co.za as a buyer looking for a used car in Pinetown would, on a phone.",
+      "Here is what got between that buyer and a call, a WhatsApp or a finance application, and how we would fix it."
+    ],
+    "keep": [
+      "Your showroom and stock photography is better than most dealers have: every car shot in the same booth, with your own plates. It belongs at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars in Pinetown, shows your showroom moving, and has Call, WhatsApp and Apply for finance buttons.",
+      "Your stock as cards with photo, km, gearbox, fuel and price, filters by body type, make and price, and a WhatsApp and finance button on every car.",
+      "A short finance pre-approval form (no ID or bank details), a trade-in valuation request and a test drive booking.",
+      "One correct address with trading hours, a map and tap-to-call numbers.",
+      "Your stock fed in automatically from your stock system, so sold cars drop off without anyone editing the site."
+    ],
+    "addOns": [
+      { "name": "E-commerce Setup", "why": "The stock grid with filters and per-car pages, fed from your stock system." },
+      { "name": "Form Integration", "why": "Finance, trade-in and test drive requests arrive with the car already named, so your team can call back in one go." }
+    ]
+  }
+}

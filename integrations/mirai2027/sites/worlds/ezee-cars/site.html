@@ -1,0 +1,448 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#cars">Our cars</a><a href="#finance">Finance</a><a href="#trade-in">Sell or trade in</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-red top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="bottom" data-hero data-fix="headline value-prop title mobile">
+  <div class="k-bg k-reel" data-k-reel>{{pic:floor data-pos-m="40% 50%"}}{{pic:bows sizes="(max-width: 640px) 160vw, 150vw" data-pos-m="28% 55%"}}{{pic:bmw data-pos-m="72% 50%"}}{{pic:line data-pos-m="46% 60%"}}{{pic:wall sizes="(max-width: 640px) 160vw, 150vw" data-pos-m="34% 50%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="plate">
+      <h1 data-enter style="--d:0">Used cars in Pinetown</h1>
+      <p class="hero-fact" data-enter style="--d:90">Hand-selected, quality-checked cars with finance through all major banks, extended 1 and 2 year mechanical warranties and nationwide delivery.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" data-fix="trust">
+        <li>4.8 from 181 reviews on Cars.co.za</li>
+        <li>AA-approved dealer</li>
+        <li>67 cars listed today</li>
+      </ul>
+      <div class="hero-acts" data-enter style="--d:230">
+        <a class="b b-red k-press hero-main" href="#enquire">Apply for finance</a>
+        <a class="b b-line k-press hero-see" href="#cars">See our cars</a>
+        <a class="b b-line k-press hero-call" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-line k-press hero-wa" href="{{wa}}?text=Hi%20Ezee%20Cars%2C%20I%20saw%20your%20cars%20online." rel="noopener" data-fix="whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="cars" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">Cars in stock</h2>
+      <p>Twelve of the 67 cars we have listed today, each photographed in our showroom. WhatsApp about any of them, or apply for finance on the spot.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="chips" role="group" aria-label="Body type">
+        <button type="button" class="chip k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="chip k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="chip k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="chip k-press" data-body="hatch" aria-pressed="false">Hatches</button>
+        <button type="button" class="chip k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <label class="sel">Make
+        <select id="f-make">
+          <option value="all">All makes</option>
+          <option>BMW</option><option>Hyundai</option><option>Isuzu</option><option>Mercedes-Benz</option><option>Nissan</option><option>Suzuki</option><option>Toyota</option><option>Volkswagen</option>
+        </select>
+      </label>
+      <label class="sel">Price
+        <select id="f-band">
+          <option value="all">Any price</option>
+          <option value="low">Up to R 250 000</option>
+          <option value="mid">R 250 000 to R 400 000</option>
+          <option value="high">Over R 400 000</option>
+        </select>
+      </label>
+      <p class="count" id="f-count" aria-live="polite">Showing 12 cars</p>
+    </div>
+    <ul class="grid" id="grid">
+      <li class="car" data-make="Toyota" data-body="suv" data-band="high">
+        <figure class="car-ph">{{pic:car-rav4}}<figcaption>SUV</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2024 Toyota</p>
+          <h3>RAV4</h3>
+          <p class="car-var">2.5 VX Hybrid CVT E-Four</p>
+          <ul class="car-spec"><li>32 100 km</li><li>Automatic</li><li>Hybrid</li></ul>
+          <p class="car-price">R 629 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202024%20Toyota%20RAV4%202.5%20VX%20Hybrid%20CVT%20E-Four%20(stock%20no.%201598)%20listed%20at%20R%20629%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, stock no. 1598" data-price="629990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1598</p>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="bakkie" data-band="mid">
+        <figure class="car-ph">{{pic:car-hilux}}<figcaption>Bakkie</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2020 Toyota</p>
+          <h3>Hilux</h3>
+          <p class="car-var">2.4 GD-6 RB SR Double Cab</p>
+          <ul class="car-spec"><li>43 000 km</li><li>Manual</li><li>Diesel</li></ul>
+          <p class="car-price">R 399 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202020%20Toyota%20Hilux%202.4%20GD-6%20RB%20SR%20Double%20Cab%20(stock%20no.%201602)%20listed%20at%20R%20399%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, stock no. 1602" data-price="399990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1602</p>
+        </div>
+      </li>
+      <li class="car" data-make="Isuzu" data-body="bakkie" data-band="high">
+        <figure class="car-ph">{{pic:car-dmax}}<figcaption>Bakkie</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2021 Isuzu</p>
+          <h3>D-Max</h3>
+          <p class="car-var">300 LX Auto Extended Cab</p>
+          <ul class="car-spec"><li>40 200 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <p class="car-price">R 405 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202021%20Isuzu%20D-Max%20300%20LX%20Auto%20Extended%20Cab%20(stock%20no.%201445)%20listed%20at%20R%20405%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2021 Isuzu D-Max 300 LX Auto Extended Cab, stock no. 1445" data-price="405990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1445</p>
+        </div>
+      </li>
+      <li class="car" data-make="Nissan" data-body="bakkie" data-band="low">
+        <figure class="car-ph">{{pic:car-np200}}<figcaption>Bakkie</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2024 Nissan</p>
+          <h3>NP200</h3>
+          <p class="car-var">1.6 A/C Safety Pack</p>
+          <ul class="car-spec"><li>74 000 km</li><li>Manual</li><li>Petrol</li></ul>
+          <p class="car-price">R 199 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202024%20Nissan%20NP200%201.6%20A%2FC%20Safety%20Pack%20(stock%20no.%201545)%20listed%20at%20R%20199%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2024 Nissan NP200 1.6 A/C Safety Pack, stock no. 1545" data-price="199990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1545</p>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-band="low">
+        <figure class="car-ph">{{pic:car-vivo}}<figcaption>Hatch</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2024 Volkswagen</p>
+          <h3>Polo Vivo</h3>
+          <p class="car-var">1.6 Comfortline Tip 5 Door</p>
+          <ul class="car-spec"><li>30 600 km</li><li>Automatic</li><li>Petrol</li></ul>
+          <p class="car-price">R 249 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202024%20Volkswagen%20Polo%20Vivo%201.6%20Comfortline%20Tip%205%20Door%20(stock%20no.%201369)%20listed%20at%20R%20249%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, stock no. 1369" data-price="249990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1369</p>
+        </div>
+      </li>
+      <li class="car" data-make="Hyundai" data-body="hatch" data-band="mid">
+        <figure class="car-ph">{{pic:car-i20}}<figcaption>Hatch</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2024 Hyundai</p>
+          <h3>i20</h3>
+          <p class="car-var">1.4 Premium Auto</p>
+          <ul class="car-spec"><li>42 961 km</li><li>Automatic</li><li>Petrol</li></ul>
+          <p class="car-price">R 274 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202024%20Hyundai%20i20%201.4%20Premium%20Auto%20(stock%20no.%201548)%20listed%20at%20R%20274%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2024 Hyundai i20 1.4 Premium Auto, stock no. 1548" data-price="274990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1548</p>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-band="mid">
+        <figure class="car-ph">{{pic:car-gti}}<figcaption>Hatch</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2016 Volkswagen</p>
+          <h3>Golf 7 GTI</h3>
+          <p class="car-var">2.0 TSI DSG</p>
+          <ul class="car-spec"><li>130 000 km</li><li>Automatic</li><li>Petrol</li></ul>
+          <p class="car-price">R 328 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202016%20Volkswagen%20Golf%207%20GTI%202.0%20TSI%20DSG%20(stock%20no.%201136)%20listed%20at%20R%20328%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, stock no. 1136" data-price="328990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1136</p>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="sedan" data-band="low">
+        <figure class="car-ph">{{pic:car-polo-gp}}<figcaption>Sedan</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2021 Volkswagen</p>
+          <h3>Polo</h3>
+          <p class="car-var">GP 1.6 Comfortline</p>
+          <ul class="car-spec"><li>139 050 km</li><li>Manual</li><li>Petrol</li></ul>
+          <p class="car-price">R 209 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202021%20Volkswagen%20Polo%20GP%201.6%20Comfortline%20(stock%20no.%201594)%20listed%20at%20R%20209%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2021 Volkswagen Polo GP 1.6 Comfortline, stock no. 1594" data-price="209990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1594</p>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="sedan" data-band="mid">
+        <figure class="car-ph">{{pic:car-c200}}<figcaption>Sedan</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2018 Mercedes-Benz</p>
+          <h3>C-Class</h3>
+          <p class="car-var">C200 Auto</p>
+          <ul class="car-spec"><li>110 000 km</li><li>Automatic</li><li>Petrol</li></ul>
+          <p class="car-price">R 329 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202018%20Mercedes-Benz%20C-Class%20C200%20Auto%20(stock%20no.%20Ezee19)%20listed%20at%20R%20329%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2018 Mercedes-Benz C-Class C200 Auto, stock no. Ezee19" data-price="329990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. Ezee19</p>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="suv" data-band="low">
+        <figure class="car-ph">{{pic:car-brezza}}<figcaption>SUV</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2022 Suzuki</p>
+          <h3>Vitara Brezza</h3>
+          <p class="car-var">1.5 GL</p>
+          <ul class="car-spec"><li>105 989 km</li><li>Manual</li><li>Petrol</li></ul>
+          <p class="car-price">R 189 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202022%20Suzuki%20Vitara%20Brezza%201.5%20GL%20(stock%20no.%201482)%20listed%20at%20R%20189%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2022 Suzuki Vitara Brezza 1.5 GL, stock no. 1482" data-price="189990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1482</p>
+        </div>
+      </li>
+      <li class="car" data-make="Nissan" data-body="suv" data-band="low">
+        <figure class="car-ph">{{pic:car-xtrail}}<figcaption>SUV</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2019 Nissan</p>
+          <h3>X-Trail</h3>
+          <p class="car-var">1.6 Tekna 4x4</p>
+          <ul class="car-spec"><li>80 600 km</li><li>Manual</li><li>Diesel</li></ul>
+          <p class="car-price">R 249 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202019%20Nissan%20X-Trail%201.6%20Tekna%204x4%20(stock%20no.%201595)%20listed%20at%20R%20249%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2019 Nissan X-Trail 1.6 Tekna 4x4, stock no. 1595" data-price="249990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1595</p>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="suv" data-band="high">
+        <figure class="car-ph">{{pic:car-x3}}<figcaption>SUV</figcaption></figure>
+        <div class="car-t">
+          <p class="car-yr">2023 BMW</p>
+          <h3>X3</h3>
+          <p class="car-var">xDrive20d M Sport (G01)</p>
+          <ul class="car-spec"><li>52 423 km</li><li>Automatic</li><li>Diesel</li></ul>
+          <p class="car-price">R 779 990</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832801100?text=Hi%20Ezee%20Cars%2C%20I'm%20interested%20in%20the%202023%20BMW%20X3%20xDrive20d%20M%20Sport%20(G01)%20(stock%20no.%201457)%20listed%20at%20R%20779%20990.%20Is%20it%20still%20available%3F" rel="noopener" data-fix="whatsapp">WhatsApp about this car</a>
+            <button class="b b-text k-press" type="button" data-fin="2023 BMW X3 xDrive20d M Sport (G01), stock no. 1457" data-price="779990">Apply for finance on this car</button>
+          </div>
+          <p class="car-no">Stock no. 1457</p>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p>No car in this sample matches. We have 67 cars listed, so ask us on WhatsApp, or clear the filters.</p>
+      <button type="button" class="b b-line k-press" id="f-clear">Clear the filters</button>
+    </div>
+    <p class="stock-note">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za and stock listings, and sold cars drop off. Prices exclude licence, registration, documentation and delivery fees.</p>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap">
+    <div class="why-head">
+      <h2 id="why-h">Why buy at Ezee Cars</h2>
+      <p>Buying a car shouldn't be complicated. Here is what you get on our floor, in our own words.</p>
+    </div>
+    <div class="why-in">
+      <div class="why-ph">
+        <figure class="w-main k-curtain">{{pic:bows}}</figure>
+        <figure class="w-small k-curtain">{{pic:cabin}}</figure>
+      </div>
+      <ol class="facts">
+        <li><h3>AA-approved dealership</h3><p>We are a proudly AA-approved dealership.</p></li>
+        <li><h3>Finance with all major banks</h3><p>We work closely with all major banks to find finance that suits you, whether it is your first car, an upgrade or a fleet for your business.</p></li>
+        <li><h3>1 and 2 year warranties</h3><p>Extended mechanical warranties of 1 or 2 years, with unlimited kilometres.</p></li>
+        <li><h3>Delivered to your door</h3><p>Nationwide delivery right to your doorstep (T&amp;Cs apply).</p></li>
+        <li><h3>Hand-selected and checked</h3><p>Every vehicle on our floor is hand-selected and quality-checked.</p></li>
+      </ol>
+    </div>
+    <div class="proof-row">
+      <div class="rating">
+        <p class="rating-n">4.8</p>
+        <p class="rating-t">out of 5 from 181 reviews on our <a href="https://www.cars.co.za/groups/Individual-Dealers/Ezee-Cars/7102/" rel="noopener">Cars.co.za dealer page</a>, as shown on 29 December 2026.</p>
+      </div>
+      <div class="team">
+        <h3>Ask for our used car team</h3>
+        <ul>
+          <li><b>Ashen Govender</b><span>Used Vehicle Sales Manager, F&amp;I</span></li>
+          <li><b>Dewald De Waal</b><span>Used Vehicle Sales Manager, F&amp;I</span></li>
+          <li><b>Kiethan Naidoo</b><span>Sales Executive</span></li>
+          <li><b>Mitchell Naicker</b><span>Sales Executive</span></li>
+          <li><b>Riaan Pretorius</b><span>Sales Executive</span></li>
+          <li><b>Vernon Chetty</b><span>F&amp;I Consultant</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <form class="card form-fin" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="fin-h">
+      <h2 id="fin-h">Apply for finance</h2>
+      <p class="lead">A quick pre-approval check. Our finance team works with all major banks and will call you back. We never ask for your ID or bank details here.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car you want<input type="text" name="car" id="fin-car" placeholder="Pick one above, or type a make and model"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option><option>Under R 20 000</option><option>R 20 000 to R 50 000</option><option>R 50 000 to R 100 000</option><option>Over R 100 000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income">
+            <option>Under R 10 000</option><option>R 10 000 to R 20 000</option><option>R 20 000 to R 35 000</option><option>R 35 000 to R 50 000</option><option>Over R 50 000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="opt"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="opt"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="opt"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-red k-press" type="submit">Send my pre-approval request</button>
+      <p class="note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}" rel="noopener">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+
+    <div class="est" aria-labelledby="est-h">
+      <h2 id="est-h">What would it cost a month?</h2>
+      <p class="lead">Put in the price, your deposit and the rate you expect.</p>
+      <div class="est-f">
+        <label>Car price (R)<input type="number" inputmode="numeric" id="e-price" min="0" step="1000" placeholder="e.g. 249990"></label>
+        <label>Deposit (R)<input type="number" inputmode="numeric" id="e-dep" min="0" step="1000" placeholder="e.g. 20000"></label>
+        <label>Interest rate (%)<input type="number" inputmode="decimal" id="e-rate" min="0" max="40" step="0.25" placeholder="e.g. 13%"></label>
+        <label>Term
+          <select id="e-term"><option value="72">72 months</option><option value="60">60 months</option><option value="48">48 months</option><option value="36">36 months</option></select>
+        </label>
+      </div>
+      <p class="est-out" aria-live="polite"><span id="e-out">R ...</span> a month</p>
+      <p class="est-note">Estimate only. Your bank sets the rate and term. Excludes licence, registration, documentation and delivery fees, initiation and service fees.</p>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-label="Sell your car and book a test drive">
+  <div class="k-wrap more-in">
+    <form class="card dark form-trade" id="trade-in" data-preview data-fix="tradein" aria-labelledby="trade-h">
+      <h2 id="trade-h">Sell or trade in your car</h2>
+      <p class="lead">Tell us about it and our team will come back to you.</p>
+      <div class="three">
+        <label>Make<input type="text" name="make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="model" placeholder="e.g. Corolla Quest"></label>
+        <label>Year<input type="number" name="year" inputmode="numeric" min="1980" max="2026" placeholder="e.g. 2019"></label>
+      </div>
+      <div class="three">
+        <label>Kilometres<input type="number" name="km" inputmode="numeric" min="0" placeholder="e.g. 85000"></label>
+        <label>Condition
+          <select name="condition"><option>Excellent</option><option>Good</option><option>Average</option><option>Very poor</option></select>
+        </label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label class="file">Photos (optional)<input type="file" name="photos" accept="image/*" multiple></label>
+      <button class="b b-red k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="card light form-drive" id="test-drive" data-preview data-fix="testdrive" aria-labelledby="drive-h">
+      <h2 id="drive-h">Book a test drive</h2>
+      <p class="lead">Pick the car and a time, and we will confirm by phone.</p>
+      <label>Car
+        <select name="car" id="drive-car">
+            <option>2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four</option>
+            <option>2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab</option>
+            <option>2021 Isuzu D-Max 300 LX Auto Extended Cab</option>
+            <option>2024 Nissan NP200 1.6 A/C Safety Pack</option>
+            <option>2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door</option>
+            <option>2024 Hyundai i20 1.4 Premium Auto</option>
+            <option>2016 Volkswagen Golf 7 GTI 2.0 TSI DSG</option>
+            <option>2021 Volkswagen Polo GP 1.6 Comfortline</option>
+            <option>2018 Mercedes-Benz C-Class C200 Auto</option>
+            <option>2022 Suzuki Vitara Brezza 1.5 GL</option>
+            <option>2019 Nissan X-Trail 1.6 Tekna 4x4</option>
+            <option>2023 BMW X3 xDrive20d M Sport (G01)</option>
+          <option>Another car from your stock</option>
+        </select>
+      </label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="day"></label>
+        <label>Time
+          <select name="time"><option>Morning, 08:00 to 12:00</option><option>Afternoon, 12:00 to 17:00</option><option>Saturday, 08:00 to 13:00</option></select>
+        </label>
+      </div>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+      <button class="b b-dark k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Visit the showroom</h2>
+      <p class="addr">16 School Road, Pinetown</p>
+      <table class="hours">
+        <caption>Trading hours</caption>
+        <tr><th scope="row">Monday to Friday</th><td>08:00 to 17:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>08:00 to 13:00</td></tr>
+        <tr><th scope="row">Sunday and public holidays</th><td>Closed</td></tr>
+      </table>
+      <ul class="lines">
+        <li><span>Showroom</span><a href="{{tel}}" data-fix="call phone">{{phone}}</a></li>
+        <li><span>WhatsApp</span><a href="{{wa}}" rel="noopener">{{whatsapp}}</a></li>
+        <li><span>Email</span><a href="mailto:{{email}}">{{email}}</a></li>
+      </ul>
+      <div class="visit-acts">
+        <a class="b b-red k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ezee%20Cars%2C%2016%20School%20Road%2C%20Pinetown" rel="noopener">Get directions</a>
+        <button class="b b-line-d k-press" type="button" data-map="Ezee Cars, 16 School Road, Pinetown">Show the map</button>
+      </div>
+    </div>
+    <figure class="visit-ph k-curtain">{{pic:wall}}</figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <div>
+      <p class="foot-h">Found the one?</p>
+      <p>WhatsApp us about any car, apply for finance, or come and drive it.</p>
+    </div>
+    <div class="foot-acts">
+      <a class="b b-red k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{wa}}" rel="noopener">WhatsApp {{whatsapp}}</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <span class="foot-logo">{{logo}}</span>
+    <p>Ezee Cars, 16 School Road, Pinetown. An AA-approved dealership. Motoring Made Ezee.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" rel="noopener">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

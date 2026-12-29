@@ -1,0 +1,181 @@
+{
+  "slug": "sean-mccann-motors",
+  "name": "Sean McCann Motors",
+  "domain": "seanmccannmotors.co.za",
+  "date": "29 December 2026",
+  "deployName": "sean-mccann-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#808284",
+    "logo": "https://seanmccannmotors.co.za/wp-content/uploads/2026/04/SMM-LOGO.png"
+  },
+  "seo": {
+    "title": "Pre-owned cars in Durban North | Sean McCann Motors",
+    "description": "Family-owned pre-owned car dealer at 118 Adelaide Tambo Drive, Durban North. Cars, bakkies and SUVs in stock, finance applications and service plans."
+  },
+  "nav": [
+    ["#stock", "Our cars"],
+    ["#finance", "Finance"],
+    ["#trade-in", "Trade-in"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Pre-owned cars in Durban North",
+    "lede": "An independently family-owned pre-owned dealer at 118 Adelaide Tambo Drive, Durban North. 21 cars on the stock list on 29 December 2026, with finance applications, extended warranty and service plans available.",
+    "facts": [
+      { "icon": "pin", "text": "118 Adelaide Tambo Drive, Durban North, 4051" },
+      { "icon": "phone", "text": "082 553 6455" }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 553 6455",
+    "formTitle": "Apply for finance",
+    "formLead": "Six quick answers. No ID number and no bank details on this form. The dealership phones you back to take it further.",
+    "submit": "Send my finance application",
+    "dock": "Finance",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "car", "label": "The car", "type": "select", "options": ["2022 Mercedes-Benz C200 Avantgarde AT", "Not sure yet"] },
+      { "name": "deposit", "label": "Deposit", "type": "select", "options": ["No deposit", "Under R20,000", "R20,000 to R50,000", "R50,000 to R100,000", "Over R100,000"] }
+    ]
+  },
+  "services": {
+    "heading": "Why buy here",
+    "navLabel": "Why buy here",
+    "intro": "We are an independently family-owned pre-owned dealer, located conveniently in the heart of Durban North.",
+    "items": [
+      { "name": "Salvage free", "line": "Clean and verified service history." },
+      { "name": "Finance assistance", "line": "Finance applications available." },
+      { "name": "Warranty and service plans", "line": "Extended warranty and service plans available." },
+      { "name": "Dealer support", "line": "Honest service. Strong relationships. Better deals." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "On the forecourt today",
+    "intro": "Twelve of the 21 cars on the stock list on 29 December 2026, copied exactly from seanmccannmotors.co.za/pre-owned.",
+    "items": [
+      "2022 Mercedes-Benz C200 Avantgarde AT",
+      "2025 Audi A1 Sportback 30 TFSI Advanced S-Tronic",
+      "2024 Toyota Starlet 1.5 XI MT",
+      "2019 Nissan Micra 900T Visia",
+      "2024 Opel Grandland 1.6T Edition AT",
+      "2023 Mahindra XUV700 2.0 AX5 AT",
+      "2024 Nissan Magnite Kuro 1.0T MT",
+      "2020 Land Rover Discovery Sport 2.0D SE R-Dynamic D180",
+      "2022 VW Amarok 3.0TDi Highline DC 190KW 4Motion A/T",
+      "2019 Ford Ranger 2.0D BI-Turbo DC WILDTRAK 4x2 AT",
+      "2026 JAC X200 2.8D 68kW Dropside 4x2",
+      "2021 VW T6.1 Caravelle 2.0 BiTDI Highline DSG 4MOT (146KW)"
+    ]
+  },
+  "about": {
+    "heading": "Family-owned, in the heart of Durban North",
+    "paras": [
+      "We are an independently family-owned pre-owned dealer, located conveniently in the heart of Durban North.",
+      "With years of experience in the motor industry, we go the extra mile to ensure you have the best experience when it comes to purchasing your vehicle."
+    ],
+    "people": [
+      { "name": "Sean McCann", "role": "Contact for sales" }
+    ]
+  },
+  "contact": {
+    "phone": "082 553 6455",
+    "email": "sean@ecmotor.co.za",
+    "address": "118 Adelaide Tambo Drive, Durban North, 4051",
+    "mapQuery": "118 Adelaide Tambo Drive, Durban North, 4051"
+  },
+  "visit": {
+    "heading": "Visit the forecourt",
+    "intro": "118 Adelaide Tambo Drive, Durban North. Phone Sean McCann on 082 553 6455 before you come through."
+  },
+  "closing": {
+    "heading": "Found the car? Apply for finance on it",
+    "text": "Prices do not include licence and registration or the administration fee. Finance available. Extended warranty and service plan options available. E&OE."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"]
+  },
+  "review": {
+    "visitor": "car buyer in Durban looking for a pre-owned car or bakkie",
+    "scoreBefore": 45,
+    "issues": [
+      {
+        "title": "More than half the cars on the stock page are already sold",
+        "pain": "A buyer scrolls past 31 cars they cannot buy and starts to wonder whether the 21 that are left are still there. Some will phone about a sold car, many will just leave.",
+        "now": "The Pre-Owned Vehicles page says 'Updated 29 December 2026' and lists 52 cars, but 31 of them show 'Price: SOLD' with a SOLD button. The sold cars take up the whole bottom half of the page.",
+        "evidence": "seanmccannmotors.co.za/pre-owned: 52 'Mileage:' entries, 31 of them 'Price: SOLD' (e.g. '2025 Suzuki Swift 1.2 GLX MT  Mileage: 50,000km  Price: SOLD')",
+        "fix": "The stock grid shows only cars you can buy today, with a count and filters for body type, make and price. On the live site each car feeds in from your stock list and sold cars drop off automatically.",
+        "target": "stock"
+      },
+      {
+        "title": "Some 'More Info' buttons open the wrong car or an error page",
+        "pain": "A buyer interested in the R529,990 Chery Tiggo 9 taps for details and lands on a R269,990 Mahindra. Others get 'page not found'. That is a lost enquiry on your most expensive stock.",
+        "now": "On the stock page the 2026 Chery Tiggo 9's More Info button opens the 2023 Mahindra XUV700 page. The 2026 VW Polo Vivo and the 2022 Citroen C3 buttons go to unpublished draft links that return a 404 error.",
+        "evidence": "Chery Tiggo 9: href='https://seanmccannmotors.co.za/2023mahindraxuv700silver/'  |  Polo Vivo: href='https://seanmccannmotors.co.za/?page_id=3500' (404)  |  Citroen C3: href='https://seanmccannmotors.co.za/?page_id=2122' (404)",
+        "fix": "Every car card carries its own details (year, km, gearbox, fuel, colour, price) plus 'Call about this car' and 'Apply for finance on this car', so there is no second page to get wrong.",
+        "target": "enquiry"
+      },
+      {
+        "title": "No page has a number you can tap",
+        "pain": "Most car buyers browse on a phone. When the number is plain text, every caller has to copy it out by hand, and there is no WhatsApp option either.",
+        "now": "The homepage and the contact page show the number as plain text with no tel: link. There are no tel: or WhatsApp links on any of the three pages.",
+        "evidence": "Contact: Sean McCann: 0825536455  (tel: links on /, /pre-owned and /contactus: 0)",
+        "fix": "Call 082 553 6455 is in the header and the first screen, on every car card and in a Call bar that stays at the bottom of a phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "Finance is promised, but there is no way to apply",
+        "pain": "Most used cars are bought on finance. A buyer who is ready to apply has to fill in a general contact form and wait, or move on to a dealer who asks the right questions.",
+        "now": "The homepage says 'FINANCE ASSISTANCE Finance Applications Available', but the only form on the site is the general contact form: name, contact number, e-mail and message. There is no trade-in or test drive request either.",
+        "evidence": "<form action=\"https://seanmccannmotors.co.za/contactus/\" ...>  Name *  Contact Number *  E-Mail *  Message *",
+        "fix": "A short finance pre-approval form (car, deposit, income band, employment; no ID or bank details), plus a trade-in valuation request and a test drive booking. Every car card can fill in the finance form for you.",
+        "target": "form"
+      },
+      {
+        "title": "The first screen is a stock road photo, with no headline",
+        "pain": "A buyer who lands on the homepage sees an empty desert road and no cars. Nothing says pre-owned cars in Durban North, and Google gets no headline or description to show.",
+        "now": "The homepage opens on a full-screen wallpaper of a road with a triangle cut-out. The site has no H1 heading on any page, no meta description, and the footer still reads 'Enfold Theme by Kriesi'.",
+        "evidence": "slide background: wp-content/uploads/2026/04/wp3283153.jpg  |  <h1>: none  |  <meta name=\"description\">: none  |  '© Copyright - Sean McCann Motors (Pty) Ltd - Enfold Theme by Kriesi'",
+        "fix": "The first screen says pre-owned cars in Durban North, shows your own cars moving through on the forecourt, and has See our cars, Call and Apply for finance in reach of the thumb.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "118 Adelaide Tambo Drive, Durban North, 4051",
+    "contact": {
+      "name": "Sean McCann",
+      "role": "Named sales contact on seanmccannmotors.co.za",
+      "salutation": "Dear Mr McCann"
+    },
+    "contactRoute": "The homepage and contact page list 'Contact: Sean McCann: 0825536455' and sean@ecmotor.co.za (https://seanmccannmotors.co.za/ and https://seanmccannmotors.co.za/contactus/).",
+    "headline": "Every car on your site, ready to sell, with finance one tap away",
+    "subhead": "Your stock is well photographed and honestly described, with warranty and service history on every listing. But 31 of the 52 cars on the stock page are sold, some buttons open the wrong car, and there is no way to apply for finance.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at seanmccannmotors.co.za as a car buyer in Durban would, on a phone.",
+      "Here is what stood between that buyer and a call to you, and how we would fix it."
+    ],
+    "keep": [
+      "Your stock photos are consistent and sharp, all shot in the same spot, and every listing states the km, colour, fuel, gearbox, service history and warranty. That is better than most dealers manage, and it is the heart of the new site."
+    ],
+    "plan": [
+      "A first screen that says pre-owned cars in Durban North, with your own cars on the forecourt and Call and Apply for finance under the thumb.",
+      "A stock grid of only the cars you can buy, with filters for body type, make and price, fed from your stock list so sold cars drop off by themselves.",
+      "On every car: Call about this car and Apply for finance on this car, which fills in the form for the buyer.",
+      "A finance pre-approval form, a trade-in valuation request and a test drive booking, all landing in your inbox.",
+      "Tap-to-call everywhere, a map to 118 Adelaide Tambo Drive, and a headline and description Google can show."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Finance, trade-in and test drive requests arrive with the car, the buyer's number and the details you need to phone back once." }
+    ]
+  }
+}
