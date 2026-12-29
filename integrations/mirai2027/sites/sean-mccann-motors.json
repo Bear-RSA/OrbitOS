@@ -4,6 +4,7 @@
   "domain": "seanmccannmotors.co.za",
   "date": "29 December 2026",
   "deployName": "sean-mccann-preview",
+  "leadId": "w-sean-mccann-motors-pty-ltd",
   "family": "trade",
   "schemaType": "AutoDealer",
   "brand": {
@@ -99,7 +100,7 @@
     "heading": "Found the car? Apply for finance on it",
     "text": "Prices do not include licence and registration or the administration fee. Finance available. Extended warranty and service plan options available. E&OE."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

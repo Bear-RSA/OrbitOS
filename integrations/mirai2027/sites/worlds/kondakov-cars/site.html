@@ -1,0 +1,412 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Kondakov Cars, home">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#tradein">Trade-in</a><a href="#why">Why buy here</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-red top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="top" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-yard data-pos-m="30% 62%"}}{{pic:r-rows data-pos-m="40% 60%"}}{{pic:r-bow data-pos-m="72% 60%"}}{{pic:r-front data-pos-m="70% 70%"}}{{pic:r-balloons data-pos-m="66% 62%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="plate">
+      <h1 id="hero-h" data-enter style="--d:0">Quality used cars in Boksburg</h1>
+      <p class="hero-fact" data-enter style="--d:90">116 cars listed today, from R64&nbsp;900 to R999&nbsp;900, on our canopy yard at 84 Trichardt Road, Ravenswood.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+        <li>20 years in the motor trade</li>
+        <li>116 cars on Cars.co.za today</li>
+        <li>Finance through all major banks</li>
+      </ul>
+      <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+        <a class="b b-red b-wide k-press" href="#stock">See our cars</a>
+        <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-line b-wa-line k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yard" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="yard-head">
+      <h2 id="stock-h">On the yard now</h2>
+      <p>Twelve of our cars with the real mileage, gearbox, fuel and price, exactly as listed. WhatsApp us about a car, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>Audi</option><option>BMW</option><option>Chevrolet</option><option>Ford</option><option>Hyundai</option><option>Jaguar</option><option>Mercedes-Benz</option><option>Nissan</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-199999">Under R200 000</option>
+            <option value="200000-299999">R200 000 to R300 000</option>
+            <option value="300000-449999">R300 000 to R450 000</option>
+            <option value="450000-99999999">R450 000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="229900">
+        <figure class="car-ph">{{pic:c-ranger32}}</figure>
+        <p class="odo"><span class="odo-n">114 300</span><span class="odo-u">km</span><span class="odo-ref">Ref 12</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2012</span> Ford Ranger <span class="car-v">3.2 TDCi XLT 4x4 Auto Double-Cab</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Diesel</span><span>Silver</span></p>
+          <p class="car-price">R229 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202012%20Ford%20Ranger%203.2%20TDCi%20XLT%204x4%20Auto%20Double-Cab%20at%20R229%20900%20(ref%2012)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2012 Ford Ranger 3.2 TDCi XLT 4x4 Auto Double-Cab, R229 900, ref 12">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Hyundai" data-body="bakkie" data-price="279900">
+        <figure class="car-ph">{{pic:c-h100}}</figure>
+        <p class="odo"><span class="odo-n">26 200</span><span class="odo-u">km</span><span class="odo-ref">Ref 149</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2022</span> Hyundai H100 Bakkie <span class="car-v">2.6D Dropside</span></h3>
+          <p class="car-spec"><span>Manual</span><span>Diesel</span><span>White</span></p>
+          <p class="car-price">R279 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202022%20Hyundai%20H100%20Bakkie%202.6D%20Dropside%20at%20R279%20900%20(ref%20149)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 Hyundai H100 Bakkie 2.6D Dropside, R279 900, ref 149">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="179900">
+        <figure class="car-ph">{{pic:c-ranger22}}</figure>
+        <p class="odo"><span class="odo-n">213 600</span><span class="odo-u">km</span><span class="odo-ref">Ref 06</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2012</span> Ford Ranger <span class="car-v">2.2 TDCi XLS Double-Cab</span></h3>
+          <p class="car-spec"><span>Manual</span><span>Diesel</span><span>White</span></p>
+          <p class="car-price">R179 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202012%20Ford%20Ranger%202.2%20TDCi%20XLS%20Double-Cab%20at%20R179%20900%20(ref%2006)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2012 Ford Ranger 2.2 TDCi XLS Double-Cab, R179 900, ref 06">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Audi" data-body="suv" data-price="469900">
+        <figure class="car-ph">{{pic:c-q2}}</figure>
+        <p class="odo"><span class="odo-n">13 200</span><span class="odo-u">km</span><span class="odo-ref">Ref 103</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2025</span> Audi Q2 <span class="car-v">1.4 TFSI Auto 35 TFSI</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R469 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202025%20Audi%20Q2%201.4%20TFSI%20Auto%2035%20TFSI%20at%20R469%20900%20(ref%20103)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2025 Audi Q2 1.4 TFSI Auto 35 TFSI, R469 900, ref 103">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="suv" data-price="379900">
+        <figure class="car-ph">{{pic:c-tcross}}</figure>
+        <p class="odo"><span class="odo-n">19 950</span><span class="odo-u">km</span><span class="odo-ref">Ref 158</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2023</span> Volkswagen T-Cross <span class="car-v">1.0 TSI R-Line Auto</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R379 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202023%20Volkswagen%20T-Cross%201.0%20TSI%20R-Line%20Auto%20at%20R379%20900%20(ref%20158)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Volkswagen T-Cross 1.0 TSI R-Line Auto, R379 900, ref 158">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="suv" data-price="449900">
+        <figure class="car-ph">{{pic:c-glc}}</figure>
+        <p class="odo"><span class="odo-n">36 500</span><span class="odo-u">km</span><span class="odo-ref">Ref 17</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2019</span> Mercedes-Benz GLC <span class="car-v">220d 4Matic</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Diesel</span><span>Silver</span></p>
+          <p class="car-price">R449 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202019%20Mercedes-Benz%20GLC%20220d%204Matic%20at%20R449%20900%20(ref%2017)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2019 Mercedes-Benz GLC 220d 4Matic, R449 900, ref 17">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Jaguar" data-body="suv" data-price="449900">
+        <figure class="car-ph">{{pic:c-fpace}}</figure>
+        <p class="odo"><span class="odo-n">121 400</span><span class="odo-u">km</span><span class="odo-ref">Ref 159</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2017</span> Jaguar F-Pace <span class="car-v">3.0D AWD S</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Diesel</span><span>Red</span></p>
+          <p class="car-price">R449 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202017%20Jaguar%20F-Pace%203.0D%20AWD%20S%20at%20R449%20900%20(ref%20159)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 Jaguar F-Pace 3.0D AWD S, R449 900, ref 159">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Hyundai" data-body="suv" data-price="229900">
+        <figure class="car-ph">{{pic:c-creta}}</figure>
+        <p class="odo"><span class="odo-n">72 800</span><span class="odo-u">km</span><span class="odo-ref">Ref 156</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2018</span> Hyundai Creta <span class="car-v">1.6 Executive Auto</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R229 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202018%20Hyundai%20Creta%201.6%20Executive%20Auto%20at%20R229%20900%20(ref%20156)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2018 Hyundai Creta 1.6 Executive Auto, R229 900, ref 156">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Audi" data-body="hatch" data-price="579900">
+        <figure class="car-ph">{{pic:c-a5}}</figure>
+        <p class="odo"><span class="odo-n">26 600</span><span class="odo-u">km</span><span class="odo-ref">Ref 117</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2023</span> Audi A5 <span class="car-v">Sportback 2.0 TFSI S Tronic 40 TFSI</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R579 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202023%20Audi%20A5%20Sportback%202.0%20TFSI%20S%20Tronic%2040%20TFSI%20at%20R579%20900%20(ref%20117)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Audi A5 Sportback 2.0 TFSI S Tronic 40 TFSI, R579 900, ref 117">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Chevrolet" data-body="hatch" data-price="84900">
+        <figure class="car-ph">{{pic:c-sonic}}</figure>
+        <p class="odo"><span class="odo-n">188 400</span><span class="odo-u">km</span><span class="odo-ref">Ref 86</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2015</span> Chevrolet Sonic <span class="car-v">1.6 LS Hatch</span></h3>
+          <p class="car-spec"><span>Manual</span><span>Petrol</span><span>Silver</span></p>
+          <p class="car-price">R84 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202015%20Chevrolet%20Sonic%201.6%20LS%20Hatch%20at%20R84%20900%20(ref%2086)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2015 Chevrolet Sonic 1.6 LS Hatch, R84 900, ref 86">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="sedan" data-price="209900">
+        <figure class="car-ph">{{pic:c-bmw3}}</figure>
+        <p class="odo"><span class="odo-n">159 800</span><span class="odo-u">km</span><span class="odo-ref">Ref 176</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2017</span> BMW 3 Series <span class="car-v">(F30)</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R209 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202017%20BMW%203%20Series%20(F30)%20at%20R209%20900%20(ref%20176)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 BMW 3 Series (F30), R209 900, ref 176">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Nissan" data-body="sedan" data-price="159900">
+        <figure class="car-ph">{{pic:c-almera}}</figure>
+        <p class="odo"><span class="odo-n">97 000</span><span class="odo-u">km</span><span class="odo-ref">Ref 67</span></p>
+        <div class="car-t">
+          <h3><span class="car-y">2022</span> Nissan Almera <span class="car-v">1.5 Acenta Auto</span></h3>
+          <p class="car-spec"><span>Automatic</span><span>Petrol</span><span>White</span></p>
+          <p class="car-price">R159 900</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27824220772?text=Hi%20Kondakov%20Cars%2C%20I%20am%20interested%20in%20the%202022%20Nissan%20Almera%201.5%20Acenta%20Auto%20at%20R159%20900%20(ref%2067)%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 Nissan Almera 1.5 Acenta Auto, R159 900, ref 67">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>We have 116 cars listed, and if the one you want is not on the yard, we will find it for you. <a href="{{wa}}">WhatsApp us what you are after</a>.</p>
+    </div>
+
+    <div class="yard-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za listings, and sold cars drop off.</p>
+      <a class="b b-dark k-press" href="https://www.cars.co.za/groups/Individual-Dealers/Kondakov-Cars/3393/" rel="noopener">See all 116 cars</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance from your phone, no printing</h2>
+      <p class="fin-lead">We are approved by all major financing banks and we help you get the finance. Send the six answers and we come back to you by phone or WhatsApp.</p>
+      <h3 class="fin-sub">What to bring when you sign</h3>
+      <ul class="need">
+        <li>Bar-coded ID document</li>
+        <li>Current valid driver's licence card</li>
+        <li>Your most recent payslip or proof of income, or bank statements if you are self-employed</li>
+        <li>Proof of physical address, such as a utility bill</li>
+        <li>Banking details</li>
+        <li>Marriage certificate and your spouse's ID, if you are married in community of property</li>
+      </ul>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Six quick answers. No ID number or bank details here: we ask for those when you sign.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2023 Volkswagen T-Cross"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20 000</option>
+            <option>R20 000 to R50 000</option>
+            <option>R50 000 to R100 000</option>
+            <option>Over R100 000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R10 000</option>
+            <option>R10 000 to R20 000</option>
+            <option>R20 000 to R35 000</option>
+            <option>R35 000 to R50 000</option>
+            <option>Over R50 000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-red k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <div class="why-ph">
+      <figure class="ph-a k-curtain">{{pic:a-front}}</figure>
+      <figure class="ph-b k-curtain">{{pic:a-bow}}</figure>
+    </div>
+    <div class="why-t">
+      <h2 id="why-h">20 years in the motor trade</h2>
+      <p class="why-lead">We buy and sell quality pre-owned cars from our showroom and canopy yard on Trichardt Road, with finance through all major banks. What we offer, as it stands on our site and our Cars.co.za profile:</p>
+      <ul class="facts">
+        <li><h3>Every car inspected</h3><p>All our vehicles are inspected and checked at the dealer before sale.</p></li>
+        <li><h3>Finance through all major banks</h3><p>We are approved by all major financing banks and we help you get the finance. <a href="#enquire">Get pre-approved</a>.</p></li>
+        <li><h3>Extended warranties</h3><p>Extended warranties are offered at the dealer. Ask us about the car you like.</p></li>
+        <li><h3>Test drives welcome</h3><p>Stop by for a test drive, or <a href="#testdrive">book one here</a>.</p></li>
+        <li><h3>Not on the yard?</h3><p>Tell us the car you want and we will find it for you.</p></li>
+        <li><h3>Selling your car?</h3><p>We buy cars as well as sell them. <a href="#tradein">Ask for a valuation</a>.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">What is your car worth?</h2>
+      <p class="formc-lead">We buy cars as well as sell them. Tell us about yours and we will come back with a valuation.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Corolla"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2019"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 85 000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-red k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2019 Mercedes-Benz GLC"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-red k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">On Trichardt Road, Ravenswood</h2>
+      <p class="addr">84 Trichardt Road, Ravenswood, Boksburg, 1459</p>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kondakov%20Cars%2C%2084%20Trichardt%20Road%2C%20Ravenswood%2C%20Boksburg" rel="noopener">Get directions</a>
+      <dl class="lines">
+        <div><dt>Showroom</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      </dl>
+      <p class="ahead">Coming through? Call {{phone}} first and we will have the car ready for you.</p>
+      <h3 class="team-h">Ask for Shaun or Frank</h3>
+      <ul class="people">
+        <li><b>Shaun Klinkenberg</b><a href="tel:+27813608233">081 360 8233</a><a class="em" href="mailto:shaun@kondakovcars.co.za">shaun@kondakovcars.co.za</a></li>
+        <li><b>Frank Oosthuizen</b><a href="tel:+27790291105">079 029 1105</a><a class="em" href="mailto:frank@kondakovcars.co.za">frank@kondakovcars.co.za</a></li>
+      </ul>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:v-street}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Our canopy and showroom from Trichardt Road</p>
+        <button class="mapb k-press" type="button" data-map="Kondakov Cars, 84 Trichardt Road, Ravenswood, Boksburg">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-red k-press" href="{{wa}}">WhatsApp us about it</a>
+      <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Kondakov Cars, 84 Trichardt Road, Ravenswood, Boksburg, 1459.</p>
+    <p class="social"><a href="https://www.facebook.com/kondakovcars/" rel="noopener">Facebook</a><a href="https://www.cars.co.za/groups/Individual-Dealers/Kondakov-Cars/3393/" rel="noopener">Our cars on Cars.co.za</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

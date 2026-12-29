@@ -127,5 +127,94 @@
     "speedOptimisation": 599,
     "migrationLaunch": 499,
     "discoveryStrategy": 899
+  },
+  "premiumOffer": {
+    "note": "Premium concept sites (world.json kit:true with offer.premium in the pack). Build and care plan approved by the owner on 29 Dec 2026. Extras copy the home desk live services (sv-*); the desk saves this offer on the lead when a site is attached, and the desk prices what a client ticks.",
+    "package": {
+      "id": "premium",
+      "name": "Premium website",
+      "price": 14999,
+      "buildDays": "10 to 14 business days",
+      "includes": [
+        "Custom design in your brand, with motion on phones and computers",
+        "Every page written for your clients, with local SEO",
+        "Enquiry and booking forms that reach your inbox",
+        "Your services laid out the way you would explain them in person",
+        "Google Business, analytics and WhatsApp click tracking set up"
+      ]
+    },
+    "care": {
+      "id": "care",
+      "name": "Care plan",
+      "price": 999,
+      "per": "month",
+      "includes": "Hosting, SSL, daily backups, 10 mailboxes, 4 hours of updates a month and priority support"
+    },
+    "extras": [
+      {
+        "id": "sv-nightswitch",
+        "name": "NightSwitch: every enquiry answered in a minute",
+        "price": 2500,
+        "unit": "month",
+        "why": "Web forms, WhatsApp, Instagram and Facebook messages and missed calls go into one inbox and get an answer within a minute, day or night."
+      },
+      {
+        "id": "sv-ai-agents",
+        "name": "AI assistant for WhatsApp and the website",
+        "price": 4500,
+        "unit": "once",
+        "monthly": 950,
+        "why": "Answers clients on WhatsApp and the website at any hour, books appointments and calls, and hands over to your team."
+      },
+      {
+        "id": "sv-whatsapp-followups",
+        "name": "WhatsApp follow-ups",
+        "price": 2500,
+        "unit": "once",
+        "why": "Automatic follow-ups for unanswered quotes, enquiries and missed bookings, so fewer clients go cold."
+      },
+      {
+        "id": "sv-booking-reminders",
+        "name": "Online bookings and reminders",
+        "price": 2500,
+        "unit": "once",
+        "monthly": 350,
+        "why": "Booking from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows."
+      },
+      {
+        "id": "sv-owner-report",
+        "name": "Monday owner report",
+        "price": 4500,
+        "unit": "once",
+        "monthly": 450,
+        "why": "Every Monday one report by email or WhatsApp: enquiries, bookings, cash in and what needs attention."
+      },
+      {
+        "id": "sv-integrations",
+        "name": "CRM and system connections",
+        "price": 3500,
+        "unit": "once",
+        "why": "Connects the tools you already pay for, so enquiries and stock flow without retyping."
+      }
+    ],
+    "bySchema": {
+      "AutoDealer": {
+        "includes": [
+          "Custom design in your brand, with motion on phones and computers",
+          "Every page written for your buyers, with local SEO",
+          "Enquiry, finance, trade-in and booking forms that reach your inbox",
+          "Your stock, services or menu laid out to browse and filter",
+          "Google Business, analytics and WhatsApp click tracking set up"
+        ],
+        "why": {
+          "sv-nightswitch": "Web forms, WhatsApp, Instagram and Facebook messages and missed calls go into one inbox and get an answer within a minute, day or night.",
+          "sv-ai-agents": "Answers buyers on WhatsApp and the website at any hour, books test drives and calls, and hands over to your team.",
+          "sv-whatsapp-followups": "Automatic follow-ups for unanswered quotes, finance applications and test drives, so fewer buyers go cold.",
+          "sv-booking-reminders": "Booking from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows.",
+          "sv-owner-report": "Every Monday one report by email or WhatsApp: enquiries, sales, cash in and what needs attention.",
+          "sv-integrations": "Connects the tools you already pay for, so enquiries and stock flow without retyping."
+        }
+      }
+    }
   }
 }

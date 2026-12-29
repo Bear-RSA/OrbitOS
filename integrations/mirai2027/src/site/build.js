@@ -75,6 +75,69 @@ const ICON = {
 const telHref = p => 'tel:' + String(p).replace(/[^\d+]/g, '').replace(/^0/, '+27');
 const waHref = p => 'https://wa.me/' + String(p).replace(/[^\d]/g, '').replace(/^0/, '27');
 const poss = n => (/s$/i.test(n) ? n + "'" : n + "'s");
+
+// ---------- premium quote (review tab of a premium concept site) ---------
+// The client builds their own quote: the premium build and care plan, plus any
+// extras they tick, then accepts it, books a callback or asks a question. It posts
+// to the desk at /s/<lead>/respond, which prices the ticks from the offer saved on
+// the lead (scripts: attach the site with the same config/premiumOffer). If the
+// desk can't be reached, the same quote goes by email instead.
+const DESK_URL = process.env.DESK_URL || 'https://www.orbit-os.co.za';
+const leadIdOf = c => c.leadId || 'w-' + c.slug;
+function premiumOffer() {
+  const o = PRICING.premiumOffer;
+  if (!o) throw new Error('config: premiumOffer is missing');
+  return o;
+}
+function premiumQuote(c) {
+  const o = premiumOffer(), pkg = o.package, care = o.care, lead = leadIdOf(c);
+  // wording: the pack's own offer.includes / offer.why first, then the schema type's variant (AutoDealer), then the neutral default
+  const variant = (o.bySchema || {})[c.schemaType] || {}, own = c.offer || {};
+  const includes = Array.isArray(own.includes) && own.includes.length ? own.includes : variant.includes || pkg.includes;
+  const why = x => (own.why || {})[x.id] || (variant.why || {})[x.id] || x.why || '';
+  const unit = x => x.unit === 'month' ? 'a month' : x.monthly ? '+ ' + money(x.monthly) + ' a month' : 'once-off';
+  const extras = o.extras.map((x, i) => `
+        <label class="pq-x" style="--n:${i}"><input type="checkbox" value="${i}" data-once="${x.unit === 'month' ? 0 : x.price}" data-mo="${x.unit === 'month' ? x.price : (x.monthly || 0)}" data-n="${esc(x.name)}"><span class="pq-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="pq-xt"><b>${esc(x.name)}</b><small>${esc(why(x))}</small></span><em><b>${money(x.price)}</b><small>${esc(unit(x))}</small></em></label>`).join('');
+  const hp = '<label class="pq-hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>';
+  return `<section class="pq" id="quote" aria-labelledby="pq-h" data-api="${esc(DESK_URL + '/s/' + encodeURIComponent(lead) + '/respond')}" data-mail="${esc(PRICING.company.email)}" data-biz="${esc(c.name)}" data-once="${pkg.price}" data-mo="${care.price}">
+    <div class="pq-head">
+      <p class="pq-kick">Your quote</p>
+      <h2 id="pq-h">Build your quote</h2>
+      <p class="pq-lede">Everything on the New website tab is built and working. Start with the website and care plan, add anything that would help, then send it to us. We finish with your final content, connect your domain and email, and go live in ${esc(pkg.buildDays)}.</p>
+    </div>
+    <div class="pq-grid">
+      <div class="pq-build">
+        <div class="pq-base">
+          <div class="pq-row"><div><b>${esc(pkg.name)}</b><ul>${includes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><em><b>${money(pkg.price)}</b><small>once-off</small></em></div>
+          <div class="pq-row"><div><b>${esc(care.name)}</b><p>${esc(care.includes)}</p></div><em><b>${money(care.price)}</b><small>a month</small></em></div>
+        </div>
+        <fieldset class="pq-extras"><legend>Add to your quote</legend><p class="pq-note">Tick what you would like. The totals update as you go, and what you tick is part of the quote you send.</p>${extras}
+        </fieldset>
+      </div>
+      <aside class="pq-sum" aria-label="Your quote so far">
+        <div class="pq-card">
+          <h3>${esc(c.name)}</h3>
+          <ul class="pq-lines" aria-live="polite"><li><span>${esc(pkg.name)}</span><b>${money(pkg.price)}</b></li><li><span>${esc(care.name)}</span><b>${money(care.price)}/mo</b></li></ul>
+          <div class="pq-tot"><span>Once-off</span><b data-t="once">${money(pkg.price)}</b></div>
+          <div class="pq-tot pq-mo"><span>Then each month</span><b data-t="mo">${money(care.price)}</b></div>
+          <p class="pq-dep">A 50% deposit of <b data-t="dep">${money(Math.round(pkg.price / 2))}</b> starts the work.</p>
+          <div class="pq-acts" id="pq-send" role="group" aria-label="Send your quote">
+            <button type="button" class="pq-btn pq-pri" data-qa="accept" aria-expanded="false" aria-controls="pq-accept">Accept this quote</button>
+            <button type="button" class="pq-btn" data-qa="callback" aria-expanded="false" aria-controls="pq-callback">Book a callback</button>
+            <button type="button" class="pq-btn" data-qa="feedback" aria-expanded="false" aria-controls="pq-feedback">Ask a question</button>
+          </div>
+          <form class="pq-f" id="pq-accept" data-k="accept" hidden><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label class="pq-chk"><input type="checkbox" name="agree" required><span>I accept this quote. A 50% deposit starts the work and the balance is due before the site goes live.</span></label>${hp}<button class="pq-btn pq-pri" type="submit">Send my acceptance to MiraiStack</button></form>
+          <form class="pq-f" id="pq-callback" data-k="callback" hidden><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label><label>When should <span class="pq-who">we</span> call?<select name="slot" required><option value="">Loading free times</option></select></label><label>Anything we should know? (optional)<textarea name="note" rows="2" maxlength="500"></textarea></label>${hp}<button class="pq-btn pq-pri" type="submit">Book the call</button></form>
+          <form class="pq-f" id="pq-feedback" data-k="feedback" hidden><label>Your name<input name="name" autocomplete="name" required maxlength="80"></label><label>Email or phone<input name="contact" autocomplete="email" maxlength="120"></label><label>Your question or what you would change<textarea name="message" rows="3" required maxlength="2000"></textarea></label>${hp}<button class="pq-btn pq-pri" type="submit">Send to MiraiStack</button></form>
+          <p class="pq-msg" role="status" tabindex="-1" hidden></p>
+          <a class="pq-mail" href="mailto:${esc(PRICING.company.email)}" data-mailto>${ICON.mail}Or email this quote to MiraiStack</a>
+        </div>
+      </aside>
+    </div>
+    <div class="pq-bar" aria-hidden="true"><div><b data-t="once">${money(pkg.price)}</b><small>once-off, then <span data-t="mo">${money(care.price)}</span> a month</small></div><a href="#pq-send" tabindex="-1">Send my quote</a></div>
+    <p class="pq-terms">Prices in ZAR. ${esc(PRICING.paymentTerms.slice(0, 2).join('. '))}. The care plan is billed monthly and can be cancelled with 30 days' notice.</p>
+  </section>`;
+}
 const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w) && !/^(Dr|Mr|Ms|Mrs|Prof)\.?$/.test(w)).slice(0, 2).map(w => w[0]).join('');
 
 async function fetchBuf(url) {
@@ -261,6 +324,7 @@ function render(c, a, w) {
     : `<span class="word">${esc(c.brand.wordmark || c.name)}</span>`;
 
   // --- review tab ---------------------------------------------------------
+  const premium = !!(w && w.kit && c.offer.premium);
   const pkg = PRICING.websitePackages.find(p => p.id === c.offer.package);
   const hostingPlan = PRICING.hosting.find(h => h.id === (c.offer.hosting || 'business'));
   const addOns = (c.offer.addOns || []).map(n => { const k = (n.name || n).toLowerCase(); const x = PRICING.addOns.find(a => a.name.toLowerCase() === k); if (!x) throw new Error(`${c.slug}: unknown add-on ${k}`); return x; });
@@ -293,7 +357,7 @@ function render(c, a, w) {
       </div>
     </div>
     <div class="ms-compare-wrap">${compare}<div><h2>What we found, and how the new site fixes it</h2><div class="ms-issues">${issueHtml}</div></div></div>
-    <div class="rv-offer">
+    ${premium ? premiumQuote(c) : `<div class="rv-offer">
       <div><h2>Make this your website</h2>
         <p style="margin-top:.8rem">Everything on the New website tab is built and working. We finish it with your final content and photos, connect your domain and email, and go live in ${esc(pkg.buildDays)}.</p>
         <p>Reply to the email this came with, or write to <a href="mailto:${PRICING.company.email}">${PRICING.company.email}</a>, and we will book a 20-minute call.</p>
@@ -306,7 +370,7 @@ function render(c, a, w) {
         ${npo ? `<tr><td>Non-profit discount, ${npo.value}% off the website package</td><td>-${money(discount)}</td></tr>` : ''}
         <tr class="ms-total"><td>Once-off build</td><td>${money(total)}</td></tr>
       </tbody></table>
-    </div>
+    </div>`}
     <div class="ms-foot"><img src="assets/miraistack.png" alt="MiraiStack" width="160" height="44"><span>Prepared by MiraiStack, ${PRICING.company.web}. Prices in ZAR. This preview is a concept, not ${esc(poss(c.name))} official website.</span></div>
   </div></main>`;
 
@@ -465,7 +529,7 @@ ${fill(w.html)}
 </div>
 ${x.review}
 <script src="site.js" defer></script>
-${w.kit ? '<script src="kit.js" defer></script>\n' : ''}${w.js ? '<script src="world.js" defer></script>' : ''}
+${w.kit && c.offer.premium ? '<script src="quote.js" defer></script>\n' : ''}${w.kit ? '<script src="kit.js" defer></script>\n<script src="motion.js" defer></script>\n' : ''}${w.js ? '<script src="world.js" defer></script>' : ''}
 </body>
 </html>`;
 }
@@ -499,7 +563,8 @@ async function build(packFile) {
       catch (e) { console.warn(`  ! ${c.slug}: video ${v.name} failed (${e.message})`); }
     }
     if (w.kit) {
-      for (const f of ['kit.css', 'kit.js']) fs.copyFileSync(path.join(__dirname, 'kit', f), path.join(out, f));
+      for (const f of ['kit.css', 'kit.js', 'motion.js']) fs.copyFileSync(path.join(__dirname, 'kit', f), path.join(out, f));
+      if (c.offer.premium) fs.copyFileSync(path.join(__dirname, 'quote.js'), path.join(out, 'quote.js'));
       const mood = [...w.images, ...w.videos].filter(i => i.mood);
       fs.writeFileSync(path.join(out, 'assets', 'CREDITS.txt'), mood.length ? mood.map(i => `${i.name}: ${i.credit?.what} by ${i.credit?.by}, ${i.credit?.licence} (${i.credit?.licenceUrl || ''}), source ${i.credit?.page}. Used for mood only; not ${c.name}'s premises, staff or work.`).join('\n') + '\n' : `All photos are from ${c.domain}.\n`);
     }
@@ -521,4 +586,4 @@ if (require.main === module) {
     for (const f of files) await build(f);
   })().catch(e => { console.error(e); process.exit(1); });
 }
-module.exports = { build, palette };
+module.exports = { build, palette, premiumOffer, leadIdOf };

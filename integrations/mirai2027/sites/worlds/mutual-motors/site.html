@@ -1,0 +1,426 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Mutual Motors, home">{{logo}}<span class="brand-w">Mutual Motors</span></a>
+    <nav aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#tradein">Sell or trade</a><a href="#people">Sales team</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-red top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="none" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-thunder data-pos-m="46% 64%"}}{{pic:r-cruiser data-pos-m="50% 66%"}}{{pic:r-rangerxl data-pos-m="48% 66%"}}{{pic:r-fortuner data-pos-m="50% 66%"}}{{pic:r-glc data-pos-m="50% 66%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="hplate">
+      <h1 id="hero-h" data-enter style="--d:0">Pre-owned cars and bakkies in Wonderboom South</h1>
+      <p class="hero-fact" data-enter style="--d:90">At 1122 Steve Biko Road, Pretoria. Every car photographed in our own bay and priced as listed.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+        <li>35 cars listed today</li>
+        <li>Open Saturdays</li>
+        <li>MFC and WesBank finance</li>
+      </ul>
+      <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+        <a class="b b-red b-wide k-press" href="#stock">See the cars</a>
+        <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-wa k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp Ben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">On the floor this week</h2>
+      <p>Bakkies, SUVs, hatches and a sedan from today's listings, priced as listed. Tap WhatsApp to ask Ben about a car, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars" data-fix="trust">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>Ford</option><option>Isuzu</option><option>Mercedes-Benz</option><option>Suzuki</option><option>Toyota</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-199999">Under R200 000</option>
+            <option value="200000-299999">R200 000 to R300 000</option>
+            <option value="300000-449999">R300 000 to R450 000</option>
+            <option value="450000-99999999">R450 000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="729950">
+        <figure class="car-ph">{{pic:c-wildtrak}}<span class="plate"><b>R&nbsp;729&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2024</span> Ford Ranger 2.0 Biturbo Double Cab Wildtrak 4x4</h3>
+          <p class="car-spec"><span>32&nbsp;650&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202024%20Ford%20Ranger%202.0%20Biturbo%20Double%20Cab%20Wildtrak%204x4%20at%20R%20729%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Ford Ranger 2.0 Biturbo Double Cab Wildtrak 4x4, R 729 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28757343" rel="noopener">All 22 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="359950">
+        <figure class="car-ph">{{pic:c-thunder}}<span class="plate"><b>R&nbsp;359&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2020</span> Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Thunder</h3>
+          <p class="car-spec"><span>163&nbsp;950&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202020%20Ford%20Ranger%202.0Bi-Turbo%20Double%20Cab%20Hi-Rider%20Thunder%20at%20R%20359%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2020 Ford Ranger 2.0Bi-Turbo Double Cab Hi-Rider Thunder, R 359 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28574540" rel="noopener">All 14 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Isuzu" data-body="bakkie" data-price="299950">
+        <figure class="car-ph">{{pic:c-dmax}}<span class="plate"><b>R&nbsp;299&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2023</span> Isuzu D-Max Gen 6 250 Double Cab Hi-Ride (Manual)</h3>
+          <p class="car-spec"><span>171&nbsp;687&nbsp;km</span><span>Manual</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202023%20Isuzu%20D-Max%20Gen%206%20250%20Double%20Cab%20Hi-Ride%20(Manual)%20at%20R%20299%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Isuzu D-Max Gen 6 250 Double Cab Hi-Ride (Manual), R 299 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28540488" rel="noopener">All 21 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="289950">
+        <figure class="car-ph">{{pic:c-rangerxl}}<span class="plate"><b>R&nbsp;289&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2021</span> Ford Ranger 2.2TDCi Double Cab Hi-Rider XL</h3>
+          <p class="car-spec"><span>125&nbsp;083&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202021%20Ford%20Ranger%202.2TDCi%20Double%20Cab%20Hi-Rider%20XL%20at%20R%20289%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2021 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL, R 289 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28732717" rel="noopener">All 15 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="459950">
+        <figure class="car-ph">{{pic:c-fortuner}}<span class="plate"><b>R&nbsp;459&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2020</span> Toyota Fortuner 2.4GD-6 4x4 Auto</h3>
+          <p class="car-spec"><span>101&nbsp;831&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202020%20Toyota%20Fortuner%202.4GD-6%204x4%20Auto%20at%20R%20459%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2020 Toyota Fortuner 2.4GD-6 4x4 Auto, R 459 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28792759" rel="noopener">All 21 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="suv" data-price="439950">
+        <figure class="car-ph">{{pic:c-glc}}<span class="plate"><b>R&nbsp;439&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2019</span> Mercedes-Benz GLC 250d 4Matic AMG Line</h3>
+          <p class="car-spec"><span>81&nbsp;220&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202019%20Mercedes-Benz%20GLC%20250d%204Matic%20AMG%20Line%20at%20R%20439%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2019 Mercedes-Benz GLC 250d 4Matic AMG Line, R 439 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28791368" rel="noopener">All 16 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Isuzu" data-body="suv" data-price="389950">
+        <figure class="car-ph">{{pic:c-mux}}<span class="plate"><b>R&nbsp;389&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2021</span> Isuzu mu-X 3.0TD Onyx 4x4</h3>
+          <p class="car-spec"><span>204&nbsp;158&nbsp;km</span><span>Automatic</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202021%20Isuzu%20mu-X%203.0TD%20Onyx%204x4%20at%20R%20389%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2021 Isuzu mu-X 3.0TD Onyx 4x4, R 389 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28792779" rel="noopener">All 22 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="289950">
+        <figure class="car-ph">{{pic:c-chr}}<span class="plate"><b>R&nbsp;289&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Toyota C-HR 1.2T</h3>
+          <p class="car-spec"><span>25&nbsp;211&nbsp;km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202022%20Toyota%20C-HR%201.2T%20at%20R%20289%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 Toyota C-HR 1.2T, R 289 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28670816" rel="noopener">All 16 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="249950">
+        <figure class="car-ph">{{pic:c-cruiser}}<span class="plate"><b>R&nbsp;249&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2021</span> Toyota Urban Cruiser 1.5 XS Auto</h3>
+          <p class="car-spec"><span>21&nbsp;000&nbsp;km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202021%20Toyota%20Urban%20Cruiser%201.5%20XS%20Auto%20at%20R%20249%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2021 Toyota Urban Cruiser 1.5 XS Auto, R 249 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28770425" rel="noopener">All 17 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="hatch" data-price="239950">
+        <figure class="car-ph">{{pic:c-baleno}}<span class="plate"><b>R&nbsp;239&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2023</span> Suzuki Baleno 1.5 GLX Auto</h3>
+          <p class="car-spec"><span>60&nbsp;420&nbsp;km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202023%20Suzuki%20Baleno%201.5%20GLX%20Auto%20at%20R%20239%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Suzuki Baleno 1.5 GLX Auto, R 239 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28744306" rel="noopener">All 14 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="hatch" data-price="169950">
+        <figure class="car-ph">{{pic:c-swift}}<span class="plate"><b>R&nbsp;169&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2022</span> Suzuki Swift 1.2 GL</h3>
+          <p class="car-spec"><span>65&nbsp;606&nbsp;km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202022%20Suzuki%20Swift%201.2%20GL%20at%20R%20169%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 Suzuki Swift 1.2 GL, R 169 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28792775" rel="noopener">All 21 photos and details</a>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="sedan" data-price="154950">
+        <figure class="car-ph">{{pic:c-figo}}<span class="plate"><b>R&nbsp;154&nbsp;950</b></span></figure>
+        <div class="car-t">
+          <h3><span class="car-yr">2016</span> Ford Figo Sedan 1.5 Titanium Auto</h3>
+          <p class="car-spec"><span>37&nbsp;000&nbsp;km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27794150224?text=Hi%20Ben%2C%20I%27m%20interested%20in%20the%202016%20Ford%20Figo%20Sedan%201.5%20Titanium%20Auto%20at%20R%20154%20950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2016 Ford Figo Sedan 1.5 Titanium Auto, R 154 950">Apply for finance on this car</a>
+          </div>
+          <a class="car-more" href="https://www.mutualmotors.co.za/stock/28693263" rel="noopener">All 18 photos and details</a>
+        </div>
+      </li>
+      <li class="more-tile">
+        <p class="more-n">23 more cars</p>
+        <p class="more-t">listed today at Steve Biko Road, from R&nbsp;69&nbsp;950. Each one has its own page with every photo.</p>
+        <a class="b b-red k-press" href="https://www.mutualmotors.co.za/stock" rel="noopener">See all 35 cars</a>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are 35 cars listed today. <a href="{{wa}}">WhatsApp Ben what you are after</a> and he will tell you what is on the floor.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your listings, and sold cars drop off.</p>
+      <a class="foot-link" href="https://www.mutualmotors.co.za/stock" rel="noopener">See all 35 cars on mutualmotors.co.za</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance through MFC and WesBank</h2>
+      <p class="fin-lead">Applications, documents and questions go to our virtual F&amp;I desk. MFC and WesBank assess the finance, and a rate is only quoted after the application and credit check.</p>
+      <h3 class="fin-sub">What you need to apply in your own name</h3>
+      <ul class="need">
+        <li>Copy of your ID book or card, front and back</li>
+        <li>Your South African driver's licence</li>
+        <li>Proof of residence, not older than 3 months</li>
+        <li>3 months' latest bank statements and payslips</li>
+      </ul>
+      <p class="fin-note">Self-employed? Send 6 months' bank statements instead. Company applications have their own list: ask the desk at <a href="mailto:finance@mutualmotors.co.za">finance@mutualmotors.co.za</a>.</p>
+      <p class="fin-note">Mechanical breakdown warranties are underwritten by Guardrisk.</p>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Six quick answers. No ID number or bank details here: the finance desk asks for documents once it has spoken to you.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2020 Toyota Fortuner 2.4GD-6 4x4 Auto"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20 000</option>
+            <option>R20 000 to R50 000</option>
+            <option>R50 000 to R100 000</option>
+            <option>Over R100 000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R10 000</option>
+            <option>R10 000 to R20 000</option>
+            <option>R20 000 to R35 000</option>
+            <option>Over R35 000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-red k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}" class="nw">WhatsApp Ben on {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="people" id="people" data-fix="about team trust" aria-labelledby="people-h">
+  <div class="k-wrap people-in">
+    <div class="people-t">
+      <h2 id="people-h">Ask for Ben or Ryan</h2>
+      <p class="people-lead">Two salesmen, each on his own number. Call or WhatsApp the one you spoke to last time, or whoever answers first.</p>
+      <ul class="sales">
+        <li>
+          <p class="sales-n">Ben Kruger</p>
+          <a class="sales-ph" href="tel:+27794150224">079 415 0224</a>
+          <div class="sales-acts"><a class="b b-line k-press" href="tel:+27794150224">Call Ben</a><a class="b b-wa k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp Ben</a></div>
+        </li>
+        <li>
+          <p class="sales-n">Ryan Allen</p>
+          <a class="sales-ph" href="tel:+27790720111">079 072 0111</a>
+          <div class="sales-acts"><a class="b b-line k-press" href="tel:+27790720111">Call Ryan</a><a class="b b-wa k-press" href="https://wa.me/27790720111?text=Hi%20Ryan%2C%20I%20saw%20your%20cars%20on%20the%20Mutual%20Motors%20website.">WhatsApp Ryan</a></div>
+        </li>
+      </ul>
+    </div>
+    <div class="why">
+      <h2 class="why-h">Buying from Mutual Motors</h2>
+      <dl class="facts">
+        <div><dt>Finance</dt><dd>Through MFC and WesBank, handled by a virtual F&amp;I desk.</dd></div>
+        <div><dt>Warranties</dt><dd>Mechanical breakdown warranties underwritten by Guardrisk.</dd></div>
+        <div><dt>Sell your car</dt><dd>Send the year, mileage and the price you have in mind, and sales come back to you.</dd></div>
+        <div><dt>Trade in</dt><dd>Pick a car from stock and we look at yours in the same conversation.</dd></div>
+        <div><dt>Also listed on</dt><dd>AutoTrader, Cars.co.za and Auto Mart.</dd></div>
+      </dl>
+      <p class="motto">A relationship for life.</p>
+    </div>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">Sell or trade your car</h2>
+      <p class="formc-lead">Tell us about your car and the price you have in mind. Sales will come back to you.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Corolla Quest"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2019"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 85 000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <div class="two">
+        <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+        <label>Selling or trading?
+          <select name="ti-intent">
+            <option>Sell my car</option>
+            <option>Trade it in on a car from stock</option>
+          </select>
+        </label>
+      </div>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-red k-press" type="submit">Send my car's details</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2022 Toyota C-HR 1.2T"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Weekday morning</option>
+            <option>Weekday afternoon</option>
+            <option>Saturday morning</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-dark k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Find us on Steve Biko Road</h2>
+      <p class="addr">1122 Steve Biko Road<br>Wonderboom South, Pretoria, 0084</p>
+      <a class="dir" href="https://maps.app.goo.gl/2G1mNnJPJgvZ1H5ZA" rel="noopener">Get directions</a>
+      <table class="hours">
+        <caption>Opening hours</caption>
+        <tbody>
+          <tr><th scope="row">Weekdays</th><td>08:00 to 17:00</td></tr>
+          <tr><th scope="row">Saturdays</th><td>08:30 to 13:00</td></tr>
+          <tr><th scope="row">Public holidays</th><td>08:30 to 13:00</td></tr>
+          <tr><th scope="row">Sundays</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">Ben, {{whatsapp}}</a></dd></div>
+        <div><dt>Sales</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+        <div><dt>Finance</dt><dd><a href="mailto:finance@mutualmotors.co.za">finance@mutualmotors.co.za</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:v-fortuner}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Every car on this page was photographed here, in our bay on Steve Biko Road.</p>
+        <button class="mapb k-press" type="button" data-map="Mutual Motors, 1122 Steve Biko Road, Wonderboom South, Pretoria">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-wa k-press" href="{{wa}}">WhatsApp Ben about it</a>
+      <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Mutual Motors, 1122 Steve Biko Road, Wonderboom South, Pretoria, 0084. Pre-owned cars, bought and sold in Wonderboom South.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

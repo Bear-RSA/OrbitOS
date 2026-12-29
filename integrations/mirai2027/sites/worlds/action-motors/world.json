@@ -1,0 +1,204 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04,
+    "brightness": 1.01
+  },
+  "images": [
+    {
+      "name": "r-tucson",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9460119975fb.jpg",
+      "sizes": "(min-width: 1400px) 1360px, 100vw",
+      "max": 1300,
+      "alt": "A grey Hyundai Tucson on the wet cobbles in front of the yellow and charcoal Action Motors photo wall",
+      "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/",
+      "priority": true
+    },
+    {
+      "name": "r-swift",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-37e86d143215.jpg",
+      "sizes": "(min-width: 1400px) 1360px, 100vw",
+      "max": 1300,
+      "alt": "A red Suzuki Swift with a black roof parked at the Action Motors photo wall",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/"
+    },
+    {
+      "name": "r-jolion",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-d38abb8a8c37.jpg",
+      "sizes": "(min-width: 1400px) 1360px, 100vw",
+      "max": 1300,
+      "alt": "A black Haval Jolion at the Action Motors photo wall, the yellow AM logo above it",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/"
+    },
+    {
+      "name": "r-creta",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f8a918dd74f5.jpg",
+      "sizes": "(min-width: 1400px) 1360px, 100vw",
+      "max": 1300,
+      "alt": "A white Hyundai Creta at the Action Motors photo wall",
+      "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/"
+    },
+    {
+      "name": "r-hilux",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-ce720090c67e.jpg",
+      "sizes": "(min-width: 1400px) 1360px, 100vw",
+      "max": 1300,
+      "alt": "A white Toyota Hilux single cab at the Action Motors photo wall",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/"
+    },
+    {
+      "name": "c-tucson",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9460119975fb.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "Grey 2023 Hyundai Tucson 2.0 Elite on the yard",
+      "focus": "51% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/"
+    },
+    {
+      "name": "c-cc",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fae1f3c4966f.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2024 Toyota Corolla Cross XR Hybrid on the cobbled yard",
+      "focus": "46% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/"
+    },
+    {
+      "name": "c-dmax",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-dce80bb37ecf.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2021 Isuzu D-Max Hi-Rider double cab with a canopy on the yard",
+      "focus": "43% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/"
+    },
+    {
+      "name": "c-cla",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b4b39d13391f.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "Grey 2018 Mercedes-Benz CLA 220d on the cobbled yard",
+      "focus": "49% 60%",
+      "source": "listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/"
+    },
+    {
+      "name": "c-jolion",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-d38abb8a8c37.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "Black 2024 Haval Jolion 1.5T Luxury at the photo wall",
+      "focus": "46% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/"
+    },
+    {
+      "name": "c-bmw3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-bba3187ced82.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "Silver 2019 BMW 320i Sport Line on the yard",
+      "focus": "46% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/"
+    },
+    {
+      "name": "c-quantum",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-33bc3e0a0339.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2019 Toyota Quantum 14-seater at the photo wall",
+      "focus": "58% 60%",
+      "source": "listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/"
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-ce720090c67e.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2024 Toyota Hilux 2000 single cab at the photo wall",
+      "focus": "57% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/"
+    },
+    {
+      "name": "c-steed",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-1508ef8a49a4.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2025 GWM Steed 5 single cab under the carport",
+      "focus": "42% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/"
+    },
+    {
+      "name": "c-creta",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f8a918dd74f5.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2023 Hyundai Creta 1.5 Premium at the photo wall",
+      "focus": "57% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/"
+    },
+    {
+      "name": "c-swift",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-37e86d143215.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "Red 2024 Suzuki Swift 1.2 GLX at the photo wall",
+      "focus": "62% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/"
+    },
+    {
+      "name": "c-vivo",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f0bfe192b656.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 1300,
+      "alt": "White 2023 Volkswagen Polo Vivo Trendline on the yard",
+      "focus": "50% 62%",
+      "source": "listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/"
+    },
+    {
+      "name": "y-bmw7",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-43f2f9aac808.jpg",
+      "sizes": "(min-width: 900px) 36vw, 100vw",
+      "max": 1300,
+      "alt": "A silver BMW 7 Series in front of the Action Motors photo wall, under the carport",
+      "focus": "62% 55%",
+      "source": "listing https://actionmotorssa.co.za/listing/2015-bmw-7-series-740i-innovation/"
+    },
+    {
+      "name": "y-np200",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-8388d6cbfb62.jpg",
+      "sizes": "(min-width: 900px) 30vw, 100vw",
+      "max": 1300,
+      "alt": "A white Nissan NP200 on the yard in low sun, a row of cars behind it under the carports",
+      "focus": "48% 60%",
+      "source": "listing https://actionmotorssa.co.za/listing/2019-nissan-np200-1-6-a-c-safety-pack/"
+    },
+    {
+      "name": "v-dmax",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-dce80bb37ecf.jpg",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "max": 1300,
+      "alt": "The yard at Rose Avenue and Nirvana Drive: a white Isuzu D-Max double cab on brick paving, bunting overhead and the Action Motors sign under the carport",
+      "focus": "78% 50%",
+      "source": "listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/"
+    },
+    {
+      "name": "y-ranger",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-328953b9ed34.jpg",
+      "sizes": "(min-width: 900px) 60vw, 100vw",
+      "max": 1300,
+      "alt": "A white Ford Ranger double cab on wet cobbles under the shade carports, the yard full of cars",
+      "focus": "47% 60%",
+      "source": "listing https://actionmotorssa.co.za/listing/2015-ford-ranger-2-2-tdci-xlt-double-cab/"
+    },
+    {
+      "name": "y-q2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fbd859340c97.jpg",
+      "sizes": "(min-width: 900px) 30vw, 100vw",
+      "max": 1300,
+      "alt": "A grey Audi Q2 on the cobbled yard, a row of hatchbacks behind it",
+      "focus": "47% 60%",
+      "source": "listing https://actionmotorssa.co.za/listing/2020-audi-q2-1-0-tfsi-auto-30-tfsi/"
+    }
+  ]
+}

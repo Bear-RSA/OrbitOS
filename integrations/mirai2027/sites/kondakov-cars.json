@@ -1,0 +1,249 @@
+{
+  "slug": "kondakov-cars",
+  "name": "Kondakov Cars",
+  "domain": "kondakovcars.co.za",
+  "date": "29 December 2026",
+  "deployName": "kondakov-cars-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#9B0000",
+    "logo": "https://kondakovcars.co.za/_WebmoduleData/Images/used/_CompanyLogo.png"
+  },
+  "seo": {
+    "title": "Quality used cars in Boksburg | Kondakov Cars, Ravenswood",
+    "description": "116 used cars on Trichardt Road, Ravenswood, Boksburg. Finance through all major banks, every car inspected before sale, test drives welcome."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#tradein",
+      "Trade-in"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Quality used cars in Boksburg",
+    "lede": "20 years in the motor trade, 116 cars listed today on Trichardt Road, Ravenswood, and finance through all major banks.",
+    "image": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/%283%291.jpg",
+    "imageAlt": "The Kondakov Cars canopy yard on Trichardt Road under a summer sky, rows of cars along the fence",
+    "focus": "40% 60%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "84 Trichardt Road, Ravenswood, Boksburg"
+      },
+      {
+        "icon": "phone",
+        "text": "011 894 3335"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 894 3335",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. We phone or WhatsApp you back.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R10,000",
+          "R10,000 to R20,000",
+          "R20,000 to R35,000",
+          "R35,000 to R50,000",
+          "Over R50,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Why buy from Kondakov",
+    "navLabel": "Why buy here",
+    "intro": "What the dealership offers, as written on kondakovcars.co.za and its Cars.co.za dealer profile.",
+    "items": [
+      {
+        "name": "Finance through all major banks",
+        "line": "Approved by all major financing banks, and the team helps you get the finance."
+      },
+      {
+        "name": "Every car inspected",
+        "line": "All vehicles are inspected and checked at the dealer before sale."
+      },
+      {
+        "name": "Extended warranties",
+        "line": "Extended warranties are offered at the dealer."
+      },
+      {
+        "name": "Test drives welcome",
+        "line": "Stop by on Trichardt Road for a test drive."
+      },
+      {
+        "name": "Cars found for you",
+        "line": "If the car you want is not in stock, tell the team and they will find it."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "On the yard now",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "Bakkies",
+      "SUVs",
+      "Hatchbacks",
+      "Sedans"
+    ]
+  },
+  "about": {
+    "heading": "20 years in the motor trade",
+    "paras": [
+      "Kondakov Cars buys and sells quality pre-owned cars from its showroom and canopy yard at 84 Trichardt Road, Ravenswood, Boksburg, with finance available through all major banks.",
+      "Shaun Klinkenberg and Frank Oosthuizen are on the sales team, each on their own number."
+    ],
+    "people": [
+      {
+        "name": "Shaun Klinkenberg",
+        "role": "Sales"
+      },
+      {
+        "name": "Frank Oosthuizen",
+        "role": "Sales"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "011 894 3335",
+    "whatsapp": "082 422 0772",
+    "email": "stefan@kondakovcars.co.za",
+    "address": "84 Trichardt Road, Ravenswood, Boksburg, 1459",
+    "mapQuery": "Kondakov Cars, 84 Trichardt Road, Ravenswood, Boksburg"
+  },
+  "visit": {
+    "heading": "On Trichardt Road, Ravenswood",
+    "intro": "84 Trichardt Road, Ravenswood, Boksburg, 1459."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp us about it, apply for finance from the car, or call 011 894 3335."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "buyer on the East Rand looking for a used car or bakkie on finance",
+    "scoreBefore": 66,
+    "issues": [
+      {
+        "title": "Applying for finance means printing a PDF",
+        "pain": "Most buyers need finance before a test drive. A buyer on a phone cannot print and fill in a PDF tonight, so the one who is ready to apply waits, or applies at the next dealer.",
+        "now": "The Finance page lists the documents you need, then offers a 'Finance Application Form' as 'View PDF' and 'Download Document'. There is no online application, no trade-in form and no test-drive booking; the only form on the site is a general contact form.",
+        "evidence": "Finance page: <read class=\"view-pdf-inner-pdf\" data-src=\"FinanceApplication.pdf\">  |  buttons: \"View PDF\", \"Download Document\"  |  Contact form fields: username, usermail, usernum, userCompany, subject",
+        "fix": "A six-answer pre-approval form works on a phone: name, phone or WhatsApp, the car, deposit, gross monthly income and employment, with no ID or bank details. 'Apply for finance on this car' fills the car in. Trade-in valuation and test-drive booking have their own short forms.",
+        "target": "form"
+      },
+      {
+        "title": "Every car on your site shows 0 km",
+        "pain": "Mileage is the first thing a buyer checks after price. A list where every car reads '0 km', with no variant or gearbox, looks like a mistake, and the buyer goes to Cars.co.za instead, where they also see other dealers' cars.",
+        "now": "The For Sale page shows 30 cars, each as year, make, model, 'Used 0 km' and a price. Cars.co.za lists 116 of your cars today with real mileage. A car opens through a script, so it has no link of its own to share on WhatsApp, and the detail view shows only the price and an enquiry form.",
+        "evidence": "<span>Used</span><span>0 km</span><span class='area'>Gauteng (Boksburg)</span> (on all 30 cars)  |  \"2025 Audi Q2 ... R 469 900.00\" (Cars.co.za: 1.4 TFSI Auto, 13 200 Km)  |  url: '/webmodules/ProductShowroom/onsite/' + SingleProductView",
+        "fix": "The stock section shows twelve real cars from today's listings with variant, mileage, gearbox, fuel and price, filterable by body, make and price on a phone. On the live site every car feeds in from your listings and sold cars drop off.",
+        "target": "stock"
+      },
+      {
+        "title": "The 'CONTACT US' heading dials 'CONTACT US'",
+        "pain": "A buyer who taps the first thing that looks like a phone link on the Contact page gets an error instead of your showroom.",
+        "now": "On the Contact page the heading 'CONTACT US' is coded as a phone link to 'tel:CONTACT US', right before the real number.",
+        "evidence": "id=\"tel1l\" href=\"tel:CONTACT US\">CONTACT US</a>",
+        "fix": "Every phone number is a tap-to-call link that dials: 011 894 3335 in the header, the first screen and the call bar at the bottom of the phone screen, and Shaun's and Frank's own numbers in the team block.",
+        "target": "call"
+      },
+      {
+        "title": "Google sees 'Welcome', not 'used cars in Boksburg'",
+        "pain": "The page title and description are what Google shows in search results. 'Welcome' tells a buyer searching for a used car in Boksburg nothing, so they click a competitor.",
+        "now": "The homepage title and meta description are both 'Welcome'. The other pages are titled 'For Sale', 'Finance', 'About us' and 'Meet the Team', with the same words as their descriptions. The homepage has more than ten H1 headings.",
+        "evidence": "<title>Welcome</title>  |  <meta name=\"description\" content=\"Welcome\"/>  |  <title>For Sale</title>  |  <meta name=\"description\" content=\"For Sale\"/>",
+        "fix": "The page title is 'Quality used cars in Boksburg | Kondakov Cars, Ravenswood', the description names your stock, finance and inspection, and the one H1 says what you sell and where.",
+        "target": "title"
+      },
+      {
+        "title": "Three different sets of opening hours",
+        "pain": "A buyer who drives over on a Saturday afternoon because your site says 18:00, and finds the gate closed, does not come back.",
+        "now": "Your Contact page says 08:00 to 18:00 Monday to Saturday and on public holidays. Your Cars.co.za listings say 08:00 to 16:30 on weekdays, 09:00 to 13:00 on Saturday, closed on Sundays and public holidays. Your Google hours on Cars.co.za say 8:30 to 17:00 and 8:30 to 13:00.",
+        "evidence": "Contact page: \"Saturday: 08:00 - 18:00\", \"Public Holidays: 08:00 - 18:00\"  |  Cars.co.za listing: \"Mon–Fri: 08:00 – 16:30 / Sat: 09:00 – 13:00 / Sun & Public Holidays: Closed\"",
+        "fix": "The concept leaves hours off until you confirm the right ones and asks buyers to call ahead. On the live site one set of hours shows here, on Google and on every listing.",
+        "target": "hours"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "84 Trichardt Road, Ravenswood, Boksburg, 1459",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear Kondakov Cars team"
+    },
+    "contactRoute": "No owner or dealer principal is named on kondakovcars.co.za. The site's main email is stefan@kondakovcars.co.za and the number 011 894 3335 (https://kondakovcars.co.za/Pages/Contact-us.asp); ask for the dealer principal.",
+    "headline": "Real mileage, finance and WhatsApp on every car, from a phone",
+    "subhead": "116 cars on Cars.co.za, a well-kept canopy yard on Trichardt Road and 20 years in the trade. But your own site shows every car at 0 km, finance means printing a PDF, and the Contact heading dials 'CONTACT US'.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at kondakovcars.co.za as a buyer on the East Rand looking for a used car or bakkie on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos: the canopy yard from Trichardt Road, the showroom front and every car shot on your own paving. Few dealers photograph their own stock this consistently."
+    ],
+    "plan": [
+      "A first screen that says quality used cars in Boksburg, with your yard and stock moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage with real mileage, gearbox and fuel, fed in from your listings and filterable by body, make and price.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing.",
+      "A finance pre-approval form, a trade-in valuation request and a test-drive booking, all on a phone, with no PDF to print.",
+      "Shaun's and Frank's own numbers, a map, and one set of opening hours across your site, Google and your listings."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so the sales team can call back the same day."
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "r-tiguan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11407867_4/2021-Volkswagen-Tiguan-14-TSI-R-Line-DSG-Auto-110kW.jpg?v=3988863993&tr=orig-true",
+      "alt": "A blue Volkswagen Tiguan R-Line side-on in the covered yard, the office and its blue sign behind",
+      "sizes": "100vw",
+      "max": 1440,
+      "priority": true,
+      "focus": "50% 54%",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Volkswagen-Tiguan-1.4-TSI-R-Line-DSG-Auto-110kW-Gauteng-Pretoria/11407867/ (photo 4)"
+    },
+    {
+      "name": "r-z370",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10913436_4/2015-Nissan-370Z-Coupe-Auto.jpg?v=646392102&tr=orig-true",
+      "alt": "A white Nissan 370Z side-on in front of the office, with bank banners at the door",
+      "sizes": "100vw",
+      "max": 1440,
+      "focus": "50% 54%",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Nissan-370Z-Coupe-Auto-Gauteng-Pretoria/10913436/ (photo 4)"
+    },
+    {
+      "name": "r-cla",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10859140_4/2015-Mercedes-AMG-CLA-45-AMG.jpg?v=3736666389&tr=orig-true",
+      "alt": "A black Mercedes-AMG CLA 45 side-on in front of the office and the stairs",
+      "sizes": "100vw",
+      "max": 1440,
+      "focus": "50% 54%",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Mercedes-AMG-CLA-45-AMG-Gauteng-Pretoria/10859140/ (photo 4)"
+    },
+    {
+      "name": "r-x1",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11373572_4/2023-BMW-X1-sDrive18i-M-Sport.jpg?v=742225504&tr=orig-true",
+      "alt": "A white BMW X1 side-on in front of the office under the blue sign",
+      "sizes": "100vw",
+      "max": 1440,
+      "focus": "50% 54%",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-BMW-X1-sDrive18i-M-Sport-Gauteng-Pretoria/11373572/ (photo 4)"
+    },
+    {
+      "name": "r-ccross",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11364764_4/2022-Toyota-Corolla-Cross-18-XS-Hybrid.jpg?v=2517992006&tr=orig-true",
+      "alt": "A red Toyota Corolla Cross side-on in front of the office under the blue sign",
+      "sizes": "100vw",
+      "max": 1440,
+      "focus": "50% 54%",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Toyota-Corolla-Cross-1.8-XS-Hybrid-Gauteng-Pretoria/11364764/ (photo 4)"
+    },
+    {
+      "name": "y-tiguan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11407867_3/2021-Volkswagen-Tiguan-14-TSI-R-Line-DSG-Auto-110kW.jpg?v=3988863993&tr=orig-true",
+      "alt": "The blue Tiguan nose-on to the office door, the blue lit Auto Mecca sign above it",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 1440,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Volkswagen-Tiguan-1.4-TSI-R-Line-DSG-Auto-110kW-Gauteng-Pretoria/11407867/ (photo 3)"
+    },
+    {
+      "name": "y-mini",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11280080_3/2012-MINI-Hatch-Cooper-JCW.jpg?v=4055533511&tr=orig-true",
+      "alt": "The red MINI JCW in front of the office, with WesBank and Absa banners at the door",
+      "sizes": "(min-width: 900px) 25vw, 50vw",
+      "max": 1080,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2012-MINI-Hatch-Cooper-JCW-Gauteng-Pretoria/11280080/ (photo 3)"
+    },
+    {
+      "name": "y-bmw",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11354738_3/2021-BMW-1-Series-118i-M-Sport.jpg?v=182468385&tr=orig-true",
+      "alt": "A grey BMW 118i in front of the office door under the blue sign",
+      "sizes": "(min-width: 900px) 25vw, 50vw",
+      "max": 1080,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-1-Series-118i-M-Sport-Gauteng-Pretoria/11354738/ (photo 3)"
+    },
+    {
+      "name": "y-front",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11280080_2/2012-MINI-Hatch-Cooper-JCW.jpg?v=4055533511&tr=orig-true",
+      "alt": "The red MINI nose-on, wearing the white dealer plate insert, beside an Absa banner",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 1080,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2012-MINI-Hatch-Cooper-JCW-Gauteng-Pretoria/11280080/ (photo 2)"
+    },
+    {
+      "name": "y-office",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10859140_3/2015-Mercedes-AMG-CLA-45-AMG.jpg?v=3736666389&tr=orig-true",
+      "alt": "The black CLA 45 parked at the office door, the blue Auto Mecca sign over the entrance",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "max": 1440,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Mercedes-AMG-CLA-45-AMG-Gauteng-Pretoria/10859140/ (photo 3)"
+    },
+    {
+      "name": "c-tiguan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11407867/2021-Volkswagen-Tiguan-14-TSI-R-Line-DSG-Auto-110kW.jpg?v=3988863993&tr=orig-true",
+      "alt": "A blue Volkswagen Tiguan R-Line, front three-quarter view, in the covered yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Volkswagen-Tiguan-1.4-TSI-R-Line-DSG-Auto-110kW-Gauteng-Pretoria/11407867/ (photo 1)"
+    },
+    {
+      "name": "c-amarok",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11407866/2022-Volkswagen-Amarok-30-TDI-Highline-Plus-4Motion-Auto-Double-Cab.jpg?v=4194402954&tr=orig-true",
+      "alt": "A white Volkswagen Amarok double cab, front three-quarter view, in the covered yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Volkswagen-Amarok-3.0-TDI-Highline-Plus-4Motion-Auto-Double-Cab-Gauteng-Pretoria/11407866/ (photo 1)"
+    },
+    {
+      "name": "c-x1",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11373572/2023-BMW-X1-sDrive18i-M-Sport.jpg?v=742225504&tr=orig-true",
+      "alt": "A white BMW X1 M Sport, front three-quarter view, in front of the office",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-BMW-X1-sDrive18i-M-Sport-Gauteng-Pretoria/11373572/ (photo 1)"
+    },
+    {
+      "name": "c-mini",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11280080/2012-MINI-Hatch-Cooper-JCW.jpg?v=4055533511&tr=orig-true",
+      "alt": "A red MINI Cooper JCW with a black roof, front three-quarter view, in the yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2012-MINI-Hatch-Cooper-JCW-Gauteng-Pretoria/11280080/ (photo 1)"
+    },
+    {
+      "name": "c-cla45",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10859140/2015-Mercedes-AMG-CLA-45-AMG.jpg?v=3736666389&tr=orig-true",
+      "alt": "A black Mercedes-AMG CLA 45 with red brake calipers, front three-quarter view, in the yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Mercedes-AMG-CLA-45-AMG-Gauteng-Pretoria/10859140/ (photo 1)"
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11212761/2018-Toyota-Hilux-24-GD-6-Raised-Body-SRX-Double-Cab.jpg?v=3127387808&tr=orig-true",
+      "alt": "A white Toyota Hilux SRX double cab, front three-quarter view, in the covered yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2018-Toyota-Hilux-2.4-GD-6-Raised-Body-SRX-Double-Cab-Gauteng-Pretoria/11212761/ (photo 1)"
+    },
+    {
+      "name": "c-bmw118",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11354738/2021-BMW-1-Series-118i-M-Sport.jpg?v=182468385&tr=orig-true",
+      "alt": "A grey BMW 118i M Sport hatch, front three-quarter view, in the yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-1-Series-118i-M-Sport-Gauteng-Pretoria/11354738/ (photo 1)"
+    },
+    {
+      "name": "c-ccross",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11364764/2022-Toyota-Corolla-Cross-18-XS-Hybrid.jpg?v=2517992006&tr=orig-true",
+      "alt": "A red Toyota Corolla Cross hybrid, front three-quarter view, in front of the office",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Toyota-Corolla-Cross-1.8-XS-Hybrid-Gauteng-Pretoria/11364764/ (photo 1)"
+    },
+    {
+      "name": "c-z370",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10913436/2015-Nissan-370Z-Coupe-Auto.jpg?v=646392102&tr=orig-true",
+      "alt": "A white Nissan 370Z coupe, front three-quarter view, in front of the office",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Nissan-370Z-Coupe-Auto-Gauteng-Pretoria/10913436/ (photo 1)"
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10987211/2019-Ford-Ranger-20D-XLT-Auto-Double-Cab.jpg?v=3976183437&tr=orig-true",
+      "alt": "A white Ford Ranger XLT double cab, front three-quarter view, in the covered yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2019-Ford-Ranger-2.0D-XLT-Auto-Double-Cab-Gauteng-Pretoria/10987211/ (photo 1)"
+    },
+    {
+      "name": "c-golf",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11051729/2019-Volkswagen-Golf-VII-14-TSI-Comfortline-Auto.jpg?v=2213288940&tr=orig-true",
+      "alt": "A white Volkswagen Golf 7 hatch, front three-quarter view, in the yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2019-Volkswagen-Golf-VII-1.4-TSI-Comfortline-Auto-Gauteng-Pretoria/11051729/ (photo 1)"
+    },
+    {
+      "name": "c-swift",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10977830/2019-Suzuki-Swift-12-GL.jpg?v=3479853995&tr=orig-true",
+      "alt": "A silver Suzuki Swift hatch, front three-quarter view, in the yard",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2019-Suzuki-Swift-1.2-GL-Gauteng-Pretoria/10977830/ (photo 1)"
+    }
+  ]
+}

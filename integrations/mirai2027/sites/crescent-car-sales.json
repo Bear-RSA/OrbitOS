@@ -98,7 +98,7 @@
     "heading": "See a car you like?",
     "text": "WhatsApp us about it, or start your finance request before you come in."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

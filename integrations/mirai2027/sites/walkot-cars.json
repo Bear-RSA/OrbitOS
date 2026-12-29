@@ -99,7 +99,7 @@
     "heading": "Found a car you like?",
     "text": "WhatsApp us about it, apply for finance from the car, or call 034 312 7861."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

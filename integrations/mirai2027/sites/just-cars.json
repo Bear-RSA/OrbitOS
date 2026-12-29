@@ -101,7 +101,7 @@
     "heading": "Found the car? Let us sort the finance.",
     "text": "Finance arranged through all major banks, and trade-ins accepted. Call 031 943 6170 or apply online."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

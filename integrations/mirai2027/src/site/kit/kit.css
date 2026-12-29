@@ -156,3 +156,12 @@
   .k-reel.is-run img.is-on { animation: none; }
   .k-reel-bar { display: none; }
 }
+
+/* P15 Block Motion (motion.js): blocks below the fold rise into place as they reach the screen.
+   .k-m is only ever added by motion.js, and only to blocks off screen, so nothing is hidden
+   without JS. The classes come off once the block has arrived, so a world's own styles rule. */
+.k-m { opacity: 0; transform: translateY(34px); }
+.k-m.k-m-in { opacity: 1; transform: none; transition: opacity 700ms var(--k-out), transform 900ms var(--k-out); }
+.k-m img { transform: scale(1.06); }
+.k-m.k-m-in img { transform: none; transition: transform 1300ms var(--k-out); }
+@media (prefers-reduced-motion: reduce) { .k-m, .k-m img { opacity: 1; transform: none; } }

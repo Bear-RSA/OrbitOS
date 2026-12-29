@@ -159,7 +159,7 @@
     "heading": "Seen one you like?",
     "text": "Give our sales team a call for our latest available deals, or apply for finance on the car and we will phone you back."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": [

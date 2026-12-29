@@ -1,0 +1,239 @@
+{
+  "slug": "action-motors",
+  "name": "Action Motors",
+  "domain": "actionmotorssa.co.za",
+  "date": "29 December 2026",
+  "deployName": "action-motors-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#FDCD02",
+    "logo": "https://actionmotorssa.co.za/wp-content/uploads/2024/10/Action-Motors-logo-Main-White-Yellow.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Used cars and bakkies in Lenasia | Action Motors",
+    "description": "97 used cars, bakkies and vans on our yard at Rose Avenue and Nirvana Drive, Lenasia Ext 5. WhatsApp about any car or apply for finance from it."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#tradein",
+      "Trade-in"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Used cars and bakkies in Lenasia",
+    "lede": "97 cars listed today on our yard at Rose Avenue and Nirvana Drive, from R49,900 to R449,900. Rated 4.6 from 211 Google reviews.",
+    "image": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9460119975fb.jpg",
+    "imageAlt": "A grey Hyundai Tucson on the cobbled yard in front of the yellow and charcoal Action Motors photo wall",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5"
+      },
+      {
+        "icon": "phone",
+        "text": "060 090 2270"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 060 090 2270",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. We phone or WhatsApp you back.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R10,000",
+          "R10,000 to R20,000",
+          "R20,000 to R35,000",
+          "Over R35,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "What's on the yard",
+    "navLabel": "The cars",
+    "intro": "Counts as listed on actionmotorssa.co.za on 29 December 2026.",
+    "items": [
+      {
+        "name": "SUVs and crossovers",
+        "line": "26 listed, from Suzuki and Toyota to Hyundai, Kia and Haval."
+      },
+      {
+        "name": "Sedans",
+        "line": "15 listed, including BMW, Mercedes-Benz, Audi and Mazda."
+      },
+      {
+        "name": "Single cab bakkies",
+        "line": "11 listed: Mahindra, Kia K-Series, GWM, Nissan and Toyota."
+      },
+      {
+        "name": "Hatchbacks",
+        "line": "Swift, Polo Vivo, Starlet, Figo, Clio and more."
+      },
+      {
+        "name": "Double cabs, vans and a 14-seat Quantum",
+        "line": "For work and for families."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "On the yard now",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "SUVs",
+      "Bakkies",
+      "Hatchbacks",
+      "Sedans",
+      "Minibus"
+    ]
+  },
+  "about": {
+    "heading": "One corner yard in Lenasia",
+    "paras": [
+      "Action Motors sells used cars, bakkies and vans from its yard on the corner of Rose Avenue and Nirvana Drive, Lenasia Ext 5.",
+      "97 cars are listed today, from a 2005 Hyundai Getz at R49,900 to a 2023 Hyundai Tucson at R449,900. Every car on this page was photographed on the yard, in front of the Action Motors photo wall or under the carports."
+    ]
+  },
+  "contact": {
+    "phone": "060 090 2270",
+    "whatsapp": "060 090 2270",
+    "email": "info@actionmotorssa.co.za",
+    "address": "Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5, Johannesburg, Gauteng",
+    "mapQuery": "Action Motors, Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5, Lenasia"
+  },
+  "visit": {
+    "heading": "On the corner of Rose and Nirvana",
+    "intro": "Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp us about it, apply for finance on it, or call 060 090 2270."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "buyer in Lenasia or south Joburg looking for a used car or bakkie on finance",
+    "scoreBefore": 56,
+    "issues": [
+      {
+        "title": "The contact form never appears: a line of code prints instead",
+        "pain": "A buyer who scrolls down to send you a message finds a line of code where the form should be. That enquiry goes to the next dealer, and the code makes the whole site look broken.",
+        "now": "The footer of every page shows the raw text of a Contact Form 7 shortcode instead of a form. The Contact page has the same problem in its main form.",
+        "evidence": "footer, every page: [contact-form-7 id=\"85cdd0c\" title=\"Contact footer\"]  |  /contact/: [contact-form-7 id=\"1effa77\" title=\"Contact Page\"]",
+        "fix": "Real forms that work on a phone: a finance pre-approval, a trade-in valuation and a test-drive booking, each a few fields, plus WhatsApp on every car.",
+        "target": "form"
+      },
+      {
+        "title": "The homepage still reads like the theme demo",
+        "pain": "A buyer searching for you sees 'Home 01' in Google and in the browser tab, then a headline that isn't about you. Claims like 'Over 1,000 car listing' when 97 are listed make the true facts harder to believe.",
+        "now": "The page title is the theme's 'Home 01'. The first screen says 'Over 1,000 car listing' and 'Find what are you looking for', with a second slide claiming 'Over 95,000 classified ads listing'. The footer says 'Top 1 Americas', 'Largest Auto portal' and 'Car Sold Every 5 minute'.",
+        "evidence": "<title>Home 01 - Action Motors</title>  |  Over 1,000 car listing  |  Over 95,000 classified ads listing  |  Explore the worlds largest database to buy, sell, trade or simply rent a car  |  Top 1 Americas, Largest Auto portal",
+        "fix": "The title and headline say what you are and where: used cars and bakkies in Lenasia. The first screen carries true facts only: 97 cars listed, 4.6 from 211 Google reviews, and prices from R49,900 to R449,900.",
+        "target": "headline"
+      },
+      {
+        "title": "Made-up agents, reviews and FAQs sit on your About and Sales pages",
+        "pain": "Buyers check who they are dealing with before they hand over a deposit. Stock photos of strangers, American phone numbers and reviews about 'property management' tell them the site isn't really yours.",
+        "now": "The Sale Agents page lists 12 demo people (Leslie Alex, Arlene McCoy, Jacob Jones and others) with numbers like (201) 555-0124. The About page quotes four identical reviews of 'property management services', signed 'Arlene McCoy, CEO Themesflat'. The FAQ page answers 'What is AutoDecar.com?' in placeholder Latin, and the homepage car review is lorem ipsum.",
+        "evidence": "tel:(201) 555-0124  |  \"My experience with property management services has exceeded expectations.\" Arlene McCoy, CEO Themesflat  |  What is AutoDecar.com? Timperdiet gravida scelerisque odio nunc.  |  2024 Hyundai Staria Premium Review: Lorem ipsum dolor sit amet",
+        "fix": "Only real things build trust on the new site: your own yard photos, your real cars and prices, and your 4.6 rating from 211 Google reviews with its source. Nothing borrowed from the theme.",
+        "target": "trust"
+      },
+      {
+        "title": "Three different sets of opening hours",
+        "pain": "A buyer who drives over on a Sunday afternoon because one page said you were open, and finds the gate shut, doesn't come back.",
+        "now": "The Contact page, the header on every car page and your Cars.co.za dealer page each give different hours, and the Contact page spells Monday 'Monay'.",
+        "evidence": "/contact/: \"Monay – Friday: 08:00 – 20:00, Saturday – Sunday: 10:00 – 18:00\"  |  car pages: \"Mon - Sat 8.00 - 17.00\"  |  Cars.co.za: Mon to Fri 8:00 to 17:00, Sat 8:00 to 14:00, Sun closed",
+        "fix": "The visit block leaves hours off until you confirm one set. Then they appear in one place, and we give Google the same hours.",
+        "target": "hours"
+      },
+      {
+        "title": "The first screen shows the theme's photo, not your yard",
+        "pain": "Your own photos at the yellow photo wall are good and instantly yours. Instead, a buyer on a phone waits for a 1.2 MB page to load and sees a demo photo of a blue Golf R on a mountain road, and a search form.",
+        "now": "The homepage slider is the theme's demo image, the 'Our partners' logos still load from the theme seller's demo site, and the homepage HTML alone is 1.2 MB because all 97 cars and every filter option are printed into it.",
+        "evidence": "slider-home-1.webp (blue VW Golf R)  |  src=\"http://autodealwordpress.com/wp-content/uploads/2024/10/logo-brand-2.png\" (14 references to autodealwordpress.com)  |  homepage HTML: 1,252,928 bytes",
+        "fix": "The first screen moves through your own cars at your photo wall, with Call and WhatsApp under the thumb. Twelve cars load lightly below, and the full stock links through.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5, Lenasia, Gauteng",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear Action Motors team"
+    },
+    "contactRoute": "No owner or dealer principal is named on actionmotorssa.co.za (the Sale Agents and About pages hold theme demo people only). The site lists 060 090 2270 and info@actionmotorssa.co.za (https://actionmotorssa.co.za/contact/); ask for the owner.",
+    "headline": "Turn 4.6 stars and 97 cars into WhatsApp enquiries and finance applications",
+    "subhead": "Your yard photos and your 4.6 rating from 211 Google reviews are strong. But your website still runs on the theme's demo content, its contact form prints as code, and no car can be asked about or financed in one tap.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at actionmotorssa.co.za as a buyer in Lenasia looking for a used car or bakkie on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your listing photos, every car shot on your own yard in front of the yellow Action Motors photo wall, are consistent and recognisable. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars and bakkies in Lenasia, with your own cars at the photo wall moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, fed in from your listings, filterable by body, make and price on a phone.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing.",
+      "A finance pre-approval form, a trade-in valuation request and a test-drive booking that actually arrive.",
+      "None of the theme's demo agents, reviews, FAQs or claims; one set of opening hours once you confirm them."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so you can call back the same day."
+      }
+    ]
+  }
+}

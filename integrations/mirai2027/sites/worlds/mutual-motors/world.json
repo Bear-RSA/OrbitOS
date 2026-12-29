@@ -1,0 +1,154 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "r-thunder",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091957065-0.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "priority": true,
+      "alt": "A white Ford Ranger Thunder double cab in the blue Mutual Motors photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28574540"
+    },
+    {
+      "name": "r-cruiser",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091783067-0.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "A blue Toyota Urban Cruiser in the blue Mutual Motors photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28770425"
+    },
+    {
+      "name": "r-rangerxl",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-1.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "A red Ford Ranger XL double cab in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28732717"
+    },
+    {
+      "name": "r-fortuner",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796741765946-0.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "A white Toyota Fortuner in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28792759"
+    },
+    {
+      "name": "r-glc",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-1.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "A white Mercedes-Benz GLC in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28791368"
+    },
+    {
+      "name": "c-wildtrak",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095521668-0.jpg",
+      "sizes": "(min-width: 1100px) 62vw, (min-width: 700px) 92vw, 100vw",
+      "max": 1280,
+      "alt": "A white 2024 Ford Ranger Wildtrak double cab in the blue Mutual Motors photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28757343"
+    },
+    {
+      "name": "c-thunder",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091957065-0.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2020 Ford Ranger Thunder double cab with black wheels in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28574540"
+    },
+    {
+      "name": "c-dmax",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2023 Isuzu D-Max double cab in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28540488"
+    },
+    {
+      "name": "c-rangerxl",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A red 2021 Ford Ranger XL double cab with a roll bar in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28732717"
+    },
+    {
+      "name": "c-fortuner",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796741765946-0.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2020 Toyota Fortuner in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28792759"
+    },
+    {
+      "name": "c-glc",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2019 Mercedes-Benz GLC in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28791368"
+    },
+    {
+      "name": "c-mux",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650550920-0.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A copper-brown 2021 Isuzu mu-X in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28792779"
+    },
+    {
+      "name": "c-chr",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2022 Toyota C-HR in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28670816"
+    },
+    {
+      "name": "c-cruiser",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091783067-0.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A blue 2021 Toyota Urban Cruiser in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28770425"
+    },
+    {
+      "name": "c-baleno",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2023 Suzuki Baleno in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28744306"
+    },
+    {
+      "name": "c-swift",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046111874-0.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A white 2022 Suzuki Swift with a black roof in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28792775"
+    },
+    {
+      "name": "c-figo",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-1.jpg",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "A silver 2016 Ford Figo sedan in the photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28693263"
+    },
+    {
+      "name": "v-fortuner",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796741767897-0.jpg",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 1440,
+      "alt": "The rear of a white Toyota Fortuner in the blue Mutual Motors photo bay",
+      "source": "client site, listing https://www.mutualmotors.co.za/stock/28792759"
+    }
+  ]
+}

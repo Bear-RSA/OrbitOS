@@ -111,7 +111,7 @@
     "heading": "Found the one?",
     "text": "WhatsApp us about any car, apply for finance, or come and drive it."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "professional",
     "hosting": "business",
     "addOns": ["E-commerce Setup", "Form Integration"]

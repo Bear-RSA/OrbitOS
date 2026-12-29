@@ -1,0 +1,235 @@
+{
+  "slug": "jayden-motors",
+  "name": "Jayden Motors",
+  "domain": "jaydenmotors.co.za",
+  "date": "29 December 2026",
+  "deployName": "jayden-motors-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#24284D",
+    "logo": "https://jaydenmotors.co.za/_webmoduledata/images/raw/Jaydeen.png"
+  },
+  "seo": {
+    "title": "Used cars in Kempton Park | Jayden Motors, Huggett Street",
+    "description": "Pre-owned hatchbacks, SUVs, sedans and bakkies at 2 Huggett Street, Kempton Park. Every car inspected before it is sold. Ask about finance or a test drive."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#testdrive",
+      "Test drive"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Used cars in Kempton Park",
+    "lede": "Over 200 pre-owned cars listed today at 2 Huggett Street, every one inspected before it is sold.",
+    "image": "https://img-ik.cars.co.za/ik-seo/carsimages/11193620_3/2017-Audi-S3-CABRIOLET-QUATTRO.jpg?v=1066448565&tr=w-1600,q-90",
+    "imageAlt": "A red Audi S3 Cabriolet parked on the kerb beside the blue palisade fence of the yard",
+    "focus": "50% 60%",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "2 Huggett Street, Kempton Park"
+      },
+      {
+        "icon": "phone",
+        "text": "063 145 7287"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 063 145 7287",
+    "formTitle": "Ask about finance",
+    "formLead": "Tell us the car and a little about your income, and the team comes back to you by phone or WhatsApp.",
+    "submit": "Send my finance request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R8,000",
+          "R8,000 to R15,000",
+          "R15,000 to R25,000",
+          "R25,000 to R40,000",
+          "Over R40,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Our Good As New policy",
+    "navLabel": "Why buy here",
+    "intro": "How the cars are prepared, in the words of jaydenmotors.co.za.",
+    "items": [
+      {
+        "name": "Every car inspected",
+        "line": "Every vehicle we sell is carefully inspected to ensure it meets our standards before it reaches you."
+      },
+      {
+        "name": "Refurbished where needed",
+        "line": "Each car undergoes a thorough inspection and any necessary maintenance or repairs."
+      },
+      {
+        "name": "Finance to discuss",
+        "line": "Talk to the team about financing options for the car you like."
+      },
+      {
+        "name": "Visit at your leisure",
+        "line": "Ample parking, a dedicated sales team and a well-organised display of vehicles in Kempton Park."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Cars on the yard today",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "Hatchbacks",
+      "SUVs",
+      "Bakkies",
+      "Sedans and cabriolets"
+    ]
+  },
+  "about": {
+    "heading": "Good As New",
+    "paras": [
+      "Jayden Motors is a second-hand car dealer at 2 Huggett Street, Kempton Park, serving the Kempton Park community.",
+      "Our Good As New policy: each car undergoes a thorough inspection and any necessary maintenance or repairs before it leaves the lot."
+    ]
+  },
+  "contact": {
+    "phone": "063 145 7287",
+    "whatsapp": "071 855 3828",
+    "email": "jaydenmotorscars@gmail.com",
+    "address": "2 Huggett Street, Kempton Park, 1620",
+    "mapQuery": "2 Huggett Street, Kempton Park, 1620"
+  },
+  "visit": {
+    "heading": "Find us on Huggett Street",
+    "intro": "2 Huggett Street, Kempton Park, 1620. Look for the navy Jayden Motors sign above the blue fence."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp us about it, ask about finance, or call 063 145 7287."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "buyer on the East Rand looking for a used hatchback or SUV on finance",
+    "scoreBefore": 52,
+    "issues": [
+      {
+        "title": "Your contact page invites buyers to discuss finance, but there is no way to ask",
+        "pain": "Most used-car buyers need finance before anything else. A buyer who is ready to apply tonight finds no form, so they wait until office hours or ask the next dealer, who has one.",
+        "now": "The Contact Us page says buyers can 'discuss financing options' with the team. There is no form on any of the four pages: no finance, trade-in or test-drive request, and no general enquiry form either.",
+        "evidence": "Contact Us: \"Whether you want to learn more about our vehicles, discuss financing options, or schedule a visit to our showroom, our friendly team is ready to help.\"  |  <form> tags on Home, Motor Showcase, Motor Gallery and Contact Us: 0",
+        "fix": "A short finance form (name, phone or WhatsApp, the car, deposit, income band, employment, and nothing POPIA-sensitive), plus a trade-in request and a test-drive booking. 'Apply for finance on this car' fills the car in for the buyer.",
+        "target": "form"
+      },
+      {
+        "title": "Your phone number, email and address are hidden behind icons",
+        "pain": "A buyer who wants to write your number down or check where you are has nothing to read. Icons without words are easy to miss on a phone, and some buyers will not tap an unlabelled icon.",
+        "now": "The Contact Us page has a paragraph of welcome text and a map, but the phone number, email and address never appear as text. They exist only as three grey icons in the header. The map link also spells the street 'Hugget'.",
+        "evidence": "<a aria-label='tel' href='tel:0631457287'>  |  <a aria-label='email' href='mailto:jaydenmotorscars@gmail.com'>  |  <a aria-label='address' href='https://www.google.com/maps/place/2 Hugget Street Kempton Park'>",
+        "fix": "Your number, WhatsApp, email and 2 Huggett Street are written out in full in the header, the first screen and the visit block, each as a tap link, with a map and directions.",
+        "target": "contact"
+      },
+      {
+        "title": "No WhatsApp anywhere on the site",
+        "pain": "Car buyers shop on WhatsApp. If they have to copy a number and retype the car's name, many don't, and the lead goes to a dealer who makes it one tap.",
+        "now": "There is no WhatsApp link on any page. Your Cars.co.za listings do give a WhatsApp number, 071 855 3828, and it is on your sign above the yard, but the website never mentions it.",
+        "evidence": "links to wa.me, api.whatsapp.com or wa.link on Home, Motor Showcase, Motor Gallery and Contact Us: 0",
+        "fix": "Every car has 'WhatsApp about this car', which opens WhatsApp on 071 855 3828 with the car and its price already typed. WhatsApp is also in the first screen and the bar at the bottom of the phone screen.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "The make filter lists Mercedes and Suzuki twice",
+        "pain": "A buyer who picks 'Mercedes-Benz' sees 7 cars and never finds the other 2, because they are filed under a second spelling. The same happens with Suzuki. Cars a buyer cannot find do not sell.",
+        "now": "The Select Brand list on Motor Showcase shows the same makes under different spellings, so the stock is split.",
+        "evidence": "<option value=\"MERCEDES BENZ\">MERCEDES BENZ (2)  |  <option value=\"Mercedes-Benz\">Mercedes-Benz (7)  |  <option value=\"SUZUKI\">SUZUKI (5)  |  <option value=\"SUZUKI SWIFT\">SUZUKI SWIFT (1)",
+        "fix": "One clean list of makes, plus filters for body type (hatchback, SUV, bakkie, sedan) and price band that work with a thumb. On the live site the makes come straight from your listings, so every car is found.",
+        "target": "stock"
+      },
+      {
+        "title": "Some prices end in one cent",
+        "pain": "Prices like 'R 162 000.01' look like a typing slip, and a buyer comparing cars starts to wonder what else on the listing is off.",
+        "now": "Every price on Motor Showcase shows cents, and two of the first 30 cars end in .01.",
+        "evidence": "Volkswagen Polo Vivo Hatch 1.4 Comfortline 2019: R  162 000.01  |  Kia Picanto 1.0 Style Auto 2018: R  139 000.01",
+        "fix": "Prices are shown in whole rands, the way a buyer reads them (R147 000), with year, km, gearbox and fuel on every card.",
+        "target": "stock"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "2 Huggett Street, Kempton Park, 1620",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear Jayden Motors team"
+    },
+    "contactRoute": "No owner or dealer principal is named on jaydenmotors.co.za. The site links to 063 145 7287 and jaydenmotorscars@gmail.com (https://jaydenmotors.co.za/Pages/Contact-Us.asp); ask for the owner.",
+    "headline": "Turn your 200-plus cars into WhatsApp and finance enquiries from a phone",
+    "subhead": "You have a big, well-photographed stock on Huggett Street and a clear Good As New promise. But the site has no form, no WhatsApp and no contact details in writing, and buyers cannot ask about finance from a car.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at jaydenmotors.co.za as a buyer on the East Rand looking for a used hatchback or SUV on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your listing photos are consistent and honest: every car shot in daylight at the same spot on Huggett Street with your own Jayden Motors plate. They belong at the top of the page, and the Good As New policy deserves to be front and centre."
+    ],
+    "plan": [
+      "A first screen that says used cars in Kempton Park, with your own cars moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, fed in from your listings, filterable by body, make and price on a phone, with one clean list of makes.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing, plus a test-drive link.",
+      "A finance form, a trade-in request and a test-drive booking that land with your sales team.",
+      "Your number, WhatsApp, email and 2 Huggett Street written out in full, with a map and directions."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so the team can call back the same day."
+      }
+    ]
+  }
+}

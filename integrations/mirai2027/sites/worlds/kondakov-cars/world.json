@@ -1,0 +1,185 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "r-yard",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/%283%291.jpg",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 1920,
+      "alt": "The canopy yard on Trichardt Road under a summer sky, rows of cars behind the fence and the Kondakov Cars fascia",
+      "source": "client site kondakovcars.co.za (Contact us page gallery)"
+    },
+    {
+      "name": "r-rows",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/home-banner444.jpg",
+      "crop": {
+        "bottom": 0.17
+      },
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "Rows of cars parked nose to tail under the steel canopy on paving bricks",
+      "source": "client site kondakovcars.co.za (home page banner, baked-in logo cropped off)"
+    },
+    {
+      "name": "r-bow",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/home-banner9.jpg",
+      "crop": {
+        "left": 0.3
+      },
+      "sizes": "100vw",
+      "max": 1440,
+      "alt": "A red Audi A3 with a big red bow on the bonnet at the front of the yard",
+      "source": "client site kondakovcars.co.za (home page banner, baked-in logo cropped off)"
+    },
+    {
+      "name": "r-front",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/%285%294.jpg",
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "The brick showroom with its glass front and balcony, a red Audi parked under the canopy",
+      "source": "client site kondakovcars.co.za (Contact us page gallery)"
+    },
+    {
+      "name": "r-balloons",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/home-banner2.jpg",
+      "crop": {
+        "bottom": 0.21
+      },
+      "sizes": "100vw",
+      "max": 1920,
+      "alt": "The forecourt dressed with balloons, a blue BMW and Audis lined up in front of the showroom",
+      "source": "client site kondakovcars.co.za (home page banner, baked-in logo cropped off)"
+    },
+    {
+      "name": "a-front",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/%285%294.jpg",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "max": 1440,
+      "alt": "The brick showroom with its glass front and balcony on Trichardt Road",
+      "source": "client site kondakovcars.co.za (Contact us page gallery)"
+    },
+    {
+      "name": "a-bow",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/home-banner5.jpg",
+      "crop": {
+        "left": 0.3
+      },
+      "sizes": "(min-width: 900px) 30vw, 100vw",
+      "max": 1344,
+      "alt": "A red Audi A3 Sportback with a red bow parked outside the showroom glass",
+      "source": "client site kondakovcars.co.za (home page banner, baked-in logo cropped off)"
+    },
+    {
+      "name": "v-street",
+      "src": "https://kondakovcars.co.za/_Webmoduledata/Images/Raw/home-banner1.jpg",
+      "crop": {
+        "left": 0.32
+      },
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "max": 1305,
+      "alt": "The Kondakov Cars canopy and showroom seen from Trichardt Road under a blue sky",
+      "source": "client site kondakovcars.co.za (home page banner, baked-in logo cropped off)"
+    },
+    {
+      "name": "c-ranger32",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_080425824.png",
+      "alt": "A silver Ford Ranger double cab with a bull bar and spotlights on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655880); listing https://www.cars.co.za/for-sale/used/2012-Ford-Ranger-3.2-TDCi-XLT-4x4-Auto-Double-Cab-Gauteng-Boksburg/10413380/"
+    },
+    {
+      "name": "c-ranger22",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081723252.png",
+      "alt": "A white Ford Ranger double cab on the Kondakov Cars paving under the canopy",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655899); listing https://www.cars.co.za/for-sale/used/2012-Ford-Ranger-2.2-TDCi-XLS-Double-Cab-Gauteng-Boksburg/11027732/"
+    },
+    {
+      "name": "c-h100",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_080226133.png",
+      "alt": "A white Hyundai H100 dropside bakkie on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655877); listing https://www.cars.co.za/for-sale/used/2022-Hyundai-H100-Bakkie-2.6D-Dropside-Gauteng-Boksburg/10329912/"
+    },
+    {
+      "name": "c-q2",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_082112869.png",
+      "alt": "A white Audi Q2 on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655905); listing https://www.cars.co.za/for-sale/used/2025-Audi-Q2-1.4-TFSI-Auto--35-TFSI-Gauteng-Boksburg/10647368/"
+    },
+    {
+      "name": "c-tcross",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081839280.png",
+      "alt": "A white Volkswagen T-Cross R-Line on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655901); listing https://www.cars.co.za/for-sale/used/2023-Volkswagen-T-Cross-1.0-TSI-R-Line-Auto-Gauteng-Boksburg/10028959/"
+    },
+    {
+      "name": "c-glc",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081435139.png",
+      "alt": "A silver Mercedes-Benz GLC on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655895); listing https://www.cars.co.za/for-sale/used/2019-Mercedes-Benz-GLC-220d-4Matic-Gauteng-Boksburg/10709921/"
+    },
+    {
+      "name": "c-fpace",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081116654.png",
+      "alt": "A red Jaguar F-Pace on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655890); listing https://www.cars.co.za/for-sale/used/2017-Jaguar-F-Pace-3.0D-AWD-S-Gauteng-Boksburg/10904521/"
+    },
+    {
+      "name": "c-creta",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_082032010.png",
+      "alt": "A white Hyundai Creta on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655904); listing https://www.cars.co.za/for-sale/used/2018-Hyundai-Creta-1.6-Executive-Auto-Gauteng-Boksburg/8107206/"
+    },
+    {
+      "name": "c-a5",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081514888.png",
+      "alt": "A white Audi A5 Sportback on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655896); listing https://www.cars.co.za/for-sale/used/2023-Audi-A5-Sportback-2.0-TFSI-S-Tronic-40-TFSI-Gauteng-Boksburg/10736143/"
+    },
+    {
+      "name": "c-sonic",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_081024463.png",
+      "alt": "A silver Chevrolet Sonic hatch on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655889); listing https://www.cars.co.za/for-sale/used/2015-Chevrolet-Sonic-1.6-LS-Hatch-Gauteng-Boksburg/9614980/"
+    },
+    {
+      "name": "c-almera",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_080149099.png",
+      "alt": "A white Nissan Almera sedan on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655876); listing https://www.cars.co.za/for-sale/used/2022-Nissan-Almera-1.5-Acenta-Auto-Gauteng-Boksburg/10800782/"
+    },
+    {
+      "name": "c-bmw3",
+      "src": "https://kondakovcars.co.za/_webmoduledata/images/Raw/image_2026-12-24_080345418.png",
+      "alt": "A white BMW 3 Series sedan on the Kondakov Cars paving",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "client site kondakovcars.co.za For Sale page (item 655879); listing https://www.cars.co.za/for-sale/used/2017-BMW-3-Series-F30-Gauteng-Boksburg/11375831/"
+    }
+  ]
+}

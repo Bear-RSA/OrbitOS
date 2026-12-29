@@ -1,0 +1,400 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Jayden Motors, home">{{logo}}</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#good-as-new">Good As New</a><a href="#testdrive">Test drive</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone"><span class="top-call-l">Call </span>{{phone}}</a>
+    <a class="b b-navy top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="none" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-s3 data-pos-m="50% 62%"}}{{pic:r-tiguan data-pos-m="52% 62%"}}{{pic:r-swift data-pos-m="56% 64%"}}{{pic:r-q2 data-pos-m="52% 62%"}}{{pic:r-kiger data-pos-m="46% 66%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="k-wrap hero-in">
+    <div class="plate-card">
+      <h1 id="hero-h" data-enter style="--d:0">Used cars in Kempton Park</h1>
+      <p class="hero-fact" data-enter style="--d:90">Over 200 cars listed today at 2 Huggett Street, and every one is inspected before it is sold.</p>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+        <li>200+ cars listed today</li>
+        <li>Every car inspected</li>
+        <li>Good As New policy</li>
+      </ul>
+      <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+        <a class="b b-white b-wide k-press" href="#stock">See our cars</a>
+        <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-wa k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp us</a>
+      </div>
+    </div>
+    <p class="hero-where"><span>2 Huggett Street, Kempton Park</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2%20Huggett%20Street%2C%20Kempton%20Park%2C%201620" rel="noopener">Directions</a></p>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">Cars on the yard today</h2>
+      <p>Hatchbacks, SUVs, sedans and bakkies from today's listings, priced as listed. WhatsApp us about a car, or ask about finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans and cabriolets</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>Audi</option><option>Honda</option><option>Nissan</option><option>Renault</option><option>Suzuki</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-149999">Under R150 000</option>
+            <option value="150000-199999">R150 000 to R200 000</option>
+            <option value="200000-249999">R200 000 to R250 000</option>
+            <option value="250000-99999999">R250 000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Toyota" data-body="bakkie" data-price="180000">
+        <figure class="car-ph">{{pic:c-hilux}}<p class="plate"><span class="sr">Price </span>R180 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2015</p>
+          <h3>Toyota Hilux 2.5D Single Cab</h3>
+          <p class="car-spec"><span>190 000 km</span><span>Manual</span><span>Diesel</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Toyota%20Hilux%202.5D%20Single%20Cab%202015%20at%20R180%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Toyota Hilux 2.5D Single Cab 2015, R180 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Toyota Hilux 2.5D Single Cab 2015, R180 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Nissan" data-body="bakkie" data-price="127000">
+        <figure class="car-ph">{{pic:c-np200}}<p class="plate"><span class="sr">Price </span>R127 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2022</p>
+          <h3>Nissan NP200 1.6i</h3>
+          <p class="car-spec"><span>77 000 km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Nissan%20NP200%201.6i%202022%20at%20R127%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Nissan NP200 1.6i 2022, R127 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Nissan NP200 1.6i 2022, R127 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="suv" data-price="252000">
+        <figure class="car-ph">{{pic:c-tiguan}}<p class="plate"><span class="sr">Price </span>R252 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2018</p>
+          <h3>Volkswagen Tiguan Allspace 2.0TSI 4Motion</h3>
+          <p class="car-spec"><span>102 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Volkswagen%20Tiguan%20Allspace%202.0TSI%204Motion%202018%20at%20R252%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Tiguan Allspace 2.0TSI 4Motion 2018, R252 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Volkswagen Tiguan Allspace 2.0TSI 4Motion 2018, R252 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Audi" data-body="suv" data-price="217000">
+        <figure class="car-ph">{{pic:c-q2}}<p class="plate"><span class="sr">Price </span>R217 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2019</p>
+          <h3>Audi Q2 1.4TFSI Sport Auto</h3>
+          <p class="car-spec"><span>50 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Audi%20Q2%201.4TFSI%20Sport%20Auto%202019%20at%20R217%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Audi Q2 1.4TFSI Sport Auto 2019, R217 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Audi Q2 1.4TFSI Sport Auto 2019, R217 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="suv" data-price="227000">
+        <figure class="car-ph">{{pic:c-tcross}}<p class="plate"><span class="sr">Price </span>R227 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2021</p>
+          <h3>Volkswagen T-Cross 1.0TSI Auto</h3>
+          <p class="car-spec"><span>87 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Volkswagen%20T-Cross%201.0TSI%20Auto%202021%20at%20R227%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen T-Cross 1.0TSI Auto 2021, R227 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Volkswagen T-Cross 1.0TSI Auto 2021, R227 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Renault" data-body="suv" data-price="169000">
+        <figure class="car-ph">{{pic:c-kiger}}<p class="plate"><span class="sr">Price </span>R169 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2025</p>
+          <h3>Renault Kiger 1.0T Intens Auto</h3>
+          <p class="car-spec"><span>8 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Renault%20Kiger%201.0T%20Intens%20Auto%202025%20at%20R169%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Renault Kiger 1.0T Intens Auto 2025, R169 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Renault Kiger 1.0T Intens Auto 2025, R169 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Audi" data-body="sedan" data-price="357000">
+        <figure class="car-ph">{{pic:c-s3}}<p class="plate"><span class="sr">Price </span>R357 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2017</p>
+          <h3>Audi S3 Cabriolet Quattro</h3>
+          <p class="car-spec"><span>92 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Audi%20S3%20Cabriolet%20Quattro%202017%20at%20R357%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Audi S3 Cabriolet Quattro 2017, R357 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Audi S3 Cabriolet Quattro 2017, R357 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="227000">
+        <figure class="car-ph">{{pic:c-polo}}<p class="plate"><span class="sr">Price </span>R227 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2022</p>
+          <h3>Volkswagen Polo 1.0 TSI Comfortline</h3>
+          <p class="car-spec"><span>104 000 km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Volkswagen%20Polo%201.0%20TSI%20Comfortline%202022%20at%20R227%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Polo 1.0 TSI Comfortline 2022, R227 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Volkswagen Polo 1.0 TSI Comfortline 2022, R227 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="147000">
+        <figure class="car-ph">{{pic:c-vivo}}<p class="plate"><span class="sr">Price </span>R147 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2024</p>
+          <h3>Volkswagen Polo Vivo 1.4 Comfortline</h3>
+          <p class="car-spec"><span>28 000 km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Volkswagen%20Polo%20Vivo%201.4%20Comfortline%202024%20at%20R147%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Volkswagen Polo Vivo 1.4 Comfortline 2024, R147 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Volkswagen Polo Vivo 1.4 Comfortline 2024, R147 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="hatch" data-price="137000">
+        <figure class="car-ph">{{pic:c-swift}}<p class="plate"><span class="sr">Price </span>R137 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2023</p>
+          <h3>Suzuki Swift 1.2 GL</h3>
+          <p class="car-spec"><span>63 000 km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Suzuki%20Swift%201.2%20GL%202023%20at%20R137%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Suzuki Swift 1.2 GL 2023, R137 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Suzuki Swift 1.2 GL 2023, R137 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Honda" data-body="sedan" data-price="147000">
+        <figure class="car-ph">{{pic:c-amaze}}<p class="plate"><span class="sr">Price </span>R147 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2022</p>
+          <h3>Honda Amaze 1.2 Comfort Auto</h3>
+          <p class="car-spec"><span>75 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Honda%20Amaze%201.2%20Comfort%20Auto%202022%20at%20R147%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Honda Amaze 1.2 Comfort Auto 2022, R147 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Honda Amaze 1.2 Comfort Auto 2022, R147 000">Book a test drive</a>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="sedan" data-price="135000">
+        <figure class="car-ph">{{pic:c-dzire}}<p class="plate"><span class="sr">Price </span>R135 000</p></figure>
+        <div class="car-t">
+          <p class="car-yr">2024</p>
+          <h3>Suzuki Dzire 1.2 GL</h3>
+          <p class="car-spec"><span>64 000 km</span><span>Manual</span><span>Petrol</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27718553828?text=Hi%20Jayden%20Motors%2C%20I'm%20interested%20in%20the%20Suzuki%20Dzire%201.2%20GL%202024%20at%20R135%20000%20that%20I%20saw%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="Suzuki Dzire 1.2 GL 2024, R135 000">Apply for finance on this car</a>
+          </div>
+          <a class="car-td" href="#testdrive" data-td="Suzuki Dzire 1.2 GL 2024, R135 000">Book a test drive</a>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are over 200 cars on our list. <a href="{{wa}}">WhatsApp us what you are looking for</a> and we will tell you what we have.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za listings, and sold cars drop off.</p>
+      <a class="b b-navy k-press" href="https://jaydenmotors.co.za/Pages/Motor-Showcase.asp" rel="noopener">See every car we have</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Ask about finance first</h2>
+      <p class="fin-lead">Bank finance is available, as our sign on Huggett Street says. Tell us the car and a little about your income, and the team comes back to you by phone or WhatsApp.</p>
+      <ol class="steps">
+        <li><b>Pick a car</b><span>Tap "Apply for finance on this car" on any car above, or type the one you want.</span></li>
+        <li><b>Send six quick answers</b><span>No ID number or bank details here. Those come later, when you apply.</span></li>
+        <li><b>We call you back</b><span>On the number you give us, by phone or WhatsApp.</span></li>
+      </ol>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Ask about finance</h2>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. Volkswagen Polo Vivo 1.4 Comfortline 2024"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20 000</option>
+            <option>R20 000 to R50 000</option>
+            <option>Over R50 000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R8 000</option>
+            <option>R8 000 to R15 000</option>
+            <option>R15 000 to R25 000</option>
+            <option>R25 000 to R40 000</option>
+            <option>Over R40 000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-navy k-press" type="submit">Send my finance request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="gan" id="good-as-new" data-fix="about team trust" aria-labelledby="gan-h">
+  <div class="k-wrap gan-in">
+    <figure class="gan-ph k-curtain">{{pic:street}}<figcaption>Huggett Street, outside our yard</figcaption></figure>
+    <div class="gan-t">
+      <h2 id="gan-h">Good As New</h2>
+      <blockquote class="gan-q">
+        <p>"Each car undergoes a thorough inspection and any necessary maintenance or repairs to ensure it meets our high standards of quality and reliability."</p>
+        <footer>Our Good As New policy</footer>
+      </blockquote>
+      <ul class="facts">
+        <li><h3>Every car inspected</h3><p>Every vehicle we sell is checked before it reaches you, and refurbished where needed.</p></li>
+        <li><h3>Finance to talk through</h3><p>Ask the team about financing options for the car you like. <a href="#enquire">Start here</a>.</p></li>
+        <li><h3>Come and look</h3><p>Ample parking, a dedicated sales team and the cars laid out so you can look at your leisure.</p></li>
+        <li><h3>Kempton Park</h3><p>Serving the Kempton Park community from 2 Huggett Street.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="swap" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. Audi Q2 1.4TFSI Sport Auto 2019"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-white k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-ti" id="tradein" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">Got a car to trade in?</h2>
+      <p class="formc-lead">Tell us about it and we will come back to you about a trade-in.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Corolla"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2018"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 95 000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-navy k-press" type="submit">Ask about a trade-in</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Find us on Huggett Street</h2>
+      <p class="addr">2 Huggett Street<br>Kempton Park, 1620</p>
+      <p class="visit-lead">Look for the navy Jayden Motors sign above the blue fence.</p>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=2%20Huggett%20Street%2C%20Kempton%20Park%2C%201620" rel="noopener">Get directions</a>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+        <div><dt>Landline</dt><dd><a href="tel:+27100238219">010 023 8219</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:yard sizes="(min-width: 900px) 55vw, 100vw"}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Our yard at 2 Huggett Street</p>
+        <button class="mapb k-press" type="button" data-map="2 Huggett Street, Kempton Park, 1620">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-wa k-press" href="{{wa}}">WhatsApp us about it</a>
+      <a class="b b-white k-press" href="#enquire">Ask about finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Jayden Motors, 2 Huggett Street, Kempton Park, 1620. Cars to keep you moving.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

@@ -1,0 +1,401 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Action Motors, home">{{logo}}</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#tradein">Trade-in</a><a href="#yard">The yard</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-y top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" data-hero data-fix="headline value-prop title mobile photos" aria-labelledby="hero-h">
+  <div class="k-wrap hero-box">
+    <div class="k-poster k-stage hero-win" data-scrim="none">
+      <div class="k-bg k-reel" data-k-reel>{{pic:r-tucson data-pos-m="52% 62%"}}{{pic:r-swift data-pos-m="62% 62%"}}{{pic:r-jolion data-pos-m="50% 62%"}}{{pic:r-creta data-pos-m="52% 62%"}}{{pic:r-hilux data-pos-m="58% 62%"}}</div>
+      <div class="k-scrim"></div>
+      <div class="k-wrap hero-in">
+        <h1 id="hero-h" data-enter style="--d:0">Used cars and bakkies in Lenasia</h1>
+        <ul class="k-proof hero-proof" data-enter style="--d:90" aria-label="Facts">
+          <li>4.6 on Google, 211 reviews</li>
+          <li>97 cars listed today</li>
+          <li>R49,900 to R449,900</li>
+        </ul>
+        <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+          <a class="b b-ink b-wide k-press" href="#stock">See the cars</a>
+          <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+          <a class="b b-wa k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">On the yard now</h2>
+      <p>SUVs, bakkies, hatches, sedans and a 14-seater, priced as listed. Tap WhatsApp to ask about a car, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+        <button type="button" class="seg-b k-press" data-body="bus" aria-pressed="false">Minibus</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>BMW</option><option>GWM</option><option>Haval</option><option>Hyundai</option><option>Isuzu</option><option>Mercedes-Benz</option><option>Suzuki</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-249999">Under R250,000</option>
+            <option value="250000-330000">R250,000 to R330,000</option>
+            <option value="330001-99999999">Over R330,000</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Hyundai" data-body="suv" data-price="449900">
+        <figure class="car-ph">{{pic:c-tucson}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Hyundai Tucson</span> <span class="car-v">2.0 Elite Auto</span></h3>
+          <p class="car-spec"><span>39,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R449,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202023%20Hyundai%20Tucson%202.0%20Elite%20Auto%20at%20R449%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Hyundai Tucson 2.0 Elite Auto, R449,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="348900">
+        <figure class="car-ph">{{pic:c-cc}}<span class="car-yr">2024</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Corolla Cross</span> <span class="car-v">1.8 XR Hybrid</span></h3>
+          <p class="car-spec"><span>62,000 km</span><span>Automatic</span><span>Hybrid</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R348,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202024%20Toyota%20Corolla%20Cross%201.8%20XR%20Hybrid%20at%20R348%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Toyota Corolla Cross 1.8 XR Hybrid, R348,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Isuzu" data-body="bakkie" data-price="349900">
+        <figure class="car-ph">{{pic:c-dmax}}<span class="car-yr">2021</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Isuzu D-Max</span> <span class="car-v">250 HO Hi-Rider 4x4 Double-Cab</span></h3>
+          <p class="car-spec"><span>102,000 km</span><span>Manual</span><span>Diesel</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R349,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202021%20Isuzu%20D-Max%20250%20HO%20Hi-Rider%204x4%20Double-Cab%20at%20R349%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2021 Isuzu D-Max 250 HO Hi-Rider 4x4 Double-Cab, R349,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="sedan" data-price="349900">
+        <figure class="car-ph">{{pic:c-cla}}<span class="car-yr">2018</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Mercedes-Benz CLA</span> <span class="car-v">220d Auto</span></h3>
+          <p class="car-spec"><span>103,000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R349,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202018%20Mercedes-Benz%20CLA%20220d%20Auto%20at%20R349%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2018 Mercedes-Benz CLA 220d Auto, R349,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Haval" data-body="suv" data-price="329900">
+        <figure class="car-ph">{{pic:c-jolion}}<span class="car-yr">2024</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Haval Jolion</span> <span class="car-v">1.5T Luxury DCT</span></h3>
+          <p class="car-spec"><span>20,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R329,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202024%20Haval%20Jolion%201.5T%20Luxury%20DCT%20at%20R329%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Haval Jolion 1.5T Luxury DCT, R329,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="sedan" data-price="329900">
+        <figure class="car-ph">{{pic:c-bmw3}}<span class="car-yr">2019</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">BMW 3 Series</span> <span class="car-v">320i Sport Line Auto</span></h3>
+          <p class="car-spec"><span>106,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R329,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202019%20BMW%203%20Series%20320i%20Sport%20Line%20Auto%20at%20R329%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2019 BMW 3 Series 320i Sport Line Auto, R329,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="bus" data-price="329900">
+        <figure class="car-ph">{{pic:c-quantum}}<span class="car-yr">2019</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Quantum</span> <span class="car-v">2.5 D-4D 14-seat</span></h3>
+          <p class="car-spec"><span>192,000 km</span><span>Manual</span><span>Diesel</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R329,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202019%20Toyota%20Quantum%202.5%20D-4D%2014-seat%20at%20R329%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2019 Toyota Quantum 2.5 D-4D 14-seat, R329,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="bakkie" data-price="299900">
+        <figure class="car-ph">{{pic:c-hilux}}<span class="car-yr">2024</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Hilux</span> <span class="car-v">2000</span></h3>
+          <p class="car-spec"><span>48,000 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R299,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202024%20Toyota%20Hilux%202000%20at%20R299%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Toyota Hilux 2000, R299,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="GWM" data-body="bakkie" data-price="249900">
+        <figure class="car-ph">{{pic:c-steed}}<span class="car-yr">2025</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">GWM Steed 5</span> <span class="car-v">2.0 WGT SV Single-Cab</span></h3>
+          <p class="car-spec"><span>15,000 km</span><span>Manual</span><span>Diesel</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R249,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202025%20GWM%20Steed%205%202.0%20WGT%20SV%20Single-Cab%20at%20R249%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2025 GWM Steed 5 2.0 WGT SV Single-Cab, R249,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Hyundai" data-body="suv" data-price="229900">
+        <figure class="car-ph">{{pic:c-creta}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Hyundai Creta</span> <span class="car-v">1.5 Premium Auto</span></h3>
+          <p class="car-spec"><span>51,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R229,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202023%20Hyundai%20Creta%201.5%20Premium%20Auto%20at%20R229%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Hyundai Creta 1.5 Premium Auto, R229,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Suzuki" data-body="hatch" data-price="229900">
+        <figure class="car-ph">{{pic:c-swift}}<span class="car-yr">2024</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Suzuki Swift</span> <span class="car-v">1.2 GLX Auto</span></h3>
+          <p class="car-spec"><span>28,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R229,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202024%20Suzuki%20Swift%201.2%20GLX%20Auto%20at%20R229%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Suzuki Swift 1.2 GLX Auto, R229,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="159900">
+        <figure class="car-ph">{{pic:c-vivo}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Volkswagen Polo Vivo</span> <span class="car-v">1.4 Trendline 5-dr</span></h3>
+          <p class="car-spec"><span>54,000 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="plate"><span class="plate-k">Price</span> <span class="plate-p">R159,900</span></p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27600902270?text=Hi%20Action%20Motors%2C%20I%27m%20interested%20in%20the%202023%20Volkswagen%20Polo%20Vivo%201.4%20Trendline%205-dr%20at%20R159%2C900%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Volkswagen Polo Vivo 1.4 Trendline 5-dr, R159,900">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are 97 cars listed today. <a href="{{wa}}">WhatsApp us what you are after</a> and we will tell you what we have.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za listings, and sold cars drop off.</p>
+      <a class="b b-ink k-press" href="https://actionmotorssa.co.za/advanced-search/" rel="noopener">See all 97 cars</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance, started from the car</h2>
+      <p class="fin-lead">Most buyers need finance before they need a test drive. Pick a car, tap Apply for finance on it, and the form below already knows which one.</p>
+      <ol class="steps">
+        <li><b>Choose the car</b><span>From the yard above, or type the one you want.</span></li>
+        <li><b>Send six quick answers</b><span>No ID number or bank details on this form.</span></li>
+        <li><b>We come back to you</b><span>By phone or WhatsApp, on the number you give.</span></li>
+      </ol>
+
+      <div class="calc" id="calc" aria-labelledby="calc-h">
+        <h3 id="calc-h">Rough monthly repayment</h3>
+        <div class="calc-g">
+          <label>Car price (R)<input type="text" inputmode="numeric" id="c-price" value="229900"></label>
+          <label>Deposit (R)<input type="text" inputmode="numeric" id="c-dep" value="0"></label>
+          <label>Term
+            <select id="c-term"><option value="48">48 months</option><option value="60">60 months</option><option value="72" selected>72 months</option><option value="84">84 months</option></select>
+          </label>
+          <label>Interest rate (%)<input type="text" inputmode="decimal" id="c-rate" placeholder="e.g. 13%"></label>
+        </div>
+        <p class="calc-out" aria-live="polite"><span id="c-out">Enter a rate to see an estimate</span></p>
+        <p class="calc-note">Estimate only. Your bank sets the rate and term.</p>
+      </div>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Tell us the car and a little about your income. We phone or WhatsApp you back.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2023 Hyundai Creta 1.5 Premium Auto"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20,000</option>
+            <option>R20,000 to R50,000</option>
+            <option>R50,000 to R100,000</option>
+            <option>Over R100,000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R10,000</option>
+            <option>R10,000 to R20,000</option>
+            <option>R20,000 to R35,000</option>
+            <option>Over R35,000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-ink k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}">WhatsApp us</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="yard" id="yard" data-fix="about team trust" aria-labelledby="yard-h">
+  <div class="k-wrap">
+    <div class="yard-head">
+      <h2 id="yard-h">One corner yard in Lenasia</h2>
+      <p>Every car on this page was photographed here: at the yellow photo wall, on the cobbles or under the carports at Rose Avenue and Nirvana Drive.</p>
+    </div>
+    <div class="bento">
+      <figure class="bx bx-a">{{pic:y-bmw7}}<figcaption>2015 BMW 7 Series 740i Innovation, R399,900</figcaption></figure>
+      <figure class="bx bx-b k-curtain">{{pic:y-ranger}}<figcaption>2015 Ford Ranger 2.2 TDCi XLT Double-Cab, R179,900</figcaption></figure>
+      <figure class="bx bx-c k-curtain">{{pic:y-q2}}<figcaption>2020 Audi Q2 1.0 TFSI Auto, R289,900</figcaption></figure>
+      <figure class="bx bx-d">{{pic:y-np200}}<figcaption>2019 Nissan NP200 1.6 A/C Safety Pack, R109,900</figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>4.6</dt><dd>from 211 Google reviews, as shown on our Cars.co.za dealer page</dd></div>
+      <div><dt>97</dt><dd>cars listed today, from a 2005 Hyundai Getz at R49,900 to a 2023 Hyundai Tucson at R449,900</dd></div>
+      <div><dt>26</dt><dd>SUVs and crossovers, 15 sedans and 11 single cab bakkies among them</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">What's your car worth?</h2>
+      <p class="formc-lead">Tell us about your car and we will come back with a valuation.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Etios"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2018"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 85,000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-y k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2024 Haval Jolion 1.5T Luxury DCT"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-ink k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">On the corner of Rose and Nirvana</h2>
+      <p class="addr">Corner Rose Avenue and Nirvana Drive<br>Lenasia Ext 5, Johannesburg</p>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Corner%20Rose%20Avenue%20and%20Nirvana%20Drive%2C%20Lenasia%20Ext%205%2C%20Lenasia" rel="noopener">Get directions</a>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:v-dmax}}</figure>
+      <div class="map-in">
+        <button class="mapb k-press" type="button" data-map="Action Motors, Corner Rose Avenue and Nirvana Drive, Lenasia Ext 5, Lenasia">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-wa k-press" href="{{wa}}">WhatsApp us about it</a>
+      <a class="b b-y k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Action Motors, corner Rose Avenue and Nirvana Drive, Lenasia Ext 5, Johannesburg. <a href="mailto:{{email}}">{{email}}</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

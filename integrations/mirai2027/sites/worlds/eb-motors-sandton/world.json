@@ -1,0 +1,210 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "r-g63",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399154/2026-Mercedes-AMG-G-Class-G63-AMG.jpg?v=1351005057&tr=w-1300,q-90",
+      "alt": "A black Mercedes-AMG G63 with gold wheels on the white turntable under the EB Motors sign",
+      "sizes": "(min-width: 900px) 94vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/new/2026-Mercedes-AMG-G-Class-G63-AMG-Gauteng-Sandton/11399154/",
+      "priority": true
+    },
+    {
+      "name": "r-maybach",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11375250_2/2022-Mercedes-Benz-S-Class-S680.jpg?v=2689320984&tr=w-1300,q-90",
+      "alt": "A black Mercedes-Maybach S680 on the turntable in the EB Motors studio",
+      "sizes": "(min-width: 900px) 94vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Mercedes-Benz-S-Class-S680-Gauteng-Sandton/11375250/"
+    },
+    {
+      "name": "r-cullinan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399059/2021-Rolls-Royce-Cullinan-BLACK-BADGE.jpg?v=168001274&tr=w-1300,q-90",
+      "alt": "A black Rolls-Royce Cullinan Black Badge on the studio turntable",
+      "sizes": "(min-width: 900px) 94vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Rolls-Royce-Cullinan-BLACK-BADGE-Gauteng-Sandton/11399059/"
+    },
+    {
+      "name": "r-911",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11376185/2020-Porsche-911-Carrera-S-Cabriolet.jpg?v=2607952449&tr=w-1300,q-90",
+      "alt": "A white Porsche 911 Carrera S Cabriolet on the studio turntable",
+      "sizes": "(min-width: 900px) 94vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2020-Porsche-911-Carrera-S-Cabriolet-Gauteng-Sandton/11376185/"
+    },
+    {
+      "name": "r-defender",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11373079/2023-Land-Rover-Defender-90-D300-HSE-X-Dynamic.jpg?v=1141706097&tr=w-1300,q-90",
+      "alt": "A silver Land Rover Defender 90 on the studio turntable",
+      "sizes": "(min-width: 900px) 94vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Land-Rover-Defender-90-D300-HSE-X-Dynamic-Gauteng-Sandton/11373079/"
+    },
+    {
+      "name": "c-11399154",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399154/2026-Mercedes-AMG-G-Class-G63-AMG.jpg?v=1351005057&tr=w-960,q-90",
+      "alt": "A black Mercedes-AMG G63 with gold wheels on the white turntable under the EB Motors sign",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/new/2026-Mercedes-AMG-G-Class-G63-AMG-Gauteng-Sandton/11399154/"
+    },
+    {
+      "name": "c-11375250",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11375250/2022-Mercedes-Benz-S-Class-S680.jpg?v=2689320984&tr=w-960,q-90",
+      "alt": "A black Mercedes-Maybach S680 on the turntable in the EB Motors studio",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Mercedes-Benz-S-Class-S680-Gauteng-Sandton/11375250/"
+    },
+    {
+      "name": "c-11399059",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399059/2021-Rolls-Royce-Cullinan-BLACK-BADGE.jpg?v=168001274&tr=w-960,q-90",
+      "alt": "A black Rolls-Royce Cullinan Black Badge with a body kit on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Rolls-Royce-Cullinan-BLACK-BADGE-Gauteng-Sandton/11399059/"
+    },
+    {
+      "name": "c-11376185",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11376185/2020-Porsche-911-Carrera-S-Cabriolet.jpg?v=2607952449&tr=w-960,q-90",
+      "alt": "A white Porsche 911 Carrera S Cabriolet on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2020-Porsche-911-Carrera-S-Cabriolet-Gauteng-Sandton/11376185/"
+    },
+    {
+      "name": "c-11373079",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11373079/2023-Land-Rover-Defender-90-D300-HSE-X-Dynamic.jpg?v=1141706097&tr=w-960,q-90",
+      "alt": "A silver Land Rover Defender 90 with a widebody kit on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Land-Rover-Defender-90-D300-HSE-X-Dynamic-Gauteng-Sandton/11373079/"
+    },
+    {
+      "name": "c-11379152",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11379152/2026-BMW-M4-Competition-Coupe-M-xDrive.jpg?v=114665685&tr=w-960,q-90",
+      "alt": "A Skyscraper Grey BMW M4 Competition coupe on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-BMW-M4-Competition-Coupe-M-xDrive-Gauteng-Sandton/11379152/"
+    },
+    {
+      "name": "c-11375566",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11375566/2022-BMW-M5-Competition-Auto.jpg?v=1732913259&tr=w-960,q-90",
+      "alt": "An Alpine White BMW M5 Competition on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-BMW-M5-Competition-Auto-Gauteng-Sandton/11375566/"
+    },
+    {
+      "name": "c-11233491",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11233491/2024-Mercedes-Benz-CLE-300-4matic-Cabriolet.jpg?v=2328723621&tr=w-960,q-90",
+      "alt": "A grey Mercedes-Benz CLE 300 Cabriolet with the roof down on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Mercedes-Benz-CLE-300-4matic-Cabriolet-Gauteng-Sandton/11233491/"
+    },
+    {
+      "name": "c-11328634",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11328634/2025-Ford-Ranger-30T-V6-DOUBLE-CAB-RAPTOR-4WD.jpg?v=3439285494&tr=w-960,q-90",
+      "alt": "A black Ford Ranger Raptor double cab with a nudge bar on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-3.0T-V6-DOUBLE-CAB-RAPTOR-4WD-Gauteng-Sandton/11328634/"
+    },
+    {
+      "name": "c-11042324",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11042324/2022-Mercedes-Benz-C-Class-C220d-AMG-LINE.jpg?v=3041312822&tr=w-960,q-90",
+      "alt": "A silver Mercedes-Benz C220d sedan on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Mercedes-Benz-C-Class-C220d-AMG-LINE-Gauteng-Sandton/11042324/"
+    },
+    {
+      "name": "c-11280941",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11280941/2023-BMW-2-Series-220i-Coupe-M-Sport-Auto.jpg?v=1390342980&tr=w-960,q-90",
+      "alt": "A Brooklyn Grey BMW 220i Coupe on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-BMW-2-Series-220i-Coupe-M-Sport-Auto-Gauteng-Sandton/11280941/"
+    },
+    {
+      "name": "c-11280947",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11280947/2021-BMW-X3-xDrive20d.jpg?v=3305908940&tr=w-960,q-90",
+      "alt": "A Glacier Silver BMW X3 xDrive20d on the studio turntable",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 720px) 46vw, 92vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-X3-xDrive20d-Gauteng-Sandton/11280947/"
+    },
+    {
+      "name": "t-front",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146_6/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The blue Ferrari Purosangue head-on, under the EB Motors sign",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "t-34",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The Ferrari Purosangue from the front three-quarter on the turntable",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "t-side",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146_8/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The Ferrari Purosangue in profile on the turntable",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "t-r34",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146_23/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The Ferrari Purosangue from the rear three-quarter",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "t-rear",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146_22/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The Ferrari Purosangue from behind",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "t-cabin",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11399146_10/2024-Ferrari-Purosangue-65L-V12.jpg?v=2811487212&tr=w-1300,q-90",
+      "alt": "The Purosangue cabin: black seats, carbon trim and the steering wheel",
+      "sizes": "(min-width: 1000px) 60vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/"
+    },
+    {
+      "name": "shopfront",
+      "src": "https://img-ik.cars.co.za/featured-dealership/67d363c4-3da3-447d-907e-399a770e3b95.jpg",
+      "alt": "The EB Motors showroom on Rivonia Road: dark timber cladding, the steel EB Motors sign and a white G-Class behind the glass",
+      "sizes": "(min-width: 1000px) 90vw, 100vw",
+      "max": 1300,
+      "source": "Cars.co.za dealer page header image"
+    },
+    {
+      "name": "dusk",
+      "src": "https://img-ik.cars.co.za/featured-dealership/ac552f51-d699-4ff5-a196-bfaff01d1add.jpg",
+      "alt": "The illuminated EB sign on the timber facade at dusk, with Sandton towers behind",
+      "sizes": "(min-width: 1000px) 28vw, 70vw",
+      "max": 640,
+      "source": "Cars.co.za dealer page showcase image"
+    }
+  ]
+}

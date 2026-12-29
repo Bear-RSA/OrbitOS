@@ -164,33 +164,68 @@ export function ics(o: {
 
 export type { DeskOp };
 
+/**
+ * CORS for a premium concept site: only the lead's own `concept` origin, over
+ * https, may read the answer from /s/<lead>/respond. Every other origin gets
+ * no header, so the browser keeps the response from it.
+ */
+export function corsFor(origin: string | null, concept: unknown): Record<string, string> {
+  if (!origin || typeof concept !== "string" || !concept) return {};
+  try {
+    const own = new URL(concept);
+    if (own.protocol === "https:" && own.origin === origin) return { "Access-Control-Allow-Origin": origin, Vary: "Origin" };
+  } catch {
+    /* not a link */
+  }
+  return {};
+}
+
 /* ------------------------------------------------------------------ */
 /*  The quote the client accepted, with the optional extras they       */
 /*  ticked under the price (prices as the desk saved them on the site) */
 /* ------------------------------------------------------------------ */
 
 type Line = { amt?: unknown; mo?: unknown };
-export type Extra = { name: string; price: number; unit: string; mo: boolean };
+/** `monthly` is the running cost of an extra that also has a once-off setup price. */
+export type Extra = { name: string; price: number; unit: string; mo: boolean; monthly?: number };
+type ExtraIn = { name?: unknown; price?: unknown; unit?: unknown; monthly?: unknown };
+
+/**
+ * A desk-generated site keeps its extras in `lead.gen.extras` (five at most).
+ * A premium concept site (built in integrations/mirai2027) has no `gen`: its
+ * quote is saved on the lead as `offer` when the site is attached, with the
+ * build and care plan in `price` and `host`, so the prices the client ticks
+ * are always the desk's, never the page's.
+ */
+export function extrasOf(lead: Record<string, unknown>): ExtraIn[] {
+  const gen = (lead.gen || null) as { extras?: ExtraIn[] } | null;
+  if (gen) return Array.isArray(gen.extras) ? gen.extras.slice(0, 5) : [];
+  const offer = (lead.offer || null) as { extras?: ExtraIn[] } | null;
+  return offer && Array.isArray(offer.extras) ? offer.extras.slice(0, 8) : [];
+}
 
 export function acceptedQuote(lead: Record<string, unknown>, prop: Record<string, unknown> | null, ticks: unknown) {
   const lines = prop && Array.isArray(prop.lines) && prop.lines.length
     ? (prop.lines as Line[])
     : ([lead.price ? { amt: lead.price } : null, lead.host ? { amt: lead.host, mo: true } : null].filter(Boolean) as Line[]);
   const sum = (a: Line[]) => a.reduce((s, x) => s + (Number(x.amt) || 0), 0);
-  const gen = (lead.gen || {}) as { extras?: Array<{ name?: unknown; price?: unknown; unit?: unknown }> };
-  const all = Array.isArray(gen.extras) ? gen.extras.slice(0, 5) : [];
+  const all = extrasOf(lead);
   const picked: Extra[] = [...new Set((Array.isArray(ticks) ? ticks : []).map(Number))]
     .filter((i) => Number.isInteger(i) && all[i] && Number(all[i].price) > 0)
     .map((i) => {
       const unit = String(all[i].unit || "once");
-      return { name: txt(all[i].name, 80), price: Number(all[i].price), unit, mo: unit === "month" || unit === "mailbox" };
+      const mo = unit === "month" || unit === "mailbox";
+      const monthly = !mo && Number(all[i].monthly) > 0 ? Number(all[i].monthly) : 0;
+      return { name: txt(all[i].name, 80), price: Number(all[i].price), unit, mo, ...(monthly ? { monthly } : {}) };
     });
-  const extra = (mo: boolean) => picked.filter((x) => x.mo === mo).reduce((s, x) => s + x.price, 0);
+  const extra = (mo: boolean) =>
+    picked.reduce((s, x) => s + (x.mo === mo ? x.price : 0) + (mo && !x.mo ? x.monthly || 0 : 0), 0);
   const once = (prop && Number(prop.once) > 0 ? Number(prop.once) : sum(lines.filter((x) => !x.mo))) + extra(false);
   const monthly = sum(lines.filter((x) => x.mo)) + extra(true);
   const rand = (n: number) => "R" + Math.round(n).toLocaleString("en-US");
+  const label = (x: Extra) => `${x.name} (${rand(x.price)}${x.mo ? " a month" : x.monthly ? " + " + rand(x.monthly) + " a month" : ""})`;
   const text =
-    (picked.length ? ` Extras: ${picked.map((x) => `${x.name} (${rand(x.price)}${x.mo ? " a month" : ""})`).join(", ")}.` : "") +
+    (picked.length ? ` Extras: ${picked.map(label).join(", ")}.` : "") +
     (once ? ` Once-off ${rand(once)}${monthly ? ", then " + rand(monthly) + " a month" : ""}.` : "");
   return { picked, once, monthly, text };
 }

@@ -1,0 +1,210 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "logo",
+      "src": "sites/assets/stock/rifle-range-car-sales-logo.png",
+      "alt": "Rifle Range Car Sales",
+      "sizes": "200px",
+      "grade": false,
+      "max": 1176,
+      "quality": 90,
+      "source": "cropped from the client logo https://www.riflerangecarsales.co.za/wp-content/uploads/2018/01/cropped-RifleRange-Logo.jpg (the oval only, diamond-plate background removed)"
+    },
+    {
+      "name": "r-yard",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-29-at-12.07.56.jpeg",
+      "alt": "The yard at 59 Prairie Street: a red Ford Focus ST in front of the showroom, with rows of cars under blue shade nets",
+      "sizes": "(min-width: 900px) 640px, 100vw",
+      "priority": true,
+      "max": 800,
+      "source": "client site riflerangecars.co.za (homepage slider)"
+    },
+    {
+      "name": "r-raptor",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-274.jpg",
+      "alt": "A white Ford Ranger Raptor on the yard",
+      "sizes": "(min-width: 900px) 640px, 100vw",
+      "source": "listing https://www.riflerangecars.co.za/listing/2021-ford-ranger-2-0bi-turbo-double-cab-4x4-raptor/"
+    },
+    {
+      "name": "r-x7",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-8.jpg",
+      "alt": "A black BMW X7 M50d under the shade nets",
+      "sizes": "(min-width: 900px) 640px, 100vw",
+      "source": "listing https://www.riflerangecars.co.za/listing/2020-bmw-x7-m50d/"
+    },
+    {
+      "name": "r-golfr",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-307.jpg",
+      "alt": "A blue Volkswagen Golf R on the yard",
+      "sizes": "(min-width: 900px) 640px, 100vw",
+      "source": "listing https://www.riflerangecars.co.za/listing/2024-volkswagen-golf-r/"
+    },
+    {
+      "name": "r-740",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-23.jpg",
+      "alt": "A white BMW 740Li M Sport in front of the workshop",
+      "sizes": "(min-width: 900px) 640px, 100vw",
+      "source": "listing https://www.riflerangecars.co.za/listing/2021-bmw-7-series-740li-m-sport/"
+    },
+    {
+      "name": "s-tiggo",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-136.jpg",
+      "alt": "A grey Chery Tiggo 7 Pro side-on in front of the showroom, shade nets above",
+      "sizes": "(min-width: 900px) 300px, 50vw",
+      "source": "listing https://www.riflerangecars.co.za/listing/2023-chery-tiggo-7-pro-1-5t-executive/"
+    },
+    {
+      "name": "c-gwm",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-282.jpg",
+      "alt": "A silver GWM P-Series double cab with a nudge bar under the blue shade nets on the yard",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2022-gwm-p-series-2-0td-double-cab-lt-4x4/"
+    },
+    {
+      "name": "c-raptor",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-274.jpg",
+      "alt": "A white Ford Ranger Raptor double cab with black wheels and a bull bar on the yard",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2021-ford-ranger-2-0bi-turbo-double-cab-4x4-raptor/"
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-48.jpg",
+      "alt": "A white Toyota Hilux Xtra cab with a nudge bar parked under the shade nets",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2019-toyota-hilux-2-4gd-6-xtra-cab-srx/"
+    },
+    {
+      "name": "c-navara",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-72.jpg",
+      "alt": "A white Nissan Navara double cab on the paved yard",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2019-nissan-navara-2-3d-double-cab-4x4-le/"
+    },
+    {
+      "name": "c-tiggo",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-135.jpg",
+      "alt": "A grey Chery Tiggo 7 Pro SUV parked in front of the workshop doors",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2023-chery-tiggo-7-pro-1-5t-executive/"
+    },
+    {
+      "name": "c-x7",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/12/Fit508x373-8.jpg",
+      "alt": "A black BMW X7 M50d with a chrome grille under the blue shade nets",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2020-bmw-x7-m50d/"
+    },
+    {
+      "name": "c-x3",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-226.jpg",
+      "alt": "A black BMW X3 with dark wheels on the paved yard",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2018-bmw-x3-2-0d-auto/"
+    },
+    {
+      "name": "c-baleno",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/09/Fit508x373-653.jpg",
+      "alt": "A grey Suzuki Baleno hatch parked beside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2023-suzuki-baleno-1-5-glx-manual/"
+    },
+    {
+      "name": "c-golfr",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-307.jpg",
+      "alt": "A blue Volkswagen Golf R hatch under the blue shade nets",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2024-volkswagen-golf-r/"
+    },
+    {
+      "name": "c-spresso",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/09/Fit508x373-336.jpg",
+      "alt": "A silver Suzuki S-Presso parked beside the showroom",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2021-suzuki-s-presso-1-0-gl-auto/"
+    },
+    {
+      "name": "c-a200",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/10/Fit508x373-235.jpg",
+      "alt": "A dark blue Mercedes-Benz A-Class sedan on the paved yard",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2022-mercedes-benz-a-class-a200d-sedan-progressive/"
+    },
+    {
+      "name": "c-740",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/Fit508x373-23.jpg",
+      "alt": "A white BMW 7 Series 740Li M Sport sedan in front of the workshop",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "listing https://www.riflerangecars.co.za/listing/2021-bmw-7-series-740li-m-sport/"
+    },
+    {
+      "name": "t-shane",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2024/07/WhatsApp-Image-2024-07-11-at-17.08.49-1.jpeg",
+      "crop": {
+        "top": 0.2,
+        "bottom": 0.24
+      },
+      "alt": "Shane",
+      "sizes": "96px",
+      "max": 480,
+      "source": "client site riflerangecars.co.za/about-us/ (Meet the team)"
+    },
+    {
+      "name": "t-marcello",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2025/04/OnPaste.20250412-094928.png",
+      "crop": {
+        "bottom": 0.18
+      },
+      "alt": "Marcello Barros at the yard",
+      "sizes": "96px",
+      "max": 480,
+      "source": "client site riflerangecars.co.za/about-us/ (Meet the team)"
+    },
+    {
+      "name": "t-jdee",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2024/08/WhatsApp-Image-2024-08-09-at-09.59.41.jpeg",
+      "alt": "J-dee",
+      "sizes": "96px",
+      "max": 480,
+      "source": "client site riflerangecars.co.za/about-us/ (Meet the team)"
+    },
+    {
+      "name": "t-gabriel",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-16-at-10.54.32-1.jpeg",
+      "crop": {
+        "left": 0.12,
+        "right": 0.12
+      },
+      "alt": "Gabriel",
+      "sizes": "96px",
+      "max": 480,
+      "source": "client site riflerangecars.co.za/about-us/ (Meet the team)"
+    },
+    {
+      "name": "v-yard",
+      "src": "https://www.riflerangecars.co.za/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-29-at-12.07.56.jpeg",
+      "alt": "The showroom and the shade-net yard at 59 Prairie Street",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 800,
+      "source": "client site riflerangecars.co.za (homepage slider)"
+    }
+  ]
+}

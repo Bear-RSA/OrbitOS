@@ -1,0 +1,274 @@
+{
+  "slug": "gi-motors",
+  "name": "GI Motors",
+  "domain": "gimotors.co.za",
+  "date": "29 December 2026",
+  "deployName": "gi-motors-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#D62F29",
+    "logo": "https://gimotors.co.za/wp-content/uploads/2025/07/logo-inverted-300x77-1.png"
+  },
+  "seo": {
+    "title": "Used cars in Hatfield, Pretoria | GI Motors",
+    "description": "348 pre-owned cars at 1181 Francis Baard Street, Hatfield. Finance available, trade-ins and cash offers for your car, open Monday to Saturday."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#sell",
+      "Sell or trade in"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Used cars in Hatfield, Pretoria",
+    "lede": "348 pre-owned cars in our own search today, on Francis Baard Street in Hatfield. Finance available, trade-ins and cash offers for your car, and every car delivered fully registered.",
+    "image": "https://gimotors.co.za/wp-content/uploads/2026/12/fbe8015e-67e2-446c-ba37-68dc8ff5e2fe-scaled.jpg",
+    "imageAlt": "A red Porsche Cayenne GTS on the GI Motors showroom floor",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "1181 Francis Baard Street, Hatfield, Pretoria"
+      },
+      {
+        "icon": "phone",
+        "text": "012 320 0049"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Fri 8h00 to 17h00, Sat 8h00 to 14h00"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 012 320 0049",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. Someone from our team phones or WhatsApps you back.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R10,000",
+          "R10,000 to R20,000",
+          "R20,000 to R35,000",
+          "R35,000 to R60,000",
+          "Over R60,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Buying from GI Motors",
+    "navLabel": "Why buy here",
+    "intro": "What the dealership offers, as written on gimotors.co.za and its listings.",
+    "items": [
+      {
+        "name": "Finance available",
+        "line": "Our listings say finance is available with fast approvals, through our finance department."
+      },
+      {
+        "name": "Inspected before sale",
+        "line": "Every car is inspected before it goes on sale, as our About page states."
+      },
+      {
+        "name": "Delivered fully registered",
+        "line": "Cars are delivered fully registered with all requirements completed, wherever you are."
+      },
+      {
+        "name": "Trade-ins and cash offers",
+        "line": "We take trade-ins, buy cars for cash and handle the paperwork. A final offer follows an in-person inspection."
+      },
+      {
+        "name": "Open six days",
+        "line": "Monday to Friday 8h00 to 17h00, Saturday 8h00 to 14h00, closed on Sundays."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "On the floor this week",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "SUVs",
+      "Bakkies",
+      "Hatchbacks",
+      "Sedans"
+    ]
+  },
+  "about": {
+    "heading": "Ask for someone by name",
+    "paras": [
+      "GI Motors sells pre-owned cars from 1181 Francis Baard Street in Hatfield, Pretoria, and buys cars for cash.",
+      "The sales team named on our listings: Harry, Portia, Modise and Mr Tim, each on their own number."
+    ],
+    "people": [
+      {
+        "name": "Harry",
+        "role": "Sales"
+      },
+      {
+        "name": "Portia",
+        "role": "Sales"
+      },
+      {
+        "name": "Modise",
+        "role": "Sales"
+      },
+      {
+        "name": "Mr Tim",
+        "role": "Sales"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "012 320 0049",
+    "whatsapp": "071 952 2772",
+    "email": "sales@gimotors.co.za",
+    "address": "1181 Francis Baard Street, Hatfield, Pretoria",
+    "mapQuery": "GI Motors, 1181 Francis Baard Street, Hatfield, Pretoria",
+    "hours": [
+      [
+        "Mon to Fri",
+        "8h00 to 17h00"
+      ],
+      [
+        "Saturday",
+        "8h00 to 14h00"
+      ],
+      [
+        "Sunday",
+        "Closed"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Francis Baard Street, Hatfield",
+    "intro": "1181 Francis Baard Street, Hatfield, Pretoria. Open Monday to Saturday."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp us about it, apply for finance on it, or call 012 320 0049."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "Pretoria buyer looking for a pre-owned car on finance",
+    "scoreBefore": 62,
+    "issues": [
+      {
+        "title": "The theme's demo text and demo staff are still on the site",
+        "pain": "A buyer who reads Latin filler and a 'Chief Executive Officer' with an American number wonders whether anyone looks after the website, and whether the cars are real. Trust is the whole sale for a used-car dealer.",
+        "now": "Every page carries a 'Motors Wordpress theme' block of placeholder Latin. The About page has an 'OUR TEM' section with the theme's demo staff, emails and US phone numbers. Every listing's 'Features & Options' is placeholder Latin, and the seller box on listings says 'Private Seller' with a login name.",
+        "evidence": "\"Motors Wordpress theme / Fusce interdum ipsum egestas urna amet fringilla, et placerat ex venenatis.\"  |  About: \"OUR TEM\", \"Lennox Wardell, Chief Executive Officer\", \"ceo@motors.com\", \"+1-913-677-74-27\"  |  listing: \"Features & Options: Nulla consequat enim\"  |  \"Dealer Info: m@tth@ew, Private Seller\"",
+        "fix": "Every word on the concept is about GI Motors. The team block lists the salespeople named on your own listings, Harry, Portia, Modise and Mr Tim, each with a tap-to-call number.",
+        "target": "about"
+      },
+      {
+        "title": "Four prices on the site are clearly wrong",
+        "pain": "A 2022 BMW X6 M at sixteen million rand is the first thing in 'This Month's Featured Cars'. A buyer either laughs or stops trusting every other price on the page.",
+        "now": "The featured row on the homepage lists the BMW X6 M Competition at R16 000 000. In the full search, a BMW 428i Gran Coupe is R2 350 000, a Mercedes-Benz CLA 200 is R3 000 000 and a V-Class V 220 CDi is R6 000 000.",
+        "evidence": "R16 000 000 / BMW X6 M Competition / 2022  |  R2 350 000 / BMW 4 Series 428i Gran Coupe Sport Auto  |  R3 000 000 / Mercedes-Benz CLA 200 Auto  |  R6 000 000 / Mercedes-Benz V-Class V 220 CDi Avantgarde Auto",
+        "fix": "The stock section shows twelve real cars with year, km, gearbox, fuel and price exactly as listed today. We left out the cars whose prices are clearly wrong. On the live site cars feed in from your listings and sold cars drop off.",
+        "target": "stock"
+      },
+      {
+        "title": "The make filter has typos and duplicates",
+        "pain": "A buyer who picks 'PORSCHE' misses the cars filed under 'Porshe', and a list with 'LAMD ROVER' and a single Ford model as a make looks careless on the first screen.",
+        "now": "The Car Make dropdown on the homepage and Buy A Car page lists the same make twice under different spellings, a model and a misspelt model name as makes, and the years out of order.",
+        "evidence": "Car Make options: \"LAMD ROVER\", \"Porshe\" and \"PORSCHE\", \"CHERRY\" and \"CHERY\", \"Land Rover\" and \"RANGE ROVER\", \"CAPTURE\", \"Ford Figo 1.5Ti VCT Trend\"  |  Year options begin: 2007, 2008, 2009, 2026, 2012, 2013, 2025",
+        "fix": "The concept filters by body type (SUV, bakkie, hatch, sedan), make and price band, with one clean name per make. It works with a thumb on a phone.",
+        "target": "filter"
+      },
+      {
+        "title": "Two branches with one address, and two different addresses",
+        "pain": "A buyer driving in from Centurion needs one address they can trust. Two branch names with the same street number, and a different address in the footer, send people to the wrong corner.",
+        "now": "The Contact page lists a 'Hatfield Branch' and a 'Pretoria CBD' branch, both at 1181 Francis Baard Street, with different landlines. The footer on several pages says 397 Francis Baard Street, corner Du Toit. The About page gives the email as sales@gimotors.com, not .co.za.",
+        "evidence": "Contact: \"Hatfield Branch\" 1181 Francis Baard Street, Hatfield, Pretoria, +27 12 304 0953  |  \"Pretoria CBD\" 1181 Francis Baard Street, Hatfield, Pretoria, +27 12 320 0049  |  footer: \"397 Francis Baard str c/o du Toit Pretoria\"  |  About: \"+27 71 952 2772 or sales@gimotors.com\"",
+        "fix": "One visit block with the Hatfield address shown in your header, your published hours, both landlines, WhatsApp and the sales@gimotors.co.za email as tap links, and a map.",
+        "target": "contact"
+      },
+      {
+        "title": "The site is called 'gimotors.co.za', and the first screen shows a demo car",
+        "pain": "In Google and in browser tabs the site never says used cars or Pretoria, so it loses searches like 'used cars Hatfield'. On a phone, the first screen is the theme's photo of a Mercedes in a forest and a search box, not one of your cars.",
+        "now": "The page title on the homepage is the bare domain. The hero is the theme's slider image with a 'Search Inventory' box over it; the first real car appears after a full scroll on a phone.",
+        "evidence": "<title>gimotors.co.za</title>  |  hero image: /wp-content/uploads/revslider/home_slider1/slide-3-1919x8771.jpg  |  \"Find Your Favourite Car In A Minute!\"",
+        "fix": "The title and headline say 'Used cars in Hatfield, Pretoria'. The phone first screen moves through five of your own cars on your floor, with the cars in stock, finance and Saturday hours as proof, and See the cars, Call and WhatsApp under the thumb.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1181 Francis Baard Street, Hatfield, Pretoria",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear GI Motors team"
+    },
+    "contactRoute": "No owner or dealer principal is named on gimotors.co.za. The site lists sales@gimotors.co.za, 012 320 0049 and WhatsApp 071 952 2772 (Mr Tim on the listings) at https://gimotors.co.za/contact-us/; ask for the dealer principal.",
+    "headline": "Put your 348 cars in front of Pretoria buyers, with WhatsApp and finance on every one",
+    "subhead": "A big, well-photographed stock of pre-owned cars on Francis Baard Street. But the theme's demo text, demo staff and some wildly wrong prices are live on the site, and the first phone screen shows a demo car instead of yours.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at gimotors.co.za as a Pretoria buyer looking for a pre-owned car on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your listing photos, every car shot on your own showroom floor with the GI Motors plate on, and the size of your stock. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars in Hatfield, Pretoria, with your own cars moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, fed in from your listings, filterable by body type, make and price on a phone, with the demo text gone.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing.",
+      "A finance pre-approval form, a trade-in or sell-your-car request and a test-drive booking that land with your sales team.",
+      "One address, your hours, both landlines, WhatsApp and your named salespeople, with a map."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so someone can call back the same day."
+      }
+    ]
+  }
+}

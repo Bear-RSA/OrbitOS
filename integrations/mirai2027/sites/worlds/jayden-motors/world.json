@@ -1,0 +1,168 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.04,
+    "brightness": 1
+  },
+  "images": [
+    {
+      "name": "r-s3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11193620_3/2017-Audi-S3-CABRIOLET-QUATTRO.jpg?v=1066448565&tr=w-1600,q-90",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 1600,
+      "focus": "50% 62%",
+      "alt": "A red Audi S3 Cabriolet on the kerb beside the blue palisade fence of the yard",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Audi-S3-CABRIOLET-QUATTRO-Gauteng-Kempton-Park/11193620/ (photo 3)"
+    },
+    {
+      "name": "r-tiguan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11136324_3/2018-Volkswagen-Tiguan-Allspace-20TSI-4MOTION.jpg?v=1129863380&tr=w-1600,q-90",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A white Volkswagen Tiguan Allspace beside the blue palisade fence",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2018-Volkswagen-Tiguan-Allspace-2.0TSI-4MOTION-Gauteng-Kempton-Park/11136324/ (photo 3)",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "r-swift",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11354510_3/2023-Suzuki-Swift-12-GL.jpg?v=51654556&tr=w-1600,q-90",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A red Suzuki Swift on the kerb with the blue fence behind it",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Suzuki-Swift-1.2-GL-Gauteng-Kempton-Park/11354510/ (photo 3)",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "r-q2",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11207117/2019-Audi-Q2-14TFSI-SPORT-AUTO.jpg?v=1825098975&tr=w-1600,q-90",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A white Audi Q2 with black wheels on the kerb, the road and trees behind it",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2019-Audi-Q2-1.4TFSI-SPORT-AUTO-Gauteng-Kempton-Park/11207117/ (photo 1)",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "r-kiger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11344070_2/2025-Renault-Kiger-10T-Intens-Auto.jpg?v=1860526913&tr=w-1600,q-90",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A red Renault Kiger on Huggett Street, the yard's carports and blue fence behind it",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Renault-Kiger-1.0T-Intens-Auto-Gauteng-Kempton-Park/11344070/ (photo 2)",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "street",
+      "src": "https://jaydenmotors.co.za/_Webmoduledata/Images/Raw/image_2025-08-28_115144248.png",
+      "sizes": "(min-width: 900px) 42vw, 100vw",
+      "max": 991,
+      "alt": "A white Ford EcoSport on Huggett Street outside the yard, the navy Jayden Motors billboard above the blue fence",
+      "source": "client site jaydenmotors.co.za (home and contact pages)"
+    },
+    {
+      "name": "yard",
+      "src": "https://jaydenmotors.co.za/_Webmoduledata/Images/Raw/WhatsApp%20Image%202025-08-28%20at%20140027%207.jpeg",
+      "sizes": "(min-width: 900px) 55vw, 100vw",
+      "max": 1040,
+      "alt": "The Jayden Motors yard behind its blue palisade fence, with the navy sign and phone numbers above the gate",
+      "source": "client site jaydenmotors.co.za (home page)"
+    },
+    {
+      "name": "c-hilux",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11306913/2015-Toyota-Hilux-25D-SINGLE-CAB.jpg?v=411919756&tr=w-1600,q-90",
+      "alt": "A white Toyota Hilux single cab with a nudge bar, parked on the kerb on Huggett Street",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2015-Toyota-Hilux-2.5D-SINGLE-CAB-Gauteng-Kempton-Park/11306913/"
+    },
+    {
+      "name": "c-np200",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11228153/2022-Nissan-NP200-16i.jpg?v=598804166&tr=w-1600,q-90",
+      "alt": "A white Nissan NP200 bakkie with a canopy, parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Nissan-NP200-1.6i-Gauteng-Kempton-Park/11228153/"
+    },
+    {
+      "name": "c-tiguan",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11136324/2018-Volkswagen-Tiguan-Allspace-20TSI-4MOTION.jpg?v=1129863380&tr=w-1600,q-90",
+      "alt": "A white Volkswagen Tiguan Allspace parked on the kerb beside a grass verge",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2018-Volkswagen-Tiguan-Allspace-2.0TSI-4MOTION-Gauteng-Kempton-Park/11136324/"
+    },
+    {
+      "name": "c-q2",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11207117/2019-Audi-Q2-14TFSI-SPORT-AUTO.jpg?v=1825098975&tr=w-1600,q-90",
+      "alt": "A white Audi Q2 with black wheels parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2019-Audi-Q2-1.4TFSI-SPORT-AUTO-Gauteng-Kempton-Park/11207117/"
+    },
+    {
+      "name": "c-tcross",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11268431/2021-Volkswagen-T-Cross-10TSI-AUTO.jpg?v=415518920&tr=w-1600,q-90",
+      "alt": "A white Volkswagen T-Cross parked in front of the blue palisade fence",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-Volkswagen-T-Cross-1.0TSI-AUTO-Gauteng-Kempton-Park/11268431/"
+    },
+    {
+      "name": "c-kiger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11344070/2025-Renault-Kiger-10T-Intens-Auto.jpg?v=1860526913&tr=w-1600,q-90",
+      "alt": "A red Renault Kiger with a black roof parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Renault-Kiger-1.0T-Intens-Auto-Gauteng-Kempton-Park/11344070/"
+    },
+    {
+      "name": "c-s3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11193620/2017-Audi-S3-CABRIOLET-QUATTRO.jpg?v=1066448565&tr=w-1600,q-90",
+      "alt": "A red Audi S3 Cabriolet with its roof up, parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Audi-S3-CABRIOLET-QUATTRO-Gauteng-Kempton-Park/11193620/"
+    },
+    {
+      "name": "c-polo",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11363165/2022-Volkswagen-Polo-10-TSI-Comfortline.jpg?v=256886349&tr=w-1600,q-90",
+      "alt": "A white Volkswagen Polo hatchback parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Volkswagen-Polo-1.0-TSI-Comfortline-Gauteng-Kempton-Park/11363165/"
+    },
+    {
+      "name": "c-vivo",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11136323/2024-Volkswagen-Polo-Vivo-14-COMFORTLINE.jpg?v=878667842&tr=w-1600,q-90",
+      "alt": "A maroon Volkswagen Polo Vivo hatchback parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Volkswagen-Polo-Vivo-1.4-COMFORTLINE-Gauteng-Kempton-Park/11136323/"
+    },
+    {
+      "name": "c-swift",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11354510/2023-Suzuki-Swift-12-GL.jpg?v=51654556&tr=w-1600,q-90",
+      "alt": "A red Suzuki Swift with a black roof parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Suzuki-Swift-1.2-GL-Gauteng-Kempton-Park/11354510/"
+    },
+    {
+      "name": "c-amaze",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11221433/2022-Honda-Amaze-12-COMFORT-AUTO.jpg?v=237513761&tr=w-1600,q-90",
+      "alt": "A white Honda Amaze sedan parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-Honda-Amaze-1.2-COMFORT-AUTO-Gauteng-Kempton-Park/11221433/"
+    },
+    {
+      "name": "c-dzire",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11092111/2024-Suzuki-Dzire-12-GL.jpg?v=4212856457&tr=w-1600,q-90",
+      "alt": "A silver Suzuki Dzire sedan parked on the kerb",
+      "sizes": "(min-width: 1280px) 23vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Suzuki-Dzire-1.2-GL-Gauteng-Kempton-Park/11092111/"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "slug": "bryanston-executive-cars",
+  "name": "Bryanston Executive Cars",
+  "domain": "becars.co.za",
+  "date": "29 December 2026",
+  "deployName": "becars-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#0B3B7A",
+    "logo": "https://becars.co.za/wp-content/uploads/2020/07/1516330.png"
+  },
+  "seo": {
+    "title": "Used cars in Randburg | Bryanston Executive Cars, Ferndale",
+    "description": "118 vehicles listed at 252 Main Avenue, Ferndale, Randburg. Finance through our in-house business manager, rent to buy, trade-ins and cars bought for cash."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#rent",
+      "Rent to buy"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Used cars in Randburg, on Main Avenue",
+    "lede": "118 vehicles listed today at 252 Main Avenue, corner Republic Road, Ferndale. Finance arranged by our in-house business manager, rent to buy, and trade-ins accepted.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "252 Main Avenue, cnr Republic Road, Ferndale, Randburg"
+      },
+      {
+        "icon": "phone",
+        "text": "011 787 5555"
+      },
+      {
+        "icon": "clock",
+        "text": "Mon to Fri 08:30 to 17:30, Sat 08:30 to 13:00"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 011 787 5555",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. Our business manager phones or WhatsApps you back.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R10,000",
+          "R10,000 to R15,000",
+          "R15,000 to R25,000",
+          "R25,000 to R40,000",
+          "Over R40,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Buying from Bryanston Executive Cars",
+    "navLabel": "Why buy here",
+    "intro": "What the dealership offers, as written on becars.co.za and its listings.",
+    "items": [
+      {
+        "name": "Finance arranged",
+        "line": "Our in-house business manager can attend to your finance, insurance and licensing needs."
+      },
+      {
+        "name": "Rent to buy",
+        "line": "Choose any roadworthy car from our stock; tracker, comprehensive insurance and a 1-year warranty are included in the monthly payment."
+      },
+      {
+        "name": "Black-listed finance applications",
+        "line": "A separate application for buyers who are black-listed."
+      },
+      {
+        "name": "Trade-ins accepted",
+        "line": "Get a price on your trade-in with our appraisal form."
+      },
+      {
+        "name": "Cars bought for cash",
+        "line": "Selling outright? We buy cars for cash."
+      },
+      {
+        "name": "Consignments welcome",
+        "line": "Leave your car with us to sell."
+      },
+      {
+        "name": "Request a car",
+        "line": "If the car you want is sold, we will do our best to source one."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "Cars in the bay now",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "SUVs",
+      "Bakkies",
+      "Hatchbacks",
+      "Sedans"
+    ]
+  },
+  "about": {
+    "heading": "Six people on the floor, one number",
+    "paras": [
+      "Bryanston Executive Cars sells quality pre-owned cars from 252 Main Avenue, on the corner of Republic Road in Ferndale, Randburg.",
+      "Six salespeople are listed on our contact page, each on their own cellphone: Lawrence, Fadzai, Shaun, Katlego, Luthando and Zandre."
+    ],
+    "people": [
+      {
+        "name": "Lawrence Matshisevhe",
+        "role": "Sales"
+      },
+      {
+        "name": "Fadzai Toga",
+        "role": "Sales"
+      },
+      {
+        "name": "Shaun Stanyer",
+        "role": "Sales"
+      },
+      {
+        "name": "Katlego Mashamatie",
+        "role": "Sales"
+      },
+      {
+        "name": "Luthando Mavundla",
+        "role": "Sales"
+      },
+      {
+        "name": "Zandre de Lange",
+        "role": "Sales"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "011 787 5555",
+    "whatsapp": "083 266 6671",
+    "address": "252 Main Avenue, corner Republic Road, Ferndale, Randburg, Johannesburg",
+    "mapQuery": "Bryanston Executive Cars, 252 Main Avenue, Ferndale, Randburg",
+    "hours": [
+      [
+        "Mon to Fri",
+        "08:30 to 17:30"
+      ],
+      [
+        "Saturday",
+        "08:30 to 13:00"
+      ],
+      [
+        "Sunday and public holidays",
+        "Closed"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find us on Main Avenue",
+    "intro": "252 Main Avenue, corner Republic Road, Ferndale, Randburg."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp us about it, apply for finance from the car, or call 011 787 5555."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "buyer in Johannesburg's northern suburbs looking for a used car on finance or rent to buy",
+    "scoreBefore": 50,
+    "issues": [
+      {
+        "title": "Your showroom opens blank, with template code where the cars should be",
+        "pain": "Your 118 vehicles are what sell. On a slow phone connection a buyer who taps Showroom first sees code and 'No vehicles found', and many leave before the cars appear. Search engines see the same empty page, so your cars don't show up when people search for them.",
+        "now": "Showroom opens a separate site, cars.becars.co.za, built on AngularJS 1.4.8, a framework that went out of support in 2021. The cars only appear after that script has downloaded and run. Until then the page heading reads 'Vehicles ({{totalItems}})' and the panel says 'No vehicles found matching your search criteria.' Each car page has the same problem.",
+        "evidence": "cars.becars.co.za/items/Vehicles: <h1 style=\"margin-top: 20px;\">Vehicles ({{totalItems}})</h1>  |  <div class=\"panel-body\">No vehicles found matching your search criteria.</div>  |  ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js  |  car page: {{ item.Year }} {{ item.Make }} {{item.Model }} {{ item.Variant }} - R{{ item.Price | number : fractionSize }}",
+        "fix": "Your cars are on the homepage itself, written into the page so they show at once on any phone and can be found on Google: twelve real cars from today's list with year, km, gearbox, fuel, price and reference number, filterable by body, make and price. On the live site every car feeds in from your stock system and sold cars drop off.",
+        "target": "stock"
+      },
+      {
+        "title": "The homepage shows stock photos instead of a single one of your cars",
+        "pain": "You photograph every car properly in your own bay in front of the BRYANSTON wall. A buyer on the homepage sees none of that: just someone else's headlight, keys and a showroom that isn't yours. Nothing tells them you have 118 vehicles a few clicks away.",
+        "now": "The homepage cards use bought stock photos, a blurred showroom, a headlight close-up and a set of keys. No car from your stock appears on the homepage at all, and the page has no H1 heading.",
+        "evidence": "brand-new-car-in-showroom-PGUQ7F2-scaled-1.jpg  |  car-dealership-closeup-view-on-vehicle-headlight-FAMCNJ2-scaled-1.jpg  |  new-car-keys-closeup-PS9RWX7-scaled-1.jpg  |  <h1> on the homepage: none",
+        "fix": "The first screen moves through your own cars, shot in your own bay, with the headline 'Used cars in Randburg, on Main Avenue', and real stock starts on the next scroll.",
+        "target": "photos"
+      },
+      {
+        "title": "Your WhatsApp line is hidden inside the car pages",
+        "pain": "Most car buyers start on WhatsApp. If the homepage and contact page don't offer it, the buyer has to phone during office hours or fill in a form, and many simply message the next dealer instead.",
+        "now": "Your WhatsApp number, 083 266 6671, appears only on individual car pages of the showroom site and inside some listing descriptions. The homepage and contact page have no WhatsApp link. On the car pages, the button sends a bare 'Vehicle Enquiry', so your team still has to ask which car the buyer means.",
+        "evidence": "car page: <a aria-label=\"Chat on WhatsApp\" href=\"https://wa.me/27832666671?text=Vehicle%20Enquiry\"> CHAT TO US ON WHATSAPP  |  wa.me links on becars.co.za homepage and contact page: 0",
+        "fix": "WhatsApp 083 266 6671 is in the first screen, the visit block and the bar at the bottom of the phone screen. Every car has 'WhatsApp about this car', which opens WhatsApp with the car, its price and reference number already typed.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "The finance application asks for 97 fields, including ID and bank account numbers",
+        "pain": "A buyer who wants to know whether they qualify won't fill in 97 fields on a phone. Asking for ID numbers, a spouse's ID, a bank account number and five document uploads on an open web form also raises POPIA questions and puts people off before you have spoken to them.",
+        "now": "The online finance form has 97 fields: title, dependants, marriage status, spouse names and ID, bond details, employer history, bank name, branch code and account number, around twenty salary lines, plus five uploads (ID, proof of address, licence, payslips, bank statements). The marriage options include the typo 'Windowed'.",
+        "evidence": "Upload ID Document  |  Upload 3 Months Recent Bank Statements  |  Spouse ID  |  Branch Code  |  Account Number  |  Marriage Status: Single, Married, Divorced, Windowed",
+        "fix": "A seven-question pre-approval asks for name, phone or WhatsApp, the car, the kind of finance (bank, rent to buy or black-listed), deposit, gross monthly income and employment, and nothing POPIA-sensitive. 'Apply for finance on this car' fills the car in. Your business manager collects documents once they have called the buyer.",
+        "target": "form"
+      },
+      {
+        "title": "Three websites, and the footer still says 2022",
+        "pain": "A buyer who notices an old date or a change of web address halfway through a finance application starts to wonder whether the business is still trading, or whether the page is genuine.",
+        "now": "The main site's footer reads '© 2022'. The showroom is a second site (cars.becars.co.za), and its Finance, Black Listed Finance and Rent to Buy links go to a third, becarslp.co.za, titled 'Bryanston Executive Cars Landing Page'.",
+        "evidence": "© 2022 Bryanston Executive Cars All rights reserved  |  car page: <a href=\"https://www.becarslp.co.za/online-application-form/\">FINANCE</a>  |  <title>Online Application Form &#8211; Bryanston Executive Cars Landing Page",
+        "fix": "One site on becars.co.za holds the cars, finance, rent to buy, trade-in and the test-drive booking. The buyer never changes address, and the footer is current.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "252 Main Avenue, corner Republic Road, Ferndale, Randburg, Johannesburg",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear Bryanston Executive Cars team"
+    },
+    "contactRoute": "No owner or dealer principal is named on becars.co.za. The contact page (https://becars.co.za/contact-us/) lists 011 787 5555 and six salespeople; ask for the dealer principal.",
+    "headline": "Put your 118 vehicles on the homepage, with WhatsApp and finance on every one",
+    "subhead": "A big, varied stock, every car photographed in your own bay, and rent to buy that few dealers offer. But the homepage shows stock photos, the showroom opens blank on a phone, and finance starts with a 97-field form.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at becars.co.za as a buyer in Johannesburg's northern suburbs, shopping on a phone for a used car on finance or rent to buy, would.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your listing photos, every car shot in the same bay in front of the BRYANSTON wall, are consistent and honest. They belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says used cars in Randburg, with your own cars moving behind it, and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, written into the page so it shows on any phone and on Google, and filterable by body, make and price.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every car, with the reference number included.",
+      "A seven-question finance pre-approval, plain rent-to-buy terms, a trade-in valuation request and a test-drive booking, all on one site.",
+      "Your hours, team, map and every number as tap links, with a current footer."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, rent-to-buy, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so your business manager can call back the same day."
+      }
+    ]
+  }
+}

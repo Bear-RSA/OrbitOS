@@ -1,0 +1,184 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.04,
+    "brightness": 1.01
+  },
+  "images": [
+    {
+      "name": "r-x3",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349966_20261024151411-2.jpg",
+      "sizes": "(min-width: 641px) 64vw, 100vw",
+      "priority": true,
+      "alt": "A white 2024 BMW X3 M50 side-on in the photo bay, red brake callipers behind black wheels",
+      "source": "listing https://cars.becars.co.za/item/2024%20BMW%20X3%20M50%20Xdrive%20M%20Sport%20Pro%20(349966)/"
+    },
+    {
+      "name": "r-rrs",
+      "src": "https://sc41.pipelineguru.co.za/workspace/carimages_1188/346619_20251201060013-3.jpg",
+      "sizes": "(min-width: 641px) 64vw, 100vw",
+      "alt": "A maroon 2018 Range Rover Sport in the photo bay in front of the red and white BRYANSTON wall",
+      "source": "listing https://cars.becars.co.za/item/2018%20Land%20Rover%20RANGE%20ROVER%20SPORT%203.0%20Sd%20V6%20Hse%20(346619)/"
+    },
+    {
+      "name": "r-rs7",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/344741_20261015095248-5.jpg",
+      "sizes": "(min-width: 641px) 64vw, 100vw",
+      "alt": "A grey 2014 Audi RS7 Sportback in profile on the brick paving of the photo bay",
+      "source": "listing https://cars.becars.co.za/item/2014%20Audi%20A7%20Sportback%20Rs7%204.0%20Tfsi%20Quattro%20S-Tronic%20(344741)/"
+    },
+    {
+      "name": "r-tank",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/348812_20260610063733-3.jpg",
+      "sizes": "(min-width: 641px) 64vw, 100vw",
+      "alt": "A grey 2024 GWM Tank 300 with red tow hooks, front three-quarter view in the photo bay",
+      "source": "listing https://cars.becars.co.za/item/2024%20GWM%20Tank%20300%202.0T%20Super%20Luxury%20Hybrid%204X4%20At%20(348812)/"
+    },
+    {
+      "name": "r-glc",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/343124_20250730161658-3.jpg",
+      "sizes": "(min-width: 641px) 64vw, 100vw",
+      "alt": "A white 2017 Mercedes-AMG GLC 43 in the photo bay in front of the BRYANSTON wall",
+      "source": "listing https://cars.becars.co.za/item/2017%20Mercedes%20Benz%20Glc%20Mercedes-Amg%2043%209G-Tronic%20(343124)/"
+    },
+    {
+      "name": "d-v8",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/344741_20261015095457-19.jpg",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "alt": "The red-topped 4.0 TFSI V8 under the bonnet of the Audi RS7",
+      "source": "listing https://cars.becars.co.za/item/2014%20Audi%20A7%20Sportback%20Rs7%204.0%20Tfsi%20Quattro%20S-Tronic%20(344741)/"
+    },
+    {
+      "name": "d-seat",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/344741_20261015095406-14.jpg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "alt": "Quilted black leather sports seats in the Audi RS7",
+      "source": "listing https://cars.becars.co.za/item/2014%20Audi%20A7%20Sportback%20Rs7%204.0%20Tfsi%20Quattro%20S-Tronic%20(344741)/"
+    },
+    {
+      "name": "d-wheel",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349966_20261024151648-14.jpg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "alt": "The M steering wheel and curved screen of the BMW X3 M50",
+      "source": "listing https://cars.becars.co.za/item/2024%20BMW%20X3%20M50%20Xdrive%20M%20Sport%20Pro%20(349966)/"
+    },
+    {
+      "name": "d-rear",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349966_20261024151436-4.jpg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "alt": "The BMW X3 M50 from the rear quarter, parked on the brick paving of the photo bay",
+      "source": "listing https://cars.becars.co.za/item/2024%20BMW%20X3%20M50%20Xdrive%20M%20Sport%20Pro%20(349966)/"
+    },
+    {
+      "name": "d-rrs",
+      "src": "https://sc41.pipelineguru.co.za/workspace/carimages_1188/346619_20251201060112-7.jpg",
+      "sizes": "(min-width: 900px) 26vw, 50vw",
+      "alt": "The black leather cabin of the Range Rover Sport, seen through the driver door",
+      "source": "listing https://cars.becars.co.za/item/2018%20Land%20Rover%20RANGE%20ROVER%20SPORT%203.0%20Sd%20V6%20Hse%20(346619)/"
+    },
+    {
+      "name": "yard",
+      "src": "https://becars.co.za/wp-content/uploads/2020/07/WhatsApp-Image-2020-07-03-at-13.20.42.jpeg",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "alt": "The Bryanston Executive Cars yard on Main Avenue: a palisade fence, the blue and red sign with the phone number, and two cars on the pavement",
+      "source": "client site becars.co.za (home and contact pages)"
+    },
+    {
+      "name": "c-349966",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349966_20261024151348-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "White 2024 BMW X3 M50 xDrive M Sport Pro in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2024%20BMW%20X3%20M50%20Xdrive%20M%20Sport%20Pro%20(349966)/"
+    },
+    {
+      "name": "c-348812",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/348812_20260610063730-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Grey 2024 GWM Tank 300 2.0T Super Luxury Hybrid 4x4 in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2024%20GWM%20Tank%20300%202.0T%20Super%20Luxury%20Hybrid%204X4%20At%20(348812)/"
+    },
+    {
+      "name": "c-344741",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/344741_20261015095229-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Grey 2014 Audi A7 Sportback RS7 4.0 TFSI quattro in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2014%20Audi%20A7%20Sportback%20Rs7%204.0%20Tfsi%20Quattro%20S-Tronic%20(344741)/"
+    },
+    {
+      "name": "c-343124",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/343124_20250730161700-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "White 2017 Mercedes-Benz GLC Mercedes-AMG 43 in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2017%20Mercedes%20Benz%20Glc%20Mercedes-Amg%2043%209G-Tronic%20(343124)/"
+    },
+    {
+      "name": "c-346619",
+      "src": "https://sc41.pipelineguru.co.za/workspace/carimages_1188/346619_20251201060014-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Maroon 2018 Land Rover Range Rover Sport 3.0 SDV6 HSE in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2018%20Land%20Rover%20RANGE%20ROVER%20SPORT%203.0%20Sd%20V6%20Hse%20(346619)/"
+    },
+    {
+      "name": "c-350341",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/350341_20261224143911-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "White 2018 Volkswagen Amarok 2.0BiTDI Double Cab Highline 4x2 in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2018%20Volkswagen%20Amarok%202.0%20Bitdi%20D%20Cab%20Highline%204X2%20At%20(350341)/"
+    },
+    {
+      "name": "c-350269",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/350269_20261215171856-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Silver 2022 GWM P-Series 2.0TD SX Double Cab 4x2 in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2022%20GWM%20P%20Series%202.0TD%20SX%20D-Cab%204x2%206MT%20(350269)/"
+    },
+    {
+      "name": "c-349981",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349981_20261215172806-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "White 2024 Nissan Navara 2.5D XE Single Cab 4x2 in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2024%20Nissan%20Navara%202.5D%20Xe%20S%20Cab%204X2%20(349981)/"
+    },
+    {
+      "name": "c-350071",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/350071_20261113100628-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Blue 2022 Volkswagen Polo Hatch 1.0 TSI Comfortline in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2022%20Volkswagen%20Polo%20Hatch%201.0%20Tsi%20Comfortline%20(350071)/"
+    },
+    {
+      "name": "c-350074",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/350074_20261113161509-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Grey 2023 Toyota Starlet 1.5 Xs in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2023%20Toyota%20Starlet%201.5%20Xs%20(350074)/"
+    },
+    {
+      "name": "c-350059",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/350059_20261128123809-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "White 2023 Volkswagen Polo Sedan 1.6 Life in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2023%20Volkswagen%20Polo%20Sedan%201.6%20Life%20Tiptronic%20(350059)/"
+    },
+    {
+      "name": "c-349918",
+      "src": "https://sc42.pipelineguru.co.za/workspace/carimages_1188/349918_20261017135838-1.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 800,
+      "alt": "Red 2023 Renault Kwid 1.0 Zen in the photo bay, front three-quarter view",
+      "source": "listing https://cars.becars.co.za/item/2023%20Renault%20Kwid%201.0%20Zen%20(349918)/"
+    }
+  ]
+}

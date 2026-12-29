@@ -109,7 +109,7 @@
     "heading": "Know your budget before you visit",
     "text": "Apply for finance on any car, book a test drive, or tell us about the car you want to sell."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

@@ -90,7 +90,7 @@
     "heading": "Seen one you like?",
     "text": "WhatsApp us about the car, book a test drive or apply for finance. Cash and finance welcome."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

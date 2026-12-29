@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { deskOrgId } from "@/lib/desk/access-client";
 import { DESK_ID, type DeskOp } from "@/lib/desk/ops";
-import { acceptedQuote, DAY, hostFor, ics, notify, slots, txt, TZ } from "@/lib/desk/respond";
+import { acceptedQuote, corsFor, DAY, hostFor, ics, notify, slots, txt, TZ } from "@/lib/desk/respond";
 import { pipelineFromSettings, pipeTools } from "@/lib/desk/pipeline";
 import { mutateDesk, readDeskCollections, readDeskLead, readLatestProposal } from "@/lib/desk/store";
 
@@ -20,6 +20,11 @@ import { mutateDesk, readDeskCollections, readDeskLead, readLatestProposal } fro
 /*  POST {action: "callback", name, phone, slot, note}                 */
 /*       an event in the desk calendar, stage "Call booked", and an    */
 /*       invite emailed to the lead's owner (or an admin)              */
+/*                                                                     */
+/*  A premium concept site (integrations/mirai2027) is not served from */
+/*  here but from its own host, the lead's `concept` link, and its     */
+/*  quote is the `offer` saved on the lead. That one origin, and no    */
+/*  other, may call this route from the browser.                       */
 /* ------------------------------------------------------------------ */
 
 export const maxDuration = 30;
@@ -27,48 +32,67 @@ export const maxDuration = 30;
 /** The website acts for the prospect; the ops below are all it can make. */
 const WEBSITE = { role: "admin" as const, user: null };
 
-const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+type Headers = Record<string, string>;
+const json = (body: unknown, status = 200, cors: Headers = {}) =>
+  NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...cors } });
 const fail = (message: string, status = 400) => Object.assign(new Error(message), { status });
 
 async function load(id: string) {
   const orgId = deskOrgId();
   if (!orgId || !DESK_ID.test(id)) throw fail("Bad link");
   const lead = await readDeskLead(orgId, id);
-  if (!lead || !lead.gen || lead.kind === "tender") throw fail("This page is no longer available", 404);
+  if (!lead || !(lead.gen || (lead.offer && lead.concept)) || lead.kind === "tender") throw fail("This page is no longer available", 404);
   const [host, { settings }] = await Promise.all([hostFor(orgId, lead), readDeskCollections(orgId, ["settings"])]);
   // The workspace's pipeline says which stage means "quote accepted", "replied" and "meeting booked".
   const T = pipeTools(pipelineFromSettings(settings, true));
   return { orgId, lead, host, T, first: txt(host.name, 40).split(" ")[0] };
 }
 
-function answer(err: unknown) {
+function answer(err: unknown, cors: Headers = {}) {
   const e = err as Error & { status?: number };
   if (!e.status) console.error("[Desk] Website response failed:", err);
-  return json({ error: e.status ? e.message : "Something went wrong. Please call us instead." }, e.status || 500);
+  return json({ error: e.status ? e.message : "Something went wrong. Please call us instead." }, e.status || 500, cors);
 }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function OPTIONS(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const orgId = deskOrgId();
+  const lead = orgId && DESK_ID.test(id) ? await readDeskLead(orgId, id).catch(() => null) : null;
+  const cors = corsFor(req.headers.get("origin"), lead?.concept);
+  return new NextResponse(null, {
+    status: 204,
+    headers: cors["Access-Control-Allow-Origin"]
+      ? { ...cors, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "content-type", "Access-Control-Max-Age": "600" }
+      : {},
+  });
+}
+
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  let cors: Headers = {};
   try {
     const { id } = await params;
     const { orgId, lead, host, T, first } = await load(id);
+    cors = corsFor(req.headers.get("origin"), lead.concept);
     const { events } = await readDeskCollections(orgId, ["events"]);
-    return json({ host: first, slots: slots(events, host.name), accepted: T.reached(lead.stage, "accepted") });
+    return json({ host: first, slots: slots(events, host.name), accepted: T.reached(lead.stage, "accepted") }, 200, cors);
   } catch (err) {
-    return answer(err);
+    return answer(err, cors);
   }
 }
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  let cors: Headers = {};
   try {
     const { id } = await params;
     const { orgId, lead: l, host, T, first } = await load(id);
+    cors = corsFor(req.headers.get("origin"), l.concept);
     let q: Record<string, unknown> = {};
     try {
       q = (await req.json()) as Record<string, unknown>;
     } catch {
       q = {};
     }
-    if (txt(q.website, 10)) return json({ ok: true }); // bots fill the hidden field
+    if (txt(q.website, 10)) return json({ ok: true }, 200, cors); // bots fill the hidden field
     const log = Array.isArray(l.log) ? (l.log as Array<{ web?: boolean; t?: string }>) : [];
     if (log.filter((x) => x && x.web && Date.parse(String(x.t)) > Date.now() - DAY).length >= 8)
       throw fail("We have your messages. Please call us if it is urgent.", 429);
@@ -77,7 +101,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (name.length < 2) throw fail("Please add your name");
     const by = "Website: " + name.slice(0, 40);
     const today = new Date(Date.now() + TZ).toISOString().slice(0, 10);
-    const biz = String((l.gen as { d?: { name?: string } }).d?.name || l.name);
+    const biz = String((l.gen as { d?: { name?: string } } | undefined)?.d?.name || l.name);
     const link = (process.env.NEXT_PUBLIC_APP_URL || "https://www.orbit-os.co.za") + "/desk";
     const stage = l.stage as string | undefined;
 
@@ -111,7 +135,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         ok: true,
         message: `Thank you, ${name.split(" ")[0]}. ${first} will be in touch today with the deposit invoice and the start date.`,
         notified: sent,
-      });
+      }, 200, cors);
     }
 
     if (q.action === "feedback") {
@@ -145,7 +169,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         ok: true,
         message: `Thank you, ${name.split(" ")[0]}. ${first} has your feedback and will reply${contact ? "" : " using the details we have for you"}.`,
         notified: sent,
-      });
+      }, 200, cors);
     }
 
     if (q.action === "callback") {
@@ -232,10 +256,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         method: "PUBLISH",
       });
       const when = new Date(start + TZ).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-      return json({ ok: true, message: `Booked. ${first} will call you on ${phone} on ${when} at ${time}.`, ics: mine, notified: sent });
+      return json({ ok: true, message: `Booked. ${first} will call you on ${phone} on ${when} at ${time}.`, ics: mine, notified: sent }, 200, cors);
     }
     throw fail("Unknown action");
   } catch (err) {
-    return answer(err);
+    return answer(err, cors);
   }
 }

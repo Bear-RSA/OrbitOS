@@ -1,0 +1,418 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Vic Legacy Auto, home">{{logo}}<span class="brand-place">Duncanville, Vereeniging</span></a>
+    <nav aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#tradein">Trade-in</a><a href="#why">Why buy here</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-green top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="none" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-prado data-pos-m="50% 55%"}}{{pic:r-m3 data-pos-m="46% 62%"}}{{pic:r-raptor data-pos-m="48% 62%"}}{{pic:r-lc79 data-pos-m="46% 60%"}}{{pic:r-fiesta data-pos-m="46% 64%"}}</div>
+  <div class="k-scrim"></div>
+  <svg class="led" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" rx="12" ry="12" pathLength="1"/></svg>
+  <div class="k-wrap hero-in">
+    <div class="plate">
+      <h1 id="hero-h" data-enter style="--d:0">Used bakkies and SUVs in Vereeniging</h1>
+      <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+        <li>4.1 on Cars.co.za, 101 reviews</li>
+        <li>60 cars in stock today</li>
+        <li>11 Ford Rangers</li>
+      </ul>
+      <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+        <a class="b b-led b-wide k-press" href="#stock">See our cars</a>
+        <a class="b b-ghost k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-ghost k-press" href="{{wa}}" data-fix="whatsapp">WhatsApp us</a>
+      </div>
+    </div>
+    <p class="hero-where" data-enter style="--d:300"><b>60 cars listed today at 40 General Smuts Avenue, Duncanville,</b> from a R69,950 Citi to a 2026 Land Cruiser Prado. Open Monday to Friday 08:00 to 17:00, Saturday 08:00 to 12:00.</p>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">On the floor now</h2>
+      <p>Bakkies, SUVs, hatches and sedans from today's listings, priced exactly as listed. WhatsApp us about a car with one tap, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>BMW</option><option>Ford</option><option>GWM</option><option>Mercedes-Benz</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-249999">Under R250,000</option>
+            <option value="250000-499999">R250,000 to R500,000</option>
+            <option value="500000-799999">R500,000 to R800,000</option>
+            <option value="800000-99999999">R800,000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="499950">
+        <figure class="car-ph">{{pic:c-ranger}}<span class="car-yr">2025</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Ford Ranger</span> <span class="car-v">2.0D XL 4x4 Double Cab Auto</span></h3>
+          <p class="car-spec"><span>90,600 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R499,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202025%20Ford%20Ranger%202.0D%20XL%204x4%20Double%20Cab%20Auto%20at%20R499%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2025 Ford Ranger 2.0D XL 4x4 Double Cab Auto, R499,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="bakkie" data-price="849950">
+        <figure class="car-ph">{{pic:c-raptor}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Ford Ranger</span> <span class="car-v">3.0 V6 Bi Turbo Ecoboost Raptor 4x4 Auto</span></h3>
+          <p class="car-spec"><span>60,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R849,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202023%20Ford%20Ranger%203.0%20V6%20Bi%20Turbo%20Ecoboost%20Raptor%204x4%20Auto%20at%20R849%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Ford Ranger 3.0 V6 Bi Turbo Ecoboost Raptor 4x4 Auto, R849,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="bakkie" data-price="699950">
+        <figure class="car-ph">{{pic:c-amarok}}<span class="car-yr">2024</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Volkswagen Amarok</span> <span class="car-v">2.0 BiTDI 154kW 4Motion Style Double-Cab</span></h3>
+          <p class="car-spec"><span>14,000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R699,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202024%20Volkswagen%20Amarok%202.0%20BiTDI%20154kW%204Motion%20Style%20Double-Cab%20at%20R699%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Volkswagen Amarok 2.0 BiTDI 154kW 4Motion Style Double-Cab, R699,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="bakkie" data-price="799950">
+        <figure class="car-ph">{{pic:c-lc79}}<span class="car-yr">2017</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Land Cruiser 79</span> <span class="car-v">4.5 D Double-Cab</span></h3>
+          <p class="car-spec"><span>246,000 km</span><span>Manual</span><span>Diesel</span></p>
+          <p class="car-price">R799,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202017%20Toyota%20Land%20Cruiser%2079%204.5%20D%20Double-Cab%20at%20R799%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 Toyota Land Cruiser 79 4.5 D Double-Cab, R799,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="GWM" data-body="bakkie" data-price="209950">
+        <figure class="car-ph">{{pic:c-gwm}}<span class="car-yr">2022</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">GWM P-Series</span> <span class="car-v">CV 2.0 TD SX Single-Cab</span></h3>
+          <p class="car-spec"><span>154,000 km</span><span>Manual</span><span>Diesel</span></p>
+          <p class="car-price">R209,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202022%20GWM%20P-Series%20CV%202.0%20TD%20SX%20Single-Cab%20at%20R209%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 GWM P-Series CV 2.0 TD SX Single-Cab, R209,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="1459500">
+        <figure class="car-ph">{{pic:c-prado}}<span class="car-yr">2026</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Land Cruiser Prado</span> <span class="car-v">VX-R 2.8GD Auto</span></h3>
+          <p class="car-spec"><span>12,000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R1,459,500</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202026%20Toyota%20Land%20Cruiser%20Prado%20VX-R%202.8GD%20Auto%20at%20R1%2C459%2C500%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2026 Toyota Land Cruiser Prado VX-R 2.8GD Auto, R1,459,500">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="479950">
+        <figure class="car-ph">{{pic:c-fortuner}}<span class="car-yr">2020</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Fortuner</span> <span class="car-v">2.8 GD-6 4x4 Epic Black Auto</span></h3>
+          <p class="car-spec"><span>98,000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R479,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202020%20Toyota%20Fortuner%202.8%20GD-6%204x4%20Epic%20Black%20Auto%20at%20R479%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2020 Toyota Fortuner 2.8 GD-6 4x4 Epic Black Auto, R479,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="suv" data-price="269950">
+        <figure class="car-ph">{{pic:c-cross}}<span class="car-yr">2023</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Toyota Corolla Cross</span> <span class="car-v">1.8 XI</span></h3>
+          <p class="car-spec"><span>114,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R269,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202023%20Toyota%20Corolla%20Cross%201.8%20XI%20at%20R269%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Toyota Corolla Cross 1.8 XI, R269,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Ford" data-body="hatch" data-price="199950">
+        <figure class="car-ph">{{pic:c-fiesta}}<span class="car-yr">2017</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Ford Fiesta</span> <span class="car-v">ST 200 1.6 EcoBoost 3-dr</span></h3>
+          <p class="car-spec"><span>146,161 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R199,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202017%20Ford%20Fiesta%20ST%20200%201.6%20EcoBoost%203-dr%20at%20R199%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 Ford Fiesta ST 200 1.6 EcoBoost 3-dr, R199,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="69950">
+        <figure class="car-ph">{{pic:c-citi}}<span class="car-yr">1995</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Volkswagen Citi</span> <span class="car-v">1.6 Shuttle</span></h3>
+          <p class="car-spec"><span>134,200 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R69,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%201995%20Volkswagen%20Citi%201.6%20Shuttle%20at%20R69%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="1995 Volkswagen Citi 1.6 Shuttle, R69,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="BMW" data-body="sedan" data-price="1249500">
+        <figure class="car-ph">{{pic:c-m3}}<span class="car-yr">2021</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">BMW M3</span> <span class="car-v">Competition</span></h3>
+          <p class="car-spec"><span>62,000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R1,249,500</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202021%20BMW%20M3%20Competition%20at%20R1%2C249%2C500%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2021 BMW M3 Competition, R1,249,500">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="sedan" data-price="229950">
+        <figure class="car-ph">{{pic:c-cla}}<span class="car-yr">2017</span></figure>
+        <div class="car-t">
+          <h3><span class="car-mm">Mercedes-Benz CLA</span> <span class="car-v">200 AMG</span></h3>
+          <p class="car-spec"><span>162,000 km</span><span>Manual</span><span>Petrol</span></p>
+          <p class="car-price">R229,950</p>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I%27m%20interested%20in%20the%202017%20Mercedes-Benz%20CLA%20200%20AMG%20at%20R229%2C950%20on%20your%20website.%20Is%20it%20still%20available%3F">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 Mercedes-Benz CLA 200 AMG, R229,950">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are 60 cars listed today, so the one you want may well be on the floor. <a href="{{wa}}">WhatsApp us what you are after</a>.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za listings, and sold cars drop off.</p>
+      <a class="b b-dark k-press" href="https://www.cars.co.za/groups/Individual-Dealers/Vic-Legacy-Auto/4054/" rel="noopener">See all 60 cars on Cars.co.za</a>
+    </div>
+  </div>
+</section>
+
+<section class="bay" id="bay" data-fix="photos" aria-labelledby="bay-h">
+  <div class="k-wrap bay-in">
+    <div class="bay-t">
+      <h2 id="bay-h">Look closer before you drive out</h2>
+      <p>Every car on our floor goes through the same bay under the Vic Legacy Auto sign, and every listing carries between 8 and 32 photos, inside and out. This 2021 BMW M3 Competition has 18.</p>
+      <dl class="bay-spec">
+        <div><dt>Mileage</dt><dd>62,000 km</dd></div>
+        <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+        <div><dt>Fuel</dt><dd>Petrol</dd></div>
+        <div><dt>Price</dt><dd>R1,249,500</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="b b-wa k-press" href="https://wa.me/27828928177?text=Hi%20Vic%20Legacy%20Auto%2C%20I'm%20interested%20in%20the%202021%20BMW%20M3%20Competition%20at%20R1%2C249%2C500%20on%20your%20website.%20Is%20it%20still%20available%3F" data-fix="whatsapp">WhatsApp about the M3</a>
+        <a class="b b-line k-press" href="#enquire" data-car="2021 BMW M3 Competition, R1,249,500">Apply for finance on the M3</a>
+      </div>
+    </div>
+    <div class="bay-ph">
+      <figure class="bx bx-a">{{pic:s-front sizes="(min-width: 900px) 56vw, 100vw"}}</figure>
+      <figure class="bx bx-b k-curtain">{{pic:s-seats}}</figure>
+      <figure class="bx bx-c k-curtain">{{pic:s-cabin}}</figure>
+      <figure class="bx bx-d">{{pic:s-rear}}</figure>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Know where you stand before you visit</h2>
+      <p class="fin-lead">Tell us the car and a little about your income, and we come back to you by phone or WhatsApp before you make the drive out to Duncanville.</p>
+      <ol class="steps">
+        <li><b>Pick a car</b><span>Tap "Apply for finance on this car" and it fills in for you.</span></li>
+        <li><b>Six quick answers</b><span>Name, number, deposit, income band and employment. No ID number or bank details on this form.</span></li>
+        <li><b>We call you back</b><span>By phone or WhatsApp, on the number you give us.</span></li>
+      </ol>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Six quick answers. No ID number or bank details on this form.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2025 Ford Ranger 2.0D XL 4x4 Double Cab Auto"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20,000</option>
+            <option>R20,000 to R50,000</option>
+            <option>R50,000 to R100,000</option>
+            <option>Over R100,000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R10,000</option>
+            <option>R10,000 to R20,000</option>
+            <option>R20,000 to R35,000</option>
+            <option>R35,000 to R50,000</option>
+            <option>Over R50,000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-green k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">What's your car worth?</h2>
+      <p class="formc-lead">Thinking of trading in? Tell us about your car and we come back to you with a valuation.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Hilux"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2018"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 140,000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-green k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time that suits you, Monday to Saturday. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2020 Toyota Fortuner 2.8 GD-6 4x4 Epic Black"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon (weekdays)</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-dark k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <div class="why-score">
+      <p class="score-n">4.1</p>
+      <p class="score-t">out of 5 on Cars.co.za, from 101 reviews</p>
+      <a class="score-src" href="https://www.cars.co.za/groups/Individual-Dealers/Vic-Legacy-Auto/4054/" rel="noopener">Read them on our dealer page</a>
+    </div>
+    <div class="why-t">
+      <h2 id="why-h">Why buyers come to Duncanville</h2>
+      <ul class="facts">
+        <li><h3>Bakkies first</h3><p>24 of our 60 cars are bakkies: 11 Ford Rangers, 6 Volkswagen Amaroks, a Land Cruiser 79, Tritons, an Isuzu D-Max and GWMs.</p></li>
+        <li><h3>SUVs for the family</h3><p>24 SUVs, from a R139,950 Qashqai to the Fortuner, Everest, Pajero Sport, Discovery and Land Cruiser Prado, plus two Hyundai Staria buses.</p></li>
+        <li><h3>Something different too</h3><p>A 2005 Mercedes-Benz SL 500, a BMW Z4, a Fiesta ST and a 1995 Citi Shuttle are on the floor today.</p></li>
+        <li><h3>Seen properly before you visit</h3><p>Between 8 and 32 photos per car, all taken in our own bay.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Find us in Duncanville</h2>
+      <p class="addr">40 General Smuts Avenue<br>Duncanville, Vereeniging, Gauteng</p>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=-26.6581726%2C27.9216022" rel="noopener">Get directions</a>
+      <dl class="hours">
+        <div><dt>Monday to Friday</dt><dd>08:00 to 17:00</dd></div>
+        <div><dt>Saturday</dt><dd>08:00 to 12:00</dd></div>
+        <div><dt>Sunday</dt><dd>Closed</dd></div>
+      </dl>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:v-bay}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Our photo bay at 40 General Smuts Avenue</p>
+        <button class="mapb k-press" type="button" data-map="Vic Legacy Auto, 40 General Smuts Avenue, Duncanville, Vereeniging">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-led k-press" href="{{wa}}">WhatsApp us about it</a>
+      <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>Vic Legacy Auto, 40 General Smuts Avenue, Duncanville, Vereeniging.</p>
+    <p class="photo-note">All photos are Vic Legacy Auto's own listing photos, taken in their bay and published on Cars.co.za.</p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

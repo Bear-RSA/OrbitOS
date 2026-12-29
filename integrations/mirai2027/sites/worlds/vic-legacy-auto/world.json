@@ -1,0 +1,192 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.04,
+    "brightness": 1.01
+  },
+  "images": [
+    {
+      "name": "r-prado",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222088_3/2026-Toyota-Land-Cruiser-Prado-VX-R-28GD-Auto.jpg?v=2261880421&tr=orig-true",
+      "sizes": "(min-width: 900px) 92vw, 100vw",
+      "max": 1440,
+      "alt": "A white Toyota Land Cruiser Prado side-on under the Vic Legacy Auto sign and its green light strip",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-Toyota-Land-Cruiser-Prado-VX-R-2.8GD-Auto-Gauteng-Vereeniging/11222088/",
+      "priority": true,
+      "focus": "50% 52%"
+    },
+    {
+      "name": "r-m3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 900px) 92vw, 100vw",
+      "max": 1440,
+      "alt": "A white BMW M3 Competition on the dark tiled floor under the Vic Legacy Auto sign",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/",
+      "focus": "50% 64%"
+    },
+    {
+      "name": "r-raptor",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222957/2023-Ford-Ranger-30-V6-Bi-Turbo-Ecoboost-Raptor-4x4-Auto.jpg?v=1269431089&tr=orig-true",
+      "sizes": "(min-width: 900px) 92vw, 100vw",
+      "max": 1440,
+      "alt": "A grey Ford Ranger Raptor in the green-lit photo bay",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Ford-Ranger-3.0-V6-Bi-Turbo-Ecoboost-Raptor-4x4-Auto-Gauteng-Vereeniging/11222957/",
+      "focus": "50% 62%"
+    },
+    {
+      "name": "r-lc79",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11005131/2017-Toyota-Land-Cruiser-79-45-D-Double-Cab.jpg?v=1508519619&tr=orig-true",
+      "sizes": "(min-width: 900px) 92vw, 100vw",
+      "max": 1440,
+      "alt": "A beige Toyota Land Cruiser 79 double cab with a bull bar in the photo bay",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Toyota-Land-Cruiser-79-4.5-D-Double-Cab-Gauteng-Vereeniging/11005131/",
+      "focus": "50% 60%"
+    },
+    {
+      "name": "r-fiesta",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11380381/2017-Ford-Fiesta-ST-200-16-EcoBoost-3-dr.jpg?v=950069819&tr=orig-true",
+      "sizes": "(min-width: 900px) 92vw, 100vw",
+      "max": 1440,
+      "alt": "A red Ford Fiesta ST in the photo bay",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Ford-Fiesta-ST-200-1.6-EcoBoost-3-dr-Gauteng-Vereeniging/11380381/",
+      "focus": "50% 64%"
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2025 Ford Ranger 2.0D XL double cab",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/"
+    },
+    {
+      "name": "c-raptor",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222957/2023-Ford-Ranger-30-V6-Bi-Turbo-Ecoboost-Raptor-4x4-Auto.jpg?v=1269431089&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "Grey 2023 Ford Ranger Raptor",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Ford-Ranger-3.0-V6-Bi-Turbo-Ecoboost-Raptor-4x4-Auto-Gauteng-Vereeniging/11222957/"
+    },
+    {
+      "name": "c-amarok",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11242073/2024-Volkswagen-Amarok-20-BiTDI-154kW-4Motion-Style-Double-Cab.jpg?v=4038597559&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2024 Volkswagen Amarok Style double cab",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2024-Volkswagen-Amarok-2.0-BiTDI-154kW-4Motion-Style-Double-Cab-Gauteng-Vereeniging/11242073/"
+    },
+    {
+      "name": "c-lc79",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11005131/2017-Toyota-Land-Cruiser-79-45-D-Double-Cab.jpg?v=1508519619&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "Beige 2017 Toyota Land Cruiser 79 double cab",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Toyota-Land-Cruiser-79-4.5-D-Double-Cab-Gauteng-Vereeniging/11005131/"
+    },
+    {
+      "name": "c-gwm",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11368894/2022-GWM-P-Series-CV-20-TD-SX-Single-Cab.jpg?v=1342662156&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2022 GWM P-Series single cab",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2022-GWM-P-Series-CV-2.0-TD-SX-Single-Cab-Gauteng-Vereeniging/11368894/"
+    },
+    {
+      "name": "c-prado",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222088/2026-Toyota-Land-Cruiser-Prado-VX-R-28GD-Auto.jpg?v=2261880421&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2026 Toyota Land Cruiser Prado VX-R",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-Toyota-Land-Cruiser-Prado-VX-R-2.8GD-Auto-Gauteng-Vereeniging/11222088/"
+    },
+    {
+      "name": "c-fortuner",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11096650/2020-Toyota-Fortuner-28-GD-6-4x4-Epic-Black-Auto.jpg?v=2354250725&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2020 Toyota Fortuner Epic Black",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2020-Toyota-Fortuner-2.8-GD-6-4x4-Epic-Black-Auto-Gauteng-Vereeniging/11096650/"
+    },
+    {
+      "name": "c-cross",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/10710649/2023-Toyota-Corolla-Cross-18-XI.jpg?v=1430068322&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2023 Toyota Corolla Cross",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2023-Toyota-Corolla-Cross-1.8-XI-Gauteng-Vereeniging/10710649/"
+    },
+    {
+      "name": "c-fiesta",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11380381/2017-Ford-Fiesta-ST-200-16-EcoBoost-3-dr.jpg?v=950069819&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "Red 2017 Ford Fiesta ST 200",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Ford-Fiesta-ST-200-1.6-EcoBoost-3-dr-Gauteng-Vereeniging/11380381/"
+    },
+    {
+      "name": "c-citi",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11393360/1995-Volkswagen-Citi-16-Shuttle.jpg?v=285151313&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 1995 Volkswagen Citi Shuttle",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/1995-Volkswagen-Citi-1.6-Shuttle-Gauteng-Vereeniging/11393360/"
+    },
+    {
+      "name": "c-m3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "White 2021 BMW M3 Competition",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "c-cla",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11121621/2017-Mercedes-Benz-CLA-200-AMG.jpg?v=2067799701&tr=orig-true",
+      "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
+      "max": 960,
+      "alt": "Silver 2017 Mercedes-Benz CLA 200 AMG",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2017-Mercedes-Benz-CLA-200-AMG-Gauteng-Vereeniging/11121621/"
+    },
+    {
+      "name": "s-front",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_2/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "max": 1200,
+      "alt": "The white BMW M3 Competition from the front, under the sign",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "s-rear",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_6/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "max": 1200,
+      "alt": "The rear of the BMW M3 Competition, carbon roof catching the green light",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "s-cabin",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_14/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "max": 1200,
+      "alt": "The BMW M3 cockpit with green and yellow trimmed seats",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "s-seats",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_15/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "sizes": "(min-width: 900px) 40vw, 100vw",
+      "max": 1200,
+      "alt": "The M3 front seats in blue leather with yellow piping",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "v-bay",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222088/2026-Toyota-Land-Cruiser-Prado-VX-R-28GD-Auto.jpg?v=2261880421&tr=orig-true",
+      "sizes": "(min-width: 900px) 50vw, 100vw",
+      "max": 1280,
+      "alt": "A white Toyota Land Cruiser Prado three-quarter on in the bay under the Vic Legacy Auto sign",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-Toyota-Land-Cruiser-Prado-VX-R-2.8GD-Auto-Gauteng-Vereeniging/11222088/"
+    }
+  ]
+}

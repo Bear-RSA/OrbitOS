@@ -1,0 +1,270 @@
+{
+  "slug": "mutual-motors",
+  "name": "Mutual Motors",
+  "domain": "mutualmotors.co.za",
+  "date": "29 December 2026",
+  "deployName": "mutual-motors-preview",
+  "family": "trade",
+  "schemaType": "AutoDealer",
+  "brand": {
+    "primary": "#204070",
+    "logo": "https://www.mutualmotors.co.za/logo.png"
+  },
+  "seo": {
+    "title": "Pre-owned cars in Wonderboom South, Pretoria | Mutual Motors",
+    "description": "35 pre-owned cars, bakkies and SUVs at 1122 Steve Biko Road, Wonderboom South, Pretoria. Finance through MFC and WesBank, trade-ins welcome."
+  },
+  "nav": [
+    [
+      "#stock",
+      "The cars"
+    ],
+    [
+      "#finance",
+      "Finance"
+    ],
+    [
+      "#tradein",
+      "Sell or trade"
+    ],
+    [
+      "#visit",
+      "Visit us"
+    ]
+  ],
+  "hero": {
+    "headline": "Pre-owned cars and bakkies in Wonderboom South",
+    "lede": "35 cars listed today at 1122 Steve Biko Road, Pretoria, each photographed in our own bay. Finance through MFC and WesBank, and trade-ins welcome.",
+    "image": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091957065-0.jpg",
+    "imageAlt": "A white Ford Ranger Thunder double cab in the blue Mutual Motors photo bay",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "1122 Steve Biko Road, Wonderboom South, Pretoria"
+      },
+      {
+        "icon": "phone",
+        "text": "012 335 8046"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Apply for finance",
+    "primaryHref": "#enquire",
+    "secondary": "Call 012 335 8046",
+    "formTitle": "Get pre-approved",
+    "formLead": "Tell us the car and a little about your income. The finance desk comes back to you by phone or WhatsApp.",
+    "formNote": "MFC and WesBank assess the finance. A rate is only quoted after the application and credit check.",
+    "submit": "Send my pre-approval request",
+    "dock": "Finance",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or WhatsApp number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "car",
+        "label": "The car",
+        "type": "text"
+      },
+      {
+        "name": "income",
+        "label": "Gross monthly income",
+        "type": "select",
+        "options": [
+          "Under R10,000",
+          "R10,000 to R20,000",
+          "R20,000 to R35,000",
+          "Over R35,000"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Buying from Mutual Motors",
+    "navLabel": "Why buy here",
+    "intro": "What the dealership offers, as written on mutualmotors.co.za.",
+    "items": [
+      {
+        "name": "Finance with MFC and WesBank",
+        "line": "Applications, documents and questions go to the virtual F&I desk at finance@mutualmotors.co.za."
+      },
+      {
+        "name": "Mechanical breakdown warranties",
+        "line": "Underwritten by Guardrisk."
+      },
+      {
+        "name": "Sell your car",
+        "line": "Send the year, mileage and the price you have in mind. Sales will come back to you."
+      },
+      {
+        "name": "Trade in",
+        "line": "Choose a car from stock and the team looks at yours in the same conversation."
+      },
+      {
+        "name": "Open Saturdays and public holidays",
+        "line": "08:30 to 13:00. Weekdays 08:00 to 17:00."
+      },
+      {
+        "name": "Also listed on AutoTrader, Cars.co.za and Auto Mart",
+        "line": "The same stock, on the portals buyers already use."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "stock",
+    "fix": "stock",
+    "heading": "On the floor this week",
+    "intro": "A sample of the cars listed on 29 December 2026.",
+    "items": [
+      "Bakkies",
+      "SUVs",
+      "Hatchbacks",
+      "Sedans"
+    ]
+  },
+  "about": {
+    "heading": "Ask for Ben or Ryan",
+    "paras": [
+      "Mutual Motors is a pre-owned dealership at 1122 Steve Biko Road, Wonderboom South, Pretoria. Cars are bought and sold on the forecourt, and finance runs through MFC and WesBank via a virtual F&I desk.",
+      "Two salesmen take calls and WhatsApps on their own numbers: Ben Kruger on 079 415 0224 and Ryan Allen on 079 072 0111."
+    ],
+    "people": [
+      {
+        "name": "Ben Kruger",
+        "role": "Sales"
+      },
+      {
+        "name": "Ryan Allen",
+        "role": "Sales"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "012 335 8046",
+    "whatsapp": "079 415 0224",
+    "email": "sales@mutualmotors.co.za",
+    "address": "1122 Steve Biko Road, Wonderboom South, Pretoria, 0084",
+    "mapQuery": "Mutual Motors, 1122 Steve Biko Road, Wonderboom South, Pretoria",
+    "hours": [
+      [
+        "Weekdays",
+        "08:00 to 17:00"
+      ],
+      [
+        "Saturdays",
+        "08:30 to 13:00"
+      ],
+      [
+        "Public holidays",
+        "08:30 to 13:00"
+      ],
+      [
+        "Sundays",
+        "Closed"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find us on Steve Biko Road",
+    "intro": "1122 Steve Biko Road, Wonderboom South, Pretoria, 0084."
+  },
+  "closing": {
+    "heading": "Seen a car you like?",
+    "text": "WhatsApp Ben about it, apply for finance from the car, or call 012 335 8046."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true
+  },
+  "review": {
+    "visitor": "buyer in Pretoria North looking for a used bakkie or SUV on finance",
+    "scoreBefore": 40,
+    "issues": [
+      {
+        "title": "On a phone, the first screen shows no car of yours",
+        "pain": "A car buyer decides in a few seconds whether a dealer has the right car. Your first screen shows your name in big letters over a picture of a car you do not sell, so the 35 real cars only start after a five-box search form.",
+        "now": "The headline is the business name, 'Mutual Motors'. Behind it is an AI-made image of a red Toyota Hilux GR-Sport with your number on the plate: the image file carries an 'Ai' mark in its top-left corner, and no Hilux GR-Sport is in your stock. On a 390 px phone the first real car appears below the Make, Model, Transmission, Fuel Type and Variant boxes.",
+        "evidence": "<h1 class=\"stage-title\"><span>Mutual</span><span>Motors</span></h1>  |  hero image /hero-poster.jpg: 'Ai' mark top left  |  /api/stock: 35 cars, one Hilux (2014 Hilux 3.0D-4D Xtra Cab Raider)",
+        "fix": "The headline says what you sell and where: pre-owned cars and bakkies in Wonderboom South. Behind it, five of your own cars move through your blue bay, and See the cars, Call and WhatsApp sit under the thumb.",
+        "target": "headline"
+      },
+      {
+        "title": "WhatsApp is hidden behind a button on each car's page",
+        "pain": "Pretoria buyers shop for cars on WhatsApp. If the homepage, the stock cards and the contact page have no WhatsApp link, the buyer who would have sent a quick message tonight moves on to the next listing.",
+        "now": "The homepage, the stock cards, the finance page and the contact page have no WhatsApp link at all. Only on a single car's page does a 'WhatsApp' button open a small menu with Ben and Ryan.",
+        "evidence": "wa.me links on the homepage: 0  |  on /contact: 0  |  on /finance: 0  |  car page: <button class=\"btn btn-whatsapp\" aria-haspopup=\"menu\">WhatsApp</button>",
+        "fix": "Every car has 'WhatsApp about this car', which opens WhatsApp to Ben with the car and its price already typed. WhatsApp is in the first screen, on the bar at the bottom of the phone screen, and next to both salesmen's names.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "The finance application asks 71 questions, including ID and bank account numbers",
+        "pain": "A buyer filling in 71 fields on a phone usually gives up halfway. Collecting ID numbers, ethnic group and bank account numbers in a web form also puts sensitive personal information under POPIA on your website before anyone has spoken to the buyer.",
+        "now": "The short 'Ask about this car' form (name, phone, vehicle, note) is good. Below it, the full application has 71 fields: ID number, spouse's ID number, ethnic group, income and 17 expense lines, a relative's address, bank, account type and account number. One label reads 'Preffered Language'.",
+        "evidence": "/finance: 75 named form fields (4 in 'Ask about this car', 71 in the application)  |  name=\"idNumber\"  |  name=\"ethnicGroup\"  |  name=\"accountNumber\"  |  label text: \"Preffered Language *\"",
+        "fix": "A pre-approval form of six questions: name, phone or WhatsApp, the car, deposit, gross monthly income and employment. No ID number or bank details: the finance desk asks for documents once it has spoken to the buyer. 'Apply for finance on this car' fills the car in.",
+        "target": "form"
+      },
+      {
+        "title": "Google and link previews read last week's prices",
+        "pain": "When the price Google shows differs from the price on the page, a buyer starts the conversation doubting you. And a car link shared on WhatsApp with no photo gets far fewer taps.",
+        "now": "The text search engines read on your homepage was last changed on 21 December: it lists 32 cars, including a 2017 Ford Fiesta no longer in stock, and older prices. The Ranger Wildtrak's page tells Google R 759 950 while the page itself shows R 729 950. No page sets a share image, so links on WhatsApp and Facebook show no picture.",
+        "evidence": "homepage hidden text: \"2024 Ford Ranger 2.0 Biturbo Double Cab Wildtrak 4x4 — R 759 950\"  |  /stock/28757343 structured data: \"price\":759950 (page shows R 729 950)  |  og:image on the homepage and car pages: none  |  Last-Modified: Mon, 21 Dec 2026",
+        "fix": "Each car's price appears once, as plain text from today's listing, so what Google reads and what the buyer sees are the same. On the live site the feed rebuilds both together, and each car's first photo becomes its share image.",
+        "target": "stock"
+      },
+      {
+        "title": "Your stock filter and listings show typing slips",
+        "pain": "Small data slips make a buyer wonder what else is not checked, and a filter that lists Suzuki twice hides cars from the buyer who picks the wrong one.",
+        "now": "The Make filter lists 'AUDI', 'SUZUKI' and 'Suzuki' as separate makes, and the Model filter has 'Beleno' next to 'Baleno'. The 2003 Ford Ranger 2500D shows 2 800 332 km, and the Isuzu mu-X SUV is filed as a double cab.",
+        "evidence": "Make options: AUDI, Ford, Haval, Hyundai, Isuzu, JURGENS, Mazda, Mercedes-Benz, SUZUKI, Suzuki, Toyota  |  \"2020 Suzuki Beleno 1.4 GLX AUTO\"  |  \"2003 Ford Ranger 2500D LWB ... 2 800 332 km\"  |  mu-X: \"bodyType\":\"Double cab\"",
+        "fix": "The filter groups cars by plain make names and by body type (bakkie, SUV, hatch, sedan), so each car is found once. On the live site the feed tidies make names and flags impossible kilometres before a car goes up.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1122 Steve Biko Road, Wonderboom South, Pretoria, 0084",
+    "contact": {
+      "name": "",
+      "role": "Owner / Dealer principal",
+      "salutation": "Dear Mutual Motors team"
+    },
+    "contactRoute": "No owner or dealer principal is named on mutualmotors.co.za. The contact page lists sales@mutualmotors.co.za, admin@mutualmotors.co.za and 012 335 8046, and salesmen Ben Kruger (079 415 0224) and Ryan Allen (079 072 0111) (https://www.mutualmotors.co.za/contact); ask for the dealer principal.",
+    "headline": "Put your own cars in the first screen, with WhatsApp and a short finance form on every one",
+    "subhead": "Your stock photos, all shot in your own blue bay, are better than most dealers have, and your site already lists every car. But a phone visitor meets an AI picture of a car you do not sell, WhatsApp is hidden, and finance means 71 fields.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 29 December 2026 we looked at mutualmotors.co.za as a buyer in Pretoria North looking for a used bakkie or SUV on finance would, on a phone.",
+      "Here is what got between that buyer and a deal, and how we would fix it."
+    ],
+    "keep": [
+      "Your stock feed, your detail pages and the photos from your blue MUTUAL MOTORS bay. They are the best thing on the site and belong at the top of the page."
+    ],
+    "plan": [
+      "A first screen that says pre-owned cars and bakkies in Wonderboom South, with your own cars moving behind it and Call and WhatsApp under the thumb.",
+      "Your stock on the homepage, fed from your listings, filterable by body, make and price on a phone, with one clean name per make.",
+      "'WhatsApp about this car' and 'Apply for finance on this car' on every listing.",
+      "A six-question finance pre-approval, a sell-or-trade valuation request and a test-drive booking that land with Ben, Ryan and the finance desk.",
+      "Share images and search text built from the same feed as the page, so Google and WhatsApp show today's price and the car's photo."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Finance, trade-in and test-drive requests arrive with the car, the buyer's number and their income band, so the finance desk or a salesman can call back the same day."
+      }
+    ]
+  }
+}

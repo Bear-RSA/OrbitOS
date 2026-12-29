@@ -109,7 +109,7 @@
     "heading": "Found the car? Start the finance",
     "text": "Apply from your phone, or at our premises. We have close links with all major financial institutions."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

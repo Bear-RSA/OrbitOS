@@ -1,0 +1,466 @@
+<header class="top" data-fix="logo brand">
+  <div class="top-in">
+    <a class="brand" href="#main" aria-label="EB Motors Sandton, home">{{logo}}</a>
+    <nav aria-label="Main">
+      <a href="#stock">The cars</a><a href="#studio">The studio</a><a href="#finance">Finance</a><a href="#tradein">Trade-in</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-fill top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="none" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel>{{pic:r-g63 data-pos-m="50% 46%"}}{{pic:r-maybach sizes="100vw" data-pos-m="50% 52%"}}{{pic:r-cullinan sizes="100vw" data-pos-m="52% 52%"}}{{pic:r-911 sizes="100vw" data-pos-m="46% 54%"}}{{pic:r-defender sizes="100vw" data-pos-m="44% 50%"}}</div>
+  <div class="k-scrim"></div>
+  <div class="hero-in">
+    <h1 id="hero-h" data-enter style="--d:0">Premium new and used cars in Sandton</h1>
+    <p class="hero-fact" data-enter style="--d:90">92 cars listed today at 126 Rivonia Road, from a 2017 Audi Q2 to a Mercedes-AMG G63 6x6. Every one thoroughly checked and AA approved.</p>
+    <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts">
+      <li>4.7 on Cars.co.za, 54 reviews</li>
+      <li>92 cars listed today</li>
+      <li>20 years in the trade</li>
+    </ul>
+    <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+      <a class="b b-fill b-wide k-press" href="#stock">See our cars</a>
+      <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+      <a class="b b-line hero-fin k-press" href="#enquire">Apply for finance</a>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">Twelve of today's 92 cars</h2>
+      <p>Priced exactly as listed on 29 December 2026. Filter by body, make or price, then apply for finance on the car you like, or call us about it.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+        <button type="button" class="seg-b k-press" data-body="coupe" aria-pressed="false">Coupes</button>
+        <button type="button" class="seg-b k-press" data-body="cab" aria-pressed="false">Convertibles</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make">
+            <option value="all">All makes</option>
+            <option value="bmw">BMW</option>
+            <option value="ford">Ford</option>
+            <option value="landrover">Land Rover</option>
+            <option value="mercedes">Mercedes-Benz and AMG</option>
+            <option value="porsche">Porsche</option>
+            <option value="rolls">Rolls-Royce</option>
+          </select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-999999999">Any price</option>
+            <option value="0-999999">Under R1 million</option>
+            <option value="1000000-2999999">R1 million to R3 million</option>
+            <option value="3000000-999999999">Over R3 million</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="mercedes" data-body="suv" data-price="5499900">
+        <figure class="car-ph">{{pic:c-11399154}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2026 <span class="tag">New</span><span class="car-body">SUV</span></p>
+          <h3>Mercedes-AMG G-Class <span>G63 AMG</span></h3>
+          <p class="car-note">Service plan active to 28 July 2031, 100,000 km allowance</p>
+          <p class="car-spec"><span>150 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 5 499 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2026 Mercedes-AMG G-Class G63 AMG, R 5 499 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/new/2026-Mercedes-AMG-G-Class-G63-AMG-Gauteng-Sandton/11399154/" rel="noopener">All 20 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="mercedes" data-body="sedan" data-price="6499900">
+        <figure class="car-ph">{{pic:c-11375250}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2022<span class="car-body">Sedan</span></p>
+          <h3>Mercedes-Benz S-Class <span>S680</span></h3>
+          <p class="car-note">Mercedes-Maybach S680, 6.0-litre twin-turbo V12</p>
+          <p class="car-spec"><span>9 900 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 6 499 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2022 Mercedes-Benz S-Class S680, R 6 499 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2022-Mercedes-Benz-S-Class-S680-Gauteng-Sandton/11375250/" rel="noopener">All 38 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="rolls" data-body="suv" data-price="15999999">
+        <figure class="car-ph">{{pic:c-11399059}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2021<span class="car-body">SUV</span></p>
+          <h3>Rolls-Royce Cullinan <span>Black Badge</span></h3>
+          <p class="car-note">Full Mansory kit, full history at Rolls-Royce</p>
+          <p class="car-spec"><span>11 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 15 999 999</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2021 Rolls-Royce Cullinan Black Badge, R 15 999 999">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2021-Rolls-Royce-Cullinan-BLACK-BADGE-Gauteng-Sandton/11399059/" rel="noopener">All 31 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="porsche" data-body="cab" data-price="2699900">
+        <figure class="car-ph">{{pic:c-11376185}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2020<span class="car-body">Convertible</span></p>
+          <h3>Porsche 911 <span>Carrera S Cabriolet</span></h3>
+          <p class="car-note">Full TECHART kit, full service history</p>
+          <p class="car-spec"><span>25 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 2 699 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2020 Porsche 911 Carrera S Cabriolet, R 2 699 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2020-Porsche-911-Carrera-S-Cabriolet-Gauteng-Sandton/11376185/" rel="noopener">All 32 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="landrover" data-body="suv" data-price="2199900">
+        <figure class="car-ph">{{pic:c-11373079}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2023<span class="car-body">SUV</span></p>
+          <h3>Land Rover Defender <span>90 D300 HSE X-Dynamic</span></h3>
+          <p class="car-note">LUMMA CLR LD widebody kit</p>
+          <p class="car-spec"><span>20 500 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R 2 199 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2023 Land Rover Defender 90 D300 HSE X-Dynamic, R 2 199 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2023-Land-Rover-Defender-90-D300-HSE-X-Dynamic-Gauteng-Sandton/11373079/" rel="noopener">All 24 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="bmw" data-body="coupe" data-price="1999900">
+        <figure class="car-ph">{{pic:c-11379152}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2026<span class="car-body">Coupe</span></p>
+          <h3>BMW M4 <span>Competition Coupe M xDrive</span></h3>
+          <p class="car-note">Full franchise service history, remaining warranty</p>
+          <p class="car-spec"><span>3 500 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 1 999 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2026 BMW M4 Competition Coupe M xDrive, R 1 999 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2026-BMW-M4-Competition-Coupe-M-xDrive-Gauteng-Sandton/11379152/" rel="noopener">All 24 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="bmw" data-body="sedan" data-price="1749900">
+        <figure class="car-ph">{{pic:c-11375566}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2022<span class="car-body">Sedan</span></p>
+          <h3>BMW M5 <span>Competition Auto</span></h3>
+          <p class="car-note">4.4-litre twin-turbo V8, M xDrive</p>
+          <p class="car-spec"><span>34 500 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 1 749 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2022 BMW M5 Competition Auto, R 1 749 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2022-BMW-M5-Competition-Auto-Gauteng-Sandton/11375566/" rel="noopener">All 28 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="mercedes" data-body="cab" data-price="1399900">
+        <figure class="car-ph">{{pic:c-11233491}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2024<span class="car-body">Convertible</span></p>
+          <h3>Mercedes-Benz CLE <span>300 4matic Cabriolet</span></h3>
+          <p class="car-note">Full franchise service history, active warranty</p>
+          <p class="car-spec"><span>16 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 1 399 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2024 Mercedes-Benz CLE 300 4matic Cabriolet, R 1 399 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2024-Mercedes-Benz-CLE-300-4matic-Cabriolet-Gauteng-Sandton/11233491/" rel="noopener">All 30 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="ford" data-body="bakkie" data-price="1199900">
+        <figure class="car-ph">{{pic:c-11328634}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2025<span class="car-body">Bakkie</span></p>
+          <h3>Ford Ranger <span>3.0T V6 Double Cab Raptor 4WD</span></h3>
+          <p class="car-note">Full PPF, Vossen wheels, roller shutter, warranty</p>
+          <p class="car-spec"><span>37 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 1 199 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2025 Ford Ranger 3.0T V6 Double Cab Raptor 4WD, R 1 199 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-3.0T-V6-DOUBLE-CAB-RAPTOR-4WD-Gauteng-Sandton/11328634/" rel="noopener">All 25 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="mercedes" data-body="sedan" data-price="699900">
+        <figure class="car-ph">{{pic:c-11042324}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2022<span class="car-body">Sedan</span></p>
+          <h3>Mercedes-Benz C-Class <span>C220d AMG Line</span></h3>
+          <p class="car-note">Full franchise service history, warranty</p>
+          <p class="car-spec"><span>48 000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R 699 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2022 Mercedes-Benz C-Class C220d AMG Line, R 699 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2022-Mercedes-Benz-C-Class-C220d-AMG-LINE-Gauteng-Sandton/11042324/" rel="noopener">All 20 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="bmw" data-body="coupe" data-price="689900">
+        <figure class="car-ph">{{pic:c-11280941}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2023<span class="car-body">Coupe</span></p>
+          <h3>BMW 2 Series <span>220i Coupe M Sport Auto</span></h3>
+          <p class="car-note">Warranty, full franchise service history</p>
+          <p class="car-spec"><span>52 000 km</span><span>Automatic</span><span>Petrol</span></p>
+          <p class="car-price">R 689 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2023 BMW 2 Series 220i Coupe M Sport Auto, R 689 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2023-BMW-2-Series-220i-Coupe-M-Sport-Auto-Gauteng-Sandton/11280941/" rel="noopener">All 23 photos on Cars.co.za</a>
+        </div>
+      </li>
+      <li class="car" data-make="bmw" data-body="suv" data-price="539900">
+        <figure class="car-ph">{{pic:c-11280947}}</figure>
+        <div class="car-t">
+          <p class="car-yr">2021<span class="car-body">SUV</span></p>
+          <h3>BMW X3 <span>xDrive20d</span></h3>
+          <p class="car-note">Mzansi Edition, M Sport Package, panoramic sunroof</p>
+          <p class="car-spec"><span>89 000 km</span><span>Automatic</span><span>Diesel</span></p>
+          <p class="car-price">R 539 900</p>
+          <div class="car-acts">
+            <a class="b b-ink k-press" href="#enquire" data-car="2021 BMW X3 xDrive20d, R 539 900">Apply for finance on this car</a>
+            <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call about this car</a>
+          </div>
+          <a class="car-src" href="https://www.cars.co.za/for-sale/used/2021-BMW-X3-xDrive20d-Gauteng-Sandton/11280947/" rel="noopener">All 26 photos on Cars.co.za</a>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are 92 cars in our listings today. <a href="{{tel}}">Call {{phone}}</a> and tell us what you are after.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your Cars.co.za listings, and sold cars drop off.</p>
+      <a class="b b-ink k-press" href="https://www.cars.co.za/groups/Individual-Dealers/EB-Motors-Sandton/7081/" rel="noopener">See all 92 cars</a>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio" aria-labelledby="tt-h">
+  <div class="k-wrap studio-in">
+    <div class="tt" data-tt>
+      <div class="tt-stage">{{pic:t-front class="tt-v is-on" data-i="0"}}{{pic:t-34 class="tt-v" data-i="1"}}{{pic:t-side class="tt-v" data-i="2"}}{{pic:t-r34 class="tt-v" data-i="3"}}{{pic:t-rear class="tt-v" data-i="4"}}{{pic:t-cabin class="tt-v" data-i="5"}}</div>
+      <div class="tt-ctl">
+        <label class="tt-range"><span class="vh">Turn the car</span><input type="range" min="0" max="5" step="1" value="0" data-tt-range aria-valuetext="Front"></label>
+        <div class="tt-bs" role="group" aria-label="Choose a view"><button type="button" class="tt-b k-press" data-i="0" aria-pressed="true">Front</button><button type="button" class="tt-b k-press" data-i="1" aria-pressed="false">Front three-quarter</button><button type="button" class="tt-b k-press" data-i="2" aria-pressed="false">Side</button><button type="button" class="tt-b k-press" data-i="3" aria-pressed="false">Rear three-quarter</button><button type="button" class="tt-b k-press" data-i="4" aria-pressed="false">Rear</button><button type="button" class="tt-b k-press" data-i="5" aria-pressed="false">Cabin</button></div>
+      </div>
+    </div>
+    <div class="tt-t">
+      <h2 id="tt-h">Walk round the Purosangue</h2>
+      <p class="tt-lead">Our cars are photographed on our own turntable, under the EB Motors sign, from every side and inside. Turn this one.</p>
+      <div class="tt-car">
+        <p class="tt-name">2024 Ferrari Purosangue <span>6.5L V12</span></p>
+        <p class="car-spec"><span>6&nbsp;500&nbsp;km</span><span>Automatic</span><span>Petrol</span></p>
+        <p class="tt-price">R&nbsp;12&nbsp;999&nbsp;900</p>
+        <ul class="tt-spec">
+          <li>Special 2-layer paint, Blu Elettrico 2020</li>
+          <li>Glossy forged diamond wheels</li>
+          <li>Rosso Scuderia brake callipers</li>
+          <li>Interior in Alcantara Nero</li>
+        </ul>
+        <div class="acts">
+          <a class="b b-fill k-press" href="#enquire" data-car="2024 Ferrari Purosangue 6.5L V12, R 12 999 900">Apply for finance on this car</a>
+          <a class="b b-line k-press" href="#testdrive" data-td="2024 Ferrari Purosangue 6.5L V12">Book a test drive</a>
+        </div>
+        <a class="car-src" href="https://www.cars.co.za/for-sale/used/2024-Ferrari-Purosangue-6.5L-V12-Gauteng-Sandton/11399146/" rel="noopener">All 31 photos on Cars.co.za</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Apply for finance before you visit</h2>
+      <p class="fin-lead">Tell us the car and a little about your income, and our team phones you back to take the application further.</p>
+      <ul class="fin-pts">
+        <li><b>Six questions, about a minute.</b> Tap "Apply for finance on this car" on any listing and the car is filled in for you.</li>
+        <li><b>Nothing sensitive here.</b> No ID number and no bank details on this form. Those come later, when you apply.</li>
+        <li><b>Rather talk it through?</b> Call <a href="{{tel}}" data-fix="call phone">{{phone}}</a>, Monday to Friday 08:00 to 17:00, Saturday 08:00 to 13:00.</li>
+      </ul>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h3 id="enq-h">Finance pre-approval</h3>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2022 BMW M5 Competition Auto"></label>
+      <div class="two">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R50,000</option>
+            <option>R50,000 to R150,000</option>
+            <option>R150,000 to R500,000</option>
+            <option>Over R500,000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R30,000</option>
+            <option>R30,000 to R60,000</option>
+            <option>R60,000 to R100,000</option>
+            <option>R100,000 to R200,000</option>
+            <option>Over R200,000</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="emp">
+        <legend>Employment</legend>
+        <label class="pill"><input type="radio" name="employment" value="Employed" checked><span>Employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Self-employed"><span>Self-employed</span></label>
+        <label class="pill"><input type="radio" name="employment" value="Pensioner"><span>Pensioner</span></label>
+      </fieldset>
+      <button class="b b-ink k-press" type="submit">Send my pre-approval request</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="swap-h">
+  <div class="k-wrap">
+    <h2 id="swap-h" class="swap-h">Trade in, or come and drive it</h2>
+    <div class="swap-in">
+      <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+        <h3 id="ti-h">Value my trade-in</h3>
+        <p class="formc-lead">Tell us about your car and we come back to you with an offer.</p>
+        <div class="three">
+          <label>Make<input type="text" name="ti-make" placeholder="e.g. Mercedes-Benz"></label>
+          <label>Model<input type="text" name="ti-model" placeholder="e.g. GLC 300d"></label>
+          <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2021"></label>
+        </div>
+        <div class="two">
+          <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 60,000"></label>
+          <label>Condition
+            <select name="ti-condition">
+              <option>Excellent</option>
+              <option>Good</option>
+              <option>Fair</option>
+              <option>Needs work</option>
+            </select>
+          </label>
+        </div>
+        <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+        <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+        <button class="b b-ink k-press" type="submit">Ask for a valuation</button>
+        {{formmsg}}
+      </form>
+
+      <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+        <h3 id="td-h">Book a test drive</h3>
+        <p class="formc-lead">Pick the car and a time. We confirm by phone.</p>
+        <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2026 BMW M4 Competition Coupe M xDrive"></label>
+        <div class="two">
+          <label>Preferred day<input type="date" name="td-day"></label>
+          <label>Time of day
+            <select name="td-time">
+              <option>Morning</option>
+              <option>Midday</option>
+              <option>Afternoon</option>
+              <option>Saturday morning</option>
+            </select>
+          </label>
+        </div>
+        <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+        <button class="b b-line-ink k-press" type="submit">Book my test drive</button>
+        {{formmsg}}
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <figure class="why-front k-curtain">{{pic:shopfront}}</figure>
+  <div class="k-wrap why-in">
+    <div class="why-h">
+      <h2 id="why-h">Twenty years in the trade, in the heart of Sandton</h2>
+      <div class="rate" aria-label="Rating">
+        <p class="rate-n">4.7<span>/5</span></p>
+        <p class="rate-t">from 54 reviews on Cars.co.za, as listed on 29 December 2026</p>
+      </div>
+    </div>
+    <ul class="why-l">
+      <li><h3>Premium stock only</h3><p>We only stock premium new and used vehicles, and we work hard to make sure our clients walk away completely satisfied and fully informed.</p></li>
+      <li><h3>Checked and AA approved</h3><p>All of our vehicles are thoroughly checked and AA approved.</p></li>
+      <li><h3>Qualified people</h3><p>With 20 years of experience in the industry, you deal with one of our qualified staff members.</p></li>
+      <li><h3>Trade-ins welcome</h3><p>Bring your current car in part exchange. <a href="#tradein">Ask for a valuation</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">126 Rivonia Road, Sandton</h2>
+      <p class="visit-lead">The timber-clad showroom with the steel EB Motors sign, on Rivonia Road in the heart of Sandton.</p>
+      <dl class="hours">
+        <div><dt>Monday to Friday</dt><dd>08:00 to 17:00</dd></div>
+        <div><dt>Saturday</dt><dd>08:00 to 13:00</dd></div>
+        <div><dt>Sunday</dt><dd>Closed</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="b b-fill k-press" href="{{tel}}" data-fix="call phone">Call {{phone}}</a>
+        <a class="b b-line k-press" href="https://www.google.com/maps/dir/?api=1&amp;destination=EB%20Motors%20Sandton%2C%20126%20Rivonia%20Road%2C%20Sandton" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="visit-m">
+      <figure class="dusk">{{pic:dusk}}</figure>
+      <div class="map">
+        <div><p class="map-a">126 Rivonia Road</p>
+        <p class="map-cap">Sandton, Gauteng</p></div>
+        <button class="mapb k-press" type="button" data-map="EB Motors Sandton, 126 Rivonia Road, Sandton">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="cta closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-fill k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-line k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>EB Motors Sandton, 126 Rivonia Road, Sandton, Gauteng.</p>
+    <p class="credit">Car and showroom photos are EB Motors' own, from its Cars.co.za dealer page and listings.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="#stock">The cars</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

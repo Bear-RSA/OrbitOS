@@ -1,0 +1,529 @@
+<header class="top" data-fix="logo brand">
+  <div class="k-wrap top-in">
+    <a class="brand" href="#main" aria-label="Bryanston Executive Cars, home">{{logo}}</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#stock">The cars</a><a href="#finance">Finance</a><a href="#rent">Rent to buy</a><a href="#tradein">Trade-in</a><a href="#visit">Visit us</a>
+    </nav>
+    <a class="top-call" href="{{tel}}" data-fix="call phone">{{phone}}</a>
+    <a class="b b-red top-fin k-press" href="#enquire">Apply for finance</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero k-poster k-stage" data-scrim="bottom" data-hero data-fix="headline value-prop title mobile" aria-labelledby="hero-h">
+  <div class="k-bg k-reel" data-k-reel data-fix="photos">{{pic:r-x3 data-pos-m="50% 62%"}}{{pic:r-rrs data-pos-m="50% 64%"}}{{pic:r-rs7 data-pos-m="46% 66%"}}{{pic:r-tank data-pos-m="50% 62%"}}{{pic:r-glc data-pos-m="50% 62%"}}</div>
+  <div class="k-scrim"></div>
+  <p class="bay-tag" aria-hidden="true">Shot in our own bay, 252 Main Avenue</p>
+  <div class="k-wrap hero-in">
+    <h1 id="hero-h" data-enter style="--d:0">Used cars in Randburg, on Main Avenue</h1>
+    <p class="hero-fact" data-enter style="--d:90">118 vehicles listed today, from under R100,000 to a R1,499,000 BMW X3 M50. Finance through our in-house business manager, rent to buy and trade-ins.</p>
+    <div class="plate">
+    <ul class="k-proof hero-proof" data-enter style="--d:160" aria-label="Facts" data-fix="trust">
+      <li>118 vehicles listed today</li>
+      <li>4.2 on Cars.co.za, 438 reviews</li>
+      <li>Rent to buy</li>
+    </ul>
+    <div class="acts hero-acts" data-enter style="--d:230" data-fix="cta">
+      <a class="b b-red b-wide k-press" href="#stock">See our cars</a>
+      <a class="b b-line k-press" href="{{tel}}" data-fix="call phone">Call<span class="hide-s"> {{phone}}</span></a>
+      <a class="b b-wa k-press" href="{{wa}}" rel="noopener" data-fix="whatsapp">WhatsApp us</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" data-fix="stock services pages seo" aria-labelledby="stock-h">
+  <div class="k-wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">In the bay this week</h2>
+      <p>Twelve of the 118 vehicles on our list today, priced as listed, each with its stock reference. Tap WhatsApp to ask about a car, or start finance on it straight away.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter the cars">
+      <div class="seg" role="group" aria-label="Body type">
+        <button type="button" class="seg-b k-press" data-body="all" aria-pressed="true">All</button>
+        <button type="button" class="seg-b k-press" data-body="suv" aria-pressed="false">SUVs</button>
+        <button type="button" class="seg-b k-press" data-body="bakkie" aria-pressed="false">Bakkies</button>
+        <button type="button" class="seg-b k-press" data-body="hatch" aria-pressed="false">Hatchbacks</button>
+        <button type="button" class="seg-b k-press" data-body="sedan" aria-pressed="false">Sedans</button>
+      </div>
+      <div class="sel">
+        <label>Make
+          <select id="f-make"><option value="all">All makes</option><option>Audi</option><option>BMW</option><option>GWM</option><option>Land Rover</option><option>Mercedes-Benz</option><option>Nissan</option><option>Renault</option><option>Toyota</option><option>Volkswagen</option></select>
+        </label>
+        <label>Price
+          <select id="f-price">
+            <option value="0-99999999">Any price</option>
+            <option value="0-199999">Under R200,000</option>
+            <option value="200000-299999">R200,000 to R300,000</option>
+            <option value="300000-499999">R300,000 to R500,000</option>
+            <option value="500000-99999999">R500,000 and up</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="f-count" aria-live="polite">Showing all 12 cars</p>
+    </div>
+
+    <ul class="cars" id="cars">
+      <li class="car" data-make="BMW" data-body="suv" data-price="1499000">
+        <figure class="car-ph">{{pic:c-349966}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2024</span><span class="car-ref">Ref 349966</span></p>
+          <h3>BMW X3 M50 <span class="nw">xDrive</span> M Sport Pro</h3>
+          <p class="car-price">R1,499,000</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>41,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>White</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202024%20BMW%20X3%20M50%20xDrive%20M%20Sport%20Pro%20(R1%2C499%2C000%2C%20ref%20349966)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 BMW X3 M50 xDrive M Sport Pro, R1,499,000, ref 349966">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="GWM" data-body="suv" data-price="630000">
+        <figure class="car-ph">{{pic:c-348812}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2024</span><span class="car-ref">Ref 348812</span></p>
+          <h3>GWM Tank 300 2.0T Super Luxury Hybrid 4x4 Auto</h3>
+          <p class="car-price">R630,000</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>39,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Hybrid</dd></div>
+            <div><dt>Colour</dt><dd>Grey</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202024%20GWM%20Tank%20300%202.0T%20Super%20Luxury%20Hybrid%204x4%20Auto%20(R630%2C000%2C%20ref%20348812)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 GWM Tank 300 2.0T Super Luxury Hybrid 4x4 Auto, R630,000, ref 348812">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Audi" data-body="sedan" data-price="519900">
+        <figure class="car-ph">{{pic:c-344741}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2014</span><span class="car-ref">Ref 344741</span></p>
+          <h3>Audi A7 Sportback RS7 4.0 TFSI quattro S tronic</h3>
+          <p class="car-price">R519,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>149,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>Grey</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202014%20Audi%20A7%20Sportback%20RS7%204.0%20TFSI%20quattro%20S%20tronic%20(R519%2C900%2C%20ref%20344741)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2014 Audi A7 Sportback RS7 4.0 TFSI quattro S tronic, R519,900, ref 344741">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Mercedes-Benz" data-body="suv" data-price="430000">
+        <figure class="car-ph">{{pic:c-343124}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2017</span><span class="car-ref">Ref 343124</span></p>
+          <h3>Mercedes-Benz GLC Mercedes-AMG 43 9G-Tronic</h3>
+          <p class="car-price">R430,000</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>126,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>White</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202017%20Mercedes-Benz%20GLC%20Mercedes-AMG%2043%209G-Tronic%20(R430%2C000%2C%20ref%20343124)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2017 Mercedes-Benz GLC Mercedes-AMG 43 9G-Tronic, R430,000, ref 343124">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Land Rover" data-body="suv" data-price="409900">
+        <figure class="car-ph">{{pic:c-346619}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2018</span><span class="car-ref">Ref 346619</span></p>
+          <h3>Land Rover Range Rover Sport 3.0 SDV6 HSE</h3>
+          <p class="car-price">R409,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>141,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Diesel</dd></div>
+            <div><dt>Colour</dt><dd>Maroon</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202018%20Land%20Rover%20Range%20Rover%20Sport%203.0%20SDV6%20HSE%20(R409%2C900%2C%20ref%20346619)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2018 Land Rover Range Rover Sport 3.0 SDV6 HSE, R409,900, ref 346619">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="bakkie" data-price="329900">
+        <figure class="car-ph">{{pic:c-350341}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2018</span><span class="car-ref">Ref 350341</span></p>
+          <h3>Volkswagen Amarok 2.0BiTDI Double Cab Highline 4x2 Auto</h3>
+          <p class="car-price">R329,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>219,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>DSG</dd></div>
+            <div><dt>Fuel</dt><dd>Diesel</dd></div>
+            <div><dt>Colour</dt><dd>White</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202018%20Volkswagen%20Amarok%202.0BiTDI%20Double%20Cab%20Highline%204x2%20Auto%20(R329%2C900%2C%20ref%20350341)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2018 Volkswagen Amarok 2.0BiTDI Double Cab Highline 4x2 Auto, R329,900, ref 350341">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="GWM" data-body="bakkie" data-price="239900">
+        <figure class="car-ph">{{pic:c-350269}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2022</span><span class="car-ref">Ref 350269</span></p>
+          <h3>GWM P-Series 2.0TD SX Double Cab 4x2</h3>
+          <p class="car-price">R239,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>172,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Manual</dd></div>
+            <div><dt>Fuel</dt><dd>Diesel</dd></div>
+            <div><dt>Colour</dt><dd>Silver</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202022%20GWM%20P-Series%202.0TD%20SX%20Double%20Cab%204x2%20(R239%2C900%2C%20ref%20350269)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 GWM P-Series 2.0TD SX Double Cab 4x2, R239,900, ref 350269">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Nissan" data-body="bakkie" data-price="229900">
+        <figure class="car-ph">{{pic:c-349981}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2024</span><span class="car-ref">Ref 349981</span></p>
+          <h3>Nissan Navara 2.5D XE Single Cab 4x2</h3>
+          <p class="car-price">R229,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>138,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Manual</dd></div>
+            <div><dt>Fuel</dt><dd>Diesel</dd></div>
+            <div><dt>Colour</dt><dd>White</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202024%20Nissan%20Navara%202.5D%20XE%20Single%20Cab%204x2%20(R229%2C900%2C%20ref%20349981)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2024 Nissan Navara 2.5D XE Single Cab 4x2, R229,900, ref 349981">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="hatch" data-price="259900">
+        <figure class="car-ph">{{pic:c-350071}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2022</span><span class="car-ref">Ref 350071</span></p>
+          <h3>Volkswagen Polo Hatch 1.0 TSI Comfortline</h3>
+          <p class="car-price">R259,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>69,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Manual</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>Blue</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202022%20Volkswagen%20Polo%20Hatch%201.0%20TSI%20Comfortline%20(R259%2C900%2C%20ref%20350071)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2022 Volkswagen Polo Hatch 1.0 TSI Comfortline, R259,900, ref 350071">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Toyota" data-body="hatch" data-price="239900">
+        <figure class="car-ph">{{pic:c-350074}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2023</span><span class="car-ref">Ref 350074</span></p>
+          <h3>Toyota Starlet 1.5 Xs</h3>
+          <p class="car-price">R239,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>68,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Manual</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>Grey</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202023%20Toyota%20Starlet%201.5%20Xs%20(R239%2C900%2C%20ref%20350074)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Toyota Starlet 1.5 Xs, R239,900, ref 350074">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Volkswagen" data-body="sedan" data-price="219900">
+        <figure class="car-ph">{{pic:c-350059}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2023</span><span class="car-ref">Ref 350059</span></p>
+          <h3>Volkswagen Polo Sedan 1.6 Life Tiptronic</h3>
+          <p class="car-price">R219,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>99,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Automatic</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>White</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202023%20Volkswagen%20Polo%20Sedan%201.6%20Life%20Tiptronic%20(R219%2C900%2C%20ref%20350059)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Volkswagen Polo Sedan 1.6 Life Tiptronic, R219,900, ref 350059">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+      <li class="car" data-make="Renault" data-body="hatch" data-price="139900">
+        <figure class="car-ph">{{pic:c-349918}}</figure>
+        <div class="car-t">
+          <p class="car-top"><span class="car-yr">2023</span><span class="car-ref">Ref 349918</span></p>
+          <h3>Renault Kwid 1.0 Zen</h3>
+          <p class="car-price">R139,900</p>
+          <dl class="car-spec">
+            <div><dt>Mileage</dt><dd>44,000 km</dd></div>
+            <div><dt>Gearbox</dt><dd>Manual</dd></div>
+            <div><dt>Fuel</dt><dd>Petrol</dd></div>
+            <div><dt>Colour</dt><dd>Red</dd></div>
+          </dl>
+          <div class="car-acts">
+            <a class="b b-wa k-press" href="https://wa.me/27832666671?text=Hi%20Bryanston%20Executive%20Cars%2C%20is%20the%202023%20Renault%20Kwid%201.0%20Zen%20(R139%2C900%2C%20ref%20349918)%20still%20available%3F" rel="noopener">WhatsApp about this car</a>
+            <a class="b b-line k-press" href="#enquire" data-car="2023 Renault Kwid 1.0 Zen, R139,900, ref 349918">Apply for finance on this car</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <div class="none" id="f-none" hidden>
+      <p class="none-h">No car in this sample matches.</p>
+      <p>There are 118 vehicles on our list, and if the one you want is sold we will do our best to source one. <a href="{{wa}}" rel="noopener">WhatsApp us what you are after</a>.</p>
+    </div>
+
+    <div class="stock-foot">
+      <p class="dated">A sample of the cars listed on 29 December 2026. On the live site every car feeds in automatically from your stock system, and sold cars drop off.</p>
+      <a class="b b-navy k-press" href="https://cars.becars.co.za/items/Vehicles" rel="noopener">See all 118 vehicles</a>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="finance" aria-labelledby="fin-h">
+  <div class="k-wrap fin-in">
+    <div class="fin-t">
+      <h2 id="fin-h">Finance, arranged in-house</h2>
+      <p class="fin-lead">Our business manager can attend to your finance, insurance and licensing. Start with seven short answers: there is no ID number or bank account on this form.</p>
+      <h3 class="fin-sub">Three ways to pay</h3>
+      <ul class="ways">
+        <li><b>Bank finance</b><span>Arranged for you by our business manager.</span></li>
+        <li><b>Rent to buy</b><span>Any roadworthy car from our stock, with tracker, insurance and a 1-year warranty in the monthly payment. <a href="#rent">How it works</a></span></li>
+        <li><b>Black-listed finance</b><span>A separate application, for buyers who are black-listed.</span></li>
+      </ul>
+      <h3 class="fin-sub">Have these ready for the full application</h3>
+      <p class="need">ID document, recent proof of address, driver's licence, your latest 3 months' payslips and 3 months' bank statements.</p>
+    </div>
+
+    <form class="formc" id="enquire" data-preview data-fix="form enquiry booking" aria-labelledby="enq-h">
+      <h2 id="enq-h">Get pre-approved</h2>
+      <p class="formc-lead">Our business manager phones or WhatsApps you back.</p>
+      <div class="two">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+      <label>The car<input type="text" name="car" id="fin-car" placeholder="e.g. 2023 Toyota Starlet 1.5 Xs"></label>
+      <fieldset class="emp">
+        <legend>I'm applying for</legend>
+        <label class="pill"><input type="radio" name="route" value="Bank finance" checked><span>Bank finance</span></label>
+        <label class="pill"><input type="radio" name="route" value="Rent to buy"><span>Rent to buy</span></label>
+        <label class="pill"><input type="radio" name="route" value="Black-listed finance"><span>Black-listed finance</span></label>
+      </fieldset>
+      <div class="three">
+        <label>Deposit
+          <select name="deposit">
+            <option>No deposit</option>
+            <option>Under R20,000</option>
+            <option>R20,000 to R50,000</option>
+            <option>R50,000 to R100,000</option>
+            <option>Over R100,000</option>
+          </select>
+        </label>
+        <label>Gross monthly income
+          <select name="income" required>
+            <option value="">Choose a band</option>
+            <option>Under R10,000</option>
+            <option>R10,000 to R15,000</option>
+            <option>R15,000 to R25,000</option>
+            <option>R25,000 to R40,000</option>
+            <option>Over R40,000</option>
+          </select>
+        </label>
+        <label>Employment
+          <select name="employment">
+            <option>Employed</option>
+            <option>Self-employed</option>
+            <option>Pensioner</option>
+          </select>
+        </label>
+      </div>
+      <button class="b b-red k-press" type="submit">Send my pre-approval request</button>
+      <p class="formc-note">Rather talk now? Call <a href="{{tel}}">{{phone}}</a> or <a href="{{wa}}" rel="noopener">WhatsApp {{whatsapp}}</a>.</p>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="rent" id="rent" aria-labelledby="rent-h">
+  <div class="k-wrap rent-in">
+    <div class="rent-head">
+      <h2 id="rent-h">How rent to buy works</h2>
+      <p>Drive a car from our stock on a monthly rental, with the option to own it. The terms, as we set them out:</p>
+      <a class="b b-red k-press" href="#enquire" data-route="Rent to buy">Apply for rent to buy</a>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Check you qualify</h3>
+        <p>South African citizen with a valid driver's licence, a FICA-approved proof of address, and a salary, with payslips and bank statements that prove a positive figure for at least the last three months. Minimum net income R15,000. Minimum deposit: Ts and Cs apply.</p>
+      </li>
+      <li>
+        <h3>Choose your car</h3>
+        <p>Any roadworthy car from our stock, within the budget you are given after your application. A more expensive car can be considered with a large non-refundable deposit.</p>
+      </li>
+      <li>
+        <h3>Sign and drive</h3>
+        <p>You sign a rental agreement and an option-to-buy agreement, and authorise a 60-month debit order. A tracker, comprehensive insurance and a 1-year Motor Gold warranty through Warranty Solutions are included in the monthly payment.</p>
+      </li>
+      <li>
+        <h3>Own it, or hand it back</h3>
+        <p>Buy the car out at any time for its outstanding value, or after 60 months for R5,000. You can cancel at any time for a fee equal to 6 to 9 months' rental. Damage not covered by insurance or warranty is for your account.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bay" id="bay" aria-labelledby="bay-h">
+  <div class="k-wrap">
+    <div class="bay-head">
+      <h2 id="bay-h">Every car, photographed in our bay</h2>
+      <p>Each car on our list is shot in the same bay in front of our wall on Main Avenue: outside, inside and under the bonnet. A few details from this week's photos.</p>
+    </div>
+    <div class="bento">
+      <figure class="bx bx-a k-curtain">{{pic:d-v8}}<figcaption>Under the bonnet of the 2014 Audi RS7: the 4.0 TFSI V8</figcaption></figure>
+      <figure class="bx bx-b">{{pic:d-seat}}<figcaption>RS7 sports seats</figcaption></figure>
+      <figure class="bx bx-c k-curtain">{{pic:d-rear}}<figcaption>2024 BMW X3 M50</figcaption></figure>
+      <figure class="bx bx-d">{{pic:d-wheel}}<figcaption>X3 M50 cockpit</figcaption></figure>
+      <figure class="bx bx-e">{{pic:d-rrs}}<figcaption>2018 Range Rover Sport cabin</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why" data-fix="about team trust" aria-labelledby="why-h">
+  <div class="k-wrap why-in">
+    <div class="why-t">
+      <h2 id="why-h">Buying from us</h2>
+      <p class="why-lead">Quality pre-owned cars from one yard on the corner of Main Avenue and Republic Road. What we offer:</p>
+      <ul class="facts">
+        <li><h3>Finance arranged</h3><p>Our in-house business manager can attend to your finance, insurance and licensing needs.</p></li>
+        <li><h3>Rent to buy</h3><p>Any roadworthy car from our stock. <a href="#rent">See the terms</a>.</p></li>
+        <li><h3>Trade-ins accepted</h3><p>Get a price on your trade-in. <a href="#tradein">Ask for a valuation</a>.</p></li>
+        <li><h3>Cars bought for cash</h3><p>Selling outright? We buy cars for cash.</p></li>
+        <li><h3>Consignments welcome</h3><p>Leave your car with us to sell.</p></li>
+        <li><h3>Request a car</h3><p>If the car you want is sold, tell us and we will do our best to source a quality one for you.</p></li>
+      </ul>
+    </div>
+    <aside class="team" aria-labelledby="team-h">
+      <h2 id="team-h">Ask for someone by name</h2>
+      <p class="team-lead">Our sales team, each on their own cellphone. The office line is <a href="{{tel}}" data-fix="call phone">{{phone}}</a>.</p>
+      <ul class="people">
+        <li><b>Lawrence Matshisevhe</b><a href="tel:+27817376901">081 737 6901</a></li>
+        <li><b>Fadzai Toga</b><a href="tel:+27814619386">081 461 9386</a></li>
+        <li><b>Shaun Stanyer</b><a href="tel:+27673175531">067 317 5531</a></li>
+        <li><b>Katlego Mashamatie</b><a href="tel:+27763495060">076 349 5060</a></li>
+        <li><b>Luthando Mavundla</b><a href="tel:+27772725395">077 272 5395</a></li>
+        <li><b>Zandre de Lange</b><a href="tel:+27727152318">072 715 2318</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="swap" id="tradein" aria-labelledby="ti-h">
+  <div class="k-wrap swap-in">
+    <form class="formc formc-ti" data-preview data-fix="tradein" aria-labelledby="ti-h">
+      <h2 id="ti-h">What's your car worth?</h2>
+      <p class="formc-lead">Trade-ins accepted, and we buy cars for cash. Tell us about your car and we will come back with a price.</p>
+      <div class="three">
+        <label>Make<input type="text" name="ti-make" placeholder="e.g. Toyota"></label>
+        <label>Model<input type="text" name="ti-model" placeholder="e.g. Corolla"></label>
+        <label>Year<input type="number" name="ti-year" inputmode="numeric" min="1960" max="2027" placeholder="2019"></label>
+      </div>
+      <div class="two">
+        <label>Kilometres<input type="text" name="ti-km" inputmode="numeric" placeholder="e.g. 85,000"></label>
+        <label>Condition
+          <select name="ti-condition">
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Fair</option>
+            <option>Needs work</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="ti-phone" autocomplete="tel" required></label>
+      <label class="file">Photos of your car (optional)<input type="file" name="ti-photos" accept="image/*" multiple></label>
+      <button class="b b-red k-press" type="submit">Ask for a valuation</button>
+      {{formmsg}}
+    </form>
+
+    <form class="formc formc-td" id="testdrive" data-preview data-fix="booking" aria-labelledby="td-h">
+      <h2 id="td-h">Book a test drive</h2>
+      <p class="formc-lead">Pick the car and a time in our hours. We confirm by phone or WhatsApp.</p>
+      <label>The car<input type="text" name="td-car" id="td-car" placeholder="e.g. 2018 Range Rover Sport 3.0 SDV6 HSE"></label>
+      <div class="two">
+        <label>Preferred day<input type="date" name="td-day"></label>
+        <label>Time of day
+          <select name="td-time">
+            <option>Morning</option>
+            <option>Midday</option>
+            <option>Afternoon (weekdays)</option>
+          </select>
+        </label>
+      </div>
+      <label>Phone or WhatsApp<input type="tel" name="td-phone" autocomplete="tel" required></label>
+      <button class="b b-navy k-press" type="submit">Book my test drive</button>
+      {{formmsg}}
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit" data-fix="contact address map hours" aria-labelledby="visit-h">
+  <div class="k-wrap visit-in">
+    <div class="visit-t">
+      <h2 id="visit-h">Find us on Main Avenue</h2>
+      <p class="addr">252 Main Avenue, corner Republic Road<br>Ferndale, Randburg, Johannesburg</p>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bryanston%20Executive%20Cars%2C%20252%20Main%20Avenue%2C%20Ferndale%2C%20Randburg" rel="noopener">Get directions</a>
+      <dl class="hours">
+        <div><dt>Monday to Friday</dt><dd>08:30 to 17:30</dd></div>
+        <div><dt>Saturday</dt><dd>08:30 to 13:00</dd></div>
+        <div><dt>Sunday and public holidays</dt><dd>Closed</dd></div>
+      </dl>
+      <dl class="lines">
+        <div><dt>Call</dt><dd><a href="{{tel}}" data-fix="call phone">{{phone}}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="{{wa}}" rel="noopener" data-fix="whatsapp">{{whatsapp}}</a></dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      <figure class="map-ph">{{pic:yard}}</figure>
+      <div class="map-in">
+        <p class="map-cap">Our yard on Main Avenue</p>
+        <button class="mapb k-press" type="button" data-map="Bryanston Executive Cars, 252 Main Avenue, Ferndale, Randburg">Show the map</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-fix="closing">
+  <div class="k-wrap foot-in">
+    <p class="foot-h">Seen a car you like?</p>
+    <div class="acts">
+      <a class="b b-wa k-press" href="{{wa}}" rel="noopener">WhatsApp us about it</a>
+      <a class="b b-ghost k-press" href="#enquire">Apply for finance</a>
+      <a class="b b-ghost k-press" href="{{tel}}">Call {{phone}}</a>
+    </div>
+  </div>
+  <div class="k-wrap foot-base">
+    <p>&copy; 2026 Bryanston Executive Cars, 252 Main Avenue, corner Republic Road, Ferndale, Randburg.</p>
+    <p class="social"><a href="https://www.facebook.com/BryanstonExecutiveCars" rel="noopener">Facebook</a><a href="https://www.instagram.com/bryanstonexecutive/" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UCw-r7B9yN3VjfsIGhf6LkKg" rel="noopener">YouTube</a></p>
+    {{credits}}
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a href="{{tel}}">Call</a>
+  <a href="{{wa}}" class="dock-wa" rel="noopener">WhatsApp</a>
+  <a href="#enquire" class="dock-main">Finance</a>
+</nav>

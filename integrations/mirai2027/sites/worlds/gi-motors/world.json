@@ -1,0 +1,162 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "r-cayenne",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/fbe8015e-67e2-446c-ba37-68dc8ff5e2fe-scaled.jpg",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A red Porsche Cayenne GTS on the showroom floor, more cars and the street behind it",
+      "source": "listing https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "priority": true
+    },
+    {
+      "name": "r-bmw",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/720b9adf-1b4c-49bc-b33f-2f1ee290f0f7-scaled.jpg",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A blue BMW 320d M Sport on the polished showroom floor under the curved white ceiling",
+      "source": "listing https://gimotors.co.za/listings/2019-bmw-320d-msport/"
+    },
+    {
+      "name": "r-ranger",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/0cb5ba86-72bf-4514-bfc6-237940b84eb8-scaled.jpg",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "An orange Ford Ranger Wildtrak double cab with a roof rack and snorkel inside the showroom",
+      "source": "listing https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/"
+    },
+    {
+      "name": "r-glc",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/afed7bd4-047e-407d-a181-c9d519a962a6-scaled.jpg",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A white Mercedes-Benz GLC 350d at the showroom doors, trees and the forecourt outside",
+      "source": "listing https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/"
+    },
+    {
+      "name": "r-polo",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/IMG_7042-scaled.jpg",
+      "sizes": "100vw",
+      "max": 1600,
+      "alt": "A white Volkswagen Polo R-Line on the paved forecourt in front of the showroom glass",
+      "source": "listing https://gimotors.co.za/listings/2020-volkswagen-polo-1-0-r-line/"
+    },
+    {
+      "name": "c-cayenne",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/f3bc741f-803b-408b-8a37-e2d542249599-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A red Porsche Cayenne GTS on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2021-porsche-cayenne-gts/"
+    },
+    {
+      "name": "c-q5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/5bc2668c-46fb-477b-aa42-f4f028a4c3ce-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A white Audi Q5 40TDI on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/audi-q5-40tdi-quatro/"
+    },
+    {
+      "name": "c-cross",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/a2508316-47c3-436f-9ed8-034f0c68e15a-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A silver Toyota Corolla Cross XS on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/"
+    },
+    {
+      "name": "c-glc",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/b4edc94d-e3d5-4cc2-be34-db6191fdd5cb-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A white Mercedes-Benz GLC 350d AMG Line on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/"
+    },
+    {
+      "name": "c-ranger",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/0cb5ba86-72bf-4514-bfc6-237940b84eb8-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "An orange Ford Ranger Wildtrak double cab on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/"
+    },
+    {
+      "name": "c-xclass",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/dc5ba4ce-a08d-43df-892c-04362be3708e-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A white Mercedes-Benz X-Class X350d double cab on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/"
+    },
+    {
+      "name": "c-118",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/d4e39612-647d-4c41-9e9a-caa0664da085-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A black BMW 118i M Sport hatch on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/"
+    },
+    {
+      "name": "c-gti",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/02c88552-30c0-4290-9831-9c5262028abd-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A blue Volkswagen Polo GTI on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/"
+    },
+    {
+      "name": "c-starlet",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/d1a7ea1e-c644-41f8-8750-b8290ae07cb4.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A grey Toyota Starlet XS hatch on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/"
+    },
+    {
+      "name": "c-c200",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/4d4d393f-16c8-4c3b-806d-e28eadba964a.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A grey Mercedes-Benz C200 Avantgarde sedan on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/"
+    },
+    {
+      "name": "c-320d",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/04424deb-db36-4a6e-b672-f261557a07c5-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A blue BMW 320d M Sport sedan on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2019-bmw-320d-msport/"
+    },
+    {
+      "name": "c-c220",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/a42d4337-7a93-466e-89fa-1fce687fb08c-scaled.jpg",
+      "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
+      "max": 960,
+      "alt": "A white Mercedes-Benz C220 BlueTec sedan on the GI Motors showroom floor",
+      "source": "listing https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/"
+    },
+    {
+      "name": "sign",
+      "src": "https://gimotors.co.za/wp-content/uploads/2025/07/signage-Image.png",
+      "sizes": "(min-width: 900px) 34vw, 100vw",
+      "max": 680,
+      "alt": "The lit GI Motors sign on the building",
+      "source": "client site gimotors.co.za (about page)"
+    },
+    {
+      "name": "v-glc",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/afed7bd4-047e-407d-a181-c9d519a962a6-scaled.jpg",
+      "sizes": "(min-width: 900px) 46vw, 100vw",
+      "max": 1440,
+      "alt": "A white Mercedes-Benz GLC at the showroom doors with the forecourt and trees outside",
+      "source": "listing https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/"
+    }
+  ]
+}

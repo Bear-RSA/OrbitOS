@@ -94,7 +94,7 @@
     "heading": "Found a car you like?",
     "text": "Apply for finance on it, book a test drive, or call us on 033 492 0584."
   },
-  "offer": {
+  "offer": { "premium": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]
