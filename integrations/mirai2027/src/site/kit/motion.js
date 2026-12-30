@@ -9,6 +9,71 @@
 // only those below the fold. A world opts out with <html data-motion="off"> or opts a block out
 // with data-motion="off". Never under reduced motion. Elements a world already animates
 // ([data-enter], [data-reveal], .k-curtain, .k-window, .k-drift) are left to the world.
+// P16 Glass hero (owner request 30 Dec 2026: the hero block should be see-through, not solid).
+// Where the solid block that holds the H1 sits over the hero's photo, reel or video, it becomes
+// frosted glass: its own colour at ~70% with a blur, so the imagery shows through and the text
+// stays readable. Where it does not sit over imagery (a phone card stacked under the photo) it
+// stays solid. Rechecked on resize. Opt out with <html data-glass="off"> or data-glass="off" on
+// the block; skipped without backdrop-filter, under prefers-reduced-transparency, and for blocks
+// whose background is a gradient or image.
+(function () {
+  var doc = document.documentElement, site = document.getElementById('site');
+  if (!site || doc.dataset.glass === 'off' || !window.CSS || !CSS.supports) return;
+  var BF = CSS.supports('backdrop-filter', 'blur(2px)') ? 'backdropFilter' : CSS.supports('-webkit-backdrop-filter', 'blur(2px)') ? 'webkitBackdropFilter' : '';
+  if (!BF || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  var h1 = site.querySelector('main h1, h1');
+  var hero = h1 && h1.closest('section, .k-poster, header, [data-hero]');
+  if (!hero) return;
+  function rgb(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; var p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+  var plate = null, base = null, solid = '', shadow = '';
+  function find() {
+    var w = hero.getBoundingClientRect().width;
+    for (var el = h1.parentElement; el && el !== hero; el = el.parentElement) {
+      var cs = getComputedStyle(el), c = rgb(cs.backgroundColor);
+      if (c && c.a > 0.6 && cs.backgroundImage === 'none' && el.getBoundingClientRect().width < w * 0.985) { plate = el; base = c; solid = el.style.backgroundColor; shadow = cs.boxShadow; }
+    }
+  }
+  // the band of the block (px from its top) that has imagery behind it across its full width
+  function band() {
+    var p = plate.getBoundingClientRect();
+    if (!p.width || !p.height) return null;
+    var top = Infinity, bot = -Infinity;
+    [].slice.call(hero.querySelectorAll('img, video, picture, canvas, [style*="background-image"]')).forEach(function (m) {
+      if (plate.contains(m)) return;
+      var r = m.getBoundingClientRect();
+      if (Math.min(p.right, r.right) - Math.max(p.left, r.left) < p.width * 0.9) return;
+      var a = Math.max(p.top, r.top), z = Math.min(p.bottom, r.bottom);
+      if (z - a > 0) { top = Math.min(top, a); bot = Math.max(bot, z); }
+    });
+    if (bot - top < p.height * 0.15) return null;
+    return { a: Math.max(0, Math.round(top - p.top)), z: Math.round(bot - p.top), h: p.height };
+  }
+  var last = '';
+  function apply() {
+    if (!plate) return;
+    var b = band(), key = b ? b.a + ',' + b.z + ',' + Math.round(b.h) : '';
+    if (key === last) return;
+    last = key;
+    plate.classList.toggle('k-glass', !!b);
+    if (!b) { plate.style.backgroundColor = solid; plate.style.backgroundImage = ''; plate.style[BF] = ''; plate.style.boxShadow = ''; return; }
+    var dark = (0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b) / 255 < 0.5;
+    var S = 'rgb(' + base.r + ',' + base.g + ',' + base.b + ')', G = 'rgba(' + base.r + ',' + base.g + ',' + base.b + ',' + (dark ? 0.7 : 0.74) + ')', F = 56;
+    // glass over the imagery, fading back to solid where the block runs past it onto the page
+    var stops = [];
+    if (b.a > 0) stops.push(S + ' 0px', S + ' ' + b.a + 'px', G + ' ' + (b.a + F) + 'px'); else stops.push(G + ' 0px');
+    if (b.z < b.h - 1) stops.push(G + ' ' + Math.max(b.a, b.z - F) + 'px', S + ' ' + b.z + 'px', S + ' 100%'); else stops.push(G + ' 100%');
+    plate.style.backgroundColor = 'transparent';
+    plate.style.backgroundImage = 'linear-gradient(180deg,' + stops.join(',') + ')';
+    plate.style[BF] = 'blur(20px) saturate(1.35) ' + (dark ? 'brightness(.78)' : 'brightness(1.08)');
+    plate.style.boxShadow = (shadow && shadow !== 'none' ? shadow + ', ' : '') + 'inset 0 0 0 1px rgba(255,255,255,' + (dark ? 0.16 : 0.5) + ')';
+  }
+  find();
+  if (!plate || plate.closest('[data-glass="off"]')) return;
+  apply();
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(apply, 150); }, { passive: true });
+  addEventListener('load', function () { apply(); setTimeout(apply, 1800); });
+})();
+
 (function () {
   var doc = document.documentElement;
   if (doc.dataset.motion === 'off' || !('animate' in Element.prototype)) return;
@@ -30,7 +95,7 @@
     var plate = null;
     for (var el = h1.parentElement; el && el !== hero; el = el.parentElement) {
       var cs = getComputedStyle(el);
-      if (alpha(cs.backgroundColor) > 0.6 && el.getBoundingClientRect().width < heroW * 0.985) plate = el;
+      if ((alpha(cs.backgroundColor) > 0.6 || el.classList.contains('k-glass')) && el.getBoundingClientRect().width < heroW * 0.985) plate = el;
     }
     var box = plate || h1.parentElement;
     var t = 120;
@@ -75,7 +140,9 @@
   function countUp(li, delay) {
     var walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT), node;
     while ((node = walker.nextNode())) {
-      var m = /(^|[^\d.,])(\d{1,3}(?:[ ,]\d{3})+|\d{2,5})(?![\d.,]?\d)/.exec(node.nodeValue);
+      // times ("7:30", "08:00 to 16:00", "7.30am", "8h30") and phone numbers are never counted
+      if (/\d\s?[:h]\s?\d{2}(?!\d)|\d[.:]\d{2}\s?(am|pm)\b|\b0\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/i.test(node.nodeValue)) continue;
+      var m = /(^|[^\d.,A-QS-Za-z])(\d{1,3}(?:[ ,]\d{3})+|\d{2,5})(?![\d.,]?\d)(?![A-Za-z]\d)/.exec(node.nodeValue);   // codes like "A30" or "30B2" stay put; prices like "R999" still count
       if (!m) continue;
       var raw = m[2], n = +raw.replace(/[ ,]/g, '');
       if (n < 10 || (n >= 1900 && n <= 2099 && raw.length === 4)) continue;   // years stay put

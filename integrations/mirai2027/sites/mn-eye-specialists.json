@@ -153,6 +153,7 @@
     "text": "We accept all major medical aids and cash. Most patients do not need a referral, but check with your medical aid first."
   },
   "offer": {
+    "launch": true,
     "package": "professional",
     "hosting": "business",
     "addOns": [

@@ -179,6 +179,7 @@
     "text": "Book a quiet room for the week, or the conference room for a meeting. Our host will help with arrangements and menus."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": [

@@ -89,6 +89,7 @@
     "text": "Send it to us, collect it at the counter or have it delivered to your door."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration", "Professional Photos"]

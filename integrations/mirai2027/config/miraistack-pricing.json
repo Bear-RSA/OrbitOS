@@ -154,7 +154,7 @@
       {
         "id": "sv-nightswitch",
         "name": "NightSwitch: every enquiry answered in a minute",
-        "price": 2500,
+        "price": 1250,
         "unit": "month",
         "why": "Web forms, WhatsApp, Instagram and Facebook messages and missed calls go into one inbox and get an answer within a minute, day or night."
       },
@@ -199,6 +199,8 @@
     ],
     "bySchema": {
       "AutoDealer": {
+        "package": { "price": 9999 },
+        "care": { "price": 799 },
         "includes": [
           "Custom design in your brand, with motion on phones and computers",
           "Every page written for your buyers, with local SEO",

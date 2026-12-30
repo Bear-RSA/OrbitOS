@@ -99,6 +99,7 @@
     "text": "The lodge sleeps up to 43 in double, twin and family suites. Call us and we will plan the dives and the rooms together."
   },
   "offer": {
+    "launch": true,
     "package": "professional",
     "hosting": "business",
     "addOns": ["Form Integration"]

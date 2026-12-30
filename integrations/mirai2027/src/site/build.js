@@ -90,9 +90,11 @@ function premiumOffer() {
   return o;
 }
 function premiumQuote(c) {
-  const o = premiumOffer(), pkg = o.package, care = o.care, lead = leadIdOf(c);
+  const o = premiumOffer(), lead = leadIdOf(c);
   // wording: the pack's own offer.includes / offer.why first, then the schema type's variant (AutoDealer), then the neutral default
   const variant = (o.bySchema || {})[c.schemaType] || {}, own = c.offer || {};
+  // a schema type can carry its own build and care price (dealers: R9,999 + R799)
+  const pkg = Object.assign({}, o.package, variant.package || {}), care = Object.assign({}, o.care, variant.care || {});
   const includes = Array.isArray(own.includes) && own.includes.length ? own.includes : variant.includes || pkg.includes;
   const why = x => (own.why || {})[x.id] || (variant.why || {})[x.id] || x.why || '';
   const unit = x => x.unit === 'month' ? 'a month' : x.monthly ? '+ ' + money(x.monthly) + ' a month' : 'once-off';
@@ -328,9 +330,11 @@ function render(c, a, w) {
   const pkg = PRICING.websitePackages.find(p => p.id === c.offer.package);
   const hostingPlan = PRICING.hosting.find(h => h.id === (c.offer.hosting || 'business'));
   const addOns = (c.offer.addOns || []).map(n => { const k = (n.name || n).toLowerCase(); const x = PRICING.addOns.find(a => a.name.toLowerCase() === k); if (!x) throw new Error(`${c.slug}: unknown add-on ${k}`); return x; });
-  const npo = c.offer.npo ? PRICING.offers.find(o => o.id === 'npo') : null;
+  // a percentage offer from the price list, off the website package only: NPO (30%) wins over the launch special (20%)
+  const deal = c.offer.npo ? PRICING.offers.find(o => o.id === 'npo') : c.offer.launch ? PRICING.offers.find(o => o.id === 'launch') : null;
+  const dealLabel = deal ? (deal.id === 'npo' ? 'Non-profit discount' : 'Launch special') : '';
   const subtotal = pkg.price + addOns.reduce((s, x) => s + x.price, 0);
-  const discount = npo ? Math.round(pkg.price * npo.value / 100) : 0;   // NPO discount applies to the website package
+  const discount = deal ? Math.round(pkg.price * deal.value / 100) : 0;
   const total = subtotal - discount;
   const issueHtml = issues.map((x, i) => `
     <div><button class="ms-issue" type="button" aria-expanded="${i === 0}" aria-controls="d-${i}"><span class="ms-n">${i + 1}</span><strong>${esc(x.title)}</strong>${ICON.chev}</button>
@@ -367,7 +371,7 @@ function render(c, a, w) {
         <tr><td>${esc(pkg.name)} website package<br><small>${esc(pkg.features.slice(0, 5).join(', '))}</small></td><td>${money(pkg.price)}</td></tr>
         ${addOns.map(x => `<tr><td>${esc(x.name)}</td><td>${money(x.price)}</td></tr>`).join('')}
         <tr><td>Hosting, ${esc(hostingPlan.name)} plan<br><small>SSL, daily backups, ${esc(String(hostingPlan.mailboxes))} mailboxes</small></td><td>${money(hostingPlan.price)}/mo</td></tr>
-        ${npo ? `<tr><td>Non-profit discount, ${npo.value}% off the website package</td><td>-${money(discount)}</td></tr>` : ''}
+        ${deal ? `<tr><td>${dealLabel}, ${deal.value}% off the website package</td><td>-${money(discount)}</td></tr>` : ''}
         <tr class="ms-total"><td>Once-off build</td><td>${money(total)}</td></tr>
       </tbody></table>
     </div>`}

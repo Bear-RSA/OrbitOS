@@ -116,10 +116,13 @@
 @keyframes k-fill { to { transform: none; } }
 .k-reel-toggle { top: auto; bottom: var(--k-rt-bottom, 14px); }
 
-/* P14 Phone Stage: on phones a poster hero becomes moving media on top and a solid brand card
-   overlapping it (type is never set over a busy photo on a phone). Tokens:
+/* P14 Phone Stage: on phones a poster hero becomes moving media on top and a brand card
+   overlapping it. Since 30 Dec 2026 the card is lifted well over the media (--k-stage-lift) and
+   motion.js P16 turns the part over the photo into frosted glass, fading to solid below it, so type
+   sits on blurred, tinted imagery, never directly on a busy photo. Tokens:
    --k-stage-media (height of the media, default 50svh), --k-stage-bg / --k-stage-ink (card colours),
-   --k-stage-overlap (default 44px), --k-stage-radius (default 14px). */
+   --k-stage-overlap (default 44px), --k-stage-lift (extra lift, default clamp(72px,16svh,140px); 0px for the old
+   look), --k-stage-radius (default 14px). */
 .k-proof { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .k-proof li { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; line-height: 1.15;
   background: var(--k-proof-bg, rgb(255 255 255 / .14)); color: inherit; border: 1px solid var(--k-proof-line, rgb(255 255 255 / .28)); }
@@ -129,12 +132,12 @@
   .k-poster.k-stage > .k-bg { position: relative; inset: auto; z-index: 0; height: var(--k-stage-media, 50svh); min-height: 300px; overflow: hidden; }
   .k-poster.k-stage > .k-scrim { inset: 0 0 auto; height: var(--k-stage-media, 50svh); min-height: 300px; z-index: 1;
     background: linear-gradient(180deg, color-mix(in oklab, var(--ink, #111) 55%, transparent) 0, transparent 30%, transparent 70%, color-mix(in oklab, var(--ink, #111) 35%, transparent)); }
-  .k-poster.k-stage > .k-wrap { position: relative; z-index: 3; margin-top: calc(var(--k-stage-overlap, 44px) * -1); padding: 26px 22px 24px; box-sizing: border-box;
+  .k-poster.k-stage > .k-wrap { position: relative; z-index: 3; margin-top: calc((var(--k-stage-overlap, 44px) + var(--k-stage-lift)) * -1); padding: 26px 22px 24px; box-sizing: border-box;
     width: calc(100% - 24px); border-radius: var(--k-stage-radius, 14px); background: var(--k-stage-bg, var(--ink, #111)); box-shadow: 0 18px 40px -22px rgb(0 0 0 / .5); }
   /* controls sit on the media, just above the card's overlap */
-  .k-poster.k-stage { --k-stage-mh: max(300px, var(--k-stage-media, 50svh)); --k-reel-dur: 4400ms; }
-  .k-poster.k-stage .k-vtoggle { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - 54px); bottom: auto; right: 12px; z-index: 4; }
-  .k-poster.k-stage .k-reel-bar { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - 34px); bottom: auto; --k-rb-x: 14px; }
+  .k-poster.k-stage { --k-stage-mh: max(300px, var(--k-stage-media, 50svh)); --k-reel-dur: 4400ms; --k-stage-lift: clamp(72px, 16svh, 140px); }
+  .k-poster.k-stage .k-vtoggle { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - var(--k-stage-lift) - 54px); bottom: auto; right: 12px; z-index: 4; }
+  .k-poster.k-stage .k-reel-bar { top: calc(var(--k-stage-mh) - var(--k-stage-overlap, 44px) - var(--k-stage-lift) - 34px); bottom: auto; --k-rb-x: 14px; }
 }
 
 /* Credits line for mood stock */

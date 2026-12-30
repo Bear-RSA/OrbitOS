@@ -172,6 +172,7 @@
     "text": "Call 031 825 2878 or 031 822 0997, or send a quote request with the shipment and route."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": [

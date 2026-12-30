@@ -87,6 +87,7 @@
     "text": "Whether you need immediate assistance or wish to discuss planning ahead, call us at any hour."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

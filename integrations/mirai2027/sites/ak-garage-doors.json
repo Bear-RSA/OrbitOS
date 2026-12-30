@@ -194,6 +194,7 @@
     "text": "Call or WhatsApp 072 216 1390, or send a quote request and we will get back to you."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": [

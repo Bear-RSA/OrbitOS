@@ -171,6 +171,7 @@
     "text": "Send us the date and the number of people, or call reservations on 031 366 0700."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": [

@@ -96,6 +96,7 @@
     "text": "Gift vouchers are available in the spa or online, for a treatment, a package or an amount you choose."
   },
   "offer": {
+    "launch": true,
     "package": "business",
     "hosting": "business",
     "addOns": ["Form Integration"]

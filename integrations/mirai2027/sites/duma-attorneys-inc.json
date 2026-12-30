@@ -90,6 +90,7 @@
     "text": "Call 031 301 0216 or request a consultation, and the firm will contact you."
   },
   "offer": {
+    "launch": true,
     "package": "professional",
     "hosting": "business",
     "addOns": ["Form Integration"]
