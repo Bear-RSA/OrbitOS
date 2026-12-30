@@ -1,0 +1,70 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.04 },
+  "images": [
+    {
+      "name": "dawn",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-comrades-dawn.jpg",
+      "alt": "Runners seen from behind on a country road at sunrise, the sky gold over the trees",
+      "sizes": "100vw",
+      "focus": "50% 62%",
+      "priority": true,
+      "mood": true,
+      "credit": { "what": "Comrades Marathon field at sunrise outside Pietermaritzburg", "by": "Upjav", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:2025_Comrades_Marathon_outside_Pietermaritzburg.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "sunrise",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-sunrise.jpg",
+      "alt": "The sun rising over the Indian Ocean, low waves running up a wet beach",
+      "sizes": "100vw",
+      "focus": "50% 55%",
+      "mood": true,
+      "credit": { "what": "Umhlanga sunrise over the sea", "by": "Greg Zaal (Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08450_(edited).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "promenade",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-promenade.jpg",
+      "alt": "A runner on the beachfront promenade between palms and the sea, a lighthouse in the distance",
+      "sizes": "100vw",
+      "focus": "62% 60%",
+      "mood": true,
+      "credit": { "what": "Umhlanga beachfront promenade", "by": "South African Tourism", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Umhlanga_beach_front,_KwaZulu-Natal,_South_Africa_(20519897181).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "coast",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-umdloti.jpg",
+      "alt": "A wooden-railed walkway above a sandy beach and rocky shore on the KwaZulu-Natal north coast",
+      "sizes": "100vw",
+      "focus": "60% 60%",
+      "mood": true,
+      "credit": { "what": "Umdloti beach walkway, KwaZulu-Natal", "by": "Ossewa", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Umdloti_(beach),_KwaZulu-Natal.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "road",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-comrades-road.jpg",
+      "alt": "Runners seen from behind on a road lined with tall gum trees",
+      "sizes": "100vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "credit": { "what": "Comrades Marathon runners near Cato Ridge", "by": "Upjav", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Runners_in_the_2026_Comrades_Marathon_near_Cato_Ridge.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "track",
+      "src": "sites/assets/stock/debra-ludgater-physiotherapy-track.jpg",
+      "alt": "The 800 metre start line painted on a red running track",
+      "sizes": "(min-width: 900px) 38vw, 100vw",
+      "focus": "55% 50%",
+      "mood": true,
+      "credit": { "what": "800 metres start line on an athletics track", "by": "Santeri Viinamäki", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:800_metres_track_running_start_line.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "debra",
+      "src": "https://www.debraludgaterphysio.co.za/wp-content/uploads/2016/01/debra.png",
+      "alt": "Debra Ludgater, smiling, in a white practice shirt",
+      "sizes": "(min-width: 900px) 360px, 70vw",
+      "crop": { "left": 0.14 },
+      "focus": "50% 30%",
+      "source": "client site https://www.debraludgaterphysio.co.za/ (428x561)"
+    }
+  ]
+}

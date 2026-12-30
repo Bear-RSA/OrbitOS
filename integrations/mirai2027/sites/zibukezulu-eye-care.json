@@ -1,0 +1,215 @@
+{
+  "slug": "zibukezulu-eye-care",
+  "name": "Zibukezulu Eye Care",
+  "domain": "zibukezulu.com",
+  "date": "30 December 2026",
+  "leadId": "w-zibukezulu-eye-care",
+  "deployName": "zibukezulu-preview",
+  "family": "health",
+  "schemaType": "Optician",
+  "brand": {
+    "primary": "#0078C0",
+    "logo": "sites/assets/stock/zibukezulu-eye-care-logo.png",
+    "source": "#0078C0 is the royal blue of the eye's outer stroke in the logo (14,138 px sampled with sharp); the logo's other colours are sky blue #84CCF0, orange #FC9018 and the black pupil. Logo: https://zibukezulu.com/wp-content/uploads/2024/05/logo2.png, 402 x 286 transparent PNG, the largest copy on the site, staged locally."
+  },
+  "seo": {
+    "title": "Optometrists in Durban, Pinetown, KwaDukuza and eMpangeni",
+    "description": "Eye tests, spectacles, contact lenses and licence screening at four KZN branches, plus a mobile eye clinic for schools, companies and rural areas."
+  },
+  "nav": [
+    ["#care", "Eye care"],
+    ["#clinic", "Mobile clinic"],
+    ["#branches", "Branches"],
+    ["#team", "Team"]
+  ],
+  "hero": {
+    "headline": "Optometrists in Durban and across KZN",
+    "lede": "Founded in Durban CBD in 2017. Eye tests, spectacles, contact lenses and licence certificate screening at four branches, and a mobile clinic that brings the eye test to schools, companies and rural areas.",
+    "facts": [
+      { "icon": "pin", "text": "Shop 5, Mercury House, 320 Anton Lembede Street, Durban" },
+      { "icon": "phone", "text": "031 944 4452" },
+      { "icon": "clock", "text": "Mon to Fri 08:30 to 16:30, Sat 08:30 to 12:30" }
+    ]
+  },
+  "cta": {
+    "primary": "Book an eye test",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 944 4452",
+    "formTitle": "Book an eye test",
+    "formLead": "Leave your name and number, pick a branch and say what the visit is for. That branch will call you back to set a time.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "branch", "label": "Which branch?", "type": "select", "options": [
+        "Durban CBD",
+        "Pinetown",
+        "KwaDukuza (Stanger)",
+        "eMpangeni",
+        "Mobile clinic for a school, company or community"
+      ] },
+      { "name": "visit", "label": "What is the visit for?", "type": "select", "options": [
+        "Eye test",
+        "Licence certificate screening",
+        "Spectacles or frames",
+        "Contact lenses",
+        "Something else"
+      ] }
+    ]
+  },
+  "services": {
+    "heading": "Eye care at every branch",
+    "navLabel": "Eye care",
+    "intro": "From a licence certificate screening to a comprehensive eye test, spectacles, contact lenses, diagnostics and referrals.",
+    "items": [
+      { "name": "Comprehensive eye test", "line": "A full check of your vision and the health of your eyes." },
+      { "name": "Licence certificate screening", "line": "The eye screening you need for your driving licence." },
+      { "name": "Spectacles", "line": "Your prescription, and frames from Ripple, Move, Guess, Roberto Cavalli, Timberland and many more." },
+      { "name": "Contact lenses", "line": "Prescribed and fitted at the branch." },
+      { "name": "Screening for eye disease", "line": "Cataracts, glaucoma, macular degeneration, colour vision defects and visual field defects." },
+      { "name": "Night vision for drivers", "line": "For drivers who travel long distances and at night." },
+      { "name": "Diagnostics and referrals", "line": "When something needs more than an eye test, you are referred on." }
+    ]
+  },
+  "extra": {
+    "id": "branches",
+    "fix": "branches",
+    "branches": [
+      { "name": "Durban CBD", "address": "Shop 5, Mercury House, 320 Anton Lembede Street, Durban, 4001", "phone": "031 944 4452" },
+      { "name": "Pinetown", "address": "Shop 9, Moodie Blue Centre, Pinetown, 3610", "phone": "031 944 4659" },
+      { "name": "KwaDukuza (Stanger)", "address": "Adams Medical Centre, 110 Hulett Street, KwaDukuza", "phone": "032 001 0064" },
+      { "name": "eMpangeni", "address": "Easyway Driving School, 6 Ngwelezane Road, Kuleka, eMpangeni", "phone": "067 443 4530" }
+    ]
+  },
+  "about": {
+    "heading": "Everyone has the right to sight",
+    "paras": [
+      "Zibukezulu Eye Care was founded in 2017 in Durban CBD. The team is made up of well-trained optometrists, front-of-house staff at each branch and a mobile clinic crew.",
+      "The practice's mission is to bridge the gap between private eye care and communities with little or no access to basic health care, through mobile eye clinics and outreach programmes."
+    ],
+    "people": [
+      { "name": "Ndumiso Zondi", "role": "Director" },
+      { "name": "Sibonelo Gema", "role": "Supervisor" },
+      { "name": "Nomvula Mathe", "role": "Optometrist" },
+      { "name": "Ndumiso Mdletshe", "role": "Optometrist" },
+      { "name": "Nomvuyo Ngema", "role": "Frontliner (Durban)" },
+      { "name": "Sicelo Sithole", "role": "Frontliner (Pinetown)" },
+      { "name": "Sipho Dlamini", "role": "Frontliner (Pinetown)" },
+      { "name": "Portia Mkize", "role": "Mobile Clinic Assistant" },
+      { "name": "Zamile Masango", "role": "Mobile Clinic Assistant" },
+      { "name": "Deshni Reddy", "role": "Frontliner (Stanger)" },
+      { "name": "Bathokozile Zondi", "role": "Web and Business Strategist" }
+    ]
+  },
+  "contact": {
+    "phone": "031 944 4452",
+    "whatsapp": "+27 73 440 2643",
+    "address": "Shop 5, Mercury House, 320 Anton Lembede Street, Durban, 4001",
+    "mapQuery": "Zibukezulu Eye Care, Mercury House, 320 Anton Lembede Street, Durban",
+    "hours": [["Mon to Fri", "08:30 to 16:30"], ["Saturday", "08:30 to 12:30"], ["Public holidays", "Closed"]]
+  },
+  "visit": {
+    "heading": "Four branches, one line",
+    "intro": "Durban CBD, Pinetown, KwaDukuza and eMpangeni keep the same hours. Tap a branch to call it."
+  },
+  "closing": {
+    "heading": "Book your eye test",
+    "text": "Call your nearest branch, WhatsApp the practice, or leave your number here and the branch will call you back."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "premium": true,
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Pages written for people looking for an optometrist, licence screening or a mobile eye clinic in Durban, Pinetown, KwaDukuza and eMpangeni, with local SEO",
+      "Eye test requests that reach the right branch with the patient's number and what the visit is for, plus mobile clinic requests from schools and companies",
+      "All four branches with their own tap-to-call numbers, hours and directions, and your services explained the way you would at the front desk",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, WhatsApp, Instagram and Facebook messages and missed calls to the branches go into one inbox and get a polite reply within a minute, even after 16:30 or while the optometrist is with a patient.",
+      "sv-ai-agents": "Answers the everyday questions on WhatsApp and the website at any hour (which branch is nearest, the hours, what a licence screening involves, how to book the mobile clinic), takes eye test requests and hands anything clinical to your optometrists.",
+      "sv-whatsapp-followups": "A friendly WhatsApp follow-up when an eye test request or a school or company's mobile clinic enquiry has not been answered, so fewer of them go elsewhere while they wait.",
+      "sv-booking-reminders": "Patients book an eye test at their branch from the website, Google or WhatsApp and get a confirmation and a reminder, and you can remind them when their next test is due.",
+      "sv-owner-report": "Every Monday one short report by email or WhatsApp: eye test requests per branch, mobile clinic enquiries, bookings and anything still waiting for a reply.",
+      "sv-integrations": "Connects the tools you already use, such as your practice system, diary and email, so patient and booking details are not typed twice across four branches."
+    }
+  },
+  "review": {
+    "visitor": "person in Durban, Pinetown, KwaDukuza or eMpangeni looking for an eye test or a licence screening",
+    "scoreBefore": 59,
+    "issues": [
+      {
+        "title": "None of the branch numbers can be tapped",
+        "pain": "Most people booking an eye test would rather phone. On a phone, a number that cannot be tapped has to be copied or remembered, and that is where many give up and ring someone else.",
+        "now": "The footer and the Contact page list a number for each branch, but none of them is a link. There is no tel: link anywhere on the homepage or the Contact page.",
+        "evidence": "\"Durban: 031 944 4452 Pinetown: 031 944 4659 Stanger: 032 001 0064\" as plain text; the homepage and Contact page HTML contain no tel: link.",
+        "fix": "Every branch has its own tap-to-call button on the new site, in the branch line, the footer and the first screen, and a Call and Book bar stays at the bottom of a phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The menu's Contact and Mobile Clinic links open 'File not found'",
+        "pain": "A visitor who taps Contact to find the nearest branch, or a school that taps Mobile Clinic to book a visit, lands on an error page and is likely to leave.",
+        "now": "The menu and footer link to zibukezulu.com/contact/ and zibukezulu.com/mobile-clinic/, which both return a 404 error page. The real pages only load at ?page_id=114 and ?page_id=124. The footer's Home link (/home/) is also a 404.",
+        "evidence": "<a href=\"https://zibukezulu.com/contact/\"> and <a href=\"https://zibukezulu.com/mobile-clinic/\">; both URLs return HTTP 404 \"File not found (404 error)\" on 30 December 2026.",
+        "fix": "One page with no dead links: the menu jumps straight to the eye care, mobile clinic, branches and team sections, and every branch and contact detail is on the page itself.",
+        "target": "contact"
+      },
+      {
+        "title": "On a phone, the first screen is the logo and a cut-off name",
+        "pain": "The first screen is where a visitor decides whether they are in the right place. It should say optometrist, where, and how to book.",
+        "now": "On a 390 px phone the logo fills the top half of the screen, then social icons and a menu button. The heading 'ZIBUKEZULU' runs off the right edge of the screen, and nothing says optometrist, which towns, or how to book.",
+        "evidence": "<h1 class=\"elementor-heading-title\">ZIBUKEZULU</h1> above 'EYE CARE' and 'Eye care with no borders.'; the page has no meta description.",
+        "fix": "The phone's first screen says optometrists in Durban and across KZN, shows the founding year, the four branches and the mobile clinic, and has Book an eye test, Call and WhatsApp buttons.",
+        "target": "mobile"
+      },
+      {
+        "title": "The eMpangeni branch is missing from the footer",
+        "pain": "People near eMpangeni who scan the footer for a branch see only Durban, KwaDukuza and Pinetown, and may think the nearest branch is an hour away.",
+        "now": "The Contact page lists four branches, including eMpangeni (067 443 4530), but the footer on every page lists only three addresses and three phone numbers.",
+        "evidence": "Contact page: \"eMpangeni Address: Easyway Driving School 6 Ngwelezane Rd, Kuleka, eMpangeni Phone: 067 443 4530\"; footer: LOCATIONS lists Durban, KwaDukuza and Pinetown only.",
+        "fix": "All four branches sit on one line from eMpangeni to Pinetown, each with its address, hours, directions and its own tap-to-call number, and all four are in the footer.",
+        "target": "branches"
+      },
+      {
+        "title": "There is no way to ask for an eye test online",
+        "pain": "Someone browsing in the evening has no way to ask for an appointment, so the request waits until they remember to phone, or goes to another practice.",
+        "now": "The only form on the site is the Mobile Clinic booking form for organisations ('Booking for: School, Company, Rural area, Other'). There is no eye test request for a person, and no email address anywhere on the site.",
+        "evidence": "<select> \"Booking for *\" with options School, Company, Rural area, Other on ?page_id=124; no mailto: link on any page.",
+        "fix": "A four-field eye test request (name, number, branch and what the visit is for) that reaches the right branch, with the mobile clinic as one of the choices.",
+        "target": "booking"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Shop 5, Mercury House, 320 Anton Lembede Street, Durban, 4001",
+    "contact": {
+      "name": "Ndumiso Zondi",
+      "role": "Director",
+      "salutation": "Dear Mr Zondi"
+    },
+    "contactRoute": "031 944 4452 (Durban branch) or WhatsApp +27 73 440 2643. Ndumiso Zondi is listed as Director on the About page, https://zibukezulu.com/?page_id=69.",
+    "headline": "Four branches, one tap away, for everyone looking for an eye test in KZN",
+    "subhead": "Four branches, a mobile clinic that reaches schools, companies and rural areas, and a team of eleven people named on your site. But no branch number can be tapped, the menu's Contact and Mobile Clinic links open error pages, and eMpangeni is missing from the footer.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at zibukezulu.com as a person in Durban, Pinetown, KwaDukuza or eMpangeni looking for an eye test would, on a phone.",
+      "Here is what stands between that person and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your mission line, that everyone has the right to sight regardless of economic or geographic factors, your four common visual defects, the mobile clinic story and your team with names and roles. All of it stays, and leads the page."
+    ],
+    "plan": [
+      "A first screen that says optometrists in Durban and across KZN, with your outreach photos moving behind it and Book an eye test, Call and WhatsApp buttons.",
+      "All four branches on one line from eMpangeni to Pinetown, each with its address, hours, directions and its own tap-to-call number.",
+      "Your services and the four common visual defects written like a brochure, and the mobile clinic explained for schools, companies and rural areas.",
+      "Your team of eleven with their photos and roles.",
+      "A four-field eye test request that reaches the right branch, and a designed footer with every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Eye test and mobile clinic requests arrive with the person's number, their branch and what the visit is for, so one call back can book them in." }
+    ]
+  }
+}

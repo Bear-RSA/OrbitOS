@@ -1,0 +1,197 @@
+{
+  "slug": "claire-moore-psychologist",
+  "name": "Claire Moore, Counselling Psychologist",
+  "domain": "clairemoore.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-claire-moore-counselling-psychologist-claire-moore-and-assoc",
+  "deployName": "claire-moore-preview",
+  "family": "health",
+  "schemaType": "MedicalBusiness",
+  "brand": {
+    "primary": "#5088a8",
+    "logo": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/Logo.png",
+    "source": "clairemoore.co.za has no logo (text only). The practice's own logo, CL Moore & Associates Inc. (Logo.png, 607x384, transparent) on clmoore-and-associates.co.za; blue #5088a8 sampled from its pixels (33,490 of the opaque pixels)."
+  },
+  "seo": {
+    "title": "Counselling Psychologist in Westville | Claire Moore",
+    "description": "Claire Moore, counselling psychologist, 12 Haven Road, Westville. Couples, families, addiction, depression, anxiety and trauma. Call 084 404 1140."
+  },
+  "nav": [
+    ["#help", "What Claire works with"],
+    ["#approach", "How she works"],
+    ["#about", "About Claire"],
+    ["#visit", "Find the practice"]
+  ],
+  "hero": {
+    "headline": "Counselling psychologist in Westville",
+    "lede": "Claire Moore sees individuals, couples and families at 12 Haven Road, for relationships, addiction, depression, anxiety, trauma and life issues.",
+    "facts": [
+      { "icon": "pin", "text": "12 Haven Road, Westville 3629" },
+      { "icon": "phone", "text": "084 404 1140" },
+      { "icon": "mail", "text": "admin@clma.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 084 404 1140",
+    "formTitle": "Ask for an appointment, privately",
+    "formLead": "Only your name and number are needed. You do not have to explain anything here. The practice will phone you back to find a time.",
+    "submit": "Send my request",
+    "dock": "Appointment",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Your phone number", "type": "tel", "auto": "tel" },
+      { "name": "topic", "label": "What it is about (optional)", "type": "select", "options": ["I would rather say on the phone", "Relationship or marriage", "Family or parenting", "Addiction", "Depression, anxiety or trauma", "A life issue"] },
+      { "name": "when", "label": "Best time to call you", "type": "select", "options": ["Any time", "Morning", "Afternoon"] }
+    ]
+  },
+  "services": {
+    "heading": "What Claire works with",
+    "navLabel": "What Claire works with",
+    "intro": "Claire tailors her approach to each person. These are the areas her practice describes.",
+    "items": [
+      { "name": "Marriage or couple therapy", "line": "Working through conflict, miscommunication and past hurts, and rebuilding trust." },
+      { "name": "LGBTQIA+ affirming and relationship therapy", "line": "An affirming space for self-acceptance and for relationships of every orientation and gender identity." },
+      { "name": "Family therapy", "line": "Fostering communication and understanding between family members and resolving conflict." },
+      { "name": "Parenting", "line": "Understanding and changing your responses to your child, with tailored parenting strategies." },
+      { "name": "Finding a lasting relationship", "line": "Changing the early patterns that shape who you choose and how you stay close." },
+      { "name": "Drugs and alcohol", "line": "Triggers and warning signs, thinking patterns, life skills and support structures." },
+      { "name": "Pornography", "line": "Understanding the patterns behind it, and talking about it with loved ones." },
+      { "name": "Over-eating", "line": "The beliefs and feelings behind eating, self-acceptance and realistic goals." },
+      { "name": "Depression, anxiety and trauma", "line": "Changing negative core beliefs and thinking patterns, coping strategies, and space to make sense of what happened." },
+      { "name": "Life issues", "line": "Dealing with a problem before it snowballs, and with what lies underneath it." },
+      { "name": "Ego state therapy and inner child work", "line": "Noticing which part of you takes over when triggered, and staying in your adult self." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "practice",
+    "fix": "practice",
+    "heading": "Also at the practice",
+    "intro": "Claire's practice, CL Moore & Associates Inc., is a counselling and clinical psychology practice at 12 Haven Road.",
+    "items": ["Raksha Singh, Registered Counselling Psychologist", "Vashnie Sithambaram, Clinical Psychologist", "Risuna Mathebula, Counselling Psychologist"]
+  },
+  "about": {
+    "heading": "About Claire",
+    "paras": [
+      "Claire qualified from the University of KwaZulu-Natal with her Masters degree (cum laude) in Counselling Psychology in 2000, and completed her internship at the Centre for Applied Psychology at the University of KZN in 2001.",
+      "Once qualified, she worked in London for three years in a drug rehabilitation centre, where she gained her passion for working with addictions. In 2004 she returned to South Africa and has been in private practice since then.",
+      "She has worked extensively with addictions of all kinds, and developed a second passion for marriage and relationship counselling.",
+      "She is eclectic in her therapeutic style and primarily uses Cognitive Analytic Therapy (CAT), Cognitive Behavioural Therapy (CBT), Transactional Analysis (TA), Ego State Therapy and Solution Focussed Therapy (SFT)."
+    ],
+    "people": [
+      { "name": "Claire Moore", "role": "Counselling Psychologist" }
+    ]
+  },
+  "contact": {
+    "phone": "084 404 1140",
+    "whatsapp": "060 342 1253",
+    "email": "admin@clma.co.za",
+    "address": "12 Haven Road (corner of Haven and Langford roads), Westville, Durban 3629",
+    "mapQuery": "12 Haven Road, Westville, Durban 3629"
+  },
+  "visit": {
+    "heading": "12 Haven Road, Westville",
+    "intro": "On the corner of Haven and Langford roads. Appointments are by arrangement: call first, or send a private request."
+  },
+  "closing": {
+    "heading": "When you are ready",
+    "text": "Send a private request or call 084 404 1140."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every area you work with written the way you explain it, with local SEO for Westville and Durban",
+      "A private appointment request that asks for no more than a name and a number, with tap-to-call on every screen",
+      "Your training, your approach and your colleagues at the practice set out plainly, within HPCSA rules",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp messages and missed calls to your cell land in one inbox and get a polite first reply within a minute, even while you are in session.",
+      "sv-ai-agents": "Answers enquiries on WhatsApp and the website at any hour with your address, how booking and medical aid payment work, takes appointment requests and hands anything personal or clinical to you.",
+      "sv-whatsapp-followups": "A gentle automatic WhatsApp follow-up when an appointment request has not been answered or a session was missed, so fewer people slip away before they start.",
+      "sv-booking-reminders": "Clients book from the website, Google and WhatsApp and get confirmations and reminders before each session, which cuts missed appointments.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests, sessions booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so appointment requests reach the diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "someone in Westville looking, privately and on a phone, for a psychologist to see about their marriage",
+    "scoreBefore": 47,
+    "issues": [
+      {
+        "title": "The number cannot be tapped, and does not dial as written",
+        "pain": "A person who has finally decided to call has to copy a number by hand. Written as +27 (084), it dials wrongly if typed in as shown, and many will give up.",
+        "now": "The practice mobile appears on the home and contact pages as plain text in a heading, with an extra 0 after the +27. There is no tap-to-call link anywhere on the site.",
+        "evidence": "<h3 class=\"second-title text-left\">+27 (084) 404 1140</h3>  |  no tel: link in the HTML of any page",
+        "fix": "Call 084 404 1140 is a tap-to-call button on the first phone screen, in the header and in a bar at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "There is no private way to ask for an appointment",
+        "pain": "Many people are not ready to explain themselves on the phone, or find you late at night. With no form and no email address, they have nowhere to leave their name.",
+        "now": "clairemoore.co.za has no email address and no enquiry form. The only forms on the page are the theme's search boxes. (Your newer practice site has both, but this site still says nothing about it.)",
+        "evidence": "<form class=\"form-search\" role=\"search\" ...> and <form role=\"search\" class=\"search search-form\" ...> are the only forms; no mailto: link",
+        "fix": "A four-field request that needs only a name and a number, with 'I would rather say on the phone' as the first choice, plus the practice email and WhatsApp.",
+        "target": "form"
+      },
+      {
+        "title": "Google is not told what you do, or where",
+        "pain": "Someone searching 'psychologist Westville' needs to see that you are one, in Westville. The home page gives Google only a name.",
+        "now": "The page title is 'Claire Moore'. The home page has no H1 heading and no meta description, and no social preview tags, so a WhatsApp share shows a bare link.",
+        "evidence": "<title>Claire Moore</title>; no <h1> on the home page; no <meta name=\"description\">; no og: tags",
+        "fix": "The new page is titled 'Counselling Psychologist in Westville', its first heading says the same, and every area you work with has its own heading.",
+        "target": "headline"
+      },
+      {
+        "title": "Out-of-date details and someone else's phone number",
+        "pain": "A careful reader notices small things. A stale year count, a misspelt suburb and a web designer's number in the menu make the practice look neglected, which is the opposite of what you want a nervous first-time client to feel.",
+        "now": "The About page says you have been in private practice 'for the last 8 years' (since 2004). The Contact page spells Westville 'Westviile'. The phone menu and the footer show 'Durban Web Design +2762 9303 450', and that link is broken.",
+        "evidence": "\"I have been in private practice for the last 8 years\"  |  \"Westviile, Durban 3629\"  |  Designed by <a href=\"www.durbanwebdesign.co.za\">Durban Web Design +2762 9303 450 </a>",
+        "fix": "The new page says 'in private practice since 2004', spells the address correctly, and the only numbers on it are yours.",
+        "target": "about"
+      },
+      {
+        "title": "The photos are of strangers, not of you",
+        "pain": "Choosing a psychologist is personal. Visitors see stock photos of other people, when your practice already has a professional shoot of you in your own rooms.",
+        "now": "The banners are stock photos (file names such as 'distraught-woman-lying-down-psychiatrist-s-couch-talking-her-therapist-scaled.jpg'). There is no photo of you anywhere on clairemoore.co.za.",
+        "evidence": "url('.../2023/04/distraught-woman-lying-down-psychiatrist-s-couch-talking-her-therapist-scaled.jpg')  |  url('.../2023/04/happy-young-gay-couple-sitting-together-sofa-looking-mobile-phone-scaled.jpg')",
+        "fix": "The new first screen moves through your own practice photos: you in your chair, a session in your room, you in the garden. No stock photos of people at all.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "12 Haven Road (corner of Haven and Langford roads), Westville, Durban 3629",
+    "contact": {
+      "name": "Claire Moore",
+      "role": "Counselling psychologist and practice owner (CL Moore & Associates Inc.)",
+      "salutation": "Dear Ms Moore"
+    },
+    "contactRoute": "Practice mobile 084 404 1140 (Contact page, http://clairemoore.co.za/contact/). Practice reception 031 266 6280, WhatsApp 060 342 1253 and admin@clma.co.za (https://clmoore-and-associates.co.za/).",
+    "headline": "More private appointment requests from people who search your name",
+    "subhead": "More than twenty years in private practice and a professional shoot of you in your own rooms. But clairemoore.co.za still shows strangers, a number that cannot be tapped and no private way to ask for an appointment.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at clairemoore.co.za as someone in Westville would, on a phone, looking privately for a psychologist to see about their marriage.",
+      "Here is what got between that person and an appointment request, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words about how you work, from 'we are all born with the potential for love, joy, peace and success' to the way you describe couples work and addiction. They are calm and specific, and worth putting at the front."
+    ],
+    "plan": [
+      "A first screen that says counselling psychologist in Westville, with your own photos, Request an appointment and Call under the thumb.",
+      "Every area you work with in its own place, grouped as relationships, addictions, depression, anxiety and trauma, and life issues, each with a private request button.",
+      "Your training and career, from UKZN in 2000 to private practice since 2004, stated as facts within HPCSA rules: no reviews, no claims.",
+      "A private request form that needs only a name and a number, plus how booking and medical aid payment work.",
+      "Your colleagues at CL Moore & Associates, and an address block with a map and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests reach the practice with a name, a number and the best time to call, and nothing more unless the person chooses to say it." }
+    ]
+  }
+}

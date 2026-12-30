@@ -1,0 +1,253 @@
+{
+  "slug": "fiddlers-rest",
+  "researchSlug": "fiddler-s-rest-bed-and-breakfast",
+  "name": "Fiddler's Rest Bed and Breakfast",
+  "domain": "fiddlersrest.co.za",
+  "date": "30 December 2026",
+  "deployName": "fiddlers-rest-preview",
+  "leadId": "w-fiddler-s-rest-bed-and-breakfast",
+  "family": "hospitality",
+  "schemaType": "BedAndBreakfast",
+  "brand": {
+    "primary": "#34751f",
+    "logo": "sites/assets/stock/fiddlers-rest-logo.png",
+    "logoOnDark": false,
+    "source": "Logo green #34751f is the average of the green pixels in their own logo file (logo-2012.gif: the fiddler figure, the shamrock and the FIDDLERS REST lettering). Their site's nav bar uses a darker #193e09, the base for the garden-green field. The logo is the GIF in the homepage header (402 x 153), the only logo file they publish. Their GIF has no transparency and fades into a photo on its right edge, so the staged copy (sites/assets/stock/fiddlers-rest-logo.png) keeps only the green ink of http://fiddlersrest.co.za/logo-2012.gif on a transparent ground; nothing else is changed."
+  },
+  "seo": {
+    "title": "Fiddler's Rest: bed and breakfast in Morningside, Durban",
+    "description": "A four-star graded B&B in a 1950s mansion with tropical gardens and a pool, at 11 Havelock Crescent, Morningside, Durban, beside Mitchell Park."
+  },
+  "nav": [
+    [
+      "#house",
+      "The house"
+    ],
+    [
+      "#rooms",
+      "Rooms"
+    ],
+    [
+      "#area",
+      "The area"
+    ],
+    [
+      "#visit",
+      "Contact"
+    ]
+  ],
+  "hero": {
+    "headline": "A mansion bed and breakfast in Morningside, Durban",
+    "lede": "A grand 1950s English-style house in lush tropical gardens, beside Mitchell Park, kept by Lilian and Tony Fisher since 1986.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "11 Havelock Crescent, Morningside, Durban"
+      },
+      {
+        "icon": "phone",
+        "text": "031 209 8928 or 082 486 7542"
+      },
+      {
+        "icon": "mail",
+        "text": "enq@fiddlersrest.co.za"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Ask for a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 209 8928",
+    "formTitle": "Ask for a room",
+    "formLead": "Tell us when you arrive and how many of you there are, and Lilian or Tony replies with what is free and the rate.",
+    "submit": "Send my room enquiry",
+    "dock": "Ask for a room",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone or email",
+        "type": "text",
+        "auto": "tel"
+      },
+      {
+        "name": "arrive",
+        "label": "Arrival date",
+        "type": "date"
+      },
+      {
+        "name": "guests",
+        "label": "Guests",
+        "type": "select",
+        "options": [
+          "1 adult",
+          "2 adults",
+          "2 adults and children",
+          "3 or 4 adults",
+          "A larger group",
+          "Not sure yet"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "heading": "Four ways to stay",
+    "navLabel": "Rooms",
+    "intro": "Two garden suites, a garden cottage and an inside suite. All rooms are elegantly decorated and equipped with TV, a tea and coffee tray, fridge, hairdryer and air conditioning.",
+    "items": [
+      {
+        "name": "Two garden suites",
+        "line": "Both with private entrances leading onto a beautiful private garden. One has a queen size bed; the other has two twin beds or a king size bed."
+      },
+      {
+        "name": "The garden cottage",
+        "line": "Surrounded by lush tropical gardens, overlooking the swimming pool: a double bedroom with a queen size bed, a fully equipped kitchen and a lounge and dining area with a double sleeper couch. Suitable for self catering or long term stays."
+      },
+      {
+        "name": "The inside suite",
+        "line": "Two adjoining rooms sharing one bathroom, one with a queen size bed and one with a double bed; an extra single bed can be added. A wonderful view of the garden and pool, overlooking Mitchell Park."
+      },
+      {
+        "name": "By arrangement",
+        "line": "Local transfers, phone and fax, ADSL and wireless internet, and laundry."
+      }
+    ]
+  },
+  "about": {
+    "heading": "A 1950s mansion with a story",
+    "paras": [
+      "Fiddler's Rest is a 1950s mansion built by Hilton Rich, who owned Beechway Motors. It was then bought by Raoul Goldman, Mayor of Durban at the time.",
+      "The present owners, popular Irish musician Tony and his wife Lilian, took over in 1986. The property overlooks Durban's famous Mitchell Park and is next to King's House, the State President's home when he is in Durban."
+    ],
+    "people": [
+      {
+        "name": "Lilian Fisher",
+        "role": "Owner and host"
+      },
+      {
+        "name": "Tony Fisher",
+        "role": "Owner and host"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 209 8928",
+    "email": "enq@fiddlersrest.co.za",
+    "address": "11 Havelock Crescent, Morningside, Durban, 4001",
+    "mapQuery": "Fiddler's Rest, 11 Havelock Crescent, Morningside, Durban",
+    "sources": "All from fiddlersrest.co.za, fetched 30 Dec 2026: index.htm (grand English style mansion, lush tropical gardens, abundant bird life, upper Morningside, distances list, 4-star TGCSA badge images/4_stars.gif + images/tourism_logo.gif), accommodation.htm (room equipment, by arrangement, the four units, breakfast in the dining-room, pool), about.htm (history, Tony and Lilian since 1986, Mitchell Park, King's House, rates on request, children welcome, B&B Sure, FEDHASA, KWABABA, NAA-SA), contact.htm (Lilian or Tony Fisher, 031 209 8928, 082 486 7542, +27 31 2098928, enq@fiddlersrest.co.za, address, GPS 29 49' 24.07\" S 31 00' 37.92\" E), area.htm (distances), directions.htm (routes from King Shaka, N3, South and North Coast). No WhatsApp number, no hours and no rates are published on their own site."
+  },
+  "visit": {
+    "heading": "11 Havelock Crescent",
+    "intro": "Upper Morningside, just round the bend going up Havelock Crescent, opposite Mitchell Park."
+  },
+  "closing": {
+    "heading": "Stay at Fiddler's Rest",
+    "text": "Ask for a room, or call Lilian or Tony on 031 209 8928 or 082 486 7542. Rates are available on request."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Your house, its history, the four units, garden and pool written up like a brochure, with local SEO for Morningside and Durban",
+      "Room enquiries with arrival date and number of guests, straight to your inbox, with no out-of-date year lists",
+      "Both phone numbers tap-to-call on every page, and directions from King Shaka and the N3 one tap away",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Room enquiries from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even late at night when an overseas guest or a match-weekend visitor writes.",
+      "sv-ai-agents": "Answers guests' questions about the suites, the cottage, parking, the pool and how far Florida Road or Moses Mabhida is, on WhatsApp and the website at any hour, and hands booking requests to Lilian and Tony.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for room enquiries and quotes nobody answered, so fewer guests book somewhere else while they wait.",
+      "sv-booking-reminders": "Guests request stays from the website, Google and WhatsApp, with confirmations and arrival reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the booking sites you list on and the tools you already pay for, so guest details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "a sports fan, conference delegate or family looking for a B&B in Morningside, on a phone",
+    "scoreBefore": 34,
+    "issues": [
+      {
+        "title": "Your phone number is not on the home page",
+        "pain": "A guest on a phone who wants to ask about a room cannot see a number on your home page, let alone tap it. They have to find the contact page, then copy the number by hand. Many go back to Google and call the next B&B instead.",
+        "now": "The home page has no phone number or email at all. On the contact page both numbers are plain text; there is not one tap-to-call link anywhere on the site.",
+        "evidence": "index.htm: no '031' or '082' and no 'mailto:'  |  0 'tel:' links across all 8 pages  |  contact.htm: 'Local Telephone: 031 209 8928 082 486 7542' as plain text",
+        "fix": "Both numbers are tap-to-call wherever they appear, Call sits beside Ask for a room on the first screen, and a sticky Call bar follows guests down the page on phones.",
+        "target": "call"
+      },
+      {
+        "title": "Your booking form stops at 2021",
+        "pain": "A guest planning a stay in 2027 opens your enquiry form and finds the arrival and departure years only go to 2021. Most will assume the B&B has closed or the form no longer works, and leave.",
+        "now": "The contact form's arrival and departure date pickers offer the years 2019, 2020 and 2021 only, in three drop-downs each for day, month and year.",
+        "evidence": "contact.htm <form name=\"frm335\" action=\"form.php\">: year options '2019', '2020', '2021' for both Arrival Date and Departure Date",
+        "fix": "Ask for a room opens a four-field enquiry on the same page: name, phone or email, a real date picker for arrival, and the number of guests.",
+        "target": "booking"
+      },
+      {
+        "title": "The site does not fit a phone",
+        "pain": "Most guests look on their phone first. Your pages are a fixed 800 pixel table, so a phone shows them shrunk to unreadable 9-point text that has to be pinched and dragged.",
+        "now": "The home page is built from 13 nested tables with no mobile viewport tag, and the first thing under the logo is a COVID-19 banner. It was last changed in April 2020.",
+        "evidence": "13 <table> tags on index.htm  |  no <meta name=\"viewport\">  |  <img src=\"http://fiddlersrest.co.za/covid-19.png\">  |  Last-Modified: Fri, 03 Apr 2020",
+        "fix": "The new site is built for phones first: on a 390 pixel screen it opens on your own photographs moving gently, then the heading, three facts, Ask for a room and Call, all inside the first screen.",
+        "target": "mobile"
+      },
+      {
+        "title": "Guests are told about an airport that closed in 2010",
+        "pain": "Visitors flying in land at King Shaka. A home page that still lists 'Durban International Airport' tells them the site has not been looked at in years, which undersells a house that is clearly well kept.",
+        "now": "The home page lists 'Durban International Airport (20 mins)'. Your own directions page already gives the route from King Shaka International Airport.",
+        "evidence": "index.htm: 'Durban International Airport (20 mins)'  |  directions.htm: 'Directions from King Shaka International Airport / North Coast'",
+        "fix": "The area section uses the distances from your own area page, and the visit block gives the King Shaka and N3 routes in short, with a map and a directions button.",
+        "target": "map"
+      },
+      {
+        "title": "Your story and your grading are hidden",
+        "pain": "The best reasons to choose you (a mansion once owned by a Mayor of Durban, hosts since 1986, a four-star grading) sit on an inner page or in a small badge. A guest comparing B&Bs on a phone never sees them, and the page has no heading for Google to read.",
+        "now": "The home page has no H1 and no page description. The history is only on the About page, and the grading is a 100 pixel GIF of four stars.",
+        "evidence": "0 <h1> on index.htm  |  <meta name=\"description\" content=\"\">  |  <img src=\"images/4_stars.gif\" width=\"100\" height=\"20\">",
+        "fix": "The first screen says it in a real heading, 'A mansion bed and breakfast in Morningside, Durban', with your four-star grading and 'hosts since 1986' right under it, and the house's story has its own section.",
+        "target": "headline"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "11 Havelock Crescent, Morningside, Durban, 4001",
+    "contact": {
+      "name": "Lilian and Tony Fisher",
+      "role": "Owners and hosts (named on the contact and about pages)",
+      "salutation": "Dear Lilian and Tony"
+    },
+    "contactRoute": "enq@fiddlersrest.co.za or 031 209 8928 / 082 486 7542, all on http://fiddlersrest.co.za/contact.htm ('Please contact Lilian or Tony Fisher'); history and ownership since 1986 on http://fiddlersrest.co.za/about.htm.",
+    "headline": "More direct room enquiries from a website as gracious as the house",
+    "subhead": "Fiddler's Rest is a four-star graded mansion with a real story, lovely gardens and good photographs. The website still shows a COVID-19 banner, has no phone number on the home page and a booking form that stops at 2021.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at fiddlersrest.co.za as a sports fan, conference delegate or family looking for a B&B in Morningside would, on a phone.",
+      "Your house, your photographs and your story are worth keeping. Here is what stands between that guest and a direct booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photographs of the house, the lounge with the guitars, the bedrooms, the garden and the pool are professional, and the house's story (Hilton Rich, Raoul Goldman, and the two of you since 1986) is one no other Morningside B&B can tell. We keep all of it and give it a proper stage."
+    ],
+    "plan": [
+      "A first screen that moves through your own photographs, says 'A mansion bed and breakfast in Morningside, Durban', and puts Ask for a room and Call under the thumb.",
+      "The house's story, your four-star grading and memberships in one place.",
+      "Your two garden suites, the garden cottage and the inside suite written up like a brochure, with the bedroom photographs in a swipe row on phones.",
+      "The garden, pool and breakfast, and everything nearby from your area page, from Mitchell Park to Moses Mabhida.",
+      "A four-field room enquiry with a real date picker, both numbers tap-to-call, and a footer with the map, directions and contacts."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Room enquiries arrive with the guest's arrival date and party size, so you can reply with what is free and the rate in one message."
+      }
+    ]
+  }
+}

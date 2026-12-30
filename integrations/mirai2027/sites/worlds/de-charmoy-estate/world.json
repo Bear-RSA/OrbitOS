@@ -1,0 +1,183 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 1.03,
+  "contrast": 1.03,
+  "brightness": 1
+ },
+ "images": [
+  {
+   "name": "birdcage",
+   "src": "sites/assets/own/de-charmoy-estate-birdcage.jpg",
+   "alt": "A gold birdcage arch filled with roses and gypsophila on the lawn, white-draped cocktail tables and a white gazebo behind, set up for a garden ceremony",
+   "sizes": "100vw",
+   "priority": true,
+   "focus": "40% 80%",
+   "source": "client site, /wedding-venue (rotated, cropped)"
+  },
+  {
+   "name": "tent",
+   "src": "https://static.wixstatic.com/media/a475bd_73e81f7ba313436783b5510f518443df~mv2.jpg",
+   "alt": "A wedding reception under a white tent: round tables in white linen, white chairs, glasses and roses, a hedge wall at the far end",
+   "sizes": "100vw",
+   "focus": "50% 60%",
+   "source": "client site, homepage slideshow"
+  },
+  {
+   "name": "gazebo",
+   "src": "https://static.wixstatic.com/media/a475bd_2e0bf59eed964b44a6f9d85ae0c9c2e7~mv2.jpg",
+   "alt": "A white gazebo under a large tree on a paved terrace, the valley and cane fields beyond at dusk",
+   "sizes": "100vw",
+   "focus": "55% 55%",
+   "source": "client site, /copy-of-faq"
+  },
+  {
+   "name": "aisle",
+   "src": "sites/assets/own/de-charmoy-estate-aisle.jpg",
+   "alt": "A brick path through tropical planting under arches of white draped fabric, leading to a tent on the lawn",
+   "sizes": "100vw",
+   "focus": "50% 55%",
+   "source": "client site, /wedding-venue (rotated)"
+  },
+  {
+   "name": "verandah",
+   "src": "https://static.wixstatic.com/media/a475bd_f04cd7ee92a0499dbbdbffc091d9a7b8~mv2.jpg",
+   "alt": "The long black-and-white checkered verandah of Hilltop House, with green leaves in the foreground",
+   "sizes": "100vw",
+   "focus": "62% 60%",
+   "source": "client site, /wedding-venue"
+  },
+  {
+   "name": "reception",
+   "src": "https://static.wixstatic.com/media/a475bd_73e81f7ba313436783b5510f518443df~mv2.jpg",
+   "alt": "Round reception tables in white linen with roses and white chairs under a tent",
+   "sizes": "(min-width: 900px) 46vw, 100vw",
+   "max": 1440,
+   "focus": "45% 70%",
+   "source": "client site, homepage slideshow"
+  },
+  {
+   "name": "dance",
+   "src": "https://static.wixstatic.com/media/a475bd_f704b5e69a9a4c78b25590d28e150900~mv2.jpg",
+   "alt": "A black-and-white photograph of a couple's first dance in the Boma under chandeliers, guests at their tables",
+   "sizes": "(min-width: 900px) 26vw, 60vw",
+   "focus": "45% 55%",
+   "source": "client site, /venues (Boma)"
+  },
+  {
+   "name": "checker",
+   "src": "https://static.wixstatic.com/media/a475bd_f04cd7ee92a0499dbbdbffc091d9a7b8~mv2.jpg",
+   "alt": "The black-and-white checkered verandah of Hilltop House",
+   "sizes": "(min-width: 900px) 30vw, 80vw",
+   "max": 1440,
+   "focus": "70% 60%",
+   "source": "client site, /wedding-venue"
+  },
+  {
+   "name": "ceremony",
+   "src": "sites/assets/own/de-charmoy-estate-birdcage.jpg",
+   "alt": "A gold birdcage arch of roses on the lawn set for a garden ceremony",
+   "sizes": "(min-width: 900px) 30vw, 80vw",
+   "max": 1440,
+   "focus": "40% 60%",
+   "source": "client site, /wedding-venue"
+  },
+  {
+   "name": "valley",
+   "src": "https://static.wixstatic.com/media/a475bd_ed0a4ff89e5b4480b492b19d3f508385~mv2.jpg",
+   "alt": "The estate lawn and tall palms at sunrise, light breaking through the trees",
+   "sizes": "(min-width: 900px) 30vw, 80vw",
+   "focus": "45% 55%",
+   "source": "client site, /venues (Hilltop House and gardens)"
+  },
+  {
+   "name": "suite",
+   "src": "https://static.wixstatic.com/media/a475bd_edaa94701f3341dda12a61ef2670c9ef~mv2.jpg",
+   "alt": "A guest room with a dark wood four-poster bed under white netting, floral linen and a leather armchair",
+   "sizes": "(min-width: 900px) 30vw, 80vw",
+   "max": 1440,
+   "focus": "45% 55%",
+   "source": "client site, /copy-of-faq-1"
+  },
+  {
+   "name": "hilltop",
+   "src": "https://static.wixstatic.com/media/a475bd_18158f3c8f314c9ca4e1fa2be4464f05~mv2.jpg",
+   "alt": "Hilltop House on its lawn under the trees",
+   "sizes": "(min-width: 900px) 40vw, 80vw",
+   "focus": "50% 60%",
+   "source": "client site, /venues"
+  },
+  {
+   "name": "bomain",
+   "src": "https://static.wixstatic.com/media/a475bd_0b9938ec9d694152bd0e1252f95b2e2d.jpg",
+   "alt": "The Boma's timber roof, chandeliers and decked floor",
+   "sizes": "(min-width: 900px) 40vw, 80vw",
+   "focus": "40% 55%",
+   "source": "client site, homepage slideshow"
+  },
+  {
+   "name": "lounge",
+   "src": "https://static.wixstatic.com/media/a475bd_e3bcd7a59e504ce48cc9a2f7f53e1e47~mv2.jpg",
+   "alt": "A lounge corner with red leather sofas and a timber coffee table under the Boma roof, glass walls onto the garden",
+   "sizes": "(min-width: 900px) 20vw, 50vw",
+   "source": "client site, /venues (Boma)"
+  },
+  {
+   "name": "night",
+   "src": "https://static.wixstatic.com/media/a475bd_fb04934538014a0285eca69c244591d4~mv2.jpg",
+   "alt": "A thatched building lit by lanterns at dusk, a bench among tall tropical plants in the courtyard",
+   "sizes": "(min-width: 900px) 20vw, 50vw",
+   "source": "client site, /venues (Boma)"
+  },
+  {
+   "name": "founders",
+   "src": "https://static.wixstatic.com/media/a475bd_a10b0b34ad7241a1bc46ca9c7b1a4659~mv2.jpg",
+   "alt": "Bernard and Cathy de Charmoy, smiling, his arm around her shoulder",
+   "sizes": "(min-width: 900px) 20vw, 40vw",
+   "focus": "50% 40%",
+   "source": "client site, homepage"
+  },
+  {
+   "name": "pool",
+   "src": "https://static.wixstatic.com/media/a475bd_c26eb60553c143ad81996ad9476f4ceb~mv2.jpg",
+   "alt": "The pool lit turquoise at night, a timber deck and a guest house with warm lit windows",
+   "sizes": "(min-width: 900px) 50vw, 100vw",
+   "focus": "60% 60%",
+   "source": "client site, /wedding-venue"
+  },
+  {
+   "name": "room",
+   "src": "https://static.wixstatic.com/media/a475bd_edaa94701f3341dda12a61ef2670c9ef~mv2.jpg",
+   "alt": "A four-poster bed under white netting in one of the guest rooms",
+   "sizes": "(min-width: 900px) 24vw, 60vw",
+   "max": 1440,
+   "focus": "40% 55%",
+   "source": "client site, /copy-of-faq-1"
+  },
+  {
+   "name": "garden",
+   "src": "https://static.wixstatic.com/media/a475bd_1e3883f065a847eaabfbe547a421b065~mv2.jpg",
+   "alt": "White chairs and tables beside curving paths through low dark-leaved and red planting in the Chocolate Garden",
+   "sizes": "(min-width: 900px) 46vw, 100vw",
+   "max": 1440,
+   "focus": "50% 55%",
+   "source": "client site, /coffee-shop slideshow"
+  },
+  {
+   "name": "tortoises",
+   "src": "https://static.wixstatic.com/media/a475bd_ab01faed99464050ab3ad6e1bab3e58f~mv2.jpg",
+   "alt": "Two giant tortoises on dry leaves, a white duck behind them",
+   "sizes": "(min-width: 900px) 20vw, 50vw",
+   "focus": "45% 60%",
+   "source": "client site, /blog"
+  },
+  {
+   "name": "dusk",
+   "src": "https://static.wixstatic.com/media/a475bd_55b4250ffc4141babd46c8771b3a2ebb.jpg",
+   "alt": "The estate entrance at dusk under a pink sky: the reception building and the original homestead lit up, a brick drive curving round a lawn",
+   "sizes": "100vw",
+   "focus": "50% 70%",
+   "source": "client site, homepage slideshow"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.94,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "portrait",
+      "src": "https://ml-attorneys.co.za/images/2048%2C2707x3659%2B157%2B0/21687331/WhatsAppImage2025-12-11at14.20.15_372864b6-JYYnAYf_IyoQ_03WkeSYAQ.jpg",
+      "alt": "Lindokuhle Michael Myeni, founder of ML Attorneys Inc, in a dark suit and blue tie, arms folded, in front of a framed photograph of a Nguni bull",
+      "sizes": "100vw",
+      "priority": true,
+      "source": "client site ml-attorneys.co.za (about us)",
+      "focus": "55% 36%"
+    },
+    {
+      "name": "skyline",
+      "src": "sites/assets/stock/ml-attorneys-skyline.jpg",
+      "alt": "Durban's city centre towers seen across the yacht basin on a clear morning",
+      "sizes": "100vw",
+      "mood": true,
+      "credit": {
+        "what": "Durban city centre from the yacht basin",
+        "by": "South African Tourism",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Harbour,_Durban,_KwaZulu-Natal,_South_Africa_(19892731713).jpg",
+        "via": "Wikimedia Commons"
+      },
+      "focus": "45% 55%"
+    },
+    {
+      "name": "cityhall",
+      "src": "sites/assets/stock/ml-attorneys-cityhall.jpg",
+      "alt": "The dome of Durban City Hall between palm trees under a blue sky",
+      "sizes": "100vw",
+      "crop": {
+        "bottom": 0.22
+      },
+      "mood": true,
+      "credit": {
+        "what": "Durban City Hall",
+        "by": "Mister-E",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_TownHall.jpg",
+        "via": "Wikimedia Commons"
+      },
+      "focus": "50% 30%"
+    },
+    {
+      "name": "desk",
+      "src": "https://ml-attorneys.co.za/images/960%2C960x1158%2B0%2B61/22692942/WhatsAppImage2026-01-26at13.22.16-bN7khDkkRr5vI_D5Gjy5Cg.jpeg",
+      "alt": "Lindokuhle Michael Myeni in his court gown at his desk, reading a bound volume with a pen in hand",
+      "sizes": "(min-width: 900px) 440px, 88vw",
+      "source": "client site ml-attorneys.co.za (about us)"
+    },
+    {
+      "name": "founder",
+      "src": "https://ml-attorneys.co.za/images/2048%2C2707x3659%2B157%2B0/21687331/WhatsAppImage2025-12-11at14.20.15_372864b6-JYYnAYf_IyoQ_03WkeSYAQ.jpg",
+      "alt": "Lindokuhle Michael Myeni, founder of ML Attorneys Inc, arms folded, in a dark suit and blue tie",
+      "sizes": "(min-width: 900px) 460px, 92vw",
+      "crop": {
+        "top": 0.18,
+        "bottom": 0.12
+      },
+      "source": "client site ml-attorneys.co.za (about us)"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "westville-bandb",
+  "researchSlug": "westville-b-and-b",
+  "name": "Westville B&B",
+  "domain": "westvillebandb.co.za",
+  "date": "30 December 2026",
+  "deployName": "westville-bandb-preview",
+  "leadId": "w-westville-bandb-westville-bed-and-breakfast-and-conference-c",
+  "family": "hospitality",
+  "schemaType": "BedAndBreakfast",
+  "brand": {
+    "primary": "#678234",
+    "logo": "https://westvillebandb.co.za/wp-content/uploads/2018/09/logo_dark.png",
+    "logoOnDark": false,
+    "source": "Leaf green #678234 is the average of the green pixels in their own logo file (logo_dark.png, the butterfly leaves and 'b&b'); the 'Westville' wordmark is charcoal #242021 and the ampersand red #9c2b01. Logo is the transparent PNG from the homepage header."
+  },
+  "seo": {
+    "title": "Westville B&B: art-themed 5-star B&B, Westville, Durban",
+    "description": "Six en-suite rooms named after the artists whose work hangs in them, a sub-tropical garden and pool, at 8A Haven Road, Westville, Durban."
+  },
+  "nav": [
+    ["#rooms", "Rooms"],
+    ["#breakfast", "Breakfast"],
+    ["#awards", "Awards"],
+    ["#visit", "Contact"]
+  ],
+  "hero": {
+    "headline": "Art-themed five-star B&B in Westville, Durban",
+    "lede": "Six en-suite rooms, each named after the artist whose work hangs in it, in a sub-tropical garden with a pool.",
+    "facts": [
+      { "icon": "pin", "text": "8A Haven Road, Westville, Durban" },
+      { "icon": "phone", "text": "083 447 3520 or 031 266 5867" },
+      { "icon": "mail", "text": "info@westvillebandb.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Ask for a room",
+    "primaryHref": "#enquire",
+    "secondary": "Call 083 447 3520",
+    "formTitle": "Ask for a room",
+    "formLead": "Tell us when you arrive and for how long, and we reply with the rooms free on your dates and the rate.",
+    "formNote": "Prefer to book straight away? Use the online booking page for live availability.",
+    "submit": "Send my room enquiry",
+    "dock": "Ask for a room",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or email", "type": "text", "auto": "tel" },
+      { "name": "arrive", "label": "Arrival date", "type": "date" },
+      { "name": "nights", "label": "Nights", "type": "select", "options": ["1 night", "2 nights", "3 nights", "4 to 6 nights", "A week or longer", "Not sure yet"] }
+    ]
+  },
+  "services": {
+    "heading": "Five rooms named for five painters",
+    "navLabel": "Rooms",
+    "intro": "Each room is named after the artist's work portrayed in it: Vettriano, Gauguin, Behrens, Monet and Wachtmeister. There are 6 rooms in total, en-suite rooms and family suites.",
+    "items": [
+      { "name": "En-suite bathroom", "line": "In every room." },
+      { "name": "Free Wi-Fi", "line": "In every room." },
+      { "name": "Air conditioning", "line": "In every room." },
+      { "name": "TV with its own decoder and the DStv hotel package", "line": "In every room." },
+      { "name": "Tea and coffee facilities, bar fridge", "line": "In every room." },
+      { "name": "Complimentary toiletries, hairdryer, iron and ironing board", "line": "In every room." },
+      { "name": "Self-catering, B&B, or B&B with kitchen facilities", "line": "Say which you prefer when you book." },
+      { "name": "Laundry, dry cleaning collected and delivered, airport transfers and tours", "line": "Arranged for you." }
+    ]
+  },
+  "about": {
+    "heading": "Emma and Nic Jacobs",
+    "paras": [
+      "Emma and Nic Jacobs invite you to stay at their 5-star Bed & Breakfast in the heart of Westville. Whether you are in Durban as a tourist, for a wedding or a sporting event, on business or for a conference, it is meant to be the ultimate home away from home.",
+      "Most guests are corporate travellers; weekends and holidays bring families and holiday-makers from all around the world. Children are welcome."
+    ],
+    "people": [
+      { "name": "Emma Jacobs", "role": "Co-owner and host" },
+      { "name": "Nic Jacobs", "role": "Co-owner and host" }
+    ]
+  },
+  "contact": {
+    "phone": "083 447 3520",
+    "email": "info@westvillebandb.co.za",
+    "address": "8A Haven Road, Westville, Durban",
+    "mapQuery": "Westville B&B, 8A Haven Road, Westville, Durban",
+    "hours": [
+      ["Bookings office", "07:00 to 19:00"],
+      ["Check-in", "14:00 to 19:00"],
+      ["Breakfast, daily", "07:00 to 09:00"],
+      ["Check-out", "Before 10:00"]
+    ],
+    "sources": "All from westvillebandb.co.za, fetched 30 Dec 2026: homepage (H1-less hero line 'A 5-star, award winning, art-themed Bed & Breakfast in Westville, Durban', Emma and Nic Jacobs, quote, weekend guests, children welcome, services, additional services, phones +27 83 447 3520 and +27 31 266 5867, footer +27 86 634 6385 unlabelled, email, address, four guest quotes, Nightsbridge link bbid 17860), /art-themed-5-star-bed-and-breakfast-in-durban-south-africa/ (6 rooms, TGCSA 5-star grading, artist room names, room facilities), /rooms-rates/ (rates, children's rates, check-in), /awards/ (awards list), /contact/ (distances, hours). Blog post 'To B&B or not to B&B?' signed 'Emma Jacobs, Co-owner: Westville B&B and 18 Burlington B&B and Conference Centre'. No WhatsApp number is published."
+  },
+  "visit": {
+    "heading": "Find us on Haven Road",
+    "intro": "8A Haven Road, Westville, within walking distance of Westville's shops and restaurants, with easy access from all the major freeways."
+  },
+  "closing": {
+    "heading": "Stay at Westville B&B",
+    "text": "Ask for a room, call 083 447 3520 or 031 266 5867, or check availability online."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Your rooms, art, breakfast, garden and awards written up like a brochure, with local SEO for Westville and Durban",
+      "Direct room enquiries with arrival date and nights, straight to your inbox",
+      "Every phone number tap-to-call, with your online booking page one tap away",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Room enquiries from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even after the bookings office closes at 19:00 or when an overseas guest writes at night.",
+      "sv-ai-agents": "Answers guests' questions about the rooms, rates, breakfast times, parking and airport transfers on WhatsApp and the website at any hour, takes booking requests and hands them to Emma and Nic.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for room enquiries and quotes nobody answered, so fewer corporate bookers and families book somewhere else while they wait.",
+      "sv-booking-reminders": "Guests request stays from the website, Google and WhatsApp, with confirmations and arrival reminders (check-in 14:00 to 19:00) that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects your Nightsbridge bookings and the tools you already pay for, so guest details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "a corporate traveller or a family looking for a B&B in Westville, on a phone",
+    "scoreBefore": 57,
+    "issues": [
+      {
+        "title": "None of your phone numbers can be tapped",
+        "pain": "A guest on a phone who wants to ask about a room has to copy your number by hand. Many won't; they go back to Google and call the next B&B on the list.",
+        "now": "Your mobile, landline and third number are typed out as plain text on the home page and in the footer of every page. There is not one tap-to-call link on the site.",
+        "evidence": "<p>+ 27 83 447 3520 / + 27 31 266 5867</p>  |  0 'tel:' links on the home, B&B, rooms and rates, awards and contact pages",
+        "fix": "Both numbers are tap-to-call everywhere they appear, Call sits beside Ask for a room on the first screen, and a sticky Call bar follows guests down the page on phones.",
+        "target": "call"
+      },
+      {
+        "title": "Your home page has no main heading",
+        "pain": "Google and guests both look for one line that says what the page is. Without it, 'art-themed 5-star B&B in Westville' is harder to rank for, and a guest skimming on a phone may not see it at all.",
+        "now": "The home page has no H1. Your best line, 'Westville B&B ... where Hospitality is an Art', sits inside a photo slider as plain text.",
+        "evidence": "0 <h1> elements on https://westvillebandb.co.za/  |  'Westville B&B ... where Hospitality is an Art .' inside the slider",
+        "fix": "The first screen says it plainly in a real heading: 'Art-themed five-star B&B in Westville, Durban', with the TGCSA grading, your 2017 national Lilizela win and your six en-suite rooms right under it.",
+        "target": "headline"
+      },
+      {
+        "title": "The site looks as if nobody has touched it since 2018",
+        "pain": "Guests judge how well a B&B is run by how its website looks after itself. A 2018 copyright line, a heading for specials with no specials under it and an invisible Facebook link all suggest it is not looked after, which undersells a 5-star house.",
+        "now": "The footer of every page reads '© 2018 Westville B&B'. The 'Weekend and Holiday Specials' heading has three general sentences under it and no special. The Facebook link in the page has no icon or text, so nobody can see it.",
+        "evidence": "© 2018 Westville B&B. All Rights Reserved.  |  <span class=\"title-text pp-primary-title\">Weekend and Holiday Specials</span>  |  <a href=\"https://www.facebook.com/westvillebandb/\"></a>",
+        "fix": "A designed footer with the current year, address, map link, both numbers and email. Your awards are listed in one place with their years, from your awards page, and the empty specials heading is gone; the words about families and children stay.",
+        "target": "trust"
+      },
+      {
+        "title": "Every booking button sends guests away",
+        "pain": "Book Now, Check Availability and Book Online Now all open the booking engine in a new tab, and Send an Enquiry opens another page. A guest with a simple question (is there parking, can you collect us from the airport) has nowhere quick to ask it on the page they are reading.",
+        "now": "Every booking button on the home page (Book Now, Check Availability, Book Online Now) links to Nightsbridge with target=\"_blank\"; the enquiry form is only on /contact/.",
+        "evidence": "href=\"http://www.nightsbridge.co.za/bridge/book?bbid=17860\" target=\"_blank\"  |  SEND AN ENQUIRY: href=\".../index.php/contact/\"",
+        "fix": "Ask for a room opens a four-field enquiry on the same page: name, phone or email, arrival date and nights. Your online booking page stays one tap away for guests who want to book straight away.",
+        "target": "booking"
+      },
+      {
+        "title": "On a phone, the first screen says nothing",
+        "pain": "Most guests look on their phone first. Yours shows the logo, five star icons, a menu button and the top of a bedroom photo; the line that says what you are and the Check Availability button are below the fold.",
+        "now": "At 390 pixels wide the first screen is the logo, a BOOK NOW outline button, five star icons, 'Menu' and the top of a Gauguin room photo, with no words about the B&B.",
+        "evidence": "Research screenshot mobile-fold.png, 30 Dec 2026",
+        "fix": "The phone opens on your own photographs moving gently (the art-filled lounge, the pool, the Gauguin room, breakfast), then the heading, three facts, Ask for a room and Call, all inside the first screen.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "8A Haven Road, Westville, Durban",
+    "contact": {
+      "name": "Emma and Nic Jacobs",
+      "role": "Owners and hosts (named on the homepage; Emma signs the blog as co-owner)",
+      "salutation": "Dear Emma and Nic"
+    },
+    "contactRoute": "info@westvillebandb.co.za or 031 266 5867 / 083 447 3520, all published on westvillebandb.co.za; names from the homepage 'Who we are' section and the blog post 'To B&B or not to B&B?'.",
+    "headline": "More direct room enquiries from a website that looks as good as the house",
+    "subhead": "Westville B&B is a 5-star graded, award-winning, art-themed house with excellent photography of every room. The website hides it behind untappable numbers, a 2018 footer and booking buttons that all leave the site.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at westvillebandb.co.za as a corporate traveller or a family looking for a B&B in Westville would, on a phone.",
+      "Your house, your photographs and your record are worth keeping. Here is what stands between that guest and a direct booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your photographs of the rooms, the lounge, the garden and breakfast are professional and generous, the artist-named rooms are a story no other Westville B&B can tell, and your awards are real. We keep all of it and give it a proper stage."
+    ],
+    "plan": [
+      "A first screen that moves through your own photographs, says 'Art-themed five-star B&B in Westville, Durban', and puts Ask for a room and Call under the thumb.",
+      "Your five artist rooms hung like a gallery, each framed with its painter's name, plus what every room has and your published rates.",
+      "Breakfast, the garden and pool, the McNally flat and the services you arrange, each with its own section.",
+      "Your awards with their years and your guests' own words, in one place.",
+      "A four-field room enquiry, every number tap-to-call, and a designed footer with the current year, map and contacts."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Room enquiries arrive with the guest's dates and number of nights, so you can reply with what is free and the rate in one message." }
+    ]
+  }
+}

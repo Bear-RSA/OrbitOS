@@ -1,0 +1,22 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.04, "brightness": 1.01 },
+  "images": [
+    { "name": "reel-dr", "src": "sites/assets/stock/malvern-dental-dr-govender.jpg", "crop": { "top": 0.1, "right": 0.25 }, "sizes": "100vw", "focus": "50% 30%", "priority": true,
+      "alt": "Dr Pooven Govender, principal dentist, in front of the practice's wooden cabinets", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "reel-luresha", "src": "sites/assets/stock/malvern-dental-luresha.jpg", "crop": { "top": 0.06, "right": 0.26 }, "sizes": "100vw", "focus": "50% 30%",
+      "alt": "Luresha Govender, practice manager, at the practice", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "reel-anand", "src": "sites/assets/stock/malvern-dental-anand.jpg", "crop": { "right": 0.34 }, "sizes": "100vw", "focus": "50% 20%",
+      "alt": "Anand Reddy, dental therapist, at the practice", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "reel-amy", "src": "sites/assets/stock/malvern-dental-amy.jpg", "crop": { "top": 0.06, "right": 0.3 }, "sizes": "100vw", "focus": "50% 30%",
+      "alt": "Amy Soobramoney, receptionist and dental assistant, at the practice", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "team-dr", "src": "sites/assets/stock/malvern-dental-dr-govender.jpg", "crop": { "top": 0.1, "left": 0.305, "right": 0.255 }, "max": 1080, "sizes": "(min-width: 900px) 38vw, 78vw", "focus": "50% 30%",
+      "alt": "Dr Pooven Govender, principal dentist", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "team-anand", "src": "sites/assets/stock/malvern-dental-anand.jpg", "crop": { "left": 0.24, "right": 0.32 }, "max": 1080, "sizes": "(min-width: 900px) 24vw, 78vw", "focus": "50% 20%",
+      "alt": "Anand Reddy, dental therapist", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "team-amy", "src": "sites/assets/stock/malvern-dental-amy.jpg", "crop": { "top": 0.06, "left": 0.27, "right": 0.29 }, "max": 1080, "sizes": "(min-width: 900px) 24vw, 78vw", "focus": "50% 30%",
+      "alt": "Amy Soobramoney, receptionist and dental assistant", "source": "client site malverndental.co.za/our-team/" },
+    { "name": "team-luresha", "src": "sites/assets/stock/malvern-dental-luresha.jpg", "crop": { "top": 0.06, "left": 0.3, "right": 0.26 }, "max": 1080, "sizes": "(min-width: 900px) 24vw, 78vw", "focus": "50% 30%",
+      "alt": "Luresha Govender, practice manager", "source": "client site malverndental.co.za/our-team/" }
+  ]
+}

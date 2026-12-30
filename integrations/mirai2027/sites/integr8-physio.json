@@ -1,0 +1,193 @@
+{
+  "slug": "integr8-physio",
+  "name": "Integr8 Physio",
+  "domain": "integr8physio.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-integr8-physio",
+  "deployName": "integr8-physio-preview",
+  "family": "health",
+  "schemaType": "Physiotherapy",
+  "brand": {
+    "primary": "#047163",
+    "logo": "sites/assets/logos/integr8-physio-logo.png",
+    "source": "Deep teal #047163 is the most common pixel of the wordmark 'fransisca' in the logo plate baked into home-banner-logo-1.webp (1920x851, transparent). The dots add aqua #05ddb4; the site's panels use taupe #c8bcb0. The header logo on the live site is Divi's default placeholder (themes/Divi/images/logo.png), so the real logo was cut from the plate in https://www.integr8physio.co.za/wp-content/uploads/2021/11/home-banner-logo-1.webp and its grey plate removed (sites/assets/logos/integr8-physio-logo.png)."
+  },
+  "seo": {
+    "title": "Integrative Physiotherapy in Centurion | Integr8 Physio",
+    "description": "Fransisca Swart, physiotherapist for more than 25 years. Craniosacral Therapy, Visceral Manipulation and baby treatments. Midstream Estate, Centurion."
+  },
+  "nav": [
+    ["#levels", "What Fransisca treats"],
+    ["#babies", "Babies"],
+    ["#about", "About Fransisca"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Integrative physiotherapy in Centurion",
+    "lede": "Fransisca Swart releases tension at every level of the body, from muscles and joints to the craniosacral system, for adults, children and newborn babies.",
+    "facts": [
+      { "icon": "pin", "text": "Midstream Estate, Centurion" },
+      { "icon": "phone", "text": "082 372 8588" },
+      { "icon": "clock", "text": "Monday to Friday, 08:00 to 16:30" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 372 8588",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell Fransisca what it is for and how to reach you, and she will get back to you to find a time. No referral is needed.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Your phone number", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for", "type": "select", "options": ["Neck, back or joint pain", "Headaches, migraines or jaw (TMJ)", "Rehab after an operation", "Myofascial release", "Lymphatic Balancing or swelling", "Visceral Manipulation", "Craniosacral Therapy", "My baby", "Something else"] },
+      { "name": "when", "label": "Best time to reach you", "type": "select", "options": ["Any time", "Morning", "Afternoon"] }
+    ]
+  },
+  "services": {
+    "heading": "Every level of the body",
+    "navLabel": "What Fransisca treats",
+    "intro": "An integrative physiotherapy practice that releases tension through the multiple levels of the body, relieving pain and dysfunction.",
+    "items": [
+      { "name": "Physiotherapy", "line": "Back and neck pain, sciatica, whiplash, joint pain and stiffness, sprains and strains, muscle aches, fibromyalgia, sports injuries and rehabilitation after an operation." },
+      { "name": "Myofascial release", "line": "Sustained, gentle pressure and slow stretching that ease restrictions in the fascia, the connective tissue that wraps and links the muscles." },
+      { "name": "Lymphatic Balancing", "line": "Techniques that help remove accumulated waste and relieve congestion of lymph fluid, for fluid retention, swelling after surgery and lymphoedema." },
+      { "name": "Visceral Manipulation", "line": "Organ-specific fascial mobilisation, developed by physiotherapist and osteopath Jean-Pierre Barral." },
+      { "name": "Craniosacral Therapy", "line": "Light-touch work with the membranes and fluid around the brain and spinal cord, developed by Dr John E. Upledger." },
+      { "name": "SomatoEmotional Release", "line": "An extension of Craniosacral Therapy for physical tension connected to stress. A physical therapy, not counselling." },
+      { "name": "Baby treatments", "line": "Gentle physiotherapy and Craniosacral Therapy for newborns and infants." },
+      { "name": "AromaTouch Technique", "line": "Eight CPTG essential oils applied with reflexology-based methods." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "areas",
+    "fix": "areas",
+    "heading": "Patients come from across Tshwane",
+    "items": ["Centurion", "Midrand", "Irene", "Rooihuiskraal", "Eldoraigne", "Lyttelton", "Wierdapark", "Doringkloof", "Hennopspark", "Pretoria East", "Moreleta Park", "Faerie Glen", "Olympus"]
+  },
+  "about": {
+    "heading": "About Fransisca",
+    "paras": [
+      "Fransisca Swart has been a qualified physiotherapist for more than 25 years, and has worked in Europe, East Africa and South Africa.",
+      "She has furthered her studies through the International Alliance of Healthcare Educators and the Australian-based Kindred Academy, and is committed to treating every patient with compassion and respect.",
+      "She is a registered physiotherapist rather than an osteopath. Her Craniosacral and Visceral Manipulation training draws on the osteopathic tradition, and treatment is billed as physiotherapy."
+    ],
+    "people": [
+      { "name": "Fransisca Swart", "role": "Physiotherapist" }
+    ]
+  },
+  "contact": {
+    "phone": "082 372 8588",
+    "whatsapp": "079 287 1363",
+    "email": "info@integr8physio.co.za",
+    "address": "Midstream Estate, Centurion",
+    "mapQuery": "Fransisca Swart Physiotherapy, Midstream Estate, Centurion",
+    "hours": [["Monday to Friday", "08:00 to 16:30"]]
+  },
+  "visit": {
+    "heading": "Midstream Estate, Centurion",
+    "intro": "Just off the N1, on the Centurion and Pretoria East border. Appointments are by booking."
+  },
+  "closing": {
+    "heading": "Book your first session",
+    "text": "No referral is needed. Send a request, call 082 372 8588 or WhatsApp 079 287 1363."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every treatment, from Craniosacral Therapy to baby care, written for patients, with local SEO for Centurion and Pretoria East",
+      "An appointment request form, with tap-to-call and WhatsApp on every screen",
+      "Your levels of treatment, your training and your first-visit steps laid out the way you explain them in the room",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp, Instagram and Facebook messages and missed calls to the practice go into one inbox and get a first reply within a minute, even while you have your hands on a patient.",
+      "sv-ai-agents": "Answers patients and parents on WhatsApp and the website at any hour with where you are, what you treat, your hours and how to book, takes appointment requests and hands anything clinical to you.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered appointment requests and missed sessions, so fewer patients drop off between sessions.",
+      "sv-booking-reminders": "Patients book from the website, Google and WhatsApp, and get confirmations and reminders before each session, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests, sessions booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so appointment requests reach your diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "parent in Centurion with a colicky newborn, or an adult with headaches, looking for a gentle physio nearby on a phone",
+    "scoreBefore": 64,
+    "issues": [
+      {
+        "title": "The first phone screen has no number, no headline and no button",
+        "pain": "Someone in pain opens the site and sees a logo and an anatomy picture. There is nothing to tap, and nothing that says physiotherapy in Centurion, so many go back to Google and call the next practice.",
+        "now": "The home page has no tap-to-call link at all. The number is plain text in the contact block near the bottom, and the only heading on the page reads 'LIST OF SERVICES'.",
+        "evidence": "0 'tel:' links in the home page HTML  |  <p><strong>t:</strong>   +27 82 372 8588</p>  |  <h1>LIST OF SERVICES",
+        "fix": "The first screen says 'Integrative physiotherapy in Centurion', and Request an appointment, Call and WhatsApp sit under the thumb, then stay in a bar at the bottom as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "The header logo is the theme's placeholder",
+        "pain": "Your own logo, the dot arc and 'fransisca swart', only appears baked into the banner picture. The real header slot shows nothing on a phone, which makes the site look unfinished.",
+        "now": "The header loads the default logo file that ships with the Divi theme instead of your logo.",
+        "evidence": "<img src=\"https://www.integr8physio.co.za/wp-content/themes/Divi/images/logo.png\" width=\"93\" height=\"43\" ... id=\"logo\">",
+        "fix": "Your dot-arc logo sits in the header and footer as a crisp image, and the arc itself becomes the page's signature: the levels of the body, one ring at a time.",
+        "target": "logo"
+      },
+      {
+        "title": "Where you are and how to WhatsApp you are hidden on one inner page",
+        "pain": "A patient planning a visit sees only 'Pretoria, Centurion'. Midstream Estate and your WhatsApp number are only on the Pretoria East page, which most visitors never open.",
+        "now": "The home and contact pages give the address as 'Pretoria, Centurion'. The WhatsApp link and the Midstream Estate address appear only on /physiotherapist-pretoria-east/.",
+        "evidence": "home: <p><strong>a:</strong>   Pretoria, Centurion</p>  |  /physiotherapist-pretoria-east/: <a href=\"https://wa.me/27792871363\">  and  'Integr8 Physio is located at ... Midstream Estate, Centurion'",
+        "fix": "Midstream Estate, the N1, your hours, a map and a WhatsApp button are on the first screen and in the visit block, with every number as a tap link.",
+        "target": "whatsapp"
+      },
+      {
+        "title": "The services on the home page are titles only",
+        "pain": "Craniosacral Therapy, Visceral Manipulation and Energetic Systems Balancing are unfamiliar words. With no line on what each one is, a patient cannot tell whether it is for them.",
+        "now": "The home page lists eight service pictures with a title each and 'click to read more'. The explanations sit on separate pages.",
+        "evidence": "<h2>LIST OF SERVICES</h2> ... 'click to read more' ... [img: Image Item] Craniosacral Therapy, Physiotherapy, Baby Treatments, Visceral Manipulation ...",
+        "fix": "Every treatment has a plain description and what it is used for, grouped by the level of the body it works on, with a button that fills in the appointment request.",
+        "target": "services"
+      },
+      {
+        "title": "Your hours are only in a picture, and Google is told something else",
+        "pain": "Search engines and screen readers cannot read hours inside an image, and the page code tells Google you are open every day from 09:00 to 17:00. Patients may arrive or phone on a Saturday.",
+        "now": "The contact page shows 'monday - friday 08:00 - 16:30' inside trading-hours.webp, while the structured data on the inner pages says seven days a week.",
+        "evidence": "<img ... src=\".../2021/09/trading-hours.webp\" alt=\"Trading Hours\">  |  \"openingHours\":[\"Mo,Tu,We,Th,Fr,Sa,Su 09:00-17:00\"]",
+        "fix": "Monday to Friday, 08:00 to 16:30 is written as text on the first screen and in the visit block, and the page code says the same.",
+        "target": "hours"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Midstream Estate, Centurion (street address to confirm with the practice)",
+    "contact": {
+      "name": "Fransisca Swart",
+      "role": "Physiotherapist, leads the practice",
+      "salutation": "Dear Ms Swart"
+    },
+    "contactRoute": "https://www.integr8physio.co.za/physiotherapy-services-centurion/ says the practice is 'led by Fransisca Swart'. Phone 082 372 8588, WhatsApp 079 287 1363, info@integr8physio.co.za (all from the site).",
+    "headline": "More Centurion patients booking from your website, straight from their phones",
+    "subhead": "More than 25 years as a physiotherapist, training through the International Alliance of Healthcare Educators and Kindred Academy, and treatments few practices explain this well on their inner pages. But the home page has no number to tap, a placeholder logo and services without descriptions.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at integr8physio.co.za as a parent in Centurion with a colicky newborn would, on a phone.",
+      "Here is what got between that parent and a booked session, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words on your inner pages: what Craniosacral Therapy and Visceral Manipulation are, what happens at a first visit, that no referral is needed and how medical aid works. They are clear and belong on the front page."
+    ],
+    "plan": [
+      "A first screen that says integrative physiotherapy in Centurion, with Request an appointment, Call and WhatsApp under the thumb.",
+      "Every treatment grouped by the level of the body it works on, from muscles and joints to the craniosacral system, each with a plain description and a button that fills in the appointment request.",
+      "A section for parents on baby treatments, in your words, with the signs you list.",
+      "Your 25 years, your training and what happens at a first visit, stated the way the HPCSA expects: facts, no superlatives, no quoted reviews.",
+      "Your area, hours as text, a map and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests reach you with the patient's number, what it is for and when to call, so you can phone back between sessions." }
+    ]
+  }
+}

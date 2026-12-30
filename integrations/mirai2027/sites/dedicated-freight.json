@@ -146,8 +146,8 @@
       {
         "title": "On a phone, the first screen is a list of links",
         "pain": "Most first visits happen on a phone. The first thing a visitor sees is the logo and twelve service links in capitals, with no phone number, no quote button and only the top of the headline at the very bottom.",
-        "now": "At 390 px wide the logo and an open block of twelve underlined, all-caps service links (IMPORTS, REGISTRATIONS, ROAD BOND FACILITY and so on) fill the screen. The headline 'Fast, Smart & Flexible' only starts about 750 px down, at the bottom edge of the screen, and no phone number or quote button is in view.",
-        "evidence": "Phone screenshot, 390 x 844: logo, then IMPORTS / REGISTRATIONS / ROAD BOND FACILITY / WAREHOUSING / EXPORTS / CONSULTANCY / INTRANSIT HANDLING / ROAD TRANSPORT / PERMIT APPLICATIONS / CUSTOMS CLEARING / FREIGHT FORWARDING / CARGO CONSOLIDATION before any headline",
+        "now": "At 390 px wide the logo and an open block of twelve underlined, all-caps service links (Imports, Registrations, Road Bond Facility and so on) fill the screen. The headline 'Fast, Smart & Flexible' only starts about 750 px down, at the bottom edge of the screen, and no phone number or quote button is in view.",
+        "evidence": "Phone screenshot, 390 x 844: logo, then Imports / Registrations / Road Bond Facility / Warehousing / Exports / Consultancy / Intransit Handling / Road Transport / Permit Applications / Customs Clearing / Freight Forwarding / Cargo Consolidation (all set in capitals) before any headline",
         "fix": "On a phone the first screen shows the port in motion, the headline, three true facts (since 1993, SARS AEO accredited, 91 countries) and the Request a freight quote and Call buttons.",
         "target": "mobile"
       },

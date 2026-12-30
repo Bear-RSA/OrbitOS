@@ -1,0 +1,175 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 1.04,
+  "contrast": 1.04,
+  "brightness": 1
+ },
+ "images": [
+  {
+   "name": "pool",
+   "src": "http://fiddlersrest.co.za/images/2008-025.jpg",
+   "alt": "The swimming pool below terraced steps and a lush tropical garden, loungers in the sun and the gabled house behind the trees",
+   "sizes": "100vw",
+   "source": "client site",
+   "priority": true,
+   "focus": "50% 55%"
+  },
+  {
+   "name": "house",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest2.jpg",
+   "alt": "The brick mansion with its steep gabled roof under old trees, palms and a flower bed by the front door",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "55% 45%"
+  },
+  {
+   "name": "lounge",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest133.jpg",
+   "alt": "The guest lounge: red and cream sofas on a Persian rug, two guitars and a painting on the dark wood wall",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "60% 55%"
+  },
+  {
+   "name": "patio",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest113.jpg",
+   "alt": "A long stone table and wooden chairs on a slate patio, framed by palms and tropical garden",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "50% 55%"
+  },
+  {
+   "name": "bed",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest13.jpg",
+   "alt": "A bedroom with a cream bedspread and green cushions, a framed landscape above the bed and a bedside lamp",
+   "sizes": "100vw",
+   "source": "client site",
+   "focus": "50% 55%"
+  },
+  {
+   "name": "facade",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest1.jpg",
+   "alt": "The brick house seen from the lawn, its tall gable and chimney half hidden by tree ferns and big trees",
+   "sizes": "(min-width: 900px) 34vw, 82vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 45%"
+  },
+  {
+   "name": "music",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest141.jpg",
+   "alt": "A corner of the lounge with a guitar on the wall, a lamp, a fireplace and a red armchair",
+   "sizes": "(min-width: 900px) 22vw, 50vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "40% 40%"
+  },
+  {
+   "name": "r1",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest53.jpg",
+   "alt": "A bedroom with a white iron bed, a red throw, a kilim rug on a wooden floor and a flower painting",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 55%"
+  },
+  {
+   "name": "r2",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest86.jpg",
+   "alt": "A bedroom with a plum throw on a white bed, a carved wooden chair and garden light from the window",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 50%"
+  },
+  {
+   "name": "r3",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest64.jpg",
+   "alt": "A bedroom with two armchairs by a window onto the garden and the bed made up in cream",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 50%"
+  },
+  {
+   "name": "r4",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest26.jpg",
+   "alt": "Twin beds with floral cushions and leaf-patterned runners, a lamp on the table between them",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 50%"
+  },
+  {
+   "name": "r5",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest100.jpg",
+   "alt": "A bathroom with a claw-foot bath, a glass shower and a dark wooden washstand with a mirror",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "source": "client site",
+   "max": 960,
+   "focus": "50% 60%"
+  },
+  {
+   "name": "poolwide",
+   "src": "http://fiddlersrest.co.za/images/2008-022.jpg",
+   "alt": "The pool among tropical plants, a pink lilo and two glasses of orange juice on the edge",
+   "sizes": "100vw",
+   "source": "client site",
+   "max": 900,
+   "focus": "50% 60%"
+  },
+  {
+   "name": "steps",
+   "src": "http://fiddlersrest.co.za/images/2008-028.jpg",
+   "alt": "Garden steps climbing through flowering shrubs and palms towards the house",
+   "sizes": "(min-width: 900px) 30vw, 50vw",
+   "source": "client site",
+   "max": 900,
+   "focus": "50% 55%"
+  },
+  {
+   "name": "table",
+   "src": "http://fiddlersrest.co.za/images_june_2012/bed-and-breakfast-durban-kwazulu-natal-accommodation-fiddlers-rest126.jpg",
+   "alt": "The stone patio table set with potted plants, wooden chairs and the garden beyond",
+   "sizes": "(min-width: 900px) 30vw, 50vw",
+   "source": "client site",
+   "max": 800,
+   "focus": "50% 50%"
+  },
+  {
+   "name": "parkpath",
+   "src": "sites/assets/stock/fiddlers-rest-park-path.jpg",
+   "alt": "A brick path under tall shady trees across the lawns of Mitchell Park, Durban",
+   "sizes": "(min-width: 900px) 46vw, 100vw",
+   "max": 1920,
+   "focus": "45% 60%",
+   "mood": true,
+   "credit": {
+    "what": "Mitchell Park, Durban",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitchell_Park_Zoo_(54341089711).jpg",
+    "by": "Dennis Sylvester Hurd",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "via": "Wikimedia Commons"
+   }
+  },
+  {
+   "name": "parkpond",
+   "src": "sites/assets/stock/fiddlers-rest-park-pond.jpg",
+   "alt": "A lily pond with pink water lilies and an Egyptian goose in Mitchell Park, Durban",
+   "sizes": "(min-width: 900px) 28vw, 60vw",
+   "max": 1440,
+   "focus": "60% 55%",
+   "mood": true,
+   "credit": {
+    "what": "Lily pond in Mitchell Park, Durban",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitchell_Park_Zoo_54341315418.jpg",
+    "by": "Dennis Sylvester Hurd",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "via": "Wikimedia Commons"
+   }
+  }
+ ]
+}

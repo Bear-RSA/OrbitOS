@@ -1,0 +1,184 @@
+{
+  "slug": "ml-attorneys",
+  "name": "ML Attorneys Inc",
+  "domain": "ml-attorneys.co.za",
+  "date": "30 December 2026",
+  "deployName": "ml-attorneys-preview",
+  "leadId": "w-ml-attorneys-inc",
+  "family": "legal",
+  "schemaType": "Attorney",
+  "brand": {
+    "primary": "#c29764",
+    "wordmark": "ML Attorneys Inc"
+  },
+  "seo": {
+    "title": "Attorneys and conveyancers in Durban | ML Attorneys Inc",
+    "description": "Deceased estates, conveyancing, wills and trusts, insolvency, litigation, family law and RAF matters. Suite 2, 7th Floor, Royal Towers, Durban."
+  },
+  "nav": [
+    ["#services", "Practice areas"],
+    ["#estates", "Estates"],
+    ["#about", "The founder"],
+    ["#visit", "Visit us"]
+  ],
+  "hero": {
+    "headline": "Attorneys and conveyancers in central Durban",
+    "lede": "Founded by Lindokuhle Michael Myeni, Attorney and Conveyancer. Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street.",
+    "facts": [
+      { "icon": "pin", "text": "Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street, Durban" },
+      { "icon": "phone", "text": "031 301 2050" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 16:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 301 2050",
+    "formTitle": "Request a consultation",
+    "formLead": "Tell us briefly what your matter is about. We will phone you back to arrange a time.",
+    "submit": "Send my request",
+    "dock": "Consultation",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "matter", "label": "Your matter", "type": "select", "options": ["Deceased estate", "Buying, selling or transferring property", "Will, trust or estate planning", "Insolvency or sequestration", "Divorce or family matter", "Eviction, contract or other civil dispute", "Road Accident Fund claim", "Contract or legal document drafting", "Something else"] },
+      { "name": "message", "label": "A line about it (optional)", "type": "textarea" }
+    ]
+  },
+  "services": {
+    "heading": "Practice areas",
+    "navLabel": "Practice areas",
+    "intro": "What the firm does, in the words of its own practice list.",
+    "items": [
+      { "name": "Deceased estate administration", "line": "From reporting the estate to the Master of the High Court to final distribution, including liquidation and distribution accounts and estate duty returns." },
+      { "name": "Property law and conveyancing", "line": "Residential, commercial and deceased estate transfers, bond documentation, and liaison with the Deeds Office, SARS, municipalities and banks." },
+      { "name": "Trusts, wills and estate planning", "line": "Inter vivos and testamentary trusts, wills and codicils, and advice on estate planning and succession." },
+      { "name": "Insolvency law and sequestration", "line": "Voluntary and compulsory sequestrations, sequestration and liquidation applications, and liaison with liquidators, trustees and creditors." },
+      { "name": "General civil litigation and family law", "line": "Evictions, contractual disputes and damages claims, contested and uncontested divorces, and appearances in the Magistrates' and Regional Courts." },
+      { "name": "Road Accident Fund (RAF) matters", "line": "Lodging claims and litigating for loss of support and general damages, with the RAF1, RAF3 and RAF4 documentation." },
+      { "name": "Legal drafting and advisory", "line": "Lease, sale and service-level agreements, legal opinions, court pleadings, trust deeds, wills, powers of attorney and resolutions." }
+    ]
+  },
+  "about": {
+    "heading": "Meet the founder",
+    "paras": [
+      "Lindokuhle Michael Myeni is an Attorney and Conveyancer and the founder of ML Attorneys Inc. He holds a Bachelor of Laws from the University of South Africa.",
+      "He gained practical experience as a Candidate Attorney at Dludlu Attorneys and as an Associate at Mkhize Miya Inc. Attorneys, and completed the LSSA Advanced Programme in Insolvency Litigation and Administration at the University of Pretoria."
+    ],
+    "people": [
+      { "name": "Lindokuhle Michael Myeni", "role": "Founder, Attorney and Conveyancer" }
+    ]
+  },
+  "contact": {
+    "phone": "031 301 2050",
+    "email": "info@mlattorneys.co.za",
+    "address": "Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street, Durban, 4001",
+    "mapQuery": "Royal Towers, 30 Dorothy Nyembe Street, Durban",
+    "hours": [
+      ["Mon to Fri", "08:00 to 16:00"]
+    ]
+  },
+  "visit": {
+    "heading": "Suite 2, 7th Floor, Royal Towers",
+    "intro": "30 Dorothy Nyembe Street, Durban, 4001. Open Monday to Friday, 08:00 to 16:00."
+  },
+  "closing": {
+    "heading": "Talk to us about your matter",
+    "text": "Call 031 301 2050, email info@mlattorneys.co.za, or request a consultation."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people with an estate, property or court matter, with local SEO for Durban",
+      "Consultation requests that reach your inbox with the type of matter",
+      "Your practice areas set out the way you would explain them in a consultation",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Web forms, WhatsApp, Instagram and Facebook messages and missed calls to the firm go into one inbox and get an answer within a minute, day or night, so a family reporting an estate or a buyer waiting on a transfer is not left waiting to hear back.",
+      "sv-ai-agents": "Answers questions about the firm, its practice areas, hours and how to find Royal Towers on WhatsApp and the website at any hour, books consultations and calls, and hands over to your team; it never gives legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for consultation requests and quotes nobody has answered yet, so fewer prospective clients go cold.",
+      "sv-booking-reminders": "Clients book a consultation from the website, Google and WhatsApp, with confirmations and reminders that cut missed appointments.",
+      "sv-owner-report": "Every Monday one report for the founder by email or WhatsApp: new enquiries by practice area, consultations booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice-management, accounting or diary tools the firm already pays for, so client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "person in Durban who needs an attorney for an estate, a property transfer or a court matter, on a phone",
+    "scoreBefore": 63,
+    "issues": [
+      {
+        "title": "Google sees a firm in Washington, DC",
+        "pain": "The page title is what Google shows as the blue link and what a phone shows on the tab. Someone searching for an attorney in Durban sees 'Washington, DC' and scrolls past, and the empty description gives Google nothing else to show.",
+        "now": "Every page title ends in 'Washington, DC', the homepage keywords and share title say the same, and the meta description is just the domain name.",
+        "evidence": "<title>ml-attorneys.co.za - Washington, DC</title>  |  <meta property=\"og:title\" content=\"ml-attorneys.co.za - Washington, DC\" />  |  <meta name=\"description\" content=\"ml-attorneys.co.za\" />",
+        "fix": "A title and description that say what the firm is and where: attorneys and conveyancers in Durban, with the practice areas and the Royal Towers address. The first headline on the page says the same.",
+        "target": "title"
+      },
+      {
+        "title": "The call button in your header dials nothing",
+        "pain": "Most people looking for an attorney are on a phone and tap the call icon first. On your site that tap opens an empty dialler, so they have to find and copy the number by hand, and many call the next firm instead.",
+        "now": "The phone icon in the header links to 'tel:' with no number after it. The number 031 301 2050 next to it is plain text, not a link.",
+        "evidence": "<a href=\"tel:\"><svg ... data-icon=\"ico-phone\">  |  <span data-bind=\"customer.phone\">031 301 2050</span> (not a link)",
+        "fix": "Every phone number on the new site dials 031 301 2050 when tapped, and on a phone a Call button stays under the thumb as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "Two different office addresses",
+        "pain": "A client who comes to sign documents needs one clear address. Giving two sends someone to the wrong building, and makes a careful reader wonder which details are current.",
+        "now": "The header and contact page give Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street. The 'Become our client' paragraph on the homepage tells visitors to come to 1100A Salmon Grove Chambers.",
+        "evidence": "SUITE 2, 7th FLOOR, ROYAL TOWERS, 30 DOROTHY NYEMBE STREET, DURBAN, 4001  |  \"visit our office at 1100A Salmon Grove Chambers, Durban\"",
+        "fix": "One address everywhere, Suite 2, 7th Floor, Royal Towers, with hours, a map and directions in the visit block and footer.",
+        "target": "contact"
+      },
+      {
+        "title": "Template figures and copy that are not about your firm",
+        "pain": "Clients choose an attorney they can trust to be exact. Figures nobody can check, and template lines about elder law and automobile accidents, read as filler; counting 'successful cases' is also the kind of outcome claim the legal profession's advertising rules caution against.",
+        "now": "The homepage counters show '500 successful cases', '558 satisfied clients', '20 years of experience' and '18 qualified lawyers', while the about page introduces one attorney. The 'Become our client' text lists 'personal injury, industrial injury, insurance claims, automobile accidents, criminal defense, and elder law', and the practice page says 'We are the experts for most cases'.",
+        "evidence": "SUCCESSFUL CASES 500  |  SATISFIED CLIENTS 558  |  YEARS OF EXPERIENCE 20 Y  |  QUALIFIED LAWYERS 18  |  \"criminal defense, and elder law\"  |  \"We are the experts for most cases\"",
+        "fix": "The new site states only what can be checked: the founder's qualifications and experience, the practice areas as your own site describes them, and the address and hours. No counters and no outcome claims.",
+        "target": "trust"
+      },
+      {
+        "title": "On a phone your name runs off the screen",
+        "pain": "The firm's name is the first thing a visitor reads. On a phone it is cut off at 'ML ATTORNEYS IN', and the first screen is filled by a stock handshake photo and a 'Learn more' button rather than a way to call or ask.",
+        "now": "On a 390 px phone the header name is wider than the screen and is clipped. Below it sit a stock photo of a handshake over documents, the line 'We protect your rights' and a 'Learn more' button. There is no enquiry form on the homepage; the only form is on the contact page, behind a captcha.",
+        "evidence": "ML ATTORNEYS INC (clipped at 390 px)  |  hero: administration-1867877_1920.jpg (stock)  |  <a ...>Learn more</a>  |  <form method=\"POST\" action=\"\"> only on /contact, with \"Captcha\"",
+        "fix": "On a phone the first screen shows the founder's own photo, the firm's name in full, the address as a fact, and both Request a consultation and Call. A short consultation form is on the home page.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Suite 2, 7th Floor, Royal Towers, 30 Dorothy Nyembe Street, Durban, 4001",
+    "contact": {
+      "name": "Lindokuhle Michael Myeni",
+      "role": "Founder, Attorney and Conveyancer",
+      "salutation": "Dear Mr Myeni"
+    },
+    "contactRoute": "Named as the founder of ML Attorneys Inc on https://ml-attorneys.co.za/about-us. Reach him via Info@mlattorneys.co.za or 031 301 2050 (https://ml-attorneys.co.za/contact). The LSSA National Wills Week 2025 list (lssa.org.za) also names him at Royal Towers, with Vuyo Khumalo as contact person.",
+    "headline": "A website that presents ML Attorneys Inc as exactly as you handle an estate",
+    "subhead": "You have a clear practice list, from estates and conveyancing to RAF and insolvency matters, and good photos of yourself at work. But the site tells Google you are in Washington, DC, the call button dials nothing, and it gives two different addresses.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at ml-attorneys.co.za as a person in Durban who needs an attorney for an estate, a property transfer or a court matter would, on a phone.",
+      "Here is what got between that visitor and a consultation, and how we would fix it."
+    ],
+    "keep": [
+      "Your detailed description of each practice area, from reporting an estate to the Master to the RAF1, RAF3 and RAF4 forms, and your own photographs are worth building on."
+    ],
+    "plan": [
+      "A first screen that says attorneys and conveyancers in central Durban, with your own photo, the Royal Towers address and Request a consultation and Call under the thumb.",
+      "A matter chooser that takes a visitor from 'deceased estate' or 'buying property' straight to a consultation request that already knows the matter.",
+      "Your seven practice areas written out in full, and the stages of a deceased estate drawn as a clear route.",
+      "A section for you as founder, with your qualifications and experience and no claims nobody can check.",
+      "One address everywhere, with hours, a map, and every number tappable."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's name, number and type of matter, so you can phone back the same day." }
+    ]
+  }
+}

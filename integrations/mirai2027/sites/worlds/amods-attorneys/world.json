@@ -1,0 +1,74 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "rising",
+      "src": "sites/assets/stock/amods-attorneys-rising.jpg",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "40% 50%",
+      "alt": "Durban's city centre in silhouette at sunrise, reflected in the still water of the bay",
+      "mood": true,
+      "credit": {
+        "what": "Durban Rising",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Rising_(3740464392).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "cbd",
+      "src": "sites/assets/stock/amods-attorneys-cbd.jpg",
+      "sizes": "100vw",
+      "focus": "45% 45%",
+      "alt": "Office towers of Durban's central business district under a blue sky",
+      "mood": true,
+      "credit": {
+        "what": "Durban CBD Skyline",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_CBD_Skyline.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "cityhall",
+      "src": "sites/assets/stock/amods-attorneys-cityhall.jpg",
+      "sizes": "100vw",
+      "focus": "50% 42%",
+      "alt": "The green dome and stone columns of Durban City Hall against a blue sky",
+      "mood": true,
+      "credit": {
+        "what": "City Hall and Francis Farewell Gardens, VII",
+        "by": "Mariannebritsstrodl",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:City_Hall_and_Francis_Farewell_Gardens,_VII_Durban_9_2_407_0010.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "dawn",
+      "src": "sites/assets/stock/amods-attorneys-dawn.jpg",
+      "sizes": "100vw",
+      "focus": "40% 45%",
+      "alt": "The Durban skyline at dawn across the bay, the sun low between the towers",
+      "mood": true,
+      "credit": {
+        "what": "Durban Dawn",
+        "by": "Chris Bloom",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Dawn_(3752546221).jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "slug": "kloof-pre-primary-school",
+  "name": "Kloof Pre-Primary School",
+  "domain": "kloofpp.org.za",
+  "date": "30 December 2026",
+  "deployName": "kloof-preprimary-preview",
+  "leadId": "w-kloof-pre-primary-school",
+  "family": "services",
+  "schemaType": "Preschool",
+  "brand": {
+    "primary": "#99C14D",
+    "logo": "https://kloofpp.org.za/wp-content/uploads/2016/10/logoretina.png"
+  },
+  "seo": {
+    "title": "Pre-primary school in Kloof, 12 months to Grade R | KPP",
+    "description": "Kloof Pre-Primary: Playgroup, Grade RRR, RR and R in Kloof village since 1972. Applications for 2027 open. Open tour every Wednesday at 8am."
+  },
+  "nav": [
+    ["#programmes", "Classes"],
+    ["#day", "A day at KPP"],
+    ["#grounds", "Grounds"],
+    ["#story", "Our story"]
+  ],
+  "hero": {
+    "headline": "Pre-primary in Kloof, from playgroup to Grade R",
+    "lede": "One of the oldest schools in the Upper Highway area, focused on learning through play, in the old Kloof village school building on Old Main Road.",
+    "facts": [
+      { "icon": "pin", "text": "Old Main Road, Kloof" },
+      { "icon": "phone", "text": "031 764 1577" },
+      { "icon": "clock", "text": "Open tour every Wednesday at 8am" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a school tour",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 764 1577",
+    "formTitle": "Book a tour or ask about 2027",
+    "formLead": "Applications for 2027 are open. Tell us your child's age and the office will phone you back to book a tour or talk about a place.",
+    "formNote": "The office is open from 7am to 2pm. KPP is a fee-paying school, and exemptions do not apply.",
+    "submit": "Send my enquiry",
+    "dock": "Book a tour",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "age", "label": "Your child's age", "type": "select", "options": ["Playgroup, from 12 months", "Grade RRR, 3 to 4 years", "Grade RR, 4 to 5 years", "Grade R, 5 to 6 years"] },
+      { "name": "about", "label": "I would like to", "type": "select", "options": ["Book a school tour", "Ask about a place for 2027", "Ask about aftercare or holiday club", "Ask something else"] }
+    ]
+  },
+  "services": {
+    "heading": "Four classes, one school from 12 months to Grade R",
+    "navLabel": "Classes",
+    "intro": "A child can spend four to five years at KPP, from 12 months old up to Grade R, in familiar surroundings.",
+    "items": [
+      { "name": "Playgroup, 12 months to 3 years", "line": "Jelly Tots and Jelly Beans: a maximum of 15 children per class, a qualified teacher and an assistant, and their own fenced garden, toilets and nappy-changing area. Potty training is provided." },
+      { "name": "Grade RRR, 3 to 4 years", "line": "Brown and Green groups: three teacher-directed activities a day, building language, social and emotional skills, motor skills and confidence." },
+      { "name": "Grade RR, 4 to 5 years", "line": "Red and Yellow groups: a skills-based programme that prepares children for Grade R, with more table-top activities." },
+      { "name": "Grade R, 5 to 6 years", "line": "Purple and Blue groups: mathematics, language and life skills following the CAPS curriculum, through the ISASA framework, in small ability groups." },
+      { "name": "Aftercare and Holiday Club", "line": "Aftercare until 17:00, and a Holiday Club from 7am to 5pm through the year, except for three weeks over December and January." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "apply",
+    "fix": "apply",
+    "heading": "Applications for 2027 are open",
+    "intro": "Book a tour, then apply. The application documents are on the school's forms page.",
+    "items": ["Application for enrolment", "Learner information document", "Conditions of enrolment", "Protection of personal information", "Fee clearance", "School fees 2026"]
+  },
+  "about": {
+    "heading": "A village school since the 1920s",
+    "paras": [
+      "Kloof Pre-Primary sits alongside the Kloof shopping complex in Old Main Road, in the old Kloof Government School building. The high ceilings, arched corridors, wooden floors and original fireplaces are still there.",
+      "Mr and Mrs Brian Ferraz started Kloof Pre-Primary in 1972 in the old school building, which was standing empty at the time. Today the school has 8 classes."
+    ],
+    "people": [
+      { "name": "Mrs Jill Balarin", "role": "Principal" },
+      { "name": "Mrs Thyra Knowles", "role": "Admissions and general enquiries" },
+      { "name": "Mrs Samantha Squire", "role": "Bursar and financial enquiries" },
+      { "name": "Miss Casey Sim", "role": "Aftercare supervisor" }
+    ]
+  },
+  "contact": {
+    "phone": "031 764 1577",
+    "email": "admin@kloofpp.org.za",
+    "address": "Old Main Road, Kloof (alongside the Kloof shopping complex)",
+    "mapQuery": "Kloof Pre-Primary School, Old Main Road, Kloof",
+    "hours": [
+      ["Office, school days", "07:00 to 14:00"],
+      ["Aftercare", "until 17:00"],
+      ["Open tour", "Wednesdays at 08:00"]
+    ]
+  },
+  "visit": {
+    "heading": "Come for a Wednesday tour",
+    "intro": "There is an open tour every Wednesday at 8am. Phone the office or send an enquiry to book your place on it."
+  },
+  "closing": {
+    "heading": "Book a school tour",
+    "text": "Applications for 2027 are open. Phone 031 764 1577 or email admin@kloofpp.org.za."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for parents in Kloof and the Upper Highway, with local SEO",
+      "Tour bookings and enrolment enquiries that reach the office inbox",
+      "Your classes, daily programmes and application steps laid out the way you explain them on a tour",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website enquiries, Facebook messages, WhatsApp and missed calls to the office land in one inbox and get a reply within a minute, including after the office closes at 2pm.",
+      "sv-ai-agents": "Answers parents on WhatsApp and the website at any hour about classes, ages, tour times, aftercare and how to apply, books tour slots, and hands anything about a particular child to the office.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for parents who enquired or toured but have not applied yet, so fewer families drift to another school.",
+      "sv-booking-reminders": "Parents book the Wednesday tour from the website, Google or WhatsApp, with confirmations and reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp for the principal and the board: enquiries, tours booked, applications and what needs attention.",
+      "sv-integrations": "Connects the school's existing tools, such as the parent communicator and accounts, so enquiries and family details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "parent in Kloof or the Upper Highway choosing a pre-primary for 2027",
+    "scoreBefore": 55,
+    "issues": [
+      {
+        "title": "Tours are booked by phone, but the number can't be tapped",
+        "pain": "The homepage tells parents to call the office to book a tour. On a phone they have to copy or retype the number, and some won't.",
+        "now": "The office number appears as plain text in the top bar of every page and on the contact and tours pages. There are no tap-to-call links on the site.",
+        "evidence": "<div ...>Tel: 031-7641577</div>  |  'Tours of the school are done by appointment only. Please call the office for an appointment.'  (tel: links on the pages checked: 0)",
+        "fix": "Every number is a tap-to-call link: in the header, the first screen, the tour card, the visit block, the footer and a Call button that stays at the bottom of the phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "Applying means downloading nine PDFs",
+        "pain": "A parent who is ready to apply has to download, print and fill in separate documents before the school even hears from them. Many will put it off, and some will apply elsewhere first.",
+        "now": "The forms page is a list of nine PDF links (requirements, application, learner information, conditions, POPIA, fee clearance, fees and two codes of conduct). There is no online enquiry or application form; the only forms on the site are search boxes.",
+        "evidence": "APPLICATION-FOR-ENROLMENT.pdf, LEARNERS-INFORMATION.pdf, Condition-of-Enrolment-and-Attendance.pdf, Protection-of-Personal-Information.pdf, FINANCIAL-CLEARANCE-CERTIFICATE-FOR-KPP-ADMISSIONS-1.pdf ...  (<form> tags: role=\"search\" only)",
+        "fix": "A four-field enquiry (name, phone, child's age, tour or place) reaches the office first, and the apply section explains the three steps with the documents grouped under step two.",
+        "target": "form"
+      },
+      {
+        "title": "The homepage never says who the school is for",
+        "pain": "A parent searching for a school for a two-year-old can't tell from the first screen that KPP takes children from 12 months. The ages are further down the page.",
+        "now": "The homepage has five H1 headings. The first is 'Welcome to Kloof Pre-Primary', with no ages, classes or place.",
+        "evidence": "<h1> Welcome to Kloof Pre-Primary | Hi, I'm Barnabee | Applications for 2027 now Open | Our Programmes | Dream, believe, fly!",
+        "fix": "One headline says what and where: pre-primary in Kloof, from playgroup to Grade R, with 'Applications for 2027 open' and the open tour time right under it.",
+        "target": "headline"
+      },
+      {
+        "title": "On a phone, the first screen has no way to act",
+        "pain": "Parents mostly look at schools on their phones. The first screen shows the logo and a photo slider, then a grey gap, with no tour or call button.",
+        "now": "At 390px wide, the first screen is the top bar, a large logo, the slider and an empty grey band beneath it. The first button, 'See The Programme', is several screens down.",
+        "evidence": "Phone screenshot of kloofpp.org.za at 390px (review tab, Today)",
+        "fix": "The phone's first screen shows the school's own photos, the headline, three facts, and Book a school tour and Call buttons. A Call and Book a tour bar stays at the bottom.",
+        "target": "mobile"
+      },
+      {
+        "title": "The footer says 2016 and quotes '2021 Parent'",
+        "pain": "Parents read dates as a sign of how well a school is run. A 2016 footer and reviews signed '2021 Parent' make an active, well-kept school look out of date.",
+        "now": "The footer reads '© 2016 Kloof Pre-Primary', and two of the parent quotes on the homepage are signed '2021 Parent'.",
+        "evidence": "© 2016 Kloof Pre-Primary  |  <h3>2021 Parent</h3> (twice)",
+        "fix": "A current footer with office hours, address, map and every contact as a tap link, and parent words quoted by name, as the school's own site gives them.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Old Main Road, Kloof (alongside the Kloof shopping complex)",
+    "contact": {
+      "name": "Mrs Jill Balarin",
+      "role": "Principal",
+      "salutation": "Dear Mrs Balarin"
+    },
+    "contactRoute": "Principal named on https://kloofpp.org.za/contact-us/ ('Principal Mrs Jill Balarin') and https://kloofpp.org.za/about-us/principals-welcome/ (signed Mrs Jillian Balarin). Office: 031 764 1577, admin@kloofpp.org.za (admissions: Mrs Thyra Knowles). The school is governed by a Board of Trustees (chairperson Mr Wesley Blake, https://kloofpp.org.za/our-people/governing-body/).",
+    "headline": "More tour bookings and 2027 enquiries straight from your website",
+    "subhead": "A village school since the 1920s, with beautiful grounds and professional photos already on the site. But on a phone a parent can't tap to call for a tour, and applying starts with nine PDFs.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at kloofpp.org.za as a parent in Kloof or the Upper Highway choosing a pre-primary for 2027 would, on a phone.",
+      "Here is what got between that parent and a tour, and how we would fix it."
+    ],
+    "keep": [
+      "Your photography, the daily programmes for every class, the history of the building and the Wednesday open tour are exactly what parents want to see. They deserve a page that leads with them."
+    ],
+    "plan": [
+      "A phone-first page that says pre-primary in Kloof, from playgroup to Grade R, with Book a school tour and Call the office on the first screen.",
+      "Your four classes laid out by age, each with its group names, its home time and a button to ask about a place.",
+      "Each class's daily programme drawn as a growing timeline, so parents can see their child's morning.",
+      "A four-field enquiry (name, phone, child's age, tour or place) that reaches the office, with the three application steps explained.",
+      "Every number as a tap link, a map, and a footer with office hours, address and email."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Enquiries arrive with the parent's number, the child's age and whether they want a tour or a place, so the office can reply in one call."
+      }
+    ]
+  }
+}

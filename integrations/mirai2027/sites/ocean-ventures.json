@@ -1,0 +1,190 @@
+{
+  "slug": "ocean-ventures",
+  "name": "Ocean Ventures",
+  "domain": "oceanventures.co.za",
+  "date": "30 December 2026",
+  "deployName": "ocean-ventures-preview",
+  "leadId": "w-ocean-ventures",
+  "family": "hospitality",
+  "schemaType": "SportsActivityLocation",
+  "brand": {
+    "primary": "#0c4da2",
+    "logo": "http://oceanventures.co.za/wp-content/uploads/2018/10/Logo_Landscape.png",
+    "source": "Deep blue #0c4da2 sampled from the logo pixels ('Ventures' and the outer swirl); the logo's second colour is cyan #00b2dd ('Ocean' and the inner swirl). Both colours are also the main colours in the site's CSS, with orange #f05a28 on the header. Logo_Landscape.png is the header logo on every page of oceanventures.co.za (transparent PNG, 1006 x 369)."
+  },
+  "seo": {
+    "title": "Ocean Ventures: surf lessons and beach hire, uShaka Durban",
+    "description": "Surf, SUP and kayak lessons and hire, bikes and pedal go-karts, beach hire and kids' beach parties on the uShaka Marine World promenade, Durban."
+  },
+  "nav": [
+    ["#board", "Activities"],
+    ["#routes", "Routes"],
+    ["#parties", "Parties"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Surf lessons and beach hire at uShaka",
+    "lede": "Surfing, stand up paddling and kayaking with experienced instructors, plus bikes and pedal go-karts for the Golden Mile. On the promenade next to the aquarium entrance.",
+    "facts": [
+      { "icon": "pin", "text": "Beachfront promenade, uShaka Marine World, Durban" },
+      { "icon": "phone", "text": "031 332 9949 or 078 221 6233" },
+      { "icon": "mail", "text": "oceanventuresdurban@gmail.com" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a lesson",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 332 9949",
+    "formTitle": "Book a lesson or hire",
+    "formLead": "Pick an activity and a day. We call you back to confirm a time.",
+    "formNote": "Booking is essential for lessons and Glow SUP. Faster by phone: 031 332 9949.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Mobile number", "type": "tel", "auto": "tel" },
+      { "name": "activity", "label": "Activity", "type": "select", "options": ["Surf lesson", "SUP lesson", "Glow SUP in the canals (evening)", "Kayak tour or lesson", "Kayak or SUP hire", "Bike or go-kart hire", "Kids' beach party", "Group, school or corporate day", "Not sure yet"] },
+      { "name": "day", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "The beach board",
+    "navLabel": "Activities",
+    "intro": "On the water, on the promenade, or a day on the sand: everything Ocean Ventures runs from the desk at uShaka, with the prices from their own site.",
+    "items": [
+      { "name": "Surf lessons", "line": "One-hour lessons for any age or skill level, with foam boards, wetsuits, rash guards and leashes. R350 a lesson, or a loyalty card at R1,400 for 4 lessons plus the 5th free." },
+      { "name": "Stand up paddling", "line": "SUP lessons R350 for an hour; Glow SUP in the canals on evenings R250; weekend sunrise sessions R200 on request." },
+      { "name": "Kayaking", "line": "A guided kayak tour or lesson to Vetchies Reef and Limestone Reef, R350; single kayaks R200 and doubles R250 an hour." },
+      { "name": "Bicycle hire", "line": "Kids' bikes, single bikes, tandems and bikes with a baby chair, from R80 an hour." },
+      { "name": "Pedal go-karts", "line": "Berg go-karts from Holland: singles, two seaters and four seaters, from R80 for 30 minutes." },
+      { "name": "Beach hire", "line": "Bodyboards R80 an hour; umbrellas R150, beach chairs R50 and lockers R50 for the day." },
+      { "name": "Kids' parties", "line": "Two-hour beach parties for 5 years and up: surfing, kayaking, bodyboarding and beach games, with a gazebo, tables and chairs and a lifeguard on site." }
+    ]
+  },
+  "extra": {
+    "id": "routes",
+    "fix": "routes",
+    "chips": ["Vetchies Reef", "Limestone Reef and the 1940 wreck", "The Golden Mile", "Moses Mabhida Stadium", "Blue Lagoon and the Umgeni river"]
+  },
+  "about": {
+    "heading": "A family business on the beach",
+    "paras": [
+      "Billy and Lucy own and manage Ocean Ventures. Lucy is usually behind the counter, and Billy too, when he is not surfing with their three boys.",
+      "Tyler, the eldest, helps with surf lessons and parties, while Danny and Kai turn up between surfs to carry the odd kayak to the beach and give beginners advice."
+    ],
+    "people": [
+      { "name": "Billy", "role": "Owner" },
+      { "name": "Lucy", "role": "Owner" }
+    ]
+  },
+  "contact": {
+    "phone": "031 332 9949",
+    "email": "oceanventuresdurban@gmail.com",
+    "address": "Beachfront promenade, uShaka Marine World, Durban",
+    "mapQuery": "Ocean Ventures, uShaka Marine World, Durban",
+    "sources": "All from oceanventures.co.za, fetched 30 Dec 2026: footer on every page (USHAKA MARINE WORLD, GPS S-29.86733483949379 E31.046722946127602, directions, '031 332 9949', '078 221 6233', oceanventuresdurban@gmail.com, '© Copyright 2018'); /31-2/ contact page ('031 332 9949 / +27 (0)78 221 6233', info@oceanventures.co.za); /about-us/; /surfing-lessons/ (CPR-certified instructors, year-round, 1-hour lessons, R350, loyalty card R1400); /stand-up-paddling/ (SUP lesson R350, SUP hire R200, Glow SUP R250, sunrise R200, booking essential); /kayaking/ (route, hire R200/R250, tour R350); /bicycle-go-cart-rentals/ (Berg go-karts, bike and kart prices); /equipment-hire/ (bodyboard R80, SUP R180, umbrella R150, chair R50, locker R50); /kids-parties/ (2 hours, 5 years and up, lifeguard); /our-team/billy-may-4/ (Billy, Lucy, Tyler, Danny, Kai). No opening hours and no WhatsApp number are published."
+  },
+  "visit": {
+    "heading": "Find us next to the aquarium",
+    "intro": "On the beachfront promenade at uShaka Marine World, next to the entrance to the aquarium and slides."
+  },
+  "closing": {
+    "heading": "See you on the beach",
+    "text": "Call 031 332 9949 or 078 221 6233, or send a booking request."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every activity and its price on one beach board, with local SEO for uShaka and Durban",
+      "Booking requests with the activity and the day, straight to your inbox",
+      "Tap-to-call on both numbers from the first screen, and Call one tap away on every phone screen",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Booking requests from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even while everyone is down at the water.",
+      "sv-ai-agents": "Answers questions about lessons, hire, parties and what to bring on WhatsApp and the website at any hour, takes booking requests and hands them to the desk.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for party and lesson enquiries nobody answered, so fewer families book somewhere else while they wait.",
+      "sv-booking-reminders": "Visitors book surf lessons, Glow SUP and kayak tours from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the booking book, email and tools you already use, so customer details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "a tourist or Durban family on the beachfront, looking for a surf lesson or bike hire on their phone",
+    "scoreBefore": 36,
+    "issues": [
+      {
+        "title": "Neither phone number can be tapped",
+        "pain": "Most of your bookings come by phone, from people standing on the beach with a phone in their hand. They have to copy 031 332 9949 or 078 221 6233 into the dialler by hand, and some will not bother.",
+        "now": "Both numbers appear in the footer of every page and on the contact page as plain text. There is not one tap-to-call link on the site.",
+        "evidence": "'031 332 9949' and '078 221 6233' in the footer; 0 links starting with tel: across the home page and 11 inner pages",
+        "fix": "Call 031 332 9949 is the first button on the first screen, the second number sits beside it, and a Call button stays at the bottom of every phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "The email button opens a broken web address",
+        "pain": "A visitor who taps the envelope under Billy and Lucy expecting to write to you lands on an error page instead, and the site lists two different email addresses.",
+        "now": "The envelope icon on the owners' card links to a web address made from an email address. The footer gives oceanventuresdurban@gmail.com and the contact page gives info@oceanventures.co.za.",
+        "evidence": "<a href=\"http://info@oceanventures.co.za\" title=\"envelope\" target=\"_blank\">",
+        "fix": "One email address, as a real mailto link, in the visit block and the footer.",
+        "target": "contact"
+      },
+      {
+        "title": "Your home page has no title and no heading",
+        "pain": "Google shows a page with no title, and a visitor never reads what you do or where you are. The only words on the first screen are 'Find your perfect adventure' (in capitals), repeated on all four slides.",
+        "now": "The home page title tag is empty and the page has no H1 heading. The four slider captions are identical.",
+        "evidence": "<title></title>  |  no <h1> on the home page  |  'Find your perfect adventure' (all caps) x4",
+        "fix": "The first screen says 'Surf lessons and beach hire at uShaka', with true facts under it, and the page has a proper title and description for Google.",
+        "target": "headline"
+      },
+      {
+        "title": "Prices are spread over five pages, and two disagree",
+        "pain": "A family deciding between a surf lesson and a bike ride has to open five pages to compare. SUP hire is R180 an hour on one page and R200 on another, which invites an argument at the counter.",
+        "now": "Lessons, kayaks, bikes and go-karts, equipment hire and parties each have their own page. Equipment Hire lists SUP hire at R180 per hour; Stand Up Paddling lists it at R200 for an hour.",
+        "evidence": "'SUP Hire R180 per hour' (/equipment-hire/)  |  'SUP Hire R200 (1 hour)' (/stand-up-paddling/)",
+        "fix": "One beach board with every activity and its price, sorted into water, promenade, beach day and parties. SUP hire shows no price until you confirm which one is right.",
+        "target": "services"
+      },
+      {
+        "title": "No way to book, and the footer still says 2018",
+        "pain": "Booking is essential for lessons and Glow SUP, but the only form is a general message form on a page called /31-2/. An old copyright year tells visitors the site may be out of date, prices included.",
+        "now": "The contact form asks for name, email, subject and message, with no activity or date. The footer of every page reads '© Copyright 2018 Ocean Ventures'.",
+        "evidence": "<form action=\"/31-2/#wpcf7-f5-p31-o1\" ...> (Your Name, Your Email, Subject, Your Message)  |  '© Copyright 2018 Ocean Ventures. All Rights Reserved'",
+        "fix": "Book a lesson opens a four-field request on the same page: name, mobile, activity and preferred date. The footer is current.",
+        "target": "booking"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Beachfront promenade, uShaka Marine World, Durban",
+    "contact": {
+      "name": "Billy and Lucy",
+      "role": "Owners (surnames not published)",
+      "salutation": "Dear Billy and Lucy"
+    },
+    "contactRoute": "031 332 9949 or 078 221 6233, or oceanventuresdurban@gmail.com; Billy and Lucy are named as owners on http://oceanventures.co.za/our-team/billy-may-4/",
+    "headline": "More lessons and rentals booked from the beach, by phone",
+    "subhead": "Ocean Ventures runs surf, SUP and kayak lessons, bikes, go-karts and kids' parties from the best spot on the uShaka promenade. The website makes people copy your numbers by hand, sends the email button to an error page and spreads your prices over five pages.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at oceanventures.co.za as a tourist or Durban family on the beachfront would, looking for a surf lesson or bike hire on their phone.",
+      "You already have the activities, the prices and the photos. Here is what stands between that visitor and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your own photos (the surf lesson on the beach by the pier, the kayaks, the desk with the bikes and go-karts) and your published prices are exactly what a visitor wants to see. We keep them and put them on one board."
+    ],
+    "plan": [
+      "A first screen that says 'Surf lessons and beach hire at uShaka', with Call 031 332 9949 as the first button and the second number beside it.",
+      "Every activity and its price on one beach board: water, promenade, beach day and parties.",
+      "The kayak route to Vetchies Reef and the 1940 wreck, and the ride up the Golden Mile, drawn as two route cards.",
+      "A four-field booking request (name, mobile, activity, preferred date), and a Call button on every phone screen.",
+      "A visit block with your directions, GPS point, map, both numbers and one working email address."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Booking requests arrive with the activity and the day, so you can call back with a time in one go." }
+    ]
+  }
+}

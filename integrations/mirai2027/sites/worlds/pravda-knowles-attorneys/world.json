@@ -1,0 +1,90 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 0.96,
+    "contrast": 1.04
+  },
+  "images": [
+    {
+      "name": "ridge",
+      "src": "sites/assets/stock/pravda-knowles-attorneys-ridge.jpg",
+      "alt": "Umhlanga Ridge from the air, with the coast and the Indian Ocean beyond",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "50% 55%",
+      "mood": true,
+      "credit": {
+        "what": "Umhlanga Ridge from the air",
+        "by": "Andres de Wet",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:UmhlangaKZN-Aerial.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "books",
+      "src": "sites/assets/stock/pravda-knowles-attorneys-books.jpg",
+      "alt": "Old cloth-bound books in red, teal and gold on a dark shelf",
+      "sizes": "100vw",
+      "focus": "55% 50%",
+      "mood": true,
+      "credit": {
+        "what": "Old books on a bookshelf",
+        "by": "Clem Onojeghuo",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Old_books_on_bookshelf._(Unsplash).jpg",
+        "via": "Wikimedia Commons (from Unsplash)"
+      }
+    },
+    {
+      "name": "shelf",
+      "src": "sites/assets/stock/pravda-knowles-attorneys-books-tall.jpg",
+      "alt": "Rows of antique leather-bound volumes on wooden shelves",
+      "sizes": "100vw",
+      "crop": { "top": 0.18, "bottom": 0.22 },
+      "focus": "50% 50%",
+      "mood": true,
+      "credit": {
+        "what": "Antique books and encyclopedias",
+        "by": "Annie Spratt",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Antique_books_and_encyclopedias_(Unsplash).jpg",
+        "via": "Wikimedia Commons (from Unsplash)"
+      }
+    },
+    {
+      "name": "spines",
+      "src": "sites/assets/stock/pravda-knowles-attorneys-books-tall.jpg",
+      "alt": "Leather-bound volumes with gold lettering on their spines",
+      "sizes": "(min-width: 900px) 520px, 92vw",
+      "crop": { "top": 0.3, "bottom": 0.3 },
+      "max": 1400,
+      "mood": true,
+      "credit": {
+        "what": "Antique books and encyclopedias",
+        "by": "Annie Spratt",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Antique_books_and_encyclopedias_(Unsplash).jpg",
+        "via": "Wikimedia Commons (from Unsplash)"
+      }
+    },
+    {
+      "name": "team",
+      "src": "https://pravda.co.za/wp-content/uploads/2020/07/Pravda-16-1.jpeg",
+      "alt": "The Pravda & Knowles team standing together in the firm's reception",
+      "sizes": "(min-width: 1100px) 640px, 92vw",
+      "source": "client site pravda.co.za (the firm)"
+    },
+    {
+      "name": "mathew",
+      "src": "https://pravda.co.za/wp-content/uploads/2020/07/Pravda-1.jpg",
+      "alt": "Mathew Pravda, senior partner, smiling, in a light jacket",
+      "sizes": "(min-width: 900px) 200px, 40vw",
+      "source": "client site pravda.co.za (the firm)"
+    }
+  ]
+}

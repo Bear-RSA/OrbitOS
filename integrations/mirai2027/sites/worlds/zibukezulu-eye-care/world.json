@@ -1,0 +1,189 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "reel1",
+      "src": "sites/assets/stock/zibukezulu-eye-care-outreach-truck.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_2138-scaled.jpeg",
+      "alt": "Three of the Zibukezulu team beside the Zibukezulu Eye Care mobile clinic trailer",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "50% 30%",
+      "max": 1920
+    },
+    {
+      "name": "reel2",
+      "src": "sites/assets/stock/zibukezulu-eye-care-outreach-gazebo.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_2762-scaled.jpeg",
+      "alt": "The Zibukezulu team with a visitor under their gazebo at an outreach day",
+      "sizes": "100vw",
+      "focus": "50% 30%",
+      "max": 1920
+    },
+    {
+      "name": "reel3",
+      "src": "sites/assets/stock/zibukezulu-eye-care-team-scrubs.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_0466-scaled.jpeg",
+      "alt": "Two Zibukezulu staff in black scrubs beside an eye testing machine",
+      "sizes": "100vw",
+      "focus": "50% 28%",
+      "max": 1920,
+      "grade": {
+        "brightness": 1.16,
+        "saturation": 1.03,
+        "contrast": 1.03
+      }
+    },
+    {
+      "name": "reel4",
+      "src": "sites/assets/stock/zibukezulu-eye-care-clinic-inside.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_4462-scaled.jpeg",
+      "alt": "The Zibukezulu team inside the mobile clinic with a visitor holding their leaflet",
+      "sizes": "100vw",
+      "focus": "50% 34%",
+      "max": 1920
+    },
+    {
+      "name": "school",
+      "src": "sites/assets/stock/zibukezulu-eye-care-clinic-school.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_3284.jpg",
+      "alt": "The Zibukezulu team in front of the mobile clinic trailer at a school",
+      "sizes": "(min-width: 961px) 40vw, 92vw",
+      "max": 960,
+      "focus": "40% 60%"
+    },
+    {
+      "name": "community",
+      "src": "sites/assets/stock/zibukezulu-eye-care-clinic-community.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_4500-scaled.jpeg",
+      "alt": "A group of residents with a Zibukezulu team member in front of the mobile clinic trailer",
+      "sizes": "100vw",
+      "crop": {
+        "top": 0.15,
+        "bottom": 0.48
+      },
+      "max": 1920,
+      "focus": "50% 60%"
+    },
+    {
+      "name": "room",
+      "src": "sites/assets/stock/zibukezulu-eye-care-consulting-room.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/IMG_0637B6FC39C5-1.jpeg",
+      "alt": "A consulting room with a patient chair, slit lamp and test chart",
+      "sizes": "(min-width: 961px) 32vw, 92vw",
+      "max": 828
+    },
+    {
+      "name": "frames",
+      "src": "sites/assets/stock/zibukezulu-eye-care-frames-stand.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_2484.jpeg",
+      "alt": "A Zibukezulu team member at their stand with a tray of frames",
+      "sizes": "(min-width: 961px) 28vw, 80vw",
+      "max": 960,
+      "focus": "60% 50%"
+    },
+    {
+      "name": "ndumiso-zondi",
+      "src": "sites/assets/stock/zibukezulu-eye-care-ndumiso-zondi.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_140817-scaled.jpg",
+      "alt": "Ndumiso Zondi in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "nomvula-mathe",
+      "src": "sites/assets/stock/zibukezulu-eye-care-nomvula-mathe.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_142405-scaled.jpg",
+      "alt": "Nomvula Mathe, smiling, in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "ndumiso-mdletshe",
+      "src": "sites/assets/stock/zibukezulu-eye-care-ndumiso-mdletshe.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_1141.jpg",
+      "alt": "Ndumiso Mdletshe in grey scrubs with the Zibukezulu logo",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "sibonelo-gema",
+      "src": "sites/assets/stock/zibukezulu-eye-care-sibonelo-gema.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_142529-scaled.jpg",
+      "alt": "Sibonelo Gema in sunglasses and a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "nomvuyo-ngema",
+      "src": "sites/assets/stock/zibukezulu-eye-care-nomvuyo-ngema.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_142419-scaled.jpg",
+      "alt": "Nomvuyo Ngema, smiling, in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "sicelo-sithole",
+      "src": "sites/assets/stock/zibukezulu-eye-care-sicelo-sithole.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_140407-scaled.jpg",
+      "alt": "Sicelo Sithole in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "sipho-dlamini",
+      "src": "sites/assets/stock/zibukezulu-eye-care-sipho-dlamini.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_140340-scaled.jpg",
+      "alt": "Sipho Dlamini in sunglasses and a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "portia-mkize",
+      "src": "sites/assets/stock/zibukezulu-eye-care-portia-mkize.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/20240530_140908-scaled.jpg",
+      "alt": "Portia Mkize in glasses and a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "zamile-masango",
+      "src": "sites/assets/stock/zibukezulu-eye-care-zamile-masango.png",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2024/05/Untitled-design-3.png",
+      "alt": "Zamile Masango in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "deshni-reddy",
+      "src": "sites/assets/stock/zibukezulu-eye-care-deshni-reddy.jpg",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/10/IMG_1140.jpg",
+      "alt": "Deshni Reddy in orange scrubs with the Zibukezulu logo",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "bathokozile-zondi",
+      "src": "sites/assets/stock/zibukezulu-eye-care-bathokozile-zondi.png",
+      "source": "client site https://zibukezulu.com/wp-content/uploads/2025/06/Untitled-design-4.png",
+      "alt": "Bathokozile Zondi in a light blue Zibukezulu Eye Care shirt",
+      "sizes": "(min-width: 961px) 300px, 70vw",
+      "max": 720,
+      "focus": "50% 22%"
+    }
+  ]
+}

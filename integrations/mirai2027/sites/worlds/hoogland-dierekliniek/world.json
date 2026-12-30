@@ -1,0 +1,197 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "h-thatch",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-Dierekliniek-1.jpg",
+      "sizes": "100vw",
+      "max": 1328,
+      "focus": "30% 45%",
+      "alt": "Hoogland Dierekliniek's thatched building behind its aloe garden in winter sun",
+      "priority": true
+    },
+    {
+      "name": "h-lab",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-2.jpg",
+      "sizes": "100vw",
+      "max": 1408,
+      "focus": "40% 50%",
+      "alt": "The analysers and screen of the clinic's on-site laboratory"
+    },
+    {
+      "name": "h-pups",
+      "src": "sites/assets/stock/hoogland-dierekliniek-pups.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "30% 45%",
+      "alt": "Two puppies playing in dry winter grass in low golden light",
+      "mood": true,
+      "credit": {
+        "what": "Two puppies playing at golden hour",
+        "by": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Two_puppies_playing_together_one_standing_over_the_other_at_golden_hour_in_Don_Det_Laos.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-calico",
+      "src": "sites/assets/stock/hoogland-dierekliniek-calico.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "35% 50%",
+      "alt": "A calico cat sitting on a stone step in front of a wooden door",
+      "mood": true,
+      "credit": {
+        "what": "A calico cat on a stone step",
+        "by": "Terragio67",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Calico_cat,_-_Assisi,_Italy.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "sonar",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-Dr-Gerna-sonar.jpg",
+      "sizes": "(min-width: 861px) 30vw, 80vw",
+      "max": 747,
+      "focus": "40% 50%",
+      "alt": "Dr Gerna Smit scanning a small dog with the clinic's ultrasound"
+    },
+    {
+      "name": "theatre",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-3.jpg",
+      "sizes": "(min-width: 861px) 26vw, 80vw",
+      "max": 747,
+      "focus": "50% 45%",
+      "alt": "The clinic's operating theatre with its surgical light and table"
+    },
+    {
+      "name": "lab",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-1.jpg",
+      "sizes": "(min-width: 861px) 26vw, 80vw",
+      "max": 747,
+      "focus": "50% 40%",
+      "alt": "The microscope in the clinic's laboratory, in use"
+    },
+    {
+      "name": "garden",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/IMG-20200728-WA0021.jpg",
+      "sizes": "(min-width: 961px) 24vw, 92vw",
+      "max": 747,
+      "focus": "50% 60%",
+      "alt": "Cactus and succulent garden under the clinic's thatched eaves"
+    },
+    {
+      "name": "pots",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/IMG-20200728-WA0017.jpg",
+      "sizes": "(min-width: 961px) 20vw, 46vw",
+      "max": 747,
+      "focus": "50% 55%",
+      "alt": "Potted shrubs on the face-brick steps at the clinic"
+    },
+    {
+      "name": "paw",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/IMG-20200728-WA0020.jpg",
+      "sizes": "(min-width: 961px) 20vw, 46vw",
+      "max": 747,
+      "focus": "50% 50%",
+      "alt": "A white paw print painted on the clinic's face-brick path"
+    },
+    {
+      "name": "gerna",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/Dr-Gerna-Smit-1.jpg",
+      "sizes": "(min-width: 861px) 28vw, 70vw",
+      "max": 768,
+      "focus": "50% 30%",
+      "alt": "Dr Gerna Smit in the clinic's red shirt in front of a stone wall"
+    },
+    {
+      "name": "claire",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/Claire-Soobramoney.jpg",
+      "sizes": "(min-width: 861px) 20vw, 62vw",
+      "max": 768,
+      "focus": "50% 30%",
+      "alt": "Claire Soobramoney, practice manager"
+    },
+    {
+      "name": "shandre",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/Shandr%C3%A9-de-Waal.jpg",
+      "sizes": "(min-width: 861px) 20vw, 62vw",
+      "max": 768,
+      "focus": "50% 30%",
+      "alt": "Shandré De Waal, morning receptionist"
+    },
+    {
+      "name": "freda",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/Freda-le-Roux-1.jpg",
+      "sizes": "(min-width: 861px) 20vw, 62vw",
+      "max": 768,
+      "focus": "50% 30%",
+      "alt": "Freda Le Roux, afternoon receptionist"
+    },
+    {
+      "name": "paulina",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2021/09/Paulina-Matjeke.jpg",
+      "sizes": "(min-width: 861px) 20vw, 62vw",
+      "max": 768,
+      "focus": "50% 30%",
+      "alt": "Paulina Matjeke, housekeeping"
+    },
+    {
+      "name": "shop",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/IMG-20200728-WA0007.jpg",
+      "sizes": "(min-width: 861px) 30vw, 80vw",
+      "max": 747,
+      "focus": "50% 50%",
+      "alt": "The clinic shop's shelves of dog and cat food"
+    },
+    {
+      "name": "tags",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-tags.jpg",
+      "sizes": "(min-width: 861px) 20vw, 44vw",
+      "max": 747,
+      "focus": "50% 45%",
+      "alt": "A board of Instant Tags pet name tags in the shop"
+    },
+    {
+      "name": "rogz",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/Hoogland-Products.jpg",
+      "sizes": "(min-width: 861px) 20vw, 44vw",
+      "max": 747,
+      "focus": "50% 50%",
+      "alt": "Rogz leads and collars on a stand in the shop"
+    },
+    {
+      "name": "bell",
+      "src": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/08/IMG-20200728-WA0019.jpg",
+      "sizes": "(min-width: 861px) 30vw, 80vw",
+      "max": 747,
+      "focus": "50% 45%",
+      "alt": "The cast-iron welcome bell at the clinic door, with a plate reading Lui klokkie asb"
+    },
+    {
+      "name": "efremov",
+      "src": "sites/assets/stock/hoogland-dierekliniek-efremov.jpg",
+      "sizes": "(min-width: 861px) 240px, 84vw",
+      "max": 1440,
+      "focus": "50% 35%",
+      "alt": "A tabby and white cat looking up at the camera",
+      "mood": true,
+      "credit": {
+        "what": "A tabby cat looking up",
+        "by": "Юрий Д.К.",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cat_in_Efremov,_Russia1.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

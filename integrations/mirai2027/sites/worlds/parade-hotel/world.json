@@ -1,0 +1,192 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.04,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "h-sea",
+      "src": "sites/assets/stock/parade-hotel-addington.jpg",
+      "alt": "Durban's beachfront towers and the stadium arch in morning light, over deep blue surf",
+      "sizes": "100vw",
+      "priority": true,
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Hero, Durban beachfront from the water",
+        "by": "South African Tourism",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Addington_Beach,_Durban,_KwaZulu-Natal,_South_Africa_(19892672743).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-dawn",
+      "src": "sites/assets/stock/parade-hotel-golden.jpg",
+      "alt": "Early light along Durban's beach, surfers walking to the water and the towers in haze",
+      "sizes": "100vw",
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Hero, early light on Durban's beach",
+        "by": "Simisa",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_21.08.2009_12-56-30.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-surf",
+      "src": "sites/assets/stock/parade-hotel-surf.jpg",
+      "alt": "A surfer inside a turquoise barrel wave",
+      "sizes": "100vw",
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Hero, surfing at North Beach",
+        "by": "Julie Macey (jules144)",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Riding_the_North_Beach_waves_(Unsplash).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-waves",
+      "src": "sites/assets/stock/parade-hotel-waves.jpg",
+      "alt": "Surf rolling onto Durban's beach below the city towers",
+      "sizes": "100vw",
+      "max": 2400,
+      "mood": true,
+      "credit": {
+        "what": "Hero, surf on Durban's beach",
+        "by": "Darren Glanville",
+        "licence": "CC BY-SA 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_Beach_(15609384364).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "above",
+      "src": "sites/assets/stock/parade-hotel-high.jpg",
+      "alt": "North Beach from above: palms, lawns and the promenade between the road and the sea",
+      "sizes": "100vw",
+      "max": 1800,
+      "mood": true,
+      "credit": {
+        "what": "North Beach from above",
+        "by": "Nsuku Pius",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Durban_North_Beach,_Afrika-Dzonga.jpg",
+        "via": "Wikimedia Commons"
+      },
+      "crop": {
+        "left": 0.15,
+        "top": 0.3
+      }
+    },
+    {
+      "name": "dusk",
+      "src": "sites/assets/own/parade-hotel-dusk.jpg",
+      "alt": "The white Parade Hotel building at dusk, its windows lit, on the beachfront road",
+      "sizes": "(min-width: 960px) 46vw, 100vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "window",
+      "src": "sites/assets/own/parade-hotel-window.jpg",
+      "alt": "The view from a hotel window past the vertical Parade sign: the road, the promenade lawns and the sea",
+      "sizes": "(min-width: 960px) 34vw, 90vw",
+      "source": "paradehotel.co.za slideshow"
+    },
+    {
+      "name": "room-lime",
+      "src": "sites/assets/own/parade-hotel-room-lime.jpg",
+      "alt": "A room with a queen bed, two lime armchairs and a dressing table",
+      "sizes": "(min-width: 960px) 420px, 78vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "room-twin",
+      "src": "sites/assets/own/parade-hotel-room-twin.jpg",
+      "alt": "A twin room with two single beds and a window at the far end",
+      "sizes": "(min-width: 960px) 420px, 78vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "room-lounge",
+      "src": "sites/assets/own/parade-hotel-room-lounge.jpg",
+      "alt": "A room with a double bed, a leather couch and a wall TV",
+      "sizes": "(min-width: 960px) 420px, 78vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "room-tv",
+      "src": "sites/assets/own/parade-hotel-room-tv.jpg",
+      "alt": "A larger room with a kitchenette corner, a TV and a desk",
+      "sizes": "(min-width: 960px) 420px, 78vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "room-king",
+      "src": "sites/assets/own/parade-hotel-room-king.jpg",
+      "alt": "A room with a large bed, two green chairs and tall curtains",
+      "sizes": "(min-width: 960px) 420px, 78vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "veranda",
+      "src": "sites/assets/own/parade-hotel-veranda.jpg",
+      "alt": "The dining veranda: banana-leaf wallpaper, arched mirrors, black lanterns and blue chairs",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "buffet",
+      "src": "sites/assets/own/parade-hotel-buffet.jpg",
+      "alt": "The breakfast buffet in the dining room under a black lantern",
+      "sizes": "(min-width: 960px) 24vw, 48vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "pier",
+      "src": "sites/assets/own/parade-hotel-pier.jpg",
+      "alt": "Sunrise from the pier: waves running in towards the beachfront towers",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za slideshow"
+    },
+    {
+      "name": "promenade",
+      "src": "sites/assets/own/parade-hotel-promenade.jpg",
+      "alt": "Palms on the promenade with the sun low over the sea",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za slideshow"
+    },
+    {
+      "name": "bar",
+      "src": "sites/assets/own/parade-hotel-bar.jpg",
+      "alt": "The Red Marlin Bar: a long counter, leather stools and lit shelves",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "night",
+      "src": "sites/assets/own/parade-hotel-night.jpg",
+      "alt": "The hotel at night, every floor lit, palms along the front",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za gallery"
+    },
+    {
+      "name": "dining",
+      "src": "sites/assets/own/parade-hotel-veranda-sea.jpg",
+      "alt": "The long dining veranda with windows onto the beachfront",
+      "sizes": "(min-width: 960px) 40vw, 100vw",
+      "source": "paradehotel.co.za gallery"
+    }
+  ]
+}

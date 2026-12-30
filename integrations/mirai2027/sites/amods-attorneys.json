@@ -1,0 +1,190 @@
+{
+  "slug": "amods-attorneys",
+  "name": "Amods Attorneys",
+  "domain": "amodsattorneys.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-amods-attorneys",
+  "deployName": "amods-attorneys-preview",
+  "family": "legal",
+  "schemaType": "LegalService",
+  "sources": [
+    "http://amodsattorneys.co.za/ (Home, fetched 30 December 2026: established 1988 by Ahmed Rashid Amod (B.Proc), more staff and a branch office; 'Copyright 2012'; server Last-Modified 2 May 2012)",
+    "http://amodsattorneys.co.za/page2.html (Services: criminal litigation, civil litigation (Magistrate & High Court), administration of estates, conveyancing, family law (divorce and custody), labour law)",
+    "http://amodsattorneys.co.za/page3.html (Our People: Durban office and Pinetown office, names, roles, emails, direct fax, cell and tel numbers)",
+    "http://amodsattorneys.co.za/page4.html (Contact Us: Suite 900, Nedbank House, 30 Ingcuce Street (formerly Albert Street), Durban; P O Box 48094, Qualbert, 4078; Docex 11, Parry Road; tel 031 307 7861/2, fax 031 307 7864, mobile 083 291 5058, enquiries@amodsattorneys.co.za)"
+  ],
+  "brand": {
+    "primary": "#404090",
+    "logo": "sites/assets/stock/amods-attorneys-logo.svg",
+    "source": "Indigo #404090 sampled from the column mark in the firm's own header image (wpimages/wp1057112c_06.png, 2,739 px of 64,64,144). The live logo is two 2012 rasters: the column mark baked into the header bar and a 513x84 bevelled 'Amods' Attorneys' wordmark with a drop shadow (wpimages/wpb58e1345_06.png). For a crisp concept the mark is redrawn as a vector from the header image and the wordmark is reset in Times New Roman, the face of the original, in the mark's indigo, without the shadow or the tagline. Ask the firm for its original logo file."
+  },
+  "seo": {
+    "title": "Amods Attorneys | Durban attorneys since 1988",
+    "description": "A Durban general practice since 1988 at Nedbank House, Albert Street, with a Pinetown office. Litigation, estates, conveyancing, family and labour law."
+  },
+  "nav": [
+    ["#practice", "Practice"],
+    ["#firm", "The firm"],
+    ["#people", "People"],
+    ["#offices", "Offices"]
+  ],
+  "hero": {
+    "headline": "Attorneys in Durban since 1988",
+    "lede": "A general practice founded by Ahmed Rashid Amod (B.Proc), at Nedbank House on Albert Street and in Pinetown.",
+    "facts": [
+      { "icon": "pin", "text": "Suite 900, Nedbank House, 30 Ingcuce (Albert) Street, Durban" },
+      { "icon": "phone", "text": "031 307 7861" },
+      { "icon": "mail", "text": "enquiries@amodsattorneys.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 307 7861",
+    "formTitle": "Request a consultation",
+    "formLead": "Leave your name, number and what the matter is about. The office will phone you to arrange a consultation.",
+    "formNote": "Please do not send documents or case details here. We will ask for what we need when we call.",
+    "submit": "Send my request",
+    "dock": "Consult",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "email", "label": "Email address", "type": "email", "auto": "email" },
+      { "name": "matter", "label": "What is it about?", "type": "select", "options": ["A criminal matter", "A civil claim or dispute", "A deceased estate", "Buying, selling or transferring property", "Divorce or custody", "A labour or employment matter", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "Practice",
+    "navLabel": "Practice",
+    "intro": "A wide range of legal services for people and businesses. These are the matters the firm handles most.",
+    "items": [
+      { "name": "Criminal litigation", "line": "Trials in the criminal courts, where the state brings a case against a person." },
+      { "name": "Civil litigation", "line": "Disputes between two parties resolved through the courts, in the Magistrate's Court and the High Court." },
+      { "name": "Administration of estates", "line": "Winding up the estate of someone who has died, including where there is no will or the will does not cover everything." },
+      { "name": "Conveyancing", "line": "Transferring property from one owner to another, and registering bonds and other rights over property." },
+      { "name": "Family law", "line": "Divorce and custody matters, and other family and domestic questions." },
+      { "name": "Labour law", "line": "The rights of working people and employers, and disputes between them." }
+    ]
+  },
+  "about": {
+    "heading": "A Durban practice since 1988",
+    "paras": [
+      "Amods Attorneys was established in Durban in 1988 by Ahmed Rashid Amod (B.Proc).",
+      "Over the years the practice has grown in experience and in staff, and has opened a branch office in Pinetown."
+    ],
+    "people": [
+      { "name": "Ahmed Rashid Amod", "role": "Sole proprietor, B.Proc" },
+      { "name": "Mehmoud Peer", "role": "Consultant" },
+      { "name": "Averil Munsami", "role": "Professional assistant" },
+      { "name": "Imraan Kharwa", "role": "Candidate attorney" },
+      { "name": "Gonum Govender", "role": "Conveyancing secretary" },
+      { "name": "Kasiri Reddy", "role": "Legal secretary" },
+      { "name": "Meena Singh", "role": "Associate, Pinetown office" }
+    ]
+  },
+  "contact": {
+    "phone": "031 307 7861",
+    "email": "enquiries@amodsattorneys.co.za",
+    "address": "Suite 900, Nedbank House, 30 Ingcuce Street (formerly Albert Street), Durban",
+    "mapQuery": "Nedbank House, 30 Ingcuce Street, Durban"
+  },
+  "visit": {
+    "heading": "Nedbank House, Albert Street",
+    "intro": "The Durban office is in Suite 900 of Nedbank House, 30 Ingcuce Street, formerly Albert Street. The firm also has a branch office in Pinetown."
+  },
+  "closing": {
+    "heading": "Talk to an attorney in Durban",
+    "text": "Call 031 307 7861 or request a consultation, and the office will phone you back."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people looking for an attorney in Durban and Pinetown, with local SEO",
+      "A consultation request form that reaches your inbox with the client's number and the kind of matter",
+      "Your practice areas, people, direct lines and both offices laid out the way you would explain them at reception",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, WhatsApp and Facebook messages and missed calls to the Durban and Pinetown offices go into one inbox and get an acknowledgement within a minute, even after hours.",
+      "sv-ai-agents": "Answers the first questions people ask (where the offices are, how to get to Nedbank House, whether you handle their kind of matter) on WhatsApp and the website at any hour, books consultation calls and hands over to your staff. It gives no legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for consultation requests that were not answered or confirmed, so fewer people who asked for help go elsewhere.",
+      "sv-booking-reminders": "Consultation bookings from the website, Google and WhatsApp, with confirmations and reminders so fewer appointments are missed.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: consultation requests, calls from the website, which practice areas people asked about and what needs attention.",
+      "sv-integrations": "Connects the practice-management and accounting tools you already pay for, so a new client's details are not retyped."
+    }
+  },
+  "review": {
+    "visitor": "someone in Durban looking for an attorney, on a phone",
+    "scoreBefore": 34,
+    "issues": [
+      {
+        "title": "The site is a 2012 desktop page, unreadable on a phone",
+        "pain": "Most people look for an attorney on their phone. On amodsattorneys.co.za they get a 1200-pixel desktop page shrunk to fit, with 13 to 16 pixel text they have to pinch to read, and every page tab in Google just says Home, Services or Contact Us, with no firm name.",
+        "now": "The site was made in Serif WebPlus X5 and last changed on 2 May 2012 (the footer says Copyright 2012). It has no mobile viewport, a fixed 1200px layout and no H1 heading, and the home page title is the single word Home.",
+        "evidence": "<meta name=\"Generator\" content=\"Serif WebPlus X5 (13.0.0.016)\">  |  <meta http-equiv='X-UA-Compatible' content='IE=EmulateIE8' ><title>Home</title>  |  <div style=\"...position:relative;width:1200px;height:822px;\">  |  no <meta name=\"viewport\">, no <h1>",
+        "fix": "The concept is built for the phone first: the first screen says Attorneys in Durban since 1988 with a consultation button and tap-to-call, and the page title reads Amods Attorneys | Durban attorneys since 1988.",
+        "target": "mobile"
+      },
+      {
+        "title": "No number on the site can be tapped, and two cell numbers are cut off",
+        "pain": "A visitor who wants to call has to read the number off the screen and type it. On Our People, the cell numbers of Mr Amod and Mr Peer are clipped in half by the page layout, so a client cannot read them at all.",
+        "now": "Tele 031 307 7861/2, the mobile 083 291 5058 and every staff number are plain text. There are no tel: links on any of the four pages. On Our People the Cell line under Ahmed Rashid Amod and Mehmoud Peer is cut off at the bottom of a fixed-height box.",
+        "evidence": "Contact Us: \"Tele: 031 307 7861/2\"  \"Mobile: 083 291 5058\" (text, 0 tel: links on 4 pages)  |  Our People: \"Cell: &nbsp;&nbsp;... 0827 860 737\" inside a box with overflow:hidden, rendered half-visible",
+        "fix": "Call 031 307 7861 is a tap link in the header, the first screen and the bar at the bottom of every phone screen, and every person's email and cell is a tap link in the People section.",
+        "target": "call"
+      },
+      {
+        "title": "No way to ask for a consultation online",
+        "pain": "People often look for an attorney after hours. Without a form or even an email link they have to remember to call the next day, and many go to a firm they can reach in one tap.",
+        "now": "There is no form on any page, and enquiries@amodsattorneys.co.za and the staff addresses are plain text, not mailto: links.",
+        "evidence": "<form> elements on 4 pages: 0  |  mailto: links: 0  |  \"E- Mail: enquiries@amodsattorneys.co.za\"",
+        "fix": "Request a consultation opens a four-field form (name, phone, email and the kind of matter), and each practice area has its own button that picks the matter for you.",
+        "target": "form"
+      },
+      {
+        "title": "The Contact Us map shows an error, and the Pinetown office has no address",
+        "pain": "Someone coming to Nedbank House gets a Google error box instead of a map, and someone who wants the Pinetown office cannot find where it is.",
+        "now": "The Contact Us page loads the Google Maps script without an API key. Google answers with an error and covers the map with 'This page can't load Google Maps correctly'. Our People lists a Pinetown Office, but no page gives its address.",
+        "evidence": "<script src=\"http://maps.google.com/maps/api/js?amp;vs=3.3&sensor=false\">  |  console: \"Google Maps JavaScript API error: ApiProjectMapError\", \"NoApiKeys\"  |  on screen: \"This page can't load Google Maps correctly.\"",
+        "fix": "The Offices section gives the full Durban address with Get directions and a map that loads when tapped, and the Pinetown office with its associate's direct line, ready for its street address.",
+        "target": "map"
+      },
+      {
+        "title": "The home page copy makes claims the firm cannot show, over American stock photos",
+        "pain": "The Legal Practice Council's Code of Conduct restricts advertising that claims superiority over other attorneys. Generic claims about partners and 'unrivalled' expertise, on the site of a sole practice, read as copied text and weaken trust in the real story of a firm founded in 1988.",
+        "now": "The home page says the firm's teams 'consist of genuine specialists', that 'many of our partners receive independent commendation as leaders in their area' and that 'we use our unrivalled knowledge and expertise'. Our People lists the principal as the sole proprietor. The three photos are small stock images, one a desk sign reading 'Attorney at Law'.",
+        "evidence": "\"our teams consist of genuine specialists. Many of our partners receive independent commendation as leaders in their area\"  |  \"We use our unrivalled knowledge and expertise\"  |  \"we operate at the very highest level of our profession\"  |  Our People: \"Sole Propreitory\"  |  photos 228x172 px",
+        "fix": "The new site describes the firm only with facts: founded in 1988 by Ahmed Rashid Amod (B.Proc), two offices, the six areas the firm handles and the people who will answer the phone. Durban photographs are marked as mood images, not the firm's.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Suite 900, Nedbank House, 30 Ingcuce Street (formerly Albert Street), Durban (P O Box 48094, Qualbert, 4078; Docex 11, Parry Road)",
+    "contact": { "name": "Ahmed Rashid Amod", "role": "Principal and sole proprietor", "salutation": "Dear Mr Amod" },
+    "contactRoute": "Named as founder (home page) and sole proprietor with his own email on the Our People page, http://amodsattorneys.co.za/page3.html: aamod@amodsattorneys.co.za, cell 082 786 0737 (shown there as 0827 860 737). Office 031 307 7861.",
+    "headline": "Put 38 years of practice on a site that works on a phone",
+    "subhead": "A Durban general practice since 1988 with two offices and a named team. But amodsattorneys.co.za is a 2012 desktop page with no tap-to-call, no form and a broken map.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at amodsattorneys.co.za as someone in Durban looking for an attorney would, on a phone.",
+      "Here is what they found, and how we would fix it."
+    ],
+    "keep": [
+      "Your Our People page does something many firms do not: it names every member of the team, with their role and direct contact details. That openness belongs on the new site, as tap links."
+    ],
+    "plan": [
+      "A first screen that says Attorneys in Durban since 1988, with a consultation button and tap-to-call.",
+      "Your six practice areas in plain language, each with a button that starts a consultation request for that kind of matter.",
+      "The firm's story since 1988 and your team at both offices, with every email and cell a tap link.",
+      "The Durban office with directions and a working map, and the Pinetown office with its direct line.",
+      "A consultation request form (name, phone, email, matter) that lands in your inbox, and page titles Google can show."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's number and the kind of matter, so the right person can phone back." }
+    ]
+  }
+}

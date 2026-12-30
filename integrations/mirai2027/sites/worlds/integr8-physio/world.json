@@ -1,0 +1,105 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "lake",
+      "src": "sites/assets/stock/integr8-physio-lake.jpg",
+      "alt": "Still water under low mist, a rounded boulder near the shore and a green hill fading into cloud",
+      "sizes": "100vw",
+      "focus": "40% 70%",
+      "priority": true,
+      "mood": true,
+      "credit": {
+        "what": "Blyderivierspoort Dam in mist",
+        "by": "johanhartman",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Blyderivierspoortdam_-_panoramio.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "river",
+      "src": "sites/assets/stock/integr8-physio-river.jpg",
+      "alt": "Morning mist lifting off a slow river, the reeds lit gold by the low sun",
+      "sizes": "100vw",
+      "crop": {
+        "top": 0.34
+      },
+      "focus": "35% 60%",
+      "mood": true,
+      "credit": {
+        "what": "River in morning mist near Skukuza, Kruger National Park",
+        "by": "Celso Flores",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Kruger_National_Park,_near_Skukuza_Camp,_South_Africa-14June2010.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "valley",
+      "src": "sites/assets/stock/integr8-physio-grass.jpg",
+      "alt": "Blue morning mist in a grassland valley, thorn trees in silhouette against the hills",
+      "sizes": "100vw",
+      "focus": "45% 65%",
+      "mood": true,
+      "credit": {
+        "what": "Morning mist in Pilanesberg",
+        "by": "Joonas Lyytinen",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+        "page": "https://commons.wikimedia.org/wiki/File:Pilansberg_140.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "shallows",
+      "src": "sites/assets/stock/integr8-physio-caustic.jpg",
+      "alt": "Sunlight rippling through clear shallow water onto pale sand",
+      "sizes": "100vw",
+      "focus": "50% 50%",
+      "mood": true,
+      "credit": {
+        "what": "Caustics in shallow water",
+        "by": "Peacelovedeathmetal2",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Caustics_Shallow_Water_Pic2.png",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "ridges",
+      "src": "sites/assets/stock/integr8-physio-hartbeespoort.jpg",
+      "alt": "Layer after layer of Magaliesberg ridges in morning haze above Hartbeespoort Dam",
+      "sizes": "100vw",
+      "focus": "40% 35%",
+      "mood": true,
+      "credit": {
+        "what": "Morning haze over Hartbeespoort Dam and the Magaliesberg",
+        "by": "South African Tourism",
+        "licence": "CC BY 2.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Bill_Harrop%27s_Balloon_Safaris,_Hartbeespoort,_North_West,_South_Africa_(20540158001).jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "fransisca",
+      "src": "https://www.integr8physio.co.za/wp-content/uploads/2021/09/fransisca-photo.webp",
+      "alt": "Fransisca Swart, seated, in a yellow blouse against a dark background",
+      "sizes": "(min-width: 900px) 420px, 86vw",
+      "crop": {
+        "left": 0.14,
+        "right": 0.38
+      },
+      "focus": "50% 30%",
+      "source": "client site https://www.integr8physio.co.za/ (862x737)"
+    }
+  ]
+}

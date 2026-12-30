@@ -1,0 +1,146 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "h-net",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/02/1V2A4810_1.jpg",
+      "alt": "Four young children laughing together on a rope climbing net in the playground",
+      "sizes": "100vw",
+      "max": 1795,
+      "focus": "50% 40%",
+      "priority": true
+    },
+    {
+      "name": "h-track",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/02/1V2A5029.jpg",
+      "alt": "A child in a green KPP shirt pulling a friend in a cart on the cycle track",
+      "sizes": "100vw",
+      "max": 1795,
+      "focus": "45% 45%"
+    },
+    {
+      "name": "h-sand",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/02/1V2A5111.jpg",
+      "alt": "Grade R children in green shirts building a mound together in the sandpit",
+      "sizes": "100vw",
+      "max": 1795,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "h-water",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/02/Crest-ad-14.jpg",
+      "alt": "Three children pouring water through a water-play tower outdoors",
+      "sizes": "100vw",
+      "max": 1795,
+      "focus": "50% 40%"
+    },
+    {
+      "name": "c-play",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/02/1V2A4691.jpg",
+      "alt": "Four toddlers smiling at a low table in a bright Playgroup classroom",
+      "sizes": "(min-width: 961px) 30vw, 82vw",
+      "max": 1440,
+      "focus": "50% 55%"
+    },
+    {
+      "name": "c-rrr",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/IMG_0459-Large.jpeg",
+      "alt": "Two little girls playing with a climbing toy on the grass",
+      "sizes": "(min-width: 961px) 30vw, 82vw",
+      "max": 1280,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "c-rr",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/IMG_0185-Large.jpeg",
+      "alt": "A Grade RR group on a wooden deck under a big tree",
+      "sizes": "(min-width: 961px) 30vw, 82vw",
+      "max": 1280,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "c-r",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/296A0442-Large.jpeg",
+      "alt": "A Grade R class sitting on the carpet during a lesson with their teacher",
+      "sizes": "(min-width: 961px) 30vw, 82vw",
+      "max": 1280,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "g-tree",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/296A0180-Large.jpeg",
+      "alt": "The courtyard tree and the old school buildings around it",
+      "sizes": "100vw",
+      "max": 1280,
+      "focus": "50% 45%"
+    },
+    {
+      "name": "g-track",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/IMG_0026-Large.jpeg",
+      "alt": "Children riding tricycles on the cycle track in front of the brick classrooms",
+      "sizes": "(min-width: 961px) 40vw, 88vw",
+      "max": 1280,
+      "focus": "50% 55%"
+    },
+    {
+      "name": "g-fort",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/IMG_0170-Large.jpeg",
+      "alt": "Children on the wooden play fort and green slide",
+      "sizes": "(min-width: 961px) 28vw, 80vw",
+      "max": 1280,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "g-easel",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/1V2A3018-Large.jpeg",
+      "alt": "Two children in painting aprons at the outdoor easels",
+      "sizes": "(min-width: 961px) 28vw, 80vw",
+      "max": 1280,
+      "focus": "45% 50%"
+    },
+    {
+      "name": "g-robot",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/296A0373-Large.jpeg",
+      "alt": "Children on the floor guiding a small robot along a picture track",
+      "sizes": "(min-width: 961px) 28vw, 80vw",
+      "max": 1280,
+      "focus": "50% 50%"
+    },
+    {
+      "name": "s-ferraz",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2013/04/DSC0516.jpg",
+      "alt": "Sue and Brian Ferraz beside a cake marking 40 years of the school",
+      "sizes": "(min-width: 961px) 40vw, 88vw",
+      "max": 1600,
+      "focus": "60% 45%"
+    },
+    {
+      "name": "s-principal",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2025/10/1V2A5988a-2.jpg",
+      "alt": "Mrs Jill Balarin, principal of Kloof Pre-Primary",
+      "sizes": "(min-width: 961px) 26vw, 60vw",
+      "max": 1200,
+      "focus": "50% 30%"
+    },
+    {
+      "name": "v-gate",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/1V2A3682-Large.jpeg",
+      "alt": "Two children walking out of the KPP entrance under the tree sign",
+      "sizes": "(min-width: 961px) 40vw, 88vw",
+      "max": 1280,
+      "focus": "50% 55%"
+    },
+    {
+      "name": "w-teacher",
+      "src": "https://kloofpp.org.za/wp-content/uploads/2024/03/1V2A3635-Large.jpeg",
+      "alt": "A teacher talking with a little girl at a classroom table",
+      "sizes": "(min-width: 961px) 40vw, 88vw",
+      "max": 1280,
+      "focus": "40% 45%"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.06,
+    "contrast": 1.05,
+    "brightness": 1.02
+  },
+  "images": [
+    {
+      "name": "house",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_134958.jpg",
+      "sizes": "100vw",
+      "focus": "40% 58%",
+      "priority": true,
+      "alt": "The practice at 84 Helen Joseph Road: a white house with green-and-white striped awnings and a Davenport Dental sign at the gate, under a street tree",
+      "source": "client site davenportdental.co.za"
+    },
+    {
+      "name": "waiting",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_135218.jpg",
+      "sizes": "100vw",
+      "focus": "62% 60%",
+      "alt": "The waiting room: navy armchairs, a cane coffee table with magazines and a black tiled wall",
+      "source": "client site davenportdental.co.za"
+    },
+    {
+      "name": "reception",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_135146.jpg",
+      "sizes": "100vw",
+      "focus": "40% 60%",
+      "alt": "The reception desk, with patient files behind it and the Davenport Dental name on the frosted window",
+      "source": "client site davenportdental.co.za"
+    },
+    {
+      "name": "surgery",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_135336.jpg",
+      "sizes": "100vw",
+      "focus": "50% 62%",
+      "alt": "A surgery: a dental chair under a window with white blinds, grey walls and white cabinets",
+      "source": "client site davenportdental.co.za"
+    },
+    {
+      "name": "surgery2",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_135258.jpg",
+      "sizes": "(min-width: 900px) 34vw, 82vw",
+      "focus": "55% 60%",
+      "alt": "The second surgery: a pink dental chair, a computer screen and white cabinets along a grey wall",
+      "source": "client site davenportdental.co.za"
+    },
+    {
+      "name": "steril",
+      "src": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/04/IMG_20190408_135328.jpg",
+      "sizes": "(min-width: 900px) 34vw, 82vw",
+      "focus": "40% 55%",
+      "alt": "The sterilising area: steel sinks, an autoclave and white cupboards under bright lights",
+      "source": "client site davenportdental.co.za"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "slug": "dr-keith-chittenden-chiropractor",
+  "name": "Dr Keith Chittenden, Chiropractor",
+  "domain": "drkeith.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-dr-keith-chittenden-chiropractor-umhlanga-chiropractic-centr",
+  "deployName": "keith-chiro-preview",
+  "family": "health",
+  "schemaType": "MedicalBusiness",
+  "brand": {
+    "primary": "#26279d",
+    "logo": "https://www.drkeith.co.za/images/logo.png",
+    "source": "Logo blue #26279d is the most common coloured pixel in the logo PNG (659x127, transparent); the site's CSS uses a slightly deeper #22278b for headings and footer links."
+  },
+  "seo": {
+    "title": "Chiropractor in Umhlanga and Ballito | Dr Keith Chittenden",
+    "description": "Dr Keith Chittenden, chiropractor (DC, Palmer College, USA). Umhlanga: 16D Chartwell Centre. Ballito: 29 Balvista Centre. WhatsApp or call 074 119 9957."
+  },
+  "nav": [
+    ["#conditions", "What he treats"],
+    ["#dr-keith", "Dr Keith"],
+    ["#first-visit", "Your first visit"],
+    ["#branches", "Branches and hours"]
+  ],
+  "hero": {
+    "headline": "Chiropractor in Umhlanga and Ballito",
+    "lede": "Dr Keith Chittenden, a Palmer College graduate (DC, USA), sees patients at Chartwell Centre in Umhlanga and Balvista Centre in Ballito.",
+    "facts": [
+      { "icon": "pin", "text": "16D Chartwell Centre, Umhlanga and 29 Balvista Centre, Ballito" },
+      { "icon": "phone", "text": "074 119 9957 (call or WhatsApp)" },
+      { "icon": "clock", "text": "Umhlanga six days a week; Ballito Tuesday and Thursday mornings" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 074 119 9957",
+    "formTitle": "Request an appointment",
+    "formLead": "Say which branch suits you and what it is about. The practice will WhatsApp or phone you back to find a time.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Cell or WhatsApp number", "type": "tel", "auto": "tel" },
+      { "name": "branch", "label": "Which branch", "type": "select", "options": ["Umhlanga (Chartwell Centre)", "Ballito (Balvista Centre)", "Either"] },
+      { "name": "reason", "label": "What is it about", "type": "select", "options": ["Low back pain", "Neck pain and stiffness", "Headaches", "Sciatica", "Sports injury", "Stress and tension", "Brachial plexus neuralgia", "Vertigo", "Scoliosis", "Numbness and tingling", "Colic (baby)", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "What Dr Keith treats",
+    "navLabel": "What he treats",
+    "intro": "The eleven conditions listed on drkeith.co.za.",
+    "items": [
+      { "name": "Low back pain" },
+      { "name": "Neck pain and stiffness" },
+      { "name": "Stress and tension" },
+      { "name": "Headaches" },
+      { "name": "Sciatica" },
+      { "name": "Sports injuries" },
+      { "name": "Brachial plexus neuralgia" },
+      { "name": "Vertigo" },
+      { "name": "Scoliosis" },
+      { "name": "Numbness and tingling of the hands and feet" },
+      { "name": "Colic" }
+    ]
+  },
+  "extra": {
+    "type": "branches",
+    "id": "branches",
+    "fix": "branches",
+    "heading": "Two branches, one number",
+    "items": [
+      { "name": "Umhlanga Chiropractic Centre", "address": "16D Chartwell Centre, Umhlanga", "phone": "074 119 9957" },
+      { "name": "Ballito Chiropractic Centre", "address": "29 Balvista Centre, Compensation Beach Road, Ballito", "phone": "074 119 9957" }
+    ]
+  },
+  "about": {
+    "heading": "Dr Keith Chittenden (DC) USA",
+    "paras": [
+      "Dr Keith Chittenden graduated from Palmer College of Chiropractic in the USA in 1981 and did post-graduate work in Michigan.",
+      "He is a registered member of the Chiropractic Association of South Africa (Natal branch) and the Allied Health Professions Council of South Africa. Practice number 0401374.",
+      "He is qualified in all manipulation techniques including Gonstead, Lee Activator, acupuncture, scoliosis and myofascial trigger point therapy."
+    ],
+    "people": [
+      { "name": "Dr Keith Chittenden", "role": "Chiropractor (DC, USA)" }
+    ]
+  },
+  "contact": {
+    "phone": "074 119 9957",
+    "whatsapp": "074 119 9957",
+    "address": "16D Chartwell Centre, Umhlanga",
+    "mapQuery": "Dr Keith Chittenden Chiropractor Umhlanga, Chartwell Centre",
+    "hours": [
+      ["Umhlanga: Mon, Fri", "07:00 to 12:00"],
+      ["Umhlanga: Tue, Thu", "14:00 to 16:30"],
+      ["Umhlanga: Wed", "07:00 to 16:30"],
+      ["Umhlanga: Sat", "07:00 to 11:30"],
+      ["Ballito: Tue, Thu", "08:00 to 11:30"]
+    ]
+  },
+  "visit": {
+    "heading": "Two branches, one number",
+    "intro": "Umhlanga at 16D Chartwell Centre, Ballito at 29 Balvista Centre on Compensation Beach Road. Call or WhatsApp 074 119 9957 for either."
+  },
+  "closing": {
+    "heading": "Book at the branch that suits you",
+    "text": "Send a request, or call or WhatsApp 074 119 9957."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Both branches, their hours and today's opening on one page, with local SEO for Umhlanga and Ballito",
+      "An appointment request form that asks for the branch, with call and WhatsApp on every screen",
+      "Your training, techniques and first visit written for patients, in line with allied health advertising rules",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp, Instagram and Facebook messages and missed calls to 074 119 9957 go into one inbox and get a first reply within a minute, even while you are adjusting a patient.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour with both addresses, each branch's hours and how to book, takes appointment requests and hands anything clinical to you.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered appointment requests and missed treatments, so fewer patients drop off partway through a course of treatment.",
+      "sv-booking-reminders": "Patients book a slot at Umhlanga or Ballito from the website, Google and WhatsApp, and get a confirmation and a reminder that names the right branch, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests and bookings at each branch, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so appointment requests reach your diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "office worker in Umhlanga Ridge with a stiff lower back, searching for a chiropractor on a phone at lunchtime",
+    "scoreBefore": 49,
+    "issues": [
+      {
+        "title": "On a phone, the site shows as a shrunken desktop page",
+        "pain": "Most people looking for a chiropractor search on a phone, often while they are sore. They land on tiny text and buttons they have to pinch and zoom to read, and many go back to Google and pick the next practice.",
+        "now": "There is no mobile viewport tag, and the layout is built from fixed-width tables and images about 1,040 pixels wide, so a phone renders the full desktop page at about a third of its size.",
+        "evidence": "<head> has no <meta name=\"viewport\">  |  <table style=\"float:left; margin-left:106px;\" width=\"1037\">  |  #devider { width: 1036px }",
+        "fix": "The new site is built for the phone first: big type, the branches as cards you can swipe, and Request an appointment, Call and WhatsApp under the thumb on the first screen.",
+        "target": "mobile"
+      },
+      {
+        "title": "Your number cannot be tapped to call, and there is no other way to get in touch",
+        "pain": "A patient who would rather phone has to copy the number by hand. Anyone who does not use WhatsApp, or wants to send details after hours, has no email and no form, so they simply do not get in touch.",
+        "now": "The number is written as '074 11 999 57' and links to a WhatsApp shortcut, not a phone call. There is no tel: link, no email address and no enquiry form on any page.",
+        "evidence": "Cell/WhatsApp: <a href=\"https://wa.link/4we69o\">074 11 999 57</a>  |  no href=\"tel:\" on index, about or contact  |  no <form>",
+        "fix": "074 119 9957 is a tap-to-call link and a WhatsApp link on the first screen, in the branches section, the footer and the bar at the bottom of the phone, and an appointment request form asks which branch suits the patient.",
+        "target": "call"
+      },
+      {
+        "title": "Which branch is open today is hard to work out",
+        "pain": "Your two branches keep very different hours: Ballito only on Tuesday and Thursday mornings. Patients have to find the Contact page and compare two lists, and a Ballito patient who drives over on the wrong day finds the door closed.",
+        "now": "The home page gives both addresses but no hours. The hours are two separate lists on the Contact page, and the Ballito list has a typo.",
+        "evidence": "contact.html: \"Tuesdyay: 8am to 11:30am\"  |  Umhlanga \"Monday: 7am to 12pm\" ... Ballito \"Monday: closed\"",
+        "fix": "One hours board shows both branches side by side, day by day, and lights up today, with a line that says which branch is open right now.",
+        "target": "hours"
+      },
+      {
+        "title": "Some wording is hard to stand behind under allied health advertising rules",
+        "pain": "Health professionals in South Africa may not advertise in a way that is misleading or implies a specialist registration they do not hold. Careful patients notice when two pages disagree, and it costs trust before the first visit.",
+        "now": "The home page says you are 'specialising in the treatment of' eleven conditions. The home page and page description say 'over 40 years of experience' while the About page says 'over 35 years'.",
+        "evidence": "<h2>Chiropractor with over 40 years of experience specialising in the treatment of:</h2>  |  about.html: \"Over 35 years of active experience as a Chiropractor\"",
+        "fix": "The new site states facts only: Palmer College of Chiropractic, 1981; your registrations and practice number; the techniques you are qualified in; and the conditions you treat. No 'specialising', no years count that can disagree, no promises about results.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "16D Chartwell Centre, Umhlanga (second branch: 29 Balvista Centre, Compensation Beach Road, Ballito)",
+    "contact": {
+      "name": "Dr Keith Chittenden",
+      "role": "Chiropractor and owner",
+      "salutation": "Dear Dr Chittenden"
+    },
+    "contactRoute": "Named as the chiropractor on every page of https://www.drkeith.co.za/ (About: 'Dr Keith Chittenden (DC) USA - Chiropractor'). Cell and WhatsApp 074 119 9957, from the site header and https://www.drkeith.co.za/contact.html. Public LinkedIn linked from the site footer: za.linkedin.com/pub/keith-chittenden/1/b11/251.",
+    "headline": "More appointments at Umhlanga and Ballito, straight from a phone",
+    "subhead": "A Palmer-trained chiropractor with two well-placed North Coast branches and one easy number. But the site shows as a shrunken desktop page on phones, the number cannot be tapped to call, and patients have to piece together which branch is open when.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at drkeith.co.za as someone in Umhlanga with a stiff lower back would, on a phone at lunchtime.",
+      "Here is what got between that patient and a booked appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your two branch addresses side by side, the one number for both, your Palmer training and your list of conditions. All of it belongs on the first screen, and the new site keeps it there."
+    ],
+    "plan": [
+      "A first screen that says chiropractor in Umhlanga and Ballito, with Request an appointment, Call and WhatsApp under the thumb.",
+      "One hours board for both branches that lights up today and says which branch is open now.",
+      "Your training, registrations, practice number and techniques stated as facts, the way allied health advertising rules expect.",
+      "What happens at a first visit, in your own words, before the patient has to ask.",
+      "An appointment request form that asks for the branch, a map for each centre and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests reach you with the patient's number, the branch that suits them and what it is about, so you can reply between patients." }
+    ]
+  }
+}

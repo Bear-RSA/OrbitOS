@@ -1,0 +1,201 @@
+{
+  "slug": "hoogland-dierekliniek",
+  "name": "Hoogland Dierekliniek",
+  "domain": "hooglanddierekliniek.co.za",
+  "date": "30 December 2026",
+  "deployName": "hoogland-vet-preview",
+  "leadId": "w-hoogland-dierekliniek",
+  "family": "health",
+  "schemaType": "VeterinaryCare",
+  "brand": {
+    "primary": "#E01E26",
+    "logo": "https://hooglanddierekliniek.co.za/wp-content/uploads/2020/07/Hoogland_Website_Header_Jun2019-clear-bg.png",
+    "logoOnDark": true
+  },
+  "seo": {
+    "title": "Vet in Rooihuiskraal, Centurion | Hoogland Dierekliniek",
+    "description": "Animal clinic at 6 Panorama Road, Rooihuiskraal, since 2013: consultations, vaccinations, sterilisations, on-site lab, ultrasound, X-ray and surgery."
+  },
+  "nav": [
+    ["#spreekure", "Hours"],
+    ["#services", "Services"],
+    ["#about", "Team"],
+    ["#visit", "Visit"]
+  ],
+  "hero": {
+    "headline": "Your vet in Rooihuiskraal, Centurion",
+    "lede": "Dr Gerna Smit BVSc (UP) and her team have run Hoogland Dierekliniek on Panorama Road since September 2013. Make an appointment, or walk in.",
+    "facts": [
+      { "icon": "pin", "text": "6 Panorama Road, Rooihuiskraal, Centurion" },
+      { "icon": "phone", "text": "012 661 0346" },
+      { "icon": "clock", "text": "Mon to Fri 08:00 to 17:00, Sat 08:00 to 12:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Make an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 012 661 0346",
+    "formTitle": "Make an appointment",
+    "formLead": "Tell us who is coming in and why, and reception will phone you back with a time. Walk-ins are always accommodated.",
+    "formNote": "Emergency after hours? Phone Valley Farm Animal Hospital, another practice, on 012 991 3573.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "pet", "label": "Your pet", "type": "select", "options": ["Dog", "Cat", "Another animal"] },
+      { "name": "reason", "label": "What for", "type": "select", "options": ["Consultation", "Vaccination or de-worming", "Sterilisation", "Dental health care", "Senior wellness or weight loss", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "Dienste: what the clinic does",
+    "navLabel": "Services",
+    "intro": "A small hospital with an extensive range of veterinary services, from routine care to surgery.",
+    "items": [
+      { "name": "Routine care", "line": "Vaccination, de-worming, sterilisations, routine health checks, dental health care, and senior wellness and weight loss programmes." },
+      { "name": "On-site laboratory", "line": "In-house diagnostics from the clinic's own laboratory, for affordable, convenient and efficient management of medical cases." },
+      { "name": "Ultrasound and X-ray", "line": "Digital imaging on site, with an ultrasound and X-ray facility." },
+      { "name": "Operating theatre", "line": "Inhalation anaesthetic with respiratory, blood pressure and cardiac monitoring. Sterilisations, wound and abscess care, lump and mass removal and other soft tissue surgeries." },
+      { "name": "Medical work-ups", "line": "Dr Gerna particularly enjoys performing medical work-ups." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "winkel",
+    "fix": "shop",
+    "heading": "Winkel: food, toys and tags",
+    "intro": "Dog and cat food, toys, accessories and healthcare products. Open for sales all day on weekdays.",
+    "items": ["Hills", "Royal Canin", "Vets Choice", "Eukanuba (on request)", "Iams", "Vets Brands", "Ultradog", "Rogz", "Pet Stages", "Instant Tags", "Instant Mags"]
+  },
+  "about": {
+    "heading": "Die span: the team",
+    "paras": [
+      "Hoogland Dierekliniek opened its doors in September 2013. Over the years the clinic has developed a reputation for being a team of ladies with a good sense of humour and lots of life experience.",
+      "Dr Gerna Smit has more than 25 years of clinical experience. She particularly enjoys performing medical work-ups, does much of the dog and cat surgery at Hoogland and is experienced in emergency care."
+    ],
+    "people": [
+      { "name": "Dr Gerna Smit BVSc (UP)", "role": "Veterinarian and owner" },
+      { "name": "Claire Soobramoney", "role": "Practice manager" },
+      { "name": "Shandré De Waal", "role": "Morning receptionist" },
+      { "name": "Freda Le Roux", "role": "Afternoon receptionist" },
+      { "name": "Paulina Matjeke", "role": "Housekeeping" }
+    ]
+  },
+  "contact": {
+    "phone": "012 661 0346",
+    "email": "info@hooglanddierekliniek.co.za",
+    "address": "6 Panorama Road, Rooihuiskraal, Centurion",
+    "mapQuery": "Hoogland Dierekliniek, 6 Panorama Road, Rooihuiskraal, Centurion",
+    "hours": [
+      ["Mon to Fri", "08:00 to 17:00"],
+      ["Sat", "08:00 to 12:00"],
+      ["Sun and public holidays", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit the clinic",
+    "intro": "6 Panorama Road, Rooihuiskraal, Centurion. It is advisable to make an appointment for your pet's consultation, although walk-ins will always be accommodated."
+  },
+  "closing": {
+    "heading": "Make an appointment",
+    "text": "In case of emergencies after 17:00 on weekdays, or between 12:00 on Saturday and 08:00 on Monday, contact Valley Farm Animal Hospital on 012 991 3573."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Bilingual headings in your own Afrikaans and English, written for Centurion pet owners, with local SEO",
+      "Appointment requests, tap-to-call numbers and the after-hours line on every page",
+      "Your team, theatre, lab and imaging shown with your own photos",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, Facebook messages, WhatsApp and missed calls to the clinic land in one inbox and get a reply within a minute, including on busy mornings and after closing.",
+      "sv-ai-agents": "Answers pet owners on WhatsApp and the website at any hour, in English or Afrikaans, about consulting hours, vaccinations, the shop and the after-hours line, books appointments, and hands anything medical to Dr Gerna and the team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for appointment requests and enquiries nobody got back to, so fewer pet owners go elsewhere.",
+      "sv-booking-reminders": "Booking from the website, Google and WhatsApp, with confirmations and reminders for consultations and vaccinations that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: enquiries, bookings, cash in and what needs attention at the clinic.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so bookings and client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "pet owner in Rooihuiskraal or Centurion looking for a vet",
+    "scoreBefore": 37,
+    "issues": [
+      {
+        "title": "None of the phone numbers can be tapped",
+        "pain": "Most people look for a vet on a phone, often with a sick or hurt animal. Here they have to copy or retype the number, or pick one out of a run of numbers joined with slashes, so some never call.",
+        "now": "The footer on every page shows the numbers as plain text, and the contact page lists them the same way. Not one page has a tap-to-call link.",
+        "evidence": "<span>(012) 661 0346/2256 | 076 268 0220</span>  (tel: links across 13 pages checked: 0)",
+        "fix": "Every number is a tap link: the main line in the header, the first screen, the hours board, the visit block, the footer and the sticky Call button, plus the second landline and the cell for when the landline is down.",
+        "target": "call"
+      },
+      {
+        "title": "The after-hours emergency number is buried and plain text",
+        "pain": "An owner with an emergency at night or on a weekend needs the right number at once. On the homepage it sits in the third block, below the welcome letter, and cannot be tapped.",
+        "now": "The homepage's Emergencies paragraph names Valley Farm Animal Hospital and its number in running text, under the welcome text and the services intro.",
+        "evidence": "EMERGENCIES ... please contact Valley Farm Animal Hospital on 012 991 3573.  (plain text, no link)",
+        "fix": "The after-hours line has its own block on the hours board, right after the first screen: when it applies, that it is another practice, and a tap-to-call button. It is repeated in the form note and the footer.",
+        "target": "hours"
+      },
+      {
+        "title": "It says to make an appointment, but there is no way to ask for one",
+        "pain": "Pet owners who would rather not phone, or who look in the evening, have no simple way to ask for a time, so the request waits or goes elsewhere.",
+        "now": "The homepage and contact page advise making an appointment. The only form is a general contact form with name, email and message, and no phone number, pet or reason.",
+        "evidence": "\"It is advisable to make an appointment for your pet's consultation\" ... <form class=\"wpcf7-form\"> fields: your-name, your-email, your-message",
+        "fix": "A four-field appointment request (name, phone, your pet, what for) sits on the page, opened from the header, the first screen and the sticky Book button. Reception phones back with a time.",
+        "target": "booking"
+      },
+      {
+        "title": "The headline does not say vet or Centurion",
+        "pain": "Someone who lands from Google cannot tell at a glance that this is a vet in Rooihuiskraal. The main heading types itself out letter by letter in capitals and only welcomes them.",
+        "now": "The H1 is a typing animation reading 'WELCOME TO HOOGLAND DIEREKLINIEK'. The slider caption above it reads 'Animal Hospital with a difference'.",
+        "evidence": "<h1 ...><span id=\"typed-...\" class=\"ultimate-typed-main\">WELCOME TO HOOGLAND DIEREKLINIEK",
+        "fix": "The first screen says what and where in one line, 'Your vet in Rooihuiskraal, Centurion', with Dr Gerna Smit, the year the clinic opened and walk-ins on proof chips, and the main actions underneath.",
+        "target": "headline"
+      },
+      {
+        "title": "Two different street addresses",
+        "pain": "A new client typing the address into a map app may get the wrong place, and two versions make the site look unchecked.",
+        "now": "The footer on every page says Panorama Road. The contact page's own address line says Panorama Street.",
+        "evidence": "footer: \"6 Panorama Road, Rooihuiskraal, Centurion\"  |  contact-us: \"6 Panorama Street, Rooihuiskraal, Centurion\"",
+        "fix": "One address everywhere, 6 Panorama Road, with a Get directions link and a map in the visit block.",
+        "target": "map"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "6 Panorama Road, Rooihuiskraal, Centurion",
+    "contact": {
+      "name": "Dr Gerna Smit",
+      "role": "Veterinarian and owner",
+      "salutation": "Dear Dr Smit"
+    },
+    "contactRoute": "Named on https://hooglanddierekliniek.co.za/about-hoogland-animal-clinic/ ('Dr Gerna Smit, Veterinarian and Owner of Hoogland Dierekliniek'). Clinic: 012 661 0346, info@hooglanddierekliniek.co.za (footer and contact page). Practice manager: Claire Soobramoney (same page).",
+    "headline": "Your numbers one tap away, and appointment requests straight from your website",
+    "subhead": "A bilingual neighbourhood clinic with a real team, an on-site lab, imaging and a theatre. But no number on the site can be tapped, the after-hours line is buried, and there is no way to ask for an appointment.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at hooglanddierekliniek.co.za as a pet owner in Rooihuiskraal or Centurion looking for a vet would, on a phone.",
+      "Here is what got between that pet owner and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your team page, your own photos of the theatre, lab and imaging, and your monthly newsletters show a real, active practice. They deserve to be the first thing people see."
+    ],
+    "plan": [
+      "A phone-first page that says 'Your vet in Rooihuiskraal, Centurion', with Make an appointment and Call the clinic on the first screen.",
+      "Bilingual headings in your own words (Spreekure, Lui klokkie asb) with English underneath.",
+      "An hours board with the after-hours Valley Farm line in its own clearly labelled block, one tap to call.",
+      "Your services written like a brochure with your own photos, plus the team, the shop and your newsletters.",
+      "A four-field appointment request, every number as a tap link, a map, and a footer with hours, address and your practice number."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Requests arrive with the owner's number, the pet and the reason, so reception can confirm in one call."
+      }
+    ]
+  }
+}

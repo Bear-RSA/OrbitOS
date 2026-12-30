@@ -1,0 +1,190 @@
+{
+  "slug": "de-charmoy-estate",
+  "name": "de Charmoy Estate",
+  "domain": "decharmoy.co.za",
+  "date": "30 December 2026",
+  "deployName": "decharmoy-preview",
+  "leadId": "w-de-charmoy-estate",
+  "family": "hospitality",
+  "schemaType": "EventVenue",
+  "brand": {
+    "primary": "#1d1d1b",
+    "logo": "https://static.wixstatic.com/media/a475bd_de2a6e867c944c1880f3083717adad4c~mv2_d_1687_1445_s_2.png",
+    "logoOnDark": false,
+    "source": "Charcoal #1d1d1b is the average of the logo's dark pixels (the palm and 'DE CHARMOY ESTATE' wordmark) in their own transparent logo PNG, 1687 x 1445, linked from every page of decharmoy.co.za; their site's buttons are black on white. The cane green accent on the concept is taken from their own garden photographs, not from the logo."
+  },
+  "seo": {
+    "title": "de Charmoy Estate: garden wedding venue near King Shaka",
+    "description": "Garden weddings for up to 200 seated guests, 5 km from King Shaka airport. Bring your own caterers, decor and bar; 16 four-star rooms on the estate."
+  },
+  "nav": [
+    ["#day", "Weddings"],
+    ["#venues", "Venues"],
+    ["#stay", "Stay"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "A garden wedding venue near King Shaka airport, Durban",
+    "lede": "Hilltop House, the Boma and the Pavilion on a family estate in the cane fields, for up to 200 seated guests, with your own caterers, decor and bar.",
+    "facts": [
+      { "icon": "pin", "text": "1 Robert Armstrong Road, Canelands, Durban" },
+      { "icon": "phone", "text": "083 391 1231" },
+      { "icon": "clock", "text": "Reception open Mon to Sun, 06:00 to 20:00" }
+    ]
+  },
+  "cta": {
+    "primary": "Check your date",
+    "primaryHref": "#enquire",
+    "secondary": "Call 083 391 1231",
+    "formTitle": "Check your wedding date",
+    "formLead": "Send your date and guest count. We reply to arrange a private viewing and a written quotation.",
+    "formNote": "Venues are closed for events from 16 December to 2 January.",
+    "submit": "Send my date",
+    "dock": "Check your date",
+    "fields": [
+      { "name": "date", "label": "Wedding date", "type": "date" },
+      { "name": "guests", "label": "Guests", "type": "select", "options": ["Up to 50", "50 to 100", "100 to 150", "150 to 200", "Not sure yet"] },
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or email", "type": "text", "auto": "tel" }
+    ]
+  },
+  "services": {
+    "heading": "Three venues on one estate",
+    "navLabel": "Venues",
+    "intro": "Should you book your wedding with us you have full and exclusive use of all three venues. Many couples hold the ceremony at Hilltop House or in the gardens, then move to the Boma or the Pavilion for the reception.",
+    "items": [
+      { "name": "Hilltop House and gardens", "line": "A plantation-style house with whitewashed floors, antiques, a library and fireplace; garden or covered ceremonies, and the house where brides often get ready." },
+      { "name": "The Boma", "line": "Rustic, with decked timber floors, chandeliers, a bar and a fireplace; seats up to 100; covered but not fully enclosed." },
+      { "name": "The Pavilion", "line": "The largest venue, with glass doors, for up to 200 seated guests." },
+      { "name": "Your own suppliers", "line": "Caterers, bar services, decor, florists, photographers and entertainment of your choice, licensed and professional." },
+      { "name": "Included in the venue hire", "line": "Exclusive use, ceremony and reception areas, gardens for photos, bathrooms, secure parking, security, generator and borehole water, supplier access." },
+      { "name": "Rooms for the wedding party", "line": "16 four-star rooms on the estate, two bridal or honeymoon suites." }
+    ]
+  },
+  "about": {
+    "heading": "Family owned and run since 1999",
+    "paras": [
+      "Established in 1999 by Bernard and Cathy de Charmoy, the estate is now owned and managed by their youngest child, Lauren (de Charmoy) Machanick, who took over in 2013.",
+      "It sits in the sugar cane fields five minutes from King Shaka International Airport and fifteen minutes inland from Gateway."
+    ],
+    "people": [
+      { "name": "Lauren (de Charmoy) Machanick", "role": "Owner and manager since 2013" },
+      { "name": "Bernard and Cathy de Charmoy", "role": "Founders" }
+    ]
+  },
+  "contact": {
+    "phone": "083 391 1231",
+    "email": "info@decharmoy.co.za",
+    "address": "1 Robert Armstrong Road, Canelands, Durban, KwaZulu-Natal",
+    "mapQuery": "de Charmoy Estate, 1 Robert Armstrong Road, Canelands, Durban",
+    "hours": [
+      ["Reception, Mon to Sun", "06:00 to 20:00"],
+      ["Chocolate Garden, Tue to Sun", "08:00 to 16:00"],
+      ["Check-in", "From 14:00"]
+    ],
+    "sources": "All from decharmoy.co.za, fetched 30 Dec 2026: homepage (established 1999, Bernard and Cathy de Charmoy, Lauren (de Charmoy) Machanick since 2013, five minutes from King Shaka, fifteen minutes inland from Gateway, mobile +27 83 391 1231, reception hours, check-in 14:00, three guest quotes, PrenoHQ booking link, PayGate pay link); /wedding-venue (capacities, bring your own suppliers, what venue hire includes, generator and borehole, 16 rooms and two bridal suites, timings, photo locations, four booking steps with the approximate R20,000 deposit, FAQs, Hilltop House, Boma and Pavilion descriptions, Tel +27 87 183 2531, Security / Emergency +27 63 575 3154); /venues (three venues, exclusive use of all three for weddings, Boma seats up to 100, Hilltop House conferencing 20 pax); /copy-of-faq (Venue FAQ: closed for events 16 Dec to 2 Jan, quotations only in writing, wedding party takes all the rooms for night events, parking in the field next to the venue); /accommodation (16 four-star air-conditioned rooms, four houses, room names and heritage); /copy-of-faq-1 (breakfast complimentary, distances); /coffee-shop (Chocolate Garden, planted August 2017, Lindsay Gray, tortoises, play area, party area up to 30, Tue to Sun 08:00 to 16:00); /find-us (GPS 29 38 09.1 S 31 03 30.6 E, Mount Moreland barn swallows); /copy-of-faq-2 (Suburban Projects (Pty) Ltd trading as de Charmoy Estate Guest House, info@decharmoy.co.za). No WhatsApp number is published."
+  },
+  "visit": {
+    "heading": "Five minutes from King Shaka",
+    "intro": "1 Robert Armstrong Road, Canelands, in the sugar cane fields 5 km from King Shaka International Airport and about 15 km from Gateway."
+  },
+  "closing": {
+    "heading": "Bring us your date",
+    "text": "Send your wedding date and guest count, or call 083 391 1231, and we arrange a private viewing of the estate."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Your venues, gardens, rooms and Chocolate Garden written up like a wedding brochure, with local SEO for Durban, Umhlanga and Ballito couples",
+      "Wedding and venue enquiries with the date and guest count, straight to your inbox",
+      "Every number tap-to-call and room bookings one tap away on every page",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Wedding and venue enquiries from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even after reception closes at 20:00, so a couple comparing venues hears from you first.",
+      "sv-ai-agents": "Answers couples' and guests' questions about capacities, own caterers and bar, timings, rooms and directions on WhatsApp and the website at any hour, takes viewing requests and hands them to your team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for venue enquiries and written quotations nobody answered, so fewer couples book another venue while they wait.",
+      "sv-booking-reminders": "Couples book viewings and guests request rooms from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new wedding enquiries, viewings booked, room bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects your PrenoHQ room bookings, PayGate payments and the tools you already pay for, so guest details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "couple looking for a garden wedding venue near Durban",
+    "scoreBefore": 54,
+    "issues": [
+      {
+        "title": "Contact Us and Get in Touch just reload the home page",
+        "pain": "A couple who has decided to ask about a date taps Contact Us and lands back where they started. Many will not scroll down to look for a form; they go back to Google and the next venue.",
+        "now": "The CONTACT US item in the main menu and the GET IN TOUCH item on the home page both link to the home page itself. The venue form sits at the very bottom of a long wedding page and asks for six things, with the date as a free-text box and the guest count left for the message box.",
+        "evidence": "CONTACT US => https://www.decharmoy.co.za  |  GET IN TOUCH => https://www.decharmoy.co.za  |  wedding form: name=\"function-date\" type=\"text\", placeholder=\"Include the following info: No. of people, day night event ?\"",
+        "fix": "Check your date sits in the header, on the first screen and in a sticky bar on phones, and opens a four-field enquiry on the same page: wedding date (a real date picker), guests, name and phone or email.",
+        "target": "form"
+      },
+      {
+        "title": "Book Now dials a number, and the other booking link is dead",
+        "pain": "Guests who want a room at 22:00 cannot book; a tap on Book Now starts a phone call they may not want to make. On the accommodation page the booking button fails completely, so that booking is lost.",
+        "now": "Both BOOK NOW buttons on the home page (Accommodation and Venues) are phone links. The home page links to your PrenoHQ booking page, but the CHECK AVAILABILITY & BOOK NOW button on the accommodation page points to booknow.prenohq.com, which no longer resolves.",
+        "evidence": "BOOK NOW > => tel:+27833911231 (twice)  |  CHECK AVAILABILITY & BOOK NOW > => https://booknow.prenohq.com/common-cgi/package/packagebooking.pl?propertyId=21305 (could not resolve host, 30 Dec 2026)",
+        "fix": "Weddings and venue hire go to the date enquiry; rooms go straight to your working PrenoHQ booking page from the Stay section and the footer, and Call stays a separate, clearly labelled button.",
+        "target": "booking"
+      },
+      {
+        "title": "Google is told you have four venues and a spa",
+        "pain": "Your search result is the first thing a couple reads. Saying four venues and a spa, when your venues page lists three and no spa, sets up questions and lost trust before they visit. With no main heading, Google also has to guess what the home page is about.",
+        "now": "The home page has no H1. Its meta description, which Google shows under your name, reads 'offering 4 venues ... a spa and a newly opened coffee garden'. The venues page says 'three different venues'.",
+        "evidence": "<meta name=\"description\" content=\"Family owned and run estate, offering 4 venues to suit any function, as well as 4-star accommodation, a spa and a newly opened coffee garden.\"/>  |  0 <h1> on https://www.decharmoy.co.za/",
+        "fix": "One clear heading, 'A garden wedding venue near King Shaka airport, Durban', with your three venues, the 200-guest capacity and the airport distance stated plainly in the page title and description.",
+        "target": "headline"
+      },
+      {
+        "title": "Your address on Google's business data is a different street",
+        "pain": "Google and map apps read the business data hidden in the page. When it disagrees with the address on screen, wedding guests can be sent to the wrong road on the day.",
+        "now": "The page shows 1 Robert Armstrong Road, Canelands. The structured data in the same page gives the street address as 3 Coniston Ridge, postal code 4339.",
+        "evidence": "\"streetAddress\":\"3 Coniston Ridge\",\"postalCode\":\"4339\"  |  on screen: 1 Robert Armstrong Road, Canelands, Durban",
+        "fix": "The visit block, the map button and the business data all carry 1 Robert Armstrong Road, Canelands, with your GPS co-ordinates and a Get directions link.",
+        "target": "map"
+      },
+      {
+        "title": "Leftovers that make the site look unattended",
+        "pain": "A wedding is a big decision, and couples read small signs of care. Dead icons and odd menu names suggest nobody is minding the site.",
+        "now": "The footer still has a Google+ icon (Google+ closed in 2019; the link now redirects to a Google blog post). The site menu carries items called 'Folder' and 'More'. The Terms link opens a page at /copy-of-faq-2 and the Venue FAQ lives at /copy-of-faq.",
+        "evidence": "<a href=\"https://plus.google.com/115944825983775245232\">  |  menu text: \"T&C'S Folder More\"  |  Terms and Privacy Policy => /copy-of-faq-2",
+        "fix": "A designed footer with your address, hours, every number as a tap link, email, Facebook and Instagram, and the venue questions answered on the page itself.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "1 Robert Armstrong Road, Canelands, Durban, KwaZulu-Natal",
+    "contact": {
+      "name": "Lauren (de Charmoy) Machanick",
+      "role": "Owner and manager (named on the decharmoy.co.za homepage as owner and manager since 2013)",
+      "salutation": "Dear Ms Machanick"
+    },
+    "contactRoute": "Mobile 083 391 1231 (the business number on every page) or info@decharmoy.co.za (published on the Terms page); name and role from the 'About de Charmoy Estate' section of https://www.decharmoy.co.za/",
+    "headline": "More wedding enquiries with a date and a guest count from your website",
+    "subhead": "de Charmoy Estate has three venues, gardens, 16 rooms and the freedom to bring your own suppliers, which is exactly what many couples look for. The website hides it behind a Contact Us link that goes nowhere, Book Now buttons that dial a number and a dead booking link.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at decharmoy.co.za as a couple looking for a garden wedding venue near Durban would, on a phone.",
+      "Your wedding page already says the right things. Here is what stands between that couple and an enquiry, and how we would fix it."
+    ],
+    "keep": [
+      "Your wedding page is honest and useful: capacities, what the hire includes, generator and borehole, timings, the booking steps and the FAQs. Your photographs of the ceremony set-ups, the Boma and Hilltop House are real. We keep all of it and give it a proper stage."
+    ],
+    "plan": [
+      "A first screen that moves through your own wedding-day photographs, says 'A garden wedding venue near King Shaka airport, Durban', and puts Check your date and Call under the thumb.",
+      "The wedding day told hour by hour, from suppliers setting up the day before to music until midnight and rooms for the night.",
+      "Hilltop House, the Boma and the Pavilion with their capacities, what the venue hire includes and your own-supplier freedom, written like a brochure.",
+      "A four-field date enquiry (date, guests, name, phone or email), every number tap-to-call, and rooms one tap from your working PrenoHQ page.",
+      "A designed footer and visit block with the correct address, GPS and directions."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Wedding enquiries arrive with the date and guest count already filled in, so you can reply with availability and a viewing time in one message." }
+    ]
+  }
+}

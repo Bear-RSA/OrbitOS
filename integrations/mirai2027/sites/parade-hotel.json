@@ -1,0 +1,182 @@
+{
+  "slug": "parade-hotel",
+  "name": "Parade Hotel",
+  "domain": "paradehotel.co.za",
+  "date": "30 December 2026",
+  "deployName": "parade-hotel-preview",
+  "leadId": "w-parade-hotel",
+  "family": "hospitality",
+  "schemaType": "Hotel",
+  "brand": {
+    "primary": "#E4BD00",
+    "logo": "https://www.paradehotel.co.za/templates/ja_sulfur/images/logo.png"
+  },
+  "seo": {
+    "title": "Beachfront hotel on North Beach, Durban | Parade Hotel",
+    "description": "A 1930s three-star hotel on OR Tambo (Marine) Parade, North Beach, Durban. 50 rooms, most with sea views, English breakfast included. Call 031 337 4565."
+  },
+  "nav": [
+    ["#rooms", "Rooms"],
+    ["#day", "Your day"],
+    ["#groups", "Groups"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Beachfront hotel on Durban's North Beach",
+    "lede": "Built in the 1930s on OR Tambo (Marine) Parade. Most of our 50 rooms look out over the Indian Ocean, and English breakfast is included.",
+    "imageAlt": "Durban's beachfront skyline over deep blue surf",
+    "facts": [
+      { "icon": "pin", "text": "191 OR Tambo (Marine) Parade, North Beach, Durban" },
+      { "icon": "phone", "text": "031 337 4565" },
+      { "icon": "clock", "text": "Reception open 24 hours" }
+    ]
+  },
+  "cta": {
+    "primary": "Check dates and book",
+    "secondary": "Call 031 337 4565",
+    "formTitle": "Ask for a group rate",
+    "formLead": "Sports teams, school groups and business groups: rates on application. Tell us who is coming and when, and reception replies with a rate.",
+    "submit": "Ask for a group rate",
+    "dock": "Book a room",
+    "fields": [
+      { "name": "name", "label": "Your name and group", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone or email", "type": "text", "auto": "tel" },
+      { "name": "dates", "label": "Dates", "type": "text" },
+      { "name": "people", "label": "How many people", "type": "text" }
+    ]
+  },
+  "services": {
+    "heading": "Two kinds of room, 50 in all",
+    "navLabel": "Rooms",
+    "intro": "Every room differs in size and layout, and most have a panoramic view of the sea. All have an en-suite bathroom, air-conditioning, a fan, free WiFi, DStv, a bar fridge, a microwave, a kettle with tea and coffee and an electronic safe.",
+    "items": [
+      { "name": "Queen, double and twin rooms", "line": "39 rooms for one or two guests: one king bed, one double bed or two single beds. Double and twin rooms have a sea view; queen rooms have a side sea view." },
+      { "name": "Family rooms", "line": "11 rooms for 4 to 5 guests, 2 adults and 3 children or 4 adults: one double and two single beds, or one king, one single and a double bunk." },
+      { "name": "Queen rooms with no sea view", "line": "A limited number, each with a microwave." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "nearby",
+    "fix": "nearby",
+    "heading": "Around the hotel",
+    "items": ["Surfing at North Beach, 500 m", "Moses Mabhida Stadium, 25 minutes on foot along the promenade", "Kings Park rugby stadium, 2 km", "Kingsmead cricket stadium, 3 km", "International Convention Centre, 5 minutes by car", "Suncoast Casino and uShaka Marine World, 10 minutes by car", "Florida Road, Morningside, 10 minutes by car"]
+  },
+  "about": {
+    "heading": "A 1930s hotel across from the beach",
+    "paras": [
+      "Built in the 1930s, the Parade marries the old with the new. It is a three-star family hotel with competitive room rates that reflect its limited service policy: ideal for travellers on a budget, families, backpackers, sports and school groups and business travellers who want good value without the frills.",
+      "Every rate includes a complimentary English breakfast in the Parade dining room. Relax with a sundowner at the Red Marlin Bar, then walk to one of the many restaurants in the area."
+    ]
+  },
+  "contact": {
+    "phone": "031 337 4565",
+    "email": "reservations@paradehotel.co.za",
+    "address": "191 OR Tambo (Marine) Parade, North Beach, Durban",
+    "mapQuery": "Parade Hotel, 191 OR Tambo Parade, North Beach, Durban",
+    "hours": [["Reception", "24 hours"], ["Breakfast", "07h00 to 10h00"]]
+  },
+  "visit": {
+    "heading": "On the Golden Mile at North Beach",
+    "intro": "191 OR Tambo (Marine) Parade, North Beach, Durban. Park on the street in front of and beside the hotel, or in the parking garage close by."
+  },
+  "closing": {
+    "heading": "Wake up to the Indian Ocean",
+    "text": "Check your dates and book online, or call reception on 031 337 4565, any hour."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "One Book now path to your live booking engine on every page, with tap-to-call reception",
+      "Group and sports-team rate requests in four fields that reach your reservations inbox",
+      "Your rooms, breakfast, bar and beachfront laid out like your brochure, with local SEO for North Beach and the Golden Mile",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Room and group enquiries from the website, WhatsApp, Instagram and Facebook messages and missed calls to reception go into one inbox and get an answer within a minute, day or night.",
+      "sv-ai-agents": "Answers guests on WhatsApp and the website at any hour about rooms, breakfast times, parking and the beachfront, takes group enquiries and hands over to reception.",
+      "sv-whatsapp-followups": "Automatic follow-ups for group quotes and room enquiries that have not been confirmed, so fewer teams and families book elsewhere while they wait.",
+      "sv-booking-reminders": "Bookings from the website, Google and WhatsApp, with confirmations and arrival reminders that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: enquiries, group quotes, confirmed bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects your booking engine and the systems you already pay for, so enquiries and bookings flow into them without retyping."
+    }
+  },
+  "review": {
+    "visitor": "family or sports-team organiser looking for an affordable beachfront room in Durban",
+    "scoreBefore": 40,
+    "issues": [
+      {
+        "title": "On a phone the site loads as a shrunken desktop page",
+        "pain": "Most hotel searches happen on a phone. A guest has to pinch and zoom to read the rooms or find the booking button, and many give up and book the next hotel in the results.",
+        "now": "The pages have no mobile viewport setting, so a 390 px phone shows the whole 940 px desktop layout scaled down, with tiny menu text and a small BOOK NOW button.",
+        "evidence": "No <meta name=\"viewport\"> on the homepage, Rooms, Rates, Reservations or Contact pages (Joomla ja_sulfur template)",
+        "fix": "Built for the phone first: big type, your hotel moving through the first screen, and Book and Call reception under the thumb, with a bar that follows the guest down the page.",
+        "target": "mobile"
+      },
+      {
+        "title": "Two booking systems, and one of them is switched off",
+        "pain": "A guest who taps Reservations in the footer lands on a page that says online booking is unavailable, and may think the hotel is full or closed. The group page is a long embedded form instead.",
+        "now": "The BOOK NOW button goes to your Profitroom booking engine, which works. The footer menu's Reservations link goes to an old NightsBridge page that says the hotel cannot take online bookings. The top menu's Reservations goes to a group page with an embedded Google Form 2,885 px tall.",
+        "evidence": "BOOK NOW: booking.profitroom.com/en/paradehotel  |  footer Reservations: nightsbridge.co.za/bridge/book?bbid=18437, which shows \"We apologise but THE PARADE HOTEL is not able to offer online booking at this moment.\"  |  /reservation.html: <iframe src=\"https://docs.google.com/forms/...\" height=\"2885\">",
+        "fix": "One Book now path everywhere, to your live Profitroom engine, and a four-field group rate request on the page for teams and schools.",
+        "target": "booking"
+      },
+      {
+        "title": "The phone number cannot be tapped and the email is hidden",
+        "pain": "Reception is open 24 hours, but a guest on a phone has to copy the number by hand, and the footer email cannot be tapped either.",
+        "now": "The number and email sit in the footer as plain text, and no page has a tel: link. On the Rates and Contact pages the email is written in by a script, behind a spambot notice.",
+        "evidence": "<div>Telephone:&nbsp; +27 31 337 4565</div>  |  no tel: links on any page  |  \"This e-mail address is being protected from spambots. You need JavaScript enabled to view it\"",
+        "fix": "031 337 4565 is a tap-to-call button in the header, the first screen, the footer and the bar that follows guests on a phone, and the email is a tap-to-mail link.",
+        "target": "call"
+      },
+      {
+        "title": "The browser tab and Google read \"Home\"",
+        "pain": "Someone searching for a beachfront hotel in Durban sees a result called Home, with no hotel, place or sea in it, so it is easy to scroll past.",
+        "now": "The homepage title is just Home, and its main heading reads \"The Parade Hotel is a great place to stay in Durban!\" without saying beachfront or North Beach.",
+        "evidence": "<title>Home</title>  |  <h1>The Parade Hotel is a great place to stay in Durban!",
+        "fix": "The title and first heading say beachfront hotel on Durban's North Beach, with 50 rooms, breakfast included and 24-hour reception right under it.",
+        "target": "headline"
+      },
+      {
+        "title": "\"What's On\" opens an error page",
+        "pain": "Holidaymakers and sports groups planning a trip click What's On to see what is nearby, and get a server error instead.",
+        "now": "The What's On menu item opens a Joomla error page.",
+        "evidence": "/What-s-On/whats-on.html: \"404 - Article #4 not found\"",
+        "fix": "What is near the hotel is on the homepage, with real distances from your own pages: North Beach surf, Moses Mabhida Stadium, Kings Park, Kingsmead, the ICC and uShaka.",
+        "target": "nearby"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "191 OR Tambo (Marine) Parade, North Beach, Durban; PO Box 10693, Marine Parade 4056",
+    "contact": {
+      "name": "",
+      "role": "General manager",
+      "salutation": "Dear Parade Hotel team"
+    },
+    "contactRoute": "No manager or owner is named on paradehotel.co.za or in public listings found on 30 Dec 2026. Call reception on +27 31 337 4565 or email reservations@paradehotel.co.za (https://www.paradehotel.co.za/contact-us.html) and ask for the general manager. The site lists sister hotels Belaire Suites (+27 31 332 4485) and Blue Waters Hotel (+27 31 327 7000) on its Group Hotels page, so a group-level contact may decide.",
+    "headline": "More rooms booked direct from your own website",
+    "subhead": "A 1930s hotel across from North Beach, sea views from most rooms and breakfast included is a strong offer. But on a phone your site loads as a shrunken desktop page, one of its two Reservations links goes to a switched-off booking system, and the phone number cannot be tapped.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at paradehotel.co.za as a family or sports-team organiser looking for an affordable beachfront room in Durban would, on a phone.",
+      "Here is what got between that guest and a direct booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your new photographs of the banana-leaf dining room, the refurbished rooms and the facade at night are good and unmistakably yours, and your Profitroom booking engine already works. Both deserve to be front and centre."
+    ],
+    "plan": [
+      "A first screen that says beachfront hotel on Durban's North Beach, with 50 rooms, breakfast included and 24-hour reception, and Book and Call reception under the thumb.",
+      "One Book now path on every page, straight to your live Profitroom engine; no more dead NightsBridge link.",
+      "Your two room types laid out like a brochure with your own photographs, plus breakfast, the Red Marlin Bar and what is nearby.",
+      "A four-field group rate request for sports teams, schools and business groups that reaches reservations.",
+      "Tap-to-call and tap-to-mail everywhere, a map, parking notes and directions."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Group rate requests arrive in the reservations inbox with the group, dates and head count, ready to quote." }
+    ]
+  }
+}

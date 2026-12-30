@@ -1,0 +1,196 @@
+{
+  "slug": "windermere-veterinary-clinic",
+  "name": "Windermere Veterinary Clinic",
+  "domain": "windermerevet.co.za",
+  "date": "29 December 2026",
+  "deployName": "windermere-vet-preview",
+  "leadId": "w-windermere-veterinary-clinic",
+  "family": "health",
+  "schemaType": "VeterinaryCare",
+  "brand": {
+    "primary": "#A1345B",
+    "logo": "https://windermerevet.co.za/images/logo.png"
+  },
+  "seo": {
+    "title": "Vet in Morningside and Berea, Durban | Windermere Vet",
+    "description": "Small animal clinic at 208 Lilian Ngoyi Road, Durban, since 1991: consultations, vaccinations, surgery, X-rays, ultrasound, blood tests and house calls."
+  },
+  "nav": [
+    ["#hours", "Hours"],
+    ["#services", "Services"],
+    ["#about", "About"],
+    ["#visit", "Visit"]
+  ],
+  "hero": {
+    "headline": "Small animal vet for Morningside and Berea",
+    "lede": "Dr Philip Parry BVSc has run Windermere Veterinary Clinic at 208 Lilian Ngoyi Road since 1994. The clinic has served Morningside and Berea since 1991.",
+    "facts": [
+      { "icon": "pin", "text": "208 Lilian Ngoyi Road, Morningside" },
+      { "icon": "phone", "text": "031 312 8440" },
+      { "icon": "clock", "text": "Consulting by appointment, Mon to Sat" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 312 8440",
+    "formTitle": "Request an appointment",
+    "formLead": "Consultations are by appointment. Tell us who is coming in and why, and the clinic will phone you back with a time.",
+    "formNote": "Urgent during clinic hours? Phone the clinic on 031 312 8440. After hours, the clinic refers emergencies to Westville Veterinary Hospital, another practice, on 031 267 8000.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "pet", "label": "Your pet", "type": "select", "options": ["Dog", "Cat", "Another small animal"] },
+      { "name": "reason", "label": "What for", "type": "select", "options": ["Consultation", "Vaccination", "Sterilisation", "Dental descale and polish", "Microchip", "A house call", "Something else"] }
+    ]
+  },
+  "services": {
+    "heading": "What the clinic does",
+    "navLabel": "Services",
+    "intro": "Everything on the clinic's services list, grouped the way a visit goes.",
+    "items": [
+      { "name": "Check-ups and prevention", "line": "Consultations, vaccinations, tick and flea treatment and insertion of microchips." },
+      { "name": "Tests and imaging", "line": "Blood tests, radiography and ultrasound." },
+      { "name": "Surgery and teeth", "line": "Sterilisations, general surgery and a dental ultrasonic descale and polish." },
+      { "name": "At home, and at the end", "line": "House calls can be arranged. Euthanasia and cremation." },
+      { "name": "The shop", "line": "Premium brand pet foods and pet accessories, plus online ordering with home delivery through epetstore.co.za." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "shop",
+    "fix": "shop",
+    "heading": "Pet food and accessories",
+    "intro": "Premium brand pet foods and accessories at the clinic. For online orders with home delivery, use epetstore.co.za with the clinic's code WIN 2.",
+    "items": ["Premium brand pet foods", "Pet accessories", "Online orders: code WIN 2"]
+  },
+  "about": {
+    "heading": "A branch practice that became a clinic",
+    "paras": [
+      "Windermere Veterinary Clinic has been serving the Morningside and Berea area since 1991. At that stage it was a branch practice of Durban North Veterinary Clinic.",
+      "In 1994 Dr Philip Parry purchased the practice and converted it into a fully functioning small animal clinic."
+    ],
+    "people": [
+      { "name": "Dr Philip Parry BVSc", "role": "Veterinarian and owner" }
+    ]
+  },
+  "contact": {
+    "phone": "031 312 8440",
+    "email": "windermerevet208@gmail.com",
+    "address": "208 Lilian Ngoyi Road (Windermere), Morningside, Durban",
+    "mapQuery": "Windermere Veterinary Clinic, 208 Lilian Ngoyi Road, Morningside, Durban",
+    "hours": [
+      ["Mon to Fri", "07:30 to 11:00 and 15:00 to 17:30"],
+      ["Sat", "08:30 to 12:00"],
+      ["Sun", "Closed"]
+    ]
+  },
+  "visit": {
+    "heading": "Visit the clinic",
+    "intro": "208 Lilian Ngoyi Road (Windermere), Morningside. Consultations are by appointment, so phone or send a request before you come in."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "After hours, the clinic refers emergencies to Westville Veterinary Hospital, another practice, on 031 267 8000."
+  },
+  "offer": {
+    "package": "business",
+    "premium": true,
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for pet owners in Morningside and Berea, with local SEO",
+      "Appointment requests, your own number and the after-hours line on every page",
+      "Consulting hours shown live, so callers know when the clinic is in",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, Facebook and Instagram messages, WhatsApp and missed calls to the clinic land in one inbox and get a reply within a minute, including during the midday break and after closing.",
+      "sv-ai-agents": "Answers pet owners on WhatsApp and the website at any hour about consulting times, vaccinations, house calls and the shop, books appointments, and hands anything medical to Dr Parry and the team.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for appointment requests and enquiries nobody got back to, so fewer pet owners go elsewhere.",
+      "sv-booking-reminders": "Booking from the website, Google and WhatsApp, with confirmations and reminders for consultations and vaccinations that cut no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: enquiries, bookings, cash in and what needs attention at the clinic.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so bookings and client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "pet owner in Morningside or Berea looking for a vet",
+    "scoreBefore": 41,
+    "issues": [
+      {
+        "title": "On a phone it loads as a shrunken desktop page",
+        "pain": "Most people look for a vet on their phone. Here they get the whole desktop layout scaled down, with hours and services in tiny type they have to pinch and zoom to read.",
+        "now": "Neither the homepage nor the contact page has a mobile viewport tag, so phones render the 1000px-wide desktop table layout at a fraction of its size.",
+        "evidence": "<head> on index.php and contacts.php: no <meta name=\"viewport\"> (0 matches); layout built from <table width=\"100%\"> blocks",
+        "fix": "The new site is built for the phone first: the first screen shows what and where, three facts, and Request an appointment and Call the clinic buttons, with a Call and Book bar that stays at the bottom.",
+        "target": "mobile"
+      },
+      {
+        "title": "The clinic's own number is missing from the homepage",
+        "pain": "The only phone number on the homepage belongs to another practice. A client who wants a routine appointment either phones Westville or gives up and searches again.",
+        "now": "The homepage sidebar shows 'After Hours Emergency: Westville Veterinary Hospital: Tel: 031 267 8000'. The clinic's own number, 031 312 8440, appears only on the contact page.",
+        "evidence": "<strong>After Hours  Emergency:</strong><br> Westville&nbsp; Veterinary Hospital: <br> Tel: 031 267 8000  ('312 8440' on index.php: 0 matches)",
+        "fix": "The clinic's own number comes first everywhere: in the header, the first screen, the hours section, the visit block, the footer and the sticky Call button. The Westville line sits under the hours, clearly labelled as another practice for after-hours emergencies.",
+        "target": "call"
+      },
+      {
+        "title": "Phone numbers can't be tapped",
+        "pain": "Even on the contact page, a pet owner has to copy or retype the number to call. With a worried owner and an unwell animal, every extra step loses calls.",
+        "now": "The telephone, cell and fax numbers are plain bold text. The only link on the contact page is the email address.",
+        "evidence": "<strong>TEL:</strong> 031 312 8440 ... CELL PHONE  NUMBER FOR WHEN TELKOM LINES ARE DOWN : 082 085 4397  (tel: links on the site: 0)",
+        "fix": "Every number is a tap-to-call link: the clinic line, the cell for when the Telkom lines are down (working hours only, as the clinic asks), and the after-hours practice, plus email and directions.",
+        "target": "contact"
+      },
+      {
+        "title": "The enquiry form is hard to fill in",
+        "pain": "The form asks for a typed picture code and has blank labels, so screen readers announce nothing and phone users fight a box wider than their screen. Fewer requests get sent.",
+        "now": "Five inputs with empty <label> tags, a 95-column message box, a captcha image to retype and an unlabelled Submit button.",
+        "evidence": "<label for=\"name\"></label> Name : ... <textarea name=\"enquiry\" id=\"enquiry\" cols=\"95\" rows=\"5\"> ... <img src=\"mail/captcha_image.php\"> ... <input type=\"submit\" name=\"button\" id=\"button\" />",
+        "fix": "A four-field appointment request (name, phone, your pet and what for) with real labels, sized for a phone, and a clear Send my request button. Reception phones you back with a time.",
+        "target": "form"
+      },
+      {
+        "title": "The gallery link is broken and the footer says 2016",
+        "pain": "A visitor who taps Gallery to see the clinic gets an error, and the footer dates the site to 2016. Both make an active practice look closed or neglected.",
+        "now": "gallery.php, linked from the menu and the homepage's 'Go to Gallery' button, returns a server error. The footer reads 'Copyright ©2016'.",
+        "evidence": "GET /gallery.php: HTTP 500 Internal Server Error  |  <div id=\"footer\">Copyright &copy;2016 by www.sawebs.co.za",
+        "fix": "No dead links. The new site uses clearly credited mood photos for now and has a ready place for real photos of the clinic and its patients once you send them.",
+        "target": "photos"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "208 Lilian Ngoyi Road (Windermere), Morningside, Durban",
+    "contact": {
+      "name": "Dr Philip Parry",
+      "role": "Veterinarian and owner",
+      "salutation": "Dear Dr Parry"
+    },
+    "contactRoute": "Named on the homepage of http://windermerevet.co.za/ ('In 1994 Dr Philip Parry purchased the practice') and in the logo ('Dr Philip Parry BVSc'). Clinic: 031 312 8440, windermerevet208@gmail.com (contacts.php).",
+    "headline": "Your own number on every page, and your consulting hours at a glance",
+    "subhead": "An independent small animal clinic serving Morningside and Berea since 1991. But on a phone the site shrinks to an unreadable desktop page, and the only number on the homepage belongs to another practice.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 29 December 2026 we looked at windermerevet.co.za as a pet owner in Morningside or Berea looking for a vet would, on a phone.",
+      "Here is what got between that pet owner and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your services list, the split consulting hours, the shop hours and the clear after-hours referral are exactly what clients need. They deserve to be easy to read and tap on a phone."
+    ],
+    "plan": [
+      "A phone-first page that says small animal vet for Morningside and Berea, with Request an appointment and Call the clinic on the first screen.",
+      "Your consulting hours drawn as a day ribbon that shows whether the clinic is consulting right now, with the after-hours practice labelled under it.",
+      "Your services written like a brochure, in five plain groups, plus the shop and the epetstore code WIN 2.",
+      "A four-field appointment request (name, phone, your pet, what for) that lands with reception.",
+      "Every number as a tap link, a map, and a footer with hours, address and email."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Requests arrive with the client's number, the pet and the reason, so reception can confirm in one call."
+      }
+    ]
+  }
+}

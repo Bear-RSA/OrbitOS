@@ -1,0 +1,195 @@
+{
+  "slug": "malvern-dental",
+  "name": "Malvern Dental Care",
+  "domain": "malverndental.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-malvern-dental-dr-pooven-govender",
+  "deployName": "malvern-dental-preview",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#3987C6",
+    "logo": "sites/assets/stock/malvern-dental-logo.png"
+  },
+  "seo": {
+    "title": "Malvern Dental Care, Dr Pooven Govender | Dentist, Malvern",
+    "description": "Family dental practice at 254 Main Road, Malvern, Queensburgh, since 2008. Check-ups, fillings, root canals, crowns, dentures and laser whitening."
+  },
+  "nav": [
+    ["#practice", "The practice"],
+    ["#treatments", "Treatments"],
+    ["#team", "The team"],
+    ["#visit", "Visit and fees"]
+  ],
+  "hero": {
+    "headline": "Your family dentist on Main Road, Malvern",
+    "lede": "Dr Pooven Govender's practice at 254 Main Road, Queensburgh, since 2008: check-ups, fillings, root canals, crowns and bridges, dentures and laser whitening, at medical aid rates.",
+    "facts": [
+      { "icon": "pin", "text": "254 Main Road, Malvern, Queensburgh" },
+      { "icon": "phone", "text": "031 464 8510" },
+      { "icon": "mail", "text": "info@malverndental.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 464 8510",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us what you need and which day suits you. The practice phones you back to confirm a time.",
+    "formNote": "Toothache or a broken tooth? Phone 031 464 8510.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for?", "type": "select", "options": ["Check-up and scale and polish", "Toothache or a broken tooth", "Filling", "Root canal treatment", "Crown or bridge", "Dentures", "Teeth whitening", "Something else"] },
+      { "name": "date", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "Treatments",
+    "navLabel": "Treatments",
+    "intro": "Basic, specialised and cosmetic treatments for the whole family, at medical aid rates.",
+    "items": [
+      { "name": "Check-ups and scale and polish", "line": "A check-up at least twice a year, and a scale and polish to remove plaque and calculus." },
+      { "name": "Fillings", "line": "Mostly composite (white) fillings; glass ionomer is usually used in children's teeth." },
+      { "name": "Root canal treatment", "line": "Treatment for a tooth whose nerve is affected by decay or damage." },
+      { "name": "Crowns and bridges", "line": "In metal, porcelain or both, plus Stickbond bridges and EverStick splints for loose teeth." },
+      { "name": "Dentures", "line": "Full or partial, on an acrylic, chrome metal or Valplast base." },
+      { "name": "Gum (periodontal) treatment", "line": "Every patient is screened for gum disease." },
+      { "name": "Laser teeth whitening", "line": "Whitening with the practice's Biolase diode laser." },
+      { "name": "Implants", "line": "Implant crowns at the practice; complex cases are referred to a specialist surgeon." },
+      { "name": "Extractions and children's dentistry", "line": "Extraction as a last resort; children's treatment under general anaesthetic at Pinetown Medicross Day Theatre." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "team",
+    "fix": "team",
+    "heading": "The team",
+    "intro": "The four people on the practice's own team page.",
+    "items": ["Dr Pooven Govender, principal dentist", "Anand Reddy, dental therapist", "Amy Soobramoney, receptionist and dental assistant", "Luresha Govender, practice manager and accounts"]
+  },
+  "about": {
+    "heading": "A Malvern practice since 2008",
+    "paras": [
+      "The practice was established in 2008 by Dr Pooven Govender, a graduate of the University of the Witwatersrand (BDS 2002). It began at the Malvern Park Shopping Centre, and in 2011 it moved into its own premises at 254 Main Road, Malvern, Queensburgh.",
+      "It is centrally located with ample safe parking and spacious air-conditioned rooms: two fully equipped surgeries, digital x-rays, a panoramic x-ray machine, an Epic X laser and intra-oral cameras. The practice serves the greater Queensburgh area."
+    ],
+    "people": [
+      { "name": "Dr Pooven Govender", "role": "Principal dentist" },
+      { "name": "Anand Reddy", "role": "Dental therapist" },
+      { "name": "Amy Soobramoney", "role": "Receptionist and dental assistant" },
+      { "name": "Luresha Govender", "role": "Practice manager and accounts" }
+    ]
+  },
+  "contact": {
+    "phone": "031 464 8510",
+    "email": "info@malverndental.co.za",
+    "address": "254 Main Road, Malvern, Queensburgh, 4093",
+    "mapQuery": "Malvern Dental Care, 254 Main Road, Malvern, Queensburgh"
+  },
+  "visit": {
+    "heading": "254 Main Road, with safe parking",
+    "intro": "The practice's own premises on Main Road, Malvern, since 2011, with ample safe parking. All medical aids are accepted, and credit and debit cards too."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "Send a request and the practice phones you back, or call 031 464 8510."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for your patients, with local SEO for Malvern, Queensburgh and Durban",
+      "Appointment requests that reach the practice inbox, with tap-to-call on every page",
+      "Your treatments, team, medical aid details and directions, as you would explain them at reception",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests from the website, WhatsApp, Facebook messages and missed calls land in one inbox and get a reply within a minute, even after the practice has closed.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour (treatments, medical aids, parking and how to book), takes appointment requests and hands anything clinical over to the practice.",
+      "sv-whatsapp-followups": "Follows up by WhatsApp on appointment requests and treatment quotes that went quiet, so fewer patients drift away.",
+      "sv-booking-reminders": "Patients request a slot from the website, Google or WhatsApp, and get confirmations and reminders before their appointment, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp for Dr Govender and Luresha: new requests, appointments booked and what needs a call back.",
+      "sv-integrations": "Connects the practice's existing tools, such as your practice software and phone system, so patient details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "patient looking for a dentist in Malvern or Queensburgh",
+    "scoreBefore": 50,
+    "issues": [
+      {
+        "title": "Your home page has no name in Google",
+        "pain": "Someone searching 'dentist Malvern' or 'dentist Queensburgh' sees a bare web address with no practice name and no description, so they click the next result. Browser tabs and shared links show nothing either.",
+        "now": "The home page's title tag is empty. There is no H1 heading, no meta description and no social preview tags, so Google and WhatsApp have nothing to show.",
+        "evidence": "<title></title>  |  h1 tags: 0  |  meta description: none  |  og: tags: none",
+        "fix": "A clear H1 ('Your family dentist on Main Road, Malvern'), a page title with the practice name and Dr Govender's name, a description that says family dentist in Malvern, Queensburgh, and a preview image for shared links.",
+        "target": "title"
+      },
+      {
+        "title": "Nothing can be tapped on a phone",
+        "pain": "On a phone a patient has to copy 031 464 8510 by hand before they can call, and the page blocks pinch-to-zoom, so older patients cannot enlarge the small text either.",
+        "now": "The phone number, fax and email are plain text on every page. Across the eight pages we checked there is not one tap-to-call or email link, and the page tells phones not to allow zooming.",
+        "evidence": "Contact No:  031 464 8510  (plain text, 0 tel: links on 8 pages, 0 mailto: links)  |  <meta name=\"viewport\" content=\"width=device-width, user-scalable=no, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0\">",
+        "fix": "Call 031 464 8510 is a tap-to-call button in the first screen and the header, a Call and Book bar stays at the bottom of the screen on phones, and pinch-to-zoom works.",
+        "target": "call"
+      },
+      {
+        "title": "A personal email address is on every page",
+        "pain": "A personal inbox sits next to the practice address for anyone, including spam robots, to copy. Patients cannot tell which address to use, and requests sent there can be missed when the practice is busy.",
+        "now": "Every page lists the practice address info@malverndental.co.za and, after 'or', a second, personal email address, both as plain text. The only form sits in a sidebar behind a 'type the characters you see' test.",
+        "evidence": "Email :  info@malverndental.co.za  or  [a personal address, not repeated here]  |  sidebar form: Name, E-mail, Comments, \"Type the characters you see here:\"",
+        "fix": "One practice email, info@malverndental.co.za, as a tap link, and a four-field appointment request (name, number, reason, date) that reaches the practice inbox. The personal address appears nowhere.",
+        "target": "contact"
+      },
+      {
+        "title": "Template text in the footer",
+        "pain": "Placeholder Latin and theme instructions at the foot of every page make a well-run practice look as if nobody finished its website, and the Biolase page has no words at all.",
+        "now": "Under every page the footer reads 'This text can be changed from the Miscellaneous section of the settings page.' and 'Lorem ipsum dolor sit amet', with a visitor flag counter. The Biolase Laser Treatments page shows two scanned posters and no text.",
+        "evidence": "\"This text can be changed from the Miscellaneous section of the settings page.\"  |  \"Lorem ipsum dolor sit amet, consectetur adipiscing elit, cras ut imperdiet augue.\"  |  flagcounter.com widget",
+        "fix": "Every block carries real words about the practice: the story from the Malvern Park Shopping Centre to 254 Main Road, the team, the equipment and each treatment. No placeholder text, no counters.",
+        "target": "about"
+      },
+      {
+        "title": "Wording the HPCSA does not allow",
+        "pain": "The HPCSA's ethical rules for advertising do not allow health practitioners to use patient testimonials, to claim to be better than colleagues, or to promise a pain-free result. Three things on the site are a risk for the practice.",
+        "now": "The home page opens with a patient's quote praising Dr Govender by name. The practice story says it set out 'to be the best dentist in Malvern', and the logo's tagline promises 'pain-free dentistry'.",
+        "evidence": "home page: testimonial quote with the patient's name  |  \"with an aim to be the best dentist in Malvern\"  |  logo.png: \"for gentle, caring, pain-free dentistry.\"",
+        "fix": "Plain, factual copy: Dr Govender's degree and year, the practice's history since 2008, the team and what you treat. No testimonials, no comparisons, no promises, and the logo shown without the tagline.",
+        "target": "trust"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "254 Main Road, Malvern, Queensburgh, 4093",
+    "contact": {
+      "name": "Dr Pooven Govender",
+      "role": "Principal dentist and founder",
+      "salutation": "Dear Dr Govender"
+    },
+    "contactRoute": "Dr Pooven Govender is named as founder on https://malverndental.co.za/ ('Our practice was established in 2008 by Dr Pooven Govender') and as principal dentist on https://malverndental.co.za/our-team/. Phone 031 464 8510 or email info@malverndental.co.za (every page's contact block). Luresha Govender, practice manager, runs the day-to-day.",
+    "headline": "More Malvern patients booking straight from your website",
+    "subhead": "A family practice that grew from a shopping-centre surgery into its own premises on Main Road, with a team that has been there almost from day one. But Google shows the site as a bare address, nothing can be tapped on a phone, and the footer still carries template text.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at malverndental.co.za as a patient looking for a dentist in Malvern or Queensburgh would, on a phone.",
+      "Here is what got between that patient and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your story is worth telling: opened in 2008 at the Malvern Park Shopping Centre, your own premises on Main Road by 2011, and a team patients know by name. We kept it, with your team photos and your full treatment list, and made them the heart of the new site."
+    ],
+    "plan": [
+      "A first screen that says family dentist on Main Road, Malvern, names Dr Govender, and has Request an appointment and Call buttons that work.",
+      "Your own team photos moving gently behind the headline on phones and computers.",
+      "Every treatment described in plain words, with no testimonials, no superiority claims and no template text.",
+      "Medical aids, cards, parking and a map, so patients know what to expect before they arrive.",
+      "A four-field appointment request (name, number, reason, date) that lands in the practice inbox."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Requests arrive with the patient's number, the reason and a preferred date, so Luresha can confirm in one call." }
+    ]
+  }
+}

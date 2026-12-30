@@ -1,0 +1,186 @@
+{
+  "slug": "umhlanga-optometrist",
+  "name": "Umhlanga Optometrist",
+  "domain": "umhlangaoptometrist.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-umhlanga-optometrist",
+  "deployName": "umhlanga-optom-preview",
+  "family": "health",
+  "schemaType": "Optician",
+  "brand": {
+    "primary": "#0095B6",
+    "logo": "sites/assets/stock/umhlanga-optometrist-logo-wide.png",
+    "source": "#0095B6 is the teal wave over the eye in the logo (51,036 px averaged with sharp); the eye and lettering are charcoal #393536. Logo: https://www.umhlangaoptometrist.co.za/wp-content/uploads/2024/12/Umhlanga-Opto-5.png, 1500 x 1500 transparent PNG, the largest copy on the site, trimmed of its empty margin and set as a horizontal lockup (their mark beside their wordmark and tagline, the small By Neervani Govender line dropped) for the header, staged locally."
+  },
+  "seo": {
+    "title": "Optometrist at The Pearls, Umhlanga | Umhlanga Optometrist",
+    "description": "Eye exams, contact lenses, children's vision care and designer frames at Shop A30, Level 3, The Pearls of Umhlanga. Discovery, Momentum, Gems and Best Med."
+  },
+  "nav": [
+    ["#care", "Eye care"],
+    ["#frames", "Frames"],
+    ["#paying", "Medical aid"],
+    ["#visit", "Visit"]
+  ],
+  "hero": {
+    "headline": "Optometrist at The Pearls, Umhlanga",
+    "lede": "Eye exams, contact lenses and frame fittings on Level 3 of The Pearls of Umhlanga, led by optometrist Neervani Govender, who has more than 20 years in optometry.",
+    "facts": [
+      { "icon": "pin", "text": "Shop A30, Level 3, The Pearls of Umhlanga" },
+      { "icon": "phone", "text": "031 561 3342" },
+      { "icon": "mail", "text": "info@umhlangaoptometrist.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Book an eye test",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 561 3342",
+    "formTitle": "Book an eye test",
+    "formLead": "Leave your name and number and say what the visit is for. The practice will call you back to set a time.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "visit", "label": "What is the visit for?", "type": "select", "options": [
+        "Eye test",
+        "Contact lenses",
+        "A child's eye test",
+        "New frames or sunglasses",
+        "Something else"
+      ] },
+      { "name": "pay", "label": "How will you pay?", "type": "select", "options": [
+        "Discovery",
+        "Momentum",
+        "Gems",
+        "Best Med",
+        "Another medical aid",
+        "Cash or card"
+      ] }
+    ]
+  },
+  "services": {
+    "heading": "Eye care, from the first test to the right frame",
+    "navLabel": "Eye care",
+    "intro": "Personalised eye care, from comprehensive eye exams and vision correction to screenings for common eye conditions.",
+    "items": [
+      { "name": "Comprehensive eye exams", "line": "Detailed eye examinations for patients of all ages, whether you are updating your prescription or need specialised screenings." },
+      { "name": "Contact lenses", "line": "Daily disposables, multifocals and toric lenses for astigmatism, chosen for your lifestyle." },
+      { "name": "Specialised eye care", "line": "Screenings for common eye conditions, such as glaucoma, cataracts and macular degeneration." },
+      { "name": "Paediatric vision care", "line": "Vision screenings, myopia control and eyewear made for children's active lives." },
+      { "name": "Stylish eyewear", "line": "Frames from Ray-Ban, Oakley, Tom Ford, Ted Baker, Vogue and more, fitted to your face." },
+      { "name": "Medical aids", "line": "Accredited with Discovery, Momentum, Gems, Best Med and other medical aids, with cash and card for everyone else." }
+    ]
+  },
+  "about": {
+    "heading": "Zander Plen's practice, in Neervani Govender's care",
+    "paras": [
+      "Umhlanga Optometrist was founded by the late Zander Plen. The practice now runs under the leadership of Neervani Govender, an optometrist with more than 20 years of experience in vision care.",
+      "Her focus is patient care that is tailored to each person, up-to-date diagnostic tools, stylish eyewear kept affordable through medical aids, and helping patients understand their own eye health."
+    ],
+    "people": [
+      { "name": "Neervani Govender", "role": "Optometrist" }
+    ]
+  },
+  "contact": {
+    "phone": "031 561 3342",
+    "email": "info@umhlangaoptometrist.co.za",
+    "address": "Shop A30, Level 3, The Pearls of Umhlanga, 6-8 Lagoon Drive, Umhlanga, 4320",
+    "mapQuery": "Umhlanga Optometrist, The Pearls of Umhlanga, 6 Lagoon Drive, Umhlanga"
+  },
+  "visit": {
+    "heading": "Find us at The Pearls",
+    "intro": "Shop A30 on Level 3 of The Pearls of Umhlanga, on Lagoon Drive."
+  },
+  "closing": {
+    "heading": "Book your eye test",
+    "text": "Call the practice, email, or leave your number here and the practice will call you back."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "premium": true,
+    "addOns": ["Form Integration"],
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Pages written for people looking for an optometrist, contact lenses or designer frames in Umhlanga, with local SEO",
+      "Eye test requests that reach your inbox with the patient's number, what the visit is for and their medical aid",
+      "Your services, frame brands and medical aids explained the way you would explain them at the front desk",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Website requests, Instagram and Facebook messages and missed calls that arrive after hours or while you are with a patient go into one inbox and get a polite reply within a minute, so nobody waits to hear whether they can book.",
+      "sv-ai-agents": "Answers the everyday questions on WhatsApp and the website at any hour (where the practice is in The Pearls, which medical aids you work with, what an eye test involves), takes eye test requests and hands anything clinical to you.",
+      "sv-whatsapp-followups": "A friendly WhatsApp follow-up when an eye test request or a frame enquiry has not been answered, so fewer patients go elsewhere while they wait.",
+      "sv-booking-reminders": "Patients book an eye test from the website, Google or WhatsApp and get a confirmation and a reminder, and you can remind them when their next test or contact lens check is due.",
+      "sv-owner-report": "Every Monday one short report by email or WhatsApp: new eye test requests, bookings, frame enquiries and anything still waiting for a reply.",
+      "sv-integrations": "Connects the tools you already use, such as your practice diary and email, so patient details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "person in Umhlanga looking for an eye test or new glasses",
+    "scoreBefore": 46,
+    "issues": [
+      {
+        "title": "The homepage says call us, but shows no number",
+        "pain": "Most people who want an eye test would rather phone. If the number is not where the page tells them to call, many go back to Google and ring the next optometrist.",
+        "now": "The homepage ends with 'call us directly to schedule your visit', but there is no phone number anywhere on the homepage, in the header, the text or the footer.",
+        "evidence": "\"Book an Appointment Today: Use our online form or call us directly to schedule your visit.\" The homepage HTML contains no tel: link and no '561 3342'.",
+        "fix": "Call 031 561 3342 is a tap-to-call button on the first screen, in the header and in the footer, and a bar with Call and Book stays at the bottom of a phone screen.",
+        "target": "call"
+      },
+      {
+        "title": "On the Contact page, the number and email cannot be tapped",
+        "pain": "On a phone a visitor has to copy the number by hand or remember it, which is exactly when people give up.",
+        "now": "The Contact page shows the phone number and email address as plain text. Neither is a link, so tapping them does nothing.",
+        "evidence": "Phone 031 561 3342 | Email info@umhlangaoptometrist.co.za, with no tel: or mailto: link anywhere in the contact page HTML",
+        "fix": "Every number and the email address on the new site are links: one tap calls the practice or opens a new email.",
+        "target": "contact"
+      },
+      {
+        "title": "Book An Appointment opens a general contact form",
+        "pain": "A form that asks for a subject and a message, but no phone number, makes the practice email back and forth before it can offer a time.",
+        "now": "The 'Book An Appointment' button goes to the Contact page, where the form asks for Name, Email, Subject and Message. There is no phone field and no way to say what the visit is for.",
+        "evidence": "<form id=\"wpforms-form-17\" ... action=\"/contact/\"> with fields Name, Email, Subject, Message",
+        "fix": "A four-field eye test request (name, number, what the visit is for and how you will pay) that reaches the practice, so one call back can book the patient in.",
+        "target": "booking"
+      },
+      {
+        "title": "On a phone the first screen has no way to act",
+        "pain": "The first screen is where a visitor decides. With no button or number in it, the page asks them to scroll through paragraphs before they can book.",
+        "now": "On a 390 px phone the first screen holds the logo, the menu and the heading 'Umhlanga Optometrists' over a darkened photo. The first button, Book An Appointment, is near the bottom of the page.",
+        "evidence": "<h1>Umhlanga Optometrists</h1> over the hero photo; the homepage's only button, 'Book An Appointment', sits after the About, Brands and Payment sections",
+        "fix": "The phone's first screen says what the practice is and where, shows three true facts, and has Book an eye test and Call buttons.",
+        "target": "mobile"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Shop A30, Level 3, The Pearls of Umhlanga, 6-8 Lagoon Drive, Umhlanga, 4320",
+    "contact": {
+      "name": "Neervani Govender",
+      "role": "Optometrist",
+      "salutation": "Dear Ms Govender"
+    },
+    "contactRoute": "info@umhlangaoptometrist.co.za or 031 561 3342, both on https://www.umhlangaoptometrist.co.za/contact/. The homepage and About page say the practice runs under her leadership, and the logo reads 'By Neervani Govender'.",
+    "headline": "Let Umhlanga book an eye test with you in one tap",
+    "subhead": "More than 20 years in optometry, a practice in The Pearls and the medical aids people use. But the homepage asks visitors to call without showing a number, and the booking button leads to a general message form.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at umhlangaoptometrist.co.za as a person in Umhlanga looking for an eye test or new glasses would, on a phone.",
+      "Here is what stands between that person and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your services page explains each service clearly, from screenings for glaucoma and cataracts to myopia control for children, and your frame brands and medical aids are exactly what people search for. All of it stays."
+    ],
+    "plan": [
+      "A first screen that says optometrist at The Pearls, Umhlanga, shows your 20+ years and medical aids, and has Book an eye test and Call buttons.",
+      "Tap-to-call and tap-to-email everywhere, with a Call and Book bar that stays on a phone screen.",
+      "Your six services written like a brochure, with the eye exam explained step by step.",
+      "Your frame brands, medical aids, cash and card and Opti-Cred in one clear section.",
+      "A four-field eye test request that reaches your inbox, plus the map and directions to Shop A30 in a designed footer."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Eye test requests arrive with the patient's number, what the visit is for and their medical aid, so one call back can book them in." }
+    ]
+  }
+}

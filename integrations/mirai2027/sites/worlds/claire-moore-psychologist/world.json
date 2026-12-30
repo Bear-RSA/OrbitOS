@@ -1,0 +1,119 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.02,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "room",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/CM-57-scaled.jpg",
+      "alt": "Claire Moore smiling in a grey armchair in her consulting room, a wooden bookcase and framed certificates beside her",
+      "sizes": "100vw",
+      "crop": {
+        "left": 0.24
+      },
+      "focus": "50% 42%",
+      "priority": true,
+      "source": "practice site https://clmoore-and-associates.co.za/claire-moore/ (2560x1709)"
+    },
+    {
+      "name": "session",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/CM-60-scaled.jpg",
+      "alt": "Claire Moore on a sofa with a notebook, listening to a client seen from behind",
+      "sizes": "100vw",
+      "focus": "50% 45%",
+      "source": "practice site https://clmoore-and-associates.co.za/ (2560x1709)"
+    },
+    {
+      "name": "garden",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2024/12/CM-21-1-scaled-e1733146722716.jpg",
+      "alt": "Claire Moore outdoors, smiling, with green trees behind her",
+      "sizes": "100vw",
+      "crop": {
+        "left": 0.15
+      },
+      "focus": "50% 34%",
+      "source": "practice site https://clmoore-and-associates.co.za/ (1709x1762), the photo above Claire Moore's name"
+    },
+    {
+      "name": "rooms",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/CM-64-2-scaled.jpg",
+      "alt": "A consulting room with three blue flower prints above a wooden desk and a small vase of white flowers",
+      "sizes": "100vw",
+      "crop": {
+        "right": 0.43,
+        "top": 0.06
+      },
+      "focus": "50% 45%",
+      "source": "practice site https://clmoore-and-associates.co.za/risuna-mathebula/ (2560x1709)"
+    },
+    {
+      "name": "session2",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/CM-60-scaled.jpg",
+      "alt": "Claire Moore listening during a session, notebook on her knee",
+      "sizes": "(min-width: 900px) 52vw, 100vw",
+      "crop": {
+        "right": 0.32
+      },
+      "focus": "45% 50%",
+      "source": "practice site https://clmoore-and-associates.co.za/ (2560x1709)"
+    },
+    {
+      "name": "portrait",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2024/12/CM-21-1-scaled-e1733146722716.jpg",
+      "alt": "Claire Moore, counselling psychologist, outdoors in a blue lace top",
+      "sizes": "(min-width: 900px) 400px, 80vw",
+      "crop": {
+        "left": 0.08,
+        "right": 0.08
+      },
+      "focus": "50% 30%",
+      "max": 1400,
+      "source": "practice site https://clmoore-and-associates.co.za/ (1709x1762), the photo above Claire Moore's name"
+    },
+    {
+      "name": "rooms2",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/CM-64-2-scaled.jpg",
+      "alt": "A wooden desk with a notepad and pen, a lamp and white flowers in a quiet consulting room",
+      "sizes": "(min-width: 860px) 44vw, 100vw",
+      "crop": {
+        "right": 0.5,
+        "top": 0.3
+      },
+      "focus": "50% 60%",
+      "source": "practice site https://clmoore-and-associates.co.za/risuna-mathebula/ (2560x1709)"
+    },
+    {
+      "name": "raksha",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2024/12/CM-12-1.jpg",
+      "alt": "Raksha Singh, counselling psychologist, in a striped navy jacket",
+      "sizes": "(min-width: 900px) 300px, 72vw",
+      "focus": "50% 35%",
+      "max": 1000,
+      "source": "practice site https://clmoore-and-associates.co.za/ (4016x6016), the photo above Raksha Singh's name; same person as her own page banner",
+      "crop": {
+        "top": 0.02,
+        "bottom": 0.38
+      }
+    },
+    {
+      "name": "vashnie",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/01/a8609d15-5283-46b8-9f2f-c35efe3de819.jpg",
+      "alt": "Vashnie Sithambaram, clinical psychologist, arms folded, in a camel blazer",
+      "sizes": "(min-width: 900px) 300px, 72vw",
+      "focus": "50% 35%",
+      "max": 1000,
+      "source": "practice site https://clmoore-and-associates.co.za/ (1500x1500)"
+    },
+    {
+      "name": "risuna",
+      "src": "https://clmoore-and-associates.co.za/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-06-at-10.53.53.jpeg",
+      "alt": "Risuna Mathebula, counselling psychologist, in a teal jacket and glasses",
+      "sizes": "(min-width: 900px) 300px, 72vw",
+      "focus": "50% 30%",
+      "max": 1000,
+      "source": "practice site https://clmoore-and-associates.co.za/ (1004x1504)"
+    }
+  ]
+}

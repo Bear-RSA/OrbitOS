@@ -1,0 +1,183 @@
+{
+  "slug": "westville-day-spa",
+  "name": "Westville Day Spa",
+  "domain": "westvilledayspa.co.za",
+  "date": "30 December 2026",
+  "deployName": "westville-spa-preview",
+  "leadId": "w-westville-day-spa",
+  "family": "hospitality",
+  "schemaType": "DaySpa",
+  "brand": {
+    "primary": "#cc4590",
+    "logo": "https://w.kwikweb.co.za/westvillespa/otherImages/menu.png",
+    "source": "Magenta #cc4590 sampled from the logo pixels (the pink orbit ring and the outline of the wordmark); the logo's other colours are leaf green #78b42c and yellow #e0d848. The logo is the left part of menu.png, the header image on every page of westvilledayspa.co.za (transparent PNG, 453 x 118 once trimmed)."
+  },
+  "seo": {
+    "title": "Westville Day Spa: Dermalogica facials, Elvira Centre",
+    "description": "Day spa in the Elvira Centre, Westville, Durban: 13 Dermalogica treatments, manicures and pedicures, waxing, threading, massage and laser hair removal."
+  },
+  "nav": [
+    ["#menu", "Treatments"],
+    ["#welcome", "About"],
+    ["#enquire", "Book"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Day spa and Dermalogica facials in Westville",
+    "lede": "Facials, hands and feet, waxing, threading and massage in the Elvira Centre. Now with laser hair removal and microblading.",
+    "facts": [
+      { "icon": "pin", "text": "Shop 5, Elvira Centre, 8 Elvira Road, Westville" },
+      { "icon": "phone", "text": "031 266 2011 (ask for Keerthie)" },
+      { "icon": "mail", "text": "westvilledayspa@gmail.com" }
+    ]
+  },
+  "cta": {
+    "primary": "Book a treatment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 266 2011",
+    "formTitle": "Book a treatment",
+    "formLead": "Choose a treatment and a day. We call or WhatsApp you back to confirm a time.",
+    "formNote": "Prefer to talk? Call 031 266 2011 and ask for Keerthie.",
+    "submit": "Send my booking request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Mobile number", "type": "tel", "auto": "tel" },
+      { "name": "treatment", "label": "Treatment", "type": "select", "options": ["A Dermalogica facial", "Manicure or pedicure", "Gel nails", "Waxing or threading", "Massage", "Laser hair removal", "Microblading", "A package for a special day", "Not sure yet"] },
+      { "name": "day", "label": "Preferred date", "type": "date" }
+    ]
+  },
+  "services": {
+    "heading": "The treatment menu",
+    "navLabel": "Treatments",
+    "intro": "Dermalogica facials, grooming for hands and feet, waxing and threading, massage, and now laser hair removal and microblading.",
+    "items": [
+      { "name": "Dermalogica facials", "line": "Thirteen treatments, from a 20-minute Hand Repair to the 75-minute Age Smart Facial, including two men's facials." },
+      { "name": "Manicures and pedicures", "line": "Deluxe, French and paraffin manicures; deluxe and paraffin pedicures." },
+      { "name": "Gel nails", "line": "Gel overlays and toe tint, full set gel, fills, soak off, nail art and diamante." },
+      { "name": "Waxing", "line": "Toes and fingers, legs, arms and underarms, chest and back, Brazilian and bikini." },
+      { "name": "Threading", "line": "Unwanted hair removed with cotton thread." },
+      { "name": "Massage", "line": "Aromatherapy full body and back massage, and Indian head massage." },
+      { "name": "Laser hair removal", "line": "Now offered at the spa." },
+      { "name": "Microblading", "line": "Brow microblading. Contact the spa for more information." }
+    ]
+  },
+  "about": {
+    "heading": "A quiet hour, close to home",
+    "paras": [
+      "Westville Day Spa invites you into serenity and tranquillity, away from the stressful parts of a fast life.",
+      "Treatments are done by proficient therapists with personalised attention, for you, a loved one or a friend, and packages are put together to suit what you need, whatever the special moment or day."
+    ]
+  },
+  "contact": {
+    "phone": "031 266 2011",
+    "whatsapp": "082 871 9636",
+    "email": "westvilledayspa@gmail.com",
+    "address": "Shop 5, Elvira Centre, 8 Elvira Road, Westville, Durban",
+    "mapQuery": "Westville Day Spa, Elvira Centre, 8 Elvira Road, Westville, Durban",
+    "sources": "All from westvilledayspa.co.za, fetched 30 Dec 2026: /wcontact.php (address, Keerthie, Tel 031 266 2011, Mobile 082 871 9636 with a 'WhatsApp us now' link to api.whatsapp.com/send?phone=27828719636, fax 086 594 7772, email), /wabout.php (about text), /wproducts.php and the four treatment pages (Dermalogica facials with durations, grooming, waxing and threading, massages), home page ticker ('Now offering: Laser Hair Removal & Luscicious Brows Microblading'). No opening hours or prices are published on the site; the laser and microblading pages return 403."
+  },
+  "visit": {
+    "heading": "Find us in the Elvira Centre",
+    "intro": "Shop 5, Elvira Centre, 8 Elvira Road, Westville, Durban."
+  },
+  "closing": {
+    "heading": "Pamper me pretty",
+    "text": "Book a treatment, call 031 266 2011 and ask for Keerthie, or WhatsApp 082 871 9636."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Your full treatment menu with times, written like a spa brochure, with local SEO for Westville and Durban",
+      "Booking requests with the treatment and preferred date, straight to your inbox",
+      "Call, WhatsApp and Book a treatment one tap away on every phone screen",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Booking requests from the website, WhatsApp, Instagram and Facebook and missed calls land in one inbox and get a reply within a minute, even while every therapist is with a client.",
+      "sv-ai-agents": "Answers questions about facials, waxing, laser and microblading on WhatsApp and the website at any hour, takes booking requests and hands them to Keerthie.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for booking requests and enquiries nobody answered, so fewer clients book a spa down the road while they wait.",
+      "sv-booking-reminders": "Clients book treatments from the website, Google and WhatsApp, with confirmations and reminders that cut no-shows and empty treatment slots.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: new enquiries, bookings, cash in and what needs attention.",
+      "sv-integrations": "Connects the booking book, email and tools you already use, so client details flow without retyping."
+    }
+  },
+  "review": {
+    "visitor": "a woman in Westville looking for a facial or a manicure near home, on her phone",
+    "scoreBefore": 55,
+    "issues": [
+      {
+        "title": "On a phone, your name and logo never appear",
+        "pain": "Most people find a spa on their phone. Yours opens on a grey bar with a menu button and a stock banner, so a visitor cannot even see they are on Westville Day Spa's site, and there is no heading that says what you do.",
+        "now": "Below 768 pixels the header with your logo is hidden. The first screen is a grey menu button, a banner photo with the words 'Facials, body grooming, massage, waxing, much more' baked into the image, and a ticker that starts mid-word. The home page has no H1 heading.",
+        "evidence": "@media (max-width: 767px) { ... #header { display:none !important } }  |  <div id=\"logo\"> <h1></h1>",
+        "fix": "Your logo sits in the header on every screen size, and the first screen says 'Day spa and Dermalogica facials in Westville', with Book a treatment, Call and WhatsApp right under it.",
+        "target": "mobile"
+      },
+      {
+        "title": "The same welcome is printed twice on the home page",
+        "pain": "A visitor who reads the welcome reads it again straight after, word for word. It looks like a mistake, and it pushes your treatments further down the page.",
+        "now": "The 'Welcome & Thank You for visiting us @ WESTVILLE DAY SPA...' block, all four paragraphs of it, appears twice in a row.",
+        "evidence": "'Welcome & Thank You for visiting us @' appears 2 times in the home page HTML, each followed by the same four paragraphs ending 'We anticipate your visit...'",
+        "fix": "One short welcome in your own words, beside your orbit mark, then straight on to the treatment menu.",
+        "target": "about"
+      },
+      {
+        "title": "Spelling mistakes in the menu and headings",
+        "pain": "A spa sells care and attention to detail. Misspelt treatment names, in the menu on every page, make visitors wonder about the treatments too, and Google cannot match 'Dermolagica' to people searching for Dermalogica facials.",
+        "now": "The menu and page headings read 'Dermolagica Facials'; the ticker and the microblading page read 'Luscicious Brows' and 'Lucisious Brows'; the About page has 'theraputic', 'pleasent' and 'oppertunity'.",
+        "evidence": "'Dermolagica Facials' (menu, every page)  |  'Luscicious Brows Microblading'  |  'We offer Lucisious Brows Microblading'  |  'theraputic', 'pleasent', 'oppertunity' (/wabout.php)",
+        "fix": "Every treatment spelled correctly and laid out like a spa menu: each Dermalogica facial with its time, then hands and feet, waxing and threading, massage, laser and microblading.",
+        "target": "services"
+      },
+      {
+        "title": "A hit counter and your web consultant's advert sit in your footer",
+        "pain": "Visitor counters belong to websites from the early 2000s. With a consultant's name, email and cell number in the footer of every page, the last thing a client sees is an advert for someone else's business.",
+        "now": "Every page footer shows 'Hits to date:' and 'Kwikwap Website Consultant: Niresh' with an email address and cell number.",
+        "evidence": "<strong><font size=\"1\">Hits to date: </font></strong> ... <font size=\"1\">Kwikwap Website Consultant:",
+        "fix": "A designed footer with only your own details: address and map link, both phone numbers and WhatsApp as tap links, email, and the treatment menu.",
+        "target": "trust"
+      },
+      {
+        "title": "Booking means finding the Contact page",
+        "pain": "Someone who has just picked a facial has to find the Contact page and fill in a form that asks where they heard about you but not which treatment they want. The WhatsApp link is only on that page.",
+        "now": "The only form is on /wcontact.php: name, mobile, email, 'Where did you hear about us?' and comments. No treatment or date field. WhatsApp appears nowhere else on the site.",
+        "evidence": "<select name='how_hear' ...>  |  <a href=\"https://api.whatsapp.com/send?phone=27828719636\">WhatsApp us now</a> (contact page only)",
+        "fix": "Book a treatment opens a four-field request on the same page: name, mobile, treatment and preferred date. Call and WhatsApp are on the first screen and in the bar at the bottom of every phone screen.",
+        "target": "booking"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "Shop 5, Elvira Centre, 8 Elvira Road, Westville, Durban",
+    "contact": {
+      "name": "Keerthie",
+      "role": "Named contact on the Contact page (surname and role not published)",
+      "salutation": "Dear Keerthie"
+    },
+    "contactRoute": "031 266 2011 or westvilledayspa@gmail.com, both listed with Keerthie's name on https://www.westvilledayspa.co.za/wcontact.php",
+    "headline": "More treatments booked from a website that feels like the spa",
+    "subhead": "Westville Day Spa has a full Dermalogica facial menu, grooming, waxing, massage and now laser hair removal and microblading. The website hides it behind a hidden logo on phones, a welcome printed twice and misspelt treatment names.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at westvilledayspa.co.za as a woman in Westville looking for a facial or a manicure near home would, on her phone.",
+      "Your treatment list is thorough and worth showing off. Here is what stands between that visitor and a booking, and how we would fix it."
+    ],
+    "keep": [
+      "Your treatment descriptions, with the time of every Dermalogica facial, are exactly what clients want before they book. We keep them, spell them right and lay them out like a spa menu."
+    ],
+    "plan": [
+      "A first screen that says 'Day spa and Dermalogica facials in Westville', with Book a treatment, Call and WhatsApp under the thumb.",
+      "Your full treatment menu in one place, with each facial's time, in tabs that are easy to use on a phone.",
+      "Laser hair removal and microblading shown as what is new.",
+      "A four-field booking request (name, mobile, treatment, preferred date), and WhatsApp on every screen.",
+      "A designed footer with only your details: address, map, both numbers, WhatsApp and email."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Booking requests arrive with the treatment and preferred date, so you can reply with a time in one message." }
+    ]
+  }
+}

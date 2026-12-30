@@ -1,0 +1,201 @@
+{
+  "slug": "pravda-knowles-attorneys",
+  "name": "Pravda & Knowles Attorneys",
+  "domain": "pravda.co.za",
+  "date": "30 December 2026",
+  "deployName": "pravda-knowles-preview",
+  "leadId": "w-pravda-knowles-attorneys",
+  "family": "legal",
+  "schemaType": "Attorney",
+  "brand": {
+    "primary": "#e3882c",
+    "logo": "https://pravda.co.za/wp-content/uploads/2020/07/Logo.png"
+  },
+  "seo": {
+    "title": "Pravda & Knowles Attorneys: Umhlanga, La Lucia, Alberton",
+    "description": "Family and commercial law, litigation, estates and wills, insurance and labour matters. Offices in Umhlanga, La Lucia and Alberton. Call 031 307 3982."
+  },
+  "nav": [
+    ["#services", "Practice areas"],
+    ["#tools", "Start online"],
+    ["#offices", "Our offices"],
+    ["#about", "The firm"]
+  ],
+  "hero": {
+    "headline": "Attorneys in Umhlanga, La Lucia and Alberton",
+    "lede": "A family and commercial law firm with over 30 years in practice and three offices: 15 Millennium Boulevard in Umhlanga, 11 Gainsford Place in La Lucia, and Wisteria Mews in Alberton.",
+    "facts": [
+      { "icon": "pin", "text": "7 Lighthouse, 15 Millennium Boulevard, Umhlanga" },
+      { "icon": "phone", "text": "031 307 3982" },
+      { "icon": "mail", "text": "attorneys@pravda.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request a consultation",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 307 3982",
+    "formTitle": "Request a consultation",
+    "formLead": "Tell us what your matter is about and which office suits you. We phone you back to arrange a time, in person, by video or at your home or office.",
+    "submit": "Send my request",
+    "dock": "Consultation",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Phone number", "type": "tel", "auto": "tel" },
+      { "name": "matter", "label": "Your matter", "type": "select", "options": ["Divorce, maintenance or children", "Commercial or corporate", "Litigation or a court summons", "Insurance claim", "Professional malpractice", "Will, trust or deceased estate", "Labour or employment", "Insolvency or business rescue", "Debt recovery", "Property transfer or conveyancing", "Motor vehicle accident", "Social media or defamation", "Something else"] },
+      { "name": "office", "label": "Nearest office", "type": "select", "options": ["Umhlanga", "La Lucia", "Alberton", "Video consultation"] }
+    ]
+  },
+  "services": {
+    "heading": "Practice areas",
+    "navLabel": "Practice areas",
+    "intro": "Twelve areas of work, set out the way the firm describes them.",
+    "items": [
+      { "name": "Family law", "line": "Contested and uncontested divorces, mediation, maintenance, care and contact of children, parenting plans, ante-nuptial contracts and domestic violence interdicts." },
+      { "name": "Commercial and corporate law", "line": "Commercial litigation and arbitration, contracts, joint ventures, tenders, sectional title and body corporate work, mergers and acquisitions, franchising." },
+      { "name": "Litigation", "line": "Mainly civil litigation, with a team for criminal matters, in the High Court, regional and district courts, tribunals and equality courts." },
+      { "name": "Insurance", "line": "Repudiated claims, long and short term claims, ombudsman representation, professional indemnity and business interruption, and help sourcing quotations." },
+      { "name": "Professional malpractice", "line": "Claims against professionals, including medical, dental and accounting malpractice and negligence claims against attorneys." },
+      { "name": "Estate planning, wills and trusts", "line": "Wills, deceased estates, testamentary and inter vivos trusts, executorship and curatorship applications. The department is headed by Annie Tooray." },
+      { "name": "Labour law", "line": "For employers and employees: CCMA and Labour Court matters, disciplinary hearings, restraints of trade, retrenchments and employment contracts." },
+      { "name": "Insolvency", "line": "Insolvency applications, business rescue, liquidation and sequestration, creditors' meetings and directors' liability." },
+      { "name": "Debt recovery", "line": "Civil litigation, garnishee orders, rental disputes, hypothecs and body corporate levies." },
+      { "name": "Property law and conveyancing", "line": "Transfers, deeds of sale, bond registration, sectional title and share block schemes, servitudes and Deeds Office searches." },
+      { "name": "Motor vehicle accidents", "line": "Road Accident Fund claims for injury and breadwinners, and claims for damage to a vehicle alone." },
+      { "name": "Social media", "line": "Defamation, urgent interdicts and removal of defamatory posts, privacy and data protection, and social media policies." }
+    ]
+  },
+  "extra": {
+    "id": "offices",
+    "fix": "offices",
+    "type": "branches",
+    "heading": "Three offices",
+    "items": [
+      { "name": "Umhlanga", "address": "7 Lighthouse, 15 Millennium Boulevard, Umhlanga, Durban", "phone": "031 307 3982" },
+      { "name": "La Lucia", "address": "11 Gainsford Place, La Lucia, Umhlanga", "phone": "031 572 4107" },
+      { "name": "Gauteng", "address": "1 Wisteria Mews, Vlok Street, Alberton", "phone": "082 402 5777" }
+    ]
+  },
+  "about": {
+    "heading": "The firm",
+    "paras": [
+      "Mathew Pravda began his career as a candidate attorney in 1990. Soon after qualifying he formed a partnership with David Just, which marked the start of the firm. He remains its senior partner, and commercial and corporate work is the hallmark of his department, with litigation and contract work for clients in England, Canada, Seychelles, India, Dubai, Malaysia, Singapore, Zimbabwe, Botswana and Swaziland.",
+      "Annie Tooray, a senior practitioner and partner, heads estate planning, wills and trusts. Andre Terblanche joined in 2000 to head the commercial department as a partner, and Roger Knowles joined as a partner and later stayed on as an associate. Justin Pravda is the second generation of the family in the firm."
+    ],
+    "people": [
+      { "name": "Mathew Pravda", "role": "Senior partner" },
+      { "name": "Annie Tooray", "role": "Partner, estate planning, wills and trusts" },
+      { "name": "Justin Pravda", "role": "Attorney" },
+      { "name": "Nalini Maharaj", "role": "Head of the Johannesburg associated branch" }
+    ]
+  },
+  "contact": {
+    "phone": "031 307 3982",
+    "whatsapp": "082 402 5777",
+    "email": "attorneys@pravda.co.za",
+    "address": "7 Lighthouse, 15 Millennium Boulevard, Umhlanga, Durban",
+    "mapQuery": "15 Millennium Boulevard, Umhlanga Ridge, Durban"
+  },
+  "visit": {
+    "heading": "Three offices",
+    "intro": "Umhlanga and La Lucia in KwaZulu-Natal, and Alberton in Gauteng. Each has its own number to call."
+  },
+  "closing": {
+    "heading": "Talk to the office nearest you",
+    "text": "Call 031 307 3982, WhatsApp 082 402 5777, email attorneys@pravda.co.za, or request a consultation."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for people with a family, business or estate matter, with local SEO for Umhlanga, La Lucia and Alberton",
+      "Consultation requests that reach your inbox with the matter and the nearest office",
+      "Your three offices, each with its own address, numbers and directions, and your online will and insurance quote tools on the home page",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Web forms, WhatsApp, Instagram and Facebook messages and missed calls to all three offices go into one inbox and get an answer within a minute, day or night, so someone facing a divorce or a summons after hours is not left waiting to hear back.",
+      "sv-ai-agents": "Answers questions about the firm, its practice areas, the three offices and how to start a will online on WhatsApp and the website at any hour, books consultations and calls, and hands over to your team; it never gives legal advice.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for consultation requests, will applications and insurance quotes nobody has answered yet, so fewer prospective clients go cold.",
+      "sv-booking-reminders": "Clients book a consultation at Umhlanga, La Lucia, Alberton or by video from the website, Google and WhatsApp, with confirmations and reminders that cut missed appointments.",
+      "sv-owner-report": "Every Monday one report for the senior partner by email or WhatsApp: new enquiries by practice area and office, consultations booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice-management, accounting or diary tools the firm already pays for, so client details flow between the offices without retyping."
+    }
+  },
+  "review": {
+    "visitor": "person in Umhlanga, La Lucia or Alberton who needs an attorney for a divorce, a business matter or a will, on a phone",
+    "scoreBefore": 65,
+    "issues": [
+      {
+        "title": "Only one of your numbers can be tapped",
+        "pain": "Most people looking for an attorney are on a phone and want to call the office nearest them. On your contact page they have to copy the La Lucia or cell number by hand, and many simply call the next firm instead.",
+        "now": "The only tap-to-call link on the site is the 031 307 3982 in the orange top bar. On the contact page the La Lucia line 031 572 4107 and the cell numbers 082 402 5777 and 083 777 3982 are plain text.",
+        "evidence": "<a href=\"tel:+27313073982\"> (the only tel: link)  |  Tel: 031 572 4107  |  Cell: 083 777 3982  |  Cell: 082 402 5777 (plain text on /contact-us/)",
+        "fix": "Every number on the new site dials when tapped: each office has its own Call button, the cell numbers are links, and on a phone Call and WhatsApp stay under the thumb as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "Your pages disagree about where your offices are",
+        "pain": "A client coming in to sign needs one clear address. When pages give different offices, someone drives to an address you have left, and a careful reader wonders which details are current.",
+        "now": "The contact page lists Durban at 7 Lighthouse, 15 Millennium Boulevard, Umhlanga, plus La Lucia and Alberton. The online will and insurance quote pages list Durban at 10th Floor, Mercury House, 320 Smith Street, and call the Gainsford Place office 'Umhlanga'. The About page says the branches are in Durban Central, Umhlanga and Gauteng, and the footer heading reads 'Umhlangs Offices'.",
+        "evidence": "/contact-us/: \"7 Lighthouse, 15 Millennium Boulevard, Umhlanga, Durban.\"  |  /online-will-application/: \"10 th Floor, Mercury House 320 Smith Street Durban\"  |  /about-us/: \"branches in Durban Central, Umhlanga and Gauteng\"  |  footer: \"Umhlangs Offices\"",
+        "fix": "One list of offices everywhere: Umhlanga, La Lucia and Alberton, each with its own address, numbers, email and directions, in the offices section and the footer.",
+        "target": "offices"
+      },
+      {
+        "title": "Your online tools sit behind a menu that goes nowhere",
+        "pain": "Your online will application and insurance quote are ready-made ways for a visitor to start with you today. Hidden behind a menu item that does nothing when tapped, few people find them.",
+        "now": "The 'Tools' item in the main menu links to '#'. The Online Will Application and Insurance Quote pages are only reachable through its hover menu or a footer link, and the home page does not mention either.",
+        "evidence": "<a href=\"#\">Tools</a>  |  sub-menu: Online Will Application, Insurance Quote",
+        "fix": "Both tools are on the home page as two clear starting points, 'Start your will online' and 'Ask for an insurance quote', with a line on what each one asks for.",
+        "target": "tools"
+      },
+      {
+        "title": "On a phone your name breaks mid-word",
+        "pain": "The first screen is where a visitor decides to stay. On your site it shows the firm's name split across five lines over a photo of scales, with no way to ask for a consultation.",
+        "now": "On a 390 px phone the hero title breaks as 'Pravda / & / Knowle / s / Attorne...' and fills the screen. The only action in view is the WhatsApp bubble in the corner.",
+        "evidence": "hero heading \"Pravda & Knowles Attorneys\" at 390 px: \"Knowle\" / \"s\" / \"Attorne\"",
+        "fix": "On a phone the first screen says what you do and where, shows three true facts, and puts Request a consultation, Call and WhatsApp within reach.",
+        "target": "mobile"
+      },
+      {
+        "title": "No enquiry form on the home page, and no phone field on the contact form",
+        "pain": "Someone ready to brief an attorney wants to leave their details once. Without a form on the home page they have to go looking, and without a phone field you can only reply by email.",
+        "now": "The home page has no enquiry form (its only form is the site search). The form on the contact page asks for Full Name, Email Address and a Brief Description of Query, with no phone number, matter or office.",
+        "evidence": "home: <form role=\"search\" ... class=\"et-search-form\">  |  /contact-us/: placeholder=\"Full Name\", \"Email Address\", \"Brief Description of Query\"",
+        "fix": "A four-field consultation request on the home page: name, phone, the matter and the nearest office, so you can phone back with the right attorney.",
+        "target": "form"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "7 Lighthouse, 15 Millennium Boulevard, Umhlanga, Durban",
+    "contact": {
+      "name": "Mathew Pravda",
+      "role": "Senior partner",
+      "salutation": "Dear Mr Pravda"
+    },
+    "contactRoute": "Named as the pioneer and senior partner of the firm on https://pravda.co.za/the-firm/. Reach him via attorneys@pravda.co.za or 031 307 3982 (https://pravda.co.za/contact-us/); Denisha Pahlad is listed there as Mr Pravda's assistant at the Durban office.",
+    "headline": "A website that brings people to the right one of your three offices",
+    "subhead": "You have over 30 years in practice, three offices, a full family and commercial practice and online will and insurance quote tools many firms do not offer. But only one of your numbers can be tapped, your pages disagree about where the offices are, and the tools sit behind a menu that goes nowhere.",
+    "opening": [
+      "We are MiraiStack, a South African web design studio. On 30 December 2026 we looked at pravda.co.za as a person in Umhlanga, La Lucia or Alberton who needs an attorney for a divorce, a business matter or a will would, on a phone.",
+      "Here is what got between that visitor and a consultation, and how we would fix it."
+    ],
+    "keep": [
+      "Your detailed practice lists, especially the family law topics, your team page and your online will application are worth building on."
+    ],
+    "plan": [
+      "A first screen that says attorneys in Umhlanga, La Lucia and Alberton, with three true facts and Request a consultation, Call and WhatsApp under the thumb.",
+      "Your twelve practice areas as a clear index, each with its own 'Ask about' button that fills in the consultation request.",
+      "Your online will application and insurance quote on the home page as two starting points.",
+      "Three offices, each with its own address, numbers to tap, email and directions, the same everywhere on the site.",
+      "A four-field consultation request that tells you the matter and the nearest office."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Consultation requests arrive with the client's name, number, matter and nearest office, so the right office can phone back the same day." }
+    ]
+  }
+}

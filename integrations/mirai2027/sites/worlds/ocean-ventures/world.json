@@ -1,0 +1,127 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 1.05,
+  "contrast": 1.04,
+  "brightness": 1
+ },
+ "images": [
+  {
+   "name": "surf",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/11/Learn_to_Surf1.jpg",
+   "alt": "A surf class practising their stand-up on boards laid out on the wet sand, instructors in wetsuits watching, the pier behind",
+   "sizes": "100vw",
+   "priority": true,
+   "max": 1024,
+   "focus": "62% 60%"
+  },
+  {
+   "name": "kayaks",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2019/05/IMG_0865.jpg",
+   "alt": "Children in life jackets paddling red and yellow kayaks on a calm canal with an instructor",
+   "sizes": "100vw",
+   "max": 2400,
+   "focus": "55% 45%"
+  },
+  {
+   "name": "desk",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/10/Location-01.jpg",
+   "alt": "The Ocean Ventures desk under the thatch at uShaka, with rows of bicycles and orange pedal go-karts on the promenade",
+   "sizes": "100vw",
+   "max": 1280,
+   "focus": "50% 62%"
+  },
+  {
+   "name": "kart",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/10/Surfer_GoCart.jpg",
+   "alt": "Young surfers squeezed onto a pedal go-kart with their surfboards on the promenade",
+   "sizes": "100vw",
+   "max": 1024,
+   "focus": "50% 55%"
+  },
+  {
+   "name": "ride",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/10/Bicycle-copy.jpg",
+   "alt": "A woman on a hired bicycle on the promenade, the beach and Moses Mabhida Stadium behind",
+   "sizes": "100vw",
+   "max": 1007,
+   "focus": "45% 50%"
+  },
+  {
+   "name": "b-surf",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/11/Learn_to_Surf1.jpg",
+   "alt": "Surf students standing on their boards on the sand at uShaka beach during a lesson",
+   "sizes": "(min-width: 1000px) 40vw, 90vw",
+   "max": 1024,
+   "crop": {
+    "left": 0.3,
+    "top": 0.3
+   }
+  },
+  {
+   "name": "b-kayak",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2019/05/IMG_0865.jpg",
+   "alt": "Red kayaks with young paddlers in life jackets on calm water",
+   "sizes": "(min-width: 1000px) 40vw, 90vw",
+   "max": 1600,
+   "crop": {
+    "top": 0.24,
+    "bottom": 0.3,
+    "left": 0.24,
+    "right": 0.12
+   }
+  },
+  {
+   "name": "sup",
+   "src": "sites/assets/stock/ocean-ventures-sup.jpg",
+   "alt": "Bare feet and an ankle leash on a blue stand up paddle board, calm turquoise water ahead",
+   "sizes": "(min-width: 1000px) 40vw, 90vw",
+   "max": 1600,
+   "focus": "35% 50%",
+   "mood": true,
+   "credit": {
+    "what": "Feet on a stand up paddle board (activities board, SUP)",
+    "by": "National Marine Sanctuaries (NOAA)",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/File:PMNM_Paddle_Boarders_(49946568537).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PMNM_Paddle_Boarders_(49946568537).jpg",
+    "via": "Wikimedia Commons"
+   }
+  },
+  {
+   "name": "b-ride",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/10/Bicycle-copy.jpg",
+   "alt": "A rider on a hired bicycle on the promenade, the beach and the stadium behind",
+   "sizes": "(min-width: 1000px) 40vw, 90vw",
+   "max": 1007,
+   "focus": "45% 55%"
+  },
+  {
+   "name": "b-desk",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/10/Location-01.jpg",
+   "alt": "Bicycles and orange pedal go-karts lined up outside the Ocean Ventures desk at uShaka",
+   "sizes": "(min-width: 1000px) 40vw, 90vw",
+   "max": 1280,
+   "focus": "55% 70%"
+  },
+  {
+   "name": "party",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2019/05/IMG_0853.jpg",
+   "alt": "A big group of children running and playing games on the sand at a beach party, the pier and the sea behind",
+   "sizes": "100vw",
+   "max": 2400,
+   "crop": {
+    "top": 0.3,
+    "bottom": 0.08
+   }
+  },
+  {
+   "name": "owners",
+   "src": "http://oceanventures.co.za/wp-content/uploads/2018/11/Billy-and-Lucy-1.jpg",
+   "alt": "Billy and Lucy, the owners, smiling on the beach with their surfboards",
+   "sizes": "(min-width: 1000px) 34vw, 80vw",
+   "max": 1220,
+   "focus": "50% 35%"
+  }
+ ]
+}

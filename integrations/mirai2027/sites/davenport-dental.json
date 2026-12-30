@@ -1,0 +1,278 @@
+{
+  "slug": "davenport-dental",
+  "name": "Davenport Dental",
+  "domain": "davenportdental.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-davenport-dental-dr-r-b-singh",
+  "deployName": "davenport-dental-preview",
+  "family": "health",
+  "schemaType": "Dentist",
+  "brand": {
+    "primary": "#0CB4BC",
+    "logo": "https://www.davenportdental.co.za/word/wp-content/uploads/2019/02/WhatsApp-Image-2019-02-01-at-11.29.16.jpeg"
+  },
+  "seo": {
+    "title": "Davenport Dental, Dr R.B. Singh | Family dentist in Berea",
+    "description": "Dr R.B. Singh's family and cosmetic dental practice at 84 Helen Joseph Road, Berea, Durban. Check-ups, root canals, crowns, bridges and dentures."
+  },
+  "nav": [
+    [
+      "#practice",
+      "The practice"
+    ],
+    [
+      "#treatments",
+      "Treatments"
+    ],
+    [
+      "#inside",
+      "Inside"
+    ],
+    [
+      "#visit",
+      "Hours and directions"
+    ]
+  ],
+  "hero": {
+    "headline": "Your dentist on the Berea",
+    "lede": "Dr R.B. Singh's practice at 84 Helen Joseph Road, Durban: check-ups, fillings, root canals, crowns and bridges, and dentures, weekdays from 7.30am.",
+    "facts": [
+      {
+        "icon": "pin",
+        "text": "84 Helen Joseph Road, Berea, Durban"
+      },
+      {
+        "icon": "phone",
+        "text": "031 201 3561"
+      },
+      {
+        "icon": "clock",
+        "text": "Monday to Friday, 7.30am to 4.30pm"
+      }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 031 201 3561",
+    "formTitle": "Request an appointment",
+    "formLead": "Tell us what you need and which day suits you. The practice will phone you back to confirm a time.",
+    "formNote": "In pain today? Phone 031 201 3561 or the practice mobile, 082 876 2770.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your name",
+        "type": "text",
+        "auto": "name"
+      },
+      {
+        "name": "phone",
+        "label": "Phone number",
+        "type": "tel",
+        "auto": "tel"
+      },
+      {
+        "name": "reason",
+        "label": "What is it for?",
+        "type": "select",
+        "options": [
+          "Check-up",
+          "Toothache or a broken tooth",
+          "Root canal",
+          "Crown or bridge",
+          "Dentures or a denture repair",
+          "Cosmetic work",
+          "Something else"
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Preferred date",
+        "type": "date"
+      }
+    ]
+  },
+  "services": {
+    "heading": "Treatments",
+    "navLabel": "Treatments",
+    "intro": "A family and cosmetic practice, with the emphasis on regular dentistry as well as aesthetic enhancements.",
+    "items": [
+      {
+        "name": "General dentistry",
+        "line": "Check-ups and the everyday dental care a family needs."
+      },
+      {
+        "name": "Preventative dentistry",
+        "line": "Care that keeps teeth and gums healthy before problems start."
+      },
+      {
+        "name": "Restorative dentistry",
+        "line": "Repairing teeth that are decayed, worn or broken."
+      },
+      {
+        "name": "Endodontics (root canal)",
+        "line": "Root canal treatment to save an infected or damaged tooth."
+      },
+      {
+        "name": "Crown and bridge work",
+        "line": "Crowns to cover and protect a tooth, bridges to replace missing ones."
+      },
+      {
+        "name": "Dentures and denture repairs",
+        "line": "New dentures, and repairs to the ones you have."
+      },
+      {
+        "name": "Aesthetic enhancements",
+        "line": "Cosmetic work, planned with digital photographs of your teeth."
+      }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "inside",
+    "fix": "photos",
+    "heading": "Inside number 84",
+    "intro": "The reception, the waiting room, two surgeries and the sterilising area, photographed in the practice.",
+    "items": [
+      "Reception",
+      "The waiting room",
+      "Two surgeries",
+      "The sterilising area"
+    ]
+  },
+  "about": {
+    "heading": "Dr Singh's family practice",
+    "paras": [
+      "Davenport Dental is a well established family practice owned and run by Dr R.B. Singh, dentist and dental surgeon.",
+      "Dr Ragnish Singh took over the practice of Dr Piet Wessels in June 2017, after Dr Wessels sadly passed away. Dr Wessels's staff all remained at the practice, and together with Dr Singh they provide a comprehensive range of dental services."
+    ],
+    "people": [
+      {
+        "name": "Dr R.B. Singh",
+        "role": "Dentist and dental surgeon"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "031 201 3561",
+    "email": "info@davenportdental.co.za",
+    "address": "84 Helen Joseph Road, Berea, Durban, 4001",
+    "mapQuery": "Davenport Dental, 84 Helen Joseph Road, Glenwood, Durban",
+    "hours": [
+      [
+        "Monday to Friday",
+        "7.30am to 4.30pm"
+      ]
+    ]
+  },
+  "visit": {
+    "heading": "Find the house at number 84",
+    "intro": "84 Helen Joseph Road, the old Davenport Road, in Berea, Durban: the white house with the green-and-white awnings and the Davenport Dental sign at the gate."
+  },
+  "closing": {
+    "heading": "Request an appointment",
+    "text": "Send a request and the practice phones you back, or call 031 201 3561 on weekdays from 7.30am."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": [
+      "Form Integration"
+    ],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every page written for your patients, with local SEO for Berea, Glenwood and Durban",
+      "Appointment requests that reach the practice inbox, with tap-to-call on every page",
+      "Your treatments, hours and directions to the house, as you would explain them at reception",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests from the website, WhatsApp, Facebook and Instagram messages and missed calls land in one inbox and get a reply within a minute, even before 7.30am or after 4.30pm.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour (hours, treatments, directions and how to book), takes appointment requests and hands anything clinical over to the practice.",
+      "sv-whatsapp-followups": "Follows up by WhatsApp on appointment requests and treatment quotes that went quiet, so fewer patients drift away.",
+      "sv-booking-reminders": "Patients request a slot from the website, Google or WhatsApp, and get confirmations and reminders before their appointment, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp for Dr Singh: new requests, appointments booked and what needs a call back.",
+      "sv-integrations": "Connects the practice's existing tools, such as your practice software and phone system, so patient details are not typed twice."
+    }
+  },
+  "review": {
+    "visitor": "patient looking for a dentist in Berea or Glenwood, Durban",
+    "scoreBefore": 24,
+    "issues": [
+      {
+        "title": "'Call Now for Appointment' calls nobody",
+        "pain": "A patient with toothache taps the big button under 'Call Now for Appointment' and gets an error page instead of your reception. Many will phone the next dentist on Google.",
+        "now": "The button opens an internet-calling page on davenport.3cx.co.za, an address that no longer exists. The chat bubble in the corner of every page points at the same dead address.",
+        "evidence": "<a class=\"elementor-button ...\" href=\"https://davenport.3cx.co.za:45001/callus#reception\">  |  <call-us-selector phonesystem-url=\"https://davenport.3cx.co.za:45001\">  |  DNS lookup on 30 Dec 2026: davenport.3cx.co.za, Non-existent domain",
+        "fix": "Call 031 201 3561 is a real tap-to-call button in the first screen and the header, the practice mobile is a tap link too, and on phones a Call and Book bar stays at the bottom of the screen.",
+        "target": "call"
+      },
+      {
+        "title": "Your numbers and email can't be tapped",
+        "pain": "On a phone a patient has to copy your number by hand, or retype the email address, before they can reach you. Every extra step loses some of them.",
+        "now": "The landline, the mobile and the email address are plain text in the 'We are here' block at the bottom of the home page, with no tap-to-call or email links anywhere on the page.",
+        "evidence": "<p class=\"elementor-icon-box-description\"> 84 Helen Joseph Rd, ... <br>Phone:+27 31 201 3561 <br>Mobile:+27 82 876 2770 <br>Email: info@davenportdental.co.za </p>",
+        "fix": "Phone, mobile and email are tap links in the header, the hero, the visit block and the footer, with the hours and the address next to them.",
+        "target": "contact"
+      },
+      {
+        "title": "The Services page says 'Hello world!'",
+        "pain": "A patient who opens the Services menu to check whether you do root canals or dentures finds a blank WordPress test post, and the Clients page shows raw code. It makes a well established practice look abandoned.",
+        "now": "/word/services/ shows WordPress's default first post and nothing about your treatments. /word/clients/ shows an unrendered shortcode as text.",
+        "evidence": "services/: \"Hello world! Welcome to WordPress. This is your first post. Edit or delete it, then start writing!\"  |  clients/: \"[3cx-clicktotalk id=\"987\" title=\"Davenport\"]\"",
+        "fix": "Every treatment, from check-ups and root canals to crowns, bridges and dentures, is described on the home page in plain words, with a way to book next to it. No test pages, no raw code.",
+        "target": "services"
+      },
+      {
+        "title": "'The Best Dental Surgeon in Davenport'",
+        "pain": "The HPCSA's rules on advertising do not allow health practitioners to claim to be better than colleagues, so that heading is a risk for the practice. The same page also has typos that a careful patient notices.",
+        "now": "The contact block is headed 'The Best Dental Surgeon in Davenport'. The treatment list reads 'estorative Dentistry', and the copy says 'of the upmost importance'.",
+        "evidence": "<h2 class=\"elementor-heading-title elementor-size-large\">The Best Dental Surgeon in Davenport</h2>  |  \"estorative Dentistry,\"  |  \"of the upmost importance to us\"",
+        "fix": "Plain, factual copy throughout: who Dr Singh is, the practice's history since June 2017 and what you treat, with no comparisons, no testimonials and every word proofread.",
+        "target": "trust"
+      },
+      {
+        "title": "Google sees a 2019 site in a sub-folder",
+        "pain": "Someone searching 'dentist Berea Durban' gets a weak result: the home page has no main heading, its title is 'Home', and the footer tells visitors the site has not been touched since 2019.",
+        "now": "davenportdental.co.za is an empty page that bounces visitors to a '/word/' folder. The home page has no H1, the page title is 'Home | Davenport Dental', and the footer reads 'Copyright 2019'.",
+        "evidence": "<meta http-equiv=\"refresh\" content=\"0;URL=http://www.davenportdental.co.za/word/\">  |  <title>Home | Davenport Dental</title>  |  h1 tags: 0  |  \"Copyright © 2019 Davenport Dental\"",
+        "fix": "The site lives at davenportdental.co.za itself, with a clear H1 ('Your dentist on the Berea'), a title and description that say family dentist in Berea, Durban, with Dr Singh's name, and an up-to-date footer.",
+        "target": "title"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "84 Helen Joseph Road, Berea, Durban, 4001",
+    "contact": {
+      "name": "Dr Ragnish B. Singh",
+      "role": "Owner and dental surgeon",
+      "salutation": "Dear Dr Singh"
+    },
+    "contactRoute": "Dr R.B. Singh is named as owner on https://www.davenportdental.co.za/word/ ('Well established family practice owned and run by Dr R.B. Singh'). Email info@davenportdental.co.za, phone 031 201 3561 or the practice mobile 082 876 2770 (homepage contact block).",
+    "headline": "More patients booking straight from your website",
+    "subhead": "A well established family practice in a house patients recognise, with Dr Wessels' team still at your side. But the 'Call Now' button and the chat bubble point at a phone address that no longer exists, the Services page says 'Hello world!', and nothing on the site can be tapped on a phone.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at davenportdental.co.za as a patient looking for a dentist in Berea or Glenwood would, on a phone.",
+      "Here is what got between that patient and an appointment, and how we would fix it."
+    ],
+    "keep": [
+      "Your practice story is worth telling: Dr Singh taking over Dr Wessels' practice in June 2017 with all his staff staying on. We kept it, and your own photos of the house and the surgeries, and made them the heart of the new site."
+    ],
+    "plan": [
+      "A first screen that says dentist on the Berea, names Dr Singh, and has Request an appointment and Call buttons that work.",
+      "Your own photos of the house, the reception, the waiting room and the surgeries, moving gently behind the headline on phones and computers.",
+      "Every treatment described in plain words, with no test pages and no superiority claims.",
+      "Hours, the address on the old Davenport Road and a map, so patients find the house first time.",
+      "A four-field appointment request (name, number, reason, date) that lands in the practice inbox."
+    ],
+    "addOns": [
+      {
+        "name": "Form Integration",
+        "why": "Requests arrive with the patient's number, the reason and a preferred date, so the practice can confirm in one call."
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "debra-ludgater-physiotherapy",
+  "name": "Debra Ludgater Physiotherapy",
+  "domain": "debraludgaterphysio.co.za",
+  "date": "30 December 2026",
+  "leadId": "w-debra-ludgater-physiotherapy",
+  "deployName": "ludgater-physio-preview",
+  "family": "health",
+  "schemaType": "Physiotherapy",
+  "brand": {
+    "primary": "#2088c8",
+    "logo": "https://www.debraludgaterphysio.co.za/wp-content/uploads/2016/01/logo.png",
+    "source": "Blue #2088c8 sampled from the circle in logo.png (197x56, transparent); the logo's second colour is green #88a838."
+  },
+  "seo": {
+    "title": "Physiotherapist in Durban North | Debra Ludgater",
+    "description": "Debra Ludgater Physiotherapy, 29 Windsor Drive, Durban North. Sports and running injuries, necks and backs, rehab after surgery. Call 082 820 3223."
+  },
+  "nav": [
+    ["#treat", "What Debra treats"],
+    ["#running", "Runners"],
+    ["#about", "About Debra"],
+    ["#visit", "Find us"]
+  ],
+  "hero": {
+    "headline": "Sports and spinal physiotherapy in Durban North",
+    "lede": "Debra Ludgater treats sports and running injuries, necks and backs, headaches and rehab after surgery, at 29 Windsor Drive.",
+    "facts": [
+      { "icon": "pin", "text": "29 Windsor Drive, Durban North, 4051" },
+      { "icon": "phone", "text": "082 820 3223" },
+      { "icon": "mail", "text": "debra@debraludgaterphysio.co.za" }
+    ]
+  },
+  "cta": {
+    "primary": "Request an appointment",
+    "primaryHref": "#enquire",
+    "secondary": "Call 082 820 3223",
+    "formTitle": "Request an appointment",
+    "formLead": "Say what it is for and when to reach you. Debra will phone you back to find a time.",
+    "submit": "Send my request",
+    "dock": "Book",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "auto": "name" },
+      { "name": "phone", "label": "Your phone number", "type": "tel", "auto": "tel" },
+      { "name": "reason", "label": "What is it for", "type": "select", "options": ["Sports injury", "Running injury or running assessment", "Neck or back pain", "Whiplash", "Headaches", "Rehab after an operation", "Chest or sinus condition", "Something else"] },
+      { "name": "when", "label": "Best time to call you", "type": "select", "options": ["Any time", "Morning", "Afternoon"] }
+    ]
+  },
+  "services": {
+    "heading": "What Debra treats",
+    "navLabel": "What Debra treats",
+    "intro": "Sports injuries, and general treatment for spines, heads and chests, as the practice lists them.",
+    "items": [
+      { "name": "Muscle or ligament tears and strains", "line": "Sports injuries to muscles and ligaments." },
+      { "name": "Overuse and repetitive strain injuries", "line": "Injuries that build up from doing the same movement again and again." },
+      { "name": "Rehabilitation after surgery", "line": "Post-surgical rehabilitation and all postoperative treatment." },
+      { "name": "Joint injuries and pain", "line": "All joint injuries and pain." },
+      { "name": "Running injuries", "line": "Including running assessment and analysis, for injury prevention and management." },
+      { "name": "Neck and back pain", "line": "Spinal conditions, the general orthopaedic physio Debra calls necks and backs." },
+      { "name": "Whiplash injuries", "line": "Neck injuries from a sudden jolt." },
+      { "name": "Headaches", "line": "Listed with spinal conditions under general treatment." },
+      { "name": "Chronic chest and sinus conditions", "line": "Chest and sinus conditions that keep coming back." }
+    ]
+  },
+  "extra": {
+    "type": "chips",
+    "id": "hands-on",
+    "fix": "techniques",
+    "heading": "How Debra treats",
+    "intro": "Skilled hands-on physiotherapy, with other modalities alongside.",
+    "items": ["Neural tissue mobilisation", "Myofascial and connective tissue release", "Trigger point therapy", "Spinal joint mobilisation and manipulation", "Dry needling", "Neuroproprioceptive taping", "Electrotherapy (ultrasound, interferential)"]
+  },
+  "about": {
+    "heading": "About Debra",
+    "paras": [
+      "A born and raised Durban girl, Debra studied Physiotherapy at UDW and graduated in 1994. She completed her additional studies in Orthopaedic Manipulative Therapy in 2003.",
+      "Debra has worked in her own private practice since 1997. She had a practice in Howick in the KZN Midlands and was the Physiotherapist at Michaelhouse School for 17 years. In 2016 she moved to Johannesburg, with a practice in Bryanston for 5 years, and relocated back home to Durban in 2021.",
+      "Her interests are general orthopaedic physio (necks and backs), all postoperative treatment and rehabilitation and all sports injuries, with a special interest and experience in treating runners and running injuries. She also treats people of all ages with physical problems caused by illness, accident or ageing.",
+      "Debra is a keen runner and triathlete. She has completed 11 Comrades Marathons (green number) and numerous triathlons, including a full Ironman, and is passionate about mountain biking."
+    ],
+    "people": [
+      { "name": "Debra Ludgater", "role": "Physiotherapist" }
+    ]
+  },
+  "contact": {
+    "phone": "082 820 3223",
+    "email": "debra@debraludgaterphysio.co.za",
+    "address": "29 Windsor Drive, Durban North, 4051",
+    "mapQuery": "29 Windsor Drive, Durban North, 4051"
+  },
+  "visit": {
+    "heading": "29 Windsor Drive, Durban North",
+    "intro": "Call 082 820 3223 or send a request, and Debra will find you a time."
+  },
+  "closing": {
+    "heading": "Book your first session",
+    "text": "Send a request or call 082 820 3223."
+  },
+  "offer": {
+    "package": "business",
+    "hosting": "business",
+    "addOns": ["Form Integration"],
+    "premium": true,
+    "includes": [
+      "Custom design in your brand, with motion on phones and computers",
+      "Every condition and treatment written for patients, with local SEO for Durban North and Umhlanga",
+      "An appointment request form, with tap-to-call on every screen",
+      "Your running assessment and your years in practice laid out the way you explain them in the room",
+      "Google Business, analytics and WhatsApp click tracking set up"
+    ],
+    "why": {
+      "sv-nightswitch": "Appointment requests, WhatsApp, Instagram and Facebook messages and missed calls to your cell go into one inbox and get a first reply within a minute, even while you are with a patient.",
+      "sv-ai-agents": "Answers patients on WhatsApp and the website at any hour with your address, what you treat and how to book, takes appointment requests and hands anything clinical to you.",
+      "sv-whatsapp-followups": "Automatic WhatsApp follow-ups for unanswered appointment requests and missed sessions, so fewer patients drop off halfway through a course of treatment.",
+      "sv-booking-reminders": "Patients book from the website, Google and WhatsApp, and get confirmations and reminders before each session, which cuts no-shows.",
+      "sv-owner-report": "Every Monday one report by email or WhatsApp: appointment requests, sessions booked, cash in and what needs attention.",
+      "sv-integrations": "Connects the practice software and tools you already pay for, so appointment requests reach your diary without retyping."
+    }
+  },
+  "review": {
+    "visitor": "runner in Durban North with a sore knee, looking for a physio nearby on a phone",
+    "scoreBefore": 49,
+    "issues": [
+      {
+        "title": "There is no way to ask for an appointment",
+        "pain": "Someone who finds you at night, or between meetings, cannot leave their details. They have to phone in working hours, and many simply book the next physio on Google who has a form.",
+        "now": "The page has no form, no booking button and no WhatsApp link. The only ways in are the phone number and the email address at the bottom.",
+        "evidence": "No <form> anywhere in the page's HTML; contact block: <a href=\"mailto:debra@debraludgaterphysio.co.za\"> and <a href=\"tel:+27828203223\">",
+        "fix": "A four-field appointment request (name, phone, what it is for, best time) sits beside the address, and every condition has a button that fills it in.",
+        "target": "form"
+      },
+      {
+        "title": "On a phone, the number is out of sight",
+        "pain": "A patient in pain who wants to speak to you today sees a race photo and a practice number. The number to call is hidden in the menu and at the very bottom of a long page.",
+        "now": "The first phone screen shows the logo, the race photo, the practice name and 'Practice#: 0720007228473'. The tap-to-call link sits in the collapsed menu and in the contact block at the end.",
+        "evidence": "<li id=\"menu-item-27\" ...><a href=\"tel:+27828203223\">+27 (82) 820 3223</a></li> inside the 'Toggle navigation' menu",
+        "fix": "Call 082 820 3223 and Request an appointment are on the first phone screen, and stay in a bar at the bottom of the screen as you scroll.",
+        "target": "call"
+      },
+      {
+        "title": "The first screen does not say what you treat, or where",
+        "pain": "A runner searching 'physio Durban North knee' lands on a name and a practice number, then a heading that reads 'Practice Description'. Nothing tells them in five seconds that you treat running injuries in Durban North.",
+        "now": "The headline is the practice name, under it the practice number. The first section is headed 'Practice Description', and all the conditions sit in one paragraph inside it.",
+        "evidence": "<h1 ...>Debra Ludgater Physiotherapy</h1>  |  Practice#: 0720007228473  |  <h2 class=\"dark-text\">Practice Description</h2>",
+        "fix": "The first screen says 'Sports and spinal physiotherapy in Durban North' and names what you treat, and the conditions get their own headings, grouped by sport and running or by spine, head and chest.",
+        "target": "headline"
+      },
+      {
+        "title": "The main photo is someone else's race photo",
+        "pain": "The biggest picture on the page is a Comrades finish photo with the race photographer's banner across the bottom. It says 'running', but it reads as borrowed, and it says nothing about you or your rooms.",
+        "now": "The header background is a 2019 Comrades Marathon finish-line photo with 'Proudly photographed by Jetline Action Photo' and the race timing strip baked in, under a 40% black overlay.",
+        "evidence": "background-image: url(.../2021/04/cropped-AP_56359_OUTPUT.JPG_r00001_p001-2.jpg-2.jpg)  |  .overlay-layer-wrap{ background:rgba(0,0,0,0.4);}",
+        "fix": "The new first screen moves through licensed mood photos of the Comrades road and the Durban North coast, labelled as mood photography. At launch we would shoot you and your rooms for it.",
+        "target": "photos"
+      },
+      {
+        "title": "Google has nothing to show for you",
+        "pain": "Without a description, Google writes its own snippet from whatever it finds, and shares on WhatsApp show a bare link. There is also no analytics, so you cannot see how many people visit or call.",
+        "now": "The page has no meta description, no social preview tags and no analytics. The title is just the practice name, and the copy has typos such as 'neuropropriceptive' and 'tri-athlons'. The footer still says 2021.",
+        "evidence": "<title>Debra Ludgater Physiotherapy</title>; only meta tags: viewport, generator  |  \"neuropropriceptive taping\"  |  \"numerous tri-athlons\"  |  \"© Copyright Debra Ludgater Physio 2021\"",
+        "fix": "The new site has a title and description that say physiotherapist in Durban North, a heading for every condition and treatment, corrected spelling, and analytics and call tracking set up at launch.",
+        "target": "services"
+      }
+    ]
+  },
+  "proposal": {
+    "address": "29 Windsor Drive, Durban North, 4051",
+    "contact": {
+      "name": "Debra Ludgater",
+      "role": "Physiotherapist and practice owner",
+      "salutation": "Dear Ms Ludgater"
+    },
+    "contactRoute": "The practice carries her name and the About section of https://www.debraludgaterphysio.co.za/ describes her own private practice. Cell 082 820 3223, debra@debraludgaterphysio.co.za (both from the site).",
+    "headline": "More runners and back patients from Durban North, straight from your website",
+    "subhead": "Private practice since 1997, a real story with runners and a practice in Durban North. But the site has no way to ask for an appointment, hides your number on phones and opens on someone else's race photo.",
+    "opening": [
+      "We are MiraiStack, a Durban web design studio. On 30 December 2026 we looked at debraludgaterphysio.co.za as a runner in Durban North with a sore knee would, on a phone.",
+      "Here is what got between that patient and a booked session, and how we would fix it."
+    ],
+    "keep": [
+      "Your own words about your training, your years at Michaelhouse and in Bryanston, your running assessment and your hands-on techniques. All of it is worth putting on the front page."
+    ],
+    "plan": [
+      "A first screen that says sports and spinal physiotherapy in Durban North, with Request an appointment and Call under the thumb.",
+      "Every condition with its own heading, grouped by sport and running or by spine, head and chest, each with a button that fills in the appointment request.",
+      "A section for runners: your running assessment and analysis, and your own 11 Comrades, in your words.",
+      "Your career from UDW in 1994 to Durban North today, stated the way the HPCSA expects: facts, no superlatives, no quoted reviews.",
+      "An address block with a map, your practice number, and every number as a tap link."
+    ],
+    "addOns": [
+      { "name": "Form Integration", "why": "Appointment requests reach you with the patient's number, what it is for and when to call, so you can phone back between sessions." }
+    ]
+  }
+}

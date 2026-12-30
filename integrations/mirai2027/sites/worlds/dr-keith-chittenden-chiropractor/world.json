@@ -1,0 +1,70 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.03, "contrast": 1.04 },
+  "images": [
+    {
+      "name": "glow",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-glow.jpg",
+      "alt": "The sun rising behind cloud over the Indian Ocean, low waves running up a dark beach",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "50% 55%",
+      "mood": true,
+      "credit": { "what": "Sunrise over the sea at Umhlanga", "by": "Greg Zaal (Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08482.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "sunrise",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-sunrise.jpg",
+      "alt": "A pink and orange sunrise on the horizon, with the tide reflecting it on the sand",
+      "sizes": "100vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "credit": { "what": "Sunrise on the beach at Umhlanga", "by": "Greg Zaal (Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08450_(edited).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "rocks",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-rocks-lighthouse.jpg",
+      "alt": "Surf breaking over the rocks at Umhlanga, the lighthouse on the beach beyond",
+      "sizes": "100vw",
+      "focus": "40% 60%",
+      "mood": true,
+      "credit": { "what": "Umhlanga rocks and lighthouse", "by": "Sherwin", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Umhlanga_lighthouse,_Umhlanga,_KZN,_South_Africa_2.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "wave",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-ballito-wave.jpg",
+      "alt": "A wave breaking in late golden light off the rocks at Ballito",
+      "sizes": "(min-width: 900px) 46vw, 100vw",
+      "focus": "50% 50%",
+      "mood": true,
+      "credit": { "what": "A wave at Ballito, Dolphin Coast", "by": "André-Pierre du Plessis", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Ballito,_Dolphin_Coast_-_Flickr_-_Andr%C3%A9-Pierre.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "lighthouse",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-lighthouse-dusk.jpg",
+      "alt": "Umhlanga beach at first light, the lighthouse and the promenade above the sand",
+      "sizes": "(min-width: 900px) 46vw, 100vw",
+      "focus": "70% 50%",
+      "mood": true,
+      "credit": { "what": "Umhlanga beach and lighthouse at first light", "by": "Greg Zaal (Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08456.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "shore",
+      "src": "sites/assets/stock/dr-keith-chittenden-chiropractor-dawn.jpg",
+      "alt": "An empty stretch of beach in the early morning, waves breaking under a pale sky",
+      "sizes": "100vw",
+      "focus": "50% 60%",
+      "mood": true,
+      "credit": { "what": "Early morning on the beach at Umhlanga", "by": "Greg Zaal (Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08464.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "keith",
+      "src": "https://www.drkeith.co.za/images/DrKeith_pic_crop_web.jpg",
+      "alt": "Dr Keith Chittenden in a blue patterned shirt, standing in front of a carved chiropractic plaque",
+      "sizes": "(min-width: 900px) 380px, 70vw",
+      "max": 415,
+      "focus": "40% 35%",
+      "source": "client site, home page header photo (415x450)"
+    }
+  ]
+}

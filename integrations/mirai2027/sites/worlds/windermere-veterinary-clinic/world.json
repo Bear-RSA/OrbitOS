@@ -1,0 +1,129 @@
+{
+  "kit": true,
+  "grade": {
+    "saturation": 1.03,
+    "contrast": 1.03
+  },
+  "images": [
+    {
+      "name": "h-water",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-waterdog.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "60% 45%",
+      "alt": "A brown dog standing in water at golden hour, looking at the camera",
+      "mood": true,
+      "credit": {
+        "what": "A dog in the water at golden hour",
+        "by": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Liver_yellow_dog_in_the_water_looking_at_viewer_at_golden_hour_in_Don_Det_Laos.jpg",
+        "via": "Wikimedia Commons"
+      },
+      "priority": true
+    },
+    {
+      "name": "h-dalmatian",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-dalmatian.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "60% 40%",
+      "alt": "A Dalmatian leaping across a field with a stick in its mouth",
+      "mood": true,
+      "credit": {
+        "what": "A Dalmatian fetching a stick",
+        "by": "Lucasbosch",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dalmatian_fetching_a_stick.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-gato",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-gato.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "45% 40%",
+      "alt": "An orange and white cat with amber eyes",
+      "mood": true,
+      "credit": {
+        "what": "An orange and white cat",
+        "by": "José Reynaldo da Fonseca",
+        "licence": "CC BY 2.5",
+        "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Gato_(2)_REFON.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "h-straw",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-straw.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "62% 50%",
+      "alt": "A ginger and white cat lying on straw in low golden light",
+      "mood": true,
+      "credit": {
+        "what": "A cat on rice straw",
+        "by": "Basile Morin",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_lying_on_rice_straw.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "golden",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-golden.jpg",
+      "sizes": "(min-width: 961px) 34vw, 88vw",
+      "max": 1440,
+      "focus": "50% 45%",
+      "alt": "A golden retriever in profile against a dark background",
+      "mood": true,
+      "credit": {
+        "what": "A golden retriever",
+        "by": "Dietmar Rabich",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5945.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "coast",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-coast.jpg",
+      "sizes": "100vw",
+      "max": 2400,
+      "focus": "50% 55%",
+      "alt": "A long beach and the sea seen from a hill near Durban",
+      "mood": true,
+      "credit": {
+        "what": "The coast seen from Morningside, Durban",
+        "by": "Hansueli Krapf",
+        "licence": "CC BY-SA 3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2011-06-22_11-55-47_South_Africa_-_Morningside.jpg",
+        "via": "Wikimedia Commons"
+      }
+    },
+    {
+      "name": "corgi",
+      "src": "sites/assets/stock/windermere-veterinary-clinic-corgi.jpg",
+      "sizes": "(min-width: 961px) 36vw, 88vw",
+      "max": 1440,
+      "focus": "50% 35%",
+      "alt": "A fawn and white Welsh Corgi puppy standing on its back legs",
+      "mood": true,
+      "credit": {
+        "what": "A Welsh Corgi puppy",
+        "by": "Huoadg5888",
+        "licence": "CC0",
+        "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg",
+        "via": "Wikimedia Commons"
+      }
+    }
+  ]
+}

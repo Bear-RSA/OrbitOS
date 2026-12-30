@@ -1,0 +1,86 @@
+{
+  "kit": true,
+  "grade": { "saturation": 1.04, "contrast": 1.03 },
+  "images": [
+    {
+      "name": "coast1",
+      "src": "sites/assets/stock/umhlanga-optometrist-coast-sunrise.jpg",
+      "alt": "Sunrise over the Indian Ocean from a Durban north coast beach",
+      "sizes": "100vw",
+      "priority": true,
+      "focus": "55% 50%",
+      "mood": true,
+      "credit": { "what": "Umhlanga sunrise (hero)", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08450_(edited).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "coast2",
+      "src": "sites/assets/stock/umhlanga-optometrist-coast-waves.jpg",
+      "alt": "Early light on breaking waves",
+      "sizes": "100vw",
+      "mood": true,
+      "credit": { "what": "Waves at first light (hero)", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08476_(edited).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "coast3",
+      "src": "sites/assets/stock/umhlanga-optometrist-coast-lighthouse.jpg",
+      "alt": "A red and white lighthouse at the end of the beach at dawn",
+      "sizes": "100vw",
+      "mood": true,
+      "credit": { "what": "Umhlanga lighthouse at dawn (hero)", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08456.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "coast4",
+      "src": "sites/assets/stock/umhlanga-optometrist-coast-shore.jpg",
+      "alt": "Waves rolling onto the sand at sunrise",
+      "sizes": "100vw",
+      "mood": true,
+      "credit": { "what": "Shoreline at sunrise (hero)", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08466.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "neervani",
+      "src": "sites/assets/stock/umhlanga-optometrist-neervani.jpg",
+      "source": "client site https://www.umhlangaoptometrist.co.za/wp-content/uploads/2025/03/WhatsApp-Image-2025-03-14-at-10.25.56_75ffb4f4.jpg (853 x 1280)",
+      "alt": "Neervani Govender, seated, in a white lace blouse",
+      "sizes": "(min-width: 961px) 420px, 78vw",
+      "max": 853,
+      "focus": "50% 22%"
+    },
+    {
+      "name": "focus",
+      "src": "sites/assets/stock/umhlanga-optometrist-focus.jpg",
+      "alt": "A red and white lighthouse above the beach at dawn, in sharp focus",
+      "sizes": "(min-width: 961px) 520px, 86vw",
+      "max": 1000,
+      "mood": true,
+      "credit": { "what": "Lighthouse in the lens", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08456.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "focussoft",
+      "src": "sites/assets/stock/umhlanga-optometrist-focus-soft.jpg",
+      "alt": "",
+      "sizes": "(min-width: 961px) 520px, 86vw",
+      "max": 1000,
+      "grade": false,
+      "mood": true,
+      "credit": { "what": "Lighthouse in the lens, blurred copy", "by": "Greg Zaal (via Poly Haven)", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Backplate_%E2%80%93_Umhlanga_Sunrise_(Greg_Zaal_via_Poly_Haven)_DSC08456.jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "specs",
+      "src": "sites/assets/stock/umhlanga-optometrist-specs.jpg",
+      "alt": "A pair of round tortoiseshell and gold spectacles on white",
+      "sizes": "(min-width: 961px) 46vw, 100vw",
+      "max": 1920,
+      "mood": true,
+      "credit": { "what": "Round spectacles (museum collection)", "by": "Auckland War Memorial Museum", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0/", "page": "https://commons.wikimedia.org/wiki/File:Eyeglasses_and_case_(AM_71512-10).jpg", "via": "Wikimedia Commons" }
+    },
+    {
+      "name": "coastwide",
+      "src": "sites/assets/stock/umhlanga-optometrist-lighthouse.jpg",
+      "alt": "A red and white lighthouse over a stormy sea",
+      "sizes": "100vw",
+      "focus": "70% 50%",
+      "mood": true,
+      "credit": { "what": "Umhlanga lighthouse (visit)", "by": "Axel Bührmann", "licence": "CC BY-SA 2.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "page": "https://commons.wikimedia.org/wiki/File:Umhlanga_Lighthouse_South_Africa.jpg", "via": "Wikimedia Commons" }
+    }
+  ]
+}

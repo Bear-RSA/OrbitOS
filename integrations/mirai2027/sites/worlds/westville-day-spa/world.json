@@ -1,0 +1,97 @@
+{
+ "kit": true,
+ "grade": { "saturation": 1.02, "contrast": 1.03, "brightness": 1 },
+ "images": [
+  {
+   "name": "pink",
+   "src": "sites/assets/stock/westville-day-spa-pink.jpg",
+   "alt": "Pink and white frangipani flowers on a branch, green leaves behind",
+   "sizes": "100vw",
+   "priority": true,
+   "max": 2400,
+   "focus": "62% 45%",
+   "mood": true,
+   "credit": { "what": "Pink frangipani on the branch (hero)", "by": "JojoYaeger", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Frangipani_flower_at_winneba.jpg", "via": "Wikimedia Commons" }
+  },
+  {
+   "name": "bud",
+   "src": "sites/assets/stock/westville-day-spa-bud.jpg",
+   "alt": "A white frangipani flower with a yellow centre beside a cluster of buds",
+   "sizes": "100vw",
+   "max": 2400,
+   "focus": "60% 50%",
+   "mood": true,
+   "credit": { "what": "White frangipani and buds (hero)", "by": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Plumeria_(Frangipani)_flowers.jpg", "via": "Wikimedia Commons" }
+  },
+  {
+   "name": "white",
+   "src": "sites/assets/stock/westville-day-spa-white.jpg",
+   "alt": "Close view of white frangipani petals with golden centres",
+   "sizes": "100vw",
+   "max": 2400,
+   "focus": "55% 50%",
+   "mood": true,
+   "credit": { "what": "White frangipani, close up (hero)", "by": "Julijana9991", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:White_Frangipani_Dreams.jpg", "via": "Wikimedia Commons" }
+  },
+  {
+   "name": "bloom",
+   "src": "sites/assets/stock/westville-day-spa-bloom.jpg",
+   "alt": "One open white frangipani flower against dark green leaves",
+   "sizes": "100vw",
+   "max": 1920,
+   "focus": "55% 50%",
+   "mood": true,
+   "credit": { "what": "A single frangipani bloom (hero)", "by": "Katja Kirschner (Morningdew)", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Frangipani_.jpg", "via": "Wikimedia Commons" }
+  },
+  {
+   "name": "night",
+   "src": "sites/assets/stock/westville-day-spa-night.jpg",
+   "alt": "A sprig of yellow and white frangipani flowers on a black background",
+   "sizes": "100vw",
+   "max": 2400,
+   "focus": "70% 50%",
+   "mood": true,
+   "credit": { "what": "Frangipani on black (skin health section)", "by": "Hariyono Suwardi", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://commons.wikimedia.org/wiki/File:Frangipani_-_Plumeria_flowers_on_a_black_background.jpg", "via": "Wikimedia Commons" }
+  },
+  {
+   "name": "towel",
+   "src": "sites/assets/stock/westville-day-spa-towel.jpg",
+   "alt": "Two frangipani flowers resting on a folded brown towel, a candle glowing out of focus behind",
+   "sizes": "(min-width: 900px) 30vw, 70vw",
+   "max": 1024,
+   "focus": "70% 60%",
+   "mood": true,
+   "credit": { "what": "Frangipani on a towel (welcome section)", "by": "rawpixel", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://www.rawpixel.com/image/6033264/photo-image-flower-public-domain-plant", "via": "Openverse" }
+  },
+  {
+   "name": "hibiscus",
+   "src": "sites/assets/stock/westville-day-spa-hibiscus.jpg",
+   "alt": "Rolled white towels with a red hibiscus flower and a stack of black stones",
+   "sizes": "(min-width: 900px) 34vw, 80vw",
+   "max": 1024,
+   "focus": "45% 50%",
+   "mood": true,
+   "credit": { "what": "Rolled towels and a hibiscus (special day section)", "by": "rawpixel", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://www.rawpixel.com/image/5942602/free-public-domain-cc0-photo", "via": "Openverse" }
+  },
+  {
+   "name": "oil",
+   "src": "sites/assets/stock/westville-day-spa-oil.jpg",
+   "alt": "A rolled white towel beside a glass bottle of oil with dried flowers inside",
+   "sizes": "(min-width: 900px) 26vw, 80vw",
+   "max": 1024,
+   "focus": "60% 50%",
+   "mood": true,
+   "credit": { "what": "Towel and a bottle of oil (special day section)", "by": "rawpixel", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://www.rawpixel.com/image/5949647/free-public-domain-cc0-photo", "via": "Openverse" }
+  },
+  {
+   "name": "soap",
+   "src": "sites/assets/stock/westville-day-spa-soap.jpg",
+   "alt": "Bars of soap, a rolled hand towel and a small woven basket on a bamboo mat",
+   "sizes": "(min-width: 900px) 26vw, 80vw",
+   "max": 1024,
+   "focus": "40% 55%",
+   "mood": true,
+   "credit": { "what": "Soap and a hand towel (special day section)", "by": "rawpixel", "licence": "CC0", "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "page": "https://www.rawpixel.com/image/5962871/free-public-domain-cc0-photo", "via": "Openverse" }
+  }
+ ]
+}

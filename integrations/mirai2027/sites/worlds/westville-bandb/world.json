@@ -1,0 +1,222 @@
+{
+ "kit": true,
+ "grade": {
+  "saturation": 1.02,
+  "contrast": 1.03,
+  "brightness": 1
+ },
+ "images": [
+  {
+   "name": "lounge",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-47.jpg",
+   "alt": "A guest lounge under a skylight, hung with large paintings of a woman's face and a wildebeest, yellow sofas on a striped rug",
+   "sizes": "100vw",
+   "priority": true,
+   "focus": "30% 55%",
+   "source": "client site"
+  },
+  {
+   "name": "pool",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/8A-Haven-Pool.jpg",
+   "alt": "The pool and brick-paved terrace in front of the house, loungers with striped towels, tall trees in the garden",
+   "sizes": "100vw",
+   "focus": "40% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "gauguin",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Gauguin-2018.jpg",
+   "alt": "The Gauguin Room: a row of framed Gauguin prints above the bed, a turquoise throw and parrot cushions",
+   "sizes": "100vw",
+   "focus": "60% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "bfast",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-121.jpg",
+   "alt": "The breakfast table laid with fruit plates, silver teapots and a vase of orange roses, award certificates on the wall behind",
+   "sizes": "100vw",
+   "focus": "60% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "salon",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-29.jpg",
+   "alt": "The main lounge: leather sofas with bright cushions around a wooden coffee table with a chess set, French doors and a painting of flowers",
+   "sizes": "100vw",
+   "focus": "55% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "hall",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-117.jpg",
+   "alt": "A bright sitting area with colourful paintings on the walls, a sofa, woven rugs and an indoor garden under a glass roof",
+   "sizes": "(min-width: 900px) 50vw, 100vw",
+   "max": 1440,
+   "focus": "50% 55%",
+   "source": "client site"
+  },
+  {
+   "name": "hosts",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2017/02/Family-photo-schoot-2016-EMNIC.jpg",
+   "alt": "Emma and Nic Jacobs, smiling, leaning on a white wooden rail outdoors",
+   "sizes": "(min-width: 900px) 280px, 60vw",
+   "max": 960,
+   "focus": "50% 35%",
+   "source": "client site"
+  },
+  {
+   "name": "vettriano",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Vettriano-Twin-Beds-Close-up-2018.jpg",
+   "alt": "The Vettriano Room: twin beds with red cushions under two framed Vettriano prints of figures on a beach",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "max": 1440,
+   "focus": "45% 40%",
+   "source": "client site"
+  },
+  {
+   "name": "gauguinroom",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Gauguin-2018.jpg",
+   "alt": "The Gauguin Room: a row of framed Gauguin prints above the bed, a turquoise throw and parrot cushions",
+   "sizes": "(min-width: 900px) 30vw, 76vw",
+   "max": 1440,
+   "focus": "62% 45%",
+   "source": "client site"
+  },
+  {
+   "name": "table",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-36.jpg",
+   "alt": "The long breakfast table laid for guests, cane chairs, orange roses and a mirror on the yellow wall",
+   "sizes": "(min-width: 900px) 56vw, 100vw",
+   "max": 1920,
+   "focus": "55% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "behrens",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Behrens-Bed-2018.jpg",
+   "alt": "The Behrens Room: two framed harbour scenes above a white upholstered headboard and patterned cushions",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "max": 1440,
+   "focus": "50% 35%",
+   "source": "client site"
+  },
+  {
+   "name": "monet",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Monet-bedroom-TV-2018.jpg",
+   "alt": "The Monet Room: a Monet poppy-field print above the bed, a green runner and a white chair by the mirror",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "max": 1440,
+   "focus": "70% 40%",
+   "source": "client site"
+  },
+  {
+   "name": "wacht",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Wachtmeister-Bedroom-2018.jpg",
+   "alt": "The Wachtmeister Room: a Rosina Wachtmeister cat poster, a sofa with an orange cushion and the bed by tall curtained windows",
+   "sizes": "(min-width: 900px) 22vw, 76vw",
+   "max": 1440,
+   "focus": "35% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "bath",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/Behrens-Bath-Courtyard-2018.jpg",
+   "alt": "A freestanding bath by French doors that open onto a small courtyard with a bistro table",
+   "sizes": "(min-width: 900px) 30vw, 100vw",
+   "max": 1440,
+   "focus": "55% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "flat",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/McNally-Lounge-Kitchenette.jpg",
+   "alt": "The McNally flat: a lounge with a green sofa and a wooden TV cabinet, opening onto a white kitchenette",
+   "sizes": "(min-width: 900px) 56vw, 100vw",
+   "max": 1920,
+   "focus": "50% 55%",
+   "source": "client site"
+  },
+  {
+   "name": "flatbed",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/McNally-Main-Bedroom-2018.jpg",
+   "alt": "The main bedroom of the McNally flat, with a cat print above the bed and a pendant lamp",
+   "sizes": "(min-width: 900px) 26vw, 50vw",
+   "max": 1080,
+   "focus": "45% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "balcony",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/McNally-Balcony-2018.jpg",
+   "alt": "The McNally flat's balcony: a wrought-iron table set with wine glasses, looking over the trees",
+   "sizes": "(min-width: 900px) 26vw, 50vw",
+   "max": 1080,
+   "focus": "50% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "plate",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-43.jpg",
+   "alt": "A breakfast place setting: a plate of fresh fruit, honey and jam jars, a glass of juice and a folded napkin in a silver ring",
+   "sizes": "(min-width: 900px) 30vw, 60vw",
+   "max": 1440,
+   "focus": "50% 55%",
+   "source": "client site"
+  },
+  {
+   "name": "roses",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-42.jpg",
+   "alt": "Orange roses on the breakfast table above a place setting with fruit, jams and juice",
+   "sizes": "(min-width: 900px) 24vw, 40vw",
+   "max": 1080,
+   "focus": "50% 45%",
+   "source": "client site"
+  },
+  {
+   "name": "garden",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2014/07/Exterior-8A-Haven-Pool.jpg",
+   "alt": "The garden and pool at 8A Haven Road, a round table by the water, palms and the house behind",
+   "sizes": "100vw",
+   "max": 2400,
+   "focus": "45% 60%",
+   "source": "client site"
+  },
+  {
+   "name": "deck",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/8A-Deck-Garden.jpg",
+   "alt": "A wooden deck with a glass table and chairs under the trees, the pool beyond",
+   "sizes": "(min-width: 900px) 34vw, 100vw",
+   "max": 1440,
+   "focus": "50% 55%",
+   "source": "client site"
+  },
+  {
+   "name": "house",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-132.jpg",
+   "alt": "The double-storey house at dusk, the lit dining room behind glass doors and a lawn in front",
+   "sizes": "(min-width: 900px) 34vw, 100vw",
+   "max": 1440,
+   "focus": "50% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "certs",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-45.jpg",
+   "alt": "A wall of framed award certificates in the hallway",
+   "sizes": "(min-width: 900px) 30vw, 70vw",
+   "max": 1080,
+   "focus": "35% 50%",
+   "source": "client site"
+  },
+  {
+   "name": "trophies",
+   "src": "https://westvillebandb.co.za/wp-content/uploads/2018/09/WestvilleBB-40.jpg",
+   "alt": "Silver and gold hand-shaped award trophies on a white sideboard in front of a mirror",
+   "sizes": "(min-width: 900px) 30vw, 70vw",
+   "max": 1080,
+   "focus": "50% 60%",
+   "source": "client site"
+  }
+ ]
+}
