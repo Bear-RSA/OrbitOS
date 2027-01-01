@@ -61,6 +61,46 @@
       "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/"
     },
     {
+      "name": "c-ranger-2",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365_2/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "alt": "Front three-quarter view of the white 2025 Ford Ranger 2.0D XL double cab with its canopy",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365_6/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "alt": "Rear three-quarter view of the white 2025 Ford Ranger XL double cab under the Vic Legacy Auto sign",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-4",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365_3/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "alt": "Side view of the white 2025 Ford Ranger 2.0D XL double cab",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-5",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365_7/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "alt": "Rear of the white 2025 Ford Ranger XL with its canopy and tow bar",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-6",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11216365_9/2025-Ford-Ranger-20D-XL-4x4-Double-Cab-Auto.jpg?v=1114238372&tr=orig-true",
+      "alt": "Instrument cluster of the 2025 Ford Ranger 2.0D XL",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2025-Ford-Ranger-2.0D-XL-4x4-Double-Cab-Auto-Gauteng-Vereeniging/11216365/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-raptor",
       "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222957/2023-Ford-Ranger-30-V6-Bi-Turbo-Ecoboost-Raptor-4x4-Auto.jpg?v=1269431089&tr=orig-true",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -101,6 +141,14 @@
       "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-Toyota-Land-Cruiser-Prado-VX-R-2.8GD-Auto-Gauteng-Vereeniging/11222088/"
     },
     {
+      "name": "c-prado-2",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11222088_3/2026-Toyota-Land-Cruiser-Prado-VX-R-28GD-Auto.jpg?v=2261880421&tr=orig-true",
+      "alt": "Side view of the white 2026 Toyota Land Cruiser Prado VX-R under the Vic Legacy Auto sign",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2026-Toyota-Land-Cruiser-Prado-VX-R-2.8GD-Auto-Gauteng-Vereeniging/11222088/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-fortuner",
       "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11096650/2020-Toyota-Fortuner-28-GD-6-4x4-Epic-Black-Auto.jpg?v=2354250725&tr=orig-true",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -139,6 +187,38 @@
       "max": 960,
       "alt": "White 2021 BMW M3 Competition",
       "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/"
+    },
+    {
+      "name": "c-m3-2",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_2/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "alt": "Front three-quarter view of the white 2021 BMW M3 Competition",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-m3-3",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_6/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "alt": "Rear three-quarter view of the white 2021 BMW M3 Competition with its carbon roof",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-m3-4",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_14/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "alt": "Dashboard and blue and yellow seats of the 2021 BMW M3 Competition",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-m3-5",
+      "src": "https://img-ik.cars.co.za/ik-seo/carsimages/11274950_15/2021-BMW-M3-Competition.jpg?v=1190642307&tr=orig-true",
+      "alt": "Front seats of the 2021 BMW M3 Competition in blue leather with yellow trim",
+      "source": "Cars.co.za listing https://www.cars.co.za/for-sale/used/2021-BMW-M3-Competition-Gauteng-Vereeniging/11274950/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-cla",

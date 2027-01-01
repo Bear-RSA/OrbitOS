@@ -55,12 +55,92 @@
       "source": "listing https://gimotors.co.za/listings/2021-porsche-cayenne-gts/"
     },
     {
+      "name": "c-cayenne-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/7d68dc89-3deb-4d62-8577-642ad4452567-scaled.jpg",
+      "alt": "Rear three-quarter view of the red 2021 Porsche Cayenne GTS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cayenne-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/3429c3f3-4630-4711-ade8-093fcdec626a-scaled.jpg",
+      "alt": "Front of the red 2021 Porsche Cayenne GTS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cayenne-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/bc3b8191-fa92-4161-9b96-239dab836a10-scaled.jpg",
+      "alt": "Rear of the red 2021 Porsche Cayenne GTS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cayenne-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/cf1fadd4-4c8d-4384-9761-e79bfc839e07-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the red 2021 Porsche Cayenne GTS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cayenne-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/ca1e994e-5c63-42b1-bcd4-368273c302f2-scaled.jpg",
+      "alt": "Open boot of the red 2021 Porsche Cayenne GTS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-porsche-cayenne-gts/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-q5",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/12/5bc2668c-46fb-477b-aa42-f4f028a4c3ce-scaled.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A white Audi Q5 40TDI on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/audi-q5-40tdi-quatro/"
+    },
+    {
+      "name": "c-q5-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/a0b8978d-6d8f-4eab-90ed-5618826cb823-scaled.jpg",
+      "alt": "Rear three-quarter view of the white 2024 Audi Q5 40TDI quattro",
+      "source": "client listing photo, https://gimotors.co.za/listings/audi-q5-40tdi-quatro/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-q5-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/8b402ae6-0358-4368-97c6-6d2190596366-scaled.jpg",
+      "alt": "Front of the white 2024 Audi Q5 40TDI quattro",
+      "source": "client listing photo, https://gimotors.co.za/listings/audi-q5-40tdi-quatro/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-q5-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/57dc2984-72f4-4630-999d-15b775120650-scaled.jpg",
+      "alt": "Rear of the white 2024 Audi Q5 40TDI quattro",
+      "source": "client listing photo, https://gimotors.co.za/listings/audi-q5-40tdi-quatro/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-q5-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/247efd5b-4247-4807-8d0b-2685df577c11-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the white 2024 Audi Q5 40TDI quattro",
+      "source": "client listing photo, https://gimotors.co.za/listings/audi-q5-40tdi-quatro/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-q5-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/aec6a32f-80ca-483d-8436-83db366af9dd-scaled.jpg",
+      "alt": "Open boot of the white 2024 Audi Q5 40TDI quattro",
+      "source": "client listing photo, https://gimotors.co.za/listings/audi-q5-40tdi-quatro/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-cross",
@@ -71,12 +151,92 @@
       "source": "listing https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/"
     },
     {
+      "name": "c-cross-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/d6e4b850-0d48-4f12-80a2-4915726356dd-scaled.jpg",
+      "alt": "Rear three-quarter view of the silver 2023 Toyota Corolla Cross XS 1.8",
+      "source": "client listing photo, https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/15cabb55-f83e-4495-a627-e6f226a54d67-scaled.jpg",
+      "alt": "Front of the silver 2023 Toyota Corolla Cross XS 1.8",
+      "source": "client listing photo, https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/920dea4e-b64e-4a49-b0e1-91a0b3aa959a-scaled.jpg",
+      "alt": "Rear of the silver 2023 Toyota Corolla Cross XS 1.8",
+      "source": "client listing photo, https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/080242ae-f928-41c2-8857-fb8f295bb1af-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the silver 2023 Toyota Corolla Cross XS 1.8",
+      "source": "client listing photo, https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/aa8b6169-50b2-459e-94e6-31fc4d75ef63-scaled.jpg",
+      "alt": "Front seats of the silver 2023 Toyota Corolla Cross XS 1.8",
+      "source": "client listing photo, https://gimotors.co.za/listings/toyota-corolla-cross-xs-1-8/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-glc",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/12/b4edc94d-e3d5-4cc2-be34-db6191fdd5cb-scaled.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A white Mercedes-Benz GLC 350d AMG Line on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/"
+    },
+    {
+      "name": "c-glc-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/197dcb8d-2975-435a-bf2c-d40c1faaa9ff-scaled.jpg",
+      "alt": "Rear three-quarter view of the white 2017 Mercedes-Benz GLC 350d AMG Line",
+      "source": "client listing photo, https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/fd92ca1e-fb8b-48cb-9b93-0fec4ecef681-scaled.jpg",
+      "alt": "Front of the white 2017 Mercedes-Benz GLC 350d AMG Line",
+      "source": "client listing photo, https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/af2470fc-cd3d-4571-be94-2a01b363a25f-scaled.jpg",
+      "alt": "Rear of the white 2017 Mercedes-Benz GLC 350d AMG Line",
+      "source": "client listing photo, https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/3dd30605-03e1-4f6f-b354-9629394baa39-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the white 2017 Mercedes-Benz GLC 350d AMG Line",
+      "source": "client listing photo, https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/bb24d749-0929-4068-a579-93835b81a7c5-scaled.jpg",
+      "alt": "Open boot of the white 2017 Mercedes-Benz GLC 350d AMG Line",
+      "source": "client listing photo, https://gimotors.co.za/listings/2017-mercedes-benz-glc-glc350d-4matic-amg-line/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-ranger",
@@ -87,12 +247,92 @@
       "source": "listing https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/"
     },
     {
+      "name": "c-ranger-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/055eeb74-329b-4b79-a794-17ba97c756bd-scaled.jpg",
+      "alt": "Rear three-quarter view of the orange 2019 Ford Ranger 3.2 Wildtrak double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/1dfd0b08-70a2-4421-91f7-4d47e9cd944f-scaled.jpg",
+      "alt": "Front of the orange 2019 Ford Ranger 3.2 Wildtrak double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/77760ddf-9cf8-4f67-8633-d381f7e18fa7-scaled.jpg",
+      "alt": "Rear of the orange 2019 Ford Ranger 3.2 Wildtrak double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/46b5e637-109e-4310-89e0-874e33e66c70-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the orange 2019 Ford Ranger 3.2 Wildtrak double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/2692cf21-9ddd-4d27-bbb3-44e5a4fbf7ac-scaled.jpg",
+      "alt": "Rear seats of the orange 2019 Ford Ranger 3.2 Wildtrak double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-ford-ranger-3-2-tdci-wildtrak-auto-double-cab/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-xclass",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/11/dc5ba4ce-a08d-43df-892c-04362be3708e-scaled.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A white Mercedes-Benz X-Class X350d double cab on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/"
+    },
+    {
+      "name": "c-xclass-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/74ff6fdc-6268-4bec-a18d-5c2b4fb07c19-scaled.jpg",
+      "alt": "Rear three-quarter view of the white 2018 Mercedes-Benz X-Class double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-xclass-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/b75f6406-2430-4332-b4f5-ff502407c977-scaled.jpg",
+      "alt": "Front of the white 2018 Mercedes-Benz X-Class double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-xclass-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/e791b020-f9f5-4d83-bfd9-32fe9b95ad09.jpg",
+      "alt": "Rear of the white 2018 Mercedes-Benz X-Class double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-xclass-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/76ed08ad-5378-4865-b0e4-a286a952c834.jpg",
+      "alt": "Rear seats of the white 2018 Mercedes-Benz X-Class double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-xclass-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/11/c8655801-1e8b-46b1-8156-7e2199aee3a2.jpg",
+      "alt": "Centre console and gear selector of the white 2018 Mercedes-Benz X-Class double cab",
+      "source": "client listing photo, https://gimotors.co.za/listings/2018-mercedes-benz-x-class-x350d-4matic-power/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-118",
@@ -103,12 +343,92 @@
       "source": "listing https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/"
     },
     {
+      "name": "c-118-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/19344de7-3ce9-40bd-83b8-b917d5fb7d60-scaled.jpg",
+      "alt": "Rear three-quarter view of the black 2024 BMW 118i M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-118-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/f2523ea7-ecf6-4ff8-8989-e8d7ad9efb94-scaled.jpg",
+      "alt": "Front of the black 2024 BMW 118i M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-118-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/cb8d38d4-cdf2-4cb5-8ba6-d55b6548860a-scaled.jpg",
+      "alt": "Rear of the black 2024 BMW 118i M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-118-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/b4a7bbc1-a332-4182-9374-dcf1ae192c80-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the black 2024 BMW 118i M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-118-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/730339d9-af8e-4a5a-811d-588af0955c57-scaled.jpg",
+      "alt": "Open boot of the black 2024 BMW 118i M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2024-bmw-1-series-118-m-sport-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-gti",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/10/02c88552-30c0-4290-9831-9c5262028abd-scaled.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A blue Volkswagen Polo GTI on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/"
+    },
+    {
+      "name": "c-gti-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/36307758-c153-4a38-92fc-acaed2d7b6c7-scaled.jpg",
+      "alt": "Rear three-quarter view of the blue 2021 Volkswagen Polo GTI",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-gti-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/058a076a-9836-4d21-bfce-e98b937fd9c9-scaled.jpg",
+      "alt": "Front of the blue 2021 Volkswagen Polo GTI",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-gti-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/8c5a6309-4717-408b-8f3c-26beef41c86f-scaled.jpg",
+      "alt": "Rear of the blue 2021 Volkswagen Polo GTI",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-gti-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/63471c16-fb74-4a53-a5fb-8d668a7be90d-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the blue 2021 Volkswagen Polo GTI",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-gti-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/5798a0e4-1b54-4e8a-8d8d-f228458886e1-scaled.jpg",
+      "alt": "Front seats of the blue 2021 Volkswagen Polo GTI",
+      "source": "client listing photo, https://gimotors.co.za/listings/2021-volkswagen-polo-2-0-gti-auto-147kw/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-starlet",
@@ -119,12 +439,92 @@
       "source": "listing https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/"
     },
     {
+      "name": "c-starlet-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/5cac4a46-a44a-4b50-b705-d8dce431d228.jpg",
+      "alt": "Rear three-quarter view of the grey 2023 Toyota Starlet XS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/c7719464-b42b-45ef-94c4-545e47ecee45.jpg",
+      "alt": "Front of the grey 2023 Toyota Starlet XS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/a064781a-6a00-4ca8-89ab-3a02e71d1d4e.jpg",
+      "alt": "Rear of the grey 2023 Toyota Starlet XS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/33d6027e-9cf6-4a5b-995f-e16afa31cee6.jpg",
+      "alt": "Dashboard and steering wheel of the grey 2023 Toyota Starlet XS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/71689f96-22d5-4a8f-a214-b2e1af562910.jpg",
+      "alt": "Open boot of the grey 2023 Toyota Starlet XS",
+      "source": "client listing photo, https://gimotors.co.za/listings/2023-toyota-starlet-1-5-xs-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-c200",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/10/4d4d393f-16c8-4c3b-806d-e28eadba964a.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A grey Mercedes-Benz C200 Avantgarde sedan on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/"
+    },
+    {
+      "name": "c-c200-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/e71f749e-7624-4329-9bb0-72523e92c6d1.jpg",
+      "alt": "Rear three-quarter view of the grey 2022 Mercedes-Benz C200 Avantgarde",
+      "source": "client listing photo, https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/95b601e0-36c4-4207-8c46-8e4c7d00beed.jpg",
+      "alt": "Front of the grey 2022 Mercedes-Benz C200 Avantgarde",
+      "source": "client listing photo, https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/780cc8f1-5889-4fcc-9fb6-5660930d0167.jpg",
+      "alt": "Rear of the grey 2022 Mercedes-Benz C200 Avantgarde",
+      "source": "client listing photo, https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/4f23d3b4-905d-4ecc-bd7d-bc3220ed6895.jpg",
+      "alt": "Dashboard and steering wheel of the grey 2022 Mercedes-Benz C200 Avantgarde",
+      "source": "client listing photo, https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/10/113dda6e-591b-4c23-b670-ddca59da07f8.jpg",
+      "alt": "Front seats of the grey 2022 Mercedes-Benz C200 Avantgarde",
+      "source": "client listing photo, https://gimotors.co.za/listings/2022-mercedes-benz-c-class-c200-avantgarde/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-320d",
@@ -135,12 +535,92 @@
       "source": "listing https://gimotors.co.za/listings/2019-bmw-320d-msport/"
     },
     {
+      "name": "c-320d-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/782afeb1-ca47-4b55-8eb3-331aadb78972-scaled.jpg",
+      "alt": "Rear three-quarter view of the blue 2019 BMW 320d M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-bmw-320d-msport/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-320d-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/1f454a24-da08-4a90-a950-80304016422e.jpg",
+      "alt": "Front of the blue 2019 BMW 320d M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-bmw-320d-msport/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-320d-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/d4256307-3987-4f48-815f-91ddbd349dbd-scaled.jpg",
+      "alt": "Rear of the blue 2019 BMW 320d M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-bmw-320d-msport/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-320d-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/b919e40e-a471-4595-8575-ee4ad7032f58-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the blue 2019 BMW 320d M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-bmw-320d-msport/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-320d-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/4453f05f-859b-4882-bdc6-68108a3c917f.jpg",
+      "alt": "Front seats of the blue 2019 BMW 320d M Sport",
+      "source": "client listing photo, https://gimotors.co.za/listings/2019-bmw-320d-msport/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-c220",
       "src": "https://gimotors.co.za/wp-content/uploads/2026/12/a42d4337-7a93-466e-89fa-1fce687fb08c-scaled.jpg",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 48vw, 100vw",
       "max": 960,
       "alt": "A white Mercedes-Benz C220 BlueTec sedan on the GI Motors showroom floor",
       "source": "listing https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/"
+    },
+    {
+      "name": "c-c220-2",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/1c904088-a28b-46a8-9414-562d19d7076f-scaled.jpg",
+      "alt": "Rear three-quarter view of the white 2015 Mercedes-Benz C220 BlueTec",
+      "source": "client listing photo, https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c220-3",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/85fc8f73-d762-4565-b3dc-5039bf678714-scaled.jpg",
+      "alt": "Front of the white 2015 Mercedes-Benz C220 BlueTec",
+      "source": "client listing photo, https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c220-4",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/8cb05b02-bf50-44e5-b6ed-3bd76a29c0ec-scaled.jpg",
+      "alt": "Rear of the white 2015 Mercedes-Benz C220 BlueTec",
+      "source": "client listing photo, https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c220-5",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/e2c69de8-78e6-45a5-b63e-470214b4adfe-scaled.jpg",
+      "alt": "Dashboard and steering wheel of the white 2015 Mercedes-Benz C220 BlueTec",
+      "source": "client listing photo, https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-c220-6",
+      "src": "https://gimotors.co.za/wp-content/uploads/2026/12/c281ae42-695a-4549-8971-5bf04097a64f-scaled.jpg",
+      "alt": "Front seats of the white 2015 Mercedes-Benz C220 BlueTec",
+      "source": "client listing photo, https://gimotors.co.za/listings/2015-mercedes-benz-c-class-c-220-bluetec-auto/",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "sign",

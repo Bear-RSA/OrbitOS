@@ -74,6 +74,54 @@
       }
     },
     {
+      "name": "c-hilux-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG3.JPG",
+      "alt": "Rear three-quarter view of the white 2025 Toyota Hilux 2.4 GD S single cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1340)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-hilux-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG4.JPG",
+      "alt": "Rear of the white 2025 Toyota Hilux single cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1340)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-hilux-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG6.JPG",
+      "alt": "Cabin and steering wheel of the 2025 Toyota Hilux 2.4 GD S",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1340)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG13.JPG",
+      "alt": "Seats of the 2025 Toyota Hilux single cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1340)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1340/1340-LG12.JPG",
+      "alt": "Load bin of the 2025 Toyota Hilux single cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1340)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-ranger",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG17.JPG",
       "alt": "Front view of the white 2024 Ford Ranger XLT double cab",
@@ -84,6 +132,54 @@
         "top": 0.062,
         "bottom": 0.062
       }
+    },
+    {
+      "name": "c-ranger-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG19.JPG",
+      "alt": "Rear three-quarter view of the white 2024 Ford Ranger XLT double cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1402)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-ranger-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG18.JPG",
+      "alt": "Rear of the white 2024 Ford Ranger XLT",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1402)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-ranger-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG30.JPG",
+      "alt": "Dashboard and steering wheel of the 2024 Ford Ranger XLT",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1402)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG26.JPG",
+      "alt": "Front leather seats of the 2024 Ford Ranger XLT",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1402)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1402/1402-LG25.JPG",
+      "alt": "Rear seats of the 2024 Ford Ranger XLT double cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1402)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-dmax",
@@ -98,6 +194,46 @@
       }
     },
     {
+      "name": "c-dmax-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG6.JPG",
+      "alt": "Dashboard of the 2021 Isuzu D-Max Hi-Ride double cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1485)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG5.JPG",
+      "alt": "Driver's seat and steering wheel of the 2021 Isuzu D-Max Hi-Ride",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1485)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG9.JPG",
+      "alt": "Rear seats of the 2021 Isuzu D-Max Hi-Ride double cab",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1485)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG3.JPG",
+      "alt": "Black wheel and all-terrain tyre on the 2021 Isuzu D-Max Hi-Ride",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1485)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1485/1485-LG11.JPG",
+      "alt": "Engine bay of the 2021 Isuzu D-Max 250 HO",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1485)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-cross",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG18.JPG",
       "alt": "Front view of the white 2025 Toyota Corolla Cross XR",
@@ -110,12 +246,112 @@
       }
     },
     {
+      "name": "c-cross-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG19.JPG",
+      "alt": "Rear three-quarter view of the white 2025 Toyota Corolla Cross XR",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1492)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-cross-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG21.JPG",
+      "alt": "Rear of the white 2025 Toyota Corolla Cross XR",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1492)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-cross-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG24.JPG",
+      "alt": "Dashboard and touchscreen of the 2025 Toyota Corolla Cross XR",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1492)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG31.JPG",
+      "alt": "Front leather seats of the 2025 Toyota Corolla Cross XR",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1492)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cross-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1492/1492-LG35.JPG",
+      "alt": "Open boot of the 2025 Toyota Corolla Cross XR",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1492)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-tcross",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG2.JPG",
       "alt": "Front view of the white 2025 Volkswagen T-Cross R-Line",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-tcross-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG3.JPG",
+      "alt": "Rear three-quarter view of the white 2025 Volkswagen T-Cross R-Line",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1489)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-tcross-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG6.JPG",
+      "alt": "Front three-quarter view of the 2025 Volkswagen T-Cross R-Line with its lights on",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1489)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-tcross-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG10.JPG",
+      "alt": "Dashboard of the 2025 Volkswagen T-Cross R-Line",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1489)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tcross-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG9.JPG",
+      "alt": "Front seats and steering wheel of the 2025 Volkswagen T-Cross R-Line",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1489)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tcross-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1489/1489-LG4.JPG",
+      "alt": "The 2025 Volkswagen T-Cross R-Line with its boot open",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1489)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
       "crop": {
         "top": 0.062,
         "bottom": 0.062
@@ -132,6 +368,54 @@
         "top": 0.062,
         "bottom": 0.062
       }
+    },
+    {
+      "name": "c-creta-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG3.JPG",
+      "alt": "Rear three-quarter view of the 2022 Hyundai Grand Creta Executive",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1532)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-creta-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG5.JPG",
+      "alt": "Rear of the 2022 Hyundai Grand Creta",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1532)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-creta-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG16.JPG",
+      "alt": "Dashboard of the 2022 Hyundai Grand Creta Executive",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1532)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG15.JPG",
+      "alt": "Front leather seats of the 2022 Hyundai Grand Creta Executive",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1532)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1532/1532-LG11.JPG",
+      "alt": "Boot and third-row seats of the 2022 Hyundai Grand Creta",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1532)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-glc",
@@ -158,6 +442,50 @@
       }
     },
     {
+      "name": "c-polo-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG41.JPG",
+      "alt": "Rear three-quarter view of the grey 2024 Volkswagen Polo 1.0 TSI Life",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1301)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-polo-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG42.JPG",
+      "alt": "Rear of the grey 2024 Volkswagen Polo with its tail lights on",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1301)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG45.JPG",
+      "alt": "Dashboard of the 2024 Volkswagen Polo 1.0 TSI Life",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1301)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG49.JPG",
+      "alt": "Front seats of the 2024 Volkswagen Polo 1.0 TSI Life",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1301)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1301/1301-LG52.JPG",
+      "alt": "Open boot of the grey 2024 Volkswagen Polo",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1301)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-swift",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG3.JPG",
       "alt": "Front view of the 2025 Suzuki Swift 1.2 GL+",
@@ -168,6 +496,62 @@
         "top": 0.062,
         "bottom": 0.062
       }
+    },
+    {
+      "name": "c-swift-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG4.JPG",
+      "alt": "Rear three-quarter view of the 2025 Suzuki Swift 1.2 GL+",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1509)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-swift-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG6.JPG",
+      "alt": "Rear of the 2025 Suzuki Swift 1.2 GL+",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1509)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-swift-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG12.JPG",
+      "alt": "Dashboard of the 2025 Suzuki Swift 1.2 GL+",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1509)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.13,
+        "bottom": 0.13
+      }
+    },
+    {
+      "name": "c-swift-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG21.JPG",
+      "alt": "Front seats of the 2025 Suzuki Swift 1.2 GL+",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1509)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.13,
+        "bottom": 0.13
+      }
+    },
+    {
+      "name": "c-swift-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1509/1509-LG23.JPG",
+      "alt": "Open boot of the 2025 Suzuki Swift",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1509)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-vivo",
@@ -182,12 +566,112 @@
       }
     },
     {
+      "name": "c-vivo-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG3.JPG",
+      "alt": "Rear three-quarter view of the red 2015 Volkswagen Polo Vivo Conceptline",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1526)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-vivo-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG5.JPG",
+      "alt": "Rear of the red 2015 Volkswagen Polo Vivo",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1526)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-vivo-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG10.JPG",
+      "alt": "Dashboard of the 2015 Volkswagen Polo Vivo Conceptline",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1526)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG11.JPG",
+      "alt": "Front seats of the 2015 Volkswagen Polo Vivo",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1526)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1526/1526-LG18.JPG",
+      "alt": "Open boot of the red 2015 Volkswagen Polo Vivo",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1526)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-corolla",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG2.JPG",
       "alt": "Front view of the silver 2019 Toyota Corolla 1.6 Prestige",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing photo, eagleautosales.co.za stock feed",
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-corolla-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG3.JPG",
+      "alt": "Rear three-quarter view of the silver 2019 Toyota Corolla 1.6 Prestige",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1394)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-corolla-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG4.JPG",
+      "alt": "Rear of the silver 2019 Toyota Corolla",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1394)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-corolla-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG7.JPG",
+      "alt": "Dashboard of the 2019 Toyota Corolla 1.6 Prestige",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1394)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-corolla-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG11.JPG",
+      "alt": "Front leather seats of the 2019 Toyota Corolla 1.6 Prestige",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1394)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-corolla-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1394/1394-LG5.JPG",
+      "alt": "Alloy wheel of the silver 2019 Toyota Corolla",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1394)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
       "crop": {
         "top": 0.062,
         "bottom": 0.062
@@ -204,6 +688,54 @@
         "top": 0.062,
         "bottom": 0.062
       }
+    },
+    {
+      "name": "c-a5-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG19.JPG",
+      "alt": "Rear three-quarter view of the red 2018 Audi A5 Sportback",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1118)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-a5-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG20.JPG",
+      "alt": "Rear of the red 2018 Audi A5 Sportback",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1118)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440,
+      "crop": {
+        "top": 0.062,
+        "bottom": 0.062
+      }
+    },
+    {
+      "name": "c-a5-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG23.JPG",
+      "alt": "Dashboard of the 2018 Audi A5 Sportback",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1118)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-a5-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG22.JPG",
+      "alt": "Front leather seats and steering wheel of the 2018 Audi A5 Sportback",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1118)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-a5-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/7378/1118/1118-LG34.JPG",
+      "alt": "Open boot of the red 2018 Audi A5 Sportback",
+      "source": "listing photo, eagleautosales.co.za stock feed (stock 1118)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "d-lights",

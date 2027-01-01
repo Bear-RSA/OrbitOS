@@ -16,12 +16,92 @@
       "focus": "50% 56%"
     },
     {
+      "name": "hilux-raider-2",
+      "src": "https://img.autotrader.co.za/52967929",
+      "alt": "Rear three-quarter view of the white 2022 Toyota Hilux 2.4GD-6 Double Cab 4x4 Raider",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967929)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-raider-3",
+      "src": "https://img.autotrader.co.za/52967919",
+      "alt": "Side view of the white 2022 Toyota Hilux 2.4GD-6 Double Cab 4x4 Raider",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967919)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-raider-4",
+      "src": "https://img.autotrader.co.za/52967913",
+      "alt": "Front three-quarter view of the white 2022 Toyota Hilux 2.4GD-6 Double Cab 4x4 Raider from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967913)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-raider-5",
+      "src": "https://img.autotrader.co.za/52967857",
+      "alt": "Steering wheel and instruments of the 2022 Toyota Hilux 2.4GD-6 Double Cab 4x4 Raider",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967857)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-raider-6",
+      "src": "https://img.autotrader.co.za/52967860",
+      "alt": "Front seats of the 2022 Toyota Hilux Raider, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52967860)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "ranger-sit",
       "src": "https://img.autotrader.co.za/52659900",
       "alt": "The white 2023 Ford Ranger 2.0 Sit Double Cab XL 4x4 Manual on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659900)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "ranger-sit-2",
+      "src": "https://img.autotrader.co.za/52659861",
+      "alt": "Rear three-quarter view of the white 2023 Ford Ranger 2.0 SiT Double Cab XL 4x4",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659861)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sit-3",
+      "src": "https://img.autotrader.co.za/52659857",
+      "alt": "Side view of the white 2023 Ford Ranger 2.0 SiT Double Cab XL 4x4",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659857)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sit-4",
+      "src": "https://img.autotrader.co.za/52659893",
+      "alt": "Front three-quarter view of the white 2023 Ford Ranger 2.0 SiT Double Cab XL 4x4 from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659893)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sit-5",
+      "src": "https://img.autotrader.co.za/52659884",
+      "alt": "Steering wheel and instruments of the 2023 Ford Ranger 2.0 SiT Double Cab XL 4x4",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659884)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sit-6",
+      "src": "https://img.autotrader.co.za/52659882",
+      "alt": "Front seats of the 2023 Ford Ranger XL, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659882)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "dmax-ls",
@@ -32,12 +112,92 @@
       "max": 960
     },
     {
+      "name": "dmax-ls-2",
+      "src": "https://img.autotrader.co.za/52659629",
+      "alt": "Rear three-quarter view of the white 2022 Isuzu D-Max 1.9TD Double Cab LS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659629)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-ls-3",
+      "src": "https://img.autotrader.co.za/52659646",
+      "alt": "Side view of the white 2022 Isuzu D-Max 1.9TD Double Cab LS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659646)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-ls-4",
+      "src": "https://img.autotrader.co.za/52659671",
+      "alt": "Front three-quarter view of the white 2022 Isuzu D-Max 1.9TD Double Cab LS from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659671)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-ls-5",
+      "src": "https://img.autotrader.co.za/52659650",
+      "alt": "Steering wheel and instruments of the 2022 Isuzu D-Max 1.9TD Double Cab LS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659650)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-ls-6",
+      "src": "https://img.autotrader.co.za/52659635",
+      "alt": "Front seats of the 2022 Isuzu D-Max LS, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52659635)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "hilux-srx",
       "src": "https://img.autotrader.co.za/53032629",
       "alt": "The white 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032629)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "hilux-srx-2",
+      "src": "https://img.autotrader.co.za/53032658",
+      "alt": "Rear three-quarter view of the white 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032658)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-srx-3",
+      "src": "https://img.autotrader.co.za/53032664",
+      "alt": "Side view of the white 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032664)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-srx-4",
+      "src": "https://img.autotrader.co.za/53032626",
+      "alt": "Front three-quarter view of the white 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032626)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-srx-5",
+      "src": "https://img.autotrader.co.za/53032643",
+      "alt": "Steering wheel and instruments of the 2020 Toyota Hilux 2.4GD-6 Xtra cab SRX",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032643)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "hilux-srx-6",
+      "src": "https://img.autotrader.co.za/53032649",
+      "alt": "Front seats of the 2020 Toyota Hilux Xtra cab SRX, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032649)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "dmax-sc",
@@ -48,12 +208,92 @@
       "max": 960
     },
     {
+      "name": "dmax-sc-2",
+      "src": "https://img.autotrader.co.za/53038728",
+      "alt": "Rear three-quarter view of the white 2023 Isuzu D-Max 1.9TD Single Cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038728)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-sc-3",
+      "src": "https://img.autotrader.co.za/53038760",
+      "alt": "Side view of the white 2023 Isuzu D-Max 1.9TD Single Cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038760)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-sc-4",
+      "src": "https://img.autotrader.co.za/53038795",
+      "alt": "Front three-quarter view of the white 2023 Isuzu D-Max 1.9TD Single Cab from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038795)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-sc-5",
+      "src": "https://img.autotrader.co.za/53038813",
+      "alt": "Steering wheel and instruments of the 2023 Isuzu D-Max 1.9TD Single Cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038813)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "dmax-sc-6",
+      "src": "https://img.autotrader.co.za/53038763",
+      "alt": "Seats of the 2023 Isuzu D-Max Single Cab, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53038763)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "ranger-hr",
       "src": "https://img.autotrader.co.za/52068841",
       "alt": "The white 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL Auto on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068841)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "ranger-hr-2",
+      "src": "https://img.autotrader.co.za/52068916",
+      "alt": "Rear three-quarter view of the white 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068916)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-hr-3",
+      "src": "https://img.autotrader.co.za/52068896",
+      "alt": "Side view of the white 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068896)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-hr-4",
+      "src": "https://img.autotrader.co.za/52068881",
+      "alt": "Front three-quarter view of the white 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068881)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-hr-5",
+      "src": "https://img.autotrader.co.za/52068791",
+      "alt": "Steering wheel and instruments of the 2022 Ford Ranger 2.2TDCi Double Cab Hi-Rider XL",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068791)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-hr-6",
+      "src": "https://img.autotrader.co.za/52068809",
+      "alt": "Front seats of the 2022 Ford Ranger Hi-Rider XL, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52068809)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "landcruiser",
@@ -64,12 +304,92 @@
       "max": 960
     },
     {
+      "name": "landcruiser-2",
+      "src": "https://img.autotrader.co.za/38529447",
+      "alt": "Rear three-quarter view of the maroon 2001 Toyota Land Cruiser 100 GX D",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529447)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "landcruiser-3",
+      "src": "https://img.autotrader.co.za/38529442",
+      "alt": "Side view of the maroon 2001 Toyota Land Cruiser 100 GX D",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529442)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "landcruiser-4",
+      "src": "https://img.autotrader.co.za/38529463",
+      "alt": "Front three-quarter view of the maroon 2001 Toyota Land Cruiser 100 GX D from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529463)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "landcruiser-5",
+      "src": "https://img.autotrader.co.za/38529445",
+      "alt": "Steering wheel and instruments of the 2001 Toyota Land Cruiser 100 GX D",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529445)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "landcruiser-6",
+      "src": "https://img.autotrader.co.za/38529457",
+      "alt": "Front seats of the 2001 Toyota Land Cruiser 100, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/38529457)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "ranger-sc",
       "src": "https://img.autotrader.co.za/53032816",
       "alt": "The white 2022 Ford Ranger 2.2TDCi on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032816)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "ranger-sc-2",
+      "src": "https://img.autotrader.co.za/53032934",
+      "alt": "Rear three-quarter view of the white 2022 Ford Ranger 2.2TDCi single cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032934)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sc-3",
+      "src": "https://img.autotrader.co.za/53032940",
+      "alt": "Side view of the white 2022 Ford Ranger 2.2TDCi single cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032940)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sc-4",
+      "src": "https://img.autotrader.co.za/53032897",
+      "alt": "Front three-quarter view of the white 2022 Ford Ranger 2.2TDCi single cab from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032897)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sc-5",
+      "src": "https://img.autotrader.co.za/53032911",
+      "alt": "Steering wheel and instruments of the 2022 Ford Ranger 2.2TDCi single cab",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032911)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "ranger-sc-6",
+      "src": "https://img.autotrader.co.za/53032916",
+      "alt": "Seats of the 2022 Ford Ranger single cab, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/53032916)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "polo",
@@ -80,12 +400,92 @@
       "max": 960
     },
     {
+      "name": "polo-2",
+      "src": "https://img.autotrader.co.za/51785049",
+      "alt": "Rear three-quarter view of the silver 2021 Volkswagen Polo Sedan 1.6 Comfortline",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785049)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "polo-3",
+      "src": "https://img.autotrader.co.za/51785045",
+      "alt": "Side view of the silver 2021 Volkswagen Polo Sedan 1.6 Comfortline",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785045)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "polo-4",
+      "src": "https://img.autotrader.co.za/51785141",
+      "alt": "Front three-quarter view of the silver 2021 Volkswagen Polo Sedan 1.6 Comfortline from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785141)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "polo-5",
+      "src": "https://img.autotrader.co.za/51785030",
+      "alt": "Steering wheel and instruments of the 2021 Volkswagen Polo Sedan 1.6 Comfortline",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785030)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "polo-6",
+      "src": "https://img.autotrader.co.za/51785036",
+      "alt": "Front seats of the 2021 Volkswagen Polo Sedan, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51785036)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "venue",
       "src": "https://img.autotrader.co.za/48643080",
       "alt": "The white 2021 Hyundai Venue 1.0T Fluid on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643080)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "venue-2",
+      "src": "https://img.autotrader.co.za/48643052",
+      "alt": "Rear three-quarter view of the white 2021 Hyundai Venue 1.0T Fluid",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643052)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "venue-3",
+      "src": "https://img.autotrader.co.za/48643053",
+      "alt": "Side view of the white 2021 Hyundai Venue 1.0T Fluid",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643053)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "venue-4",
+      "src": "https://img.autotrader.co.za/48643072",
+      "alt": "Front three-quarter view of the white 2021 Hyundai Venue 1.0T Fluid from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643072)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "venue-5",
+      "src": "https://img.autotrader.co.za/48643030",
+      "alt": "Steering wheel and instruments of the 2021 Hyundai Venue 1.0T Fluid",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643030)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "venue-6",
+      "src": "https://img.autotrader.co.za/48643036",
+      "alt": "Front seats of the 2021 Hyundai Venue, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/48643036)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "starlet",
@@ -96,12 +496,92 @@
       "max": 960
     },
     {
+      "name": "starlet-2",
+      "src": "https://img.autotrader.co.za/52621056",
+      "alt": "Rear three-quarter view of the white 2022 Toyota Starlet 1.4 XS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52621056)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "starlet-3",
+      "src": "https://img.autotrader.co.za/52621073",
+      "alt": "Side view of the white 2022 Toyota Starlet 1.4 XS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52621073)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "starlet-4",
+      "src": "https://img.autotrader.co.za/52620917",
+      "alt": "Front three-quarter view of the white 2022 Toyota Starlet 1.4 XS from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52620917)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "starlet-5",
+      "src": "https://img.autotrader.co.za/52621014",
+      "alt": "Steering wheel and instruments of the 2022 Toyota Starlet 1.4 XS",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52621014)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "starlet-6",
+      "src": "https://img.autotrader.co.za/52621026",
+      "alt": "Front seats of the 2022 Toyota Starlet, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/52621026)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "kwid",
       "src": "https://img.autotrader.co.za/51776657",
       "alt": "The white 2023 Renault Kwid 1.0 Zen on the showroom floor",
       "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776657)",
       "sizes": "(min-width: 1200px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960
+    },
+    {
+      "name": "kwid-2",
+      "src": "https://img.autotrader.co.za/51776666",
+      "alt": "Rear three-quarter view of the white 2023 Renault Kwid 1.0 Zen",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776666)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "kwid-3",
+      "src": "https://img.autotrader.co.za/51776665",
+      "alt": "Side view of the white 2023 Renault Kwid 1.0 Zen",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776665)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "kwid-4",
+      "src": "https://img.autotrader.co.za/51776614",
+      "alt": "Front three-quarter view of the white 2023 Renault Kwid 1.0 Zen from the passenger side",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776614)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "kwid-5",
+      "src": "https://img.autotrader.co.za/51776686",
+      "alt": "Grey and red front seats of the 2023 Renault Kwid Zen, seen through the open driver door",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776686)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "kwid-6",
+      "src": "https://img.autotrader.co.za/51776679",
+      "alt": "Touchscreen and dashboard controls of the 2023 Renault Kwid Zen",
+      "source": "client listing photo, www.torinomotors.co.za (served from img.autotrader.co.za/51776679)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "reel-ranger",

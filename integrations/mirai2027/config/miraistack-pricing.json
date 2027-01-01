@@ -129,11 +129,11 @@
     "discoveryStrategy": 899
   },
   "premiumOffer": {
-    "note": "Premium concept sites (world.json kit:true with offer.premium in the pack). Build and care plan approved by the owner on 29 Dec 2026. Extras copy the home desk live services (sv-*); the desk saves this offer on the lead when a site is attached, and the desk prices what a client ticks.",
+    "note": "Premium concept sites (world.json kit:true with offer.premium in the pack). Build and care plan approved by the owner on 29 Dec 2026; non-dealer build dropped to R7,999 on 1 Jan 2027. Extras copy the home desk live services (sv-*); the desk saves this offer on the lead when a site is attached, and the desk prices what a client ticks.",
     "package": {
       "id": "premium",
       "name": "Premium website",
-      "price": 14999,
+      "price": 7999,
       "buildDays": "10 to 14 business days",
       "includes": [
         "Custom design in your brand, with motion on phones and computers",

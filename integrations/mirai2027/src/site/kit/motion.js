@@ -23,7 +23,8 @@
   var doc = document.documentElement, site = document.getElementById('site');
   if (!site || doc.dataset.glass === 'off' || !window.CSS || !CSS.supports) return;
   var BF = CSS.supports('backdrop-filter', 'blur(2px)') ? 'backdropFilter' : CSS.supports('-webkit-backdrop-filter', 'blur(2px)') ? 'webkitBackdropFilter' : '';
-  if (!BF || matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  // without backdrop-filter, or under reduced transparency, there is no glass; phones still get the P18 melt, in solid colour
+  var SOLID = !BF || matchMedia('(prefers-reduced-transparency: reduce)').matches;
   var h1 = site.querySelector('main h1, h1');
   var hero = h1 && h1.closest('section, .k-poster, header, [data-hero]');
   if (!hero) return;
@@ -107,17 +108,56 @@
     plate.style.zIndex = '3';
     lifted = true;
   }
-  var last = '';
+  // P18 hero melt (owner request 1 Jan 2027: phones looked "blocky and generic"). On a phone, a card
+  // that sits over or just under the photo loses its box: no rounded frame, border or shadow, edge to
+  // edge, and a fade added above its text so the photo melts into it. The text never moves and stays
+  // on the contrast-safe glass. Undone above 640px. Opt out with data-phone="off" on <html> or the card.
+  var MELT = 64, melted = false, keep = null;
+  function unmelt() {
+    if (!melted) return;
+    ['margin-left', 'margin-right', 'width', 'max-width', 'padding-left', 'padding-right', 'padding-top', 'box-sizing', 'border-radius', 'border-color', 'mask-image', '-webkit-mask-image'].forEach(function (p) { plate.style.removeProperty(p); });
+    if (keep) { if (keep.mt) plate.style.setProperty('margin-top', keep.mt, 'important'); else plate.style.removeProperty('margin-top'); }
+    plate.classList.remove('k-melt'); delete plate.dataset.kMelt; melted = false;
+  }
+  function melt(stops) {
+    var r = plate.getBoundingClientRect(), cs = getComputedStyle(plate), edge = document.documentElement.clientWidth;
+    keep = { mt: plate.style.getPropertyValue('margin-top') };
+    var set = function (p, v) { plate.style.setProperty(p, v, 'important'); };
+    set('box-sizing', 'border-box');
+    set('max-width', 'none');
+    set('width', edge + 'px');
+    set('margin-left', (parseFloat(cs.marginLeft) - r.left) + 'px');
+    set('margin-right', (parseFloat(cs.marginRight) - (edge - r.right)) + 'px');
+    set('padding-left', Math.max(parseFloat(cs.paddingLeft), 22) + 'px');
+    set('padding-right', Math.max(parseFloat(cs.paddingRight), 22) + 'px');
+    // grow upward into the photo: the extra top padding is the fade, and the text stays where it was
+    set('padding-top', (parseFloat(cs.paddingTop) + MELT) + 'px');
+    if (cs.position !== 'absolute' || cs.top !== 'auto') set('margin-top', (parseFloat(cs.marginTop) - MELT) + 'px');
+    set('border-radius', '0');
+    set('border-color', 'transparent');
+    var m = 'linear-gradient(180deg, transparent 0, #000 ' + MELT + 'px)';
+    set('mask-image', m); set('-webkit-mask-image', m);
+    plate.style.boxShadow = 'none';
+    // re-measure and correct: centring, a parent's padding or a late scrollbar can leave it off by a few px
+    var r2 = plate.getBoundingClientRect();
+    if (Math.abs(r2.left) > 0.5) set('margin-left', (parseFloat(getComputedStyle(plate).marginLeft) - r2.left) + 'px');
+    plate.classList.add('k-melt'); plate.dataset.kMelt = String(MELT); melted = true;
+    var G = stops[0].replace(/ 0px$/, '');
+    return [G + ' 0px', G + ' ' + MELT + 'px'].concat(stops.slice(1).map(function (s) {
+      return s.replace(/ (\d+(?:\.\d+)?)px$/, function (_, n) { return ' ' + (+n + MELT) + 'px'; });
+    }));
+  }
   function apply() {
     if (!plate) return;
+    unmelt();
     lift();
     bars();
-    var b = band(), key = b ? b.a + ',' + b.z + ',' + Math.round(b.h) : 'whole';
-    if (key === last) return;
-    last = key;
+    var b = band();
+    var phone = innerWidth <= 640 && doc.dataset.phone !== 'off' && !plate.closest('[data-phone="off"]');
+    if (SOLID && !phone) { plate.classList.remove('k-glass'); plate.style.backgroundImage = ''; plate.style.backgroundColor = solid; plate.style.boxShadow = ''; return; }
     plate.classList.add('k-glass');
     var dark = (0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b) / 255 < 0.5;
-    var S = 'rgb(' + base.r + ',' + base.g + ',' + base.b + ')', G = 'rgba(' + base.r + ',' + base.g + ',' + base.b + ',' + tint(dark).toFixed(2) + ')', F = 56;
+    var S = 'rgb(' + base.r + ',' + base.g + ',' + base.b + ')', G = 'rgba(' + base.r + ',' + base.g + ',' + base.b + ',' + (SOLID ? 1 : tint(dark)).toFixed(2) + ')', F = 56;
     var stops = [];
     if (!b) stops.push(G + ' 0px', G + ' 100%');   // the whole block is glass
     else {
@@ -126,15 +166,112 @@
       if (b.z < b.h - 1) stops.push(G + ' ' + Math.max(b.a, b.z - F) + 'px', S + ' ' + b.z + 'px', S + ' 100%'); else stops.push(G + ' 100%');
     }
     plate.style.backgroundColor = 'transparent';
+    if (!SOLID) plate.style[BF] = 'blur(20px) saturate(1.35) ' + (dark ? 'brightness(.78)' : 'brightness(1.08)');
+    if (!SOLID) plate.style.boxShadow = (shadow && shadow !== 'none' ? shadow + ', ' : '') + 'inset 0 0 0 1px rgba(255,255,255,' + (dark ? 0.16 : 0.5) + ')';
+    if (phone && (b ? b.a === 0 : lifted)) { stops = melt(stops); bars(); }
     plate.style.backgroundImage = 'linear-gradient(180deg,' + stops.join(',') + ')';
-    plate.style[BF] = 'blur(20px) saturate(1.35) ' + (dark ? 'brightness(.78)' : 'brightness(1.08)');
-    plate.style.boxShadow = (shadow && shadow !== 'none' ? shadow + ', ' : '') + 'inset 0 0 0 1px rgba(255,255,255,' + (dark ? 0.16 : 0.5) + ')';
   }
   find();
   if (!plate || plate.closest('[data-glass="off"]')) return;
   apply();
   var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(apply, 150); }, { passive: true });
   addEventListener('load', function () { apply(); setTimeout(apply, 1800); });
+})();
+
+// P18 Phone polish (owner request 1 Jan 2027: "the mobile versions ... look blocky and generic").
+// Phones only (640px and under), no world changes, undone when the screen widens:
+//   1. floating dock: the action bar fixed along the bottom floats as a rounded glass bar with a gap
+//      all round, instead of a flat full-width strip;
+//   2. sheet sections: where the page changes colour between top-level sections, the later one slides
+//      over the earlier with rounded top corners and a soft shadow, instead of a square cut.
+// (The hero card's melt lives in P16.) Opt out with data-phone="off" on <html> or the element.
+(function () {
+  var doc = document.documentElement, site = document.getElementById('site');
+  if (!site || doc.dataset.phone === 'off') return;
+  var BF = !window.CSS || !CSS.supports ? '' : CSS.supports('backdrop-filter', 'blur(2px)') ? 'backdrop-filter' : CSS.supports('-webkit-backdrop-filter', 'blur(2px)') ? '-webkit-backdrop-filter' : '';
+  var clear = matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  function rgb(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return null; var p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+  function off(el) { return !!el.closest('[data-phone="off"]'); }
+  var touched = [];
+  function set(el, p, v) { el.style.setProperty(p, v, 'important'); touched.push([el, p]); }
+  function undo() { touched.forEach(function (t) { t[0].style.removeProperty(t[1]); }); touched = []; [].forEach.call(document.querySelectorAll('.k-dockf, .k-sheet'), function (e) { e.classList.remove('k-dockf', 'k-sheet'); }); }
+
+  // 1. the bottom action bar
+  function dock() {
+    var W = document.documentElement.clientWidth, H = innerHeight, found = null;
+    var all = site.querySelectorAll('nav, div, aside, footer, section, ul, p');
+    for (var i = 0; i < all.length && !found; i++) {
+      var el = all[i], cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || off(el) || el.closest('dialog')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width >= W * 0.9 && r.height >= 40 && r.height <= 140 && r.bottom >= H - 4 && el.querySelector('a, button')) found = el;
+    }
+    if (!found) return;
+    var cs2 = getComputedStyle(found), c = rgb(cs2.backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+    var dark = (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255 < 0.5;
+    found.classList.add('k-dockf');
+    set(found, 'left', '10px'); set(found, 'right', '10px'); set(found, 'width', 'auto');
+    set(found, 'bottom', 'calc(10px + env(safe-area-inset-bottom, 0px))');
+    set(found, 'padding', '7px');
+    set(found, 'border-radius', '24px');
+    set(found, 'border', '0');
+    set(found, 'background-color', BF && !clear ? 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (dark ? 0.8 : 0.78) + ')' : 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')');
+    if (BF && !clear) set(found, BF, 'blur(18px) saturate(1.5)');
+    set(found, 'box-shadow', '0 12px 32px -8px rgba(0,0,0,' + (dark ? 0.45 : 0.22) + '), inset 0 0 0 1px rgba(255,255,255,' + (dark ? 0.12 : 0.6) + ')');
+    // square buttons inside a rounded bar look like a mistake: round them to match (pills stay pills)
+    [].forEach.call(found.querySelectorAll('a, button'), function (a) {
+      if (parseFloat(getComputedStyle(a).borderTopLeftRadius) < 14) set(a, 'border-radius', '17px');
+    });
+  }
+
+  // 2. colour changes between sections
+  function paint(el) {
+    for (var e = el; e && e !== document.documentElement; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if (cs.backgroundImage !== 'none') return 'img:' + cs.backgroundImage.slice(0, 60);
+      var c = rgb(cs.backgroundColor);
+      if (c && c.a > 0.5) return Math.round(c.r / 6) + ',' + Math.round(c.g / 6) + ',' + Math.round(c.b / 6);
+    }
+    return 'page';
+  }
+  function sheets() {
+    var main = site.querySelector('main') || site;
+    var secs = [].filter.call(main.querySelectorAll('section, footer'), function (s) { return !(s.parentElement && s.parentElement.closest('main section, main footer')); });
+    var foot = site.querySelector('footer');
+    if (foot && secs.indexOf(foot) < 0 && !main.contains(foot)) secs.push(foot);
+    var R = 28, z = 1;
+    for (var i = 1; i < secs.length; i++) {
+      var s = secs[i], prev = secs[i - 1], cs = getComputedStyle(s);
+      if (off(s) || cs.position === 'fixed' || cs.position === 'sticky' || s.getBoundingClientRect().height < 120) continue;
+      if (paint(s) === paint(prev) || /^img:/.test(paint(s))) continue;
+      var pr = prev.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      if (Math.abs(sr.top - pr.bottom) > 2) continue;   // not touching: there is page between them
+      // the earlier section's last R+8px must be empty space, or the overlap would cover content
+      var last = 0;
+      [].forEach.call(prev.querySelectorAll('*'), function (k) { var kr = k.getBoundingClientRect(); if (kr.height && kr.width && getComputedStyle(k).position !== 'fixed') last = Math.max(last, kr.bottom); });
+      if (pr.bottom - last < R + 8) continue;
+      if (s.querySelector('[style*="position: fixed"], .k-dockf')) continue;
+      s.classList.add('k-sheet');
+      // a section that takes its colour from the page must carry it, or the earlier section shows through the overlap
+      var own = rgb(cs.backgroundColor);
+      if (!own || own.a <= 0.5) {
+        for (var e = s.parentElement, fill = ''; e && !fill; e = e.parentElement) { var c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) fill = 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')'; }
+        set(s, 'background-color', fill || '#fff');
+      }
+      set(s, 'margin-top', (parseFloat(cs.marginTop) - R) + 'px');
+      set(s, 'border-top-left-radius', R + 'px'); set(s, 'border-top-right-radius', R + 'px');
+      if (cs.position === 'static') set(s, 'position', 'relative');
+      set(s, 'z-index', String(++z));
+      set(s, 'box-shadow', '0 -14px 30px -18px rgba(0,0,0,.28)');
+      // anything full-bleed in the top corners is clipped to the curve
+      var kid = [].some.call(s.children, function (k) { var kr = k.getBoundingClientRect(); return kr.top < sr.top + R && (kr.left < sr.left + R || kr.right > sr.right - R); });
+      if (kid) set(s, 'overflow', 'clip');
+    }
+  }
+  function run() { undo(); if (innerWidth > 640) return; dock(); sheets(); }
+  var t, w = innerWidth;
+  addEventListener('resize', function () { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(run, 200); }, { passive: true });
+  if (document.readyState === 'complete') run(); else addEventListener('load', run);
 })();
 
 (function () {
@@ -174,7 +311,7 @@
       if (getComputedStyle(plate).position === 'static') plate.style.position = 'relative';
       var line = document.createElement('span');
       line.setAttribute('aria-hidden', 'true');
-      line.style.cssText = 'position:absolute;left:0;top:0;height:3px;width:100%;transform-origin:left;pointer-events:none;z-index:2;border-radius:3px;background:' + ink;
+      line.style.cssText = 'position:absolute;left:0;top:' + (plate.dataset.kMelt || 0) + 'px;height:3px;width:100%;transform-origin:left;pointer-events:none;z-index:2;border-radius:3px;background:' + ink;
       plate.appendChild(line);
       line.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: 0.55 }, { transform: 'scaleX(1)', opacity: 0 }],
         { duration: 1700, easing: OUT, delay: t + 500, fill: 'both' }).onfinish = function () { line.remove(); };

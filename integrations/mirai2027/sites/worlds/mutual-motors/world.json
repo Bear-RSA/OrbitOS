@@ -149,6 +149,486 @@
       "max": 1440,
       "alt": "The rear of a white Toyota Fortuner in the blue Mutual Motors photo bay",
       "source": "client site, listing https://www.mutualmotors.co.za/stock/28792759"
+    },
+    {
+      "name": "c-wildtrak-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095523129-0.jpg",
+      "alt": "Rear three-quarter view of the white 2024 Ford Ranger Wildtrak double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28757343",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-wildtrak-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095524494-0.jpg",
+      "alt": "Side view of the white 2024 Ford Ranger Wildtrak double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28757343",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-wildtrak-4",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095531117-0.jpg",
+      "alt": "Front view of the white 2024 Ford Ranger Wildtrak double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28757343",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-wildtrak-5",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095534779-0.jpg",
+      "alt": "Dashboard and front seats of the 2024 Ford Ranger Wildtrak double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28757343",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-wildtrak-6",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795095538621-0.jpg",
+      "alt": "Leather front seats of the 2024 Ford Ranger Wildtrak double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28757343",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-thunder-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091968323-0.jpg",
+      "alt": "Rear three-quarter view of the white 2020 Ford Ranger Thunder double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28574540",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-thunder-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091959064-0.jpg",
+      "alt": "Side view of the white 2020 Ford Ranger Thunder double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28574540",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-thunder-4",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091970617-0.jpg",
+      "alt": "Front view of the white 2020 Ford Ranger Thunder double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28574540",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-thunder-5",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091975833-0.jpg",
+      "alt": "Dashboard and front seats of the 2020 Ford Ranger Thunder double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28574540",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-thunder-6",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091981278-0.jpg",
+      "alt": "Leather front seats of the 2020 Ford Ranger Thunder double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28574540",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-2",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-3.jpg",
+      "alt": "Rear three-quarter view, with canopy, of the white 2023 Isuzu D-Max double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28540488",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-3",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-5.jpg",
+      "alt": "Side view of the white 2023 Isuzu D-Max double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28540488",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-4",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-7.jpg",
+      "alt": "Dashboard and front seats of the 2023 Isuzu D-Max double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28540488",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-5",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-8.jpg",
+      "alt": "Front seats of the 2023 Isuzu D-Max double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28540488",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-6",
+      "src": "https://www.mutualmotors.co.za/stock/28540488/image-11.jpg",
+      "alt": "Rear seats of the 2023 Isuzu D-Max double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28540488",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-rangerxl-2",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-3.jpg",
+      "alt": "Rear three-quarter view of the red 2021 Ford Ranger XL double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28732717",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-rangerxl-3",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-4.jpg",
+      "alt": "Side view of the red 2021 Ford Ranger XL double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28732717",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-rangerxl-4",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-7.jpg",
+      "alt": "Front view of the red 2021 Ford Ranger XL double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28732717",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-rangerxl-5",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-9.jpg",
+      "alt": "Dashboard and front seats of the 2021 Ford Ranger XL double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28732717",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-rangerxl-6",
+      "src": "https://www.mutualmotors.co.za/stock/28732717/image-10.jpg",
+      "alt": "Front seats of the 2021 Ford Ranger XL double cab",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28732717",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796741771572-0.jpg",
+      "alt": "Rear three-quarter view of the white 2020 Toyota Fortuner 2.4GD-6",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792759",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796741773550-0.jpg",
+      "alt": "Side view of the white 2020 Toyota Fortuner 2.4GD-6",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792759",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-4",
+      "src": "https://www.mutualmotors.co.za/stock/28792759/image-16.jpg",
+      "alt": "Dashboard and front seats of the 2020 Toyota Fortuner 2.4GD-6",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792759",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-5",
+      "src": "https://www.mutualmotors.co.za/stock/28792759/image-17.jpg",
+      "alt": "Brown leather front seats of the 2020 Toyota Fortuner 2.4GD-6",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792759",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-6",
+      "src": "https://www.mutualmotors.co.za/stock/28792759/image-19.jpg",
+      "alt": "Brown leather rear seats of the 2020 Toyota Fortuner 2.4GD-6",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792759",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-2",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-2.jpg",
+      "alt": "Rear three-quarter view of the white 2019 Mercedes-Benz GLC 250d",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28791368",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-3",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-3.jpg",
+      "alt": "Side view of the white 2019 Mercedes-Benz GLC 250d",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28791368",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-4",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-5.jpg",
+      "alt": "Front view of the white 2019 Mercedes-Benz GLC 250d",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28791368",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-5",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-10.jpg",
+      "alt": "Dashboard and front seats of the 2019 Mercedes-Benz GLC 250d",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28791368",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-glc-6",
+      "src": "https://www.mutualmotors.co.za/stock/28791368/image-8.jpg",
+      "alt": "Front seats of the 2019 Mercedes-Benz GLC 250d",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28791368",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-mux-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650554794-0.jpg",
+      "alt": "Rear three-quarter view of the copper-brown 2021 Isuzu mu-X Onyx",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792779",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-mux-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650552647-0.jpg",
+      "alt": "Side view of the copper-brown 2021 Isuzu mu-X Onyx",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792779",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-mux-4",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650562473-0.jpg",
+      "alt": "Front view of the copper-brown 2021 Isuzu mu-X Onyx",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792779",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-mux-5",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650569571-0.jpg",
+      "alt": "Dashboard and front seats of the 2021 Isuzu mu-X Onyx",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792779",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-mux-6",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796650565991-0.jpg",
+      "alt": "Rear view of the copper-brown 2021 Isuzu mu-X Onyx",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792779",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-chr-2",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-2.jpg",
+      "alt": "Rear three-quarter view of the white 2022 Toyota C-HR",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28670816",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-chr-3",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-3.jpg",
+      "alt": "Side view of the white 2022 Toyota C-HR",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28670816",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-chr-4",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-14.jpg",
+      "alt": "Front view of the white 2022 Toyota C-HR",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28670816",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-chr-5",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-9.jpg",
+      "alt": "Dashboard and front seats of the 2022 Toyota C-HR",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28670816",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-chr-6",
+      "src": "https://www.mutualmotors.co.za/stock/28670816/image-10.jpg",
+      "alt": "Front seats of the 2022 Toyota C-HR",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28670816",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cruiser-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091794433-0.jpg",
+      "alt": "Rear three-quarter view of the blue 2021 Toyota Urban Cruiser",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28770425",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cruiser-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091785352-0.jpg",
+      "alt": "Side view of the blue 2021 Toyota Urban Cruiser",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28770425",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cruiser-4",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091790033-0.jpg",
+      "alt": "Front view of the blue 2021 Toyota Urban Cruiser",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28770425",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cruiser-5",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091800567-0.jpg",
+      "alt": "Dashboard and front seats of the 2021 Toyota Urban Cruiser",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28770425",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cruiser-6",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1795091797669-0.jpg",
+      "alt": "Rear view of the blue 2021 Toyota Urban Cruiser",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28770425",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-baleno-2",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-4.jpg",
+      "alt": "Rear three-quarter view of the white 2023 Suzuki Baleno",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28744306",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-baleno-3",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-3.jpg",
+      "alt": "Side view of the white 2023 Suzuki Baleno",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28744306",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-baleno-4",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-6.jpg",
+      "alt": "Front view of the white 2023 Suzuki Baleno",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28744306",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-baleno-5",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-9.jpg",
+      "alt": "Dashboard and front seats of the 2023 Suzuki Baleno",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28744306",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-baleno-6",
+      "src": "https://www.mutualmotors.co.za/stock/28744306/image-10.jpg",
+      "alt": "Front seats of the 2023 Suzuki Baleno",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28744306",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-2",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046125643-0.jpg",
+      "alt": "Rear three-quarter view of the white 2022 Suzuki Swift",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792775",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-3",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046113571-0.jpg",
+      "alt": "Side view of the white 2022 Suzuki Swift",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792775",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-4",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046115306-0.jpg",
+      "alt": "Front view of the white 2022 Suzuki Swift",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792775",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-5",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046133931-0.jpg",
+      "alt": "Dashboard and front seats of the 2022 Suzuki Swift",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792775",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-6",
+      "src": "https://pub-dd73f00b14684347a74938d7e51f288d.r2.dev/stock/upload-1796046126987-0.jpg",
+      "alt": "Rear view of the white 2022 Suzuki Swift",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28792775",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-figo-2",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-8.jpg",
+      "alt": "Rear three-quarter view of the silver 2016 Ford Figo sedan",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28693263",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-figo-3",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-5.jpg",
+      "alt": "Side view of the silver 2016 Ford Figo sedan",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28693263",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-figo-4",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-4.jpg",
+      "alt": "Front view of the silver 2016 Ford Figo sedan",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28693263",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-figo-5",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-9.jpg",
+      "alt": "Front seats and steering wheel of the 2016 Ford Figo sedan",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28693263",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-figo-6",
+      "src": "https://www.mutualmotors.co.za/stock/28693263/image-10.jpg",
+      "alt": "Front seats of the 2016 Ford Figo sedan",
+      "source": "client listing photo, https://www.mutualmotors.co.za/stock/28693263",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     }
   ]
 }

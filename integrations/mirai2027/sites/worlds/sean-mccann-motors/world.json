@@ -50,12 +50,92 @@
       "source": "https://seanmccannmotors.co.za/2022mercedesbenzc200white/"
     },
     {
+      "name": "c-merc-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/3-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2022 Mercedes-Benz C200",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022mercedesbenzc200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-merc-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/2-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2022 Mercedes-Benz C200",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022mercedesbenzc200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-merc-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/4-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2022 Mercedes-Benz C200",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022mercedesbenzc200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-merc-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/12-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the white 2022 Mercedes-Benz C200",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022mercedesbenzc200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-merc-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/11-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the white 2022 Mercedes-Benz C200, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022mercedesbenzc200white/",
+      "max": 1440
+    },
+    {
       "name": "c-audi",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-3.jpeg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "Pale silver 2025 Audi A1 Sportback hatchback, front three-quarter view",
       "source": "https://seanmccannmotors.co.za/2025audia1silver/"
+    },
+    {
+      "name": "c-audi-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/3-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the silver 2025 Audi A1 Sportback",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2025audia1silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-audi-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/2-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the silver 2025 Audi A1 Sportback",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2025audia1silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-audi-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/4-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the silver 2025 Audi A1 Sportback",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2025audia1silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-audi-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/11.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the silver 2025 Audi A1 Sportback",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2025audia1silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-audi-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/10-2048x1536.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the silver 2025 Audi A1 Sportback, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2025audia1silver/",
+      "max": 1440
     },
     {
       "name": "c-starlet",
@@ -66,12 +146,92 @@
       "source": "https://seanmccannmotors.co.za/2024toyotastarletwhite/"
     },
     {
+      "name": "c-starlet-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/3-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2024 Toyota Starlet",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024toyotastarletwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/2-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2024 Toyota Starlet",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024toyotastarletwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/4-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2024 Toyota Starlet",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024toyotastarletwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/10-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the white 2024 Toyota Starlet",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024toyotastarletwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-starlet-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/11-2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the white 2024 Toyota Starlet, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024toyotastarletwhite/",
+      "max": 1440
+    },
+    {
       "name": "c-micra",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-4.jpg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "Orange 2019 Nissan Micra hatchback, front three-quarter view, under a blue sky",
       "source": "https://seanmccannmotors.co.za/2019nissanmicraorange/"
+    },
+    {
+      "name": "c-micra-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/3-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the orange 2019 Nissan Micra",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019nissanmicraorange/",
+      "max": 1440
+    },
+    {
+      "name": "c-micra-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/2-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the orange 2019 Nissan Micra",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019nissanmicraorange/",
+      "max": 1440
+    },
+    {
+      "name": "c-micra-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/4-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the orange 2019 Nissan Micra",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019nissanmicraorange/",
+      "max": 1440
+    },
+    {
+      "name": "c-micra-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/11-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the orange 2019 Nissan Micra",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019nissanmicraorange/",
+      "max": 1440
+    },
+    {
+      "name": "c-micra-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/10-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the orange 2019 Nissan Micra, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019nissanmicraorange/",
+      "max": 1440
     },
     {
       "name": "c-grandland",
@@ -82,12 +242,92 @@
       "source": "https://seanmccannmotors.co.za/2024opelgrandlandwhite/"
     },
     {
+      "name": "c-grandland-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/3.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2024 Opel Grandland",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024opelgrandlandwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-grandland-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/2.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2024 Opel Grandland",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024opelgrandlandwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-grandland-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2024 Opel Grandland",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024opelgrandlandwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-grandland-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/12.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the white 2024 Opel Grandland",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024opelgrandlandwhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-grandland-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/12/10.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the white 2024 Opel Grandland, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024opelgrandlandwhite/",
+      "max": 1440
+    },
+    {
       "name": "c-xuv700",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1-4.jpg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "Silver 2023 Mahindra XUV700 SUV, front three-quarter view",
       "source": "https://seanmccannmotors.co.za/2023mahindraxuv700silver/"
+    },
+    {
+      "name": "c-xuv700-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/3-2.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the silver 2023 Mahindra XUV700",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2023mahindraxuv700silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-xuv700-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/2-3.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the silver 2023 Mahindra XUV700",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2023mahindraxuv700silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-xuv700-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/4-3.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the silver 2023 Mahindra XUV700",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2023mahindraxuv700silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-xuv700-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/10-3.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the silver 2023 Mahindra XUV700",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2023mahindraxuv700silver/",
+      "max": 1440
+    },
+    {
+      "name": "c-xuv700-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/11-3.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the silver 2023 Mahindra XUV700, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2023mahindraxuv700silver/",
+      "max": 1440
     },
     {
       "name": "c-magnite",
@@ -98,12 +338,92 @@
       "source": "https://seanmccannmotors.co.za/2024nissanmagniteblack/"
     },
     {
+      "name": "c-magnite-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/3-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the black 2024 Nissan Magnite Kuro",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024nissanmagniteblack/",
+      "max": 1440
+    },
+    {
+      "name": "c-magnite-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/2-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the black 2024 Nissan Magnite Kuro",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024nissanmagniteblack/",
+      "max": 1440
+    },
+    {
+      "name": "c-magnite-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/4-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the black 2024 Nissan Magnite Kuro",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024nissanmagniteblack/",
+      "max": 1440
+    },
+    {
+      "name": "c-magnite-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/11-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the black 2024 Nissan Magnite Kuro",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024nissanmagniteblack/",
+      "max": 1440
+    },
+    {
+      "name": "c-magnite-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/10-1.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the black 2024 Nissan Magnite Kuro, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2024nissanmagniteblack/",
+      "max": 1440
+    },
+    {
       "name": "c-discovery",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/1-3.jpeg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "Silver 2020 Land Rover Discovery Sport SUV, front three-quarter view",
       "source": "https://seanmccannmotors.co.za/2020landroverdiscoverysilver/"
+    },
+    {
+      "name": "c-discovery-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/7-3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the silver 2020 Land Rover Discovery Sport",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2020landroverdiscoverysilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-discovery-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/2-3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the silver 2020 Land Rover Discovery Sport",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2020landroverdiscoverysilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-discovery-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/4-3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the silver 2020 Land Rover Discovery Sport",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2020landroverdiscoverysilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-discovery-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/12-3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the silver 2020 Land Rover Discovery Sport",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2020landroverdiscoverysilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-discovery-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/11-3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the silver 2020 Land Rover Discovery Sport, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2020landroverdiscoverysilver/",
+      "max": 1440
     },
     {
       "name": "c-amarok",
@@ -114,12 +434,92 @@
       "source": "https://seanmccannmotors.co.za/2022vwamarokgrey/"
     },
     {
+      "name": "c-amarok-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/3-7.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the grey 2022 VW Amarok",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022vwamarokgrey/",
+      "max": 1440
+    },
+    {
+      "name": "c-amarok-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/2-7.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the grey 2022 VW Amarok",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022vwamarokgrey/",
+      "max": 1440
+    },
+    {
+      "name": "c-amarok-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/4-7.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the grey 2022 VW Amarok",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022vwamarokgrey/",
+      "max": 1440
+    },
+    {
+      "name": "c-amarok-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/11-7.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the grey 2022 VW Amarok",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022vwamarokgrey/",
+      "max": 1440
+    },
+    {
+      "name": "c-amarok-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/06/12-7.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the grey 2022 VW Amarok, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2022vwamarokgrey/",
+      "max": 1440
+    },
+    {
       "name": "c-ranger",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/1.jpeg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "Silver 2019 Ford Ranger Wildtrak double cab bakkie with a canopy and dark alloy wheels",
       "source": "https://seanmccannmotors.co.za/2019fordrangerdcsilver/"
+    },
+    {
+      "name": "c-ranger-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/3.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the silver 2019 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019fordrangerdcsilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/2.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the silver 2019 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019fordrangerdcsilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/4.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the silver 2019 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019fordrangerdcsilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/12.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the silver 2019 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019fordrangerdcsilver/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/10.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Interior of the silver 2019 Ford Ranger Wildtrak, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2019fordrangerdcsilver/",
+      "max": 1440
     },
     {
       "name": "c-jac",
@@ -130,12 +530,92 @@
       "source": "https://seanmccannmotors.co.za/2026jacx200white/"
     },
     {
+      "name": "c-jac-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/3-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2026 JAC X200 dropside",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2026jacx200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-jac-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/2-5.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2026 JAC X200 dropside",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2026jacx200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-jac-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/4-5.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2026 JAC X200 dropside",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2026jacx200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-jac-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/10-5.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Cab interior of the white 2026 JAC X200 dropside, seen through the open passenger door",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2026jacx200white/",
+      "max": 1440
+    },
+    {
+      "name": "c-jac-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/11/11-5.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Driver's seat and steering wheel of the white 2026 JAC X200 dropside",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2026jacx200white/",
+      "max": 1440
+    },
+    {
       "name": "c-caravelle",
       "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/0-1.jpg",
       "max": 960,
       "sizes": "(min-width: 1240px) 25vw, (min-width: 980px) 33vw, (min-width: 700px) 50vw, 100vw",
       "alt": "White 2021 Volkswagen T6.1 Caravelle people carrier, front three-quarter view",
       "source": "https://seanmccannmotors.co.za/2021vwcaravellewhite/"
+    },
+    {
+      "name": "c-caravelle-2",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/4-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2021 VW T6.1 Caravelle",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2021vwcaravellewhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-caravelle-3",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/2-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2021 VW T6.1 Caravelle",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2021vwcaravellewhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-caravelle-4",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/3-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2021 VW T6.1 Caravelle with the sliding door open",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2021vwcaravellewhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-caravelle-5",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/12-2.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, steering wheel and front seats of the white 2021 VW T6.1 Caravelle",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2021vwcaravellewhite/",
+      "max": 1440
+    },
+    {
+      "name": "c-caravelle-6",
+      "src": "https://seanmccannmotors.co.za/wp-content/uploads/2026/10/13-4.jpg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Driver's seat and steering wheel of the white 2021 VW T6.1 Caravelle",
+      "source": "client listing photo, https://seanmccannmotors.co.za/2021vwcaravellewhite/",
+      "max": 1440
     },
     {
       "name": "why",

@@ -183,6 +183,486 @@
         "right": 0.06
       },
       "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573"
+    },
+    {
+      "name": "c4098-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG2.jpg",
+      "alt": "The white 2024 Haval Jolion 1.5 Hybrid Luxury from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4098-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG5.jpg",
+      "alt": "The white 2024 Haval Jolion 1.5 Hybrid Luxury from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4098-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2024 Haval Jolion 1.5 Hybrid Luxury",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4098-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Jolion Hybrid",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4098-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4098/4098-LG3.jpg",
+      "alt": "The white 2024 Haval Jolion 1.5 Hybrid Luxury head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Haval-Jolion-1-5-Hybrid-Luxury-DHT-4098",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4972-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG2.jpg",
+      "alt": "The white 2023 BMW 320d M Sport from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4972-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG5.jpg",
+      "alt": "The white 2023 BMW 320d M Sport from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4972-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2023 BMW 320d M Sport",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4972-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the 320d M Sport",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c4972-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/4972/4972-LG3.jpg",
+      "alt": "The white 2023 BMW 320d M Sport head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-BMW-3-Series-320D-M-Sport-Auto--G20--4972",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5422-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG2.jpg",
+      "alt": "The black 2023 Volkswagen Polo GTI from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5422-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG5.jpg",
+      "alt": "The black 2023 Volkswagen Polo GTI from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5422-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG6.jpg",
+      "alt": "Dashboard and front seats of the black 2023 Volkswagen Polo GTI",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5422-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Polo GTI",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5422-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5422/5422-LG3.jpg",
+      "alt": "The black 2023 Volkswagen Polo GTI head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Volkswagen-Polo-2-0-GTI-DSG--147KW--5422",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5573-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG2.jpg",
+      "alt": "The white 2024 Ford Ranger Raptor from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5573-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG5.jpg",
+      "alt": "The white 2024 Ford Ranger Raptor from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5573-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2024 Ford Ranger Raptor",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5573-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Ranger Raptor",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5573-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5573/5573-LG3.jpg",
+      "alt": "The white 2024 Ford Ranger Raptor head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Ford-Ranger-Raptor-3-0-Bi-Turbo-Ecoboost-Double-Cab-4WD-10AT-5573",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5753-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG2.jpg",
+      "alt": "The white 2023 Toyota Hilux 2.4 GD-6 Raider single cab from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5753-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG5.jpg",
+      "alt": "The white 2023 Toyota Hilux 2.4 GD-6 Raider single cab from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5753-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG6.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Hilux Raider",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5753-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG3.jpg",
+      "alt": "The white 2023 Toyota Hilux 2.4 GD-6 Raider single cab head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5753-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5753/5753-LG7.jpg",
+      "alt": "Instrument cluster of the Hilux Raider, odometer reading 115,930 km",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Hilux-2-4-GD-6-Raider-4x4-Single-Cab-5753",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5785-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG2.jpg",
+      "alt": "The white 2024 Toyota Corolla Quest 1.8 from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5785-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG5.jpg",
+      "alt": "The white 2024 Toyota Corolla Quest 1.8 from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5785-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2024 Toyota Corolla Quest 1.8",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5785-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Corolla Quest",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5785-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5785/5785-LG3.jpg",
+      "alt": "The white 2024 Toyota Corolla Quest 1.8 head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Quest-1-8-5785",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5857-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG2.jpg",
+      "alt": "The white 2024 Toyota Corolla Cross 1.8 XS from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5857-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG5.jpg",
+      "alt": "The white 2024 Toyota Corolla Cross 1.8 XS from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5857-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2024 Toyota Corolla Cross 1.8 XS",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5857-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Corolla Cross",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5857-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5857/5857-LG3.jpg",
+      "alt": "The white 2024 Toyota Corolla Cross 1.8 XS head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Toyota-Corolla-Cross-1-8-XS-5857",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5859-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG2.jpg",
+      "alt": "The white 2024 Hyundai Grand i10 1.0 Motion from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5859-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG5.jpg",
+      "alt": "Dashboard and front seats of the white 2024 Hyundai Grand i10 1.0 Motion",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5859-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG6.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Grand i10",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5859-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG3.jpg",
+      "alt": "The white 2024 Hyundai Grand i10 1.0 Motion head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5859-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5859/5859-LG4.jpg",
+      "alt": "The other side of the white 2024 Hyundai Grand i10 1.0 Motion, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2024-Hyundai-i10-Grand-1-0-Motion-5859",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5889-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG2.jpg",
+      "alt": "The silver 2025 Toyota Hilux Legend 55 from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5889-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG5.jpg",
+      "alt": "The silver 2025 Toyota Hilux Legend 55 from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5889-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG6.jpg",
+      "alt": "Dashboard and front seats of the silver 2025 Toyota Hilux Legend 55",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5889-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Hilux Legend 55",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5889-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5889/5889-LG3.jpg",
+      "alt": "The silver 2025 Toyota Hilux Legend 55 head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Toyota-Hilux-2-8-GD-6-Legend-55-Auto-Double-Cab-5889",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5898-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG2.jpg",
+      "alt": "The white 2023 Isuzu D-Max V-Cross from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5898-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG5.jpg",
+      "alt": "The white 2023 Isuzu D-Max V-Cross from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5898-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2023 Isuzu D-Max V-Cross",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5898-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the D-Max V-Cross",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5898-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5898/5898-LG3.jpg",
+      "alt": "The white 2023 Isuzu D-Max V-Cross head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Isuzu-D-Max-3-0-Ddi-V-Cross-HR-4X4-Auto-Double-Cab-5898",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5906-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG2.jpg",
+      "alt": "The white 2025 Kia Pegas 1.4 EX from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5906-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG5.jpg",
+      "alt": "The white 2025 Kia Pegas 1.4 EX from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5906-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG6.jpg",
+      "alt": "Dashboard and front seats of the white 2025 Kia Pegas 1.4 EX",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5906-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Pegas",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5906-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5906/5906-LG3.jpg",
+      "alt": "The white 2025 Kia Pegas 1.4 EX head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2025-Kia-Pegas-1-4-EX-5906",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5964-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG2.jpg",
+      "alt": "The grey 2023 Toyota Fortuner 2.8 GD-6 from the side, under the APC Cars sign",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5964-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG5.jpg",
+      "alt": "The grey 2023 Toyota Fortuner 2.8 GD-6 from behind, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5964-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG6.jpg",
+      "alt": "Dashboard and front seats of the grey 2023 Toyota Fortuner 2.8 GD-6",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5964-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG7.jpg",
+      "alt": "Driver's seat, steering wheel and gear lever of the Fortuner",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c5964-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/9201/5964/5964-LG3.jpg",
+      "alt": "The grey 2023 Toyota Fortuner 2.8 GD-6 head-on, in the APC Cars showroom",
+      "source": "client stock listing https://apccarsales.co.za/index.html?displayusedvehicledetails=2023-Toyota-Fortuner-2-8-GD-6-Raised-Body-Auto-5964",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     }
   ]
 }

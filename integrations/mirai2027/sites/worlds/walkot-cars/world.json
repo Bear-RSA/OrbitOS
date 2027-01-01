@@ -111,12 +111,92 @@
       "source": "listing https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/"
     },
     {
+      "name": "c-hilux-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52122027.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the bronze 2023 Toyota Hilux 2.8GD-6 Legend",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52122004.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the bronze 2023 Toyota Hilux 2.8GD-6 Legend",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52122082.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the bronze 2023 Toyota Hilux 2.8GD-6 Legend",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52122010.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the bronze 2023 Toyota Hilux 2.8GD-6 Legend",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52121992.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the bronze 2023 Toyota Hilux 2.8GD-6 Legend",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-hilux-2-8gd-6-double-cab-legend-auto-2023/",
+      "max": 1440
+    },
+    {
       "name": "c-ranger",
       "src": "https://walkot.co.za/wp-content/uploads/2026/09/50211519.jpeg",
       "alt": "A grey Ford Ranger Wildtrak double cab, front three-quarter view, in the Walkot photo bay",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/"
+    },
+    {
+      "name": "c-ranger-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/50211477.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear of the grey 2023 Ford Ranger Wildtrak, with the roller shutter closed over the load bin",
+      "source": "client listing photo, https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/50211501.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard, touchscreen and front seats of the grey 2023 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/50211530.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front grille and headlight of the grey 2023 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/50211428.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Engine bay of the grey 2023 Ford Ranger Wildtrak",
+      "source": "client listing photo, https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-ranger-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/50211538.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Load bin of the grey 2023 Ford Ranger Wildtrak under the roller shutter",
+      "source": "client listing photo, https://walkot.co.za/listing/ford-ranger-2-0bi-turbo-double-cab-4x4-wildtrak-2023/",
+      "max": 1440
     },
     {
       "name": "c-dmax",
@@ -127,12 +207,92 @@
       "source": "listing https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/"
     },
     {
+      "name": "c-dmax-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53115739.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2023 Isuzu D-Max LS",
+      "source": "client listing photo, https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53115774.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2023 Isuzu D-Max LS",
+      "source": "client listing photo, https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53115745.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2023 Isuzu D-Max LS",
+      "source": "client listing photo, https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53115714.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the white 2023 Isuzu D-Max LS",
+      "source": "client listing photo, https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53115730.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the white 2023 Isuzu D-Max LS",
+      "source": "client listing photo, https://walkot.co.za/listing/isuzu-d-max-1-9td-double-cab-ls-auto-2023/",
+      "max": 1440
+    },
+    {
       "name": "c-fortuner",
       "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035167.jpeg",
       "alt": "A white Toyota Fortuner with a nudge bar on the showroom floor",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/"
+    },
+    {
+      "name": "c-fortuner-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035221.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2017 Toyota Fortuner 2.8GD-6",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035206.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2017 Toyota Fortuner 2.8GD-6",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035290.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear view of the white 2017 Toyota Fortuner 2.8GD-6",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035319.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the white 2017 Toyota Fortuner 2.8GD-6",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/",
+      "max": 1440
+    },
+    {
+      "name": "c-fortuner-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53035341.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the white 2017 Toyota Fortuner 2.8GD-6",
+      "source": "client listing photo, https://walkot.co.za/listing/toyota-fortuner-2-8gd-6-4x4-auto-2017/",
+      "max": 1440
     },
     {
       "name": "c-x3",
@@ -143,12 +303,92 @@
       "source": "listing https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/"
     },
     {
+      "name": "c-x3-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058347.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2021 BMW X3 xDrive20d M Sport",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/",
+      "max": 1440
+    },
+    {
+      "name": "c-x3-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058398.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2021 BMW X3 xDrive20d M Sport",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/",
+      "max": 1440
+    },
+    {
+      "name": "c-x3-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058411.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2021 BMW X3 xDrive20d M Sport",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/",
+      "max": 1440
+    },
+    {
+      "name": "c-x3-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058321.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear view of the white 2021 BMW X3 xDrive20d M Sport",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/",
+      "max": 1440
+    },
+    {
+      "name": "c-x3-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51058461.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front corner, headlight and alloy wheel of the white 2021 BMW X3 xDrive20d M Sport",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-x3-xdrive20d-m-sport-2021/",
+      "max": 1440
+    },
+    {
       "name": "c-tiguan",
       "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724400.jpeg",
       "alt": "A silver Volkswagen Tiguan in the Walkot photo bay",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/"
+    },
+    {
+      "name": "c-tiguan-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724417.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the silver 2019 Volkswagen Tiguan",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/",
+      "max": 1440
+    },
+    {
+      "name": "c-tiguan-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724371.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the silver 2019 Volkswagen Tiguan",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/",
+      "max": 1440
+    },
+    {
+      "name": "c-tiguan-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724411.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the silver 2019 Volkswagen Tiguan",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/",
+      "max": 1440
+    },
+    {
+      "name": "c-tiguan-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724445.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the silver 2019 Volkswagen Tiguan",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/",
+      "max": 1440
+    },
+    {
+      "name": "c-tiguan-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/09/50724357.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the silver 2019 Volkswagen Tiguan",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-tiguan-1-4tsi-trendline-auto-2019/",
+      "max": 1440
     },
     {
       "name": "c-jolion",
@@ -159,12 +399,92 @@
       "source": "listing https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/"
     },
     {
+      "name": "c-jolion-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365627.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the red 2022 Haval Jolion",
+      "source": "client listing photo, https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365648.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the red 2022 Haval Jolion",
+      "source": "client listing photo, https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365638.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear view of the red 2022 Haval Jolion",
+      "source": "client listing photo, https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365652.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the red 2022 Haval Jolion",
+      "source": "client listing photo, https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/11/52365634.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the red 2022 Haval Jolion",
+      "source": "client listing photo, https://walkot.co.za/listing/haval-jolion-1-5t-city-2022/",
+      "max": 1440
+    },
+    {
       "name": "c-polo",
       "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034397.jpeg",
       "alt": "A Volkswagen Polo hatch with black wheels on the showroom floor",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/"
+    },
+    {
+      "name": "c-polo-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034442.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the grey 2018 Volkswagen Polo hatch",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034421.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the grey 2018 Volkswagen Polo hatch",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034467.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear view of the grey 2018 Volkswagen Polo hatch",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034480.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the grey 2018 Volkswagen Polo hatch",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-polo-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53034497.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the grey 2018 Volkswagen Polo hatch",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-hatch-1-0tsi-comfortline-2018/",
+      "max": 1440
     },
     {
       "name": "c-vivo",
@@ -175,12 +495,84 @@
       "source": "listing https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/"
     },
     {
+      "name": "c-vivo-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762838.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the grey 2023 Volkswagen Polo Vivo",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762933.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the grey 2023 Volkswagen Polo Vivo",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762941.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the grey 2023 Volkswagen Polo Vivo",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762857.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the grey 2023 Volkswagen Polo Vivo",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/07/48762973.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the grey 2023 Volkswagen Polo Vivo",
+      "source": "client listing photo, https://walkot.co.za/listing/volkswagen-polo-vivo-hatch-1-4-trendline-2023/",
+      "max": 1440
+    },
+    {
       "name": "c-ignis",
       "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002280.jpeg",
       "alt": "An orange Suzuki Ignis with a black roof in the Walkot photo bay",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/"
+    },
+    {
+      "name": "c-ignis-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002258.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the orange 2018 Suzuki Ignis",
+      "source": "client listing photo, https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-ignis-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002404.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the orange 2018 Suzuki Ignis",
+      "source": "client listing photo, https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-ignis-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002298.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the orange 2018 Suzuki Ignis",
+      "source": "client listing photo, https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-ignis-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/53002320.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the orange 2018 Suzuki Ignis",
+      "source": "client listing photo, https://walkot.co.za/listing/suzuki-ignis-1-2-glx-auto-2018/",
+      "max": 1440
     },
     {
       "name": "c-c200",
@@ -191,12 +583,92 @@
       "source": "listing https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/"
     },
     {
+      "name": "c-c200-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853787.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the white 2020 Mercedes-Benz C200 AMG Line",
+      "source": "client listing photo, https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853713.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the white 2020 Mercedes-Benz C200 AMG Line",
+      "source": "client listing photo, https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853750.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the white 2020 Mercedes-Benz C200 AMG Line",
+      "source": "client listing photo, https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853736.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the white 2020 Mercedes-Benz C200 AMG Line",
+      "source": "client listing photo, https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/",
+      "max": 1440
+    },
+    {
+      "name": "c-c200-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/12/52853783.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the white 2020 Mercedes-Benz C200 AMG Line",
+      "source": "client listing photo, https://walkot.co.za/listing/mercedes-benz-c-class-c200-amg-line-2020/",
+      "max": 1440
+    },
+    {
       "name": "c-bmw320",
       "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675476.jpeg",
       "alt": "A dark grey BMW 320i Edition M Sport Shadow sedan in the Walkot photo bay",
       "sizes": "(min-width: 1180px) 30vw, (min-width: 700px) 46vw, 100vw",
       "max": 960,
       "source": "listing https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/"
+    },
+    {
+      "name": "c-bmw320-2",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675544.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Rear three-quarter view of the dark grey 2018 BMW 320i Edition M Sport Shadow",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw320-3",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675528.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Side view of the dark grey 2018 BMW 320i Edition M Sport Shadow",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw320-4",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675534.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front view of the dark grey 2018 BMW 320i Edition M Sport Shadow",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw320-5",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675475.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Dashboard and steering wheel of the dark grey 2018 BMW 320i Edition M Sport Shadow",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw320-6",
+      "src": "https://walkot.co.za/wp-content/uploads/2026/10/51675478.jpeg",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "alt": "Front seats of the dark grey 2018 BMW 320i Edition M Sport Shadow",
+      "source": "client listing photo, https://walkot.co.za/listing/bmw-3-series-320i-edition-m-sport-shadow-2018/",
+      "max": 1440
     }
   ]
 }

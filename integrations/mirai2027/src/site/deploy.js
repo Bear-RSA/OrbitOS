@@ -5,8 +5,9 @@
  *
  *   node src/site/deploy.js <slug> [<slug> ...]
  *
- * Copies sites-dist/<slug> (minus the slider source PNG) into deploy/<slug>-preview,
- * runs `vercel deploy --prod --yes`, checks the public URL answers 200 with the concept
+ * Copies sites-dist/<slug> (minus the slider source PNG) into a staging folder outside the
+ * git repo (MIRAI_STAGE, default <tmp>/mirai-deploy/<slug>-preview) with the project link kept in
+ * deploy/<slug>-preview/.vercel, runs `vercel deploy --prod --yes --archive=tgz`, checks the public URL answers 200 with the concept
  * bar and noindex in place, and records the result in sites-dist/deployments.json.
  */
 const fs = require('fs');
@@ -17,6 +18,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'sites-dist');
 const DEPLOY = path.join(ROOT, 'deploy');
 const LOG = path.join(DIST, 'deployments.json');
+const STAGE = process.env.MIRAI_STAGE || path.join(require('os').tmpdir(), 'mirai-deploy');
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -45,15 +47,22 @@ async function check(url) {
     if (!fs.existsSync(path.join(src, 'index.html'))) { console.error(`! ${slug}: not built`); continue; }
     let name = `${slug}-preview`;
     try { name = JSON.parse(fs.readFileSync(path.join(ROOT, 'sites', slug + '.json'), 'utf8')).deployName || name; } catch {}
-    const dir = path.join(DEPLOY, name);
+    // Stage outside the git repo: a folder inside it makes the CLI connect each new project to the repo,
+    // so every push to main would build every preview. deploy/<name>/.vercel keeps the project link between runs.
+    const keep = path.join(DEPLOY, name, '.vercel');
+    const dir = path.join(STAGE, name);
+    fs.rmSync(dir, { recursive: true, force: true });
     copyDir(src, dir);
+    if (fs.existsSync(keep)) copyDir(keep, path.join(dir, '.vercel'));
     // the global CLI if installed, else npx (VERCEL_BIN overrides)
     const hasGlobal = (() => { try { execFileSync(process.platform === 'win32' ? 'where' : 'which', ['vercel'], { stdio: 'ignore' }); return true; } catch { return false; } })();
     const vercel = process.env.VERCEL_BIN || (hasGlobal ? (process.platform === 'win32' ? 'vercel.cmd' : 'vercel') : 'npx --yes vercel@latest');
     let out = '';
     try {
-      out = execFileSync(vercel, ['deploy', '--prod', '--yes'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });   // run inside the folder: the project path has spaces
-    } catch (e) { out = (e.stdout || '') + (e.stderr || ''); console.error(`! ${slug}: deploy failed\n${out}`); continue; }
+      // --archive=tgz uploads one file per site, not one per image (Hobby allows 5000 file uploads a day)
+      out = execFileSync(vercel, ['deploy', '--prod', '--yes', '--archive=tgz'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });   // run inside the folder: the project path has spaces
+    } catch (e) { out = (e.stdout || '') + (e.stderr || ''); console.log(`! ${slug}: deploy failed`); console.error(out); process.exitCode = 1; continue; }
+    if (fs.existsSync(path.join(dir, '.vercel'))) copyDir(path.join(dir, '.vercel'), keep);
     // the stable production alias is <project>.vercel.app; fall back to the deployment URL
     const alias = `https://${name}.vercel.app`;
     const deployment = (out.match(/https:\/\/[^\s]+\.vercel\.app/g) || []).pop();

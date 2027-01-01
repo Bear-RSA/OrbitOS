@@ -57,6 +57,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/"
     },
     {
+      "name": "c-tucson-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b8bab3237c91.jpg",
+      "alt": "Rear three-quarter view of the grey 2023 Hyundai Tucson 2.0 Elite",
+      "source": "client photo, actionmotorssa.co.za media library (id 4575, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tucson-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-5b6353a4f822.jpg",
+      "alt": "Side view of the grey 2023 Hyundai Tucson 2.0 Elite",
+      "source": "client photo, actionmotorssa.co.za media library (id 4580, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tucson-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-56837a83cfdd.jpg",
+      "alt": "Dashboard and steering wheel of the 2023 Hyundai Tucson 2.0 Elite",
+      "source": "client photo, actionmotorssa.co.za media library (id 4582, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tucson-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-5b9ac5a92ca5.jpg",
+      "alt": "Rear of the grey 2023 Hyundai Tucson 2.0 Elite",
+      "source": "client photo, actionmotorssa.co.za media library (id 4578, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-tucson-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-bf4fac0ac10c.jpg",
+      "alt": "Alloy wheel of the grey 2023 Hyundai Tucson 2.0 Elite",
+      "source": "client photo, actionmotorssa.co.za media library (id 4576, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-tucson-2-0-elite-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-cc",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fae1f3c4966f.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -64,6 +104,46 @@
       "alt": "White 2024 Toyota Corolla Cross XR Hybrid on the cobbled yard",
       "focus": "46% 62%",
       "source": "listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/"
+    },
+    {
+      "name": "c-cc-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-d61ff338197e.jpg",
+      "alt": "Side view of the white 2024 Toyota Corolla Cross 1.8 XR Hybrid",
+      "source": "client photo, actionmotorssa.co.za media library (id 3898, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cc-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-4d2c5a5260ff.jpg",
+      "alt": "Rear of the white 2024 Toyota Corolla Cross 1.8 XR Hybrid",
+      "source": "client photo, actionmotorssa.co.za media library (id 3901, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cc-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-445e082045bc.jpg",
+      "alt": "Dashboard and steering wheel of the 2024 Toyota Corolla Cross 1.8 XR Hybrid",
+      "source": "client photo, actionmotorssa.co.za media library (id 3907, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cc-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-5ae798b8b680.jpg",
+      "alt": "Rear seats of the 2024 Toyota Corolla Cross 1.8 XR Hybrid",
+      "source": "client photo, actionmotorssa.co.za media library (id 3908, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cc-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-0f7f5e6d26f6.jpg",
+      "alt": "XR Hybrid badge on the white 2024 Toyota Corolla Cross 1.8 XR Hybrid",
+      "source": "client photo, actionmotorssa.co.za media library (id 3905, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-corolla-cross-1-8-xr-hybrid/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-dmax",
@@ -75,6 +155,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/"
     },
     {
+      "name": "c-dmax-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-1a6da5879c08.jpg",
+      "alt": "Rear three-quarter view of the white 2021 Isuzu D-Max 250 HO Hi-Rider double cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4488, same car as listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-61eb4d6b5c21.jpg",
+      "alt": "Side view of the white 2021 Isuzu D-Max 250 HO Hi-Rider double cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4486, same car as listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-daacfa630f2a.jpg",
+      "alt": "Dashboard and steering wheel of the 2021 Isuzu D-Max 250 HO Hi-Rider double cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4490, same car as listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-0076a83c3ac5.jpg",
+      "alt": "Rear seats of the 2021 Isuzu D-Max 250 HO Hi-Rider double cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4492, same car as listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-dmax-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-96c5c63515fd.jpg",
+      "alt": "Side of the white 2021 Isuzu D-Max 250 HO Hi-Rider double cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4494, same car as listing https://actionmotorssa.co.za/listing/2021-isuzu-d-max-250-ho-hi-rider-4x4-double-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-cla",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b4b39d13391f.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -82,6 +202,46 @@
       "alt": "Grey 2018 Mercedes-Benz CLA 220d on the cobbled yard",
       "focus": "49% 60%",
       "source": "listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/"
+    },
+    {
+      "name": "c-cla-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-8ab36ab0523f.jpg",
+      "alt": "Rear three-quarter view of the grey 2018 Mercedes-Benz CLA 220d",
+      "source": "client photo, actionmotorssa.co.za media library (id 3884, same car as listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cla-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-d3076bb9c3bd.jpg",
+      "alt": "Side view of the grey 2018 Mercedes-Benz CLA 220d",
+      "source": "client photo, actionmotorssa.co.za media library (id 3883, same car as listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cla-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b32f34c97b3e.jpg",
+      "alt": "Dashboard and steering wheel of the 2018 Mercedes-Benz CLA 220d",
+      "source": "client photo, actionmotorssa.co.za media library (id 3889, same car as listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cla-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-a518c4fc410a.jpg",
+      "alt": "Panoramic roof of the grey 2018 Mercedes-Benz CLA 220d",
+      "source": "client photo, actionmotorssa.co.za media library (id 3893, same car as listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-cla-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f4df56ec30d4.jpg",
+      "alt": "Alloy wheel of the grey 2018 Mercedes-Benz CLA 220d",
+      "source": "client photo, actionmotorssa.co.za media library (id 3886, same car as listing https://actionmotorssa.co.za/listing/2018-mercedes-benz-cla-220d-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-jolion",
@@ -93,6 +253,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/"
     },
     {
+      "name": "c-jolion-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fb798ba6fed6.jpg",
+      "alt": "Rear three-quarter view of the black 2024 Haval Jolion 1.5T Luxury",
+      "source": "client photo, actionmotorssa.co.za media library (id 4923, same car as listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-897ff1d99ea1.jpg",
+      "alt": "Side view of the black 2024 Haval Jolion 1.5T Luxury",
+      "source": "client photo, actionmotorssa.co.za media library (id 4920, same car as listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-af62406f14f1.jpg",
+      "alt": "Dashboard and steering wheel of the 2024 Haval Jolion 1.5T Luxury",
+      "source": "client photo, actionmotorssa.co.za media library (id 4930, same car as listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fc58c3dea32a.jpg",
+      "alt": "Front seats of the 2024 Haval Jolion 1.5T Luxury",
+      "source": "client photo, actionmotorssa.co.za media library (id 4934, same car as listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-jolion-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9f82fb0a6037.jpg",
+      "alt": "Rear of the black 2024 Haval Jolion 1.5T Luxury",
+      "source": "client photo, actionmotorssa.co.za media library (id 4924, same car as listing https://actionmotorssa.co.za/listing/2024-haval-jolion-1-5t-luxury-dct/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-bmw3",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-bba3187ced82.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -100,6 +300,46 @@
       "alt": "Silver 2019 BMW 320i Sport Line on the yard",
       "focus": "46% 62%",
       "source": "listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/"
+    },
+    {
+      "name": "c-bmw3-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-3d56511c87e9.jpg",
+      "alt": "Rear three-quarter view of the silver 2019 BMW 320i Sport Line",
+      "source": "client photo, actionmotorssa.co.za media library (id 3968, same car as listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw3-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-c156222bd647.jpg",
+      "alt": "Side view of the silver 2019 BMW 320i Sport Line",
+      "source": "client photo, actionmotorssa.co.za media library (id 3964, same car as listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw3-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-cf10714bbc73.jpg",
+      "alt": "Dashboard and steering wheel of the 2019 BMW 320i Sport Line",
+      "source": "client photo, actionmotorssa.co.za media library (id 3973, same car as listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw3-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f69e282fc713.jpg",
+      "alt": "Rear seats of the 2019 BMW 320i Sport Line",
+      "source": "client photo, actionmotorssa.co.za media library (id 3975, same car as listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-bmw3-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-7b771b59373d.jpg",
+      "alt": "Rear of the silver 2019 BMW 320i Sport Line",
+      "source": "client photo, actionmotorssa.co.za media library (id 3967, same car as listing https://actionmotorssa.co.za/listing/2019-bmw-3-series-320i-sport-line-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-quantum",
@@ -111,6 +351,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/"
     },
     {
+      "name": "c-quantum-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f14988bbb737.jpg",
+      "alt": "Rear three-quarter view of the white 2019 Toyota Quantum 2.5 D-4D 14-seater",
+      "source": "client photo, actionmotorssa.co.za media library (id 4880, same car as listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-quantum-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-7f71152614eb.jpg",
+      "alt": "Side view of the white 2019 Toyota Quantum 2.5 D-4D 14-seater",
+      "source": "client photo, actionmotorssa.co.za media library (id 4879, same car as listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-quantum-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-fadd47f92c95.jpg",
+      "alt": "Dashboard and steering wheel of the 2019 Toyota Quantum 2.5 D-4D 14-seater",
+      "source": "client photo, actionmotorssa.co.za media library (id 4884, same car as listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-quantum-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-1780d14535d8.jpg",
+      "alt": "Passenger seats in the 2019 Toyota Quantum 2.5 D-4D 14-seater",
+      "source": "client photo, actionmotorssa.co.za media library (id 4889, same car as listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-quantum-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-29c8e0fabd23.jpg",
+      "alt": "Front three-quarter view of the white 2019 Toyota Quantum 2.5 D-4D 14-seater",
+      "source": "client photo, actionmotorssa.co.za media library (id 4877, same car as listing https://actionmotorssa.co.za/listing/2019-toyota-quantum-2-5-d-4d-14-seat/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-hilux",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-ce720090c67e.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -118,6 +398,46 @@
       "alt": "White 2024 Toyota Hilux 2000 single cab at the photo wall",
       "focus": "57% 62%",
       "source": "listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/"
+    },
+    {
+      "name": "c-hilux-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-19e5ea9e8955.jpg",
+      "alt": "Rear three-quarter view of the white 2024 Toyota Hilux 2000 single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4907, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-e2a9b3db0bf8.jpg",
+      "alt": "Side view of the white 2024 Toyota Hilux 2000 single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4908, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-c5dca82d313b.jpg",
+      "alt": "Dashboard and steering wheel of the 2024 Toyota Hilux 2000 single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4914, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-dd5f3f850ae6.jpg",
+      "alt": "Cab and seats of the 2024 Toyota Hilux 2000 single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4916, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-hilux-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-abe7c6306acd.jpg",
+      "alt": "Front three-quarter view of the white 2024 Toyota Hilux 2000 single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4903, same car as listing https://actionmotorssa.co.za/listing/2024-toyota-hilux-2000/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-steed",
@@ -129,6 +449,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/"
     },
     {
+      "name": "c-steed-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-aff942b25456.jpg",
+      "alt": "Rear three-quarter view of the white 2025 GWM Steed 5 2.0 WGT SV single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4218, same car as listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-steed-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-c130514e6093.jpg",
+      "alt": "Front of the white 2025 GWM Steed 5 2.0 WGT SV single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4214, same car as listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-steed-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-37c731f7fbbf.jpg",
+      "alt": "Dashboard and steering wheel of the 2025 GWM Steed 5 2.0 WGT SV single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4222, same car as listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-steed-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-7fa73628b1e3.jpg",
+      "alt": "Cab and seats of the 2025 GWM Steed 5 2.0 WGT SV single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4223, same car as listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-steed-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-d899ccd09c55.jpg",
+      "alt": "Rear of the white 2025 GWM Steed 5 2.0 WGT SV single cab",
+      "source": "client photo, actionmotorssa.co.za media library (id 4217, same car as listing https://actionmotorssa.co.za/listing/2025-gwm-steed-5-2-0-wgt-sv-single-cab/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-creta",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f8a918dd74f5.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -136,6 +496,46 @@
       "alt": "White 2023 Hyundai Creta 1.5 Premium at the photo wall",
       "focus": "57% 62%",
       "source": "listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/"
+    },
+    {
+      "name": "c-creta-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-1815d6638b1c.jpg",
+      "alt": "Rear three-quarter view of the white 2023 Hyundai Creta 1.5 Premium",
+      "source": "client photo, actionmotorssa.co.za media library (id 3662, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9c486a431c4b.jpg",
+      "alt": "Side view of the white 2023 Hyundai Creta 1.5 Premium",
+      "source": "client photo, actionmotorssa.co.za media library (id 3664, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-ca0ccdef6391.jpg",
+      "alt": "Dashboard and steering wheel of the 2023 Hyundai Creta 1.5 Premium",
+      "source": "client photo, actionmotorssa.co.za media library (id 3669, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-92a6b5e1443f.jpg",
+      "alt": "Front of the white 2023 Hyundai Creta 1.5 Premium",
+      "source": "client photo, actionmotorssa.co.za media library (id 3661, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-creta-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b848e34ef894.jpg",
+      "alt": "Alloy wheel of the white 2023 Hyundai Creta 1.5 Premium",
+      "source": "client photo, actionmotorssa.co.za media library (id 3667, same car as listing https://actionmotorssa.co.za/listing/2023-hyundai-creta-1-5-premium-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "c-swift",
@@ -147,6 +547,46 @@
       "source": "listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/"
     },
     {
+      "name": "c-swift-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-5cf3893365eb.jpg",
+      "alt": "Rear three-quarter view of the red 2024 Suzuki Swift 1.2 GLX",
+      "source": "client photo, actionmotorssa.co.za media library (id 4476, same car as listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-76309aaf80e4.jpg",
+      "alt": "Side view of the red 2024 Suzuki Swift 1.2 GLX",
+      "source": "client photo, actionmotorssa.co.za media library (id 4478, same car as listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-475e95cb9b6a.jpg",
+      "alt": "Dashboard and steering wheel of the 2024 Suzuki Swift 1.2 GLX",
+      "source": "client photo, actionmotorssa.co.za media library (id 4482, same car as listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-357e8f848f56.jpg",
+      "alt": "Front three-quarter view of the red 2024 Suzuki Swift 1.2 GLX",
+      "source": "client photo, actionmotorssa.co.za media library (id 4472, same car as listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-swift-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-9c0b7945b67c.jpg",
+      "alt": "Rear of the red 2024 Suzuki Swift 1.2 GLX",
+      "source": "client photo, actionmotorssa.co.za media library (id 4475, same car as listing https://actionmotorssa.co.za/listing/2024-suzuki-swift-1-2-glx-auto/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
       "name": "c-vivo",
       "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f0bfe192b656.jpg",
       "sizes": "(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 100vw",
@@ -154,6 +594,46 @@
       "alt": "White 2023 Volkswagen Polo Vivo Trendline on the yard",
       "focus": "50% 62%",
       "source": "listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/"
+    },
+    {
+      "name": "c-vivo-2",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-34b48ad5c359.jpg",
+      "alt": "Rear three-quarter view of the white 2023 Volkswagen Polo Vivo 1.4 Trendline",
+      "source": "client photo, actionmotorssa.co.za media library (id 4756, same car as listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-3",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-76b10f2c23b3.jpg",
+      "alt": "Front three-quarter view of the white 2023 Volkswagen Polo Vivo 1.4 Trendline",
+      "source": "client photo, actionmotorssa.co.za media library (id 4752, same car as listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-4",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-f1b751095302.jpg",
+      "alt": "Dashboard and steering wheel of the 2023 Volkswagen Polo Vivo 1.4 Trendline",
+      "source": "client photo, actionmotorssa.co.za media library (id 4761, same car as listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-5",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-606e87ab591d.jpg",
+      "alt": "Front seats of the 2023 Volkswagen Polo Vivo 1.4 Trendline",
+      "source": "client photo, actionmotorssa.co.za media library (id 4762, same car as listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
+    },
+    {
+      "name": "c-vivo-6",
+      "src": "https://actionmotorssa.co.za/wp-content/uploads/2026/10/vehicle-b99485e0e624.jpg",
+      "alt": "Rear of the white 2023 Volkswagen Polo Vivo 1.4 Trendline",
+      "source": "client photo, actionmotorssa.co.za media library (id 4757, same car as listing https://actionmotorssa.co.za/listing/2023-volkswagen-polo-vivo-1-4-trendline-5-dr/)",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1440
     },
     {
       "name": "y-bmw7",
