@@ -64,12 +64,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598"
     },
     {
+      "name": "car-rav4-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG3.JPG",
+      "alt": "Front view of the 2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-rav4-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG5.JPG",
+      "alt": "Side profile of the 2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-rav4-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG8.JPG",
+      "alt": "Rear three-quarter view of the 2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-rav4-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG11.JPG",
+      "alt": "Dashboard and steering wheel of the 2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-rav4-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1598/1598-LG16.JPG",
+      "alt": "Boot of the 2024 Toyota RAV4 2.5 VX Hybrid CVT E-Four, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Toyota-Rav4-2-5-VX-Hybrid-CVT-E-Four-1598",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-hilux",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG23.JPG",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602"
+    },
+    {
+      "name": "car-hilux-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG25.JPG",
+      "alt": "Front view of the 2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-hilux-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG26.JPG",
+      "alt": "Side profile of the 2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-hilux-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG28.JPG",
+      "alt": "Rear view of the 2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-hilux-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG11.JPG",
+      "alt": "Dashboard and steering wheel of the 2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-hilux-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1602/1602-LG13.JPG",
+      "alt": "Seats and cabin of the 2020 Toyota Hilux 2.4 GD-6 RB SR Double Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2020-Toyota-Hilux-2-4-GD-6-RB-SR-Double-Cab-1602",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     },
     {
       "name": "car-dmax",
@@ -80,12 +160,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445"
     },
     {
+      "name": "car-dmax-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG49.JPG",
+      "alt": "Front three-quarter view of the 2021 Isuzu D-Max 300 LX Auto Extended Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-dmax-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG50.JPG",
+      "alt": "Side profile of the 2021 Isuzu D-Max 300 LX Auto Extended Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-dmax-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG53.JPG",
+      "alt": "Rear three-quarter view of the 2021 Isuzu D-Max 300 LX Auto Extended Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-dmax-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG57.JPG",
+      "alt": "Dashboard and steering wheel of the 2021 Isuzu D-Max 300 LX Auto Extended Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-dmax-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1445/1445-LG56.JPG",
+      "alt": "Seats and cabin of the 2021 Isuzu D-Max 300 LX Auto Extended Cab, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Isuzu-D-Max-300-LX-Auto-Extended-Cab-1445",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-np200",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG17.JPG",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2024 Nissan NP200 1.6 A/C Safety Pack, white, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545"
+    },
+    {
+      "name": "car-np200-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG14.JPG",
+      "alt": "Front three-quarter view of the 2024 Nissan NP200 1.6 A/C Safety Pack, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-np200-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG13.JPG",
+      "alt": "Side profile of the 2024 Nissan NP200 1.6 A/C Safety Pack, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-np200-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG9.JPG",
+      "alt": "Rear three-quarter view of the 2024 Nissan NP200 1.6 A/C Safety Pack, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-np200-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG5.JPG",
+      "alt": "Dashboard and steering wheel of the 2024 Nissan NP200 1.6 A/C Safety Pack, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-np200-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1545/1545-LG8.JPG",
+      "alt": "Load bay of the 2024 Nissan NP200 1.6 A/C Safety Pack, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Nissan-NP200-1-6-A-C-Safety-Pack-1545",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     },
     {
       "name": "car-vivo",
@@ -96,12 +256,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369"
     },
     {
+      "name": "car-vivo-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG20.JPG",
+      "alt": "Front view of the 2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-vivo-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG22.JPG",
+      "alt": "Side profile of the 2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-vivo-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG25.JPG",
+      "alt": "Rear three-quarter view of the 2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-vivo-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG29.JPG",
+      "alt": "Dashboard and steering wheel of the 2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-vivo-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1369/1369-LG34.JPG",
+      "alt": "Boot of the 2024 Volkswagen Polo Vivo 1.6 Comfortline Tip 5 Door, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Volkswagen-Polo-Vivo-1-6-Comfortline-Tip-5-Door-1369",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-i20",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG18.JPG",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2024 Hyundai i20 1.4 Premium Auto, silver, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548"
+    },
+    {
+      "name": "car-i20-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG20.JPG",
+      "alt": "Front three-quarter view of the 2024 Hyundai i20 1.4 Premium Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-i20-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG23.JPG",
+      "alt": "Side profile of the 2024 Hyundai i20 1.4 Premium Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-i20-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG4.JPG",
+      "alt": "Rear three-quarter view of the 2024 Hyundai i20 1.4 Premium Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-i20-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG15.JPG",
+      "alt": "Dashboard and steering wheel of the 2024 Hyundai i20 1.4 Premium Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-i20-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1548/1548-LG17.JPG",
+      "alt": "Seats and cabin of the 2024 Hyundai i20 1.4 Premium Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2024-Hyundai-i20-1-4-Premium-Auto-1548",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     },
     {
       "name": "car-gti",
@@ -112,12 +352,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136"
     },
     {
+      "name": "car-gti-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG17.JPG",
+      "alt": "Front view of the 2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-gti-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG19.JPG",
+      "alt": "Side profile of the 2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-gti-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG42.JPG",
+      "alt": "Rear three-quarter view of the 2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-gti-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG28.JPG",
+      "alt": "Dashboard and steering wheel of the 2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-gti-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1136/1136-LG31.JPG",
+      "alt": "Seats and cabin of the 2016 Volkswagen Golf 7 GTI 2.0 TSI DSG, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2016-Volkswagen-Golf-7-GTI-2-0-TSI-DSG-1136",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-polo-gp",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG1.JPG",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2021 Volkswagen Polo GP 1.6 Comfortline, white, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594"
+    },
+    {
+      "name": "car-polo-gp-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG3.JPG",
+      "alt": "Front three-quarter view of the 2021 Volkswagen Polo GP 1.6 Comfortline, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-polo-gp-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG5.JPG",
+      "alt": "Side profile of the 2021 Volkswagen Polo GP 1.6 Comfortline, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-polo-gp-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG8.JPG",
+      "alt": "Rear three-quarter view of the 2021 Volkswagen Polo GP 1.6 Comfortline, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-polo-gp-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG13.JPG",
+      "alt": "Dashboard and steering wheel of the 2021 Volkswagen Polo GP 1.6 Comfortline, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-polo-gp-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1594/1594-LG17.JPG",
+      "alt": "Boot of the 2021 Volkswagen Polo GP 1.6 Comfortline, white",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2021-Volkswagen-Polo-GP-1-6-Comfortline-1594",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     },
     {
       "name": "car-c200",
@@ -128,12 +448,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19"
     },
     {
+      "name": "car-c200-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG39.JPG",
+      "alt": "Front three-quarter view of the 2018 Mercedes-Benz C-Class C200 Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-c200-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG40.JPG",
+      "alt": "Side profile of the 2018 Mercedes-Benz C-Class C200 Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-c200-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG43.JPG",
+      "alt": "Rear three-quarter view of the 2018 Mercedes-Benz C-Class C200 Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-c200-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG47.JPG",
+      "alt": "Dashboard and steering wheel of the 2018 Mercedes-Benz C-Class C200 Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-c200-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/Ezee19/Ezee19-LG49.JPG",
+      "alt": "Seats and cabin of the 2018 Mercedes-Benz C-Class C200 Auto, silver",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2018-Mercedes-Benz-C-Class-C200-Auto-Ezee19",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-brezza",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG1.JPG",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2022 Suzuki Vitara Brezza 1.5 GL, blue, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482"
+    },
+    {
+      "name": "car-brezza-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG3.JPG",
+      "alt": "Front three-quarter view of the 2022 Suzuki Vitara Brezza 1.5 GL, blue",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-brezza-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG8.JPG",
+      "alt": "Side profile of the 2022 Suzuki Vitara Brezza 1.5 GL, blue",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-brezza-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG7.JPG",
+      "alt": "Rear three-quarter view of the 2022 Suzuki Vitara Brezza 1.5 GL, blue",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-brezza-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG12.JPG",
+      "alt": "Dashboard and steering wheel of the 2022 Suzuki Vitara Brezza 1.5 GL, blue",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-brezza-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1482/1482-LG15.JPG",
+      "alt": "Boot of the 2022 Suzuki Vitara Brezza 1.5 GL, blue",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2022-Suzuki-Vitara-Brezza-1-5-GL-1482",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     },
     {
       "name": "car-xtrail",
@@ -144,12 +544,92 @@
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595"
     },
     {
+      "name": "car-xtrail-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG4.JPG",
+      "alt": "Front view of the 2019 Nissan X-Trail 1.6 Tekna 4x4, orange",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-xtrail-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG6.JPG",
+      "alt": "Side profile of the 2019 Nissan X-Trail 1.6 Tekna 4x4, orange",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-xtrail-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG9.JPG",
+      "alt": "Rear three-quarter view of the 2019 Nissan X-Trail 1.6 Tekna 4x4, orange",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-xtrail-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG12.JPG",
+      "alt": "Dashboard and steering wheel of the 2019 Nissan X-Trail 1.6 Tekna 4x4, orange",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-xtrail-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1595/1595-LG17.JPG",
+      "alt": "Boot of the 2019 Nissan X-Trail 1.6 Tekna 4x4, orange",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2019-Nissan-X-Trail-1-6-Tekna-4x4-1595",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
       "name": "car-x3",
       "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG1.jpg",
       "sizes": "(min-width: 1180px) 25vw, (min-width: 700px) 46vw, 94vw",
       "max": 1024,
       "alt": "2023 BMW X3 xDrive20d M Sport (G01), black, photographed in the Ezee Cars showroom",
       "source": "client stock photo on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457"
+    },
+    {
+      "name": "car-x3-2",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG2.jpg",
+      "alt": "Front view of the 2023 BMW X3 xDrive20d M Sport (G01), black",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-x3-3",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG4.jpg",
+      "alt": "Side profile of the 2023 BMW X3 xDrive20d M Sport (G01), black",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-x3-4",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG6.jpg",
+      "alt": "Rear three-quarter view of the 2023 BMW X3 xDrive20d M Sport (G01), black",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-x3-5",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG7.jpg",
+      "alt": "Seats and cabin of the 2023 BMW X3 xDrive20d M Sport (G01), black",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
+    },
+    {
+      "name": "car-x3-6",
+      "src": "https://www.easyquote-dcs.co.za/Ver6/VehicleImages/6217/1457/1457-LG16.jpg",
+      "alt": "Infotainment screen in the 2023 BMW X3 xDrive20d M Sport (G01), black",
+      "source": "client stock photo (gallery) on ezeecars.co.za, listing https://ezeecars.co.za/?displayusedvehicledetails=2023-BMW-X3-xDrive20d-M-Sport--G01--1457",
+      "sizes": "(min-width: 900px) 66vw, 100vw",
+      "max": 1024
     }
   ]
 }
